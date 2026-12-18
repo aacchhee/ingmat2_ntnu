@@ -7,3 +7,27 @@ format: html
 Velg en del i menyen eller [prøv Python i nettleseren](pages/page1.qmd).
 
 Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk **Last ned som Jupyter-notatbok (.ipynb)** nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.
+
+## Fellesmodul
+
+1. [Funksjoner av flere variabler](pages/page2.qmd)
+2. [Derivasjon i flere dimensjoner](pages/page3.qmd)
+3. [Kritiske punkt og optimering](pages/page4.qmd)
+4. [Taylors teorem](pages/page5.qmd)
+
+## Partielle differensialligninger
+
+| Tema | Kapitler |
+|---|---|
+| Grunnlag | [Innføring](pages/page6.qmd) · [Numeriske metoder](pages/page7.qmd) |
+| Transport | [Transportligninger](pages/page8.qmd) · [Bevaringslover](pages/page9.qmd) |
+| Poissonligningen | [Én dimensjon](pages/page10.qmd) · [To dimensjoner](pages/page12.qmd) |
+| Varmeligningen | [Én romdimensjon](pages/page11.qmd) · [To romdimensjoner](pages/page13.qmd) |
+
+### Animasjoner
+
+Kjør koden fra starten av kapitlet før du starter animasjonen.
+
+- [Transport](pages/page6.qmd#pde-1-2) · [Analytisk løsning](pages/page8.qmd#pde-3-1) · [Lax–Friedrichs](pages/page8.qmd#pde-3-3)
+- [Sjokk](pages/page9.qmd#pde-6-3) · [Sjokk i fart](pages/page9.qmd#pde-6-4) · [Fortynningsbølge](pages/page9.qmd#pde-6-5)
+- [Varme i 1D](pages/page11.qmd#pde-9-4) · [Varme i 2D](pages/page13.qmd#pde-11-4)

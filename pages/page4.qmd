@@ -17,3 +17,7 @@ title: "Del 3 – Kritiske punkt og optimering"
 {{< include ../_includes/module3/m3_4.md >}}
 
 :::
+
+::: {.lesson-related}
+**Se også** · [Andrederiverte](page3.qmd#andrederiverte) · [Taylor i flere variabler](page5.qmd#taylors-teorem-flere-variabler)
+:::

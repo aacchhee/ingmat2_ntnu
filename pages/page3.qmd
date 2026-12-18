@@ -20,3 +20,7 @@ title: "Del 2 – Derivasjon i flere dimensjoner"
 {{< include ../_includes/module2/m2_5.md >}}
 
 :::
+
+::: {.lesson-related}
+**Se også** · [Visualisering](page2.qmd#visualisering) · [Kritiske punkt](page4.qmd#kritiske-punkt) · [Numerisk partiellderivasjon](page7.qmd#pde-2-4)
+:::

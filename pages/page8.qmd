@@ -2,4 +2,10 @@
 title: "03 - Innføring transportligninger"
 ---
 
+Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+
 {{< include ../_includes/module_pde/m8_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Transport](page6.qmd#pde-1-2) · [Lax–Friedrichs for bevaringslover](page9.qmd#pde-6-2)
+:::

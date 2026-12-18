@@ -14,3 +14,7 @@ title: "Del 1 – Funksjoner av flere variabler"
 {{< include ../_includes/module1/m1_3.md >}}
 
 :::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](page3.qmd#partiellderiverte) · [Rutenett i NumPy](page7.qmd#pde-2-2)
+:::

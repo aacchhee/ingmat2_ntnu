@@ -14,9 +14,12 @@ filters:
 
 website:
   title: "Matematikk"
+  page-navigation: true
   sidebar:
     style: "docked"
     contents:
+      - text: "Oversikt"
+        file: index.qmd
       - text: "IDE"
         file: pages/page1.qmd
 
@@ -45,4 +48,6 @@ format:
       method: mathjax
       url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js
     css: styles.css
-    include-after-body: _includes/notebook.html
+    include-after-body:
+      - _includes/navigation.html
+      - _includes/notebook.html

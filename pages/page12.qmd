@@ -2,4 +2,10 @@
 title: "10 - Poissonligning, 2D"
 ---
 
+Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+
 {{< include ../_includes/module_pde/m12_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Poisson i 1D](page10.qmd#pde-8-2) · [Varmeligningen i 2D](page13.qmd#pde-11-1)
+:::

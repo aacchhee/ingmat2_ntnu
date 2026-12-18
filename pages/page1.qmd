@@ -2,14 +2,16 @@
 title: "Mini-IDE (Python i nettleseren)"
 ---
 
-## Velkommen
+::: {.panel-tabset}
+
+## Python i nettleseren
 
 Denne siden er en **mini-IDE** for Python som kjører direkte i nettleseren ved hjelp av **Pyodide**.
 Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
 
 ---
 
-## Slik bruker du kodevinduet
+### Slik bruker du kodevinduet
 
 - Velg **Kjør koden** eller trykk **Shift + Enter** for å kjøre et kodevindu.
 - Velg **+ Kodeblokk** for å prøve en idé i et nytt vindu.
@@ -19,7 +21,7 @@ Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra 
 
 ---
 
-## Eksempel: enkel Python-kode
+### Python-eksempel
 
 ```{pyodide-python}
 #| label: ide
@@ -38,17 +40,17 @@ plt.show()
 
 ---
 
-## Figurer
+### Figurer
 
 Avslutt med `plt.show()` for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.
 
-## Ta vare på arbeidet ditt
+## Lagre og eksportere
 
 Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.
 
 Velg **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.
 
-## Issues? Bugs? Forbedringsforslag?
+## Tilbakemelding
 
 ### Ordentlig metode
 Åpne ei sak på github <https://github.com/aacchhee/ingmat2_ntnu>. Lag en god beskrivelse av saka.
@@ -59,3 +61,8 @@ Gå til github <https://github.com/aacchhee/ingmat2_ntnu>, clone repository (via
 ### Siste utvei
 Det er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til <andrey.chesnokov@ntnu.no> og beskriv saka i eposten.
 
+:::
+
+::: {.lesson-related}
+**Se også** · [Kurveplott og flater](page2.qmd#visualisering) · [Rutenett i NumPy](page7.qmd#pde-2-2)
+:::

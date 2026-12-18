@@ -3,3 +3,7 @@ title: "01 - Innføring"
 ---
 
 {{< include ../_includes/module_pde/m6_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Transportligninger](page8.qmd#pde-3-1) · [Bevaringslover](page9.qmd#pde-6-1)
+:::

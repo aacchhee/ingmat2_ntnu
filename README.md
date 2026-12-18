@@ -27,3 +27,17 @@ for å kjøre notatboken fra starten.
 
 GitHub Actions bygger og kontrollerer endringsforslag. Bare en oppdatering
 av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
+
+### Navigasjon
+
+Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
+`## 10.3 Kroneckerprodukt {#pde-10-3}`. Bruk vanlige underoverskrifter
+og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
+fane hentes fra overskriftene. Legg lenker til beslektede temaer i
+`.lesson-related` etter fanene, for eksempel
+`[Kroneckerprodukt](page12.qmd#pde-10-3)`.
+
+Fanene deler Python-tilstand. En lenke til en annen side åpner et eget
+Python-miljø. Oppgi hvilke tidligere kodevinduer som må kjøres når et
+eksempel bygger på dem. Kjør `python scripts/check-course.py` etter
+rendering for å kontrollere fanene og lokale lenker med fragment.

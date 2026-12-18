@@ -2,4 +2,10 @@
 title: "11 - Varmeligning, 2D (rom)"
 ---
 
+Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+
 {{< include ../_includes/module_pde/m13_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Euler i 1D](page11.qmd#pde-9-3) · [Kroneckerprodukt](page12.qmd#pde-10-3) · [Randbetingelser i 2D](page12.qmd#pde-10-4)
+:::

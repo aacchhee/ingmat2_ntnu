@@ -2,4 +2,10 @@
 title: "09 - Varmeligning"
 ---
 
+Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+
 {{< include ../_includes/module_pde/m11_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Dirichletbetingelser](page10.qmd#pde-8-4) · [Euler i 2D](page13.qmd#pde-11-2)
+:::

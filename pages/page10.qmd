@@ -2,4 +2,10 @@
 title: "08 - Poissonligning"
 ---
 
+Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+
 {{< include ../_includes/module_pde/m10_1.md >}}
+
+::: {.lesson-related}
+**Se også** · [Numerisk derivasjon](page7.qmd#pde-2-3) · [Fra Poisson til varme](page11.qmd#pde-9-2) · [Poisson i 2D](page12.qmd#pde-10-1)
+:::

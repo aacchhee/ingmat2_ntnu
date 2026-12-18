@@ -58,3 +58,33 @@ main mjx-container[display="true"] {
 }
 
 main { overflow-wrap: anywhere; }
+
+.lesson-jumps, .lesson-related {
+  font-size: .92em;
+  line-height: 1.9;
+}
+
+.lesson-related {
+  margin-top: 1.5rem;
+}
+
+.lesson-jumps a, .lesson-related a {
+  text-underline-offset: .18em;
+}
+
+main .tab-pane :is(h3, h4, h5) {
+  scroll-margin-top: 5rem;
+}
+
+.lesson-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: 2rem;
+  font-size: .92em;
+}
+
+.lesson-steps a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
