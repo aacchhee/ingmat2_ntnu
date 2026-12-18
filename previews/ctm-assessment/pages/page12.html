@@ -698,22 +698,12 @@ E_{i,j}=\left|U_{i,j}-u(x_i,y_j)\right|.
 <p>Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange ganger. Kjør først med 10 intervaller i begge retninger. Bytt så til 10 i <span class="math inline">\(x\)</span>-retningen og 5 i <span class="math inline">\(y\)</span>-retningen. Finn hvorfor feilen blir større, og rett vektene i gjennomsnittet. Etter 500 runder skal feilen være under <span class="math inline">\(10^{-8}\)</span> i begge tilfeller.</p>
 <div id="qpyodide-insertion-location-10"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tips</span>Forklaring og kontroll
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>I fempunktsformelen deles hver andre differanse på kvadratet av steglengden i sin retning. Bruk <code>vy = 1 / (y[1] - y[0])**2</code>. Når <span class="math inline">\(\Delta y\)</span> er dobbelt så stor som <span class="math inline">\(\Delta x\)</span>, får hver vannrette nabo fire ganger så stor vekt som hver loddrette. På et rutenett med kvadratiske ruter blir vektene like, så den første testen alene avslører ikke feilen.</p>
-</div>
-</div>
-</div>
+<details class="debug-hint">
+<summary>
+Vis et hint
+</summary>
+<p>Se på avstanden fra et indre punkt til hver av de fire naboene. Hvilke naboer ligger nærmest, og hvor mye teller de i gjennomsnittet?</p>
+</details>
 </section>
 </div>
 </div>

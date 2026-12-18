@@ -661,22 +661,12 @@ s=\frac{f(u_R)-f(u_L)}{u_R-u_L}=\frac{1/2-0}{-1-0}=-\frac12.
 <p>Kjør koden og sammenlign den beregnede posisjonen ved <span class="math inline">\(t=0{,}4\)</span> med <span class="math inline">\(x=0{,}2\)</span>. Finn feilen i modellen. Behold tidssteget. Kontroller også ved <span class="math inline">\(t=0{,}2\)</span>. Et avvik på inntil to romsteg er greit.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tips</span>Forklaring og kontroll
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Bruk <code>return u**2 / 2</code> i <code>fluks</code>. Hastigheten er forskjellen i fluks delt på forskjellen i <span class="math inline">\(u\)</span>. Uten faktoren <span class="math inline">\(1/2\)</span> blir hastigheten 1. Med riktig fluks ligger sjokket nær <span class="math inline">\(x=0{,}1\)</span> etter 50 steg og <span class="math inline">\(x=0{,}2\)</span> etter 100 steg.</p>
-</div>
-</div>
-</div>
+<details class="debug-hint">
+<summary>
+Vis et hint
+</summary>
+<p>Beregn farten ut fra fluksen som programmet faktisk bruker ved <span class="math inline">\(u=1\)</span> og <span class="math inline">\(u=0\)</span>. Hvordan stemmer den med farten du forventer?</p>
+</details>
 </section>
 </div>
 </div>

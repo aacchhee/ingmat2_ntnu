@@ -290,3 +290,18 @@ main .lesson-bar .lesson-more {
     overflow-wrap: anywhere;
   }
 }
+
+details.debug-hint {
+  margin-block: 1rem;
+  border: 1px solid #d5e5cf;
+  border-inline-start: .3rem solid #48982b;
+  border-radius: .35rem;
+}
+details.debug-hint > summary {
+  cursor: pointer;
+  padding: .6rem .8rem;
+  background: #eff8ea;
+  color: #29452b;
+  font-weight: 600;
+}
+details.debug-hint > p { margin: .75rem .8rem; }
