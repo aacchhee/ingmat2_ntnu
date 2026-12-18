@@ -6,7 +6,7 @@ title: "2 – Rutenett og numerisk derivasjon"
 
 {{< include ../_includes/module_pde/m7_1.md >}}
 
-## 2.5 Basic python {#basicpython}
+## 2.5 Basic python {#basicpython quiz=basic-python}
 {{< include ../_includes/skills/pde-2.md >}}
 
 :::

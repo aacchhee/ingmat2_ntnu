@@ -62,12 +62,17 @@ for page in pages:
         assert f'title: "{part} – ' in source, page
         numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)
         assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
-        assert f"## {numbers[-1]} Basic python {{#basicpython}}" in source, page
-        practice = source.split("{#basicpython}", 1)[1]
+        assert f"## {numbers[-1]} Basic python {{#basicpython quiz=basic-python}}" in source, page
+        practice = source.split("{#basicpython quiz=basic-python}", 1)[1]
         blocks = re.findall(r"^```\{py-exercise\}\n(.*?)^```", practice, re.M | re.S)
         assert len(blocks) == len(parser.exercises) == 5, page
         rendered = [json.loads(row) for row in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", html)]
         assert len(rendered) == len(blocks), page
+        manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', html)[1])
+        assert [q["id"] for q in manifest["quizzes"]] == ["basic-python"], page
+        graded = [entry["id"] for entry in manifest["exercises"]
+                  if entry.get("quiz") == "basic-python" and entry["component"] == "py-exercise"]
+        assert graded == parser.exercises, page
         for i, block in enumerate(blocks):
             label = re.match(r"#\| label: ([\w-]+)\n", block)[1]
             assert label == parser.exercises[i] and label not in exercise_ids, label

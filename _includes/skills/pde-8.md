@@ -1,6 +1,6 @@
 ### Temperaturen i en plate
 
-Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
+De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
@@ -19,10 +19,10 @@ def start(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.25, 0.5)), "Punkter med samme y skal ha samme starttemperatur."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.75, 0.5)), "Sjekk verdien av start(0.75, 0.5)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(start(0.75, 0.25)), "Sjekk verdien av start(0.75, 0.25)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(start(0.2, 0.75)), "Sjekk verdien av start(0.2, 0.75)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.25, 0.5)), "Punkter med samme y skal ha samme starttemperatur."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.75, 0.5)), "Sjekk verdien av start(0.75, 0.5)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(start(0.75, 0.25)), "Sjekk verdien av start(0.75, 0.25)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(start(0.2, 0.75)), "Sjekk verdien av start(0.2, 0.75)."
 
 ## RIGHT ##
 def start(x, y):
@@ -46,9 +46,10 @@ def ny(u, lu, f, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(ny(1, 4, 2, 0.5)), "Tidssteget skal gange hele endringsraten."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2.7)) < 1e-8)(ny(3, -2, 1, 0.1)), "Sjekk verdien av ny(3, -2, 1, 0.1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(ny(4, 2, 2, 0.25)), "Sjekk verdien av ny(4, 2, 2, 0.25)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(ny(1, 4, 2, 0.5)), "Tidssteget skal gange hele endringsraten."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.625)) < 1e-8)(ny(0.5, -1, -2, 0.125)), "ny(0.5, -1, -2, 0.125) skal gi 0.625."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2.7)) < 1e-8)(ny(3, -2, 1, 0.1)), "Sjekk verdien av ny(3, -2, 1, 0.1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(ny(4, 2, 2, 0.25)), "Sjekk verdien av ny(4, 2, 2, 0.25)."
 
 ## RIGHT ##
 def ny(u, lu, f, dt):
@@ -61,12 +62,12 @@ def ny(u, lu, f, dt):
 
 #### 3. Velg tidssteg til en animasjon
 
-Første bilde har nummer 0 og viser tidssteg 0. Fullfør `bilde(k, hopp)` som returnerer tidssteget til bilde nummer `k` når det er `hopp` tidssteg mellom to bilder. Returner et heltall.
+Første bilde har nummer 0 og viser tidssteg 0. Fullfør `bilde(k, hopp)` som returnerer tidssteget til bilde nummer `k` når det er `hopp` tidssteg mellom to bilder. Returner et heltall. For eksempel skal `bilde(2, 100)` gi 200.
 
 ```{py-exercise}
 #| label: pde-8-bilde
 #| caption: Velg tidssteg til en animasjon
-#| task: Første bilde har nummer 0 og viser tidssteg 0. Fullfør bilde(k, hopp) som returnerer tidssteget til bilde nummer k når det er hopp tidssteg mellom to bilder. Returner et heltall.
+#| task: Første bilde har nummer 0 og viser tidssteg 0. Fullfør bilde(k, hopp) som returnerer tidssteget til bilde nummer k når det er hopp tidssteg mellom to bilder. Returner et heltall. For eksempel skal bilde(2, 100) gi 200.
 #| show-test-hints: true
 def bilde(k, hopp):
     pass
@@ -90,21 +91,22 @@ def bilde(k, hopp):
 
 #### 4. Velg tidspunkt
 
-Listen `u` har én rad med temperaturer for hvert tidssteg. Koden henter temperaturen i posisjon `p` ved start. Endre den til å bruke det valgte tidssteget `steg`. Indeksene starter på null.
+Listen `u` har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon `p` ved start. Endre den til å bruke det valgte tidssteget `steg`. Indeksene starter på null. For eksempel skal `temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)` gi 5.
 
 ```{py-exercise}
 #| label: pde-8-temperatur
 #| caption: Velg tidspunkt
-#| task: Listen u har én rad med temperaturer for hvert tidssteg. Koden henter temperaturen i posisjon p ved start. Endre den til å bruke det valgte tidssteget steg. Indeksene starter på null.
+#| task: Listen u har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon p ved start. Endre den til å bruke det valgte tidssteget steg. Indeksene starter på null. For eksempel skal temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) gi 5.
 #| show-test-hints: true
 def temperatur(u, steg, p):
     return u[0][p]
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(temperatur([[1, 2], [3, 4]], 1, 0)), "Den første indeksen velger tidspunktet."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(temperatur([[3, 7], [9, 2]], 0, 1)), "Sjekk verdien av temperatur([[3, 7], [9, 2]], 0, 1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(temperatur([[1], [2], [4]], 2, 0)), "Sjekk verdien av temperatur([[1], [2], [4]], 2, 0)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(temperatur([[.5]],0,0)), "temperatur([[.5]],0,0) skal gi 0.5."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(temperatur([[1, 2], [3, 4]], 1, 0)), "Den første indeksen velger tidspunktet."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(temperatur([[3, 7], [9, 2]], 0, 1)), "Sjekk verdien av temperatur([[3, 7], [9, 2]], 0, 1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(temperatur([[1], [2], [4]], 2, 0)), "Sjekk verdien av temperatur([[1], [2], [4]], 2, 0)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(temperatur([[.5]],0,0)), "temperatur([[.5]],0,0) skal gi 0.5."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)), "temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) skal gi 5."
 
 ## RIGHT ##
 def temperatur(u, steg, p):
@@ -115,14 +117,14 @@ def temperatur(u, steg, p):
     return u[0][p]
 ```
 
-#### 5. Unngå bilder uten data
+#### 5. Velg tidssteg til bildene
 
-Startkoden viser alle de $n$ lagrede tidsstegene. Endre den til å returnere en liste med heltall som starter på 0 og øker med `hopp` om gangen. Alle verdier skal være mindre enn `n`. Både n og hopp er positive heltall.
+Startkoden gir indeksene fra 0 til $n-1$ for de $n$ lagrede tidspunktene, inkludert starten. Endre den til å returnere en liste med heltall som starter på 0 og øker med `hopp` om gangen. Alle verdier skal være mindre enn `n`. Både n og hopp er positive heltall. Bruk gjerne `range(start, stopp, steg)`. Grensen `stopp` er ikke med. For eksempel skal `rammer(7, 3)` gi listen `[0, 3, 6]`.
 
 ```{py-exercise}
 #| label: pde-8-rammer
-#| caption: Unngå bilder uten data
-#| task: Startkoden viser alle de n lagrede tidsstegene. Endre den til å returnere en liste med heltall som starter på 0 og øker med hopp om gangen. Alle verdier skal være mindre enn n. Både n og hopp er positive heltall.
+#| caption: Velg tidssteg til bildene
+#| task: Startkoden gir indeksene fra 0 til n-1 for de n lagrede tidspunktene, inkludert starten. Endre den til å returnere en liste med heltall som starter på 0 og øker med hopp om gangen. Alle verdier skal være mindre enn n. Både n og hopp er positive heltall. Bruk gjerne range(start, stopp, steg). Grensen stopp er ikke med. For eksempel skal rammer(7, 3) gi listen [0, 3, 6].
 #| show-test-hints: true
 def rammer(n, hopp):
     return list(range(n))
@@ -141,3 +143,41 @@ def rammer(n, hopp):
 def rammer(n, hopp):
     return list(range(n))
 ```
+
+### 6. Feilsøking – kanten som blir kald {#feilsoking}
+
+**Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
+
+En plate dekker enhetskvadratet. Temperaturen er $u(x,y,0)=xy$, og vi holder temperaturen fast langs hele kanten. Siden $u_{xx}+u_{yy}=0$, skal temperaturen ikke endre seg når vi løser $u_t=u_{xx}+u_{yy}$.
+
+Sammenlign tallene etter ett og etter 50 tidssteg. Hvor oppstår den første feilen? Rett koden slik at både temperaturen i midten og temperaturen midt på øvre kant holder seg på startverdiene. Største endring skal være under $10^{-10}$.
+
+```{pyodide-python}
+#| label: debug-pde-8
+# Feilsøking 8. Startkoden har én feil.
+def plate_endring(steg):
+    import numpy as np
+
+    x = y = np.linspace(0, 1, 11)
+    # Her går x langs kolonnene og y langs radene.
+    X, Y = np.meshgrid(x, y, indexing="xy")
+    u = X * Y
+    dx = x[1] - x[0]
+    dt = 0.2 * dx**2
+    r = dt / dx**2
+    for n in range(steg):
+        ny = np.zeros_like(u)
+        naboer = u[1:-1, :-2] + u[1:-1, 2:] + u[:-2, 1:-1] + u[2:, 1:-1]
+        ny[1:-1, 1:-1] = u[1:-1, 1:-1] + r*(naboer - 4*u[1:-1, 1:-1])
+        u = ny
+    print("Midten og øvre kant:", u[5, 5], u[-1, 5])
+    return np.max(np.abs(u - X*Y))
+
+print("Største endring:", plate_endring(1))
+```
+
+::: {.callout-tip collapse="true"}
+#### Forklaring og kontroll
+
+Bruk `ny = u.copy()` før du oppdaterer de indre punktene. Når du starter med nuller, mister du randverdiene allerede i første steg. Etter rettingen holder temperaturen seg på 0,25 i midten og 0,5 midt på øvre kant. For dette rutenettet er $r=0{,}2$ innenfor stabilitetsgrensen $1/4$.
+:::

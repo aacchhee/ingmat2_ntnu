@@ -45,6 +45,28 @@ plt.show()
 
 Avslutt med `plt.show()` for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.
 
+## Svar i Basic python
+
+I de fem første oppgavene betyr **Sjekk** at Python tester svaret ditt med flere verdier. **Shift + Enter** gjør det samme. Du kan rette svaret og prøve igjen. Bruk de nummererte rutene til å hoppe mellom oppgavene. En grønn rute viser at du klarte alle testene. Du får også delpoeng. Hvis du klarer én av fire tester i en oppgave, får du 0,25 poeng.
+
+I oppgave 6 i PDE-kapitlene bruker du **Kjør koden** (på små skjermer **Kjør**). Der undersøker du et program med en feil. Du kan kjøre det så ofte du vil uten å få en vurdering.
+
+### Slik gir en funksjon et svar
+
+Linjen med `def` gir funksjonen et navn og forteller hvilke verdier den får. Bytt ut `pass` med koden din. Bruk `return` for å gi svaret tilbake. Her får funksjonen en liste med to tall og returnerer dem som et par, med det minste først.
+
+```python
+def sorter_par(tall):
+    a = tall[0]
+    b = tall[1]
+    if a <= b:
+        return (a, b)
+    else:
+        return (b, a)
+```
+
+Når du kaller `sorter_par([5, 2])`, er `tall[0]` lik 5 og `tall[1]` lik 2. Betingelsen `a <= b` er usann, så Python går til `else` og returnerer `(2, 5)`. Innrykket viser hvilke linjer som hører sammen.
+
 ## Lagre og eksportere
 
 Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.

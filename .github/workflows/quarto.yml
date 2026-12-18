@@ -32,14 +32,12 @@ jobs:
         run: python scripts/setup.py
       - name: Render website
         run: quarto render
-      - name: Check notebook cells and export support
-        run: python scripts/check-course.py
-      - name: Check examples from a fresh Python namespace per tab
+      - name: Check navigation, notebook examples, plots and mathematical results
         env:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           python -m pip install numpy matplotlib
-          python scripts/check-examples.py
+          for check in scripts/check-*.py; do python "$check" || exit 1; done
       - name: Save rendered website
         uses: actions/upload-artifact@v7
         with:

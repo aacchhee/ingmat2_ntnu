@@ -12,13 +12,13 @@ py-exercise:
 ## 3.2 Andrederivertstesten {#kritiske-punkt-fortsettelse}
 {{< include ../_includes/module3/m3_2.md >}}
 
-## 3.3 Optimering
+## 3.3 Optimering {#optimering}
 {{< include ../_includes/module3/m3_3.md >}}
 
 ## 3.4 Tre variabler {#med-tre-variabler}
 {{< include ../_includes/module3/m3_4.md >}}
 
-## 3.5 Basic python {#basicpython}
+## 3.5 Basic python {#basicpython quiz=basic-python}
 {{< include ../_includes/skills/felles-3.md >}}
 
 :::

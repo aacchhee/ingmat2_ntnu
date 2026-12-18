@@ -52,7 +52,13 @@ Etter rendering sjekker `python scripts/check-course.py` lenkene og
 fanene. `python scripts/check-examples.py` kjører de ferdige eksemplene
 med tomt navnerom for hver fane og tester utvalgte numeriske resultater.
 Til den siste kontrollen trenger du NumPy og Matplotlib
-(`python -m pip install numpy matplotlib`).
+(`python -m pip install numpy matplotlib`). De fagspesifikke kontrollene
+sammenligner blant annet plott, randverdier og numeriske løsninger med
+kjente resultater. Kjør alle kontrollene etter rendering med
+
+```sh
+for check in scripts/check-*.py; do python "$check" || exit 1; done
+```
 
 ### Basic python
 
@@ -64,6 +70,17 @@ erstatter studenten `pass` med sin egen kode. I fellesmodulen sperrer
 Regelen gjelder ikke kodevinduene i teorien eller oppgavene i PDE-modulen.
 De to siste har kjørbar startkode som skal endres. Vis eventuelle
 førverdier i oppgaveteksten. **Sjekk** vurderer svaret med en gang.
+
+Behold `{#basicpython quiz=basic-python}` på faneoverskriften.
+CTM Assessment beregner poengsummen for de fem oppgavene og viser
+delpoeng. `_includes/navigation.html` flytter de samme fem knappene inn
+i fanen på både små og store skjermer. Ingen egen poengsum lagres.
+
+Hvert PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker
+et vanlig kodevindu med en lokal funksjon, uten automatisk vurdering.
+Merk den tilsiktede feilen tydelig i oppgaveteksten og i kodekommentaren.
+Legg forklaringen i et sammenfoldet felt. `scripts/check_debugging.py`
+kontrollerer både feilen og rettingen når du kjører `scripts/check-examples.py`.
 
 Behold oppgavenes etiketter når du redigerer, slik at studentene finner
 igjen lagrede svar. Ta med en modelløsning etter `## RIGHT ##` og en

@@ -21,7 +21,7 @@ py-exercise:
 ## 2.5 Andrederiverte
 {{< include ../_includes/module2/m2_5.md >}}
 
-## 2.6 Basic python {#basicpython}
+## 2.6 Basic python {#basicpython quiz=basic-python}
 {{< include ../_includes/skills/felles-2.md >}}
 
 :::

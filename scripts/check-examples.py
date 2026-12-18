@@ -10,6 +10,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from check_debugging import CASES, check_debugging
+
 
 def check(label, env):
     if label == "m8-1-6":
@@ -48,6 +50,11 @@ def run(path):
             seen.append(label)
             code = cell["code"]
             assert "# reuse:" not in code and "# begin:" not in code, label
+            if label.startswith("debug-pde-"):
+                number = int(label.split("-")[-1])
+                assert path.stem == f"page{number + 5}"
+                check_debugging(number, code)
+                continue
             with contextlib.redirect_stdout(io.StringIO()):
                 exec(compile(code, label, "exec"), env)
                 if "animation.FuncAnimation" in code:
@@ -62,6 +69,9 @@ def run(path):
                         exec(edited, env)
                         np.testing.assert_allclose(env["F"], env["F_rand"] + 1)
                 plt.close("all")
+    chapter = int(path.stem[4:]) - 5
+    expected = [f"debug-pde-{chapter}"] if chapter in CASES else []
+    assert [label for label in seen if label.startswith("debug-pde-")] == expected
     assert len(seen) == len(cells), path
     return len(seen)
 
@@ -69,5 +79,5 @@ def run(path):
 if __name__ == "__main__":
     site = Path(__file__).resolve().parents[1] / "_site" / "pages"
     count = sum(run(path) for path in site.glob("page*.html"))
-    assert count == 71, count
-    print(f"{count} examples passed with a fresh namespace per tab")
+    assert count == 71 + len(CASES), count
+    print(f"{count - len(CASES)} examples and {len(CASES)} debugging tasks passed")

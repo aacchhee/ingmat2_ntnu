@@ -15,7 +15,7 @@ py-exercise:
 ## 1.3 Anvendelser i ingeniørfag {#eksempler}
 {{< include ../_includes/module1/m1_3.md >}}
 
-## 1.4 Basic python {#basicpython}
+## 1.4 Basic python {#basicpython quiz=basic-python}
 {{< include ../_includes/skills/felles-1.md >}}
 
 :::

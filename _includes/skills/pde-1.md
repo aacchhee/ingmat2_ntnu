@@ -1,6 +1,6 @@
 ### Løsninger og transport
 
-Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
+De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
@@ -19,11 +19,11 @@ def flate(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(0, 3)), "Hvilken koordinat kan du endre uten at høyden endrer seg?"
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(4, 3)), "Sjekk verdien av flate(4, 3)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(flate(-2, -1)), "Sjekk verdien av flate(-2, -1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(flate(1, 0)), "Sjekk verdien av flate(1, 0)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(flate(0,.5)), "flate(0,.5) skal gi 0.25."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(0, 3)), "Hvilken koordinat kan du endre uten at høyden endrer seg?"
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(4, 3)), "Sjekk verdien av flate(4, 3)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(flate(-2, -1)), "Sjekk verdien av flate(-2, -1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(flate(1, 0)), "Sjekk verdien av flate(1, 0)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(flate(0,.5)), "flate(0,.5) skal gi 0.25."
 
 ## RIGHT ##
 def flate(x, y):
@@ -47,10 +47,10 @@ def sumflate(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(sumflate(1, 2)), "Legg sammen før du kvadrerer."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sumflate(-2, 2)), "Sjekk verdien av sumflate(-2, 2)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sumflate(-3, 1)), "Sjekk verdien av sumflate(-3, 1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(sumflate(0, 0.5)), "Sjekk verdien av sumflate(0, 0.5)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(sumflate(1, 2)), "Legg sammen før du kvadrerer."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sumflate(-2, 2)), "Sjekk verdien av sumflate(-2, 2)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sumflate(-3, 1)), "Sjekk verdien av sumflate(-3, 1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(sumflate(0, 0.5)), "Sjekk verdien av sumflate(0, 0.5)."
 
 ## RIGHT ##
 def sumflate(x, y):
@@ -63,22 +63,22 @@ def sumflate(x, y):
 
 #### 3. Hvor startet signalet?
 
-Ligningen $u_t=c u_x$ har løsningen $u(x,t)=g(x+ct)$. Fullfør `startpunkt(x, t, c)`. Returner posisjonen ved tiden 0 som signalet i posisjon $x$ ved tiden $t$ kommer fra.
+Ligningen $u_t=c u_x$ har løsningen $u(x,t)=g(x+ct)$. Fullfør `startpunkt(x, t, c)`. Returner posisjonen ved tiden 0 som signalet i posisjon $x$ ved tiden $t$ kommer fra. Når $c>0$, går signalet mot venstre. Returner bare posisjonen, uten å kalle $g$.
 
 ```{py-exercise}
 #| label: pde-1-startpunkt
 #| caption: Hvor startet signalet?
-#| task: Ligningen u_t=c u_x har løsningen u(x,t)=g(x+ct). Fullfør startpunkt(x, t, c). Returner posisjonen ved tiden 0 som signalet i posisjon x ved tiden t kommer fra.
+#| task: Ligningen u_t=c u_x har løsningen u(x,t)=g(x+ct). Fullfør startpunkt(x, t, c). Returner posisjonen ved tiden 0 som signalet i posisjon x ved tiden t kommer fra. Når c>0, går signalet mot venstre. Returner bare posisjonen, uten å kalle g.
 #| show-test-hints: true
 def startpunkt(x, t, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(startpunkt(3, 0, 2)), "I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(startpunkt(1, 2, 3)), "Sjekk verdien av startpunkt(1, 2, 3)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(startpunkt(-1, 0.5, -2)), "Sjekk verdien av startpunkt(-1, 0.5, -2)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(startpunkt(4, 2, 0)), "Sjekk verdien av startpunkt(4, 2, 0)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(startpunkt(0,.5,1)), "startpunkt(0,.5,1) skal gi 0.5."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(startpunkt(3, 0, 2)), "I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(startpunkt(1, 2, 3)), "Sjekk verdien av startpunkt(1, 2, 3)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(startpunkt(-1, 0.5, -2)), "Sjekk verdien av startpunkt(-1, 0.5, -2)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(startpunkt(4, 2, 0)), "Sjekk verdien av startpunkt(4, 2, 0)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(startpunkt(0,.5,1)), "startpunkt(0,.5,1) skal gi 0.5."
 
 ## RIGHT ##
 def startpunkt(x, t, c):
@@ -93,22 +93,22 @@ def startpunkt(x, t, c):
 
 #### 4. Bytt startprofil
 
-Startkoden beregner $u(x,t)=g(x+t)$ med $g(s)=s$. Endre `signal(x, t)` slik at den returnerer verdien i posisjon $x$ ved tiden $t$ for $g(s)=s^2$. Behold $s=x+t$.
+Startkoden beregner $u(x,t)=g(x+t)$ med $g(s)=s$. Endre `signal(x, t)` slik at den returnerer verdien i posisjon $x$ ved tiden $t$ for $g(s)=s^2$. Behold $s=x+t$. For eksempel skal `signal(1, 2)` nå gi 9 i stedet for 3.
 
 ```{py-exercise}
 #| label: pde-1-signal
 #| caption: Bytt startprofil
-#| task: Startkoden beregner u(x,t)=g(x+t) med g(s)=s. Endre signal(x, t) slik at den returnerer verdien i posisjon x ved tiden t for g(s)=s^2. Behold s=x+t.
+#| task: Startkoden beregner u(x,t)=g(x+t) med g(s)=s. Endre signal(x, t) slik at den returnerer verdien i posisjon x ved tiden t for g(s)=s^2. Behold s=x+t. For eksempel skal signal(1, 2) nå gi 9 i stedet for 3.
 #| show-test-hints: true
 def signal(x, t):
     s = x + t
     return s
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(signal(-2, 0)), "Bruk den nye profilen på hele det forskjøvne argumentet."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(signal(1, 2)), "Sjekk verdien av signal(1, 2)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(signal(-1, 1)), "Sjekk verdien av signal(-1, 1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(signal(0, 0.5)), "Sjekk verdien av signal(0, 0.5)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(signal(-2, 0)), "Bruk den nye profilen på hele det forskjøvne argumentet."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(signal(1, 2)), "Sjekk verdien av signal(1, 2)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(signal(-1, 1)), "Sjekk verdien av signal(-1, 1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(signal(0, 0.5)), "Sjekk verdien av signal(0, 0.5)."
 
 ## RIGHT ##
 def signal(x, t):
@@ -123,22 +123,22 @@ def signal(x, t):
 
 #### 5. En lineær kombinasjon av de deriverte
 
-Du får de partiellderiverte $u_x$ og $u_y$ i samme punkt som `ux` og `uy`. Startkoden gir $u_x^2+u_y$. Endre `operator(ux, uy)` slik at den returnerer $2u_x+u_y$.
+Du får de partiellderiverte $u_x$ og $u_y$ i samme punkt som `ux` og `uy`. Startkoden gir $u_x^2+u_y$. Endre `operator(ux, uy)` slik at den returnerer $2u_x+u_y$. For eksempel skal `operator(3, 2)` gi 8.
 
 ```{py-exercise}
 #| label: pde-1-operator
 #| caption: En lineær kombinasjon av de deriverte
-#| task: Du får de partiellderiverte u_x og u_y i samme punkt som ux og uy. Startkoden gir u_x^2+u_y. Endre operator(ux, uy) slik at den returnerer 2u_x+u_y.
+#| task: Du får de partiellderiverte u_x og u_y i samme punkt som ux og uy. Startkoden gir u_x^2+u_y. Endre operator(ux, uy) slik at den returnerer 2u_x+u_y. For eksempel skal operator(3, 2) gi 8.
 #| show-test-hints: true
 def operator(ux, uy):
     return ux**2 + uy
 
 ## TESTS ##
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(operator(3, 2)), "En faktor på to og en eksponent på to har ulik virkning."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(operator(-1, 1)), "Sjekk verdien av operator(-1, 1)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(operator(0, 4)), "Sjekk verdien av operator(0, 4)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(operator(1, -2)), "Sjekk verdien av operator(1, -2)."
-assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(operator(.25,0)), "operator(.25,0) skal gi 0.5."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(operator(3, 2)), "En faktor på to og en eksponent på to har ulik virkning."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(operator(-1, 1)), "Sjekk verdien av operator(-1, 1)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(operator(0, 4)), "Sjekk verdien av operator(0, 4)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(operator(1, -2)), "Sjekk verdien av operator(1, -2)."
+assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(operator(.25,0)), "operator(.25,0) skal gi 0.5."
 
 ## RIGHT ##
 def operator(ux, uy):
@@ -148,3 +148,39 @@ def operator(ux, uy):
 def operator(ux, uy):
     return ux**2 + uy
 ```
+
+### 6. Feilsøking – hvilken vei går bølgen? {#feilsoking}
+
+**Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
+
+En sensor følger en bølgetopp. Ved $t=0$ er høyden $u(x,0)=e^{-x^2}$. Vi skal løse $u_t=2u_x$ på hele tallinjen. Koden gir riktig startprofil, men beveger toppen seg riktig vei?
+
+Kjør koden. Finn hvor toppen skal ligge ved $t=0{,}5$ ved å følge punktet der argumentet til eksponentialfunksjonen er null. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
+
+```{pyodide-python}
+#| label: debug-pde-1
+# Feilsøking 1. Startkoden har én feil.
+def bolgetopp(t):
+    import numpy as np
+    import matplotlib.pyplot as plt
+
+    x = np.linspace(-3, 3, 601)
+    start = np.exp(-x**2)
+    u = np.exp(-(x - 2*t)**2)
+
+    fig, ax = plt.subplots()
+    ax.plot(x, start, "--", label="Start")
+    ax.plot(x, u, label=f"t = {t}")
+    ax.set(xlabel="x", ylabel="Høyde")
+    ax.legend()
+    plt.show()
+    return x[np.argmax(u)]
+
+print("Toppen ligger ved x =", bolgetopp(0.5))
+```
+
+::: {.callout-tip collapse="true"}
+#### Forklaring og kontroll
+
+Skriv ligningen som $u_t-2u_x=0$. Hastigheten er $-2$, så startprofilen må forskyves mot venstre. Bruk `u = np.exp(-(x + 2*t)**2)`. Toppen ligger ved $x=-1$ etter et halvt sekund og ved $x=-0{,}5$ etter et kvart sekund. Startprofilen alene skiller ikke de to fortegnene.
+:::
