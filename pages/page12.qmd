@@ -1,5 +1,5 @@
 ---
-title: "Del 7 – Poissonligningen i to dimensjoner"
+title: "7 – Poissonligningen i to dimensjoner"
 ---
 
 Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.

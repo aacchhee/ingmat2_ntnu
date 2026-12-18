@@ -205,7 +205,7 @@ main .lesson-bar .lesson-more {
   table-layout: fixed;
 }
 .course-overview th:first-child {
-  width: 5rem;
+  width: 3.25rem;
 }
 .course-overview th:nth-child(2) {
   width: 34%;
@@ -235,7 +235,7 @@ main .lesson-bar .lesson-more {
   }
   .course-overview tr {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-columns: 3.25rem minmax(0, 1fr);
     border-bottom: 1px solid var(--bs-border-color);
   }
   .course-overview td {

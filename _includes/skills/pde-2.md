@@ -41,9 +41,9 @@ Skriv `frem(f0, f1, h)` for differansekvotienten forover når `f0` er verdien ve
 # Skriv koden her
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(frem(1, 3, 0.5)), "Del hele verdiendringen på avstanden."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(frem(3, 1, 2)), "Del hele verdiendringen på avstanden."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(frem(2, 2, 0.1)), "Del hele verdiendringen på avstanden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(frem(1, 3, 0.5)), "Hele verdiendringen skal deles på avstanden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(frem(3, 1, 2)), "Hele verdiendringen skal deles på avstanden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(frem(2, 2, 0.1)), "Hele verdiendringen skal deles på avstanden."
 
 ## RIGHT ##
 def frem(f0, f1, h):

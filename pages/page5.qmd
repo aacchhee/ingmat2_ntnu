@@ -1,5 +1,5 @@
 ---
-title: "Del 4 – Taylors teorem"
+title: "4 – Taylors teorem"
 ---
 
 ::: {.panel-tabset}

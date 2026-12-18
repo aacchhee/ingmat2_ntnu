@@ -1,5 +1,5 @@
 ---
-title: "Del 3 – Kritiske punkter og optimering"
+title: "3 – Kritiske punkter og optimering"
 ---
 
 ::: {.panel-tabset}

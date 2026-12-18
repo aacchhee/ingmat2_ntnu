@@ -1,5 +1,5 @@
 ---
-title: "Del 2 – Derivasjon i flere variabler"
+title: "2 – Derivasjon i flere variabler"
 ---
 
 ::: {.panel-tabset}

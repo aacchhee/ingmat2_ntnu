@@ -1,5 +1,5 @@
 ---
-title: "Del 8 – Varmeledning i en plate"
+title: "8 – Varmeledning i en plate"
 ---
 
 Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.

@@ -1,5 +1,5 @@
 ---
-title: "Del 3 – Transport med konstant hastighet"
+title: "3 – Transport med konstant hastighet"
 ---
 
 Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.

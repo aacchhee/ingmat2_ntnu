@@ -1,5 +1,5 @@
 ---
-title: "Del 6 – Varmeledning i en stav"
+title: "6 – Varmeledning i en stav"
 ---
 
 Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.

@@ -42,10 +42,10 @@ Skriv `krumning(v, m, h, dx)` som tilnærmer den andrederiverte i midten ved hje
 # Skriv koden her
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(krumning(1, 4, 9, 1)), "Del på kvadratet av steglengden."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(krumning(0, 1, 0, 0.5)), "Del på kvadratet av steglengden."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(krumning(3, 3, 3, 2)), "Del på kvadratet av steglengden."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(krumning(-1, 0, 5, 2)), "Del på kvadratet av steglengden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(krumning(1, 4, 9, 1)), "Nevneren skal være kvadratet av steglengden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(krumning(0, 1, 0, 0.5)), "Nevneren skal være kvadratet av steglengden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(krumning(3, 3, 3, 2)), "Nevneren skal være kvadratet av steglengden."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(krumning(-1, 0, 5, 2)), "Nevneren skal være kvadratet av steglengden."
 
 ## RIGHT ##
 def krumning(v, m, h, dx):

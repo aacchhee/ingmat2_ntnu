@@ -48,6 +48,7 @@ for page in pages:
     source = re.sub(r"\{\{< include (\S+) >\}\}", expand, page.read_text(encoding="utf8"))
     cells = re.findall(r"^```\{pyodide-python\}\n(.*?)^```", source, re.M | re.S)
     html = (site / "pages" / page.with_suffix(".html").name).read_text(encoding="utf8")
+    assert not re.search(r"\bDel\s+\d", html), page
     parser = Page()
     parser.feed(html)
     documents[(site / "pages" / page.with_suffix(".html").name).resolve()] = parser
@@ -58,7 +59,7 @@ for page in pages:
     if page.stem != "page1":
         part = int(page.stem[4:])
         part -= 1 if part <= 5 else 5
-        assert f'title: "Del {part} – ' in source, page
+        assert f'title: "{part} – ' in source, page
         numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)
         assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
         assert f"## {numbers[-1]} Grunnoppgaver {{#grunnoppgaver}}" in source, page
@@ -88,7 +89,9 @@ for page in pages:
 
 assert len(exercise_ids) == 60 and not exercise_ids.intersection(labels)
 home = Page()
-home.feed((site / "index.html").read_text(encoding="utf8"))
+overview = (site / "index.html").read_text(encoding="utf8")
+assert not re.search(r"\bDel\s+\d", overview)
+home.feed(overview)
 documents[(site / "index.html").resolve()] = home
 for path, document in documents.items():
     for href in document.links:
