@@ -51,6 +51,14 @@ I de fem første oppgavene betyr **Sjekk** at Python tester svaret ditt med fler
 
 I oppgave 6 i PDE-kapitlene bruker du **Kjør koden** (på små skjermer **Kjør**). Der undersøker du et program med en feil. Du kan kjøre det så ofte du vil uten å få en vurdering.
 
+### Be om et hint
+
+Velg **Tilbakemelding** ved oppgaven hvis du står fast. I kodevinduet for feilsøking kan du bruke snakkeboblen. På et lite skjermbilde finner du flere valg under **•••**. **Sjekk** og **Kjør** fungerer også uten KI.
+
+I **Basic python** får du gradvis mer hjelp. Først ser du på hva programmet skal gjøre. Deretter følger du ett eksempel, undersøker en bestemt del av koden og får til slutt en plan for å komme videre. Du kan kjøre eller sjekke koden mellom hintene. Etter det fjerde hintet fortsetter hjelpen på samme nivå. KI blir bedt om å la deg finne løsningen selv.
+
+Tilbakemeldingen tar utgangspunkt i oppgaveteksten og koden som står i vinduet nå. Har du sjekket eller kjørt akkurat denne koden, kan resultatet også følge med. Du kan kopiere en forespørsel til en KI-tjeneste selv eller bruke en tjeneste du har valgt i innstillingene. Unngå personopplysninger i koden og utskriften.
+
 ### Slik gir en funksjon et svar
 
 Linjen med `def` gir funksjonen et navn og forteller hvilke verdier den får. Bytt ut `pass` med koden din. Bruk `return` for å gi svaret tilbake. Her får funksjonen en liste med to tall og returnerer dem som et par, med det minste først.

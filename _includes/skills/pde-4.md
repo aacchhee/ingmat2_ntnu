@@ -173,6 +173,8 @@ Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. 
 
 ```{pyodide-python}
 #| label: debug-pde-4
+#| task: Sammenlign den beregnede sjokkfarten med farten i Burgers ligning. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 4. Startkoden har én feil.
 def sjokkposisjon(steg):
     import numpy as np
@@ -191,10 +193,3 @@ def sjokkposisjon(steg):
 
 print(f"Sjokkets posisjon: {sjokkposisjon(100):.2f}")
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Beregn farten ut fra fluksen som programmet faktisk bruker ved $u=1$ og $u=0$. Hvordan stemmer den med farten du forventer?
-
-</details>

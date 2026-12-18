@@ -159,6 +159,8 @@ Kjør koden. Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsn
 
 ```{pyodide-python}
 #| label: debug-pde-1
+#| task: Undersøk om bølgetoppen beveger seg slik transportligningen krever. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 1. Startkoden har én feil.
 def bolgetopp(t):
     import numpy as np
@@ -178,10 +180,3 @@ def bolgetopp(t):
 
 print("Toppen ligger ved x =", bolgetopp(0.5))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Skriv ligningen på formen $u_t+a u_x=0$. Hvilken vei skal bølgen gå med den verdien du får for $a$? Sammenlign med figuren.
-
-</details>

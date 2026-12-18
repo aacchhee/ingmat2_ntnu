@@ -164,6 +164,8 @@ Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av
 
 ```{pyodide-python}
 #| label: debug-pde-3
+#| task: Undersøk hvilken rand som skal gi verdien til signalet som kommer inn. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 3. Startkoden har én feil.
 def signal_midt(steg):
     import numpy as np
@@ -185,10 +187,3 @@ def signal_midt(steg):
 
 print("Midtpunktet:", signal_midt(60))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Tegn en pil som viser hvilken vei signalet går. Hvilken ende av intervallet passerer signalet først? Se hva programmet gjør med verdien i den enden.
-
-</details>

@@ -71,6 +71,17 @@ Regelen gjelder ikke kodevinduene i teorien eller oppgavene i PDE-modulen.
 De to siste har kjørbar startkode som skal endres. Vis eventuelle
 førverdier i oppgaveteksten. **Sjekk** vurderer svaret med en gang.
 
+`py-exercise.feedback` i `_quarto.yml` gir alle fem oppgavene en knapp for
+KI-tilbakemelding. Behold `#| task:` og legg den matematiske beskrivelsen
+rett før kodeblokken under samme overskrift. Dette gjelder også feilsøkingen.
+
+`feedback/basic-python.yml` beskriver fire nivåer av hjelp. Alle
+`py-exercise`-oppgaver bruker denne innstillingen. Bare kodevinduet for
+feilsøking får `#| feedback-policy: basic-python`. De andre eksemplene
+bruker standardinnstillingene i CTM. `reset-on-run: false` lar studenten
+prøve koden mellom hintene. Etter nivå fire gjentas samme nivå. På alle
+nivåer skal KI la studenten finne svaret og skrive rettingen selv.
+
 Behold `{#basicpython quiz=basic-python}` på faneoverskriften.
 CTM Assessment beregner poengsummen for de fem oppgavene og viser
 delpoeng. `_includes/navigation.html` flytter de samme fem knappene inn
@@ -79,8 +90,8 @@ i fanen på både små og store skjermer. Ingen egen poengsum lagres.
 Hvert PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker
 et vanlig kodevindu med en lokal funksjon, uten automatisk vurdering.
 Merk den tilsiktede feilen tydelig i oppgaveteksten og i kodekommentaren.
-Legg ett spørsmål som hjelper studenten videre i et lukket felt med
-«Vis et hint». Hold rettingen utenfor studentens side. `scripts/check_debugging.py`
+Studentene kan be om KI-tilbakemelding fra kodevinduet. Hold statiske
+hint og rettingen utenfor studentens side. `scripts/check_debugging.py`
 kontrollerer både feilen og rettingen når du kjører `scripts/check-examples.py`.
 
 Behold oppgavenes etiketter når du redigerer, slik at studentene finner

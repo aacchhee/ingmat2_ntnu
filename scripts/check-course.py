@@ -10,7 +10,6 @@ from urllib.parse import unquote, urlsplit
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.debug_hints = 0
         self.cells = 0
         self.exercises = []
         self.tabs = 0
@@ -28,9 +27,6 @@ class Page(HTMLParser):
         self.tabsets += attrs.get("role") == "tablist"
         self.tabs += attrs.get("role") == "tab"
         self.targets += "ctm-tab-target" in attrs.get("class", "").split()
-        if tag == "details" and "debug-hint" in attrs.get("class", "").split():
-            assert "open" not in attrs, "Debugging hints must start closed"
-            self.debug_hints += 1
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
         if attrs.get("id", "").startswith("qpyodide-insertion-location-"):
@@ -62,7 +58,7 @@ for page in pages:
     assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
     if page.stem != "page1":
         part = int(page.stem[4:])
-        assert parser.debug_hints == int(part >= 6), page
+        assert "debug-hint" not in html, page
         assert "Forklaring og kontroll" not in html, page
         part -= 1 if part <= 5 else 5
         assert f'title: "{part} – ' in source, page
@@ -74,6 +70,21 @@ for page in pages:
         assert len(blocks) == len(parser.exercises) == 5, page
         rendered = [json.loads(row) for row in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", html)]
         assert len(rendered) == len(blocks), page
+        config = json.JSONDecoder().raw_decode(html.split("window.__pyExerciseConfig = ")[1])[0]
+        assert config["feedback"] is True, page
+        policies = json.JSONDecoder().raw_decode(html.split("window.__aiFeedbackPolicies = ")[1])[0]
+        assert policies["projectPolicy"] == {"py-exercise": "basic-python"}, page
+        policy = policies["layers"][0]["policies"]["basic-python"]
+        assert len(policy["steps"]) == 4 and policy["allow-full-solution"] is False, page
+        assert policy["reset-on-run"] is False, page
+        assert all(item["task"] and item["feedbackContext"]["text"] for item in rendered), page
+        notebooks = json.JSONDecoder().raw_decode(html.split("globalThis.qpyodideCellDetails = ")[1])[0]
+        for cell in notebooks:
+            options = cell["options"]
+            if options.get("feedback-policy"):
+                assert options["feedback-policy"] == "basic-python" and cell == notebooks[-1], page
+                assert options["task"] and "Feilsøking" in options["feedbackContext"]["text"], page
+        assert bool(notebooks[-1]["options"].get("feedback-policy")) == (int(page.stem[4:]) >= 6), page
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', html)[1])
         assert [q["id"] for q in manifest["quizzes"]] == ["basic-python"], page
         graded = [entry["id"] for entry in manifest["exercises"]

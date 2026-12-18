@@ -7,6 +7,14 @@ project:
 lang: nb
 engine: markdown
 
+py-exercise:
+  feedback: true
+
+ai-feedback:
+  policy-files: feedback/basic-python.yml
+  policy:
+    py-exercise: basic-python
+
 filters:
   - path: scripts/tab-examples.lua
     at: pre-ast

@@ -154,6 +154,8 @@ Sammenlign tallene etter ett og etter 50 tidssteg. Hvor oppstår den første fei
 
 ```{pyodide-python}
 #| label: debug-pde-8
+#| task: Undersøk om temperaturene på kanten og i midten holder seg konstante. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 8. Startkoden har én feil.
 def plate_endring(steg):
     import numpy as np
@@ -175,10 +177,3 @@ def plate_endring(steg):
 
 print("Største endring:", plate_endring(1))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Følg ett punkt på den øvre kanten gjennom det første tidssteget. Hva er verdien før og etter at programmet beregner de nye temperaturene i de indre punktene?
-
-</details>

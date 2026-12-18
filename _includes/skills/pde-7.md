@@ -160,6 +160,8 @@ Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange gange
 
 ```{pyodide-python}
 #| label: debug-pde-7
+#| task: Undersøk hvorfor rutenett med ulike steglengder påvirker feilen. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 7. Startkoden har én feil.
 def feil_rutenett(nx, ny):
     import numpy as np
@@ -181,10 +183,3 @@ def feil_rutenett(nx, ny):
 
 print("Største feil:", feil_rutenett(10, 10))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Se på avstanden fra et indre punkt til hver av de fire naboene. Hvilke naboer ligger nærmest, og hvor mye teller de i gjennomsnittet?
-
-</details>

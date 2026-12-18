@@ -156,6 +156,8 @@ Kjør med 21 punkter i hver retning. Endre deretter bare antallet i $y$-retninge
 
 ```{pyodide-python}
 #| label: debug-pde-2
+#| task: Sammenlign de to deriverte når rutenettet har ulik avstand i de to retningene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 2. Startkoden har én feil.
 def sjekk_stigning(nx, ny):
     import numpy as np
@@ -171,10 +173,3 @@ def sjekk_stigning(nx, ny):
 
 print("Største forskjell:", sjekk_stigning(21, 21))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Tegn de to punktene som brukes til å beregne hver derivert. Hva skjer med avstanden mellom punktene når du bare øker antallet rader?
-
-</details>

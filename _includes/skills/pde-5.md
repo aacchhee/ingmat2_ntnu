@@ -155,6 +155,8 @@ Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett f
 
 ```{pyodide-python}
 #| label: debug-pde-5
+#| task: Sammenlign den numeriske løsningen med den kjente kurven nær endepunktene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
+#| feedback-policy: basic-python
 # Feilsøking 5. Startkoden har én feil.
 def feil_kurve(m):
     import numpy as np
@@ -172,10 +174,3 @@ def feil_kurve(m):
 
 print("Største feil:", feil_kurve(9))
 ```
-
-<details class="debug-hint">
-<summary>Vis et hint</summary>
-
-Skriv opp ligningen for det første indre punktet før du flytter noen ledd. Hvilken verdi kjenner du allerede, og hvordan kommer den inn på høyre side?
-
-</details>
