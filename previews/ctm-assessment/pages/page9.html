@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>06 - Bevaringslover – Matematikk</title>
+<title>Del 4 – Bevaringslover og bølger – Matematikk 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -61,6 +61,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -163,7 +165,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nplt.figure(figsize=(6, 4))\n\n# Fluks for Burgers' ligning: u_t + (f(u))_x = 0, der f(u) = u^2/2\ndef flux_burgers(u):\n    \"\"\"Fluksen f(u) for Burgers' ligning.\"\"\"\n    return 0.5 * u**2\n\n# Lax–Friedrichs-metoden (1D, eksplisitt)\n# fluks: funksjon f(u)\n# u: array med løsningen ved tid t (på romgitteret)\n# dx: steglengde i rom\n# dt: steglengde i tid\n# t: nåværende tid (brukes av randbetingelsene)\n# u_left(t): randverdi på venstre kant (x = a)\n# u_right(t): randverdi på høyre kant (x = b)\ndef lax_friedrichs_step(fluks, u, dx, dt, t, u_left, u_right):\n    \"\"\"Utfører ett tidssteg med Lax–Friedrichs.\"\"\"\n    n = u.size\n    u_next = np.zeros_like(u)\n\n    # Indre punkter (i = 1, ..., n-2)\n    # Formelen:\n    # u_i^{n+1} = 1/2 (u_{i-1}^n + u_{i+1}^n) - (dt/(2dx)) (f(u_{i+1}^n) - f(u_{i-1}^n))\n    for i in range(1, n - 1):\n        u_next[i] = 0.5 * (u[i - 1] + u[i + 1]) - (dt / (2 * dx)) * (\n            fluks(u[i + 1]) - fluks(u[i - 1])\n        )\n\n    # Randbetingelser (Dirichlet)\n    u_next[0] = u_left(t)     # venstre rand\n    u_next[-1] = u_right(t)   # høyre rand\n\n    return u_next\n\n# Gitter i tid og rom\nT = 1.0          # sluttid\nnt = 200         # antall tidspunkter\na, b = -1.0, 1.0 # romintervall\nnx = 100         # antall rompunkter\n\nt_grid = np.linspace(0.0, T, nt)\nx_grid = np.linspace(a, b, nx)\n\ndt = t_grid[1] - t_grid[0]\ndx = x_grid[1] - x_grid[0]\n\n# Vis punktene i romgitteret.\nplt.plot(x_grid, np.zeros_like(x_grid))\nplt.title(\"Romgitter (x-punkter)\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8eeb55d964e9d933","ctm-store-id":"m9-1-1","ctm-store-save":true,"ctm-store-source":"f5e4d353f983d1a0","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel: Burgers ligning\nMange modeller er gitt ved ligningen\n\\[\nu_t + f(u)_x = 0\n\\]\nEnkleste eksempel er Burgers ligning \\[\nu_t + u u_x = \\epsilon u_{xx},\n\\]\nhvor \\(\\epsilon\\rightarrow 0\\). De er like hvis \\(f(u) = \\frac{1}{2}u^2\\), men hvor har \\(\\epsilon\\) kommet fra? Den er tatt ut av luften, men spiller en viktig rolle. Det kalles for viskositet analogt med tilsvarende begrep fra fluidmekanikk.\nVi viser under forskjellige typer oppførsel for Lax-Friedrichs metode, hvor \\(\\epsilon=0\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Vindu 2: Sett initialbetingelse, løs med Lax–Friedrichs, og animer\n# Forutsetter at vindu 1 allerede er kjørt (x_grid, t_grid, dx, dt, osv.)\n\n# Randbetingelser (Dirichlet)\ndef u_left(t):\n    \"\"\"Venstre randverdi u(a,t).\"\"\"\n    return 0.0\n\ndef u_right(t):\n    \"\"\"Høyre randverdi u(b,t).\"\"\"\n    return 0.0\n\n# Initialbetingelse u(x,0)\nu0 = np.exp(-(x_grid**2))\n\n# CFL-sjekk (pedagogisk)\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Lagrer løsningen for alle tider (greit for animasjon)\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# Tidsløkken\nfor n_step in range(1, t_grid.size):\n    t_now = t_grid[n_step - 1]\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, t_now, u_left, u_right\n    )\n\n# Diagnose: sjekk at løsningen faktisk endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# Faste aksegrenser (som i eksempelet)\nax.set_xlim(x_grid[0], x_grid[-1])\nax.set_ylim(np.min(u), np.max(u))\n\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Numerisk løsning med Lax–Friedrichs-metoden\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsningen som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    return line,\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7f06f3fff183879a","ctm-store-id":"m9-1-2","ctm-store-save":true,"ctm-store-source":"8d2b1158efdff112","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"a) En sjokk oppstår\nLa oss begynne med en fin, glatt initialverdi, som \\(u(x,0) = \\exp(-x^2)\\). Vi kommer til å møte et problem, siden toppen av bølgen ved \\(x=0\\) beveger seg til høyre mye fortere enn den delen av kurven som ligger foran. Se video:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Fortsettelse: nytt eksempel med \"Riemann-data\" (trinnprofil)\n# Vi bruker variablene fra vindu 1: x_grid, t_grid, dx, dt\n# samt funksjonene flux_burgers og lax_friedrichs_step.\n\n# Randbetingelser (Dirichlet)\ndef u_left(t):\n    \"\"\"Venstre randverdi u(a,t).\"\"\"\n    return 0.0\n\ndef u_right(t):\n    \"\"\"Høyre randverdi u(b,t).\"\"\"\n    return -1.0\n\n# Initialbetingelse: trinnprofil\n# u(x,0) = -1 + 0.5*(1 - sign(x))\n# Merk:\n#  - for x < 0: sign(x) = -1  => u = -1 + 0.5*(1 - (-1)) = 0\n#  - for x > 0: sign(x) =  1  => u = -1 + 0.5*(1 - 1)   = -1\n# Altså: u = 0 til venstre, og u = -1 til høyre.\nu0 = -1.0 + 0.5 * (1.0 - np.sign(x_grid))\n\n# Lagrer løsningen for alle tider (praktisk for animasjon)\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# CFL-sjekk\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Tidsløkken (Lax–Friedrichs)\nfor n_step in range(1, t_grid.size):\n    t_now = t_grid[n_step - 1]\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, t_now, u_left, u_right\n    )\n\n# Diagnose: sjekk at løsningen endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\nax.set_xlim(x_grid[0], x_grid[-1])\nax.set_ylim(np.min(u), np.max(u))\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Burgers' ligning: trinnprofil + Lax–Friedrichs\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsning som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    return line,\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e80fd14c8b5532f5","ctm-store-id":"m9-1-3","ctm-store-save":true,"ctm-store-source":"5945ba45bb4251dd","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"b) En sjokk i fart\nVi løser den første situasjon med Lax-Friedrichs metode.\nSofistikerte analytiske metoder sier at løsning skal være at hoppet flytter til høyre med konstant hastighet. Det er imidlertidig ikke noe som man får ut av ligningen alene, man må legge til ekstra fysiske antagelser, typisk i form av såkalte entropibetingelser.\nHeldigvis ser det ut som at vår metode har gitt noe rimelig.\nLegg merke til at den numeriske metoden ikke gir et rent hopp, men heller en glatt overgang. Det tilsvarer oppførselen til den eksakte løsningen av ligningen\n\\[\nu_x + u u_x = \\epsilon u_{xx},\n\\]\nfor en liten, men ikke null \\(\\epsilon\\) (vi kaller det for numerisk viskositet). Det forklarer hvorfor vi sa \\(\\epsilon\\rightarrow 0\\) og ikke \\(\\epsilon = 0\\) i innledningen. Den grenseverdien kan brukes som et alternativ til entropibetingelser for å definere hva løsningen skal være under sjokk. Det finnes mye litteratur om slike viskositetsløsninger.\nDen gode nyheten: entropiløsninger og viskositetsløsninger er vanskelige å håndtere, men den gode nyheten er at vi kan stort sett kan stole på at den numeriske metoden gir oss det vi er ute etter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Kjør først vinduet med romgitteret og lax_friedrichs_step.\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Fortsettelse: motsatt trinnprofil\n\n# Randbetingelser (Dirichlet)\ndef u_left(t):\n    \"\"\"Venstre randverdi u(a,t).\"\"\"\n    return -1.0\n\ndef u_right(t):\n    \"\"\"Høyre randverdi u(b,t).\"\"\"\n    return 0.0\n\n# Initialbetingelse:\n# u(x,0) = -0.5 * (1 - sign(x))\n# Merk:\n#  - for x < 0: sign(x) = -1  => u = -1\n#  - for x > 0: sign(x) =  1  => u =  0\n# Altså: u = -1 til venstre, og u = 0 til høyre.\nu0 = -0.5 * (1.0 - np.sign(x_grid))\n\n# Lagrer løsningen for alle tider\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# CFL-sjekk\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Tidsløkken (Lax–Friedrichs)\nfor n_step in range(1, t_grid.size):\n    t_now = t_grid[n_step - 1]\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, t_now, u_left, u_right\n    )\n\n# Diagnose: sjekk at løsningen endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\nax.set_xlim(x_grid[0], x_grid[-1])\nax.set_ylim(np.min(u), np.max(u))\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Burgers' ligning: motsatt trinnprofil\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsning som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    return line,\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a729474e737f7f40","ctm-store-id":"m9-1-4","ctm-store-save":true,"ctm-store-source":"ff347e420de35a37","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"c) Fortynningsbølge\nEn annen viktig type oppførsel skjer når karaktarestikkene går fra hverandre. Vi kan se det ved å la \\(u(x,0)\\) være negativ for \\(u<0\\) og positiv for \\(u>0\\). Det er en fortynningsbølge eller ekspansjon.\nDet samme kommentar gjelder som med sjokk: også her kan vi stole på at de numeriske løsningene er de vi ønsker oss."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nplt.figure(figsize=(6, 4))\n\n# Fluks for Burgers' ligning: u_t + (f(u))_x = 0, der f(u) = u^2/2\ndef flux_burgers(u):\n    \"\"\"Fluksen f(u) for Burgers' ligning.\"\"\"\n    return 0.5 * u**2\n\n# Lax–Friedrichs-metoden (1D, eksplisitt)\n# fluks: funksjon f(u)\n# u: array med løsningen ved tid t (på romgitteret)\n# dx: steglengde i rom\n# dt: steglengde i tid\n# Venstre og høyre er verdiene i ett ekstra punkt på hver side.\ndef lax_friedrichs_step(fluks, u, dx, dt, venstre, hoyre):\n    if dt * np.max(np.abs(u)) > dx:\n        raise ValueError(\"Velg et mindre tidssteg for Burgers ligning.\")\n    utvidet = np.pad(u, 1, constant_values=(venstre, hoyre))\n    v, h = utvidet[:-2], utvidet[2:]\n    return (v + h)/2 - dt/(2*dx) * (fluks(h) - fluks(v))\n\n# Partall gir like mange punkter på hver side av spranget ved x = 0.\nT = 1.6\nnt = 201\na, b = -4.0, 4.0\nnx = 800\nt_grid = np.linspace(0.0, T, nt)\nx_grid = np.linspace(a, b, nx)\ndt = t_grid[1] - t_grid[0]\ndx = x_grid[1] - x_grid[0]\n\n# Vis punktene i romgitteret.\nplt.plot(x_grid, np.zeros_like(x_grid))\nplt.title(\"Beregningspunkter langs x-aksen\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b60cac7ed1b9c2ad","ctm-store-id":"m9-1-1","ctm-store-save":true,"ctm-store-source":"5f2893ae36ade658","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Fluksen i Burgers ligning\nMed fluksen \\(f(u)=u^2/2\\) får vi Burgers ligning. Så lenge løsningen er glatt, kan vi skrive den som \\(u_t+u u_x=0\\). Når det oppstår et sprang, bruker vi bevaringsformen \\(u_t+(u^2/2)_x=0\\).\nAlle tre animasjonene kan kjøres direkte. Vi bruker et stort intervall \\([-4,4]\\) slik at vi kan studere bølgen rundt sentrum. Vi lar verdiene langt ute på hver side fortsette forbi endepunktene. Disse verdiene brukes som ekstra naboer i den numeriske formelen. De er valgt ut fra startprofilen i hvert forsøk."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Fluks for Burgers' ligning: u_t + (f(u))_x = 0, der f(u) = u^2/2\ndef flux_burgers(u):\n    \"\"\"Fluksen f(u) for Burgers' ligning.\"\"\"\n    return 0.5 * u**2\n\n# Lax–Friedrichs-metoden (1D, eksplisitt)\n# fluks: funksjon f(u)\n# u: array med løsningen ved tid t (på romgitteret)\n# dx: steglengde i rom\n# dt: steglengde i tid\n# Venstre og høyre er verdiene i ett ekstra punkt på hver side.\ndef lax_friedrichs_step(fluks, u, dx, dt, venstre, hoyre):\n    if dt * np.max(np.abs(u)) > dx:\n        raise ValueError(\"Velg et mindre tidssteg for Burgers ligning.\")\n    utvidet = np.pad(u, 1, constant_values=(venstre, hoyre))\n    v, h = utvidet[:-2], utvidet[2:]\n    return (v + h)/2 - dt/(2*dx) * (fluks(h) - fluks(v))\n\n# Partall gir like mange punkter på hver side av spranget ved x = 0.\nT = 1.6\nnt = 201\na, b = -4.0, 4.0\nnx = 800\nt_grid = np.linspace(0.0, T, nt)\nx_grid = np.linspace(a, b, nx)\ndt = t_grid[1] - t_grid[0]\ndx = x_grid[1] - x_grid[0]\n\n# Initialbetingelse u(x,0)\nu0 = np.exp(-(x_grid**2))\n\n# CFL-sjekk (pedagogisk)\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Lagrer løsningen for alle tider (greit for animasjon)\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# Tidsløkken\nfor n_step in range(1, t_grid.size):\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, u0[0], u0[-1]\n    )\n\n# Diagnose: sjekk at løsningen faktisk endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# Faste aksegrenser (som i eksempelet)\nax.set_xlim(-2, 2)\nax.set_ylim(np.min(u) - 0.08, np.max(u) + 0.08)\n\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"En glatt bølge utvikler et sjokk\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsningen som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\ntid = ax.text(0.03, 0.94, \"\", transform=ax.transAxes, va=\"top\")\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    tid.set_text(f\"t = {t_grid[i]:.2f}\")\n    return line, tid\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"4ef4c3cc67711e7d","ctm-store-id":"m9-1-2","ctm-store-save":true,"ctm-store-source":"15876ce4ce3c4858","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Fra glatt bølge til bratt front\nStartprofilen \\(u(x,0)=\\exp(-x^2)\\) har en topp som beveger seg raskere enn bølgen foran. Dermed blir høyre side brattere. Ved \\(x=\\pm 4\\) er startverdien \\(e^{-16}\\), omtrent \\(0{,}00000011\\). Vi fortsetter med denne lille verdien utenfor intervallet. Slik unngår vi å lage et nytt sprang ved kanten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Fluks for Burgers' ligning: u_t + (f(u))_x = 0, der f(u) = u^2/2\ndef flux_burgers(u):\n    \"\"\"Fluksen f(u) for Burgers' ligning.\"\"\"\n    return 0.5 * u**2\n\n# Lax–Friedrichs-metoden (1D, eksplisitt)\n# fluks: funksjon f(u)\n# u: array med løsningen ved tid t (på romgitteret)\n# dx: steglengde i rom\n# dt: steglengde i tid\n# Venstre og høyre er verdiene i ett ekstra punkt på hver side.\ndef lax_friedrichs_step(fluks, u, dx, dt, venstre, hoyre):\n    if dt * np.max(np.abs(u)) > dx:\n        raise ValueError(\"Velg et mindre tidssteg for Burgers ligning.\")\n    utvidet = np.pad(u, 1, constant_values=(venstre, hoyre))\n    v, h = utvidet[:-2], utvidet[2:]\n    return (v + h)/2 - dt/(2*dx) * (fluks(h) - fluks(v))\n\n# Partall gir like mange punkter på hver side av spranget ved x = 0.\nT = 1.6\nnt = 201\na, b = -4.0, 4.0\nnx = 800\nt_grid = np.linspace(0.0, T, nt)\nx_grid = np.linspace(a, b, nx)\ndt = t_grid[1] - t_grid[0]\ndx = x_grid[1] - x_grid[0]\n\n# Initialbetingelse: trinnprofil\n# u(x,0) = -1 + 0.5*(1 - sign(x))\n# Merk:\n#  - for x < 0: sign(x) = -1  => u = -1 + 0.5*(1 - (-1)) = 0\n#  - for x > 0: sign(x) =  1  => u = -1 + 0.5*(1 - 1)   = -1\n# Altså: u = 0 til venstre, og u = -1 til høyre.\nu0 = -1.0 + 0.5 * (1.0 - np.sign(x_grid))\n\n# Lagrer løsningen for alle tider (praktisk for animasjon)\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# CFL-sjekk\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Tidsløkken (Lax–Friedrichs)\nfor n_step in range(1, t_grid.size):\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, u0[0], u0[-1]\n    )\n\n# Diagnose: sjekk at løsningen endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\nax.set_xlim(-2, 2)\nax.set_ylim(np.min(u) - 0.08, np.max(u) + 0.08)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Sjokk med hastighet −0,5\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsning som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\nposition = ax.axvline(0, color=\"black\", linestyle=\"--\")\ntid = ax.text(0.03, 0.94, \"\", transform=ax.transAxes, va=\"top\")\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    tid.set_text(f\"t = {t_grid[i]:.2f}\")\n    position.set_xdata([-t_grid[i]/2]*2)\n    return line, tid, position\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d33cf2a10e065583","ctm-store-id":"m9-1-3","ctm-store-save":true,"ctm-store-source":"bef4b7a766ede5fd","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sjokkets fart og retning\nTil venstre er \\(u_L=0\\) og til høyre er \\(u_R=-1\\). Vi fortsetter med de samme verdiene utenfor intervallet. Farten til et sprang i en bevaringslov bestemmes av forholdet mellom endringen i fluks og endringen i verdi (Rankine–Hugoniot-betingelsen):\n\\[\ns=\\frac{f(u_R)-f(u_L)}{u_R-u_L}=\\frac{1/2-0}{-1-0}=-\\frac12.\n\\]\nSjokket går altså mot venstre. Ved \\(t=1\\) ligger det ved \\(x=-0{,}5\\). Sammenlign den beregnede overgangen med den stiplede linjen i animasjonen.\nDen numeriske metoden glatter ut spranget. Dette kalles numerisk viskositet. Vi kan også studere ligningen \\(u_t+u u_x=\\epsilon u_{xx}\\) med positiv viskositet og la \\(\\epsilon\\) gå mot null. Det gir entropiløsningen, som her er et sjokk."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Fluks for Burgers' ligning: u_t + (f(u))_x = 0, der f(u) = u^2/2\ndef flux_burgers(u):\n    \"\"\"Fluksen f(u) for Burgers' ligning.\"\"\"\n    return 0.5 * u**2\n\n# Lax–Friedrichs-metoden (1D, eksplisitt)\n# fluks: funksjon f(u)\n# u: array med løsningen ved tid t (på romgitteret)\n# dx: steglengde i rom\n# dt: steglengde i tid\n# Venstre og høyre er verdiene i ett ekstra punkt på hver side.\ndef lax_friedrichs_step(fluks, u, dx, dt, venstre, hoyre):\n    if dt * np.max(np.abs(u)) > dx:\n        raise ValueError(\"Velg et mindre tidssteg for Burgers ligning.\")\n    utvidet = np.pad(u, 1, constant_values=(venstre, hoyre))\n    v, h = utvidet[:-2], utvidet[2:]\n    return (v + h)/2 - dt/(2*dx) * (fluks(h) - fluks(v))\n\n# Partall gir like mange punkter på hver side av spranget ved x = 0.\nT = 1.6\nnt = 201\na, b = -4.0, 4.0\nnx = 800\nt_grid = np.linspace(0.0, T, nt)\nx_grid = np.linspace(a, b, nx)\ndt = t_grid[1] - t_grid[0]\ndx = x_grid[1] - x_grid[0]\n\n# Initialbetingelse:\n# u(x,0) = -0.5 * (1 - sign(x))\n# Merk:\n#  - for x < 0: sign(x) = -1  => u = -1\n#  - for x > 0: sign(x) =  1  => u =  0\n# Altså: u = -1 til venstre, og u = 0 til høyre.\nu0 = -0.5 * (1.0 - np.sign(x_grid))\n\n# Lagrer løsningen for alle tider\nu = np.zeros((t_grid.size, x_grid.size))\nu[0, :] = u0\n\n# CFL-sjekk\ncfl = (dt / dx) * np.max(np.abs(u0))\nprint(\"max|u0| =\", np.max(np.abs(u0)))\nprint(\"CFL ~ (dt/dx)*max|u0| =\", cfl)\n\n# Tidsløkken (Lax–Friedrichs)\nfor n_step in range(1, t_grid.size):\n    u[n_step, :] = lax_friedrichs_step(\n        flux_burgers, u[n_step - 1, :], dx, dt, u0[0], u0[-1]\n    )\n\n# Diagnose: sjekk at løsningen endrer seg\nprint(\"Maks endring fra t0 til t1:\", np.max(np.abs(u[1, :] - u[0, :])))\n\n# Animasjon\nfig, ax = plt.subplots(figsize=(6, 4))\n\nax.set_xlim(-2, 2)\nax.set_ylim(np.min(u) - 0.08, np.max(u) + 0.08)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Fortynningsbølge mellom −1 og 0\")\n\n# Rød stiplet: startprofil\nax.plot(x_grid, u0, color=\"red\", linestyle=\"--\", label=\"u(x,0) (startprofil)\")\n\n# Blå kurve: løsning som oppdateres\nline, = ax.plot(x_grid, u[0, :], color=\"blue\", label=\"u(x,t)\")\n\nax.legend()\n\ntid = ax.text(0.03, 0.94, \"\", transform=ax.transAxes, va=\"top\")\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    tid.set_text(f\"t = {t_grid[i]:.2f}\")\n    return line, tid\n\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t_grid.size,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9d2f2f645388f231","ctm-store-id":"m9-1-4","ctm-store-save":true,"ctm-store-source":"cee29fc6836707f3","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Bølgen mellom to tilstander\nHer er \\(u_L=-1\\) og \\(u_R=0\\). Vi fortsetter med disse verdiene på hver sin side av intervallet. Nå går karakteristikkene fra hverandre. Mellom \\(x=-t\\) og \\(x=0\\) fylles mellomrommet av en vifte der \\(u=x/t\\) for \\(t>0\\). Følg med på hvordan overgangen blir bredere."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m9-1-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m9-1-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -239,7 +241,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page9.html">06 - Bevaringslover</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page9.html">Del 4 – Bevaringslover og bølger</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -254,7 +256,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Matematikk</a> 
+      <a href="../">Matematikk 2</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -273,7 +275,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IDE</span></a>
+ <span class="menu-text">Python i nettleseren</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,13 +296,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+ <span class="menu-text">Del 2 – Derivasjon i flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+ <span class="menu-text">Del 3 – Kritiske punkter og optimering</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -314,7 +316,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">PDE</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -323,49 +325,49 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">01 - Innføring</span></a>
+ <span class="menu-text">Del 1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">02 - Numeriske metoder</span></a>
+ <span class="menu-text">Del 2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">03 - Innføring transportligninger</span></a>
+ <span class="menu-text">Del 3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page9.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">06 - Bevaringslover</span></a>
+ <span class="menu-text">Del 4 – Bevaringslover og bølger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 - Poissonligning</span></a>
+ <span class="menu-text">Del 5 – Poissonligningen i én dimensjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">09 - Varmeligning</span></a>
+ <span class="menu-text">Del 6 – Varmeledning i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Poissonligning, 2D</span></a>
+ <span class="menu-text">Del 7 – Poissonligningen i to dimensjoner</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+ <span class="menu-text">Del 8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -381,6 +383,7 @@ window.Quarto = {
 <script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
 <script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":false,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -392,9 +395,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page9.html">06 - Bevaringslover</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page9.html">Del 4 – Bevaringslover og bølger</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">06 - Bevaringslover</h1>
+<h1 class="title">Del 4 – Bevaringslover og bølger</h1>
 </div>
 
 
@@ -415,16 +418,16 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.</p>
+<p>Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Fluks</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Burgers ligning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Sjokk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Sjokk i fart</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Fortynningsbølge</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Strøm og bevaring</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Burgers ligning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Hvordan sjokk oppstår</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Sjokkets hastighet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Fortynningsbølge</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Grunnoppgaver</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="pde-6-1" class="ctm-tab-target">
 
 </div>
-<section id="bevaringslover" class="level3">
-<h3 class="anchored" data-anchor-id="bevaringslover">Bevaringslover</h3>
+<section id="bevaring-av-en-mengde" class="level3">
+<h3 class="anchored" data-anchor-id="bevaring-av-en-mengde">Bevaring av en mengde</h3>
 <p>Vi har kalt en ligning på formen</p>
 <p><span class="math display">\[
 \frac{\partial u}{\partial t} + \frac{\partial}{\partial x}f\big(u(x,t),x,t \big) = 0
@@ -434,12 +437,12 @@ window.Quarto = {
 <p>Hvis ligningen beskriver transport av et stoff <span class="math inline">\(u\)</span> med hastighet <span class="math inline">\(v\)</span>, er fluksen lik <span class="math inline">\(f(u,x,t) = u\cdot v(u,x,t)\)</span>.</p>
 <p>Fluks er ofte en funksjon av <span class="math inline">\(u\)</span> alene, for eksempel transport av et stoff med konstant hastighet <span class="math inline">\(a\)</span> følger <span class="math inline">\(f(u,x,t) = f(u) = a u\)</span>, slik vi har allerede sett.</p>
 </section>
-<section id="mer-om-fluks" class="level3">
-<h3 class="anchored" data-anchor-id="mer-om-fluks">Mer om fluks</h3>
+<section id="strøm-gjennom-en-grense" class="level3">
+<h3 class="anchored" data-anchor-id="strøm-gjennom-en-grense">Strøm gjennom en grense</h3>
 <p><em>kommer seinere</em></p>
 </section>
-<section id="a-ficks-lover-og-diffusjon" class="level3">
-<h3 class="anchored" data-anchor-id="a-ficks-lover-og-diffusjon">a) Ficks lover og diffusjon</h3>
+<section id="ficks-lover-og-diffusjon" class="level3">
+<h3 class="anchored" data-anchor-id="ficks-lover-og-diffusjon">Ficks lover og diffusjon</h3>
 <p>Ficks lover beskriver hvordan <strong>diffusjon</strong> av et stoff fungerer.</p>
 <p>Den første loven er at fluksen som skyldes diffusjon tar formen</p>
 <p><span class="math display">\[
@@ -452,8 +455,8 @@ f(u) = -D \frac{\partial u}{\partial x}
 \]</span></p>
 <p>Legg merke til at vi får <strong>varmeligningen</strong> hvis <span class="math inline">\(D\)</span> er konstant! Varmeligningen beskriver altså diffusjon av varme.</p>
 </section>
-<section id="b-konveksjon-diffusjon" class="level3">
-<h3 class="anchored" data-anchor-id="b-konveksjon-diffusjon">b) Konveksjon-diffusjon</h3>
+<section id="transport-og-diffusjon" class="level3">
+<h3 class="anchored" data-anchor-id="transport-og-diffusjon">Transport og diffusjon</h3>
 <p>Det er imidlertidig ikke uvanlig at fluksen skyldes en kombinasjon av flere faktorer, f eks hvis stoffet transporteres av en hastighet <span class="math inline">\(v(u)\)</span>, men samtidig utsettes for diffusjon med koeffisient <span class="math inline">\(D\)</span>, får vi en ligning</p>
 <p><span class="math display">\[
 \frac{\partial u}{\partial t} + \frac{\partial}{\partial x}\big( u v(u) \big) - \frac{\partial}{\partial x} \left( D\frac{\partial u}{\partial x}\right)= 0
@@ -461,8 +464,8 @@ f(u) = -D \frac{\partial u}{\partial x}
 <p>En sånn ligning kalles for en konveksjon-diffusjon. Oppførselen kombinerer egenskaper av både transportligninger og diffusjoner, hvor den relative størrelsen av <span class="math inline">\(v\)</span> og <span class="math inline">\(D\)</span> vil typisk bestemme hvilken som dominerer.</p>
 <p>Hvis konsentrasjon endres i tillegg (f.eks. ved en kjemisk reaksjon), vil vi få ett ledd <span class="math inline">\(f(u)\)</span> på høyresiden og ligningen kalles en <strong>reaksjon-konveksjon-diffusjon</strong>!</p>
 </section>
-<section id="c-flere-dimensjoner-og-divergens" class="level3">
-<h3 class="anchored" data-anchor-id="c-flere-dimensjoner-og-divergens">c) Flere dimensjoner og divergens</h3>
+<section id="divergens-i-flere-dimensjoner" class="level3">
+<h3 class="anchored" data-anchor-id="divergens-i-flere-dimensjoner">Divergens i flere dimensjoner</h3>
 <p>La oss ta en kort titt på funksjoner <span class="math inline">\(u(x,y,t)\)</span>.</p>
 <p>Fluksen blir nå et vektorfelt <span class="math inline">\(\vec{f}=(I,J)\)</span>, hvor <span class="math inline">\(I\)</span> beskriver hvor mye stoff flyter i <span class="math inline">\(x\)</span>-retning over en lengdeenhet plassert i <span class="math inline">\(y\)</span>-retning, og <span class="math inline">\(J\)</span> beskriver hvor mye stoff flyter i <span class="math inline">\(y\)</span>-retning over en lengdeenhet plassert i <span class="math inline">\(x\)</span>-retning</p>
 <p><strong>Oppgave</strong>: prøv å forklare hvorfor den resulterende bevaringsloven blir</p>
@@ -483,33 +486,26 @@ f(u) = -D \frac{\partial u}{\partial x}
 <div id="pde-6-2" class="ctm-tab-target">
 
 </div>
-<section id="lax-friedrichs-metode-og-bevaringslover" class="level3">
-<h3 class="anchored" data-anchor-id="lax-friedrichs-metode-og-bevaringslover">Lax-Friedrichs metode og bevaringslover</h3>
+<section id="laxfriedrichs-metoden-for-bevaringslover" class="level3">
+<h3 class="anchored" data-anchor-id="laxfriedrichs-metoden-for-bevaringslover">Lax–Friedrichs-metoden for bevaringslover</h3>
 <p>Vi vender nå blikket mot bevaringslover,</p>
 <p><span class="math display">\[
 u_t + \big( f(u) \big)_x = 0
 \]</span></p>
 <p>Det er mulig å finne på en metode som tilsvarer upwind metoden (den heter Godunov metoden), men det krever at vi løser karakteristiske ligninger for å vite hvilken retning er “upwind” til enhvert tid og sted. Derfor er den letteste metoden som fungerer Lax-Friedrichs metoden, med oppdatering:</p>
 <p><span class="math display">\[
-u^{i+1}_j = \frac{1}{2}(u^u_{j+1} + u^n_{j-1}) - \frac{k}{2h}\big(f(u^i_{j+1})-f(u^i_{j-1})\big)
+u^{i+1}_j = \frac{1}{2}(u^i_{j+1} + u^i_{j-1}) - \frac{k}{2h}\big(f(u^i_{j+1})-f(u^i_{j-1})\big)
 \]</span></p>
 <p>Indeksen <span class="math inline">\(i\)</span> beskriver tid og <span class="math inline">\(j\)</span> posisjon i rom. Som i tilfellet vi allerede har sett på så gir denne formelen oppdatering av funksjonen et tidssteg om gangen. I tillegg så kommer randbetingelsene på høyre og venstre side av definisjonsområdet.</p>
 </section>
-<section id="oppgave" class="level3">
-<h3 class="anchored" data-anchor-id="oppgave">Oppgave:</h3>
+<section id="oppgave-om-konstant-transporthastighet" class="level3">
+<h3 class="anchored" data-anchor-id="oppgave-om-konstant-transporthastighet">Oppgave om konstant transporthastighet</h3>
 <p>Sjekk at metoden oppgitt under samme navn for ligningen med konstant hastighet er et spesieltilfelle hvor <span class="math inline">\(f(u)=au\)</span>.</p>
 </section>
-<section id="eksempel-burgers-ligning" class="level3">
-<h3 class="anchored" data-anchor-id="eksempel-burgers-ligning">Eksempel: Burgers ligning</h3>
-<p>Mange modeller er gitt ved ligningen</p>
-<p><span class="math display">\[
-u_t + f(u)_x = 0
-\]</span></p>
-<p>Enkleste eksempel er Burgers ligning <span class="math display">\[
-u_t + u u_x = \epsilon u_{xx},
-\]</span></p>
-<p>hvor <span class="math inline">\(\epsilon\rightarrow 0\)</span>. De er like hvis <span class="math inline">\(f(u) = \frac{1}{2}u^2\)</span>, men hvor har <span class="math inline">\(\epsilon\)</span> kommet fra? Den er tatt ut av luften, men spiller en viktig rolle. Det kalles for <strong>viskositet</strong> analogt med tilsvarende begrep fra fluidmekanikk.</p>
-<p>Vi viser under forskjellige typer oppførsel for Lax-Friedrichs metode, hvor <span class="math inline">\(\epsilon=0\)</span>.</p>
+<section id="fluksen-i-burgers-ligning" class="level3">
+<h3 class="anchored" data-anchor-id="fluksen-i-burgers-ligning">Fluksen i Burgers ligning</h3>
+<p>Med fluksen <span class="math inline">\(f(u)=u^2/2\)</span> får vi Burgers ligning. Så lenge løsningen er glatt, kan vi skrive den som <span class="math inline">\(u_t+u u_x=0\)</span>. Når det oppstår et sprang, bruker vi bevaringsformen <span class="math inline">\(u_t+(u^2/2)_x=0\)</span>.</p>
+<p>Alle tre animasjonene kan kjøres direkte. Vi bruker et stort intervall <span class="math inline">\([-4,4]\)</span> slik at vi kan studere bølgen rundt sentrum. Vi lar verdiene langt ute på hver side fortsette forbi endepunktene. Disse verdiene brukes som ekstra naboer i den numeriske formelen. De er valgt ut fra startprofilen i hvert forsøk.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
@@ -518,13 +514,12 @@ u_t + u u_x = \epsilon u_{xx},
 <div id="pde-6-3" class="ctm-tab-target">
 
 </div>
-<section id="a-en-sjokk-oppstår" class="level3">
-<h3 class="anchored" data-anchor-id="a-en-sjokk-oppstår">a) En sjokk oppstår</h3>
-<p>La oss begynne med en fin, glatt initialverdi, som <span class="math inline">\(u(x,0) = \exp(-x^2)\)</span>. Vi kommer til å møte et problem, siden toppen av bølgen ved <span class="math inline">\(x=0\)</span> beveger seg til høyre mye fortere enn den delen av kurven som ligger foran. Se video:</p>
+<section id="fra-glatt-bølge-til-bratt-front" class="level3">
+<h3 class="anchored" data-anchor-id="fra-glatt-bølge-til-bratt-front">Fra glatt bølge til bratt front</h3>
+<p>Startprofilen <span class="math inline">\(u(x,0)=\exp(-x^2)\)</span> har en topp som beveger seg raskere enn bølgen foran. Dermed blir høyre side brattere. Ved <span class="math inline">\(x=\pm 4\)</span> er startverdien <span class="math inline">\(e^{-16}\)</span>, omtrent <span class="math inline">\(0{,}00000011\)</span>. Vi fortsetter med denne lille verdien utenfor intervallet. Slik unngår vi å lage et nytt sprang ved kanten.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Den eksakte løsningen utvikler en hopp, som vi kaller for en <strong>sjokk</strong>. Den er assosiert med fenomenet av at karakteristikker krysser hverandre.</p>
-<p>Men hva er egentlig den eksakte løsningen? La oss se på nytt på de to eksemplene fra 5_2, hvor vi har tegnet karakteristikkene. Vi tok initialverdiene</p>
+<p>Den eksakte løsningen utvikler et sprang, et <strong>sjokk</strong>, der karakteristikkene møtes. I de to neste fanene sammenligner vi to startprofiler med motsatt sprang.</p>
 <p><strong>Sjokk</strong> <span class="math display">\[
 g(x) = \left\{
 \begin{array}{c}
@@ -548,17 +543,14 @@ g(x) = \left\{
 <div id="pde-6-4" class="ctm-tab-target">
 
 </div>
-<section id="b-en-sjokk-i-fart" class="level3">
-<h3 class="anchored" data-anchor-id="b-en-sjokk-i-fart">b) En sjokk i fart</h3>
-<p>Vi løser den første situasjon med Lax-Friedrichs metode.</p>
-<p>Sofistikerte analytiske metoder sier at løsning skal være at hoppet flytter til høyre med konstant hastighet. Det er imidlertidig ikke noe som man får ut av ligningen alene, man må legge til ekstra fysiske antagelser, typisk i form av såkalte <em>entropibetingelser</em>.</p>
-<p>Heldigvis ser det ut som at vår metode har gitt noe rimelig.</p>
-<p>Legg merke til at den numeriske metoden ikke gir et rent hopp, men heller en glatt overgang. Det tilsvarer oppførselen til den eksakte løsningen av ligningen</p>
+<section id="sjokkets-fart-og-retning" class="level3">
+<h3 class="anchored" data-anchor-id="sjokkets-fart-og-retning">Sjokkets fart og retning</h3>
+<p>Til venstre er <span class="math inline">\(u_L=0\)</span> og til høyre er <span class="math inline">\(u_R=-1\)</span>. Vi fortsetter med de samme verdiene utenfor intervallet. Farten til et sprang i en bevaringslov bestemmes av forholdet mellom endringen i fluks og endringen i verdi (Rankine–Hugoniot-betingelsen):</p>
 <p><span class="math display">\[
-u_x + u u_x = \epsilon u_{xx},
+s=\frac{f(u_R)-f(u_L)}{u_R-u_L}=\frac{1/2-0}{-1-0}=-\frac12.
 \]</span></p>
-<p>for en liten, men ikke null <span class="math inline">\(\epsilon\)</span> (vi kaller det for numerisk viskositet). Det forklarer hvorfor vi sa <span class="math inline">\(\epsilon\rightarrow 0\)</span> og ikke <span class="math inline">\(\epsilon = 0\)</span> i innledningen. Den grenseverdien kan brukes som et alternativ til entropibetingelser for å definere hva løsningen skal være under sjokk. Det finnes mye litteratur om slike <em>viskositetsløsninger</em>.</p>
-<p><strong>Den gode nyheten</strong>: entropiløsninger og viskositetsløsninger er vanskelige å håndtere, men den gode nyheten er at vi kan stort sett kan stole på at den numeriske metoden gir oss det vi er ute etter.</p>
+<p>Sjokket går altså mot <strong>venstre</strong>. Ved <span class="math inline">\(t=1\)</span> ligger det ved <span class="math inline">\(x=-0{,}5\)</span>. Sammenlign den beregnede overgangen med den stiplede linjen i animasjonen.</p>
+<p>Den numeriske metoden glatter ut spranget. Dette kalles numerisk viskositet. Vi kan også studere ligningen <span class="math inline">\(u_t+u u_x=\epsilon u_{xx}\)</span> med positiv viskositet og la <span class="math inline">\(\epsilon\)</span> gå mot null. Det gir entropiløsningen, som her er et sjokk.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
@@ -567,12 +559,82 @@ u_x + u u_x = \epsilon u_{xx},
 <div id="pde-6-5" class="ctm-tab-target">
 
 </div>
-<section id="c-fortynningsbølge" class="level3">
-<h3 class="anchored" data-anchor-id="c-fortynningsbølge">c) Fortynningsbølge</h3>
-<p>En annen viktig type oppførsel skjer når karaktarestikkene går fra hverandre. Vi kan se det ved å la <span class="math inline">\(u(x,0)\)</span> være negativ for <span class="math inline">\(u&lt;0\)</span> og positiv for <span class="math inline">\(u&gt;0\)</span>. Det er en fortynningsbølge eller ekspansjon.</p>
-<p>Det samme kommentar gjelder som med sjokk: også her kan vi stole på at de numeriske løsningene er de vi ønsker oss.</p>
+<section id="bølgen-mellom-to-tilstander" class="level3">
+<h3 class="anchored" data-anchor-id="bølgen-mellom-to-tilstander">Bølgen mellom to tilstander</h3>
+<p>Her er <span class="math inline">\(u_L=-1\)</span> og <span class="math inline">\(u_R=0\)</span>. Vi fortsetter med disse verdiene på hver sin side av intervallet. Nå går karakteristikkene fra hverandre. Mellom <span class="math inline">\(x=-t\)</span> og <span class="math inline">\(x=0\)</span> fylles mellomrommet av en vifte der <span class="math inline">\(u=x/t\)</span> for <span class="math inline">\(t&gt;0\)</span>. Følg med på hvordan overgangen blir bredere.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="grunnoppgaver" class="ctm-tab-target">
+
+</div>
+<section id="fluks-og-bevaringslover" class="level3">
+<h3 class="anchored" data-anchor-id="fluks-og-bevaringslover">Fluks og bevaringslover</h3>
+<p>Hver oppgave kjøres for seg. Bruk <code>return</code> for å gi svaret tilbake.</p>
+<p><strong>Oppgave 1–3 · Skriv funksjonen selv</strong></p>
+<section id="fluks-for-burgers-ligning" class="level4">
+<h4 class="anchored" data-anchor-id="fluks-for-burgers-ligning">1. Fluks for Burgers ligning</h4>
+<p>Skriv <code>fluks(u)</code> som returnerer fluksen <span class="math inline">\(f(u)=u^2/2\)</span> i Burgers ligning.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-4-fluks" data-ctm-runtime-id="ctm-block-5" data-ctm-source="160713936dd71fb5" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fluks for Burgers ligning","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-4-fluks","learnerLevel":"","save":true,"showTestHints":true,"source":"160713936dd71fb5","starter":"# Skriv koden her","storeId":"pde-4-fluks","task":"Skriv fluks(u) som returnerer fluksen f(u)=u^2/2 i Burgers ligning.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(fluks(-2)), \"Fluksen er halvparten av kvadratet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(fluks(0)), \"Fluksen er halvparten av kvadratet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(fluks(3)), \"Fluksen er halvparten av kvadratet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.125)) \u003c 1e-8)(fluks(0.5)), \"Fluksen er halvparten av kvadratet.\""});
+</script>
+</section>
+<section id="netto-endring-i-mengde" class="level4">
+<h4 class="anchored" data-anchor-id="netto-endring-i-mengde">2. Netto endring i mengde</h4>
+<p>Skriv <code>endring(inn, ut, dt)</code> som gir endringen i mengde når det strømmer <code>inn</code> enheter inn og <code>ut</code> enheter ut per sekund i <code>dt</code> sekunder.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-4-endring" data-ctm-runtime-id="ctm-block-6" data-ctm-source="af5a4add34778c98" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Netto endring i mengde","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-4-endring","learnerLevel":"","save":true,"showTestHints":true,"source":"af5a4add34778c98","starter":"# Skriv koden her","storeId":"pde-4-endring","task":"Skriv endring(inn, ut, dt) som gir endringen i mengde når det strømmer inn enheter inn og ut enheter ut per sekund i dt sekunder.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(endring(3, 1, 2)), \"Mengden øker når mer strømmer inn enn ut.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-1.5)) \u003c 1e-8)(endring(1, 4, 0.5)), \"Mengden øker når mer strømmer inn enn ut.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(endring(2, 2, 3)), \"Mengden øker når mer strømmer inn enn ut.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(endring(2, 0, 0)), \"Mengden øker når mer strømmer inn enn ut.\""});
+</script>
+</section>
+<section id="en-startprofil-med-sprang" class="level4">
+<h4 class="anchored" data-anchor-id="en-startprofil-med-sprang">3. En startprofil med sprang</h4>
+<p>Skriv <code>sprang(x, v, h)</code> som gir venstre verdi <code>v</code> når <span class="math inline">\(x&lt;0\)</span> og høyre verdi <code>h</code> ellers.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-4-sprang" data-ctm-runtime-id="ctm-block-7" data-ctm-source="7e4606d08dcc6483" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En startprofil med sprang","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-4-sprang","learnerLevel":"","save":true,"showTestHints":true,"source":"7e4606d08dcc6483","starter":"# Skriv koden her","storeId":"pde-4-sprang","task":"Skriv sprang(x, v, h) som gir venstre verdi v når x\u003c0 og høyre verdi h ellers.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(sprang(-1, 2, -1)), \"Sjekk hvilken side som skal brukes akkurat i null.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(sprang(1, 2, -1)), \"Sjekk hvilken side som skal brukes akkurat i null.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(sprang(0, 4, 5)), \"Sjekk hvilken side som skal brukes akkurat i null.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-3)) \u003c 1e-8)(sprang(-0.5, -3, 7)), \"Sjekk hvilken side som skal brukes akkurat i null.\""});
+</script>
+<p><strong>Oppgave 4–5 · Prøv startkoden og endre den</strong></p>
+</section>
+<section id="fra-sjokk-til-fortynning" class="level4">
+<h4 class="anchored" data-anchor-id="fra-sjokk-til-fortynning">4. Fra sjokk til fortynning</h4>
+<p>Koden skiller bare mellom like og ulike tilstander. For Burgers ligning skal du beholde <code>"konstant"</code> når verdiene er like, returnere <code>"sjokk"</code> når venstre verdi er størst og <code>"fortynning"</code> når høyre verdi er størst.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-4-bolge" data-ctm-runtime-id="ctm-block-8" data-ctm-source="281ea40401f3bce2" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fra sjokk til fortynning","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-4-bolge","learnerLevel":"","save":true,"showTestHints":true,"source":"281ea40401f3bce2","starter":"def bolge(v, h):\n    if v == h:\n        return \"konstant\"\n    return \"sprang\"","storeId":"pde-4-bolge","task":"Endre funksjonen bolge(v, h). Koden skiller bare mellom like og ulike tilstander. For Burgers ligning skal du beholde \"konstant\" når verdiene er like, returnere \"sjokk\" når venstre verdi er størst og \"fortynning\" når høyre verdi er størst.","tests":"assert (lambda resultat: resultat == 'sjokk')(bolge(1, -1)), \"Sammenlign verdiene på hver side av spranget, også når de er negative.\"\nassert (lambda resultat: resultat == 'fortynning')(bolge(-1, 1)), \"Sammenlign verdiene på hver side av spranget, også når de er negative.\"\nassert (lambda resultat: resultat == 'konstant')(bolge(2, 2)), \"Sammenlign verdiene på hver side av spranget, også når de er negative.\"\nassert (lambda resultat: resultat == 'fortynning')(bolge(-2, -1)), \"Sammenlign verdiene på hver side av spranget, også når de er negative.\""});
+</script>
+</section>
+<section id="bruk-fluksen-i-burgers-ligning" class="level4">
+<h4 class="anchored" data-anchor-id="bruk-fluksen-i-burgers-ligning">5. Bruk fluksen i Burgers ligning</h4>
+<p>Startkoden bruker fluksen <span class="math inline">\(f(u)=u\)</span>. Endre bare fluksfunksjonen til <span class="math inline">\(f(u)=u^2/2\)</span>. Behold oppdateringen med naboverdiene <code>v</code> og <code>h</code> og forholdet <code>r</code> mellom tidssteg og romsteg.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-4-steg" data-ctm-runtime-id="ctm-block-9" data-ctm-source="783e46abc7ed42b9" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Bruk fluksen i Burgers ligning","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-4-steg","learnerLevel":"","save":true,"showTestHints":true,"source":"783e46abc7ed42b9","starter":"def steg(v, h, r):\n    def f(u):\n        return u\n    return (v+h)/2 - r*(f(h)-f(v))/2","storeId":"pde-4-steg","task":"Endre funksjonen steg(v, h, r). Startkoden bruker fluksen f(u)=u. Endre bare fluksfunksjonen til f(u)=u^2/2. Behold oppdateringen med naboverdiene v og h og forholdet r mellom tidssteg og romsteg.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(steg(-1, 1, 0.5)), \"Bruk den nye fluksen på hver nabo før du tar differansen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(steg(0, 4, 0.25)), \"Bruk den nye fluksen på hver nabo før du tar differansen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(steg(2, 2, 0.2)), \"Bruk den nye fluksen på hver nabo før du tar differansen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2.5)) \u003c 1e-8)(steg(3, 1, 0.25)), \"Bruk den nye fluksen på hver nabo før du tar differansen.\""});
+</script>
+</section>
 </section>
 </div>
 </div>
@@ -582,7 +644,7 @@ u_x + u u_x = \epsilon u_{xx},
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m9-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"f5e4d353f983d1a0"},{"component":"pyodide-interaktiv","id":"extra:m9-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"8eeb55d964e9d933"},{"component":"pyodide-interaktiv","id":"m9-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"8d2b1158efdff112"},{"component":"pyodide-interaktiv","id":"extra:m9-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"7f06f3fff183879a"},{"component":"pyodide-interaktiv","id":"m9-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"5945ba45bb4251dd"},{"component":"pyodide-interaktiv","id":"extra:m9-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"e80fd14c8b5532f5"},{"component":"pyodide-interaktiv","id":"m9-1-4","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"ff347e420de35a37"},{"component":"pyodide-interaktiv","id":"extra:m9-1-4","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"a729474e737f7f40"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-4-fluks","order":5,"runtimeId":"ctm-block-5","save":true,"source":"160713936dd71fb5"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-4-endring","order":6,"runtimeId":"ctm-block-6","save":true,"source":"af5a4add34778c98"},{"component":"pyodide-interaktiv","id":"m9-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"5f2893ae36ade658"},{"component":"pyodide-interaktiv","id":"extra:m9-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"b60cac7ed1b9c2ad"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-4-sprang","order":7,"runtimeId":"ctm-block-7","save":true,"source":"7e4606d08dcc6483"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-4-bolge","order":8,"runtimeId":"ctm-block-8","save":true,"source":"281ea40401f3bce2"},{"component":"pyodide-interaktiv","id":"m9-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"15876ce4ce3c4858"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-4-steg","order":9,"runtimeId":"ctm-block-9","save":true,"source":"783e46abc7ed42b9"},{"component":"pyodide-interaktiv","id":"extra:m9-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"4ef4c3cc67711e7d"},{"component":"pyodide-interaktiv","id":"m9-1-3","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"bef4b7a766ede5fd"},{"component":"pyodide-interaktiv","id":"extra:m9-1-3","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"d33cf2a10e065583"},{"component":"pyodide-interaktiv","id":"m9-1-4","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"cee29fc6836707f3"},{"component":"pyodide-interaktiv","id":"extra:m9-1-4","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"9d2f2f645388f231"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1123,13 +1185,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/page8.html" class="pagination-link" aria-label="03 - Innføring transportligninger">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">03 - Innføring transportligninger</span>
+      <a href="../pages/page8.html" class="pagination-link" aria-label="Del 3 – Transport med konstant hastighet">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Del 3 – Transport med konstant hastighet</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/page10.html" class="pagination-link" aria-label="08 - Poissonligning">
-        <span class="nav-page-text">08 - Poissonligning</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/page10.html" class="pagination-link" aria-label="Del 5 – Poissonligningen i én dimensjon">
+        <span class="nav-page-text">Del 5 – Poissonligningen i én dimensjon</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1138,6 +1200,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
 </body></html>

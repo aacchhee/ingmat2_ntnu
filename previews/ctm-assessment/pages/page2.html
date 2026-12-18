@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Del 1 – Funksjoner av flere variabler – Matematikk</title>
+<title>Del 1 – Funksjoner av flere variabler – Matematikk 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -61,6 +61,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -163,7 +165,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\n# Legg inn verdier for x og y og tegn kurven med ax.plot(x, y).\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5885f17696a79ecb","ctm-store-id":"m1-2-1","ctm-store-save":true,"ctm-store-source":"a5e23bac6106b864","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Kodeskisse for plotting"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Lager 1000 punkter mellom -12 og 12\nt = np.linspace(-12, 12, 1000)\n\n# Lager verdiene x(t)\nx = (t + t**3)/(1 + t**4)\n\n# Lager verdiene y(t)\ny = (t - t**3)/(1 + t**4)\n\n# Plotter banen til kurven i planet\nplt.plot(x, y)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2a8fa1425024d71b","ctm-store-id":"m1-2-2","ctm-store-save":true,"ctm-store-source":"46080b2b36a03b4b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Kurveplott i planet\nLa oss si at vi ønsker å plotte banen til kurven\n\\[f(t)=\\left(\\frac{t + t^3}{1 + t^4}, \\frac{t - t^3}{1 + t^4}\\right).\\]\nLegg merke til at når \\(t\\to \\infty\\) kommer denne kurven til å nærme seg origo, siden\n\\[\\lim_{t\\to \\infty}\\frac{t + t^3}{1 + t^4}=\\lim_{t\\to \\infty}\\frac{t - t^3}{1 + t^4}=0.\\]\nVi kan kun plotte kurven på endelige intervaller. Om vi velger å plotte kurven begrenset til intervallet \\([-12, 12]\\), kan vi bruke følgende kode:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestem størrelsen til plottet og at det skal være i 3D\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lager 500 punkter mellom -4pi og 4pi\nt = np.linspace(-4 * np.pi, 4 * np.pi, 500)\n\n# Lager vektoren x(t)\nx = (t**2/(4 * np.pi**2) + 1) * np.sin(t)\n\n# Lager vektoren y(t)\ny = (t**2/(4 * np.pi**2) + 1) * np.cos(t)\n\n# Lager vektoren z(t)\nz = t/(2 * np.pi)\n\n# Setter opp kurveplottet\nax.plot(x, y, z)\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8408b190661faa33","ctm-store-id":"m1-2-3","ctm-store-save":true,"ctm-store-source":"78d36c42effdfe2e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Kurveplott i rommet\nPå en lignende måte kan vi visualisere en kurve i rommet. I koden under plotter vi kurven\n\\[g(t)=\\left(\\left(\\frac{t^2}{4 \\pi^2  } + 1\\right)\\sin(t),\\left(\\frac{t^2}{4 \\pi^2} + 1\\right)\\cos(t),\\frac{t}{2\\pi} \\right)\\]\nfor verdier i intervallet \\([-4\\pi, 4\\pi]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Skriv og kjør svaret ditt her\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"955059996cc714d9","ctm-store-id":"m1-2-4","ctm-store-save":true,"ctm-store-source":"635dc5c2ccca50ea","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave:\nBruk kodefeltet under til å tegne kurven\n\\[f(t)=\\left(\\cos(t), \\sin(t)\\right)\\]\nfor intervallet \\([0,\\pi]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestem størrelsen til plottet og at det skal være i 3D\nfig, ax2 = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lager et rutenett med 256x256 punkter i rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Setter opp overflateplottet\nax2.plot_surface(x, y, z)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"db4926ad77e80a85","ctm-store-id":"m1-2-5","ctm-store-save":true,"ctm-store-source":"315311e07ec11139","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflateplott\nLa oss si at vi ønsker å visualisere funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]\nIgjen må vi velge hvor vi ønsker å tegne grafen. I koden under tegner vi den på rektangelet \\([-3,3]\\times [-4, 4]\\). Det vil si at vi tegner overflaten \\(x\\) verdier i intervallet \\([-3,3]\\) og \\(y\\) verdier i intervallet \\([-4, 4]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-5","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-5","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Importer farger\nfrom matplotlib import cm\n\n# Samme kode som over\nfig, ax2 = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lag plottet:\n# cmap=cm.Blues legger til blå fargegradient\n# vmin=z.min()*2 gjør at de lyseste blåfargene ikke blir med i gradienten\nax2.plot_surface(x, y, z, vmin=2 * z.min() , cmap=cm.Blues)\n\nplt.show()","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"4fe16ca7b887dca5","ctm-store-id":"m1-2-6","ctm-store-save":true,"ctm-store-source":"39a7734b64e4b31e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflateplott\nLa oss si at vi ønsker å visualisere funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]\nIgjen må vi velge hvor vi ønsker å tegne grafen. I koden under tegner vi den på rektangelet \\([-3,3]\\times [-4, 4]\\). Det vil si at vi tegner overflaten \\(x\\) verdier i intervallet \\([-3,3]\\) og \\(y\\) verdier i intervallet \\([-4, 4]\\).\nOm vi ønsker, kan vi lese av punktverdier fra overflateplottet. Da velger vi et punkt i planet på bunnen og trekker en linje rett oppover til det treffer overflaten. Vi kan for eksempel se at i punktet \\((3,2)\\) er funksjonen tilnærmet lik \\(0\\). Vi kan også se at den største verdien er omtrent \\(1\\) og ligger over punktet \\((0,0)\\).\nVi kan endre på hvordan grafen blir tegnet om vi ønsker. For eksempel så kan vi legge til farger som gjør overflateplottet lettere å forstå."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-6","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-6","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Lag et \"rutenett\" med alle 256x256 punkter på rektangelet [-1, 2] x [-2, 2]\nx, y = np.meshgrid(np.linspace(-1, 2, 256), np.linspace(-2, 2, 256))\n\n# Lag z verdiene for dette rutenettet\nz = x**2 + y**2\n\n# Hvilken verdier vi ønsker å se på nivåkurvene til\nlevels = np.array([0.5, 1, 2])\n\n# Lag nivåkurveplottet for de gitte verdiene\nplt.contour(x, y, z, levels=levels)\n\nplt.show()","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b7ba26d00e4096cc","ctm-store-id":"m1-2-7","ctm-store-save":true,"ctm-store-source":"f5b67dd5abc0b4cc","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Nivåkurveplott\nEt alternativ til overflateplott er et såkalt nivåkurveplott (eng. contour plot). En nivåkurve er en kurve som består av alle punkter \\((x,y)\\) hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen\n\\[g(x,y)=x^2+y^2\\]\nfor verdien \\(1\\) kurven består av alle verdier \\((x,y)\\) slik at \\(g(x,y)=x^2+y^2=1\\). Vi vet fra før at ligningen \\(x^2+y^2=1\\) beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt \\([-1, 2]\\times [-2, 2]\\).\nLegg merke til at nivåkurvene er sirkler, selv om det ikke ser slik ut på bildet. Grunnen er at bildet bruker ulik steglengde i \\(x\\) og \\(y\\)-retning. Du kan få nivåkurver som ligner mer på sirkler hvis du velger et annet rektangel."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-7","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-7","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Setter størrelsen på plottet\nfig, ax1 = plt.subplots()\n\n# Lager et \"rutenett\" med alle 256x256 punkter på rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lager 7 nivåer likt fordelt mellom minimumsverdien og maksimumsverdien\nlevels = np.linspace(np.min(z), np.max(z), 7)\n\n# setter opp nivåkurveplottet\nax1.contour(x, y, z, levels=levels)\n\nplt.show()","id":8,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6dff3161ab9ff8ed","ctm-store-id":"m1-2-8","ctm-store-save":true,"ctm-store-source":"b35f3f68f5f8aa67","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Nivåkurveplott\nEt alternativ til overflateplott er et såkalt nivåkurveplott (eng. contour plot). En nivåkurve er en kurve som består av alle punkter \\((x,y)\\) hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen\n\\[g(x,y)=x^2+y^2\\]\nfor verdien \\(1\\) kurven består av alle verdier \\((x,y)\\) slik at \\(g(x,y)=x^2+y^2=1\\). Vi vet fra før at ligningen \\(x^2+y^2=1\\) beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt \\([-1, 2]\\times [-2, 2]\\).\nLegg merke til at nivåkurvene er sirkler, selv om det ikke ser slik ut på bildet. Grunnen er at bildet bruker ulik steglengde i \\(x\\) og \\(y\\)-retning. Du kan få nivåkurver som ligner mer på sirkler hvis du velger et annet rektangel.\nOm vi går tilbake til overflateplottet til funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2)\\]\nser vi at overflateplottet ser litt ut som et fjell. Hvis vi har en funksjon som beskriver høyden over havet i et landskap, så vil høydekurvene på et topografisk kart være et nivåkurveplott. Dere kan se på et eksempel her."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-8","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-8","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Setter størrelsen på plottet\nfig, ax1 = plt.subplots()\n\n# Lager et \"rutenett\" med alle 256x256 punkter på rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lager fargegradienten:\n# Her er cmap='RdBu' fargegradienten Red-Blue.\n# Den gir fargen rød til lave verdier og fargen blå til høye verdier\npos = ax1.imshow(z, cmap='RdBu')\n\n# Setter opp varmeplottet\nfig.colorbar(pos, ax=ax1)\n\nplt.show()","id":9,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"df93a1ca68ece063","ctm-store-id":"m1-2-9","ctm-store-save":true,"ctm-store-source":"f6490b0e1e5c7b60","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Varmeplott\nEt plott som ligner på nivåkurveplottet er et såkalt varmeplott. Her prøver vi å plotte alle nivåkurvene samtidig ved å bruke en fargegradient. Om vi følger en bestemt farge rundt på bilde så følger vi en nivåkurve til funksjonen. La oss se hvordan vi kan lage et varmeplott for funksjonen \\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-9","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-9","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Skriv koden din her.\n\nplt.show()","id":10,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9c225464c696728c","ctm-store-id":"m1-2-10","ctm-store-save":true,"ctm-store-source":"e9afc19042568f9b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave:\nLag et overflateplott og et varmeplott til funksjonen\n\\[g(x,y)=x^2+y^2.\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-10","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-10","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots()\n# Legg inn verdier for x og y og tegn kurven med ax.plot(x, y).\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"003075a460770253","ctm-store-id":"m1-2-1","ctm-store-save":true,"ctm-store-source":"8b791f8d89cbd4f5","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Grunnkode for et kurveplott"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Lager 1000 punkter mellom -12 og 12\nt = np.linspace(-12, 12, 1000)\n\n# Lager verdiene x(t)\nx = (t + t**3)/(1 + t**4)\n\n# Lager verdiene y(t)\ny = (t - t**3)/(1 + t**4)\n\n# Plotter banen til kurven i planet\nplt.plot(x, y)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2e413c4624d30a5e","ctm-store-id":"m1-2-2","ctm-store-save":true,"ctm-store-source":"fdbad0e50dc5c532","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"En plan kurve\nLa oss si at vi ønsker å plotte banen til kurven\n\\[f(t)=\\left(\\frac{t + t^3}{1 + t^4}, \\frac{t - t^3}{1 + t^4}\\right).\\]\nLegg merke til at når \\(t\\to \\infty\\) kommer denne kurven til å nærme seg origo, siden\n\\[\\lim_{t\\to \\infty}\\frac{t + t^3}{1 + t^4}=\\lim_{t\\to \\infty}\\frac{t - t^3}{1 + t^4}=0.\\]\nVi kan kun plotte kurven på endelige intervaller. Om vi velger å plotte kurven begrenset til intervallet \\([-12, 12]\\), kan vi bruke følgende kode:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestem størrelsen til plottet og at det skal være i 3D\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lager 500 punkter mellom -4pi og 4pi\nt = np.linspace(-4 * np.pi, 4 * np.pi, 500)\n\n# Lager vektoren x(t)\nx = (t**2/(4 * np.pi**2) + 1) * np.sin(t)\n\n# Lager vektoren y(t)\ny = (t**2/(4 * np.pi**2) + 1) * np.cos(t)\n\n# Lager vektoren z(t)\nz = t/(2 * np.pi)\n\n# Setter opp kurveplottet\nax.plot(x, y, z)\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"157ca4555abaa125","ctm-store-id":"m1-2-3","ctm-store-save":true,"ctm-store-source":"1e0b5aea0b5b8e18","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"En romkurve\nPå en lignende måte kan vi visualisere en kurve i rommet. I koden under plotter vi kurven\n\\[g(t)=\\left(\\left(\\frac{t^2}{4 \\pi^2  } + 1\\right)\\sin(t),\\left(\\frac{t^2}{4 \\pi^2} + 1\\right)\\cos(t),\\frac{t}{2\\pi} \\right)\\]\nfor verdier i intervallet \\([-4\\pi, 4\\pi]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Skriv og kjør svaret ditt her\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f2c376c93cfb7902","ctm-store-id":"m1-2-4","ctm-store-save":true,"ctm-store-source":"03f2580fd62b9edc","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave om parametriske kurver\nBruk kodefeltet under til å tegne kurven\n\\[f(t)=\\left(\\cos(t), \\sin(t)\\right)\\]\nfor intervallet \\([0,\\pi]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestem størrelsen til plottet og at det skal være i 3D\nfig, ax2 = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lager et rutenett med 256x256 punkter i rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Setter opp overflateplottet\nax2.plot_surface(x, y, z)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"db4926ad77e80a85","ctm-store-id":"m1-2-5","ctm-store-save":true,"ctm-store-source":"315311e07ec11139","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflateplott\nLa oss si at vi ønsker å visualisere funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]\nIgjen må vi velge hvor vi ønsker å tegne grafen. I koden under tegner vi den på rektangelet \\([-3,3]\\times [-4, 4]\\). Det vil si at vi tegner overflaten \\(x\\) verdier i intervallet \\([-3,3]\\) og \\(y\\) verdier i intervallet \\([-4, 4]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-5","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-5","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Importer farger\nfrom matplotlib import cm\n\n# Samme kode som over\nfig, ax2 = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lag plottet:\n# cmap=cm.Blues legger til blå fargegradient\n# vmin=z.min()*2 gjør at de lyseste blåfargene ikke blir med i gradienten\nax2.plot_surface(x, y, z, vmin=2 * z.min() , cmap=cm.Blues)\n\nplt.show()","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"4fe16ca7b887dca5","ctm-store-id":"m1-2-6","ctm-store-save":true,"ctm-store-source":"39a7734b64e4b31e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflateplott\nLa oss si at vi ønsker å visualisere funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]\nIgjen må vi velge hvor vi ønsker å tegne grafen. I koden under tegner vi den på rektangelet \\([-3,3]\\times [-4, 4]\\). Det vil si at vi tegner overflaten \\(x\\) verdier i intervallet \\([-3,3]\\) og \\(y\\) verdier i intervallet \\([-4, 4]\\).\nOm vi ønsker, kan vi lese av punktverdier fra overflateplottet. Da velger vi et punkt i planet på bunnen og trekker en linje rett oppover til det treffer overflaten. Vi kan for eksempel se at i punktet \\((3,2)\\) er funksjonen tilnærmet lik \\(0\\). Vi kan også se at den største verdien er omtrent \\(1\\) og ligger over punktet \\((0,0)\\).\nVi kan endre på hvordan grafen blir tegnet om vi ønsker. For eksempel så kan vi legge til farger som gjør overflateplottet lettere å forstå."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-6","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-6","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Lag et \"rutenett\" med alle 256x256 punkter på rektangelet [-1, 2] x [-2, 2]\nx, y = np.meshgrid(np.linspace(-1, 2, 256), np.linspace(-2, 2, 256))\n\n# Lag z verdiene for dette rutenettet\nz = x**2 + y**2\n\n# Hvilken verdier vi ønsker å se på nivåkurvene til\nlevels = np.array([0.5, 1, 2])\n\n# Lag nivåkurveplottet for de gitte verdiene\nplt.contour(x, y, z, levels=levels)\n\nplt.show()","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e7e310064b6a8d72","ctm-store-id":"m1-2-7","ctm-store-save":true,"ctm-store-source":"449f5e6ec0231e2c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Nivåkurver\nEt alternativ til overflateplott er et såkalt nivåkurveplott (eng. contour plot). En nivåkurve er en kurve som består av alle punkter \\((x,y)\\) hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen\n\\[g(x,y)=x^2+y^2\\]\nfor verdien \\(1\\) kurven består av alle verdier \\((x,y)\\) slik at \\(g(x,y)=x^2+y^2=1\\). Vi vet fra før at ligningen \\(x^2+y^2=1\\) beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt \\([-1, 2]\\times [-2, 2]\\).\nLegg merke til at nivåkurvene er sirkler, selv om det ikke ser slik ut på bildet. Grunnen er at bildet bruker ulik steglengde i \\(x\\) og \\(y\\)-retning. Du kan få nivåkurver som ligner mer på sirkler hvis du velger et annet rektangel."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-7","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-7","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Setter størrelsen på plottet\nfig, ax1 = plt.subplots()\n\n# Lager et \"rutenett\" med alle 256x256 punkter på rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lager 7 nivåer likt fordelt mellom minimumsverdien og maksimumsverdien\nlevels = np.linspace(np.min(z), np.max(z), 7)\n\n# setter opp nivåkurveplottet\nax1.contour(x, y, z, levels=levels)\n\nplt.show()","id":8,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"4f0beef5aa2eb60d","ctm-store-id":"m1-2-8","ctm-store-save":true,"ctm-store-source":"c5438bf92d5476af","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Nivåkurver\nEt alternativ til overflateplott er et såkalt nivåkurveplott (eng. contour plot). En nivåkurve er en kurve som består av alle punkter \\((x,y)\\) hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen\n\\[g(x,y)=x^2+y^2\\]\nfor verdien \\(1\\) kurven består av alle verdier \\((x,y)\\) slik at \\(g(x,y)=x^2+y^2=1\\). Vi vet fra før at ligningen \\(x^2+y^2=1\\) beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt \\([-1, 2]\\times [-2, 2]\\).\nLegg merke til at nivåkurvene er sirkler, selv om det ikke ser slik ut på bildet. Grunnen er at bildet bruker ulik steglengde i \\(x\\) og \\(y\\)-retning. Du kan få nivåkurver som ligner mer på sirkler hvis du velger et annet rektangel.\nOm vi går tilbake til overflateplottet til funksjonen\n\\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2)\\]\nser vi at overflateplottet ser litt ut som et fjell. Hvis vi har en funksjon som beskriver høyden over havet i et landskap, så vil høydekurvene på et topografisk kart være et nivåkurveplott. Dere kan se på et eksempel her."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-8","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-8","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Setter størrelsen på plottet\nfig, ax1 = plt.subplots()\n\n# Lager et \"rutenett\" med alle 256x256 punkter på rektangelet [-3, 3] x [-4, 4]\nx, y = np.meshgrid(np.linspace(-3, 3, 256), np.linspace(-4, 4, 256))\n\n# Lager funksjonsverdiene i rutenettet\nz = (1 - x/2 + x**5 + y**3) * np.exp(-x**2 - y**2)\n\n# Lager fargegradienten:\n# Her er cmap='RdBu' fargegradienten Red-Blue.\n# Den gir fargen rød til lave verdier og fargen blå til høye verdier\npos = ax1.imshow(z, cmap='RdBu')\n\n# Setter opp varmeplottet\nfig.colorbar(pos, ax=ax1)\n\nplt.show()","id":9,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8fb0ec756287bfb0","ctm-store-id":"m1-2-9","ctm-store-save":true,"ctm-store-source":"f10f193594e84bfa","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Fargekart\nEt plott som ligner på nivåkurveplottet er et såkalt varmeplott. Her prøver vi å plotte alle nivåkurvene samtidig ved å bruke en fargegradient. Om vi følger en bestemt farge rundt på bilde så følger vi en nivåkurve til funksjonen. La oss se hvordan vi kan lage et varmeplott for funksjonen \\[f(x,y)=(1 - x/2 + x^5 + y^3) \\exp(-x^2 - y^2).\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-9","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-9","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Skriv koden din her.\n\nplt.show()","id":10,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b5fc62d9ba17c2fe","ctm-store-id":"m1-2-10","ctm-store-save":true,"ctm-store-source":"165e2c9cdca2bb2c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave om overflater og fargekart\nLag et overflateplott og et varmeplott til funksjonen\n\\[g(x,y)=x^2+y^2.\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m1-2-10","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m1-2-10","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -254,7 +256,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Matematikk</a> 
+      <a href="../">Matematikk 2</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -273,7 +275,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IDE</span></a>
+ <span class="menu-text">Python i nettleseren</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,13 +296,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+ <span class="menu-text">Del 2 – Derivasjon i flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+ <span class="menu-text">Del 3 – Kritiske punkter og optimering</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -314,7 +316,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">PDE</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -323,49 +325,49 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">01 - Innføring</span></a>
+ <span class="menu-text">Del 1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">02 - Numeriske metoder</span></a>
+ <span class="menu-text">Del 2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">03 - Innføring transportligninger</span></a>
+ <span class="menu-text">Del 3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">06 - Bevaringslover</span></a>
+ <span class="menu-text">Del 4 – Bevaringslover og bølger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 - Poissonligning</span></a>
+ <span class="menu-text">Del 5 – Poissonligningen i én dimensjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">09 - Varmeligning</span></a>
+ <span class="menu-text">Del 6 – Varmeledning i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Poissonligning, 2D</span></a>
+ <span class="menu-text">Del 7 – Poissonligningen i to dimensjoner</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+ <span class="menu-text">Del 8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -381,6 +383,7 @@ window.Quarto = {
 <script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
 <script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":false,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -416,7 +419,7 @@ window.Quarto = {
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Definisjoner</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Visualisering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Eksempler</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Definisjoner</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Visualisering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Anvendelser i ingeniørfag</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Grunnoppgaver</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="definisjoner" class="ctm-tab-target">
@@ -426,7 +429,7 @@ window.Quarto = {
 <p><a href="#funksjoner-generelt">Funksjoner generelt</a> · <a href="#eksempel-1---endelige-mengder">Endelige mengder</a> · <a href="#eksempel-2---lineære-transformasjoner">Lineære transformasjoner</a> · <a href="#eksempel-3---løsninger-til-ordinære-differensialligninger">Differensialligninger</a> · <a href="#funksjoner-av-flere-variable">Flere variabler</a></p>
 </div>
 <section id="funksjoner-generelt" class="level3">
-<h3 class="anchored" data-anchor-id="funksjoner-generelt">Funksjoner generelt</h3>
+<h3 class="anchored" data-anchor-id="funksjoner-generelt">Definisjonsmengde og verdimengde</h3>
 <p>Her kommer en påminnelse av diverse begrep rundt funksjoner som vi lærte i matematikk 1. Mer informasjon om begrepene kan du finne ved å lese <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/03%3A_Linear_Transformations_and_Matrix_Algebra/3.01%3A_Matrix_Transformations">her</a>.</p>
 <p>En funksjon <span class="math inline">\(f\)</span> som går fra mengden <span class="math inline">\(X\)</span> til mengden <span class="math inline">\(Y\)</span> blir ofte skrevet som <span class="math inline">\(f:X\rightarrow Y\)</span>. En funksjon kan tenkes på som en regel, en måling eller en algoritme som sender hvert element <span class="math inline">\(x\in X\)</span> til et unikt annet element <span class="math inline">\(f(x)\in Y\)</span>. De ulike mengdene forbundet med funksjonen <span class="math inline">\(f\)</span> har følgende navn:</p>
 <ul>
@@ -436,7 +439,7 @@ window.Quarto = {
 </ul>
 <p>Vi har sett i matematikk 1 at funksjoner kan være injektive, surjektive og bijektive. Hvis du trenger en påminnelse, så kan du gå tilbake til fagstoffet i matematikk 1. Du kan også lese mer <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/03%3A_Linear_Transformations_and_Matrix_Algebra/3.02%3A_One-to-one_and_Onto_Transformations">her</a>. En kort oppsummering av disse egenskapene er: - <em>Injektiv</em> (en-til-en): Alle elementer i verdimengden <span class="math inline">\(f(X)\)</span> treffes av bare et element <span class="math inline">\(x\in X\)</span>. - <em>Surjektiv</em>: Alle elementer i verdiområdet <span class="math inline">\(Y\)</span> kan treffes. - <em>Bijektiv</em>: Både injektiv og surjektiv.</p>
 <section id="eksempel-1---endelige-mengder" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-1---endelige-mengder">Eksempel 1 - endelige mengder</h4>
+<h4 class="anchored" data-anchor-id="eksempel-1---endelige-mengder">Eksempel 1 – endelige mengder</h4>
 <p>For eksempel, om domenet er mengden <span class="math inline">\(X = \{1,2,3\}\)</span> og verdiområdet er <span class="math inline">\(Y=\{4,5,6\}\)</span> kan vi lage funksjonene <span class="math inline">\(f:X\to Y\)</span> og <span class="math inline">\(g:X\to Y\)</span> som følger:</p>
 <ol type="1">
 <li><span class="math inline">\(f(1)=4\)</span>, <span class="math inline">\(f(2)=5\)</span>, <span class="math inline">\(f(3)=4\)</span></li>
@@ -446,7 +449,7 @@ window.Quarto = {
 <p>Funksjoner definert på endelige mengder er kanskje mest relevant for IMAx2024.</p>
 </section>
 <section id="eksempel-2---lineære-transformasjoner" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-2---lineære-transformasjoner">Eksempel 2 - lineære transformasjoner</h4>
+<h4 class="anchored" data-anchor-id="eksempel-2---lineære-transformasjoner">Eksempel 2 – lineære transformasjoner</h4>
 <p>I matematikk 1 så vi på lineære transformasjoner (se lenkene over for en påminnelse).</p>
 <p>Ta for eksempel matrisetransformasjonen <span class="math inline">\(f(\vec{x}) = A\vec{x}\)</span>, hvor <span class="math display">\[
 A = \begin{pmatrix}
@@ -454,8 +457,8 @@ A = \begin{pmatrix}
 -2 &amp; 1 &amp; -1
 \end{pmatrix}.
 \]</span></p>
-<section id="oppgave" class="level5">
-<h5 class="anchored" data-anchor-id="oppgave">Oppgave:</h5>
+<section id="oppgave-om-mengder-og-funksjonsverdier" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-om-mengder-og-funksjonsverdier">Oppgave om mengder og funksjonsverdier</h5>
 <p>For funksjonen <span class="math inline">\(f\)</span> over, hva er</p>
 <ol type="1">
 <li>definisjonsmengden?</li>
@@ -471,7 +474,7 @@ A = \begin{pmatrix}
 </section>
 </section>
 <section id="eksempel-3---løsninger-til-ordinære-differensialligninger" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-3---løsninger-til-ordinære-differensialligninger">Eksempel 3 - løsninger til ordinære differensialligninger</h4>
+<h4 class="anchored" data-anchor-id="eksempel-3---løsninger-til-ordinære-differensialligninger">Eksempel 3 – løsninger av en differensialligning</h4>
 <p>Vi ser på differensialligningen:</p>
 <p><span class="math display">\[
 x^2 \frac{d^2 y}{dx^2} + x\frac{dy}{dx} + (x^2-1) y = 0, \quad y(0) = 0,\, y'(0) = 1.
@@ -488,8 +491,8 @@ x^2 \frac{d^2 y}{dx^2} + x\frac{dy}{dx} + (x^2-1) y = 0, \quad y(0) = 0,\, y'(0)
 1 \\ 0
 \end{pmatrix}.
 \]</span> Her er løsningen <span class="math inline">\(\vec{x}\)</span> en funksjon fra <span class="math inline">\(\mathbb{R}\)</span> til <span class="math inline">\(\mathbb{R}^2\)</span>.</p>
-<section id="oppgave-1" class="level5">
-<h5 class="anchored" data-anchor-id="oppgave-1">Oppgave:</h5>
+<section id="oppgave-om-løsningskurver" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-om-løsningskurver">Oppgave om løsningskurver</h5>
 <ol type="1">
 <li>Plott funksjonen <span class="math inline">\(y\)</span> gitt som løsningen på problemet over. Hva tror du defininsjonsmengden, verdiområdet og verdimengden er?</li>
 <li>Gjør det samme med løsningen til <span class="math display">\[
@@ -500,32 +503,32 @@ y' = y^2 + 1, \quad y(0) = 0.
 </section>
 </section>
 <section id="funksjoner-av-flere-variable" class="level3">
-<h3 class="anchored" data-anchor-id="funksjoner-av-flere-variable">Funksjoner av flere variable</h3>
+<h3 class="anchored" data-anchor-id="funksjoner-av-flere-variable">Funksjoner av flere variabler</h3>
 <p>En <em>funksjon av flere variable</em>, eller <em>flervariabelfunksjon</em>, i matematikk 2 er en funksjon <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}\)</span>. Vi sier da også at <span class="math inline">\(f\)</span> er en funksjon av <span class="math inline">\(n\)</span> variable.</p>
 <p>Funksjoner på den mer generelle formen <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}^m\)</span> er tema i matematikk 3. Når <span class="math inline">\(m&gt;1\)</span> så sier vi også at funksjonen er <em>vektorvaluert</em>.</p>
 <p>En funksjon <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}\)</span> kan forstås som en funksjon fra vektorer (eller punkter) til skalarer (dvs. tall). Slike funksjoner kalles derfor også <em>skalare funksjoner</em>.</p>
 <p>For eksempel så kan en funksjon av to variable forstås som en funksjon på vektorer i planet. Vi kan skrive enten <span class="math inline">\(f:\mathbb{R} \times
 \mathbb{R} \rightarrow \mathbb{R}\)</span> eller <span class="math inline">\(\mathbb{R}^2\rightarrow\mathbb{R}\)</span> for tovariabelfunksjoner.</p>
 <p>Vi kommer til å ha spesielt fokus på funksjoner av to variable. La oss se på noen eksempler på slike funksjoner.</p>
-<section id="eksempel-4" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-4">Eksempel 4</h4>
+<section id="eksempel-4-differansen-mellom-to-tall" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-4-differansen-mellom-to-tall">Eksempel 4 – differansen mellom to tall</h4>
 <p>La <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span> være gitt ved formelen <span class="math display">\[f(x,y)=x-y.\]</span> Dette er et eksempel på en funksjon av to variable. Her kan vi sette inn et punkt <span class="math inline">\((x,y)\)</span>, som for eksempel <span class="math inline">\(x=1\)</span> og <span class="math inline">\(y=2\)</span>, og få ut verdien <span class="math display">\[f(1,2)=1-2=-1.\]</span> Dette er også et eksempel på en lineær transformasjon, da vi kan skrive funksjonen på matriseformen <span class="math display">\[f(x,y)=\begin{pmatrix}
 1 &amp; -1
 \end{pmatrix}\begin{pmatrix}
 x\\  y
 \end{pmatrix}.\]</span></p>
 </section>
-<section id="eksempel-5" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-5">Eksempel 5</h4>
+<section id="eksempel-5-cosinus-av-en-sum" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-5-cosinus-av-en-sum">Eksempel 5 – cosinus av en sum</h4>
 <p>Et annet eksempel er funksjonen <span class="math inline">\(g:\mathbb{R}^2\to \mathbb{R}\)</span>, som er definert som <span class="math display">\[g(x,y)=\cos(x+y).\]</span> Hvis vi bruker verdiene <span class="math inline">\(x=5\pi\)</span> og <span class="math inline">\(y=3\pi\)</span>, så får vi</p>
 <p><span class="math display">\[g(5\pi, 3\pi)=\cos(5\pi+3\pi)=\cos(8\pi)=1.\]</span></p>
 <p>En annen måte å si det på er at om vi setter inn punktet <span class="math inline">\((5\pi, 3\pi)\)</span> i <span class="math inline">\(f\)</span>, så får vi ut verdien <span class="math inline">\(g(5\pi, 3\pi)=1.\)</span></p>
 </section>
-<section id="eksempel-6" class="level4">
-<h4 class="anchored" data-anchor-id="eksempel-6">Eksempel 6</h4>
+<section id="eksempel-6-tre-variabler" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-6-tre-variabler">Eksempel 6 – tre variabler</h4>
 <p>Et siste eksempel er funksjonen <span class="math inline">\(h:\mathbb{R}^3\to \mathbb{R}\)</span> definert som <span class="math display">\[h(x,y,z)=x^2-y^2+z.\]</span> Om vi setter inn punktet <span class="math inline">\((1,2,3)\)</span>, så får vi verdien <span class="math display">\[h(1,2,3)=1^2-2^2+3=1-4+3=0.\]</span></p>
-<section id="oppgave-2" class="level5">
-<h5 class="anchored" data-anchor-id="oppgave-2">Oppgave:</h5>
+<section id="oppgave-om-funksjonsverdier" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-om-funksjonsverdier">Oppgave om funksjonsverdier</h5>
 <ul>
 <li>Hva får du om du setter inn punktet <span class="math inline">\((4,1)\)</span> i funksjonen <span class="math inline">\(f\)</span>?</li>
 <li>Hvor mange variable har funksjonene <span class="math inline">\(g\)</span> og <span class="math inline">\(h\)</span> i eksemplene over?</li>
@@ -554,14 +557,14 @@ x\\  y
 </ul></li>
 </ol>
 <section id="kurveplott" class="level3">
-<h3 class="anchored" data-anchor-id="kurveplott">Kurveplott</h3>
-<section id="kodeskisse-for-plotting" class="level4">
-<h4 class="anchored" data-anchor-id="kodeskisse-for-plotting">Kodeskisse for plotting</h4>
+<h3 class="anchored" data-anchor-id="kurveplott">Kurver i planet og i rommet</h3>
+<section id="grunnkode-for-et-kurveplott" class="level4">
+<h4 class="anchored" data-anchor-id="grunnkode-for-et-kurveplott">Grunnkode for et kurveplott</h4>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="kurveplott-i-planet" class="level4">
-<h4 class="anchored" data-anchor-id="kurveplott-i-planet">Kurveplott i planet</h4>
+<section id="en-plan-kurve" class="level4">
+<h4 class="anchored" data-anchor-id="en-plan-kurve">En plan kurve</h4>
 <p>La oss si at vi ønsker å plotte banen til kurven</p>
 <p><span class="math display">\[f(t)=\left(\frac{t + t^3}{1 + t^4}, \frac{t - t^3}{1 + t^4}\right).\]</span></p>
 <p>Legg merke til at når <span class="math inline">\(t\to \infty\)</span> kommer denne kurven til å nærme seg origo, siden</p>
@@ -572,15 +575,15 @@ x\\  y
 <p>Legg merke til at kurveplottet ikke gir oss informasjon om hvor partikelen befinner seg ved forskjellige tidspunkt. Det vil si at vi ikke vet hvor <span class="math inline">\(f(1)\)</span> bare ved å se på plottet. Likevel gir kurveplott oss en nyttig visualisering om hvordan partikelen beveger seg.</p>
 </section>
 <section id="kurveplott-i-rommet" class="level4">
-<h4 class="anchored" data-anchor-id="kurveplott-i-rommet">Kurveplott i rommet</h4>
+<h4 class="anchored" data-anchor-id="kurveplott-i-rommet">En romkurve</h4>
 <p>På en lignende måte kan vi visualisere en kurve i rommet. I koden under plotter vi kurven</p>
 <p><span class="math display">\[g(t)=\left(\left(\frac{t^2}{4 \pi^2  } + 1\right)\sin(t),\left(\frac{t^2}{4 \pi^2} + 1\right)\cos(t),\frac{t}{2\pi} \right)\]</span></p>
 <p>for verdier i intervallet <span class="math inline">\([-4\pi, 4\pi]\)</span>.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Som vi ser, kommer partikelen til å bevege seg langs en slags spiral. Legg også merke til den første linjen med kode i cellen over. Her gir vi beskjed om at vi ønsker å plotte i 3D.</p>
-<section id="oppgave-3" class="level5">
-<h5 class="anchored" data-anchor-id="oppgave-3">Oppgave:</h5>
+<section id="oppgave-om-parametriske-kurver" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-om-parametriske-kurver">Oppgave om parametriske kurver</h5>
 <p>Bruk kodefeltet under til å tegne kurven</p>
 <p><span class="math display">\[f(t)=\left(\cos(t), \sin(t)\right)\]</span></p>
 <p>for intervallet <span class="math inline">\([0,\pi]\)</span>.</p>
@@ -589,8 +592,8 @@ x\\  y
 </section>
 </section>
 </section>
-<section id="visualiseringer-for-skalare-funksjoner-av-to-variabler" class="level3">
-<h3 class="anchored" data-anchor-id="visualiseringer-for-skalare-funksjoner-av-to-variabler">Visualiseringer for skalare funksjoner av to variabler</h3>
+<section id="grafer-for-funksjoner-av-to-variabler" class="level3">
+<h3 class="anchored" data-anchor-id="grafer-for-funksjoner-av-to-variabler">Grafer for funksjoner av to variabler</h3>
 <p>Det finnes flere muligheter for visualisering av en funksjon <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span>. Den mest direkte analogien til grafen av en envariabelfunksjon er det som kalles <em>overflateplott</em>. I tillegg til dette skal vi også lære om <em>nivåkurveplott</em> og <em>varmeplott</em>.</p>
 <section id="overflateplott" class="level4">
 <h4 class="anchored" data-anchor-id="overflateplott">Overflateplott</h4>
@@ -605,7 +608,7 @@ x\\  y
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="nivåkurveplott" class="level4">
-<h4 class="anchored" data-anchor-id="nivåkurveplott">Nivåkurveplott</h4>
+<h4 class="anchored" data-anchor-id="nivåkurveplott">Nivåkurver</h4>
 <p>Et alternativ til overflateplott er et såkalt <em>nivåkurveplott</em> (eng. contour plot). En <em>nivåkurve</em> er en kurve som består av alle punkter <span class="math inline">\((x,y)\)</span> hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen</p>
 <p><span class="math display">\[g(x,y)=x^2+y^2\]</span></p>
 <p>for verdien <span class="math inline">\(1\)</span> kurven består av alle verdier <span class="math inline">\((x,y)\)</span> slik at <span class="math inline">\(g(x,y)=x^2+y^2=1\)</span>. Vi vet fra før at ligningen <span class="math inline">\(x^2+y^2=1\)</span> beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt <span class="math inline">\([-1, 2]\times [-2, 2]\)</span>.</p>
@@ -619,13 +622,13 @@ x\\  y
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="varmeplott" class="level4">
-<h4 class="anchored" data-anchor-id="varmeplott">Varmeplott</h4>
+<h4 class="anchored" data-anchor-id="varmeplott">Fargekart</h4>
 <p>Et plott som ligner på nivåkurveplottet er et såkalt <em>varmeplott</em>. Her prøver vi å plotte alle nivåkurvene samtidig ved å bruke en fargegradient. Om vi følger en bestemt farge rundt på bilde så følger vi en nivåkurve til funksjonen. La oss se hvordan vi kan lage et varmeplott for funksjonen <span class="math display">\[f(x,y)=(1 - x/2 + x^5 + y^3) \exp(-x^2 - y^2).\]</span></p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Motivasjonen til navnet <em>varmeplott</em> er som følger: Sett at vi har en stålplate som ligger horisontalt. Vi varmer opp platen på endene og lar <span class="math inline">\(f(x,y)\)</span> beskrive temperaturen til et punkt <span class="math inline">\((x,y)\)</span> på platen. Et varmeplott av funksjonen <span class="math inline">\(f\)</span> gir oss i dette tilfellet informasjon om temperaturen til de ulike områdene på stålplaten.</p>
-<section id="oppgave-4" class="level5">
-<h5 class="anchored" data-anchor-id="oppgave-4">Oppgave:</h5>
+<section id="oppgave-om-overflater-og-fargekart" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-om-overflater-og-fargekart">Oppgave om overflater og fargekart</h5>
 <p>Lag et overflateplott og et varmeplott til funksjonen</p>
 <p><span class="math display">\[g(x,y)=x^2+y^2.\]</span></p>
 <div id="qpyodide-insertion-location-10"></div>
@@ -693,6 +696,77 @@ x\\  y
 <p>Vi har også spennings- og forflytningstensor, akkurat som i mekanikk.</p>
 </section>
 </div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="grunnoppgaver" class="ctm-tab-target">
+
+</div>
+<section id="funksjoner-og-koordinater" class="level3">
+<h3 class="anchored" data-anchor-id="funksjoner-og-koordinater">Funksjoner og koordinater</h3>
+<p>Hver oppgave kjøres for seg. Bruk <code>return</code> for å gi svaret tilbake.</p>
+<p><strong>Oppgave 1–3 · Skriv funksjonen selv</strong></p>
+<section id="høyden-i-et-punkt" class="level4">
+<h4 class="anchored" data-anchor-id="høyden-i-et-punkt">1. Høyden i et punkt</h4>
+<p>Skriv <code>hoyde(x, y)</code> for flaten <span class="math inline">\(z=x^2+2y\)</span>. Returner høyden i punktet <span class="math inline">\((x,y)\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="felles-1-hoyde" data-ctm-runtime-id="ctm-block-11" data-ctm-source="3eb79b6c35bfc8aa" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Høyden i et punkt","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"felles-1-hoyde","learnerLevel":"","save":true,"showTestHints":true,"source":"3eb79b6c35bfc8aa","starter":"# Skriv koden her","storeId":"felles-1-hoyde","task":"Skriv funksjonen hoyde(x, y) for flaten z=x^2+2y. Returner høyden i punktet (x,y).","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (10)) \u003c 1e-8)(hoyde(2, 3)), \"Kvadrer x og ta med hele bidraget fra y.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (11)) \u003c 1e-8)(hoyde(-3, 1)), \"Kvadrer x og ta med hele bidraget fra y.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-4)) \u003c 1e-8)(hoyde(0, -2)), \"Kvadrer x og ta med hele bidraget fra y.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(hoyde(0.5, 0)), \"Kvadrer x og ta med hele bidraget fra y.\""});
+</script>
+</section>
+<section id="koordinatene-til-et-punkt-på-en-kurve" class="level4">
+<h4 class="anchored" data-anchor-id="koordinatene-til-et-punkt-på-en-kurve">2. Koordinatene til et punkt på en kurve</h4>
+<p>En kurve er gitt ved <span class="math inline">\(x=t\)</span> og <span class="math inline">\(y=t^2-1\)</span>. Skriv <code>punkt(t)</code> som returnerer begge koordinatene i rekkefølgen <span class="math inline">\(x,y\)</span>, som et par.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="felles-1-punkt" data-ctm-runtime-id="ctm-block-12" data-ctm-source="3ef4d9e7833e78f4" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Koordinatene til et punkt på en kurve","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"felles-1-punkt","learnerLevel":"","save":true,"showTestHints":true,"source":"3ef4d9e7833e78f4","starter":"# Skriv koden her","storeId":"felles-1-punkt","task":"En kurve er gitt ved x=t og y=t^2-1. Skriv punkt(t) som returnerer begge koordinatene i rekkefølgen x,y, som et par.","tests":"assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0, -1))))(punkt(0)), \"Den første koordinaten er parameteren selv.\"\nassert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (-2, 3))))(punkt(-2)), \"Den første koordinaten er parameteren selv.\"\nassert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (1, 0))))(punkt(1)), \"Den første koordinaten er parameteren selv.\"\nassert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0.5, -0.75))))(punkt(0.5)), \"Den første koordinaten er parameteren selv.\""});
+</script>
+</section>
+<section id="nivåkurven-gjennom-et-punkt" class="level4">
+<h4 class="anchored" data-anchor-id="nivåkurven-gjennom-et-punkt">3. Nivåkurven gjennom et punkt</h4>
+<p>Et kart viser <span class="math inline">\(f(x,y)=x^2+y^2\)</span>. Skriv <code>nivaa(x, y)</code> som returnerer nivåverdien til kurven som går gjennom punktet.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="felles-1-nivaa" data-ctm-runtime-id="ctm-block-13" data-ctm-source="d2e3241481903472" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Nivåkurven gjennom et punkt","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"felles-1-nivaa","learnerLevel":"","save":true,"showTestHints":true,"source":"d2e3241481903472","starter":"# Skriv koden her","storeId":"felles-1-nivaa","task":"Et kart viser f(x,y)=x^2+y^2. Skriv nivaa(x, y) som returnerer nivåverdien til kurven som går gjennom punktet.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (25)) \u003c 1e-8)(nivaa(3, 4)), \"Kvadrer koordinatene hver for seg før du legger sammen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(nivaa(-1, 1)), \"Kvadrer koordinatene hver for seg før du legger sammen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(nivaa(0, 0)), \"Kvadrer koordinatene hver for seg før du legger sammen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4.25)) \u003c 1e-8)(nivaa(2, -0.5)), \"Kvadrer koordinatene hver for seg før du legger sammen.\""});
+</script>
+<p><strong>Oppgave 4–5 · Prøv startkoden og endre den</strong></p>
+</section>
+<section id="flytt-kurven" class="level4">
+<h4 class="anchored" data-anchor-id="flytt-kurven">4. Flytt kurven</h4>
+<p>Kjør <code>print(bane(2))</code> for å se et punkt på kurven. Endre så funksjonen slik at hele kurven flyttes tre enheter opp. Behold x-koordinaten.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="felles-1-bane" data-ctm-runtime-id="ctm-block-14" data-ctm-source="925573177d561f44" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Flytt kurven","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"felles-1-bane","learnerLevel":"","save":true,"showTestHints":true,"source":"925573177d561f44","starter":"def bane(t):\n    return (t, t**2)","storeId":"felles-1-bane","task":"Endre funksjonen bane(t). Kjør print(bane(2)) for å se et punkt på kurven. Endre så funksjonen slik at hele kurven flyttes tre enheter opp. Behold x-koordinaten.","tests":"assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (2, 7))))(bane(2)), \"Flytt bare den andre koordinaten. Prøv også t = 0.\"\nassert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0, 3))))(bane(0)), \"Flytt bare den andre koordinaten. Prøv også t = 0.\"\nassert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (-1, 4))))(bane(-1)), \"Flytt bare den andre koordinaten. Prøv også t = 0.\""});
+</script>
+</section>
+<section id="velg-et-nytt-snitt" class="level4">
+<h4 class="anchored" data-anchor-id="velg-et-nytt-snitt">5. Velg et nytt snitt</h4>
+<p>Koden gir høyden på <span class="math inline">\(z=x^2+y^2\)</span> langs <span class="math inline">\(y=1\)</span>. Endre den til snittet langs <span class="math inline">\(y=3\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="felles-1-snitt" data-ctm-runtime-id="ctm-block-15" data-ctm-source="e50fb9ce32c7de32" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Velg et nytt snitt","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"felles-1-snitt","learnerLevel":"","save":true,"showTestHints":true,"source":"e50fb9ce32c7de32","starter":"def snitt(x):\n    y = 1\n    return x**2 + y**2","storeId":"felles-1-snitt","task":"Endre funksjonen snitt(x). Koden gir høyden på z=x^2+y^2 langs y=1. Endre den til snittet langs y=3.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(snitt(0)), \"Hold y fast på den nye verdien mens x varierer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (13)) \u003c 1e-8)(snitt(2)), \"Hold y fast på den nye verdien mens x varierer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (18)) \u003c 1e-8)(snitt(-3)), \"Hold y fast på den nye verdien mens x varierer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9.25)) \u003c 1e-8)(snitt(0.5)), \"Hold y fast på den nye verdien mens x varierer.\""});
+</script>
+</section>
+</section>
+</div>
 </div>
 </div>
 <div class="lesson-related">
@@ -700,7 +774,7 @@ x\\  y
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m1-2-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"a5e23bac6106b864"},{"component":"pyodide-interaktiv","id":"extra:m1-2-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"5885f17696a79ecb"},{"component":"pyodide-interaktiv","id":"m1-2-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"46080b2b36a03b4b"},{"component":"pyodide-interaktiv","id":"extra:m1-2-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"2a8fa1425024d71b"},{"component":"pyodide-interaktiv","id":"m1-2-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"78d36c42effdfe2e"},{"component":"pyodide-interaktiv","id":"extra:m1-2-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"8408b190661faa33"},{"component":"pyodide-interaktiv","id":"m1-2-4","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"635dc5c2ccca50ea"},{"component":"pyodide-interaktiv","id":"extra:m1-2-4","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"955059996cc714d9"},{"component":"pyodide-interaktiv","id":"m1-2-5","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"315311e07ec11139"},{"component":"pyodide-interaktiv","id":"extra:m1-2-5","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"db4926ad77e80a85"},{"component":"pyodide-interaktiv","id":"m1-2-6","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"39a7734b64e4b31e"},{"component":"pyodide-interaktiv","id":"extra:m1-2-6","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"4fe16ca7b887dca5"},{"component":"pyodide-interaktiv","id":"m1-2-7","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"f5b67dd5abc0b4cc"},{"component":"pyodide-interaktiv","id":"extra:m1-2-7","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"b7ba26d00e4096cc"},{"component":"pyodide-interaktiv","id":"m1-2-8","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"b35f3f68f5f8aa67"},{"component":"pyodide-interaktiv","id":"extra:m1-2-8","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"6dff3161ab9ff8ed"},{"component":"pyodide-interaktiv","id":"m1-2-9","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"f6490b0e1e5c7b60"},{"component":"pyodide-interaktiv","id":"extra:m1-2-9","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"df93a1ca68ece063"},{"component":"pyodide-interaktiv","id":"m1-2-10","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"e9afc19042568f9b"},{"component":"pyodide-interaktiv","id":"extra:m1-2-10","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"9c225464c696728c"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m1-2-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"8b791f8d89cbd4f5"},{"component":"pyodide-interaktiv","id":"extra:m1-2-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"003075a460770253"},{"component":"pyodide-interaktiv","id":"m1-2-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"fdbad0e50dc5c532"},{"component":"pyodide-interaktiv","id":"extra:m1-2-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"2e413c4624d30a5e"},{"component":"pyodide-interaktiv","id":"m1-2-3","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"1e0b5aea0b5b8e18"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-1-hoyde","order":11,"runtimeId":"ctm-block-11","save":true,"source":"3eb79b6c35bfc8aa"},{"component":"pyodide-interaktiv","id":"extra:m1-2-3","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"157ca4555abaa125"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-1-punkt","order":12,"runtimeId":"ctm-block-12","save":true,"source":"3ef4d9e7833e78f4"},{"component":"pyodide-interaktiv","id":"m1-2-4","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"03f2580fd62b9edc"},{"component":"pyodide-interaktiv","id":"extra:m1-2-4","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"f2c376c93cfb7902"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-1-nivaa","order":13,"runtimeId":"ctm-block-13","save":true,"source":"d2e3241481903472"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-1-bane","order":14,"runtimeId":"ctm-block-14","save":true,"source":"925573177d561f44"},{"component":"pyodide-interaktiv","id":"m1-2-5","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"315311e07ec11139"},{"component":"pyodide-interaktiv","id":"extra:m1-2-5","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"db4926ad77e80a85"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-1-snitt","order":15,"runtimeId":"ctm-block-15","save":true,"source":"e50fb9ce32c7de32"},{"component":"pyodide-interaktiv","id":"m1-2-6","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"39a7734b64e4b31e"},{"component":"pyodide-interaktiv","id":"extra:m1-2-6","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"4fe16ca7b887dca5"},{"component":"pyodide-interaktiv","id":"m1-2-7","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"449f5e6ec0231e2c"},{"component":"pyodide-interaktiv","id":"extra:m1-2-7","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"e7e310064b6a8d72"},{"component":"pyodide-interaktiv","id":"m1-2-8","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"c5438bf92d5476af"},{"component":"pyodide-interaktiv","id":"extra:m1-2-8","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"4f0beef5aa2eb60d"},{"component":"pyodide-interaktiv","id":"m1-2-9","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"f10f193594e84bfa"},{"component":"pyodide-interaktiv","id":"extra:m1-2-9","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"8fb0ec756287bfb0"},{"component":"pyodide-interaktiv","id":"m1-2-10","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"165e2c9cdca2bb2c"},{"component":"pyodide-interaktiv","id":"extra:m1-2-10","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"b5fc62d9ba17c2fe"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1241,13 +1315,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/page1.html" class="pagination-link" aria-label="IDE">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">IDE</span>
+      <a href="../pages/page1.html" class="pagination-link" aria-label="Python i nettleseren">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Python i nettleseren</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/page3.html" class="pagination-link" aria-label="Del 2 – Derivasjon i flere dimensjoner">
-        <span class="nav-page-text">Del 2 – Derivasjon i flere dimensjoner</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/page3.html" class="pagination-link" aria-label="Del 2 – Derivasjon i flere variabler">
+        <span class="nav-page-text">Del 2 – Derivasjon i flere variabler</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1256,6 +1330,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
 </body></html>

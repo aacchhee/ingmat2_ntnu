@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>01 - Innføring – Matematikk</title>
+<title>Del 1 – Løsninger av partielle differensialligninger – Matematikk 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -61,6 +61,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -163,7 +165,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# data\nx = np.linspace(-1, 1, 256)\ny = np.linspace(-1, 1, 256)\nX, Y = np.meshgrid(x, y)\nZ = np.sin(np.pi * Y)\n\nfig, ax = plt.subplots(\n    subplot_kw={\"projection\": \"3d\"},\n    figsize=(6, 4)\n)\n\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"z\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a8c3326d38ddeabe","ctm-store-id":"m6-1-1","ctm-store-save":true,"ctm-store-source":"95c32ee9441f9b30","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1\nDet enkleste eksemplet vi kan tenke på er kanskje\n\\[\n\\frac{\\partial f}{\\partial x} = 0.\n\\]\nLigningen sier at \\(f\\) ikke forandrer seg i retningen \\(x\\), dvs. \\(f (x_1, y)\\) og \\(f (x_2, y)\\) er de samme for alle verdier \\(x_1\\) og \\(x_2\\). Alle funksjoner av formen \\(f(x, y) = f(y)\\) oppfyller det kravet og er dermed løsninger. Et av mange eksempler er \\(f(x,y)=y^2\\).\nDet ser kanskje forvirrende ut med utrykk som \\(f(x, y) = f(y)\\). Hva har skjedd med \\(x\\)? Husk at \\(f\\) her er en funksjon fra \\(\\mathbb{R}^2\\rightarrow\\mathbb{R }\\). Med \\(f (y)\\) mener vi en funskjon hvor verdiene er uavhengig av \\(x\\). Siden alle slike funksjoner oppfyller ligningen, må vi ha vesentlig mer informasjon, f. eks. randbetingelser, hvis vi ønsker oss en entydig løsning.\nUnder ser vi plottet av funksjonen \\[\nf(x,y) = \\sin(y),\n\\] som er én (av mange) løsninger av ligningen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# data\nx = np.linspace(-1, 1, 256)\ny = np.linspace(-1, 1, 256)\nX, Y = np.meshgrid(x, y)\n\n# function\nZ = np.sin(np.pi * (X + Y))\n\nfig, ax = plt.subplots(\n    subplot_kw={\"projection\": \"3d\"},\n    figsize=(6, 4)\n)\n\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"f\")\n\nax.quiver([0,0,0],[0,0,0],[-1,-1,-1],[1,1,0],[-1,1,0],[0,0,2], color='black')\nax.text(1,-1,-1,\"p\")\nax.text(1,1,-1,\"q\")\nax.text(0,0,1,\"g\")\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"002b7be5e7d0e6fa","ctm-store-id":"m6-1-2","ctm-store-save":true,"ctm-store-source":"83a6c1b2798807d4","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2\nDet enkleste eksemplet med partiellderiverte i begge variable er kanskje\n\\[\n\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial y}. \n\\]\nDenne ligningen er et eksempel på en klasse med partielle differensiallikninger som kalles transportligninger. Vi sjekker ved innsetting at \\(f (x, y) = x^2 + 2 x y + y^2\\) løser denne ligningen, siden både\n\\[\n\\frac{\\partial f}{\\partial x} = 2x + 2y\n\\]\nog\n\\[\n\\frac{\\partial f}{\\partial y} = 2x + 2y.\n\\]\nVi legger merke til at vi kan skrive om ligningen som\n\\[\n\\frac{\\partial f}{\\partial x} - \\frac{\\partial f}{\\partial y} = 0\n\\]\neller med andre ord\n\\[\n\\frac{\\partial f}{\\partial \\vec{n}} = 0, \\quad \n\\vec{n} = \\frac{1}{\\sqrt{2}} \\begin{pmatrix}\n1 \\\\\n-1\n\\end{pmatrix}.\n\\]\nSå ligningen er ikke så annerledes enn Eksempel 1. Den sier at en bestemt retningsderivert alltid er null. Vi kunne egentlig byttet koordinater til et system \\(p = x-y, q = x+y\\), og da ville ligningen vært nøyaktig som i Eksempel 1. Altså den deriverte mhp. \\(p\\) ville vært null, og funksjonen ville vært en funksjon av \\(q\\) alene. Det viser seg at alle funksjoner på formen\n\\[\nf(x,y) = g(x+y)\n\\]\nløser ligningen. I koden under viser vi et eksempel på dette."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# vi lager verdiene av x og t som vi skal bruke\nx = np.arange(0, 2*np.pi, 0.01)\nt = np.arange(0, 5, 0.05)\n\n# vi lager rutenettet\nX, T = np.meshgrid(x, t)\n\n# vi regner ut funksjonen på rutenettet\nu = np.sin(X + T)\n\n# Lag figuren som skal animeres.\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# vi setter faste aksegrenser slik at grafen ikke skalerer seg selv\nax.set_xlim(0, 2*np.pi)\nax.set_ylim(-1.1, 1.1)\n\n# initialplott, for tid t = 0\nline, = ax.plot(x, u[0, :], color=\"blue\")\ntext = ax.text(1.7*np.pi, 0.95, 't = 0')\n# funksjon som oppdaterer grafen for hvert tidssteg\ndef animate(i):\n    line.set_ydata(u[i, :])\n    tidspunkt = t[i]\n    text.set_text(f't = {tidspunkt:1.2f}')\n    return line,\n\n# vi lager animasjonen\n# interval bestemmer hvor fort det vises\n# frames angir hvor mange tider t_i som inngår\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t.size,\n    interval=20,\n    blit=False    # Tegn både kurven og tidsangivelsen på nytt.\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"640451e137d4a7e3","ctm-store-id":"m6-1-3","ctm-store-save":true,"ctm-store-source":"bb96e9d994550537","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Animasjon\nI stedet for å plotte funksjoner \\(u(x,t)\\) av to variabler (hvor én er tid) som en overflateplott, er det ofte nyttigere å lage en animasjon av \\(u(x,t)\\) som en graf av en variabel \\(x\\), for forskjellige tider \\(t\\). Vi gjør det i koden under:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# data\nx = np.linspace(-1, 1, 256)\ny = np.linspace(-1, 1, 256)\nX, Y = np.meshgrid(x, y)\nZ = np.sin(np.pi * Y)\n\nfig, ax = plt.subplots(\n    subplot_kw={\"projection\": \"3d\"},\n    figsize=(6, 4)\n)\n\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"z\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"425275ee8f01d37b","ctm-store-id":"m6-1-1","ctm-store-save":true,"ctm-store-source":"33673e180ce2a929","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 – en løsning som er konstant langs x-aksen\nDet enkleste eksemplet vi kan tenke på er kanskje\n\\[\n\\frac{\\partial f}{\\partial x} = 0.\n\\]\nLigningen sier at \\(f\\) ikke forandrer seg i retningen \\(x\\), dvs. \\(f (x_1, y)\\) og \\(f (x_2, y)\\) er de samme for alle verdier \\(x_1\\) og \\(x_2\\). Alle funksjoner av formen \\(f(x, y) = f(y)\\) oppfyller det kravet og er dermed løsninger. Et av mange eksempler er \\(f(x,y)=y^2\\).\nDet ser kanskje forvirrende ut med utrykk som \\(f(x, y) = f(y)\\). Hva har skjedd med \\(x\\)? Husk at \\(f\\) her er en funksjon fra \\(\\mathbb{R}^2\\rightarrow\\mathbb{R }\\). Med \\(f (y)\\) mener vi en funskjon hvor verdiene er uavhengig av \\(x\\). Siden alle slike funksjoner oppfyller ligningen, må vi ha vesentlig mer informasjon, f. eks. randbetingelser, hvis vi ønsker oss en entydig løsning.\nUnder ser vi plottet av funksjonen \\[\nf(x,y) = \\sin(y),\n\\] som er én (av mange) løsninger av ligningen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# data\nx = np.linspace(-1, 1, 256)\ny = np.linspace(-1, 1, 256)\nX, Y = np.meshgrid(x, y)\n\n# function\nZ = np.sin(np.pi * (X + Y))\n\nfig, ax = plt.subplots(\n    subplot_kw={\"projection\": \"3d\"},\n    figsize=(6, 4)\n)\n\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"f\")\n\nax.quiver([0,0,0],[0,0,0],[-1,-1,-1],[1,1,0],[-1,1,0],[0,0,2], color='black')\nax.text(1,-1,-1,\"p\")\nax.text(1,1,-1,\"q\")\nax.text(0,0,1,\"g\")\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7c6b58d8ea755d50","ctm-store-id":"m6-1-2","ctm-store-save":true,"ctm-store-source":"c32ddde8549bdf2c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2 – like partiellderiverte\nDet enkleste eksemplet med partiellderiverte i begge variable er kanskje\n\\[\n\\frac{\\partial f}{\\partial x} = \\frac{\\partial f}{\\partial y}. \n\\]\nDenne ligningen er et eksempel på en klasse med partielle differensiallikninger som kalles transportligninger. Vi sjekker ved innsetting at \\(f (x, y) = x^2 + 2 x y + y^2\\) løser denne ligningen, siden både\n\\[\n\\frac{\\partial f}{\\partial x} = 2x + 2y\n\\]\nog\n\\[\n\\frac{\\partial f}{\\partial y} = 2x + 2y.\n\\]\nVi legger merke til at vi kan skrive om ligningen som\n\\[\n\\frac{\\partial f}{\\partial x} - \\frac{\\partial f}{\\partial y} = 0\n\\]\neller med andre ord\n\\[\n\\frac{\\partial f}{\\partial \\vec{n}} = 0, \\quad \n\\vec{n} = \\frac{1}{\\sqrt{2}} \\begin{pmatrix}\n1 \\\\\n-1\n\\end{pmatrix}.\n\\]\nSå ligningen er ikke så annerledes enn Eksempel 1. Den sier at en bestemt retningsderivert alltid er null. Vi kunne egentlig byttet koordinater til et system \\(p = x-y, q = x+y\\), og da ville ligningen vært nøyaktig som i Eksempel 1. Altså den deriverte mhp. \\(p\\) ville vært null, og funksjonen ville vært en funksjon av \\(q\\) alene. Det viser seg at alle funksjoner på formen\n\\[\nf(x,y) = g(x+y)\n\\]\nløser ligningen. I koden under viser vi et eksempel på dette."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# vi lager verdiene av x og t som vi skal bruke\nx = np.arange(0, 2*np.pi, 0.01)\nt = np.arange(0, 5, 0.05)\n\n# vi lager rutenettet\nX, T = np.meshgrid(x, t)\n\n# vi regner ut funksjonen på rutenettet\nu = np.sin(X + T)\n\n# Lag figuren som skal animeres.\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# vi setter faste aksegrenser slik at grafen ikke skalerer seg selv\nax.set_xlim(0, 2*np.pi)\nax.set_ylim(-1.1, 1.1)\n\n# initialplott, for tid t = 0\nline, = ax.plot(x, u[0, :], color=\"blue\")\ntext = ax.text(1.7*np.pi, 0.95, 't = 0')\n# funksjon som oppdaterer grafen for hvert tidssteg\ndef animate(i):\n    line.set_ydata(u[i, :])\n    tidspunkt = t[i]\n    text.set_text(f't = {tidspunkt:1.2f}')\n    return line,\n\n# vi lager animasjonen\n# interval bestemmer hvor fort det vises\n# frames angir hvor mange tider t_i som inngår\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=t.size,\n    interval=20,\n    blit=False    # Tegn både kurven og tidsangivelsen på nytt.\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"968ee0f71bdd33c5","ctm-store-id":"m6-1-3","ctm-store-save":true,"ctm-store-source":"2ebfe53e9c461717","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Animasjon av en profil i bevegelse\nI stedet for å plotte funksjoner \\(u(x,t)\\) av to variabler (hvor én er tid) som en overflateplott, er det ofte nyttigere å lage en animasjon av \\(u(x,t)\\) som en graf av en variabel \\(x\\), for forskjellige tider \\(t\\). Vi gjør det i koden under:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m6-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m6-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -239,7 +241,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page6.html">01 - Innføring</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page6.html">Del 1 – Løsninger av partielle differensialligninger</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -254,7 +256,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Matematikk</a> 
+      <a href="../">Matematikk 2</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -273,7 +275,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IDE</span></a>
+ <span class="menu-text">Python i nettleseren</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,13 +296,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+ <span class="menu-text">Del 2 – Derivasjon i flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+ <span class="menu-text">Del 3 – Kritiske punkter og optimering</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -314,7 +316,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">PDE</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -323,49 +325,49 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page6.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">01 - Innføring</span></a>
+ <span class="menu-text">Del 1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">02 - Numeriske metoder</span></a>
+ <span class="menu-text">Del 2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">03 - Innføring transportligninger</span></a>
+ <span class="menu-text">Del 3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">06 - Bevaringslover</span></a>
+ <span class="menu-text">Del 4 – Bevaringslover og bølger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 - Poissonligning</span></a>
+ <span class="menu-text">Del 5 – Poissonligningen i én dimensjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">09 - Varmeligning</span></a>
+ <span class="menu-text">Del 6 – Varmeledning i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Poissonligning, 2D</span></a>
+ <span class="menu-text">Del 7 – Poissonligningen i to dimensjoner</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+ <span class="menu-text">Del 8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -381,6 +383,7 @@ window.Quarto = {
 <script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
 <script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":false,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -392,9 +395,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page6.html">01 - Innføring</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page6.html">Del 1 – Løsninger av partielle differensialligninger</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">01 - Innføring</h1>
+<h1 class="title">Del 1 – Løsninger av partielle differensialligninger</h1>
 </div>
 
 
@@ -416,14 +419,14 @@ window.Quarto = {
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Eksempler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Transport og animasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Linearitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Ligningstyper</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Funksjoner som løser ligninger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Transport av en profil</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Linearitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Modeller fra fysikken</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">1.5 Grunnoppgaver</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="pde-1-1" class="ctm-tab-target">
 
 </div>
-<section id="innføring" class="level3">
-<h3 class="anchored" data-anchor-id="innføring">Innføring</h3>
+<section id="partielle-differensialligninger" class="level3">
+<h3 class="anchored" data-anchor-id="partielle-differensialligninger">Partielle differensialligninger</h3>
 <p><em>Alle lykkelige familier ligner hverandre, hver ulykkelige familie er ulykkelige på sin egen måte</em> (sitat: Leo Tolstoj).</p>
 <p>Den tidligere NTNU-affilierte læreren Ariah Iserles likte å sitere Tolstoj i forbindelse med differensialligninger. Alle ordinære differensialligninger er faktiske like; det finnes alltid et lokalt koordinatbytte som sender en vilkårlig ligning til en annen (lokal på grunn av mulige “eksplosjoner”, hvor løsningen går mot uendelig).</p>
 <p>Det er ikke en nyttig observasjon når det gjelder løsning av ligninger, siden det er vanskeligere å finne et slikt koordinatbytte enn det er å løse ligningen. Men det forklarer hvorfor det finnes flere “En størrelse passer alle”-metoder, slik som Eulers metode, for å løse dem, <em>og lignende teoremer som forsikrer oss at det finnes en entydig løsning som gir mening</em>.</p>
@@ -431,8 +434,8 @@ window.Quarto = {
 <p>Teori og praksis på partielle differensialligninger er drevet frem av forskjellige eksempler og det vi vet om dem. <em>Det finnes riktignok en del teorier som gjelder generelt, og spesielt på lineære ligninger, men de er ofte veldig krevende og av mindre interesse for oss.</em></p>
 <p>Vi kommer altså til å se at numeriske metoder må være tilpasset den spesifikke ligningen som løses, i motsetning til Eulers metode som fungerer på alle ordinære differensialligninger.</p>
 </section>
-<section id="eksempel-1" class="level3">
-<h3 class="anchored" data-anchor-id="eksempel-1">Eksempel 1</h3>
+<section id="eksempel-1-en-løsning-som-er-konstant-langs-x-aksen" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-en-løsning-som-er-konstant-langs-x-aksen">Eksempel 1 – en løsning som er konstant langs x-aksen</h3>
 <p>Det enkleste eksemplet vi kan tenke på er kanskje</p>
 <p><span class="math display">\[
 \frac{\partial f}{\partial x} = 0.
@@ -445,8 +448,8 @@ f(x,y) = \sin(y),
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-<section id="eksempel-2" class="level3">
-<h3 class="anchored" data-anchor-id="eksempel-2">Eksempel 2</h3>
+<section id="eksempel-2-like-partiellderiverte" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-like-partiellderiverte">Eksempel 2 – like partiellderiverte</h3>
 <p>Det enkleste eksemplet med partiellderiverte i begge variable er kanskje</p>
 <p><span class="math display">\[
 \frac{\partial f}{\partial x} = \frac{\partial f}{\partial y}.
@@ -484,8 +487,8 @@ f(x,y) = g(x+y)
 <div id="pde-1-2" class="ctm-tab-target">
 
 </div>
-<section id="transport" class="level3">
-<h3 class="anchored" data-anchor-id="transport">Transport</h3>
+<section id="en-profil-som-flytter-seg" class="level3">
+<h3 class="anchored" data-anchor-id="en-profil-som-flytter-seg">En profil som flytter seg</h3>
 <p>Hvorfor kaller vi ligningen i Eksempel 2 for en <em>transport-</em>ligning?</p>
 <p>La oss nå anta en av variablene måler tid, vi omdøper <span class="math inline">\(y\)</span> til <span class="math inline">\(t\)</span>, og skriver ligningen som</p>
 <p><span class="math display">\[
@@ -494,12 +497,12 @@ f(x,y) = g(x+y)
 <p>Løsningen med hensyn på tiden <span class="math inline">\(t\)</span> er altså <span class="math inline">\(u(x,t) = g(x+ct)\)</span></p>
 <p>Tolkningen er da at initialsignalet (initial, fordi den er gitt for <span class="math inline">\(t = 0\)</span>) <span class="math inline">\(g(x)\)</span> flytter seg langs <span class="math inline">\(x\)</span>-aksen med konstant fart <span class="math inline">\(c\)</span>.</p>
 </section>
-<section id="oppgave" class="level3">
-<h3 class="anchored" data-anchor-id="oppgave">Oppgave</h3>
+<section id="oppgave-om-bevegelsesretning" class="level3">
+<h3 class="anchored" data-anchor-id="oppgave-om-bevegelsesretning">Oppgave om bevegelsesretning</h3>
 <p>Prøv å forstå hvorfor, med bakgrunn i det du kan om grafer av funksjoner av en variabel.</p>
 </section>
-<section id="animasjon" class="level3">
-<h3 class="anchored" data-anchor-id="animasjon">Animasjon</h3>
+<section id="animasjon-av-en-profil-i-bevegelse" class="level3">
+<h3 class="anchored" data-anchor-id="animasjon-av-en-profil-i-bevegelse">Animasjon av en profil i bevegelse</h3>
 <p>I stedet for å plotte funksjoner <span class="math inline">\(u(x,t)\)</span> av to variabler (hvor én er tid) som en overflateplott, er det ofte nyttigere å lage en animasjon av <span class="math inline">\(u(x,t)\)</span> som en graf av en variabel <span class="math inline">\(x\)</span>, for forskjellige tider <span class="math inline">\(t\)</span>. Vi gjør det i koden under:</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
@@ -528,8 +531,8 @@ f(x,y)u + g(x,y)u_x + h(x,y)u_{yy} = 0
 \]</span></p>
 <p>derimot er <strong>andreordens</strong>, siden vi har en andrederivert <span class="math inline">\(u_{yy}\)</span> med.</p>
 </section>
-<section id="hvorfor-bryr-vi-oss-om-linearitet" class="level3">
-<h3 class="anchored" data-anchor-id="hvorfor-bryr-vi-oss-om-linearitet">Hvorfor bryr vi oss om linearitet?</h3>
+<section id="betydningen-av-linearitet" class="level3">
+<h3 class="anchored" data-anchor-id="betydningen-av-linearitet">Betydningen av linearitet</h3>
 <p>[ikke pensum]</p>
 <p>Generelt så er det lettere å løse lineære ligninger. De fleste ligningene vi skal se på i dette kurset er enten lineære, eller blant de lettere ikke-lineære ligningene.</p>
 </section>
@@ -538,52 +541,52 @@ f(x,y)u + g(x,y)u_x + h(x,y)u_{yy} = 0
 <div id="pde-1-4" class="ctm-tab-target">
 
 </div>
-<section id="eksempler" class="level3">
-<h3 class="anchored" data-anchor-id="eksempler">Eksempler</h3>
+<section id="eksempler-på-partielle-differensialligninger" class="level3">
+<h3 class="anchored" data-anchor-id="eksempler-på-partielle-differensialligninger">Eksempler på partielle differensialligninger</h3>
 <p>Noen ligninger:</p>
-<section id="a-transportligningen" class="level4">
-<h4 class="anchored" data-anchor-id="a-transportligningen">a) Transportligningen</h4>
+<section id="transportligningen" class="level4">
+<h4 class="anchored" data-anchor-id="transportligningen">Transportligningen</h4>
 <p><span class="math display">\[
 u_t + c(x,t)u_x = f(x,t)
 \]</span></p>
 <p>er lineær og førsteordens. Funksjonene <span class="math inline">\(a(x,t)\)</span> og <span class="math inline">\(f(x,t)\)</span> er ikke et problem for linearitet, da de ikke er avhengige av <span class="math inline">\(u\)</span>.</p>
 </section>
-<section id="b-schrødingers-ligning" class="level4">
-<h4 class="anchored" data-anchor-id="b-schrødingers-ligning">b) Schrødingers ligning</h4>
+<section id="schrödingers-ligning" class="level4">
+<h4 class="anchored" data-anchor-id="schrödingers-ligning">Schrödingers ligning</h4>
 <p><span class="math display">\[
 i\hbar u_t = -\frac{\hbar^2}{2m}  u_{xx} + V(x) u = 0
 \]</span> er lineær og andreordens. (Symbolet <span class="math inline">\(\hbar\)</span> er en reell konstant og <span class="math inline">\(i\)</span> er den imaginære enheten. Lingingen er altså kompleks-verdig.)</p>
 </section>
-<section id="c-klein-gordons-ligning" class="level4">
-<h4 class="anchored" data-anchor-id="c-klein-gordons-ligning">c) Klein-Gordons ligning</h4>
+<section id="kleingordon-ligningen" class="level4">
+<h4 class="anchored" data-anchor-id="kleingordon-ligningen">Klein–Gordon-ligningen</h4>
 <p><span class="math display">\[
 u_{tt} - u_{xx} + u = 0
 \]</span></p>
 <p>er lineær og andreordens.</p>
 </section>
-<section id="d-sine-gordons-ligning" class="level4">
-<h4 class="anchored" data-anchor-id="d-sine-gordons-ligning">d) Sine-Gordons ligning</h4>
+<section id="sinegordon-ligningen" class="level4">
+<h4 class="anchored" data-anchor-id="sinegordon-ligningen">Sine–Gordon-ligningen</h4>
 <p><span class="math display">\[
 u_{tt} - u_{xx} + \sin u = 0
 \]</span></p>
 <p>er andreordens, men ikke-lineær, siden <span class="math inline">\(\sin u\)</span> er en ikke-lineær funksjon av <span class="math inline">\(u\)</span>.</p>
 </section>
-<section id="e-biharmonisk-ligning" class="level4">
-<h4 class="anchored" data-anchor-id="e-biharmonisk-ligning">e) Biharmonisk ligning</h4>
+<section id="den-biharmoniske-ligningen" class="level4">
+<h4 class="anchored" data-anchor-id="den-biharmoniske-ligningen">Den biharmoniske ligningen</h4>
 <p><span class="math display">\[
 u_{xxxx} + u_{xxyy} + u_{yyyy} = 0
 \]</span></p>
 <p>er lineær og fjerdeordens.</p>
 </section>
-<section id="f-kortewegde-vries-kdv-ligning" class="level4">
-<h4 class="anchored" data-anchor-id="f-kortewegde-vries-kdv-ligning">f) Korteweg–De Vries (KdV) ligning</h4>
+<section id="kortewegde-vries-ligningen" class="level4">
+<h4 class="anchored" data-anchor-id="kortewegde-vries-ligningen">Korteweg–de Vries-ligningen</h4>
 <p><span class="math display">\[
 u_t + uu_x + u_{xxx} = 0
 \]</span></p>
 <p>er ikke-lineær pga. leddet <span class="math inline">\(uu_x\)</span> (som er kvadratisk) og tredjeordens pga. leddet <span class="math inline">\(u_{xxx}\)</span>.</p>
 </section>
-<section id="g-eikonalligningen" class="level4">
-<h4 class="anchored" data-anchor-id="g-eikonalligningen">g) Eikonalligningen</h4>
+<section id="eikonalligningen" class="level4">
+<h4 class="anchored" data-anchor-id="eikonalligningen">Eikonalligningen</h4>
 <p><span class="math display">\[
 ||\nabla u|| = 1
 \]</span></p>
@@ -594,6 +597,77 @@ u_x^2 + u_y^2 = 1,
 </section>
 </section>
 </div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="grunnoppgaver" class="ctm-tab-target">
+
+</div>
+<section id="løsninger-og-transport" class="level3">
+<h3 class="anchored" data-anchor-id="løsninger-og-transport">Løsninger og transport</h3>
+<p>Hver oppgave kjøres for seg. Bruk <code>return</code> for å gi svaret tilbake.</p>
+<p><strong>Oppgave 1–3 · Skriv funksjonen selv</strong></p>
+<section id="uavhengig-av-x" class="level4">
+<h4 class="anchored" data-anchor-id="uavhengig-av-x">1. Uavhengig av x</h4>
+<p>Skriv <code>flate(x, y)</code> for løsningen <span class="math inline">\(f(x,y)=y^2\)</span> av <span class="math inline">\(f_x=0\)</span>. To punkt med samme y skal gi samme verdi.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-1-flate" data-ctm-runtime-id="ctm-block-4" data-ctm-source="158e521d2b9be4e1" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Uavhengig av x","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-1-flate","learnerLevel":"","save":true,"showTestHints":true,"source":"158e521d2b9be4e1","starter":"# Skriv koden her","storeId":"pde-1-flate","task":"Skriv flate(x, y) for løsningen f(x,y)=y^2 av f_x=0. To punkt med samme y skal gi samme verdi.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(flate(0, 3)), \"Hvilken koordinat kan du endre uten at høyden endrer seg?\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(flate(4, 3)), \"Hvilken koordinat kan du endre uten at høyden endrer seg?\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(flate(-2, -1)), \"Hvilken koordinat kan du endre uten at høyden endrer seg?\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(flate(1, 0)), \"Hvilken koordinat kan du endre uten at høyden endrer seg?\""});
+</script>
+</section>
+<section id="like-partiellderiverte" class="level4">
+<h4 class="anchored" data-anchor-id="like-partiellderiverte">2. Like partiellderiverte</h4>
+<p>Skriv <code>sumflate(x, y)</code> som returnerer <span class="math inline">\((x+y)^2\)</span>. Denne flaten oppfyller <span class="math inline">\(f_x=f_y\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-1-sumflate" data-ctm-runtime-id="ctm-block-5" data-ctm-source="af2f6da707db981d" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Like partiellderiverte","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-1-sumflate","learnerLevel":"","save":true,"showTestHints":true,"source":"af2f6da707db981d","starter":"# Skriv koden her","storeId":"pde-1-sumflate","task":"Skriv sumflate(x, y) som returnerer (x+y)^2. Denne flaten oppfyller f_x=f_y.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(sumflate(1, 2)), \"Legg sammen før du kvadrerer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(sumflate(-2, 2)), \"Legg sammen før du kvadrerer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(sumflate(-3, 1)), \"Legg sammen før du kvadrerer.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(sumflate(0, 0.5)), \"Legg sammen før du kvadrerer.\""});
+</script>
+</section>
+<section id="hvor-startet-signalet" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-startet-signalet">3. Hvor startet signalet?</h4>
+<p>For <span class="math inline">\(u_t=c u_x\)</span> er løsningen <span class="math inline">\(u(x,t)=g(x+ct)\)</span>. Skriv <code>startpunkt(x, t, c)</code> som returnerer argumentet til <span class="math inline">\(g\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-1-startpunkt" data-ctm-runtime-id="ctm-block-6" data-ctm-source="705162772fea637b" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hvor startet signalet?","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-1-startpunkt","learnerLevel":"","save":true,"showTestHints":true,"source":"705162772fea637b","starter":"# Skriv koden her","storeId":"pde-1-startpunkt","task":"For u_t=c u_x er løsningen u(x,t)=g(x+ct). Skriv startpunkt(x, t, c) som returnerer argumentet til g.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(startpunkt(3, 0, 2)), \"I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (7)) \u003c 1e-8)(startpunkt(1, 2, 3)), \"I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-2)) \u003c 1e-8)(startpunkt(-1, 0.5, -2)), \"I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(startpunkt(4, 2, 0)), \"I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet.\""});
+</script>
+<p><strong>Oppgave 4–5 · Prøv startkoden og endre den</strong></p>
+</section>
+<section id="bytt-startprofil" class="level4">
+<h4 class="anchored" data-anchor-id="bytt-startprofil">4. Bytt startprofil</h4>
+<p>Koden transporterer startprofilen <span class="math inline">\(g(s)=s\)</span>. Bytt til <span class="math inline">\(g(s)=s^2\)</span> uten å endre transporten.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-1-signal" data-ctm-runtime-id="ctm-block-7" data-ctm-source="dc68ebcad577ba1e" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Bytt startprofil","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-1-signal","learnerLevel":"","save":true,"showTestHints":true,"source":"dc68ebcad577ba1e","starter":"def signal(x, t):\n    s = x + t\n    return s","storeId":"pde-1-signal","task":"Endre funksjonen signal(x, t). Koden transporterer startprofilen g(s)=s. Bytt til g(s)=s^2 uten å endre transporten.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(signal(-2, 0)), \"Bruk den nye profilen på hele det forskjøvne argumentet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(signal(1, 2)), \"Bruk den nye profilen på hele det forskjøvne argumentet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(signal(-1, 1)), \"Bruk den nye profilen på hele det forskjøvne argumentet.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(signal(0, 0.5)), \"Bruk den nye profilen på hele det forskjøvne argumentet.\""});
+</script>
+</section>
+<section id="gjør-operatoren-lineær" class="level4">
+<h4 class="anchored" data-anchor-id="gjør-operatoren-lineær">5. Gjør operatoren lineær</h4>
+<p>Koden beregner <span class="math inline">\(u_x^2+u_y\)</span>. Bytt ut kvadratet slik at den beregner den lineære kombinasjonen <span class="math inline">\(2u_x+u_y\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-1-operator" data-ctm-runtime-id="ctm-block-8" data-ctm-source="ba521c9d0c631e95" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Gjør operatoren lineær","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-1-operator","learnerLevel":"","save":true,"showTestHints":true,"source":"ba521c9d0c631e95","starter":"def operator(ux, uy):\n    return ux**2 + uy","storeId":"pde-1-operator","task":"Endre funksjonen operator(ux, uy). Koden beregner u_x^2+u_y. Bytt ut kvadratet slik at den beregner den lineære kombinasjonen 2u_x+u_y.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(operator(3, 2)), \"En faktor på to og en eksponent på to har ulik virkning.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(operator(-1, 1)), \"En faktor på to og en eksponent på to har ulik virkning.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(operator(0, 4)), \"En faktor på to og en eksponent på to har ulik virkning.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(operator(1, -2)), \"En faktor på to og en eksponent på to har ulik virkning.\""});
+</script>
+</section>
+</section>
+</div>
 </div>
 </div>
 <div class="lesson-related">
@@ -601,7 +675,7 @@ u_x^2 + u_y^2 = 1,
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m6-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"95c32ee9441f9b30"},{"component":"pyodide-interaktiv","id":"extra:m6-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"a8c3326d38ddeabe"},{"component":"pyodide-interaktiv","id":"m6-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"83a6c1b2798807d4"},{"component":"pyodide-interaktiv","id":"extra:m6-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"002b7be5e7d0e6fa"},{"component":"pyodide-interaktiv","id":"m6-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"bb96e9d994550537"},{"component":"pyodide-interaktiv","id":"extra:m6-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"640451e137d4a7e3"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-1-flate","order":4,"runtimeId":"ctm-block-4","save":true,"source":"158e521d2b9be4e1"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-1-sumflate","order":5,"runtimeId":"ctm-block-5","save":true,"source":"af2f6da707db981d"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-1-startpunkt","order":6,"runtimeId":"ctm-block-6","save":true,"source":"705162772fea637b"},{"component":"pyodide-interaktiv","id":"m6-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"33673e180ce2a929"},{"component":"pyodide-interaktiv","id":"extra:m6-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"425275ee8f01d37b"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-1-signal","order":7,"runtimeId":"ctm-block-7","save":true,"source":"dc68ebcad577ba1e"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-1-operator","order":8,"runtimeId":"ctm-block-8","save":true,"source":"ba521c9d0c631e95"},{"component":"pyodide-interaktiv","id":"m6-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"c32ddde8549bdf2c"},{"component":"pyodide-interaktiv","id":"extra:m6-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"7c6b58d8ea755d50"},{"component":"pyodide-interaktiv","id":"m6-1-3","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"2ebfe53e9c461717"},{"component":"pyodide-interaktiv","id":"extra:m6-1-3","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"968ee0f71bdd33c5"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1147,8 +1221,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/page7.html" class="pagination-link" aria-label="02 - Numeriske metoder">
-        <span class="nav-page-text">02 - Numeriske metoder</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/page7.html" class="pagination-link" aria-label="Del 2 – Rutenett og numerisk derivasjon">
+        <span class="nav-page-text">Del 2 – Rutenett og numerisk derivasjon</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1157,6 +1231,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
 </body></html>

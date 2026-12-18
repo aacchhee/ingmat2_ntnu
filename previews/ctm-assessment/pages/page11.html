@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>09 - Varmeligning – Matematikk</title>
+<title>Del 6 – Varmeledning i en stav – Matematikk 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -61,6 +61,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -163,7 +165,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport numpy.linalg as la\n\n# Nytt kapittel: stasjonært problem av typen\n#   -c^2 u''(x) = f(x),    x ∈ (0,1)\n#   u(0) = a,   u(1) = b\n# Dette kan sees som:\n#  - Poisson-ligning (1D)\n#  - stasjonær bølgeligning\n\n# Antall indre punkter\nm = 20\n\n# Romgitter (inkluderer randpunktene)\nx = np.linspace(0, 1, m + 2)\nh = x[1] - x[0]\n\n# Parameter i ligningen (bølge-/materialparameter)\nc = 1.0\n\n# Randbetingelser\na = 0.0   # u(0)\nb = 0.0   # u(1)\n\n# Diskret operator\n# L ≈ -d^2/dx^2  (Laplace-operator i 1D)\n# A = c^2 L\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nA = (c**2) * L\n\n# Høyreside f(x)\n# I dette start-eksempelet tar vi f(x) = 0\nF = np.zeros(m)\n\n# Bidrag fra randbetingelser\nF[0]  -= (c**2) * a / h**2\nF[-1] -= (c**2) * b / h**2\n\n# (Foreløpig) har vi satt opp ligningssystemet:\n#   A U = F\n# Selve løsningen av systemet kommer i neste kodeblokk.\n\n# Visualisering av romgitteret\nplt.figure(figsize=(6, 2.5))\nplt.plot(x, np.zeros_like(x), \"o\", markersize=6)\nplt.plot(x[1:-1], np.zeros(m), \"o\", label=\"indre punkter\")\nplt.plot([x[0], x[-1]], [0, 0], \"s\", label=\"randpunkter\")\n\nplt.title(\"Romgitter på [0,1]\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"48c4e3c13d99cb96","ctm-store-id":"m11-1-1","ctm-store-save":true,"ctm-store-source":"2ee6ad968dce955e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"a) Koden gjenbrukes fra 8: dirichletbetingelser\nNår vi skal løse varmeligningen numerisk, er det første steget altså å lage matrisen \\(L\\) og vektoren \\(\\vec{F}\\) fra løsningen av poissonligningen. Vi gjenbruker koden fra kapittel 08. Vi ser først på dirichletbetingelser\n\\[\nu(0,t)=a, \\quad u(1,t)=b.\n\\]\nVektoren \\(\\vec{F}\\) er slik at \\(F_i = f(x_i)\\), men vi må legge til\n\\[\nF_1 = f(x_0) - \\frac{c^2 a}{h^2}, \\quad F_{m+1} = f(x_{m+1}) - \\frac{c^2 b}{h^2}\n\\]\npå grunn av randbetingelsene, akkurat som for poissonligningen. Vi får en ekstra \\(c^2\\) som kommer fra leddet \\(c^2 u_{xx}\\).\nVi viser hvordan matrisene settes opp."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Semi-diskret PDE -> ODE-system\n# Vi tar et 1D-problem på (0,1) med Dirichlet-randbetingelser,\n# og diskretiserer i rom. Da får vi et ODE-system i tid:\n#   u'(t) = A u(t) - F\n# Dette ligner på varme-/diffusjonsligningen etter romdiskretisering.\n# Her bruker vi forlengs Euler i tid (enkelt, men kan kreve små tidssteg).\n\n# Romdiskretisering (samme som over)\nm = 20\nx = np.linspace(0, 1, m + 2)\nh = x[1] - x[0]\n\nc = 1.0  # parameter i operatoren\n\n# L ≈ -d^2/dx^2 på indre punkter\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nA = (c**2) * L\n\n# Randbetingelser u(0)=a, u(1)=b\na = 0.0\nb = 0.0\n\n# Høyreside (her: f(x)=0, men randbetingelser kan gi bidrag i F)\nF = np.zeros(m)\nF[0]  -= (c**2) * a / h**2\nF[-1] -= (c**2) * b / h**2\n\n# Forlengs Euler: x_{n+1} = x_n + dt * g(x_n, t_n)\ndef euler(g, x0, t0, t1, N):\n    \"\"\"\n    Løser ODE-systemet x' = g(x,t) med forlengs Euler.\n\n    Parametre:\n      g  : høyreside g(x,t)\n      x0 : initialtilstand (vektor)\n      t0 : starttid\n      t1 : sluttid\n      N  : antall tidspunkter\n\n    Returnerer:\n      x : array med løsning (N x dim)\n      t : tidsgitter (N)\n    \"\"\"\n    t = np.linspace(t0, t1, N)\n    dt = t[1] - t[0]\n\n    xsol = np.zeros((N, x0.size))\n    xsol[0, :] = x0\n\n    for n in range(N - 1):\n        xsol[n + 1, :] = xsol[n, :] + dt * g(xsol[n, :], t[n])\n\n    return xsol, t\n\n# Høyresiden til ODE-systemet: u'(t) = A u(t) - F\ndef g(u, t):\n    return A @ u - F\n\n# Initialbetingelse (på indre punkter)\n# Merk: vi bruker x[1:-1] fordi randpunktene er gitt av Dirichlet-betingelser.\nu0 = np.sin(np.pi * x[1:-1])\n\n# Mange tidssteg fordi forlengs Euler kan være ustabil hvis dt er for stort\nu, t = euler(g, u0, 0.0, 1.0, 1000)\n\nprint(\"dt =\", t[1] - t[0])\nprint(\"Maksverdi ved start:\", np.max(u[0, :]))\nprint(\"Maksverdi ved slutt:\", np.max(u[-1, :]))\n\n# Plot: løsning ved ulike tider (ulike tidssteg)\nplt.figure(figsize=(6, 4))\nplt.plot(x[1:-1], u[50, :],  label=\"t = t[50]\")\nplt.plot(x[1:-1], u[100, :], label=\"t = t[100]\")\nplt.plot(x[1:-1], u[200, :], label=\"t = t[200]\")\n\nplt.xlabel(\"x\")\nplt.ylabel(\"u(x,t)\")\nplt.title(\"Utvikling i tid med forlengs Euler (semi-diskret system)\")\nplt.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d5c6f8f535da4d56","ctm-store-id":"m11-1-2","ctm-store-save":true,"ctm-store-source":"9f31a44f2fe54c93","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"a) Eksempel 1: Dirichlet randbetingelser\nVi løser varmeligningen\n\\[\nu_t = u_{xx}, \\quad 0<x<1, \\quad u(0,t)=0, \\; u(1,t)=0, \\quad u(x,0)=\\sin(\\pi x)\n\\]\nmed koden under."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Animasjon av løsningen u(x,t)\n# Forutsetter at du allerede har kjørt koden som lager:\n#   - x (med randpunkter)\n#   - t (tidsgitter)\n#   - u (løsningen i indre punkter), med form (t.size, m)\n# Merk:\n#  - u er definert kun på indre punkter, derfor bruker vi x[1:-1] på x-aksen.\n\n# Vi animerer bare første del av simuleringen, siden løsningen ofte nærmer seg 0 raskt\nn_frames = t.size // 5\n\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# Faste aksegrenser (gir roligere animasjon)\nax.set_xlim(x[1], x[-2])\nax.set_ylim(0.0, np.max(u))   # siden initialtilstanden er sin(pi x) >= 0 på (0,1)\n\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Tidsutvikling (forlengs Euler)\")\n\n# Blå kurve: initialplott\nline, = ax.plot(x[1:-1], u[0, :], color=\"blue\", label=\"u(x,t)\")\nax.legend()\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    return line,\n\n# Animasjon (samme parametre/stil som i forrige kapittel)\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=n_frames,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6f8df88479c367fa","ctm-store-id":"m11-1-3","ctm-store-save":true,"ctm-store-source":"70f5328acdef9dc4","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"9.4 Animasjon"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport numpy.linalg as la\n\n# Nytt kapittel: stasjonært problem av typen\n#   -c^2 u''(x) = f(x),    x ∈ (0,1)\n#   u(0) = a,   u(1) = b\n# Dette kan sees som:\n#  - Poisson-ligning (1D)\n#  - stasjonær bølgeligning\n\n# Antall indre punkter\nm = 20\n\n# Romgitter (inkluderer randpunktene)\nx = np.linspace(0, 1, m + 2)\nh = x[1] - x[0]\n\n# Parameter i ligningen (bølge-/materialparameter)\nc = 1.0\n\n# Randbetingelser\na = 0.0   # u(0)\nb = 0.0   # u(1)\n\n# Diskret operator\n# L ≈ -d^2/dx^2  (Laplace-operator i 1D)\n# A = c^2 L\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nA = (c**2) * L\n\n# Høyreside f(x)\n# I dette start-eksempelet tar vi f(x) = 0\nF = np.zeros(m)\n\n# Bidrag fra randbetingelser\nF[0]  -= (c**2) * a / h**2\nF[-1] -= (c**2) * b / h**2\n\n# (Foreløpig) har vi satt opp ligningssystemet:\n#   A U = F\n# Selve løsningen av systemet kommer i neste kodeblokk.\n\n# Visualisering av romgitteret\nplt.figure(figsize=(6, 2.5))\nplt.plot(x, np.zeros_like(x), \"o\", markersize=6)\nplt.plot(x[1:-1], np.zeros(m), \"o\", label=\"indre punkter\")\nplt.plot([x[0], x[-1]], [0, 0], \"s\", label=\"randpunkter\")\n\nplt.title(\"Romgitter på [0,1]\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6a780c27701ceb41","ctm-store-id":"m11-1-1","ctm-store-save":true,"ctm-store-source":"69d74fee3b654261","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Matrisen ved faste randtemperaturer\nNår vi skal løse varmeligningen numerisk, er det første steget altså å lage matrisen \\(L\\) og vektoren \\(\\vec{F}\\) fra løsningen av poissonligningen. Vi gjenbruker koden fra kapittel 5. Vi ser først på dirichletbetingelser\n\\[\nu(0,t)=a, \\quad u(1,t)=b.\n\\]\nVektoren \\(\\vec{F}\\) er slik at \\(F_i = f(x_i)\\), men vi må legge til\n\\[\nF_1 = f(x_0) - \\frac{c^2 a}{h^2}, \\quad F_{m+1} = f(x_{m+1}) - \\frac{c^2 b}{h^2}\n\\]\npå grunn av randbetingelsene, akkurat som for poissonligningen. Vi får en ekstra \\(c^2\\) som kommer fra leddet \\(c^2 u_{xx}\\).\nVi viser hvordan matrisene settes opp."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Semi-diskret PDE -> ODE-system\n# Vi tar et 1D-problem på (0,1) med Dirichlet-randbetingelser,\n# og diskretiserer i rom. Da får vi et ODE-system i tid:\n#   u'(t) = A u(t) - F\n# Dette ligner på varme-/diffusjonsligningen etter romdiskretisering.\n# Her bruker vi forlengs Euler i tid (enkelt, men kan kreve små tidssteg).\n\n# Romdiskretisering (samme som over)\nm = 20\nx = np.linspace(0, 1, m + 2)\nh = x[1] - x[0]\n\nc = 1.0  # parameter i operatoren\n\n# L ≈ -d^2/dx^2 på indre punkter\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nA = (c**2) * L\n\n# Randbetingelser u(0)=a, u(1)=b\na = 0.0\nb = 0.0\n\n# Høyreside (her: f(x)=0, men randbetingelser kan gi bidrag i F)\nF = np.zeros(m)\nF[0]  -= (c**2) * a / h**2\nF[-1] -= (c**2) * b / h**2\n\n# Forlengs Euler: x_{n+1} = x_n + dt * g(x_n, t_n)\ndef euler(g, x0, t0, t1, N):\n    \"\"\"\n    Løser ODE-systemet x' = g(x,t) med forlengs Euler.\n\n    Parametre:\n      g  : høyreside g(x,t)\n      x0 : initialtilstand (vektor)\n      t0 : starttid\n      t1 : sluttid\n      N  : antall tidspunkter\n\n    Returnerer:\n      x : array med løsning (N x dim)\n      t : tidsgitter (N)\n    \"\"\"\n    t = np.linspace(t0, t1, N)\n    dt = t[1] - t[0]\n\n    xsol = np.zeros((N, x0.size))\n    xsol[0, :] = x0\n\n    for n in range(N - 1):\n        xsol[n + 1, :] = xsol[n, :] + dt * g(xsol[n, :], t[n])\n\n    return xsol, t\n\n# Høyresiden til ODE-systemet: u'(t) = A u(t) - F\ndef g(u, t):\n    return A @ u - F\n\n# Initialbetingelse (på indre punkter)\n# Merk: vi bruker x[1:-1] fordi randpunktene er gitt av Dirichlet-betingelser.\nu0 = np.sin(np.pi * x[1:-1])\n\n# Mange tidssteg fordi forlengs Euler kan være ustabil hvis dt er for stort\nu, t = euler(g, u0, 0.0, 1.0, 1000)\n\nprint(\"dt =\", t[1] - t[0])\nprint(\"Maksverdi ved start:\", np.max(u[0, :]))\nprint(\"Maksverdi ved slutt:\", np.max(u[-1, :]))\n\n# Plot: løsning ved ulike tider (ulike tidssteg)\nplt.figure(figsize=(6, 4))\nplt.plot(x[1:-1], u[50, :],  label=\"t = t[50]\")\nplt.plot(x[1:-1], u[100, :], label=\"t = t[100]\")\nplt.plot(x[1:-1], u[200, :], label=\"t = t[200]\")\n\nplt.xlabel(\"x\")\nplt.ylabel(\"u(x,t)\")\nplt.title(\"Temperatur langs staven ved ulike tidspunkt\")\nplt.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e917444d6d7b5289","ctm-store-id":"m11-1-2","ctm-store-save":true,"ctm-store-source":"6921abf9b1b7d00b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Avkjøling med faste temperaturer i endepunktene\nVi løser varmeligningen\n\\[\nu_t = u_{xx}, \\quad 0<x<1, \\quad u(0,t)=0, \\; u(1,t)=0, \\quad u(x,0)=\\sin(\\pi x)\n\\]\nmed koden under."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Animasjon av løsningen u(x,t)\n# Romdiskretisering (samme som over)\nm = 20\nx = np.linspace(0, 1, m + 2)\nh = x[1] - x[0]\n\nc = 1.0  # parameter i operatoren\n\n# L ≈ -d^2/dx^2 på indre punkter\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nA = (c**2) * L\n\n# Randbetingelser u(0)=a, u(1)=b\na = 0.0\nb = 0.0\n\n# Høyreside (her: f(x)=0, men randbetingelser kan gi bidrag i F)\nF = np.zeros(m)\nF[0]  -= (c**2) * a / h**2\nF[-1] -= (c**2) * b / h**2\n\n# Forlengs Euler: x_{n+1} = x_n + dt * g(x_n, t_n)\ndef euler(g, x0, t0, t1, N):\n    \"\"\"\n    Løser ODE-systemet x' = g(x,t) med forlengs Euler.\n\n    Parametre:\n      g  : høyreside g(x,t)\n      x0 : initialtilstand (vektor)\n      t0 : starttid\n      t1 : sluttid\n      N  : antall tidspunkter\n\n    Returnerer:\n      x : array med løsning (N x dim)\n      t : tidsgitter (N)\n    \"\"\"\n    t = np.linspace(t0, t1, N)\n    dt = t[1] - t[0]\n\n    xsol = np.zeros((N, x0.size))\n    xsol[0, :] = x0\n\n    for n in range(N - 1):\n        xsol[n + 1, :] = xsol[n, :] + dt * g(xsol[n, :], t[n])\n\n    return xsol, t\n\n# Høyresiden til ODE-systemet: u'(t) = A u(t) - F\ndef g(u, t):\n    return A @ u - F\n\n# Initialbetingelse (på indre punkter)\n# Merk: vi bruker x[1:-1] fordi randpunktene er gitt av Dirichlet-betingelser.\nu0 = np.sin(np.pi * x[1:-1])\n\n# Mange tidssteg fordi forlengs Euler kan være ustabil hvis dt er for stort\nu, t = euler(g, u0, 0.0, 1.0, 1000)\n\n# Merk:\n#  - u er definert kun på indre punkter, derfor bruker vi x[1:-1] på x-aksen.\n\n# Vi animerer bare første del av simuleringen, siden løsningen ofte nærmer seg 0 raskt\nn_frames = t.size // 5\n\nfig, ax = plt.subplots(figsize=(6, 4))\n\n# Faste aksegrenser (gir roligere animasjon)\nax.set_xlim(x[1], x[-2])\nax.set_ylim(0.0, np.max(u))   # siden initialtilstanden er sin(pi x) >= 0 på (0,1)\n\nax.set_xlabel(\"x\")\nax.set_ylabel(\"u(x,t)\")\nax.set_title(\"Avkjøling av staven\")\n\n# Blå kurve: initialplott\nline, = ax.plot(x[1:-1], u[0, :], color=\"blue\", label=\"u(x,t)\")\nax.legend()\n\ndef animate(i):\n    line.set_ydata(u[i, :])\n    return line,\n\n# Animasjon (samme parametre/stil som i forrige kapittel)\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=n_frames,\n    interval=20,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"78238d758874a264","ctm-store-id":"m11-1-3","ctm-store-save":true,"ctm-store-source":"f6224bd4bd87cd21","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"6.4 Avkjøling over tid"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m11-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m11-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -239,7 +241,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page11.html">09 - Varmeligning</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page11.html">Del 6 – Varmeledning i en stav</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -254,7 +256,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">Matematikk</a> 
+      <a href="../">Matematikk 2</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -273,7 +275,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IDE</span></a>
+ <span class="menu-text">Python i nettleseren</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -294,13 +296,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+ <span class="menu-text">Del 2 – Derivasjon i flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+ <span class="menu-text">Del 3 – Kritiske punkter og optimering</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -314,7 +316,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">PDE</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -323,49 +325,49 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">01 - Innføring</span></a>
+ <span class="menu-text">Del 1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">02 - Numeriske metoder</span></a>
+ <span class="menu-text">Del 2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">03 - Innføring transportligninger</span></a>
+ <span class="menu-text">Del 3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">06 - Bevaringslover</span></a>
+ <span class="menu-text">Del 4 – Bevaringslover og bølger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 - Poissonligning</span></a>
+ <span class="menu-text">Del 5 – Poissonligningen i én dimensjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page11.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">09 - Varmeligning</span></a>
+ <span class="menu-text">Del 6 – Varmeledning i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Poissonligning, 2D</span></a>
+ <span class="menu-text">Del 7 – Poissonligningen i to dimensjoner</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+ <span class="menu-text">Del 8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -381,6 +383,7 @@ window.Quarto = {
 <script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
 <script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":false,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
 <script type="module" id="qpyodide-monaco-editor-init">
 
@@ -392,9 +395,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page11.html">09 - Varmeligning</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/page11.html">Del 6 – Varmeledning i en stav</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">09 - Varmeligning</h1>
+<h1 class="title">Del 6 – Varmeledning i en stav</h1>
 </div>
 
 
@@ -415,30 +418,30 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.</p>
+<p>Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">9.1 Randbetingelser</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">9.2 Fra Poisson til varme</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">9.3 Euler-metoden</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">9.4 Animasjon</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Randbetingelser</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Fra rom til tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Eulers metode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Avkjøling over tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Grunnoppgaver</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="pde-9-1" class="ctm-tab-target">
 
 </div>
-<section id="varmeligning" class="level3">
-<h3 class="anchored" data-anchor-id="varmeligning">Varmeligning</h3>
+<section id="varmeledning-i-en-stav" class="level3">
+<h3 class="anchored" data-anchor-id="varmeledning-i-en-stav">Varmeledning i en stav</h3>
 <p>Varmeligningen</p>
 <p><span class="math display">\[
 u_t = c^2\bigtriangledown^2 u - f
 \]</span></p>
 <p>kan sees på som en tidsavhengig variant av poissonligningen. Legg merke til at en eventuell likeveksttilstand med <span class="math inline">\(u_t=0\)</span> faktisk løser poissonligningen.</p>
 </section>
-<section id="randbetingelser" class="level3">
-<h3 class="anchored" data-anchor-id="randbetingelser">Randbetingelser</h3>
+<section id="temperatur-og-varmestrøm-ved-endene" class="level3">
+<h3 class="anchored" data-anchor-id="temperatur-og-varmestrøm-ved-endene">Temperatur og varmestrøm ved endene</h3>
 <p>Randbetingelser i rom er altså tilsvarende poissonligningen - enten med dirichlet- eller neumannbetingelser.</p>
 <p>I tillegg trenger vi en initialbetingelse, <span class="math inline">\(u(\vec{x},0)=g(\vec{x})\)</span>.</p>
 <p>Hvis vi betrakter problemet på hele <span class="math inline">\(\mathbb{R}^n\)</span> kan vi klare oss uten randbetingelser, men da er det problematisk å løse ligningen numerisk.</p>
 </section>
-<section id="analytiske-løsninger-ikke-pensum" class="level3">
-<h3 class="anchored" data-anchor-id="analytiske-løsninger-ikke-pensum">Analytiske løsninger [ikke pensum]</h3>
+<section id="fordypning-utenfor-pensum-analytiske-løsninger" class="level3">
+<h3 class="anchored" data-anchor-id="fordypning-utenfor-pensum-analytiske-løsninger">Fordypning utenfor pensum – analytiske løsninger</h3>
 <p>Varmeligningen kan løses analytisk for visse geometrier. For eksempel har initialverdieproblemet</p>
 <p><span class="math display">\[
 u_t = c^2 u_{xx} + f(x,t), \quad u(x,0)=g(x)
@@ -479,8 +482,8 @@ u(2,t) = \frac{1}{\sqrt{4\pi t}} \int_{-1}^{1} e^{-\frac{(2-y)^2}{4t}} dy
 <div id="pde-9-2" class="ctm-tab-target">
 
 </div>
-<section id="fra-poissonligning-til-varmeligning" class="level3">
-<h3 class="anchored" data-anchor-id="fra-poissonligning-til-varmeligning">Fra poissonligning til varmeligning</h3>
+<section id="fra-poissonligningen-til-varmeligningen" class="level3">
+<h3 class="anchored" data-anchor-id="fra-poissonligningen-til-varmeligningen">Fra Poissonligningen til varmeligningen</h3>
 <p>Vi har sett hvordan en endimensjonal poissonligning</p>
 <p><span class="math display">\[
 u_{xx} + f(x) = 0
@@ -500,9 +503,9 @@ u_t = c^2 u_{xx} + f(x), \quad u(x,0)=g(x)
 \]</span></p>
 <p>hvor <span class="math inline">\(\vec{g}\)</span> er en vektor med <span class="math inline">\(g_i = g(x_i)\)</span>.</p>
 </section>
-<section id="a-koden-gjenbrukes-fra-8-dirichletbetingelser" class="level3">
-<h3 class="anchored" data-anchor-id="a-koden-gjenbrukes-fra-8-dirichletbetingelser">a) Koden gjenbrukes fra 8: dirichletbetingelser</h3>
-<p>Når vi skal løse varmeligningen numerisk, er det første steget altså å lage matrisen <span class="math inline">\(L\)</span> og vektoren <span class="math inline">\(\vec{F}\)</span> fra løsningen av poissonligningen. Vi gjenbruker koden fra <a href="../pages/page10.html#pde-8-4">kapittel 08</a>. Vi ser først på dirichletbetingelser</p>
+<section id="matrisen-ved-faste-randtemperaturer" class="level3">
+<h3 class="anchored" data-anchor-id="matrisen-ved-faste-randtemperaturer">Matrisen ved faste randtemperaturer</h3>
+<p>Når vi skal løse varmeligningen numerisk, er det første steget altså å lage matrisen <span class="math inline">\(L\)</span> og vektoren <span class="math inline">\(\vec{F}\)</span> fra løsningen av poissonligningen. Vi gjenbruker koden fra <a href="../pages/page10.html#pde-8-4">kapittel 5</a>. Vi ser først på dirichletbetingelser</p>
 <p><span class="math display">\[
 u(0,t)=a, \quad u(1,t)=b.
 \]</span></p>
@@ -520,8 +523,8 @@ F_1 = f(x_0) - \frac{c^2 a}{h^2}, \quad F_{m+1} = f(x_{m+1}) - \frac{c^2 b}{h^2}
 <div id="pde-9-3" class="ctm-tab-target">
 
 </div>
-<section id="løsning-av-odeen" class="level3">
-<h3 class="anchored" data-anchor-id="løsning-av-odeen">Løsning av ODE’en</h3>
+<section id="løsning-av-systemet-med-eulers-metode" class="level3">
+<h3 class="anchored" data-anchor-id="løsning-av-systemet-med-eulers-metode">Løsning av systemet med Eulers metode</h3>
 <p>Forlengs eulermetode for den nye ligningen er da</p>
 <p><span class="math display">\[
 \vec{u}_{i+1} = \vec{u}_i + k\big(L\vec{u}_i + \vec{F}\big) = (I+kL)\vec{u}_i + \vec{F},
@@ -541,8 +544,8 @@ c^2\frac{k}{h^2}&lt;\frac{1}{2}.
 <p>Matrisen <span class="math inline">\(I-kA\)</span> er forøvrig konstant i tid, og vi trenger derfor å invertere den (eller bedre: finne Cholesky-faktoreringen) bare en gang. Denne metoden gir alltid fornuftige løsninger.</p>
 <p>Men merk at det er forlengs eulermetode som skal brukes i prosjektet!</p>
 </section>
-<section id="a-eksempel-1-dirichlet-randbetingelser" class="level3">
-<h3 class="anchored" data-anchor-id="a-eksempel-1-dirichlet-randbetingelser">a) Eksempel 1: Dirichlet randbetingelser</h3>
+<section id="avkjøling-med-faste-temperaturer-i-endepunktene" class="level3">
+<h3 class="anchored" data-anchor-id="avkjøling-med-faste-temperaturer-i-endepunktene">Avkjøling med faste temperaturer i endepunktene</h3>
 <p>Vi løser varmeligningen</p>
 <p><span class="math display">\[
 u_t = u_{xx}, \quad 0&lt;x&lt;1, \quad u(0,t)=0, \; u(1,t)=0, \quad u(x,0)=\sin(\pi x)
@@ -560,14 +563,85 @@ u_t = u_{xx}, \quad 0&lt;x&lt;1, \quad u(0,t)=0, \; u(1,t)=0, \quad u(x,0)=\sin(
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="grunnoppgaver" class="ctm-tab-target">
+
+</div>
+<section id="varme-og-tidssteg" class="level3">
+<h3 class="anchored" data-anchor-id="varme-og-tidssteg">Varme og tidssteg</h3>
+<p>Hver oppgave kjøres for seg. Bruk <code>return</code> for å gi svaret tilbake.</p>
+<p><strong>Oppgave 1–3 · Skriv funksjonen selv</strong></p>
+<section id="tidspunkt-i-simuleringen" class="level4">
+<h4 class="anchored" data-anchor-id="tidspunkt-i-simuleringen">1. Tidspunkt i simuleringen</h4>
+<p>Skriv <code>tid(t0, n, dt)</code> som gir tiden etter <span class="math inline">\(n\)</span> steg av lengde <code>dt</code> fra starttidspunktet <code>t0</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-6-tid" data-ctm-runtime-id="ctm-block-4" data-ctm-source="626b55384ba12bdf" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tidspunkt i simuleringen","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-6-tid","learnerLevel":"","save":true,"showTestHints":true,"source":"626b55384ba12bdf","starter":"# Skriv koden her","storeId":"pde-6-tid","task":"Skriv tid(t0, n, dt) som gir tiden etter n steg av lengde dt fra starttidspunktet t0.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(tid(2, 0, 0.1)), \"Ta med starttidspunktet også når n er null.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(tid(0, 4, 0.25)), \"Ta med starttidspunktet også når n er null.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(tid(-1, 3, 0.5)), \"Ta med starttidspunktet også når n er null.\""});
+</script>
+</section>
+<section id="ett-euler-steg" class="level4">
+<h4 class="anchored" data-anchor-id="ett-euler-steg">2. Ett Euler-steg</h4>
+<p>Skriv <code>euler(u, rate, dt)</code> som gir ny temperatur etter ett forlengs Euler-steg. Du får temperaturen nå, endring per sekund og tidssteget i sekunder.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-6-euler" data-ctm-runtime-id="ctm-block-5" data-ctm-source="c891ca1e647ba63b" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Ett Euler-steg","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-6-euler","learnerLevel":"","save":true,"showTestHints":true,"source":"c891ca1e647ba63b","starter":"# Skriv koden her","storeId":"pde-6-euler","task":"Skriv euler(u, rate, dt) som gir ny temperatur etter ett forlengs Euler-steg. Du får temperaturen nå, endring per sekund og tidssteget i sekunder.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (19)) \u003c 1e-8)(euler(20, -2, 0.5)), \"Gang endringen per sekund med antall sekunder.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (10)) \u003c 1e-8)(euler(4, 3, 2)), \"Gang endringen per sekund med antall sekunder.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(euler(5, 0, 0.1)), \"Gang endringen per sekund med antall sekunder.\""});
+</script>
+</section>
+<section id="endring-per-sekund" class="level4">
+<h4 class="anchored" data-anchor-id="endring-per-sekund">3. Endring per sekund</h4>
+<p>For ett punkt i systemet <span class="math inline">\(u_t=Au-F\)</span> får du verdien av <span class="math inline">\(Au\)</span> i <code>au</code> og av <span class="math inline">\(F\)</span> i <code>f</code>. Skriv <code>rate(au, f)</code> som returnerer endringen per sekund.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-6-rate" data-ctm-runtime-id="ctm-block-6" data-ctm-source="66d955080040f871" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Endring per sekund","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-6-rate","learnerLevel":"","save":true,"showTestHints":true,"source":"66d955080040f871","starter":"# Skriv koden her","storeId":"pde-6-rate","task":"For ett punkt i systemet u_t=Au-F får du verdien av Au i au og av F i f. Skriv rate(au, f) som returnerer endringen per sekund.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(rate(5, 2)), \"Sjekk fortegnet til F i ligningen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(rate(-1, -3)), \"Sjekk fortegnet til F i ligningen.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(rate(4, 4)), \"Sjekk fortegnet til F i ligningen.\""});
+</script>
+<p><strong>Oppgave 4–5 · Prøv startkoden og endre den</strong></p>
+</section>
+<section id="juster-tidssteget" class="level4">
+<h4 class="anchored" data-anchor-id="juster-tidssteget">4. Juster tidssteget</h4>
+<p>Koden bruker en fast faktor på 0,25. Endre den slik at den bruker den oppgitte faktoren <code>r</code> foran nabobidraget. Behold temperaturen i midten som utgangspunkt.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-6-oppdater" data-ctm-runtime-id="ctm-block-7" data-ctm-source="e3dda62a928cc49b" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Juster tidssteget","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-6-oppdater","learnerLevel":"","save":true,"showTestHints":true,"source":"e3dda62a928cc49b","starter":"def oppdater(v, m, h, r):\n    return m + 0.25*(v-2*m+h)","storeId":"pde-6-oppdater","task":"Endre funksjonen oppdater(v, m, h, r). Koden bruker en fast faktor på 0,25. Endre den slik at den bruker den oppgitte faktoren r foran nabobidraget. Behold temperaturen i midten som utgangspunkt.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(oppdater(0, 10, 0, 0.1)), \"Ved r lik null skal temperaturen være uendret.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(oppdater(5, 1, 3, 0.5)), \"Ved r lik null skal temperaturen være uendret.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(oppdater(2, 2, 2, 0.3)), \"Ved r lik null skal temperaturen være uendret.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(oppdater(1, 3, 0, 0)), \"Ved r lik null skal temperaturen være uendret.\""});
+</script>
+</section>
+<section id="ta-hensyn-til-romsteget" class="level4">
+<h4 class="anchored" data-anchor-id="ta-hensyn-til-romsteget">5. Ta hensyn til romsteget</h4>
+<p>Startkoden antar romsteg 1. Endre den til å returnere forholdet mellom tidssteget og kvadratet av romsteget for varmeligningen med diffusjonskoeffisient 1.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-6-faktor" data-ctm-runtime-id="ctm-block-8" data-ctm-source="30f00a65a1c516ed" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Ta hensyn til romsteget","feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-6-faktor","learnerLevel":"","save":true,"showTestHints":true,"source":"30f00a65a1c516ed","starter":"def faktor(dt, dx):\n    return dt","storeId":"pde-6-faktor","task":"Endre funksjonen faktor(dt, dx). Startkoden antar romsteg 1. Endre den til å returnere forholdet mellom tidssteget og kvadratet av romsteget for varmeligningen med diffusjonskoeffisient 1.","tests":"assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.1)) \u003c 1e-8)(faktor(0.1, 1)), \"Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.4)) \u003c 1e-8)(faktor(0.1, 0.5)), \"Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor.\"\nassert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(faktor(1, 2)), \"Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor.\""});
+</script>
+</section>
+</section>
+</div>
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/page10.html#pde-8-4">Dirichletbetingelser</a> · <a href="../pages/page13.html#pde-11-2">Euler i 2D</a></p>
+<p><strong>Se også</strong> · <a href="../pages/page10.html#pde-8-4">Dirichletbetingelser</a> · <a href="../pages/page13.html#pde-11-2">Eulers metode i to dimensjoner</a></p>
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m11-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"2ee6ad968dce955e"},{"component":"pyodide-interaktiv","id":"extra:m11-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"48c4e3c13d99cb96"},{"component":"pyodide-interaktiv","id":"m11-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"9f31a44f2fe54c93"},{"component":"pyodide-interaktiv","id":"extra:m11-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"d5c6f8f535da4d56"},{"component":"pyodide-interaktiv","id":"m11-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"70f5328acdef9dc4"},{"component":"pyodide-interaktiv","id":"extra:m11-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"6f8df88479c367fa"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-6-tid","order":4,"runtimeId":"ctm-block-4","save":true,"source":"626b55384ba12bdf"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-6-euler","order":5,"runtimeId":"ctm-block-5","save":true,"source":"c891ca1e647ba63b"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-6-rate","order":6,"runtimeId":"ctm-block-6","save":true,"source":"66d955080040f871"},{"component":"pyodide-interaktiv","id":"m11-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"69d74fee3b654261"},{"component":"pyodide-interaktiv","id":"extra:m11-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"6a780c27701ceb41"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-6-oppdater","order":7,"runtimeId":"ctm-block-7","save":true,"source":"e3dda62a928cc49b"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"pde-6-faktor","order":8,"runtimeId":"ctm-block-8","save":true,"source":"30f00a65a1c516ed"},{"component":"pyodide-interaktiv","id":"m11-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"6921abf9b1b7d00b"},{"component":"pyodide-interaktiv","id":"extra:m11-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"e917444d6d7b5289"},{"component":"pyodide-interaktiv","id":"m11-1-3","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"f6224bd4bd87cd21"},{"component":"pyodide-interaktiv","id":"extra:m11-1-3","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"78238d758874a264"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1108,13 +1182,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/page10.html" class="pagination-link" aria-label="08 - Poissonligning">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">08 - Poissonligning</span>
+      <a href="../pages/page10.html" class="pagination-link" aria-label="Del 5 – Poissonligningen i én dimensjon">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Del 5 – Poissonligningen i én dimensjon</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/page12.html" class="pagination-link" aria-label="10 - Poissonligning, 2D">
-        <span class="nav-page-text">10 - Poissonligning, 2D</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/page12.html" class="pagination-link" aria-label="Del 7 – Poissonligningen i to dimensjoner">
+        <span class="nav-page-text">Del 7 – Poissonligningen i to dimensjoner</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1123,6 +1197,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
 </body></html>
