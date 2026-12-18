@@ -1,0 +1,82 @@
+"""Exercise transport profiles, boundary data and CFL limits in the rendered lessons."""
+import contextlib
+import io
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def examples(page):
+    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    data = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
+    cells, _ = json.JSONDecoder().raw_decode(data)
+    return {cell["options"]["label"]: cell["code"] for cell in cells}
+
+
+def run(*cells):
+    env = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        for code in cells:
+            exec(code, env)
+            if "animation.FuncAnimation" in code:
+                env["fig"].canvas.draw()
+            plt.close("all")
+    return env
+
+
+def check_transport(cells):
+    for profile in ("2*np.sin(x)", "3"):
+        code = cells["m8-1-1"].replace("return np.sin(x)", f"return {profile}")
+        assert code != cells["m8-1-1"]
+        result = run(code, cells["m8-1-2"])
+        u = result["u"]
+        assert u.shape == result["X"].shape
+        low, high = result["ax"].get_ylim()
+        assert low < u.min() <= u.max() < high
+        result["animate"](-1)
+        np.testing.assert_allclose(result["line"].get_ydata(), u[-1])
+        run(code, cells["m8-1-3"])
+
+    boundary = run(cells["m8-1-4"])
+    values = boundary["randlosning"](0.5, np.array([0.25, 0.5, 0.75]))
+    np.testing.assert_allclose(values, [np.sin(0.25), 2, 2+np.sin(0.25)])
+    plotted = boundary["kart"].get_array()
+    assert np.all((plotted <= np.sin(1)) | (plotted >= 2))
+
+    # At CFL = 1 every time step translates the profile by exactly one mesh interval.
+    solver = run(cells["m8-1-5"], cells["m8-1-6"].replace("n = 201", "n = 161"))
+    assert solver["k"] == solver["h"]
+    np.testing.assert_allclose(solver["u"][1:, 1:], solver["u"][:-1, :-1], atol=1e-14)
+    step = solver["laxfrid"]
+    args = (1, solver["fa"], solver["u"][0], solver["h"])
+    step(*args, np.nextafter(solver["h"], np.inf), solver["k"])
+    with np.testing.assert_raises(ValueError):
+        step(*args, 1.01*solver["h"], solver["k"])
+
+
+def check_burgers(cells):
+    step = run(cells["m9-1-1"])["lax_friedrichs_step"]
+    # An integer start array must not round the incoming boundary value.
+    np.testing.assert_allclose(step(np.zeros(4, dtype=int), 1, 0.8, 0.5, 0)[0], 0.3)
+    for left, right in [(4, 0), (0, -4)]:
+        with np.testing.assert_raises(ValueError):
+            step(np.zeros(4), 1, 0.8, left, right)
+    # The even default grid skips x=0. An odd grid must use the right state there.
+    for label, right in [("m9-1-3", -1), ("m9-1-4", 0)]:
+        result = run(cells[label].replace("nx = 800", "nx = 801"))
+        x = result["x_grid"]
+        assert x[400] == 0 and result["u0"][400] == right
+        result["animate"](125)
+        assert result["tid"].get_text() == "t = 1.000"
+        if label == "m9-1-3":
+            np.testing.assert_allclose(result["position"].get_xdata(), [-0.5, -0.5])
+
+
+if __name__ == "__main__":
+    check_transport(examples(8))
+    check_burgers(examples(9))
+    print("Transport profiles, boundary values, CFL and Burgers checks passed")
