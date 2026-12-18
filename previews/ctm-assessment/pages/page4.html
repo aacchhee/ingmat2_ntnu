@@ -985,10 +985,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!button) continue;
       button.setAttribute("aria-label", button.title);
       main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
     }
     for (const [name, label] of [
       [".qpyodide-button-reset", "Tilbakestill"],
-      [".qpyodide-feedback-gear", "KI-innstillinger"],
       [".qpyodide-button-clear-saved", "Slett lagret kode"]
     ]) {
       const button = extra.querySelector(name);

@@ -260,57 +260,113 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Velg en del i menyen eller <a href="./pages/page1.html">prøv Python i nettleseren</a>.</p>
-<p>Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.</p>
+<p>Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.</p>
+<p><a href="./pages/page1.html">Prøv Python</a> · <a href="#fellesmodul">Fellesmodul</a> · <a href="#pde">Partielle differensialligninger</a> · <a href="#animasjoner">Animasjoner</a></p>
+<div class="course-overview">
 <section id="fellesmodul" class="level2">
 <h2 class="anchored" data-anchor-id="fellesmodul">Fellesmodul</h2>
-<ol type="1">
-<li><a href="./pages/page2.html">Funksjoner av flere variabler</a></li>
-<li><a href="./pages/page3.html">Derivasjon i flere dimensjoner</a></li>
-<li><a href="./pages/page4.html">Kritiske punkt og optimering</a></li>
-<li><a href="./pages/page5.html">Taylors teorem</a></li>
-</ol>
-</section>
-<section id="partielle-differensialligninger" class="level2">
-<h2 class="anchored" data-anchor-id="partielle-differensialligninger">Partielle differensialligninger</h2>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Tema</th>
-<th>Kapitler</th>
+<th style="text-align: left;">Del</th>
+<th style="text-align: left;">Spørsmålet vi starter med</th>
+<th style="text-align: left;">Matematisk innhold og anvendelser</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Grunnlag</td>
-<td><a href="./pages/page6.html">Innføring</a> · <a href="./pages/page7.html">Numeriske metoder</a></td>
+<td style="text-align: left;"><a href="./pages/page2.html">Del 1</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi tegne en funksjon som avhenger av to variabler?</strong></td>
+<td style="text-align: left;">Vi tegner kurver i planet og i rommet. Overflateplott, nivåkurver og fargekart viser ulike sider av den samme funksjonen.</td>
 </tr>
 <tr class="even">
-<td>Transport</td>
-<td><a href="./pages/page8.html">Transportligninger</a> · <a href="./pages/page9.html">Bevaringslover</a></td>
+<td style="text-align: left;"><a href="./pages/page3.html">Del 2</a></td>
+<td style="text-align: left;"><strong>Hvilken vei går det brattest opp?</strong></td>
+<td style="text-align: left;">Partiellderiverte måler endring langs koordinataksene. Med gradienten finner vi stigningen i en vilkårlig retning. Kjerneregelen gir endringen langs en kurve.</td>
 </tr>
 <tr class="odd">
-<td>Poissonligningen</td>
-<td><a href="./pages/page10.html">Én dimensjon</a> · <a href="./pages/page12.html">To dimensjoner</a></td>
+<td style="text-align: left;"><a href="./pages/page4.html">Del 3</a></td>
+<td style="text-align: left;"><strong>Er et punkt med vannrett tangentplan alltid en topp eller en bunn?</strong></td>
+<td style="text-align: left;">Vi skiller mellom toppunkt, bunnpunkt og sadelpunkt ved hjelp av andrederiverte. For å finne den største og minste verdien på et område undersøker vi også randen.</td>
 </tr>
 <tr class="even">
-<td>Varmeligningen</td>
-<td><a href="./pages/page11.html">Én romdimensjon</a> · <a href="./pages/page13.html">To romdimensjoner</a></td>
+<td style="text-align: left;"><a href="./pages/page5.html">Del 4</a></td>
+<td style="text-align: left;"><strong>Hvor godt kan vi anslå kvadratroten av 1,1 uten kalkulator?</strong></td>
+<td style="text-align: left;">Taylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet hjelper oss å anslå feilen. Vi utvider metoden til flere variabler.</td>
 </tr>
 </tbody>
 </table>
-<section id="animasjoner" class="level3">
-<h3 class="anchored" data-anchor-id="animasjoner">Animasjoner</h3>
+</section>
+<section id="pde" class="level2">
+<h2 class="anchored" data-anchor-id="pde">Partielle differensialligninger</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kapittel</th>
+<th style="text-align: left;">Spørsmålet vi starter med</th>
+<th style="text-align: left;">Matematisk innhold og anvendelser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page6.html">Kap. 1</a></td>
+<td style="text-align: left;"><strong>Hvordan ser vi at en bølge flytter seg uten å endre form?</strong></td>
+<td style="text-align: left;">Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page7.html">Kap. 2</a></td>
+<td style="text-align: left;"><strong>Hvordan finner vi helningen når vi bare kjenner høyden i noen få punkter?</strong></td>
+<td style="text-align: left;">Vi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme de partiellderiverte.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page8.html">Kap. 3</a></td>
+<td style="text-align: left;"><strong>Hva skjer når en bølge kommer inn i området fra siden?</strong></td>
+<td style="text-align: left;">Vi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page9.html">Kap. 6</a></td>
+<td style="text-align: left;"><strong>Hvordan kan en glatt bølge utvikle en brå front?</strong></td>
+<td style="text-align: left;">Fluks beskriver hvor mye som passerer en grense. Med Burgers ligning ser vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page10.html">Kap. 8</a></td>
+<td style="text-align: left;"><strong>Hvordan bestemmer vi en kurve når vi kjenner den andrederiverte og verdiene i endepunktene?</strong></td>
+<td style="text-align: left;">Vi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene inngår i et lineært ligningssystem for de indre punktene.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page11.html">Kap. 9</a></td>
+<td style="text-align: left;"><strong>Hvordan endrer temperaturen seg langs en stav når vi holder endene ved faste temperaturer?</strong></td>
+<td style="text-align: left;">Vi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi undersøker hva som skjer når tidssteget blir for stort.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page12.html">Kap. 10</a></td>
+<td style="text-align: left;"><strong>Hvordan gjør vi et rutenett om til ett ligningssystem?</strong></td>
+<td style="text-align: left;">Vi ordner punktene på flaten i en vektor og bygger matrisen for Poissonligningen med løkker og med Kroneckerproduktet. Vi tegner feilen i hvert punkt.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page13.html">Kap. 11</a></td>
+<td style="text-align: left;"><strong>Hvordan sprer varmen seg i en plate, og hva skjer etter lang tid?</strong></td>
+<td style="text-align: left;">Vi kombinerer rutenettet fra kapittel 10 med tidsstegene fra kapittel 9. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<section id="animasjoner" class="level2">
+<h2 class="anchored" data-anchor-id="animasjoner">Animasjoner</h2>
 <p>Kjør koden fra starten av kapitlet før du starter animasjonen.</p>
 <ul>
 <li><a href="./pages/page6.html#pde-1-2">Transport</a> · <a href="./pages/page8.html#pde-3-1">Analytisk løsning</a> · <a href="./pages/page8.html#pde-3-3">Lax–Friedrichs</a></li>
 <li><a href="./pages/page9.html#pde-6-3">Sjokk</a> · <a href="./pages/page9.html#pde-6-4">Sjokk i fart</a> · <a href="./pages/page9.html#pde-6-5">Fortynningsbølge</a></li>
 <li><a href="./pages/page11.html#pde-9-4">Varme i 1D</a> · <a href="./pages/page13.html#pde-11-4">Varme i 2D</a></li>
 </ul>
+</section>
+<section id="arbeid-med-python" class="level2">
+<h2 class="anchored" data-anchor-id="arbeid-med-python">Arbeid med Python</h2>
+<p>Kodevinduene på samme side deler variabler. Kjør dem ovenfra og ned, fra første fane. For å fortsette i Jupyter med egne endringer kan du velge <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden.</p>
 
 
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -375,10 +431,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!button) continue;
       button.setAttribute("aria-label", button.title);
       main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
     }
     for (const [name, label] of [
       [".qpyodide-button-reset", "Tilbakestill"],
-      [".qpyodide-feedback-gear", "KI-innstillinger"],
       [".qpyodide-button-clear-saved", "Slett lagret kode"]
     ]) {
       const button = extra.querySelector(name);

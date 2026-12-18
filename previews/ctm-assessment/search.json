@@ -70,7 +70,7 @@
     "href": "pages/page1.html",
     "title": "Mini-IDE (Python i nettleseren)",
     "section": "",
-    "text": "Svarene dine lagres bare i denne nettleseren.Ikke lagre på denne enheten\nEksporter svarene mine\nSlett svarene på denne siden\nSlett alle svarene dine i dette emnet\n\nPython i nettleserenLagre og eksportereTilbakemelding\n\n\n\n\n\nDenne siden er en mini-IDE for Python som kjører direkte i nettleseren ved hjelp av Pyodide. Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.\n\n\nSlik bruker du kodevinduet\n\nVelg Kjør koden eller trykk Shift + Enter for å kjøre et kodevindu.\nVelg + Kodeblokk for å prøve en idé i et nytt vindu.\nPå små skjermer vises + for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Under ••• finner du blant annet kopiering, lagringsstatus og tilbakestilling.\nVelg Stopp for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.\n\nAlle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.\n\n\n\nPython-eksempel\n\nSlå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.\n\n\n\nFigurer\nAvslutt med plt.show() for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.\n\n\n\n\n\n\nNettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.\nVelg Last ned som Jupyter-notatbok (.ipynb) nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.\n\n\n\n\n\n\nOrdentlig metode\nÅpne ei sak på github https://github.com/aacchhee/ingmat2_ntnu. Lag en god beskrivelse av saka.\n\n\nDen beste metoden\nGå til github https://github.com/aacchhee/ingmat2_ntnu, clone repository (via fork), fix a bug, send pull request.\n\n\nSiste utvei\nDet er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til andrey.chesnokov@ntnu.no og beskriv saka i eposten.\n\n\n\n\n\nSe også · Kurveplott og flater · Rutenett i NumPy",
+    "text": "Svarene dine lagres bare i denne nettleseren.Ikke lagre på denne enheten\nEksporter svarene mine\nSlett svarene på denne siden\nSlett alle svarene dine i dette emnet\n\nPython i nettleserenLagre og eksportereTilbakemelding\n\n\n\n\n\nDenne siden er en mini-IDE for Python som kjører direkte i nettleseren ved hjelp av Pyodide. Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.\n\n\nSlik bruker du kodevinduet\n\nVelg Kjør koden eller trykk Shift + Enter for å kjøre et kodevindu.\nVelg + Kodeblokk for å prøve en idé i et nytt vindu.\nPå små skjermer vises + for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Tannhjulet ved siden av snakkeboblen åpner KI-innstillingene. Under ••• finner du blant annet kopiering, lagringsstatus og tilbakestilling.\nVelg Stopp for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.\n\nAlle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.\n\n\n\nPython-eksempel\n\nSlå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.\n\n\n\nFigurer\nAvslutt med plt.show() for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.\n\n\n\n\n\n\nNettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.\nVelg Last ned som Jupyter-notatbok (.ipynb) nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.\n\n\n\n\n\n\nOrdentlig metode\nÅpne ei sak på github https://github.com/aacchhee/ingmat2_ntnu. Lag en god beskrivelse av saka.\n\n\nDen beste metoden\nGå til github https://github.com/aacchhee/ingmat2_ntnu, clone repository (via fork), fix a bug, send pull request.\n\n\nSiste utvei\nDet er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til andrey.chesnokov@ntnu.no og beskriv saka i eposten.\n\n\n\n\n\nSe også · Kurveplott og flater · Rutenett i NumPy",
     "crumbs": [
       "IDE"
     ]
@@ -80,7 +80,7 @@
     "href": "index.html",
     "title": "Matematikk for ingeniørfag 2",
     "section": "",
-    "text": "Velg en del i menyen eller prøv Python i nettleseren.\nKodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk Last ned som Jupyter-notatbok (.ipynb) nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.",
+    "text": "Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.\nPrøv Python · Fellesmodul · Partielle differensialligninger · Animasjoner",
     "crumbs": [
       "Oversikt"
     ]
@@ -90,17 +90,37 @@
     "href": "index.html#fellesmodul",
     "title": "Matematikk for ingeniørfag 2",
     "section": "Fellesmodul",
-    "text": "Fellesmodul\n\nFunksjoner av flere variabler\nDerivasjon i flere dimensjoner\nKritiske punkt og optimering\nTaylors teorem",
+    "text": "Fellesmodul\n\n\n\nDel\nSpørsmålet vi starter med\nMatematisk innhold og anvendelser\n\n\n\n\nDel 1\nHvordan kan vi tegne en funksjon som avhenger av to variabler?\nVi tegner kurver i planet og i rommet. Overflateplott, nivåkurver og fargekart viser ulike sider av den samme funksjonen.\n\n\nDel 2\nHvilken vei går det brattest opp?\nPartiellderiverte måler endring langs koordinataksene. Med gradienten finner vi stigningen i en vilkårlig retning. Kjerneregelen gir endringen langs en kurve.\n\n\nDel 3\nEr et punkt med vannrett tangentplan alltid en topp eller en bunn?\nVi skiller mellom toppunkt, bunnpunkt og sadelpunkt ved hjelp av andrederiverte. For å finne den største og minste verdien på et område undersøker vi også randen.\n\n\nDel 4\nHvor godt kan vi anslå kvadratroten av 1,1 uten kalkulator?\nTaylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet hjelper oss å anslå feilen. Vi utvider metoden til flere variabler.",
     "crumbs": [
       "Oversikt"
     ]
   },
   {
-    "objectID": "index.html#partielle-differensialligninger",
-    "href": "index.html#partielle-differensialligninger",
+    "objectID": "index.html#pde",
+    "href": "index.html#pde",
     "title": "Matematikk for ingeniørfag 2",
     "section": "Partielle differensialligninger",
-    "text": "Partielle differensialligninger\n\n\n\nTema\nKapitler\n\n\n\n\nGrunnlag\nInnføring · Numeriske metoder\n\n\nTransport\nTransportligninger · Bevaringslover\n\n\nPoissonligningen\nÉn dimensjon · To dimensjoner\n\n\nVarmeligningen\nÉn romdimensjon · To romdimensjoner\n\n\n\n\nAnimasjoner\nKjør koden fra starten av kapitlet før du starter animasjonen.\n\nTransport · Analytisk løsning · Lax–Friedrichs\nSjokk · Sjokk i fart · Fortynningsbølge\nVarme i 1D · Varme i 2D",
+    "text": "Partielle differensialligninger\n\n\n\nKapittel\nSpørsmålet vi starter med\nMatematisk innhold og anvendelser\n\n\n\n\nKap. 1\nHvordan ser vi at en bølge flytter seg uten å endre form?\nVi undersøker løsninger av partielle differensialligninger med figurer og en animasjon av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.\n\n\nKap. 2\nHvordan finner vi helningen når vi bare kjenner høyden i noen få punkter?\nVi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme de partiellderiverte.\n\n\nKap. 3\nHva skjer når en bølge kommer inn i området fra siden?\nVi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python.\n\n\nKap. 6\nHvordan kan en glatt bølge utvikle en brå front?\nFluks beskriver hvor mye som passerer en grense. Med Burgers ligning ser vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge.\n\n\nKap. 8\nHvordan bestemmer vi en kurve når vi kjenner den andrederiverte og verdiene i endepunktene?\nVi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene inngår i et lineært ligningssystem for de indre punktene.\n\n\nKap. 9\nHvordan endrer temperaturen seg langs en stav når vi holder endene ved faste temperaturer?\nVi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi undersøker hva som skjer når tidssteget blir for stort.\n\n\nKap. 10\nHvordan gjør vi et rutenett om til ett ligningssystem?\nVi ordner punktene på flaten i en vektor og bygger matrisen for Poissonligningen med løkker og med Kroneckerproduktet. Vi tegner feilen i hvert punkt.\n\n\nKap. 11\nHvordan sprer varmen seg i en plate, og hva skjer etter lang tid?\nVi kombinerer rutenettet fra kapittel 10 med tidsstegene fra kapittel 9. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.",
+    "crumbs": [
+      "Oversikt"
+    ]
+  },
+  {
+    "objectID": "index.html#animasjoner",
+    "href": "index.html#animasjoner",
+    "title": "Matematikk for ingeniørfag 2",
+    "section": "Animasjoner",
+    "text": "Animasjoner\nKjør koden fra starten av kapitlet før du starter animasjonen.\n\nTransport · Analytisk løsning · Lax–Friedrichs\nSjokk · Sjokk i fart · Fortynningsbølge\nVarme i 1D · Varme i 2D",
+    "crumbs": [
+      "Oversikt"
+    ]
+  },
+  {
+    "objectID": "index.html#arbeid-med-python",
+    "href": "index.html#arbeid-med-python",
+    "title": "Matematikk for ingeniørfag 2",
+    "section": "Arbeid med Python",
+    "text": "Arbeid med Python\nKodevinduene på samme side deler variabler. Kjør dem ovenfra og ned, fra første fane. For å fortsette i Jupyter med egne endringer kan du velge Last ned som Jupyter-notatbok (.ipynb) nederst på siden.",
     "crumbs": [
       "Oversikt"
     ]

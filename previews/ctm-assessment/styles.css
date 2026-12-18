@@ -176,11 +176,73 @@ main .lesson-bar .lesson-more {
   main .lesson-bar .qpyodide-button-run {
     padding-inline: 4px;
     font-size: .78rem;
-    max-width: calc(100% - 126px);
+    max-width: calc(100% - 144px);
     line-height: 1.15;
   }
 
+  main .lesson-bar .qpyodide-editor-toolbar-left-buttons > button {
+    min-width: 34px;
+    padding-inline: 4px;
+  }
+
   main .lesson-bar .qpyodide-editor-toolbar-left-buttons:has(.qpyodide-button-save-cell:not([hidden])) .qpyodide-button-run {
-    max-width: calc(100% - 168px);
+    max-width: calc(100% - 180px);
+  }
+
+  main .lesson-bar .qpyodide-button-run:has(.fa-play) span {
+    font-size: 0;
+  }
+
+  main .lesson-bar .qpyodide-button-run:has(.fa-play) span::after {
+    content: "Kjør";
+    font-size: .8rem;
+  }
+}
+
+/* Keep the course overview readable within narrow screens. */
+.course-overview table {
+  width: 100%;
+  table-layout: fixed;
+}
+.course-overview th:first-child {
+  width: 5rem;
+}
+.course-overview th:nth-child(2) {
+  width: 34%;
+}
+.course-overview th:first-child,
+.course-overview td:first-child {
+  white-space: nowrap;
+}
+.course-overview td:first-child {
+  padding: 0;
+}
+.course-overview td:first-child a {
+  display: block;
+  padding: 0.65rem 0.5rem;
+  font-weight: 600;
+}
+.course-overview th,
+.course-overview td {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .course-overview thead {
+    display: none;
+  }
+  .course-overview tbody {
+    display: block;
+  }
+  .course-overview tr {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+  .course-overview td {
+    border: 0;
+  }
+  .course-overview td:nth-child(3) {
+    grid-column: 1 / -1;
+    padding: 0 0.5rem 0.8rem;
   }
 }

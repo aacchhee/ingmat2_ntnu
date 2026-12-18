@@ -401,7 +401,7 @@ globalThis.qpyodideLocalStorageOptions = {
 <ul>
 <li>Velg <strong>Kjør koden</strong> eller trykk <strong>Shift + Enter</strong> for å kjøre et kodevindu.</li>
 <li>Velg <strong>+ Kodeblokk</strong> for å prøve en idé i et nytt vindu.</li>
-<li>På små skjermer vises <strong>+</strong> for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Under <strong>•••</strong> finner du blant annet kopiering, lagringsstatus og tilbakestilling.</li>
+<li>På små skjermer vises <strong>+</strong> for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Tannhjulet ved siden av snakkeboblen åpner KI-innstillingene. Under <strong>•••</strong> finner du blant annet kopiering, lagringsstatus og tilbakestilling.</li>
 <li>Velg <strong>Stopp</strong> for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.</li>
 </ul>
 <p>Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.</p>
@@ -515,10 +515,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!button) continue;
       button.setAttribute("aria-label", button.title);
       main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
     }
     for (const [name, label] of [
       [".qpyodide-button-reset", "Tilbakestill"],
-      [".qpyodide-feedback-gear", "KI-innstillinger"],
       [".qpyodide-button-clear-saved", "Slett lagret kode"]
     ]) {
       const button = extra.querySelector(name);
