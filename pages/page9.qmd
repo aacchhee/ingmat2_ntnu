@@ -1,10 +1,17 @@
 ---
-title: "06 - Bevaringslover"
+title: "Del 4 – Bevaringslover"
 ---
 
-Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+
+::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m9_1.md >}}
+
+## 4.6 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-4.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Lax–Friedrichs for transport](page8.qmd#pde-3-3) · [Varmeligningen](page11.qmd#pde-9-1)

@@ -1,0 +1,147 @@
+### Transportligningen
+
+Hver oppgave kjøres for seg. Bruk `return` for å gi svaret tilbake.
+
+**Oppgave 1–3 · Skriv funksjonen selv**
+
+#### 1. Følg signalet bakover
+
+For $u_t+a u_x=0$ forflytter signalet seg med hastighet $a$. Skriv `fot(x, t, a)` som finner startposisjonen til signalet som er ved $x$ etter tiden $t$.
+
+```{py-exercise}
+#| label: pde-3-fot
+#| caption: Følg signalet bakover
+#| task: For u_t+a u_x=0 forflytter signalet seg med hastighet a. Skriv fot(x, t, a) som finner startposisjonen til signalet som er ved x etter tiden t.
+#| show-test-hints: true
+# Skriv koden her
+
+## TESTS ##
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(3, 2, 1)), "Trekk den tilbakelagte strekningen fra sluttposisjonen."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(-2, 1, -3)), "Trekk den tilbakelagte strekningen fra sluttposisjonen."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(fot(4, 0, 3)), "Trekk den tilbakelagte strekningen fra sluttposisjonen."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(fot(1, 0.5, 3)), "Trekk den tilbakelagte strekningen fra sluttposisjonen."
+
+## RIGHT ##
+def fot(x, t, a):
+    return x-a*t
+
+## WRONG ##
+def fot(x, t, a):
+    return x+a*t
+```
+
+#### 2. Transporter en profil
+
+Startprofilen er $f(x)=x^2$. Skriv `profil(x, t)` som gir verdien ved $x$ etter at profilen har flyttet seg mot høyre med fart 2 i tiden $t$.
+
+```{py-exercise}
+#| label: pde-3-profil
+#| caption: Transporter en profil
+#| task: Startprofilen er f(x)=x^2. Skriv profil(x, t) som gir verdien ved x etter at profilen har flyttet seg mot høyre med fart 2 i tiden t.
+#| show-test-hints: true
+# Skriv koden her
+
+## TESTS ##
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(profil(1, 0)), "Finn startposisjonen før du beregner funksjonsverdien."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(profil(2, 1)), "Finn startposisjonen før du beregner funksjonsverdien."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(profil(-1, 1)), "Finn startposisjonen før du beregner funksjonsverdien."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(profil(3, 0.5)), "Finn startposisjonen før du beregner funksjonsverdien."
+
+## RIGHT ##
+def profil(x, t):
+    return (x-2*t)**2
+
+## WRONG ##
+def profil(x, t):
+    return x**2-2*t
+```
+
+#### 3. Velg riktig rand
+
+Skriv `innstrom(a)` som gir teksten `"venstre"` eller `"høyre"` for siden der signalet kommer inn i intervallet. Hastigheten $a$ er positiv mot høyre og aldri null.
+
+```{py-exercise}
+#| label: pde-3-innstrom
+#| caption: Velg riktig rand
+#| task: Skriv innstrom(a) som gir teksten "venstre" eller "høyre" for siden der signalet kommer inn i intervallet. Hastigheten a er positiv mot høyre og aldri null.
+#| show-test-hints: true
+# Skriv koden her
+
+## TESTS ##
+assert (lambda resultat: resultat == 'venstre')(innstrom(2)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
+assert (lambda resultat: resultat == 'høyre')(innstrom(-3)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
+assert (lambda resultat: resultat == 'høyre')(innstrom(-0.1)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
+assert (lambda resultat: resultat == 'venstre')(innstrom(0.5)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
+
+## RIGHT ##
+def innstrom(a):
+    return "venstre" if a > 0 else "høyre"
+
+## WRONG ##
+def innstrom(a):
+    return "høyre" if a > 0 else "venstre"
+```
+
+**Oppgave 4–5 · Prøv startkoden og endre den**
+
+#### 4. Tidsavhengig randverdi
+
+Koden setter begge endene av en liste med minst tre verdier til null. Endre venstre randverdi til $2t$. Returner listen med uendrede indre verdier og høyre rand lik null.
+
+```{py-exercise}
+#| label: pde-3-rand
+#| caption: Tidsavhengig randverdi
+#| task: Endre funksjonen rand(u, t). Koden setter begge endene av en liste med minst tre verdier til null. Endre venstre randverdi til 2t. Returner listen med uendrede indre verdier og høyre rand lik null.
+#| show-test-hints: true
+def rand(u, t):
+    v = u.copy()
+    v[0], v[-1] = 0, 0
+    return v
+
+## TESTS ##
+assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 4, 0))))(rand([1, 4, 5], 1)), "Den venstre randen har indeks 0."
+assert (lambda resultat: len(resultat) == 4 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -2, 4, 0))))(rand([3, -2, 4, 8], 0.25)), "Den venstre randen har indeks 0."
+assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 0))))(rand([2, 1, 3], 0)), "Den venstre randen har indeks 0."
+
+## RIGHT ##
+def rand(u, t):
+    v = u.copy()
+    v[0], v[-1] = 2*t, 0
+    return v
+
+## WRONG ##
+def rand(u, t):
+    v = u.copy()
+    v[0], v[-1] = 0, 0
+    return v
+```
+
+#### 5. Ett steg med Lax–Friedrichs
+
+Koden tar gjennomsnittet av naboene `v` til venstre og `h` til høyre. Trekk også fra transportleddet $r(h-v)/2$, der $r$ er hastighet ganger tidssteg delt på romsteg.
+
+```{py-exercise}
+#| label: pde-3-lax
+#| caption: Ett steg med Lax–Friedrichs
+#| task: Endre funksjonen lax(v, h, r). Koden tar gjennomsnittet av naboene v til venstre og h til høyre. Trekk også fra transportleddet r(h-v)/2, der r er hastighet ganger tidssteg delt på romsteg.
+#| show-test-hints: true
+def lax(v, h, r):
+    snitt = (v+h)/2
+    return snitt
+
+## TESTS ##
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(2, 6, 1)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(1, 3, 0)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(lax(5, 1, 0.5)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
+assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(-1, 3, -0.5)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
+
+## RIGHT ##
+def lax(v, h, r):
+    snitt = (v+h)/2
+    return snitt - r*(h-v)/2
+
+## WRONG ##
+def lax(v, h, r):
+    snitt = (v+h)/2
+    return snitt
+```

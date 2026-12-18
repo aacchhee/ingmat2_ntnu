@@ -1,10 +1,17 @@
 ---
-title: "09 - Varmeligning"
+title: "Del 6 – Varmeligning"
 ---
 
-Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+
+::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m11_1.md >}}
+
+## 6.5 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-6.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Dirichletbetingelser](page10.qmd#pde-8-4) · [Euler i 2D](page13.qmd#pde-11-2)

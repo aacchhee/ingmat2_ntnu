@@ -13,6 +13,9 @@ title: "Del 4 – Taylors teorem"
 ## 4.3 Taylors teorem – flere variabler
 {{< include ../_includes/module4/m4_3.md >}}
 
+## 4.4 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/felles-4.md >}}
+
 :::
 
 ::: {.lesson-related}

@@ -19,6 +19,9 @@ title: "Del 2 – Derivasjon i flere dimensjoner"
 ## 2.5 Andrederiverte
 {{< include ../_includes/module2/m2_5.md >}}
 
+## 2.6 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/felles-2.md >}}
+
 :::
 
 ::: {.lesson-related}

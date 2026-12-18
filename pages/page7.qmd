@@ -1,8 +1,15 @@
 ---
-title: "02 - Numeriske metoder"
+title: "Del 2 – Numeriske metoder"
 ---
 
+::: {.panel-tabset}
+
 {{< include ../_includes/module_pde/m7_1.md >}}
+
+## 2.5 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-2.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Visualisering](page2.qmd#visualisering) · [Partiellderiverte](page3.qmd#partiellderiverte) · [Taylors teorem](page5.qmd#taylors-teorem)

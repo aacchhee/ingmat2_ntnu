@@ -1,6 +1,7 @@
 """Check source cells against the rendered CTM pages after quarto render."""
 from html.parser import HTMLParser
 from pathlib import Path
+import ast
 import json
 import re
 from urllib.parse import unquote, urlsplit
@@ -10,6 +11,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.cells = 0
+        self.exercises = []
         self.tabs = 0
         self.tabsets = 0
         self.targets = 0
@@ -20,6 +22,8 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.add(attrs["id"])
+        if attrs.get("data-ctm-component") == "py-exercise":
+            self.exercises.append(attrs["data-ctm-id"])
         self.tabsets += attrs.get("role") == "tablist"
         self.tabs += attrs.get("role") == "tab"
         self.targets += "ctm-tab-target" in attrs.get("class", "").split()
@@ -37,6 +41,7 @@ root = Path(__file__).resolve().parents[1]
 site = root / "_site"
 assert (site / "index.html").exists() and (site / "coi-serviceworker.js").exists()
 labels = set()
+exercise_ids = set()
 pages = sorted((root / "pages").glob("*.qmd"))
 documents = {}
 for page in pages:
@@ -50,6 +55,28 @@ for page in pages:
     assert "lesson-related" in html and "lesson-steps" in html, page
     assert parser.cells == len(cells) > 0, (page, parser.cells, len(cells))
     assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
+    if page.stem != "page1":
+        part = int(page.stem[4:])
+        part -= 1 if part <= 5 else 5
+        assert f'title: "Del {part} – ' in source, page
+        numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)
+        assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
+        assert f"## {numbers[-1]} Grunnoppgaver {{#grunnoppgaver}}" in source, page
+        practice = source.split("{#grunnoppgaver}", 1)[1]
+        blocks = re.findall(r"^```\{py-exercise\}\n(.*?)^```", practice, re.M | re.S)
+        assert len(blocks) == len(parser.exercises) == 5, page
+        for i, block in enumerate(blocks):
+            label = re.match(r"#\| label: ([\w-]+)\n", block)[1]
+            assert label == parser.exercises[i] and label not in exercise_ids, label
+            exercise_ids.add(label)
+            starter, tests = block.split("## TESTS ##")
+            assert "## RIGHT ##" in tests and "## WRONG ##" in tests, label
+            # The component checks both answers at render time.
+            statements = ast.parse(starter).body
+            if i < 3:
+                assert not statements, label
+            else:
+                assert statements and isinstance(statements[0], ast.FunctionDef), label
     for cell in cells:
         compile(cell, str(page), "exec")
         label = re.match(r"#\| label: ([\w-]+)\n", cell)
@@ -59,6 +86,7 @@ for page in pages:
         if "animation.FuncAnimation" in cell:
             assert "plt.show()" in cell and "display(ani)" in cell, label[1]
 
+assert len(exercise_ids) == 60 and not exercise_ids.intersection(labels)
 home = Page()
 home.feed((site / "index.html").read_text(encoding="utf8"))
 documents[(site / "index.html").resolve()] = home
@@ -73,4 +101,4 @@ for path, document in documents.items():
 receipt = json.loads((root / ".private-extensions/resolved-repos.json").read_text())
 pin = receipt["repositories"]["ctm-assessment"]["commit"]
 assert f"ref: {pin}" in (root / "quarto-extensions.yml").read_text()
-print(f"{len(pages)} lessons, {len(labels)} Python windows, CTM Assessment {pin}")
+print(f"{len(pages)} lessons, {len(labels)} Python windows, {len(exercise_ids)} graded tasks, CTM Assessment {pin}")

@@ -1,10 +1,17 @@
 ---
-title: "11 - Varmeligning, 2D (rom)"
+title: "Del 8 – Varmeligning, 2D (rom)"
 ---
 
-Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+
+::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m13_1.md >}}
+
+## 8.5 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-8.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Euler i 1D](page11.qmd#pde-9-3) · [Kroneckerprodukt](page12.qmd#pde-10-3) · [Randbetingelser i 2D](page12.qmd#pde-10-4)

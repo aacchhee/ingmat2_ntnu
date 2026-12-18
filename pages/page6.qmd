@@ -1,8 +1,15 @@
 ---
-title: "01 - Innføring"
+title: "Del 1 – Innføring"
 ---
 
+::: {.panel-tabset}
+
 {{< include ../_includes/module_pde/m6_1.md >}}
+
+## 1.5 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-1.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Transportligninger](page8.qmd#pde-3-1) · [Bevaringslover](page9.qmd#pde-6-1)

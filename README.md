@@ -31,7 +31,7 @@ av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
 ### Navigasjon
 
 Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
-`## 10.3 Kroneckerprodukt {#pde-10-3}`. Bruk vanlige underoverskrifter
+`## 7.3 Kroneckerprodukt {#pde-10-3}`. Bruk vanlige underoverskrifter
 og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
 fane hentes fra overskriftene. Legg lenker til beslektede temaer i
 `.lesson-related` etter fanene, for eksempel
@@ -41,3 +41,17 @@ Fanene deler Python-tilstand. En lenke til en annen side åpner et eget
 Python-miljø. Oppgi hvilke tidligere kodevinduer som må kjøres når et
 eksempel bygger på dem. Kjør `python scripts/check-course.py` etter
 rendering for å kontrollere fanene og lokale lenker med fragment.
+
+### Grunnoppgaver
+
+Hver fagdel avsluttes med fanen `#grunnoppgaver`. De fem oppgavene i
+`_includes/skills/` bruker `py-exercise` og deler ingen variabler med
+kodeeksemplene. De tre første har bare en kommentar i redigeringsfeltet.
+De to siste har kjørbar startkode som skal endres.
+
+Behold oppgavenes etiketter når du redigerer, slik at studentene finner
+igjen lagrede svar. Ta med en modelløsning etter `## RIGHT ##` og en
+vanlig feil etter `## WRONG ##`. Quarto kontrollerer dem under rendering.
+
+Nummereringen starter på 1 i hver modul. Behold eksisterende mål som
+`#pde-10-3` selv om nummeret på fanen endres. Da virker gamle lenker.

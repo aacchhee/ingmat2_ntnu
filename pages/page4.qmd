@@ -16,6 +16,9 @@ title: "Del 3 – Kritiske punkt og optimering"
 ## 3.4 Med tre variabler
 {{< include ../_includes/module3/m3_4.md >}}
 
+## 3.5 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/felles-3.md >}}
+
 :::
 
 ::: {.lesson-related}

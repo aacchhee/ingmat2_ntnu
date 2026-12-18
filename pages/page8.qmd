@@ -1,10 +1,17 @@
 ---
-title: "03 - Innføring transportligninger"
+title: "Del 3 – Transportligninger"
 ---
 
-Kodevinduene deler variabler. Kjør dem i rekkefølge fra første fane.
+Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+
+::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m8_1.md >}}
+
+## 3.4 Grunnoppgaver {#grunnoppgaver}
+{{< include ../_includes/skills/pde-3.md >}}
+
+:::
 
 ::: {.lesson-related}
 **Se også** · [Transport](page6.qmd#pde-1-2) · [Lax–Friedrichs for bevaringslover](page9.qmd#pde-6-2)
