@@ -50,4 +50,5 @@ format:
     css: styles.css
     include-after-body:
       - _includes/navigation.html
+      - _includes/toolbar.html
       - _includes/notebook.html
