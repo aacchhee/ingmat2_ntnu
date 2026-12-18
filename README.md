@@ -21,7 +21,7 @@ Rediger sidene i `pages/` og eksemplene i `_includes/`.
 plott og animasjoner som virker både på nettsiden og i Jupyter.
 
 Kjør kodevinduene ovenfra og ned på hver side. Prøv også en endring
-uten å kjøre cellen. Velg **Last ned Jupyter-notatbok (.ipynb)** og
+uten å kjøre cellen. Velg **Last ned som Jupyter-notatbok (.ipynb)** og
 sjekk at den nye koden er med. Bruk Jupyter med NumPy og Matplotlib
 for å kjøre notatboken fra starten.
 

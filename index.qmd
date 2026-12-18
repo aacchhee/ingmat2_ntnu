@@ -6,4 +6,4 @@ format: html
 
 Velg en del i menyen eller [prøv Python i nettleseren](pages/page1.qmd).
 
-Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk **Last ned Jupyter-notatbok (.ipynb)** øverst på en side med kode for å fortsette i Jupyter med dine egne endringer.
+Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk **Last ned som Jupyter-notatbok (.ipynb)** nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.

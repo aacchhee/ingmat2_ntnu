@@ -31,7 +31,7 @@ for page in pages:
     parser = Page()
     parser.feed(html)
     assert parser.cells == len(cells) > 0, (page, parser.cells, len(cells))
-    assert "ctm-export.js" in html and "Last ned Jupyter-notatbok (.ipynb)" in html, page
+    assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
     for cell in cells:
         compile(cell, str(page), "exec")
         label = re.match(r"#\| label: ([\w-]+)\n", cell)
