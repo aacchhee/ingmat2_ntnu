@@ -1,8 +1,16 @@
 project:
   type: website
+  render:
+    - index.qmd
+    - pages/*.qmd
+
+lang: nb
+engine: markdown
 
 filters:
-  - pyodide
+  - path: _extensions/ctm-assessment/tab-ids.lua
+    at: pre-ast
+  - ctm-assessment
 
 website:
   title: "Matematikk"
@@ -33,4 +41,8 @@ website:
 format:
   html:
     theme: cosmo
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js
     css: styles.css
+    include-after-body: _includes/notebook.html

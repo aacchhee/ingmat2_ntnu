@@ -1,0 +1,3 @@
+PyYAML>=6
+sympy==1.13.3
+networkx>=3.4  # CTM Assessment's checker build

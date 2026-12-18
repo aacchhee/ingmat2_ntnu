@@ -11,27 +11,25 @@ Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
 
 ## Slik bruker du kodevinduet
 
-- **Run Code**: kjører koden i vinduet
-- **AddCodeBlock**: legger til et nytt Python-vindu
-- **Restart**: nullstiller Python-miljøet
+- Velg **Kjør koden** eller trykk **Shift + Enter** for å kjøre et kodevindu.
+- Velg **+ Kodeblokk** for å prøve en idé i et nytt vindu.
+- Velg **Stopp** for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.
 
-Du kan fritt endre koden og eksperimentere.  Last ned hele sida på nytt dersom noe ser tungt eller ødelagt ut.
+Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.
 
 ---
 
 ## Eksempel: enkel Python-kode
 
 ```{pyodide-python}
+#| label: ide
 import numpy as np
 import matplotlib.pyplot as plt
-
-plt.close("all")
 
 x = np.linspace(0, 2*np.pi, 200)
 y = np.sin(x)
 
-fig = plt.figure()
-ax = fig.add_subplot(111)
+fig, ax = plt.subplots()
 ax.plot(x, y)
 ax.set_title("y = sin(x)")
 
@@ -40,13 +38,15 @@ plt.show()
 
 ---
 
-## Tips
+## Figurer
 
-- Du kan kopiere kode mellom blokker
-- Feilmeldinger vises direkte under koden
-- Figurer kan lastes ned fra nettleseren
-- Din kode blir ikke lagra. Du må kopiere koden et annet sted (VSCode/Editor/o.l.) og så lagre.
-- **Pyodide** har et litt anspent forhold til matplotlib. Skal du plotte noe selv, kan du oppleve å få feilmeldinger fra matplotlib. Disse handler i al hovedsak om setup av lerrettet. Ta et fungerende eksempel fra en av modulene og modifiser det slik at det plotter det du trenger. 
+Avslutt med `plt.show()` for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.
+
+## Ta vare på arbeidet ditt
+
+Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.
+
+Velg **Last ned Jupyter-notatbok (.ipynb)** øverst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.
 
 ## Issues? Bugs? Forbedringsforslag?
 
