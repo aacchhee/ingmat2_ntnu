@@ -6,7 +6,7 @@ format: html
 
 Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.
 
-[Prøv Python](pages/page1.qmd) · [Fellesmodul](#fellesmodul) · [Partielle differensialligninger](#pde) · [Animasjoner](#animasjoner)
+[Prøv Python](pages/page1.qmd) · [Fellesmodul](#fellesmodul) · [Partielle differensialligninger](#pde)
 
 Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den første linjen i funksjonen er fylt ut i alle oppgavene. I de tre første skriver du resten av koden selv. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart. I kapitlene om partielle differensialligninger får du også en sjette oppgave. Der skal du finne og rette en feil i en løsning. Bruk **Kjør** og sammenlign resultatet med det du forventer.
 
@@ -35,14 +35,6 @@ Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den først
 | [8](pages/page13.qmd){aria-label="Partielle differensialligninger 8 – Varmeledning i en plate"} | **Hvordan fordeler varmen seg i en plate når vi varmer opp én kant og holder de tre andre kalde?** | Vi kombinerer rutenettet fra kapittel 7 med tidsstegene fra kapittel 6. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt. |
 
 :::
-
-## Animasjoner {#animasjoner}
-
-Åpne fanen du vil se. Kjør kodevinduene i den fanen ovenfra og ned.
-
-- [Transport](pages/page6.qmd#pde-1-2) · [Analytisk løsning](pages/page8.qmd#pde-3-1) · [Numerisk transport](pages/page8.qmd#pde-3-3)
-- [Hvordan sjokk oppstår](pages/page9.qmd#pde-6-3) · [Sjokkets hastighet](pages/page9.qmd#pde-6-4) · [Fortynningsbølge](pages/page9.qmd#pde-6-5)
-- [Varmeledning i en stav](pages/page11.qmd#pde-9-4) · [Varmeledning i en plate](pages/page13.qmd#pde-11-4)
 
 ## Arbeid med Python
 

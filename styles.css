@@ -274,3 +274,19 @@ main .lesson-bar .lesson-more {
   color: #12633f;
   background: #d7f4e6;
 }
+
+/* Give each adjacent chapter title a full line on a narrow phone. */
+@media (max-width: 480px) {
+  nav.page-navigation {
+    flex-direction: column;
+    gap: .75rem;
+  }
+  nav.page-navigation .nav-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  nav.page-navigation .nav-page-text {
+    overflow-wrap: anywhere;
+  }
+}
