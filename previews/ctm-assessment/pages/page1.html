@@ -30,6 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../pages/page2.html" rel="next">
+<link href="../index.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -45,6 +47,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
@@ -57,7 +61,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -160,7 +163,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nfig, ax = plt.subplots()\nax.plot(x, y)\nax.set_title(\"y = sin(x)\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"403ff1ceaad9c401","ctm-store-id":"ide","ctm-store-save":true,"ctm-store-source":"322bd2428b8319c2","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel: enkel Python-kode"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ide","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"ide","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nfig, ax = plt.subplots()\nax.plot(x, y)\nax.set_title(\"y = sin(x)\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1e74b010a9066d14","ctm-store-id":"ide","ctm-store-save":true,"ctm-store-source":"b8c337315b37ab14","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Python-eksempel"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ide","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"ide","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -233,6 +236,12 @@ globalThis.qpyodideLocalStorageOptions = {
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link active">
@@ -378,13 +387,17 @@ globalThis.qpyodideLocalStorageOptions = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<section id="velkommen" class="level2">
-<h2 class="anchored" data-anchor-id="velkommen">Velkommen</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Python i nettleseren</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Lagre og eksportere</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Tilbakemelding</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="python-i-nettleseren" class="ctm-tab-target">
+
+</div>
 <p>Denne siden er en <strong>mini-IDE</strong> for Python som kjører direkte i nettleseren ved hjelp av <strong>Pyodide</strong>. Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.</p>
 <hr>
-</section>
-<section id="slik-bruker-du-kodevinduet" class="level2">
-<h2 class="anchored" data-anchor-id="slik-bruker-du-kodevinduet">Slik bruker du kodevinduet</h2>
+<section id="slik-bruker-du-kodevinduet" class="level3">
+<h3 class="anchored" data-anchor-id="slik-bruker-du-kodevinduet">Slik bruker du kodevinduet</h3>
 <ul>
 <li>Velg <strong>Kjør koden</strong> eller trykk <strong>Shift + Enter</strong> for å kjøre et kodevindu.</li>
 <li>Velg <strong>+ Kodeblokk</strong> for å prøve en idé i et nytt vindu.</li>
@@ -393,23 +406,28 @@ globalThis.qpyodideLocalStorageOptions = {
 <p>Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.</p>
 <hr>
 </section>
-<section id="eksempel-enkel-python-kode" class="level2">
-<h2 class="anchored" data-anchor-id="eksempel-enkel-python-kode">Eksempel: enkel Python-kode</h2>
+<section id="python-eksempel" class="level3">
+<h3 class="anchored" data-anchor-id="python-eksempel">Python-eksempel</h3>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <hr>
 </section>
-<section id="figurer" class="level2">
-<h2 class="anchored" data-anchor-id="figurer">Figurer</h2>
+<section id="figurer" class="level3">
+<h3 class="anchored" data-anchor-id="figurer">Figurer</h3>
 <p>Avslutt med <code>plt.show()</code> for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.</p>
 </section>
-<section id="ta-vare-på-arbeidet-ditt" class="level2">
-<h2 class="anchored" data-anchor-id="ta-vare-på-arbeidet-ditt">Ta vare på arbeidet ditt</h2>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="lagre-og-eksportere" class="ctm-tab-target">
+
+</div>
 <p>Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.</p>
 <p>Velg <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.</p>
-</section>
-<section id="issues-bugs-forbedringsforslag" class="level2">
-<h2 class="anchored" data-anchor-id="issues-bugs-forbedringsforslag">Issues? Bugs? Forbedringsforslag?</h2>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="tilbakemelding" class="ctm-tab-target">
+
+</div>
 <section id="ordentlig-metode" class="level3">
 <h3 class="anchored" data-anchor-id="ordentlig-metode">Ordentlig metode</h3>
 <p>Åpne ei sak på github <a href="https://github.com/aacchhee/ingmat2_ntnu" class="uri">https://github.com/aacchhee/ingmat2_ntnu</a>. Lag en god beskrivelse av saka.</p>
@@ -421,15 +439,45 @@ globalThis.qpyodideLocalStorageOptions = {
 <section id="siste-utvei" class="level3">
 <h3 class="anchored" data-anchor-id="siste-utvei">Siste utvei</h3>
 <p>Det er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til <a href="mailto:andrey.chesnokov@ntnu.no" class="email">andrey.chesnokov@ntnu.no</a> og beskriv saka i eposten.</p>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/page2.html#visualisering">Kurveplott og flater</a> · <a href="../pages/page7.html#pde-2-2">Rutenett i NumPy</a></p>
+</div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"ide","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"322bd2428b8319c2"},{"component":"pyodide-interaktiv","id":"extra:ide","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"403ff1ceaad9c401"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"ide","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"b8c337315b37ab14"},{"component":"pyodide-interaktiv","id":"extra:ide","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"1e74b010a9066d14"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
-</section>
-</section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const chapter = document.querySelector("main");
@@ -868,6 +916,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Oversikt">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Oversikt</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/page2.html" class="pagination-link" aria-label="Del 1 – Funksjoner av flere variabler">
+        <span class="nav-page-text">Del 1 – Funksjoner av flere variabler</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

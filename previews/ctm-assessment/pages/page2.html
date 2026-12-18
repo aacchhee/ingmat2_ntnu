@@ -30,6 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../pages/page3.html" rel="next">
+<link href="../pages/page1.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -264,6 +266,12 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">IDE</span></a>
   </div>
@@ -408,19 +416,17 @@ window.Quarto = {
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-8-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-1" role="tab" aria-controls="tabset-8-1" aria-selected="true" href="">1.1 Definisjoner</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-2" role="tab" aria-controls="tabset-8-2" aria-selected="false" href="">1.2 Visualisering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-8-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-8-3" role="tab" aria-controls="tabset-8-3" aria-selected="false" href="">1.3 Eksempler</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Definisjoner</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Visualisering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Eksempler</a></li></ul>
 <div class="tab-content">
-<div id="tabset-8-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-8-1-tab">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="definisjoner" class="ctm-tab-target">
 
 </div>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">Funksjoner generelt</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">Funksjoner av flere variable</a></li></ul>
-<div class="tab-content">
-<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
-<div id="funksjoner-generelt" class="ctm-tab-target">
-
+<div class="lesson-jumps">
+<p><a href="#funksjoner-generelt">Funksjoner generelt</a> · <a href="#eksempel-1---endelige-mengder">Endelige mengder</a> · <a href="#eksempel-2---lineære-transformasjoner">Lineære transformasjoner</a> · <a href="#eksempel-3---løsninger-til-ordinære-differensialligninger">Differensialligninger</a> · <a href="#funksjoner-av-flere-variable">Flere variabler</a></p>
 </div>
+<section id="funksjoner-generelt" class="level3">
+<h3 class="anchored" data-anchor-id="funksjoner-generelt">Funksjoner generelt</h3>
 <p>Her kommer en påminnelse av diverse begrep rundt funksjoner som vi lærte i matematikk 1. Mer informasjon om begrepene kan du finne ved å lese <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/03%3A_Linear_Transformations_and_Matrix_Algebra/3.01%3A_Matrix_Transformations">her</a>.</p>
 <p>En funksjon <span class="math inline">\(f\)</span> som går fra mengden <span class="math inline">\(X\)</span> til mengden <span class="math inline">\(Y\)</span> blir ofte skrevet som <span class="math inline">\(f:X\rightarrow Y\)</span>. En funksjon kan tenkes på som en regel, en måling eller en algoritme som sender hvert element <span class="math inline">\(x\in X\)</span> til et unikt annet element <span class="math inline">\(f(x)\in Y\)</span>. De ulike mengdene forbundet med funksjonen <span class="math inline">\(f\)</span> har følgende navn:</p>
 <ul>
@@ -429,13 +435,8 @@ window.Quarto = {
 <li><em>Verdimengde</em> (kodomene, bilde, output): Undermengden <span class="math inline">\(f(X)\)</span> av <span class="math inline">\(Y\)</span>, som består av alle elementene <span class="math inline">\(f(x)\)</span> som vi kan lage ved å anvende <span class="math inline">\(f\)</span> på elementene <span class="math inline">\(x\in X\)</span>.</li>
 </ul>
 <p>Vi har sett i matematikk 1 at funksjoner kan være injektive, surjektive og bijektive. Hvis du trenger en påminnelse, så kan du gå tilbake til fagstoffet i matematikk 1. Du kan også lese mer <a href="https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/03%3A_Linear_Transformations_and_Matrix_Algebra/3.02%3A_One-to-one_and_Onto_Transformations">her</a>. En kort oppsummering av disse egenskapene er: - <em>Injektiv</em> (en-til-en): Alle elementer i verdimengden <span class="math inline">\(f(X)\)</span> treffes av bare et element <span class="math inline">\(x\in X\)</span>. - <em>Surjektiv</em>: Alle elementer i verdiområdet <span class="math inline">\(Y\)</span> kan treffes. - <em>Bijektiv</em>: Både injektiv og surjektiv.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Eksempel 1 - endelige mengder</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Eksempel 2 - lineære transformasjoner</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Eksempel 3 - løsninger til ordinære differensialligninger</a></li></ul>
-<div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="eksempel-1---endelige-mengder" class="ctm-tab-target">
-
-</div>
+<section id="eksempel-1---endelige-mengder" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-1---endelige-mengder">Eksempel 1 - endelige mengder</h4>
 <p>For eksempel, om domenet er mengden <span class="math inline">\(X = \{1,2,3\}\)</span> og verdiområdet er <span class="math inline">\(Y=\{4,5,6\}\)</span> kan vi lage funksjonene <span class="math inline">\(f:X\to Y\)</span> og <span class="math inline">\(g:X\to Y\)</span> som følger:</p>
 <ol type="1">
 <li><span class="math inline">\(f(1)=4\)</span>, <span class="math inline">\(f(2)=5\)</span>, <span class="math inline">\(f(3)=4\)</span></li>
@@ -443,11 +444,9 @@ window.Quarto = {
 </ol>
 <p>Funksjonen <span class="math inline">\(g\)</span> er bijektiv, da alle elementene i <span class="math inline">\(Y\)</span> er truffet av nøyaktig ett element i <span class="math inline">\(X\)</span>.</p>
 <p>Funksjoner definert på endelige mengder er kanskje mest relevant for IMAx2024.</p>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="eksempel-2---lineære-transformasjoner" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="eksempel-2---lineære-transformasjoner" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-2---lineære-transformasjoner">Eksempel 2 - lineære transformasjoner</h4>
 <p>I matematikk 1 så vi på lineære transformasjoner (se lenkene over for en påminnelse).</p>
 <p>Ta for eksempel matrisetransformasjonen <span class="math inline">\(f(\vec{x}) = A\vec{x}\)</span>, hvor <span class="math display">\[
 A = \begin{pmatrix}
@@ -455,8 +454,8 @@ A = \begin{pmatrix}
 -2 &amp; 1 &amp; -1
 \end{pmatrix}.
 \]</span></p>
-<section id="oppgave" class="level4">
-<h4 class="anchored" data-anchor-id="oppgave">Oppgave:</h4>
+<section id="oppgave" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave">Oppgave:</h5>
 <p>For funksjonen <span class="math inline">\(f\)</span> over, hva er</p>
 <ol type="1">
 <li>definisjonsmengden?</li>
@@ -470,11 +469,9 @@ A = \begin{pmatrix}
 <li>bijektiv?</li>
 </ol>
 </section>
-</div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="eksempel-3---løsninger-til-ordinære-differensialligninger" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="eksempel-3---løsninger-til-ordinære-differensialligninger" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-3---løsninger-til-ordinære-differensialligninger">Eksempel 3 - løsninger til ordinære differensialligninger</h4>
 <p>Vi ser på differensialligningen:</p>
 <p><span class="math display">\[
 x^2 \frac{d^2 y}{dx^2} + x\frac{dy}{dx} + (x^2-1) y = 0, \quad y(0) = 0,\, y'(0) = 1.
@@ -491,8 +488,8 @@ x^2 \frac{d^2 y}{dx^2} + x\frac{dy}{dx} + (x^2-1) y = 0, \quad y(0) = 0,\, y'(0)
 1 \\ 0
 \end{pmatrix}.
 \]</span> Her er løsningen <span class="math inline">\(\vec{x}\)</span> en funksjon fra <span class="math inline">\(\mathbb{R}\)</span> til <span class="math inline">\(\mathbb{R}^2\)</span>.</p>
-<section id="oppgave-1" class="level4">
-<h4 class="anchored" data-anchor-id="oppgave-1">Oppgave:</h4>
+<section id="oppgave-1" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-1">Oppgave:</h5>
 <ol type="1">
 <li>Plott funksjonen <span class="math inline">\(y\)</span> gitt som løsningen på problemet over. Hva tror du defininsjonsmengden, verdiområdet og verdimengden er?</li>
 <li>Gjør det samme med løsningen til <span class="math display">\[
@@ -500,64 +497,50 @@ y' = y^2 + 1, \quad y(0) = 0.
 \]</span></li>
 </ol>
 </section>
-</div>
-</div>
-</div>
-</div>
-<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
-<div id="funksjoner-av-flere-variable" class="ctm-tab-target">
-
-</div>
+</section>
+</section>
+<section id="funksjoner-av-flere-variable" class="level3">
+<h3 class="anchored" data-anchor-id="funksjoner-av-flere-variable">Funksjoner av flere variable</h3>
 <p>En <em>funksjon av flere variable</em>, eller <em>flervariabelfunksjon</em>, i matematikk 2 er en funksjon <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}\)</span>. Vi sier da også at <span class="math inline">\(f\)</span> er en funksjon av <span class="math inline">\(n\)</span> variable.</p>
 <p>Funksjoner på den mer generelle formen <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}^m\)</span> er tema i matematikk 3. Når <span class="math inline">\(m&gt;1\)</span> så sier vi også at funksjonen er <em>vektorvaluert</em>.</p>
 <p>En funksjon <span class="math inline">\(f:\mathbb{R}^n\rightarrow \mathbb{R}\)</span> kan forstås som en funksjon fra vektorer (eller punkter) til skalarer (dvs. tall). Slike funksjoner kalles derfor også <em>skalare funksjoner</em>.</p>
 <p>For eksempel så kan en funksjon av to variable forstås som en funksjon på vektorer i planet. Vi kan skrive enten <span class="math inline">\(f:\mathbb{R} \times
 \mathbb{R} \rightarrow \mathbb{R}\)</span> eller <span class="math inline">\(\mathbb{R}^2\rightarrow\mathbb{R}\)</span> for tovariabelfunksjoner.</p>
 <p>Vi kommer til å ha spesielt fokus på funksjoner av to variable. La oss se på noen eksempler på slike funksjoner.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Eksempel 4</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Eksempel 5</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Eksempel 6</a></li></ul>
-<div class="tab-content">
-<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
-<div id="eksempel-4" class="ctm-tab-target">
-
-</div>
+<section id="eksempel-4" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-4">Eksempel 4</h4>
 <p>La <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span> være gitt ved formelen <span class="math display">\[f(x,y)=x-y.\]</span> Dette er et eksempel på en funksjon av to variable. Her kan vi sette inn et punkt <span class="math inline">\((x,y)\)</span>, som for eksempel <span class="math inline">\(x=1\)</span> og <span class="math inline">\(y=2\)</span>, og få ut verdien <span class="math display">\[f(1,2)=1-2=-1.\]</span> Dette er også et eksempel på en lineær transformasjon, da vi kan skrive funksjonen på matriseformen <span class="math display">\[f(x,y)=\begin{pmatrix}
 1 &amp; -1
 \end{pmatrix}\begin{pmatrix}
 x\\  y
 \end{pmatrix}.\]</span></p>
-</div>
-<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div id="eksempel-5" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="eksempel-5" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-5">Eksempel 5</h4>
 <p>Et annet eksempel er funksjonen <span class="math inline">\(g:\mathbb{R}^2\to \mathbb{R}\)</span>, som er definert som <span class="math display">\[g(x,y)=\cos(x+y).\]</span> Hvis vi bruker verdiene <span class="math inline">\(x=5\pi\)</span> og <span class="math inline">\(y=3\pi\)</span>, så får vi</p>
 <p><span class="math display">\[g(5\pi, 3\pi)=\cos(5\pi+3\pi)=\cos(8\pi)=1.\]</span></p>
 <p>En annen måte å si det på er at om vi setter inn punktet <span class="math inline">\((5\pi, 3\pi)\)</span> i <span class="math inline">\(f\)</span>, så får vi ut verdien <span class="math inline">\(g(5\pi, 3\pi)=1.\)</span></p>
-</div>
-<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
-<div id="eksempel-6" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="eksempel-6" class="level4">
+<h4 class="anchored" data-anchor-id="eksempel-6">Eksempel 6</h4>
 <p>Et siste eksempel er funksjonen <span class="math inline">\(h:\mathbb{R}^3\to \mathbb{R}\)</span> definert som <span class="math display">\[h(x,y,z)=x^2-y^2+z.\]</span> Om vi setter inn punktet <span class="math inline">\((1,2,3)\)</span>, så får vi verdien <span class="math display">\[h(1,2,3)=1^2-2^2+3=1-4+3=0.\]</span></p>
-<section id="oppgave-2" class="level4">
-<h4 class="anchored" data-anchor-id="oppgave-2">Oppgave:</h4>
+<section id="oppgave-2" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-2">Oppgave:</h5>
 <ul>
 <li>Hva får du om du setter inn punktet <span class="math inline">\((4,1)\)</span> i funksjonen <span class="math inline">\(f\)</span>?</li>
 <li>Hvor mange variable har funksjonene <span class="math inline">\(g\)</span> og <span class="math inline">\(h\)</span> i eksemplene over?</li>
 <li>Hva får du om du setter inn punktet <span class="math inline">\((2,3,4)\)</span> i funksjonen <span class="math inline">\(h\)</span>?</li>
 </ul>
 </section>
+</section>
+</section>
 </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div id="tabset-8-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-2-tab">
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="visualisering" class="ctm-tab-target">
 
+</div>
+<div class="lesson-jumps">
+<p><a href="#kurveplott">Kurver</a> · <a href="#kurveplott-i-rommet">Kurver i rommet</a> · <a href="#overflateplott">Overflateplott</a> · <a href="#nivåkurveplott">Nivåkurver</a> · <a href="#varmeplott">Varmeplott</a></p>
 </div>
 <p>En funksjon <span class="math inline">\(\mathbb{R}\rightarrow\mathbb{R}\)</span> kan visualiseres ved å tegne et bilde av grafen til funksjonen. Hvor lett det er å visualisere funksjoner <span class="math inline">\(\mathbb{R}^m\rightarrow\mathbb{R}^n\)</span> er avhengig av dimensjonene <span class="math inline">\(n\)</span> og <span class="math inline">\(m\)</span>. Det er ikke lett å visualisere vektorer med dimensjon 4 eller større.</p>
 <p>I dette notatet kommer vi til å se på visualiseringe av følgende funksjoner:</p>
@@ -570,27 +553,15 @@ x\\  y
 <li>Varmeplott</li>
 </ul></li>
 </ol>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" role="tab" aria-controls="tabset-6-1" aria-selected="true" href="">Kurveplott</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" role="tab" aria-controls="tabset-6-2" aria-selected="false" href="">Visualiseringer for skalare funksjoner av to variabler</a></li></ul>
-<div class="tab-content">
-<div id="tabset-6-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-6-1-tab">
-<div id="kurveplott" class="ctm-tab-target">
-
-</div>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">Kodeskisse for plotting</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">Kurveplott i planet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">Kurveplott i rommet</a></li></ul>
-<div class="tab-content">
-<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
-<div id="kodeskisse-for-plotting" class="ctm-tab-target">
-
-</div>
+<section id="kurveplott" class="level3">
+<h3 class="anchored" data-anchor-id="kurveplott">Kurveplott</h3>
+<section id="kodeskisse-for-plotting" class="level4">
+<h4 class="anchored" data-anchor-id="kodeskisse-for-plotting">Kodeskisse for plotting</h4>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</div>
-<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
-<div id="kurveplott-i-planet" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="kurveplott-i-planet" class="level4">
+<h4 class="anchored" data-anchor-id="kurveplott-i-planet">Kurveplott i planet</h4>
 <p>La oss si at vi ønsker å plotte banen til kurven</p>
 <p><span class="math display">\[f(t)=\left(\frac{t + t^3}{1 + t^4}, \frac{t - t^3}{1 + t^4}\right).\]</span></p>
 <p>Legg merke til at når <span class="math inline">\(t\to \infty\)</span> kommer denne kurven til å nærme seg origo, siden</p>
@@ -599,41 +570,30 @@ x\\  y
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Legg merke til at kurveplottet ikke gir oss informasjon om hvor partikelen befinner seg ved forskjellige tidspunkt. Det vil si at vi ikke vet hvor <span class="math inline">\(f(1)\)</span> bare ved å se på plottet. Likevel gir kurveplott oss en nyttig visualisering om hvordan partikelen beveger seg.</p>
-</div>
-<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
-<div id="kurveplott-i-rommet" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="kurveplott-i-rommet" class="level4">
+<h4 class="anchored" data-anchor-id="kurveplott-i-rommet">Kurveplott i rommet</h4>
 <p>På en lignende måte kan vi visualisere en kurve i rommet. I koden under plotter vi kurven</p>
 <p><span class="math display">\[g(t)=\left(\left(\frac{t^2}{4 \pi^2  } + 1\right)\sin(t),\left(\frac{t^2}{4 \pi^2} + 1\right)\cos(t),\frac{t}{2\pi} \right)\]</span></p>
 <p>for verdier i intervallet <span class="math inline">\([-4\pi, 4\pi]\)</span>.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Som vi ser, kommer partikelen til å bevege seg langs en slags spiral. Legg også merke til den første linjen med kode i cellen over. Her gir vi beskjed om at vi ønsker å plotte i 3D.</p>
-<section id="oppgave-3" class="level4">
-<h4 class="anchored" data-anchor-id="oppgave-3">Oppgave:</h4>
+<section id="oppgave-3" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-3">Oppgave:</h5>
 <p>Bruk kodefeltet under til å tegne kurven</p>
 <p><span class="math display">\[f(t)=\left(\cos(t), \sin(t)\right)\]</span></p>
 <p>for intervallet <span class="math inline">\([0,\pi]\)</span>.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-</div>
-</div>
-</div>
-</div>
-<div id="tabset-6-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-6-2-tab">
-<div id="visualiseringer-for-skalare-funksjoner-av-to-variabler" class="ctm-tab-target">
-
-</div>
+</section>
+</section>
+<section id="visualiseringer-for-skalare-funksjoner-av-to-variabler" class="level3">
+<h3 class="anchored" data-anchor-id="visualiseringer-for-skalare-funksjoner-av-to-variabler">Visualiseringer for skalare funksjoner av to variabler</h3>
 <p>Det finnes flere muligheter for visualisering av en funksjon <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span>. Den mest direkte analogien til grafen av en envariabelfunksjon er det som kalles <em>overflateplott</em>. I tillegg til dette skal vi også lære om <em>nivåkurveplott</em> og <em>varmeplott</em>.</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" role="tab" aria-controls="tabset-5-1" aria-selected="true" href="">Overflateplott</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-2" role="tab" aria-controls="tabset-5-2" aria-selected="false" href="">Nivåkurveplott</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-5-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-3" role="tab" aria-controls="tabset-5-3" aria-selected="false" href="">Varmeplott</a></li></ul>
-<div class="tab-content">
-<div id="tabset-5-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-5-1-tab">
-<div id="overflateplott" class="ctm-tab-target">
-
-</div>
+<section id="overflateplott" class="level4">
+<h4 class="anchored" data-anchor-id="overflateplott">Overflateplott</h4>
 <p>La oss si at vi ønsker å visualisere funksjonen</p>
 <p><span class="math display">\[f(x,y)=(1 - x/2 + x^5 + y^3) \exp(-x^2 - y^2).\]</span></p>
 <p>Igjen må vi velge hvor vi ønsker å tegne grafen. I koden under tegner vi den på rektangelet <span class="math inline">\([-3,3]\times [-4, 4]\)</span>. Det vil si at vi tegner overflaten <span class="math inline">\(x\)</span> verdier i intervallet <span class="math inline">\([-3,3]\)</span> og <span class="math inline">\(y\)</span> verdier i intervallet <span class="math inline">\([-4, 4]\)</span>.</p>
@@ -643,11 +603,9 @@ x\\  y
 <p>Vi kan endre på hvordan grafen blir tegnet om vi ønsker. For eksempel så kan vi legge til farger som gjør overflateplottet lettere å forstå.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</div>
-<div id="tabset-5-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-2-tab">
-<div id="nivåkurveplott" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="nivåkurveplott" class="level4">
+<h4 class="anchored" data-anchor-id="nivåkurveplott">Nivåkurveplott</h4>
 <p>Et alternativ til overflateplott er et såkalt <em>nivåkurveplott</em> (eng. contour plot). En <em>nivåkurve</em> er en kurve som består av alle punkter <span class="math inline">\((x,y)\)</span> hvor funksjonen er lik en bestemt konstant verdi. For eksempel er nivåkurven til funksjonen</p>
 <p><span class="math display">\[g(x,y)=x^2+y^2\]</span></p>
 <p>for verdien <span class="math inline">\(1\)</span> kurven består av alle verdier <span class="math inline">\((x,y)\)</span> slik at <span class="math inline">\(g(x,y)=x^2+y^2=1\)</span>. Vi vet fra før at ligningen <span class="math inline">\(x^2+y^2=1\)</span> beskriver en sirkel sentrert i origo med radius 1. Om vi ønsker kan vi lage et plott som viser flere nivåkurver til denne funksjonen. Igjen må vi velge en rektangulær del av planet, og denne gangen har vi valgt <span class="math inline">\([-1, 2]\times [-2, 2]\)</span>.</p>
@@ -659,32 +617,29 @@ x\\  y
 <p>ser vi at overflateplottet ser litt ut som et fjell. Hvis vi har en funksjon som beskriver høyden over havet i et landskap, så vil høydekurvene på et topografisk kart være et nivåkurveplott. Dere kan se på et eksempel <a href="https://www.google.no/maps/place/Galdh%C3%B8piggen/@61.6365146,8.2918183,14z/data=!3m1!4b1!4m6!3m5!1s0x4615061e3b8c21cd:0xeb7f8515a8aac69a!8m2!3d61.6364962!4d8.3124178!16s%2Fg%2F1pzszhgth!5m1!1e4?entry=ttu">her</a>.</p>
 <div id="qpyodide-insertion-location-8"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</div>
-<div id="tabset-5-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-5-3-tab">
-<div id="varmeplott" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="varmeplott" class="level4">
+<h4 class="anchored" data-anchor-id="varmeplott">Varmeplott</h4>
 <p>Et plott som ligner på nivåkurveplottet er et såkalt <em>varmeplott</em>. Her prøver vi å plotte alle nivåkurvene samtidig ved å bruke en fargegradient. Om vi følger en bestemt farge rundt på bilde så følger vi en nivåkurve til funksjonen. La oss se hvordan vi kan lage et varmeplott for funksjonen <span class="math display">\[f(x,y)=(1 - x/2 + x^5 + y^3) \exp(-x^2 - y^2).\]</span></p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Motivasjonen til navnet <em>varmeplott</em> er som følger: Sett at vi har en stålplate som ligger horisontalt. Vi varmer opp platen på endene og lar <span class="math inline">\(f(x,y)\)</span> beskrive temperaturen til et punkt <span class="math inline">\((x,y)\)</span> på platen. Et varmeplott av funksjonen <span class="math inline">\(f\)</span> gir oss i dette tilfellet informasjon om temperaturen til de ulike områdene på stålplaten.</p>
-<section id="oppgave-4" class="level4">
-<h4 class="anchored" data-anchor-id="oppgave-4">Oppgave:</h4>
+<section id="oppgave-4" class="level5">
+<h5 class="anchored" data-anchor-id="oppgave-4">Oppgave:</h5>
 <p>Lag et overflateplott og et varmeplott til funksjonen</p>
 <p><span class="math display">\[g(x,y)=x^2+y^2.\]</span></p>
 <div id="qpyodide-insertion-location-10"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
+</section>
+</section>
 </div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div id="tabset-8-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-8-3-tab">
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="eksempler" class="ctm-tab-target">
 
+</div>
+<div class="lesson-jumps">
+<p><a href="#elektrofag">Elektrofag</a> · <a href="#informatikk">Informatikk</a> · <a href="#kjemi-og-materialteknologi">Kjemi</a> · <a href="#logistikk">Logistikk</a> · <a href="#geomatikk">Geomatikk</a> · <a href="#termodynamikk">Termodynamikk</a> · <a href="#fysikk">Fysikk</a></p>
 </div>
 <p>Her følger noen programrelevante eksempler av funksjoner.</p>
 <p>Det er sikkert mye her som oppleves som helt ukjent. Det er greit! Du vil lære mer om dette ute på studieprogrammene. Men som du kan se, så blit flervariabelfunksjoner brukt svært mye.</p>
@@ -692,59 +647,42 @@ x\\  y
 <p>Men vi ser også på systemer i planet (eller langs linjer), hvor vi pga. symmetrier (eller lignende) ignorerer avhengighet i en retning. Da kan vi se på kraft som en funksjon <span class="math inline">\(F:\mathbb{R}^2\rightarrow\mathbb{R}^2\)</span>. Dette er en forenkling som vi ofte gjør på jordas overflate, når vi ignorerer høyden, slik som for vind og havstrømmer.</p>
 <p>Hva med spenning? Den er generelt avhengig av både posisjon <span class="math inline">\(\vec{x}\)</span> og et tverrsnitt (det er nok å oppgi bare en normalvektor <span class="math inline">\(\vec{n}\)</span>), og er en vektor selv. Den er også en funksjon <span class="math inline">\(\tau(\vec{x},\vec{n}):\mathbb{R}^3 \times \mathbb{R}^3 \rightarrow \mathbb{R}^3\)</span>, men det er ikke hele historien. Hvis vi tar en vilkårlig <span class="math inline">\(\vec{x}\)</span> og holder den konstant er funksjonen <span class="math inline">\(\tau(\vec{x},\vec{n}):\mathbb{R}^3\rightarrow\mathbb{R}\)</span> en lineær transformasjon, og kan dermed skrives som en matrise! Enda bedre viser det seg (se Bell, Konstruksjonsmekanikk, II.9) at matrisen er symmetrisk! Dermed er det trolig best å tenke på spenning som en funksjon <span class="math inline">\(\mathbb{R}^3\rightarrow Y\)</span>, hvor <span class="math inline">\(Y\)</span> er rommet av <span class="math inline">\(3\times 3\)</span> symmetriske matriser.</p>
 <p>Tøyning er en annen funksjon av samme type (se Bell, Konstruksjonsmekanikk, II.10).</p>
-<div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-7-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-1" role="tab" aria-controls="tabset-7-1" aria-selected="true" href="">Elektrofag</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-2" role="tab" aria-controls="tabset-7-2" aria-selected="false" href="">Informatikk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-3" role="tab" aria-controls="tabset-7-3" aria-selected="false" href="">Kjemi og materialteknologi</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-4" role="tab" aria-controls="tabset-7-4" aria-selected="false" href="">Logistikk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-5" role="tab" aria-controls="tabset-7-5" aria-selected="false" href="">Geomatikk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-6" role="tab" aria-controls="tabset-7-6" aria-selected="false" href="">Termodynamikk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-7-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-7-7" role="tab" aria-controls="tabset-7-7" aria-selected="false" href="">Fysikk</a></li></ul>
-<div class="tab-content">
-<div id="tabset-7-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-7-1-tab">
-<div id="elektrofag" class="ctm-tab-target">
-
-</div>
+<section id="elektrofag" class="level3">
+<h3 class="anchored" data-anchor-id="elektrofag">Elektrofag</h3>
 <p>Grunnleggende elektrolære bruker vektorfelt, dvs. funksjoner på formen <span class="math inline">\(\mathbb{R}^3\rightarrow\mathbb{R}^3\)</span>. Eksempler er elektriske og magnetiske felt. Vi har også strømtetthet, elektrisk forskyvning/polarisering og magnetisering, som også er vektorfelt. Ladingstetthet og elektrisk potensial er eksempler på skalare funksjoner <span class="math inline">\(\mathbb{R}^3\rightarrow\mathbb{R}\)</span>.</p>
 <p>I mange tilfeller er funksjonene over også avhengig av tid, dvs. de er på formen <span class="math inline">\(\mathbb{R}^3 \times \mathbb{R}\rightarrow \mathbb{R}^3\)</span>, (eller <span class="math inline">\(\mathbb{R}^4\rightarrow \mathbb{R}^3\)</span>).</p>
 <p>For elektriske kretser så er vi mest opptatt av forhold mellom forskjellige størrelser (variabler), f.eks. Ohms lov, hvor <span class="math inline">\(V=IR\)</span> beskriver en funksjon <span class="math inline">\(V:\mathbb{R}^2 \rightarrow \mathbb{R}\)</span>. I analyse av vekselstrøm er det vanlig å utvide til komplekse tall, slik at vi har funksjoner <span class="math inline">\(V:\mathbb{C}^2 \rightarrow \mathbb{C}\)</span>.</p>
 <p>Det kan også hende at vi trenger flere variable, som for eksempel temperatur. Hvis motstand er avhengig av temperatur, så får vi <span class="math inline">\(V=R(T)I\)</span>, slik at <span class="math inline">\(V:\mathbb{R}^3\rightarrow\mathbb{R}\)</span>.</p>
-</div>
-<div id="tabset-7-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-2-tab">
-<div id="informatikk" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="informatikk" class="level3">
+<h3 class="anchored" data-anchor-id="informatikk">Informatikk</h3>
 <p>Funksjoner er overalt i informatikken. Vi kommer til å se flere eksempler i diskret matematikk, men også i bildebehandling og datavitenskap/maskinlæring er det mange interessante eksempler.</p>
 <p>Vi nevner at et bilde kan sees som en funksjon <span class="math inline">\(b:\mathbb{R}^2 \mapsto \mathbb{R}^3\)</span>, hvor vi oppgi en fargeverdi (i f.eks. tredimensjonalt RGB-rom) til hvert punkt <span class="math inline">\((x,y)\)</span> i bildet. I praksis vil vi bare lagre verdier på endelig mange punkter <span class="math inline">\((x_i, y_i)\)</span>, dvs. vi bruker en <em>diskretisering</em> av funksjonen.</p>
-</div>
-<div id="tabset-7-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-3-tab">
-<div id="kjemi-og-materialteknologi" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="kjemi-og-materialteknologi" class="level3">
+<h3 class="anchored" data-anchor-id="kjemi-og-materialteknologi">Kjemi og materialteknologi</h3>
 <p>Materialteknologi bruker mange av de samme funksjonene som mekanikk (spenning, tøyning osv.) og termodynamikk (temperatur, entropi, varmekapasitet osv.).</p>
 <p>I tillegg er <em>konsentrasjonen</em> av et stoff viktig. Det er typisk et reelt tall. Hvis konsentrasjonen varierer med posisjon, så vil vi ha en funksjon <span class="math inline">\(\mathbb{R}^3 \rightarrow \mathbb{R}\)</span>.</p>
 <p>Et mer komplisert eksempel av en egenskapet til et material er <em>refleksjonsfaktor</em> (https://snl.no/refleksjonsfaktor). I en enkel tilnærming er det bare et skalartall, men mer generelt kan det være avhengig av både inn- og utvinklene, og muligens også bølgelengden (https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function).</p>
-</div>
-<div id="tabset-7-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-4-tab">
-<div id="logistikk" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="logistikk" class="level3">
+<h3 class="anchored" data-anchor-id="logistikk">Logistikk</h3>
 <p>Vi har skalare funksjoner <span class="math inline">\(f(t)\)</span> når vi sporer lagerføring av en vare på en fabrikk gjennom tiden.</p>
 <p>Men hva skjer hvis vi vil spore varer over alle steder i systemet, inkludert på veier hvor posisjonen endrer seg kontinuerlig? Da ender vi opp med funksjoner av type <span class="math inline">\(X \times \mathbb{R} \rightarrow \mathbb{R}\)</span>. Om <span class="math inline">\(X\)</span> er en enkel veg kommer vi til å ende opp med en funksjon <span class="math inline">\(\mathbb{R} \times \mathbb{R} \rightarrow \mathbb{R}\)</span>.</p>
-</div>
-<div id="tabset-7-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-5-tab">
-<div id="geomatikk" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="geomatikk" class="level3">
+<h3 class="anchored" data-anchor-id="geomatikk">Geomatikk</h3>
 <p>Geoiden er et klassisk eksempel på en funksjon <span class="math inline">\(U: \mathbb{R}^2 \rightarrow \mathbb{R}\)</span>. Variablene til denne funksjonen er breddegrader og lengdegrader.</p>
 <p>Funksjonen <span class="math inline">\(U\)</span> kommer fra en mer generell funksjon <span class="math inline">\(\mathbb{R}^3 \rightarrow\mathbb{R}\)</span> som er tyngdekraftspotensialet gitt som en funksjon av posisjon i rom. Geoiden er en nivåflate til denne funksjonen.</p>
-</div>
-<div id="tabset-7-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-6-tab">
-<div id="termodynamikk" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="termodynamikk" class="level3">
+<h3 class="anchored" data-anchor-id="termodynamikk">Termodynamikk</h3>
 <p>Termodynamikk er en viktig anvendelse av temaene i dette notatet. Mange opplever termodynamikk som vanskelig, ofte på grunn av manglende forståelse av funksjoner av flere variable.</p>
 <p>Tilstanden i et enkelt kompressibelt system er beskrevet av to uavhengig variable, typisk bruker vi to av disse tre: temperatur (<span class="math inline">\(T\)</span>), trykk (<span class="math inline">\(\rho\)</span>) og volum (<span class="math inline">\(V\)</span>). Da kan alle andre termodynamiske størrelser, som varme, entropi, entalpi osv. være gitt som funksjoner <span class="math inline">\(\mathbb{R}^2 \rightarrow \mathbb{R}\)</span>.</p>
 <p>Visualisering har en lang historie i dette tilfelle. I læreboka “Engineering thermodynamics” ser man en overflate i rommet med trykket til vann som en funksjon av volum og temperatur. Den skotske fysikeren James Clerk Maxwell konstruerte til og med en fysisk modell av noen lignende i gips, se <a href="https://en.wikipedia.org/wiki/Maxwell's_thermodynamic_surface">wikipedia</a> for mer informasjon.</p>
-</div>
-<div id="tabset-7-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-7-7-tab">
-<div id="fysikk" class="ctm-tab-target">
-
-</div>
+</section>
+<section id="fysikk" class="level3">
+<h3 class="anchored" data-anchor-id="fysikk">Fysikk</h3>
 <p>Eksemplene fra mekanikk og elektrofag er begge relevant i fysikk.</p>
 <p>I tillegg har vi fluidmekanikk, som har noen fellestrekk med begge. Her er (det tidsavhengige) hastighetsfeltet <span class="math inline">\(u:\mathbb{R}^3\times\mathbb{R}\rightarrow\mathbb{R}^3\)</span>, samt trykket <span class="math inline">\(p:\mathbb{R}^3\times\mathbb{R}\rightarrow\mathbb{R}\)</span> viktig. Om systemet er konstant i tid blir de istedet henholdsvis <span class="math inline">\(u:\mathbb{R}^3\rightarrow\mathbb{R}^3\)</span> og <span class="math inline">\(p:\mathbb{R}^3\rightarrow\mathbb{R}\)</span>.</p>
 <p>For å finne posisjonen til en partikkel i strømmen, så må man løse differensialligningen</p>
@@ -753,11 +691,12 @@ x\\  y
 \]</span></p>
 <p>I motsetning til elektriske felt, finnes det ikke noen fysisk <em>strømpotensial</em>. Men noen forenklede modeller tillater en slik funksjon. Det er en stor hjelp når man skal trekke konklusjoner, men kan ofte føre til fysiske feil.</p>
 <p>Vi har også spennings- og forflytningstensor, akkurat som i mekanikk.</p>
+</section>
 </div>
 </div>
 </div>
-</div>
-</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/page3.html#partiellderiverte">Partiellderiverte</a> · <a href="../pages/page7.html#pde-2-2">Rutenett i NumPy</a></p>
 </div>
 
 
@@ -766,6 +705,31 @@ x\\  y
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const chapter = document.querySelector("main");
@@ -1204,6 +1168,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/page1.html" class="pagination-link" aria-label="IDE">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">IDE</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/page3.html" class="pagination-link" aria-label="Del 2 – Derivasjon i flere dimensjoner">
+        <span class="nav-page-text">Del 2 – Derivasjon i flere dimensjoner</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

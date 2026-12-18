@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./pages/page1.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -97,9 +98,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Matematikk
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Oversikt</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -124,6 +123,12 @@ ul.task-list li input[type="checkbox"] {
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page1.html" class="sidebar-item-text sidebar-link">
@@ -257,11 +262,83 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Velg en del i menyen eller <a href="./pages/page1.html">prøv Python i nettleseren</a>.</p>
 <p>Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.</p>
+<section id="fellesmodul" class="level2">
+<h2 class="anchored" data-anchor-id="fellesmodul">Fellesmodul</h2>
+<ol type="1">
+<li><a href="./pages/page2.html">Funksjoner av flere variabler</a></li>
+<li><a href="./pages/page3.html">Derivasjon i flere dimensjoner</a></li>
+<li><a href="./pages/page4.html">Kritiske punkt og optimering</a></li>
+<li><a href="./pages/page5.html">Taylors teorem</a></li>
+</ol>
+</section>
+<section id="partielle-differensialligninger" class="level2">
+<h2 class="anchored" data-anchor-id="partielle-differensialligninger">Partielle differensialligninger</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Tema</th>
+<th>Kapitler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grunnlag</td>
+<td><a href="./pages/page6.html">Innføring</a> · <a href="./pages/page7.html">Numeriske metoder</a></td>
+</tr>
+<tr class="even">
+<td>Transport</td>
+<td><a href="./pages/page8.html">Transportligninger</a> · <a href="./pages/page9.html">Bevaringslover</a></td>
+</tr>
+<tr class="odd">
+<td>Poissonligningen</td>
+<td><a href="./pages/page10.html">Én dimensjon</a> · <a href="./pages/page12.html">To dimensjoner</a></td>
+</tr>
+<tr class="even">
+<td>Varmeligningen</td>
+<td><a href="./pages/page11.html">Én romdimensjon</a> · <a href="./pages/page13.html">To romdimensjoner</a></td>
+</tr>
+</tbody>
+</table>
+<section id="animasjoner" class="level3">
+<h3 class="anchored" data-anchor-id="animasjoner">Animasjoner</h3>
+<p>Kjør koden fra starten av kapitlet før du starter animasjonen.</p>
+<ul>
+<li><a href="./pages/page6.html#pde-1-2">Transport</a> · <a href="./pages/page8.html#pde-3-1">Analytisk løsning</a> · <a href="./pages/page8.html#pde-3-3">Lax–Friedrichs</a></li>
+<li><a href="./pages/page9.html#pde-6-3">Sjokk</a> · <a href="./pages/page9.html#pde-6-4">Sjokk i fart</a> · <a href="./pages/page9.html#pde-6-5">Fortynningsbølge</a></li>
+<li><a href="./pages/page11.html#pde-9-4">Varme i 1D</a> · <a href="./pages/page13.html#pde-11-4">Varme i 2D</a></li>
+</ul>
 
 
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+</section>
+</section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const chapter = document.querySelector("main");
@@ -700,6 +777,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./pages/page1.html" class="pagination-link" aria-label="IDE">
+        <span class="nav-page-text">IDE</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 

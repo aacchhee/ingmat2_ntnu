@@ -30,6 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../pages/page7.html" rel="next">
+<link href="../pages/page5.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -45,6 +47,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
@@ -57,7 +61,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
@@ -263,6 +266,12 @@ window.Quarto = {
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">IDE</span></a>
   </div>
@@ -406,16 +415,22 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<section id="partielle-differentialligninger" class="level1">
-<h1>Partielle differentialligninger</h1>
-<section id="innføring" class="level2">
-<h2 class="anchored" data-anchor-id="innføring">1. Innføring</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Eksempler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Transport og animasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Linearitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Ligningstyper</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="pde-1-1" class="ctm-tab-target">
+
+</div>
+<section id="innføring" class="level3">
+<h3 class="anchored" data-anchor-id="innføring">Innføring</h3>
 <p><em>Alle lykkelige familier ligner hverandre, hver ulykkelige familie er ulykkelige på sin egen måte</em> (sitat: Leo Tolstoj).</p>
 <p>Den tidligere NTNU-affilierte læreren Ariah Iserles likte å sitere Tolstoj i forbindelse med differensialligninger. Alle ordinære differensialligninger er faktiske like; det finnes alltid et lokalt koordinatbytte som sender en vilkårlig ligning til en annen (lokal på grunn av mulige “eksplosjoner”, hvor løsningen går mot uendelig).</p>
 <p>Det er ikke en nyttig observasjon når det gjelder løsning av ligninger, siden det er vanskeligere å finne et slikt koordinatbytte enn det er å løse ligningen. Men det forklarer hvorfor det finnes flere “En størrelse passer alle”-metoder, slik som Eulers metode, for å løse dem, <em>og lignende teoremer som forsikrer oss at det finnes en entydig løsning som gir mening</em>.</p>
 <p>Slik er det ikke med partielle differensialligninger.</p>
 <p>Teori og praksis på partielle differensialligninger er drevet frem av forskjellige eksempler og det vi vet om dem. <em>Det finnes riktignok en del teorier som gjelder generelt, og spesielt på lineære ligninger, men de er ofte veldig krevende og av mindre interesse for oss.</em></p>
 <p>Vi kommer altså til å se at numeriske metoder må være tilpasset den spesifikke ligningen som løses, i motsetning til Eulers metode som fungerer på alle ordinære differensialligninger.</p>
+</section>
 <section id="eksempel-1" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1">Eksempel 1</h3>
 <p>Det enkleste eksemplet vi kan tenke på er kanskje</p>
@@ -464,6 +479,11 @@ f(x,y) = g(x+y)
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="pde-1-2" class="ctm-tab-target">
+
+</div>
 <section id="transport" class="level3">
 <h3 class="anchored" data-anchor-id="transport">Transport</h3>
 <p>Hvorfor kaller vi ligningen i Eksempel 2 for en <em>transport-</em>ligning?</p>
@@ -484,9 +504,13 @@ f(x,y) = g(x+y)
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
-</section>
-<section id="lineære-og-ikke-lineære-ligninger" class="level2">
-<h2 class="anchored" data-anchor-id="lineære-og-ikke-lineære-ligninger">2. Lineære og ikke-lineære ligninger</h2>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="pde-1-3" class="ctm-tab-target">
+
+</div>
+<section id="lineære-og-ikke-lineære-ligninger" class="level3">
+<h3 class="anchored" data-anchor-id="lineære-og-ikke-lineære-ligninger">Lineære og ikke-lineære ligninger</h3>
 <p><strong>Merk at i PDE-litteratur er det vanlig å skrive <span class="math inline">\(f_x\)</span> for den partiellderiverte <span class="math inline">\(\frac{\partial f}{\partial x}\)</span>. De andrederiverte blir <span class="math inline">\(f_{yx} = \frac{\partial^2 f}{\partial x\partial y}\)</span> osv. Det kan virker forvirrende, men det sparer masse plass.</strong></p>
 <p>En generell partiell differentialligning tar formen</p>
 <p><span class="math display">\[
@@ -503,11 +527,17 @@ f(x,y)u + g(x,y)u_x + h(x,y)u_y = 0
 f(x,y)u + g(x,y)u_x + h(x,y)u_{yy} = 0
 \]</span></p>
 <p>derimot er <strong>andreordens</strong>, siden vi har en andrederivert <span class="math inline">\(u_{yy}\)</span> med.</p>
+</section>
 <section id="hvorfor-bryr-vi-oss-om-linearitet" class="level3">
 <h3 class="anchored" data-anchor-id="hvorfor-bryr-vi-oss-om-linearitet">Hvorfor bryr vi oss om linearitet?</h3>
 <p>[ikke pensum]</p>
 <p>Generelt så er det lettere å løse lineære ligninger. De fleste ligningene vi skal se på i dette kurset er enten lineære, eller blant de lettere ikke-lineære ligningene.</p>
 </section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="pde-1-4" class="ctm-tab-target">
+
+</div>
 <section id="eksempler" class="level3">
 <h3 class="anchored" data-anchor-id="eksempler">Eksempler</h3>
 <p>Noen ligninger:</p>
@@ -561,17 +591,46 @@ u_t + uu_x + u_{xxx} = 0
 u_x^2 + u_y^2 = 1,
 \]</span></p>
 <p>er førsteordens og ikke-lineær, siden <span class="math inline">\(u_x\)</span> og <span class="math inline">\(u_y\)</span> begge opphøyes i andre potens.</p>
+</section>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/page8.html#pde-3-1">Transportligninger</a> · <a href="../pages/page9.html#pde-6-1">Bevaringslover</a></p>
+</div>
 
 
 <!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m6-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"95c32ee9441f9b30"},{"component":"pyodide-interaktiv","id":"extra:m6-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"a8c3326d38ddeabe"},{"component":"pyodide-interaktiv","id":"m6-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"83a6c1b2798807d4"},{"component":"pyodide-interaktiv","id":"extra:m6-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"002b7be5e7d0e6fa"},{"component":"pyodide-interaktiv","id":"m6-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"bb96e9d994550537"},{"component":"pyodide-interaktiv","id":"extra:m6-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"640451e137d4a7e3"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
-</section>
-</section>
-</section>
-</section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const chapter = document.querySelector("main");
@@ -1010,6 +1069,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/page5.html" class="pagination-link" aria-label="Del 4 – Taylors teorem">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Del 4 – Taylors teorem</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/page7.html" class="pagination-link" aria-label="02 - Numeriske metoder">
+        <span class="nav-page-text">02 - Numeriske metoder</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
