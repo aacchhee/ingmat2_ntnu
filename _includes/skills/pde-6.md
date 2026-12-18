@@ -170,8 +170,9 @@ def stav_midt(n):
 print("Temperatur i midten:", stav_midt(20))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Bruk `r = dt / dx**2`. Det er den andrederiverte som bestemmer hvor fort temperaturen endres. Derfor må differansen deles på kvadratet av avstanden. Nå er $r=0{,}4$ på begge rutenettene, innenfor stabilitetsgrensen $1/2$.
-:::
+Skriv ut verdiene av `dt`, `dx` og `r` for begge rutenettene. Sammenlign med uttrykket du får når du setter trepunktsformelen inn i Eulers metode.
+
+</details>

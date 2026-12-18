@@ -192,8 +192,9 @@ def sjokkposisjon(steg):
 print(f"Sjokkets posisjon: {sjokkposisjon(100):.2f}")
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Bruk `return u**2 / 2` i `fluks`. Hastigheten er forskjellen i fluks delt på forskjellen i $u$. Uten faktoren $1/2$ blir hastigheten 1. Med riktig fluks ligger sjokket nær $x=0{,}1$ etter 50 steg og $x=0{,}2$ etter 100 steg.
-:::
+Beregn farten ut fra fluksen som programmet faktisk bruker ved $u=1$ og $u=0$. Hvordan stemmer den med farten du forventer?
+
+</details>

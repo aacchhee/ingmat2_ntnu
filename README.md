@@ -79,7 +79,8 @@ i fanen på både små og store skjermer. Ingen egen poengsum lagres.
 Hvert PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker
 et vanlig kodevindu med en lokal funksjon, uten automatisk vurdering.
 Merk den tilsiktede feilen tydelig i oppgaveteksten og i kodekommentaren.
-Legg forklaringen i et sammenfoldet felt. `scripts/check_debugging.py`
+Legg ett spørsmål som hjelper studenten videre i et lukket felt med
+«Vis et hint». Hold rettingen utenfor studentens side. `scripts/check_debugging.py`
 kontrollerer både feilen og rettingen når du kjører `scripts/check-examples.py`.
 
 Behold oppgavenes etiketter når du redigerer, slik at studentene finner

@@ -182,8 +182,9 @@ def feil_rutenett(nx, ny):
 print("Største feil:", feil_rutenett(10, 10))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-I fempunktsformelen deles hver andre differanse på kvadratet av steglengden i sin retning. Bruk `vy = 1 / (y[1] - y[0])**2`. Når $\Delta y$ er dobbelt så stor som $\Delta x$, får hver vannrette nabo fire ganger så stor vekt som hver loddrette. På et rutenett med kvadratiske ruter blir vektene like, så den første testen alene avslører ikke feilen.
-:::
+Se på avstanden fra et indre punkt til hver av de fire naboene. Hvilke naboer ligger nærmest, og hvor mye teller de i gjennomsnittet?
+
+</details>

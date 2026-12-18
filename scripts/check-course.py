@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlsplit
 class Page(HTMLParser):
     def __init__(self):
         super().__init__()
+        self.debug_hints = 0
         self.cells = 0
         self.exercises = []
         self.tabs = 0
@@ -27,6 +28,9 @@ class Page(HTMLParser):
         self.tabsets += attrs.get("role") == "tablist"
         self.tabs += attrs.get("role") == "tab"
         self.targets += "ctm-tab-target" in attrs.get("class", "").split()
+        if tag == "details" and "debug-hint" in attrs.get("class", "").split():
+            assert "open" not in attrs, "Debugging hints must start closed"
+            self.debug_hints += 1
         if tag == "a" and "href" in attrs:
             self.links.append(attrs["href"])
         if attrs.get("id", "").startswith("qpyodide-insertion-location-"):
@@ -58,6 +62,8 @@ for page in pages:
     assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
     if page.stem != "page1":
         part = int(page.stem[4:])
+        assert parser.debug_hints == int(part >= 6), page
+        assert "Forklaring og kontroll" not in html, page
         part -= 1 if part <= 5 else 5
         assert f'title: "{part} – ' in source, page
         numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)

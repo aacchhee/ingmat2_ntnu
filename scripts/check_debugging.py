@@ -1,4 +1,4 @@
-"""Check both the deliberate mistake and the repair shown to the student."""
+"""Check both the deliberate mistake and its reference repair."""
 import contextlib
 import io
 import math

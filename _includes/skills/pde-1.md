@@ -155,7 +155,7 @@ def operator(ux, uy):
 
 En sensor følger en bølgetopp. Ved $t=0$ er høyden $u(x,0)=e^{-x^2}$. Vi skal løse $u_t=2u_x$ på hele tallinjen. Koden gir riktig startprofil, men beveger toppen seg riktig vei?
 
-Kjør koden. Finn hvor toppen skal ligge ved $t=0{,}5$ ved å følge punktet der argumentet til eksponentialfunksjonen er null. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
+Kjør koden. Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
 
 ```{pyodide-python}
 #| label: debug-pde-1
@@ -179,8 +179,9 @@ def bolgetopp(t):
 print("Toppen ligger ved x =", bolgetopp(0.5))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Skriv ligningen som $u_t-2u_x=0$. Hastigheten er $-2$, så startprofilen må forskyves mot venstre. Bruk `u = np.exp(-(x + 2*t)**2)`. Toppen ligger ved $x=-1$ etter et halvt sekund og ved $x=-0{,}5$ etter et kvart sekund. Startprofilen alene skiller ikke de to fortegnene.
-:::
+Skriv ligningen på formen $u_t+a u_x=0$. Hvilken vei skal bølgen gå med den verdien du får for $a$? Sammenlign med figuren.
+
+</details>

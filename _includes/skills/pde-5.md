@@ -145,13 +145,13 @@ def midt(a, b, f, dx):
     return (a+b)/2
 ```
 
-### 6. Feilsøking – en kurve med feil endepunkt {#feilsoking}
+### 6. Feilsøking – en kurve som ikke passer ved kanten {#feilsoking}
 
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 Vi skal løse $u''(x)=2$ med $u(0)=1$ og $u(1)=2$. En løsning er $u(x)=1+x^2$. Programmet setter de riktige verdiene i endene, men verdiene like innenfor passer ikke med kurven.
 
-Kjør koden. Undersøk den første ligningen i systemet og rett fortegnet som er feil. Med både 9 og 19 indre punkter skal den største absolutte feilen være under $10^{-10}$.
+Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under $10^{-10}$.
 
 ```{pyodide-python}
 #| label: debug-pde-5
@@ -173,8 +173,9 @@ def feil_kurve(m):
 print("Største feil:", feil_kurve(9))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Første ligning er $a-2u_1+u_2=2(\Delta x)^2$. Flytt $a$ til høyre med motsatt fortegn. Bruk `rhs[0] -= a`. For 9 indre punkter starter løsningen med 1, 1,01 og 1,04. Trepunktsformelen gir den nøyaktige andrederiverte for et andregradspolynom.
-:::
+Skriv opp ligningen for det første indre punktet før du flytter noen ledd. Hvilken verdi kjenner du allerede, og hvordan kommer den inn på høyre side?
+
+</details>

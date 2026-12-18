@@ -176,8 +176,9 @@ def plate_endring(steg):
 print("Største endring:", plate_endring(1))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Bruk `ny = u.copy()` før du oppdaterer de indre punktene. Når du starter med nuller, mister du randverdiene allerede i første steg. Etter rettingen holder temperaturen seg på 0,25 i midten og 0,5 midt på øvre kant. For dette rutenettet er $r=0{,}2$ innenfor stabilitetsgrensen $1/4$.
-:::
+Følg ett punkt på den øvre kanten gjennom det første tidssteget. Hva er verdien før og etter at programmet beregner de nye temperaturene i de indre punktene?
+
+</details>

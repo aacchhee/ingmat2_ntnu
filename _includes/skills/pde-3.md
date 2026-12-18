@@ -186,8 +186,9 @@ def signal_midt(steg):
 print("Midtpunktet:", signal_midt(60))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Når $a=-1$, beveger signalet seg fra høyre mot venstre. Erstatt de to linjene etter `ny[0] = u[1]` med `ny[-1] = n * dt`. Her er $r=-1$, så hvert steg flytter signalet én plass til venstre. Det tar 50 steg å nå midten. Etter 60 steg ser vi verdien som ble sendt inn ved $t=0{,}1$.
-:::
+Tegn en pil som viser hvilken vei signalet går. Hvilken ende av intervallet passerer signalet først? Se hva programmet gjør med verdien i den enden.
+
+</details>

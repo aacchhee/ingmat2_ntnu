@@ -172,8 +172,9 @@ def sjekk_stigning(nx, ny):
 print("Største forskjell:", sjekk_stigning(21, 21))
 ```
 
-::: {.callout-tip collapse="true"}
-#### Forklaring og kontroll
+<details class="debug-hint">
+<summary>Vis et hint</summary>
 
-Med standardinnstillingene i `meshgrid` følger radene $y$-verdiene. I uttrykket for `uy` er avstanden mellom punktene derfor `2*dy`. Bruk den avstanden i nevneren. De sentrale differansene gir her nøyaktig $2(x+y)$ i begge retninger, bortsett fra avrunding. Prøv også 41 punkter i $x$-retningen og 21 i $y$-retningen.
-:::
+Tegn de to punktene som brukes til å beregne hver derivert. Hva skjer med avstanden mellom punktene når du bare øker antallet rader?
+
+</details>
