@@ -15,7 +15,7 @@ Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
 
 - Velg **Kjør koden** eller trykk **Shift + Enter** for å kjøre et kodevindu.
 - Velg **+ Kodeblokk** for å prøve en idé i et nytt vindu.
-- På små skjermer vises **+** for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Under **•••** finner du blant annet kopiering, lagringsstatus og tilbakestilling.
+- På små skjermer vises **+** for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Tannhjulet ved siden av snakkeboblen åpner KI-innstillingene. Under **•••** finner du blant annet kopiering, lagringsstatus og tilbakestilling.
 - Velg **Stopp** for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.
 
 Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.

@@ -4,30 +4,44 @@ title: "Matematikk for ingeniørfag 2"
 format: html
 ---
 
-Velg en del i menyen eller [prøv Python i nettleseren](pages/page1.qmd).
+Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.
 
-Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk **Last ned som Jupyter-notatbok (.ipynb)** nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.
+[Prøv Python](pages/page1.qmd) · [Fellesmodul](#fellesmodul) · [Partielle differensialligninger](#pde) · [Animasjoner](#animasjoner)
 
-## Fellesmodul
+::: {.course-overview}
 
-1. [Funksjoner av flere variabler](pages/page2.qmd)
-2. [Derivasjon i flere dimensjoner](pages/page3.qmd)
-3. [Kritiske punkt og optimering](pages/page4.qmd)
-4. [Taylors teorem](pages/page5.qmd)
+## Fellesmodul {#fellesmodul}
 
-## Partielle differensialligninger
+| Del | Spørsmålet vi starter med | Matematisk innhold og anvendelser |
+|:---|:---|:---|
+| [Del 1](pages/page2.qmd) | **Hvordan kan vi tegne en funksjon som avhenger av to variabler?** | Vi tegner kurver i planet og i rommet. Overflateplott, nivåkurver og fargekart viser ulike sider av den samme funksjonen. |
+| [Del 2](pages/page3.qmd) | **Hvilken vei går det brattest opp?** | Partiellderiverte måler endring langs koordinataksene. Med gradienten finner vi stigningen i en vilkårlig retning. Kjerneregelen gir endringen langs en kurve. |
+| [Del 3](pages/page4.qmd) | **Er et punkt med vannrett tangentplan alltid en topp eller en bunn?** | Vi skiller mellom toppunkt, bunnpunkt og sadelpunkt ved hjelp av andrederiverte. For å finne den største og minste verdien på et område undersøker vi også randen. |
+| [Del 4](pages/page5.qmd) | **Hvor godt kan vi anslå kvadratroten av 1,1 uten kalkulator?** | Taylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet hjelper oss å anslå feilen. Vi utvider metoden til flere variabler. |
 
-| Tema | Kapitler |
-|---|---|
-| Grunnlag | [Innføring](pages/page6.qmd) · [Numeriske metoder](pages/page7.qmd) |
-| Transport | [Transportligninger](pages/page8.qmd) · [Bevaringslover](pages/page9.qmd) |
-| Poissonligningen | [Én dimensjon](pages/page10.qmd) · [To dimensjoner](pages/page12.qmd) |
-| Varmeligningen | [Én romdimensjon](pages/page11.qmd) · [To romdimensjoner](pages/page13.qmd) |
+## Partielle differensialligninger {#pde}
 
-### Animasjoner
+| Kapittel | Spørsmålet vi starter med | Matematisk innhold og anvendelser |
+|:---|:---|:---|
+| [Kap. 1](pages/page6.qmd) | **Hvordan ser vi at en bølge flytter seg uten å endre form?** | Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger. |
+| [Kap. 2](pages/page7.qmd) | **Hvordan finner vi helningen når vi bare kjenner høyden i noen få punkter?** | Vi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme de partiellderiverte. |
+| [Kap. 3](pages/page8.qmd) | **Hva skjer når en bølge kommer inn i området fra siden?** | Vi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python. |
+| [Kap. 6](pages/page9.qmd) | **Hvordan kan en glatt bølge utvikle en brå front?** | Fluks beskriver hvor mye som passerer en grense. Med Burgers ligning ser vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge. |
+| [Kap. 8](pages/page10.qmd) | **Hvordan bestemmer vi en kurve når vi kjenner den andrederiverte og verdiene i endepunktene?** | Vi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene inngår i et lineært ligningssystem for de indre punktene. |
+| [Kap. 9](pages/page11.qmd) | **Hvordan endrer temperaturen seg langs en stav når vi holder endene ved faste temperaturer?** | Vi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi undersøker hva som skjer når tidssteget blir for stort. |
+| [Kap. 10](pages/page12.qmd) | **Hvordan gjør vi et rutenett om til ett ligningssystem?** | Vi ordner punktene på flaten i en vektor og bygger matrisen for Poissonligningen med løkker og med Kroneckerproduktet. Vi tegner feilen i hvert punkt. |
+| [Kap. 11](pages/page13.qmd) | **Hvordan sprer varmen seg i en plate, og hva skjer etter lang tid?** | Vi kombinerer rutenettet fra kapittel 10 med tidsstegene fra kapittel 9. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt. |
+
+:::
+
+## Animasjoner {#animasjoner}
 
 Kjør koden fra starten av kapitlet før du starter animasjonen.
 
 - [Transport](pages/page6.qmd#pde-1-2) · [Analytisk løsning](pages/page8.qmd#pde-3-1) · [Lax–Friedrichs](pages/page8.qmd#pde-3-3)
 - [Sjokk](pages/page9.qmd#pde-6-3) · [Sjokk i fart](pages/page9.qmd#pde-6-4) · [Fortynningsbølge](pages/page9.qmd#pde-6-5)
 - [Varme i 1D](pages/page11.qmd#pde-9-4) · [Varme i 2D](pages/page13.qmd#pde-11-4)
+
+## Arbeid med Python
+
+Kodevinduene på samme side deler variabler. Kjør dem ovenfra og ned, fra første fane. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.
