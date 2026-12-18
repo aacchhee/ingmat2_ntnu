@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Fluks for Burgers ligning
 
-Skriv `fluks(u)` som returnerer fluksen $f(u)=u^2/2$ i Burgers ligning.
+Fullfør `fluks(u)` som returnerer fluksen $f(u)=u^2/2$ i Burgers ligning.
 
 ```{py-exercise}
 #| label: pde-4-fluks
 #| caption: Fluks for Burgers ligning
-#| task: Skriv fluks(u) som returnerer fluksen f(u)=u^2/2 i Burgers ligning.
+#| task: Fullfør fluks(u) som returnerer fluksen f(u)=u^2/2 i Burgers ligning.
 #| show-test-hints: true
-# Skriv koden her
+def fluks(u):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(fluks(-2)), "Fluksen er halvparten av kvadratet."
@@ -32,14 +35,15 @@ def fluks(u):
 
 #### 2. Netto endring i mengde
 
-Skriv `endring(inn, ut, dt)` som gir endringen i mengde etter `dt` sekunder. `inn` og `ut` er antall enheter som strømmer inn og ut per sekund.
+Fullfør `endring(inn, ut, dt)` som gir endringen i mengde etter `dt` sekunder. `inn` og `ut` er antall enheter som strømmer inn og ut per sekund.
 
 ```{py-exercise}
 #| label: pde-4-endring
 #| caption: Netto endring i mengde
-#| task: Skriv endring(inn, ut, dt) som gir endringen i mengde etter dt sekunder. inn og ut er antall enheter som strømmer inn og ut per sekund.
+#| task: Fullfør endring(inn, ut, dt) som gir endringen i mengde etter dt sekunder. inn og ut er antall enheter som strømmer inn og ut per sekund.
 #| show-test-hints: true
-# Skriv koden her
+def endring(inn, ut, dt):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(endring(3, 1, 2)), "Mengden øker når mer strømmer inn enn ut."
@@ -58,14 +62,15 @@ def endring(inn, ut, dt):
 
 #### 3. En startprofil med sprang
 
-Skriv `sprang(x, v, h)`. Returner verdien `v` til venstre for null og verdien `h` til høyre for null. I selve spranget, ved $x=0$, skal du bruke `h`.
+Fullfør `sprang(x, v, h)`. Returner verdien `v` til venstre for null og verdien `h` til høyre for null. I selve spranget, ved $x=0$, skal du bruke `h`.
 
 ```{py-exercise}
 #| label: pde-4-sprang
 #| caption: En startprofil med sprang
-#| task: Skriv sprang(x, v, h). Returner verdien v til venstre for null og verdien h til høyre for null. I selve spranget, ved x=0, skal du bruke h.
+#| task: Fullfør sprang(x, v, h). Returner verdien v til venstre for null og verdien h til høyre for null. I selve spranget, ved x=0, skal du bruke h.
 #| show-test-hints: true
-# Skriv koden her
+def sprang(x, v, h):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(sprang(-1, 2, -1)), "Sjekk hvilken side som skal brukes akkurat i null."

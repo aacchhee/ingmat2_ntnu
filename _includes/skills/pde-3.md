@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Følg signalet bakover
 
-For $u_t+a u_x=0$ forflytter signalet seg med hastighet $a$. Skriv `fot(x, t, a)` som finner startposisjonen til signalet som er ved $x$ etter tiden $t$.
+For $u_t+a u_x=0$ forflytter signalet seg med hastighet $a$. Fullfør `fot(x, t, a)` som finner startposisjonen til signalet som er ved $x$ etter tiden $t$.
 
 ```{py-exercise}
 #| label: pde-3-fot
 #| caption: Følg signalet bakover
-#| task: For u_t+a u_x=0 forflytter signalet seg med hastighet a. Skriv fot(x, t, a) som finner startposisjonen til signalet som er ved x etter tiden t.
+#| task: For u_t+a u_x=0 forflytter signalet seg med hastighet a. Fullfør fot(x, t, a) som finner startposisjonen til signalet som er ved x etter tiden t.
 #| show-test-hints: true
-# Skriv koden her
+def fot(x, t, a):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(3, 2, 1)), "Trekk den tilbakelagte strekningen fra sluttposisjonen."
@@ -32,14 +35,15 @@ def fot(x, t, a):
 
 #### 2. Transporter en profil
 
-Startprofilen er $f(x)=x^2$. Skriv `profil(x, t)` som gir verdien ved $x$ etter at profilen har flyttet seg mot høyre med fart 2 i tiden $t$.
+Startprofilen er $f(x)=x^2$. Fullfør `profil(x, t)` som gir verdien ved $x$ etter at profilen har flyttet seg mot høyre med fart 2 i tiden $t$.
 
 ```{py-exercise}
 #| label: pde-3-profil
 #| caption: Transporter en profil
-#| task: Startprofilen er f(x)=x^2. Skriv profil(x, t) som gir verdien ved x etter at profilen har flyttet seg mot høyre med fart 2 i tiden t.
+#| task: Startprofilen er f(x)=x^2. Fullfør profil(x, t) som gir verdien ved x etter at profilen har flyttet seg mot høyre med fart 2 i tiden t.
 #| show-test-hints: true
-# Skriv koden her
+def profil(x, t):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(profil(1, 0)), "Finn startposisjonen før du beregner funksjonsverdien."
@@ -59,14 +63,15 @@ def profil(x, t):
 
 #### 3. Hvor kommer signalet inn?
 
-Skriv `innstrom(a)` som gir teksten `"venstre"` eller `"høyre"` for siden der signalet kommer inn i intervallet. Hastigheten $a$ er positiv mot høyre og aldri null.
+Fullfør `innstrom(a)` som gir teksten `"venstre"` eller `"høyre"` for siden der signalet kommer inn i intervallet. Hastigheten $a$ er positiv mot høyre og aldri null.
 
 ```{py-exercise}
 #| label: pde-3-innstrom
 #| caption: Hvor kommer signalet inn?
-#| task: Skriv innstrom(a) som gir teksten "venstre" eller "høyre" for siden der signalet kommer inn i intervallet. Hastigheten a er positiv mot høyre og aldri null.
+#| task: Fullfør innstrom(a) som gir teksten "venstre" eller "høyre" for siden der signalet kommer inn i intervallet. Hastigheten a er positiv mot høyre og aldri null.
 #| show-test-hints: true
-# Skriv koden her
+def innstrom(a):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat == 'venstre')(innstrom(2)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"

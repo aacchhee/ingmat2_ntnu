@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Indre punkter
 
-Vi fordeler $m$ punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Skriv `avstand(m)` som returnerer denne avstanden.
+Vi fordeler $m$ punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Fullfør `avstand(m)` som returnerer denne avstanden.
 
 ```{py-exercise}
 #| label: pde-5-avstand
 #| caption: Indre punkter
-#| task: Vi fordeler m punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Skriv avstand(m) som returnerer denne avstanden.
+#| task: Vi fordeler m punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Fullfør avstand(m) som returnerer denne avstanden.
 #| show-test-hints: true
-# Skriv koden her
+def avstand(m):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(avstand(1)), "Tegn to indre punkter. Hvor mange mellomrom får du?"
@@ -32,14 +35,15 @@ def avstand(m):
 
 #### 2. Tre naboverdier
 
-Du får funksjonsverdiene `v`, `m` og `h` i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er `dx`. Skriv `krumning(v, m, h, dx)` som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse.
+Du får funksjonsverdiene `v`, `m` og `h` i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er `dx`. Fullfør `krumning(v, m, h, dx)` som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse.
 
 ```{py-exercise}
 #| label: pde-5-krumning
 #| caption: Tre naboverdier
-#| task: Du får funksjonsverdiene v, m og h i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er dx. Skriv krumning(v, m, h, dx) som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse.
+#| task: Du får funksjonsverdiene v, m og h i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er dx. Fullfør krumning(v, m, h, dx) som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse.
 #| show-test-hints: true
-# Skriv koden her
+def krumning(v, m, h, dx):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(krumning(1, 4, 9, 1)), "Nevneren skal være kvadratet av steglengden."
@@ -59,14 +63,15 @@ def krumning(v, m, h, dx):
 
 #### 3. Koeffisienten på hoveddiagonalen
 
-Vi tilnærmer $u_{xx}$ med trepunktsformelen i ligningen $u_{xx}=f$. Avstanden mellom nabopunktene er `dx`. Skriv `diagonal(dx)` som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen.
+Vi tilnærmer $u_{xx}$ med trepunktsformelen i ligningen $u_{xx}=f$. Avstanden mellom nabopunktene er `dx`. Fullfør `diagonal(dx)` som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen.
 
 ```{py-exercise}
 #| label: pde-5-diagonal
 #| caption: Koeffisienten på hoveddiagonalen
-#| task: Vi tilnærmer u_{xx} med trepunktsformelen i ligningen u_{xx}=f. Avstanden mellom nabopunktene er dx. Skriv diagonal(dx) som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen.
+#| task: Vi tilnærmer u_{xx} med trepunktsformelen i ligningen u_{xx}=f. Avstanden mellom nabopunktene er dx. Fullfør diagonal(dx) som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen.
 #| show-test-hints: true
-# Skriv koden her
+def diagonal(dx):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(diagonal(1)), "Se på fortegnet til midtleddet i den andrederiverte."

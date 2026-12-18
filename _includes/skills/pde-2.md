@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Steglengde
 
-Intervallet fra $a$ til $b$ deles i $n$ like lange deler. Her er $a<b$ og $n$ et positivt heltall. Skriv `steg(a, b, n)` som returnerer lengden av én del.
+Intervallet fra $a$ til $b$ deles i $n$ like lange deler. Her er $a<b$ og $n$ et positivt heltall. Fullfør `steg(a, b, n)` som returnerer lengden av én del.
 
 ```{py-exercise}
 #| label: pde-2-steg
 #| caption: Steglengde
-#| task: Intervallet fra a til b deles i n like lange deler. Her er a<b og n et positivt heltall. Skriv steg(a, b, n) som returnerer lengden av én del.
+#| task: Intervallet fra a til b deles i n like lange deler. Her er a<b og n et positivt heltall. Fullfør steg(a, b, n) som returnerer lengden av én del.
 #| show-test-hints: true
-# Skriv koden her
+def steg(a, b, n):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 4)), "Her teller n mellomrommene, ikke punktene."
@@ -31,14 +34,15 @@ def steg(a, b, n):
 
 #### 2. Forlengs differanse
 
-Du får funksjonsverdien `f0` ved $x$ og `f1` ved $x+h$, der $h>0$. Skriv `frem(f0, f1, h)` som returnerer stigningstallet til linjen gjennom de to punktene på grafen.
+Du får funksjonsverdien `f0` ved $x$ og `f1` ved $x+h$, der $h>0$. Fullfør `frem(f0, f1, h)` som returnerer stigningstallet til linjen gjennom de to punktene på grafen.
 
 ```{py-exercise}
 #| label: pde-2-frem
 #| caption: Forlengs differanse
-#| task: Du får funksjonsverdien f0 ved x og f1 ved x+h, der h>0. Skriv frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen.
+#| task: Du får funksjonsverdien f0 ved x og f1 ved x+h, der h>0. Fullfør frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen.
 #| show-test-hints: true
-# Skriv koden her
+def frem(f0, f1, h):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(frem(1, 3, 0.5)), "Hele verdiendringen skal deles på avstanden."
@@ -57,14 +61,15 @@ def frem(f0, f1, h):
 
 #### 3. Hent en verdi fra rutenettet
 
-En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Skriv `verdi(z, i, j)` som henter verdien i rad `i`, kolonne `j`. Begge indeksene starter på null.
+En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør `verdi(z, i, j)` som henter verdien i rad `i`, kolonne `j`. Begge indeksene starter på null.
 
 ```{py-exercise}
 #| label: pde-2-verdi
 #| caption: Hent en verdi fra rutenettet
-#| task: En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Skriv verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null.
+#| task: En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null.
 #| show-test-hints: true
-# Skriv koden her
+def verdi(z, i, j):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(verdi([[1, 2], [3, 4]], 0, 1)), "Velg først raden og deretter kolonnen."

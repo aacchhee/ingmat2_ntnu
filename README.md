@@ -58,11 +58,10 @@ Til den siste kontrollen trenger du NumPy og Matplotlib
 
 Hver fagdel avsluttes med fanen **Basic python** (`#basicpython`). De fem oppgavene i
 `_includes/skills/` bruker `py-exercise` og deler ingen variabler med
-kodeeksemplene. I de tre første skriver studenten koden selv. I fellesmodulen
-er funksjonshodet fylt ut og studenten erstatter `pass`. I disse oppgavene sperrer
+kodeeksemplene. Alle fem har et ferdig funksjonshode. I de tre første
+erstatter studenten `pass` med sin egen kode. I fellesmodulen sperrer
 `py-exercise.forbidden-imports` import av SymPy på sidenivå.
-Regelen gjelder ikke kodevinduene i teorien. I PDE-modulen
-starter studenten med et tomt felt med en kommentar.
+Regelen gjelder ikke kodevinduene i teorien eller oppgavene i PDE-modulen.
 De to siste har kjørbar startkode som skal endres. Vis eventuelle
 førverdier i oppgaveteksten. **Sjekk** vurderer svaret med en gang.
 

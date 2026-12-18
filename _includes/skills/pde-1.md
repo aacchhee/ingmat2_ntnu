@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Uavhengig av x
 
-Funksjonen $f(x,y)=y^2$ oppfyller $f_x=0$. Skriv `flate(x, y)` som returnerer verdien av $f$ i punktet $(x,y)$. Punkter med samme $y$ skal gi samme verdi.
+Funksjonen $f(x,y)=y^2$ oppfyller $f_x=0$. Fullfør `flate(x, y)` som returnerer verdien av $f$ i punktet $(x,y)$. Punkter med samme $y$ skal gi samme verdi.
 
 ```{py-exercise}
 #| label: pde-1-flate
 #| caption: Uavhengig av x
-#| task: Funksjonen f(x,y)=y^2 oppfyller f_x=0. Skriv flate(x, y) som returnerer verdien av f i punktet (x,y). Punkter med samme y skal gi samme verdi.
+#| task: Funksjonen f(x,y)=y^2 oppfyller f_x=0. Fullfør flate(x, y) som returnerer verdien av f i punktet (x,y). Punkter med samme y skal gi samme verdi.
 #| show-test-hints: true
-# Skriv koden her
+def flate(x, y):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(0, 3)), "Hvilken koordinat kan du endre uten at høyden endrer seg?"
@@ -33,14 +36,15 @@ def flate(x, y):
 
 #### 2. Like partiellderiverte
 
-Skriv `sumflate(x, y)` som returnerer høyden på flaten $z=(x+y)^2$ i punktet $(x,y)$. På denne flaten er stigningen den samme i $x$- og $y$-retningen.
+Fullfør `sumflate(x, y)` som returnerer høyden på flaten $z=(x+y)^2$ i punktet $(x,y)$. På denne flaten er stigningen den samme i $x$- og $y$-retningen.
 
 ```{py-exercise}
 #| label: pde-1-sumflate
 #| caption: Like partiellderiverte
-#| task: Skriv sumflate(x, y) som returnerer høyden på flaten z=(x+y)^2 i punktet (x,y). På denne flaten er stigningen den samme i x- og y-retningen.
+#| task: Fullfør sumflate(x, y) som returnerer høyden på flaten z=(x+y)^2 i punktet (x,y). På denne flaten er stigningen den samme i x- og y-retningen.
 #| show-test-hints: true
-# Skriv koden her
+def sumflate(x, y):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(sumflate(1, 2)), "Legg sammen før du kvadrerer."
@@ -59,14 +63,15 @@ def sumflate(x, y):
 
 #### 3. Hvor startet signalet?
 
-Ligningen $u_t=c u_x$ har løsningen $u(x,t)=g(x+ct)$. Skriv `startpunkt(x, t, c)`. Returner posisjonen ved tiden 0 som signalet i posisjon $x$ ved tiden $t$ kommer fra.
+Ligningen $u_t=c u_x$ har løsningen $u(x,t)=g(x+ct)$. Fullfør `startpunkt(x, t, c)`. Returner posisjonen ved tiden 0 som signalet i posisjon $x$ ved tiden $t$ kommer fra.
 
 ```{py-exercise}
 #| label: pde-1-startpunkt
 #| caption: Hvor startet signalet?
-#| task: Ligningen u_t=c u_x har løsningen u(x,t)=g(x+ct). Skriv startpunkt(x, t, c). Returner posisjonen ved tiden 0 som signalet i posisjon x ved tiden t kommer fra.
+#| task: Ligningen u_t=c u_x har løsningen u(x,t)=g(x+ct). Fullfør startpunkt(x, t, c). Returner posisjonen ved tiden 0 som signalet i posisjon x ved tiden t kommer fra.
 #| show-test-hints: true
-# Skriv koden her
+def startpunkt(x, t, c):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(startpunkt(3, 0, 2)), "I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet."

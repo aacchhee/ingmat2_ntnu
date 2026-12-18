@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Starttemperaturen
 
-Starttemperaturen i punktet $(x,y)$ inne i en plate er $u(x,y,0)=y$. Skriv `start(x, y)` som returnerer denne temperaturen. Du får bare punkter der $0<x<1$ og $0<y<1$.
+Starttemperaturen i punktet $(x,y)$ inne i en plate er $u(x,y,0)=y$. Fullfør `start(x, y)` som returnerer denne temperaturen. Du får bare punkter der $0<x<1$ og $0<y<1$.
 
 ```{py-exercise}
 #| label: pde-8-start
 #| caption: Starttemperaturen
-#| task: Starttemperaturen i punktet (x,y) inne i en plate er u(x,y,0)=y. Skriv start(x, y) som returnerer denne temperaturen. Du får bare punkter der 0<x<1 og 0<y<1.
+#| task: Starttemperaturen i punktet (x,y) inne i en plate er u(x,y,0)=y. Fullfør start(x, y) som returnerer denne temperaturen. Du får bare punkter der 0<x<1 og 0<y<1.
 #| show-test-hints: true
-# Skriv koden her
+def start(x, y):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.25, 0.5)), "Punkter med samme y skal ha samme starttemperatur."
@@ -32,14 +35,15 @@ def start(x, y):
 
 #### 2. Neste temperatur
 
-I et punkt er temperaturen nå `u`. Du får verdien av $Lu$ som `lu` og verdien av $F$ som `f`. Skriv `ny(u, lu, f, dt)` som returnerer temperaturen i samme punkt etter ett tidssteg `dt`. Bruk Eulers metode forover på $u_t=Lu-F$.
+I et punkt er temperaturen nå `u`. Du får verdien av $Lu$ som `lu` og verdien av $F$ som `f`. Fullfør `ny(u, lu, f, dt)` som returnerer temperaturen i samme punkt etter ett tidssteg `dt`. Bruk Eulers metode forover på $u_t=Lu-F$.
 
 ```{py-exercise}
 #| label: pde-8-ny
 #| caption: Neste temperatur
-#| task: I et punkt er temperaturen nå u. Du får verdien av Lu som lu og verdien av F som f. Skriv ny(u, lu, f, dt) som returnerer temperaturen i samme punkt etter ett tidssteg dt. Bruk Eulers metode forover på u_t=Lu-F.
+#| task: I et punkt er temperaturen nå u. Du får verdien av Lu som lu og verdien av F som f. Fullfør ny(u, lu, f, dt) som returnerer temperaturen i samme punkt etter ett tidssteg dt. Bruk Eulers metode forover på u_t=Lu-F.
 #| show-test-hints: true
-# Skriv koden her
+def ny(u, lu, f, dt):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(ny(1, 4, 2, 0.5)), "Tidssteget skal gange hele endringsraten."
@@ -57,14 +61,15 @@ def ny(u, lu, f, dt):
 
 #### 3. Velg tidssteg til en animasjon
 
-Første bilde har nummer 0 og viser tidssteg 0. Skriv `bilde(k, hopp)` som returnerer tidssteget til bilde nummer `k` når det er `hopp` tidssteg mellom to bilder. Returner et heltall.
+Første bilde har nummer 0 og viser tidssteg 0. Fullfør `bilde(k, hopp)` som returnerer tidssteget til bilde nummer `k` når det er `hopp` tidssteg mellom to bilder. Returner et heltall.
 
 ```{py-exercise}
 #| label: pde-8-bilde
 #| caption: Velg tidssteg til en animasjon
-#| task: Første bilde har nummer 0 og viser tidssteg 0. Skriv bilde(k, hopp) som returnerer tidssteget til bilde nummer k når det er hopp tidssteg mellom to bilder. Returner et heltall.
+#| task: Første bilde har nummer 0 og viser tidssteg 0. Fullfør bilde(k, hopp) som returnerer tidssteget til bilde nummer k når det er hopp tidssteg mellom to bilder. Returner et heltall.
 #| show-test-hints: true
-# Skriv koden her
+def bilde(k, hopp):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: type(resultat) is int and abs(resultat - (0)) < 1e-8)(bilde(0, 100)), "Tell hvor mange hopp som er gjort siden bilde 0."

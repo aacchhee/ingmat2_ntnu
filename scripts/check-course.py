@@ -76,14 +76,12 @@ for page in pages:
             assert config["label"] == label
             if label.startswith("felles-"):
                 assert "sympy" in config["forbiddenImports"], label
-                assert config["starter"].startswith("def "), label
+            assert config["starter"].startswith("def "), label
             starter, tests = block.split("## TESTS ##")
             assert "## RIGHT ##" in tests and "## WRONG ##" in tests, label
             # The component checks both answers at render time.
             statements = ast.parse(starter).body
-            if i < 3 and label.startswith("pde-"):
-                assert not statements, label
-                continue
+            assert ast.dump(ast.parse(config["starter"])) == ast.dump(ast.parse(starter)), label
             assert len(statements) == 1 and isinstance(statements[0], ast.FunctionDef), label
             fn = statements[0]
             model = ast.parse(tests.split("## RIGHT ##")[1].split("## WRONG ##")[0]).body[0]

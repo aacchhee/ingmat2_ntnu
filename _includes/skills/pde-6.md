@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Tidspunkt i simuleringen
 
-Skriv `tid(t0, n, dt)` som gir tiden etter $n$ steg av lengde `dt` fra starttidspunktet `t0`.
+Fullfør `tid(t0, n, dt)` som gir tiden etter $n$ steg av lengde `dt` fra starttidspunktet `t0`.
 
 ```{py-exercise}
 #| label: pde-6-tid
 #| caption: Tidspunkt i simuleringen
-#| task: Skriv tid(t0, n, dt) som gir tiden etter n steg av lengde dt fra starttidspunktet t0.
+#| task: Fullfør tid(t0, n, dt) som gir tiden etter n steg av lengde dt fra starttidspunktet t0.
 #| show-test-hints: true
-# Skriv koden her
+def tid(t0, n, dt):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(tid(2, 0, 0.1)), "Ta med starttidspunktet også når n er null."
@@ -31,14 +34,15 @@ def tid(t0, n, dt):
 
 #### 2. Ett Euler-steg
 
-Skriv `euler(u, rate, dt)` som returnerer temperaturen etter ett steg med Eulers metode forover. `u` er temperaturen nå, `rate` er temperaturendringen per sekund og `dt` er antall sekunder i steget.
+Fullfør `euler(u, rate, dt)` som returnerer temperaturen etter ett steg med Eulers metode forover. `u` er temperaturen nå, `rate` er temperaturendringen per sekund og `dt` er antall sekunder i steget.
 
 ```{py-exercise}
 #| label: pde-6-euler
 #| caption: Ett Euler-steg
-#| task: Skriv euler(u, rate, dt) som returnerer temperaturen etter ett steg med Eulers metode forover. u er temperaturen nå, rate er temperaturendringen per sekund og dt er antall sekunder i steget.
+#| task: Fullfør euler(u, rate, dt) som returnerer temperaturen etter ett steg med Eulers metode forover. u er temperaturen nå, rate er temperaturendringen per sekund og dt er antall sekunder i steget.
 #| show-test-hints: true
-# Skriv koden her
+def euler(u, rate, dt):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (19)) < 1e-8)(euler(20, -2, 0.5)), "Gang endringen per sekund med antall sekunder."
@@ -57,14 +61,15 @@ def euler(u, rate, dt):
 
 #### 3. Endring per sekund
 
-For ett punkt i systemet $u_t=Au-F$ får du verdien av $Au$ i `au` og av $F$ i `f`. Skriv `rate(au, f)` som returnerer endringen per sekund.
+For ett punkt i systemet $u_t=Au-F$ får du verdien av $Au$ i `au` og av $F$ i `f`. Fullfør `rate(au, f)` som returnerer endringen per sekund.
 
 ```{py-exercise}
 #| label: pde-6-rate
 #| caption: Endring per sekund
-#| task: For ett punkt i systemet u_t=Au-F får du verdien av Au i au og av F i f. Skriv rate(au, f) som returnerer endringen per sekund.
+#| task: For ett punkt i systemet u_t=Au-F får du verdien av Au i au og av F i f. Fullfør rate(au, f) som returnerer endringen per sekund.
 #| show-test-hints: true
-# Skriv koden her
+def rate(au, f):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(rate(5, 2)), "Sjekk fortegnet til F i ligningen."

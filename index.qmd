@@ -8,7 +8,7 @@ Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hv
 
 [Prøv Python](pages/page1.qmd) · [Fellesmodul](#fellesmodul) · [Partielle differensialligninger](#pde) · [Animasjoner](#animasjoner)
 
-Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. I de tre første skriver du koden selv. I fellesmodulen er den første linjen i funksjonen fylt ut. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart.
+Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den første linjen i funksjonen er fylt ut i alle oppgavene. I de tre første skriver du resten av koden selv. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart.
 
 ::: {.course-overview}
 

@@ -2,18 +2,21 @@
 
 Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
 #### 1. Hvor mange ukjente?
 
-Skriv `antall(m, n)` som gir antall ukjente når vi har $m$ rader med $n$ indre punkter i hver rad.
+Fullfør `antall(m, n)` som gir antall ukjente når vi har $m$ rader med $n$ indre punkter i hver rad.
 
 ```{py-exercise}
 #| label: pde-7-antall
 #| caption: Hvor mange ukjente?
-#| task: Skriv antall(m, n) som gir antall ukjente når vi har m rader med n indre punkter i hver rad.
+#| task: Fullfør antall(m, n) som gir antall ukjente når vi har m rader med n indre punkter i hver rad.
 #| show-test-hints: true
-# Skriv koden her
+def antall(m, n):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(antall(2, 4)), "Hver rad bidrar med like mange ukjente."
@@ -31,14 +34,15 @@ def antall(m, n):
 
 #### 2. Fra rute til vektor
 
-Vi lagrer én rad om gangen, fra venstre mot høyre. Skriv `indeks(i, j, n)` som returnerer posisjonen til rad `i`, kolonne `j` når hver rad har `n` verdier. Alle indekser starter på null. Returner et heltall.
+Vi lagrer én rad om gangen, fra venstre mot høyre. Fullfør `indeks(i, j, n)` som returnerer posisjonen til rad `i`, kolonne `j` når hver rad har `n` verdier. Alle indekser starter på null. Returner et heltall.
 
 ```{py-exercise}
 #| label: pde-7-indeks
 #| caption: Fra rute til vektor
-#| task: Vi lagrer én rad om gangen, fra venstre mot høyre. Skriv indeks(i, j, n) som returnerer posisjonen til rad i, kolonne j når hver rad har n verdier. Alle indekser starter på null. Returner et heltall.
+#| task: Vi lagrer én rad om gangen, fra venstre mot høyre. Fullfør indeks(i, j, n) som returnerer posisjonen til rad i, kolonne j når hver rad har n verdier. Alle indekser starter på null. Returner et heltall.
 #| show-test-hints: true
-# Skriv koden her
+def indeks(i, j, n):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: type(resultat) is int and abs(resultat - (0)) < 1e-8)(indeks(0, 0, 4)), "Tell først alle verdiene i radene før rad i."
@@ -57,14 +61,15 @@ def indeks(i, j, n):
 
 #### 3. Naboene rundt et punkt
 
-I fempunktsformelen trenger vi summen av de fire nærmeste naboverdiene. Skriv `naboer(v, h, opp, ned)` som returnerer denne summen.
+I fempunktsformelen trenger vi summen av de fire nærmeste naboverdiene. Fullfør `naboer(v, h, opp, ned)` som returnerer denne summen.
 
 ```{py-exercise}
 #| label: pde-7-naboer
 #| caption: Naboene rundt et punkt
-#| task: I fempunktsformelen trenger vi summen av de fire nærmeste naboverdiene. Skriv naboer(v, h, opp, ned) som returnerer denne summen.
+#| task: I fempunktsformelen trenger vi summen av de fire nærmeste naboverdiene. Fullfør naboer(v, h, opp, ned) som returnerer denne summen.
 #| show-test-hints: true
-# Skriv koden her
+def naboer(v, h, opp, ned):
+    pass
 
 ## TESTS ##
 assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(naboer(1, 2, 3, 4)), "Ta med én verdi fra hver retning uten å dele på fire."
