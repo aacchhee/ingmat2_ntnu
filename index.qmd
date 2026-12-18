@@ -8,7 +8,7 @@ Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hv
 
 [Prøv Python](pages/page1.qmd) · [Fellesmodul](#fellesmodul) · [Partielle differensialligninger](#pde) · [Animasjoner](#animasjoner)
 
-Hvert kapittel avsluttes med fem **grunnoppgaver** i Python. I de tre første skriver du en funksjon selv. I de to siste endrer du et program som virker.
+Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. I de tre første skriver du koden selv. I fellesmodulen er den første linjen i funksjonen fylt ut. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart.
 
 ::: {.course-overview}
 
@@ -46,4 +46,4 @@ Hvert kapittel avsluttes med fem **grunnoppgaver** i Python. I de tre første sk
 
 ## Arbeid med Python
 
-Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver grunnoppgave kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.
+Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver oppgave i **Basic python** kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.

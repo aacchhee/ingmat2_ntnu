@@ -62,22 +62,34 @@ for page in pages:
         assert f'title: "{part} – ' in source, page
         numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)
         assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
-        assert f"## {numbers[-1]} Grunnoppgaver {{#grunnoppgaver}}" in source, page
-        practice = source.split("{#grunnoppgaver}", 1)[1]
+        assert f"## {numbers[-1]} Basic python {{#basicpython}}" in source, page
+        practice = source.split("{#basicpython}", 1)[1]
         blocks = re.findall(r"^```\{py-exercise\}\n(.*?)^```", practice, re.M | re.S)
         assert len(blocks) == len(parser.exercises) == 5, page
+        rendered = [json.loads(row) for row in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", html)]
+        assert len(rendered) == len(blocks), page
         for i, block in enumerate(blocks):
             label = re.match(r"#\| label: ([\w-]+)\n", block)[1]
             assert label == parser.exercises[i] and label not in exercise_ids, label
             exercise_ids.add(label)
+            config = rendered[i]
+            assert config["label"] == label
+            if label.startswith("felles-"):
+                assert "sympy" in config["forbiddenImports"], label
+                assert config["starter"].startswith("def "), label
             starter, tests = block.split("## TESTS ##")
             assert "## RIGHT ##" in tests and "## WRONG ##" in tests, label
             # The component checks both answers at render time.
             statements = ast.parse(starter).body
-            if i < 3:
+            if i < 3 and label.startswith("pde-"):
                 assert not statements, label
-            else:
-                assert statements and isinstance(statements[0], ast.FunctionDef), label
+                continue
+            assert len(statements) == 1 and isinstance(statements[0], ast.FunctionDef), label
+            fn = statements[0]
+            model = ast.parse(tests.split("## RIGHT ##")[1].split("## WRONG ##")[0]).body[0]
+            assert fn.name == model.name and ast.dump(fn.args) == ast.dump(model.args), label
+            placeholder = len(fn.body) == 1 and isinstance(fn.body[0], ast.Pass)
+            assert placeholder == (i < 3), label
     for cell in cells:
         compile(cell, str(page), "exec")
         label = re.match(r"#\| label: ([\w-]+)\n", cell)

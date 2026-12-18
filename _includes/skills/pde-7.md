@@ -1,6 +1,6 @@
 ### Rutenett i to dimensjoner
 
-Hver oppgave kjøres for seg. Bruk `return` for å gi svaret tilbake.
+Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
 **Oppgave 1–3 · Skriv funksjonen selv**
 
@@ -16,9 +16,9 @@ Skriv `antall(m, n)` som gir antall ukjente når vi har $m$ rader med $n$ indre 
 # Skriv koden her
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(antall(2, 4)), "Hver rad bidrar med like mange ukjente."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(antall(3, 3)), "Hver rad bidrar med like mange ukjente."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(antall(1, 5)), "Hver rad bidrar med like mange ukjente."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(antall(2, 4)), "Hver rad bidrar med like mange ukjente."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(antall(3, 3)), "Sjekk verdien av antall(3, 3)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(antall(1, 5)), "Sjekk verdien av antall(1, 5)."
 
 ## RIGHT ##
 def antall(m, n):
@@ -31,20 +31,20 @@ def antall(m, n):
 
 #### 2. Fra rute til vektor
 
-Vi lagrer radene etter hverandre. Skriv `indeks(i, j, n)` som returnerer posisjonen til rad `i`, kolonne `j` når hver rad har `n` verdier. Alle indekser starter på null.
+Vi lagrer én rad om gangen, fra venstre mot høyre. Skriv `indeks(i, j, n)` som returnerer posisjonen til rad `i`, kolonne `j` når hver rad har `n` verdier. Alle indekser starter på null. Returner et heltall.
 
 ```{py-exercise}
 #| label: pde-7-indeks
 #| caption: Fra rute til vektor
-#| task: Vi lagrer radene etter hverandre. Skriv indeks(i, j, n) som returnerer posisjonen til rad i, kolonne j når hver rad har n verdier. Alle indekser starter på null.
+#| task: Vi lagrer én rad om gangen, fra venstre mot høyre. Skriv indeks(i, j, n) som returnerer posisjonen til rad i, kolonne j når hver rad har n verdier. Alle indekser starter på null. Returner et heltall.
 #| show-test-hints: true
 # Skriv koden her
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(indeks(0, 0, 4)), "Tell først alle verdiene i radene før rad i."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(indeks(0, 3, 4)), "Tell først alle verdiene i radene før rad i."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (6)) < 1e-8)(indeks(1, 2, 4)), "Tell først alle verdiene i radene før rad i."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(indeks(3, 1, 2)), "Tell først alle verdiene i radene før rad i."
+assert (lambda resultat: type(resultat) is int and abs(resultat - (0)) < 1e-8)(indeks(0, 0, 4)), "Tell først alle verdiene i radene før rad i."
+assert (lambda resultat: type(resultat) is int and abs(resultat - (3)) < 1e-8)(indeks(0, 3, 4)), "Sjekk verdien av indeks(0, 3, 4)."
+assert (lambda resultat: type(resultat) is int and abs(resultat - (6)) < 1e-8)(indeks(1, 2, 4)), "Sjekk verdien av indeks(1, 2, 4)."
+assert (lambda resultat: type(resultat) is int and abs(resultat - (7)) < 1e-8)(indeks(3, 1, 2)), "Sjekk verdien av indeks(3, 1, 2)."
 
 ## RIGHT ##
 def indeks(i, j, n):
@@ -67,10 +67,11 @@ I fempunktsformelen trenger vi summen av de fire nærmeste naboverdiene. Skriv `
 # Skriv koden her
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(naboer(1, 2, 3, 4)), "Ta med én verdi fra hver retning uten å dele på fire."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(naboer(1, -1, 4, -2)), "Ta med én verdi fra hver retning uten å dele på fire."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(naboer(0, 0, 0, 0)), "Ta med én verdi fra hver retning uten å dele på fire."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(naboer(2, 2, 2, 2)), "Ta med én verdi fra hver retning uten å dele på fire."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(naboer(1, 2, 3, 4)), "Ta med én verdi fra hver retning uten å dele på fire."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(naboer(1, -1, 4, -2)), "Sjekk verdien av naboer(1, -1, 4, -2)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(naboer(0, 0, 0, 0)), "Sjekk verdien av naboer(0, 0, 0, 0)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(naboer(2, 2, 2, 2)), "Sjekk verdien av naboer(2, 2, 2, 2)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(naboer(.5,0,0,0)), "naboer(.5,0,0,0) skal gi 0.5."
 
 ## RIGHT ##
 def naboer(v, h, opp, ned):
@@ -81,24 +82,25 @@ def naboer(v, h, opp, ned):
     return (v+h+opp+ned)/4
 ```
 
-**Oppgave 4–5 · Prøv startkoden og endre den**
+**Oppgave 4–5 · Endre startkoden**
 
 #### 4. Fra tre til fem punkter
 
-Koden tilnærmer den andrederiverte i x med romsteg 1. Legg til den andrederiverte i y med samme romsteg for å få Laplace-operatoren.
+Startkoden anslår den andrederiverte i $x$-retningen i det midterste punktet. Endre `laplace(v, m, h, opp, ned)` slik at den returnerer summen av de andrederiverte i $x$- og $y$-retningen. Alle fire naboene ligger én enhet fra midtpunktet.
 
 ```{py-exercise}
 #| label: pde-7-laplace
 #| caption: Fra tre til fem punkter
-#| task: Endre funksjonen laplace(v, m, h, opp, ned). Koden tilnærmer den andrederiverte i x med romsteg 1. Legg til den andrederiverte i y med samme romsteg for å få Laplace-operatoren.
+#| task: Startkoden anslår den andrederiverte i x-retningen i det midterste punktet. Endre laplace(v, m, h, opp, ned) slik at den returnerer summen av de andrederiverte i x- og y-retningen. Alle fire naboene ligger én enhet fra midtpunktet.
 #| show-test-hints: true
 def laplace(v, m, h, opp, ned):
     return v-2*m+h
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(laplace(1, 2, 3, 4, 5)), "Midtpunktet bidrar i begge retningene."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(laplace(0, 1, 0, 0, 0)), "Midtpunktet bidrar i begge retningene."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(laplace(2, 2, 2, 2, 2)), "Midtpunktet bidrar i begge retningene."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(laplace(1, 2, 3, 4, 5)), "Midtpunktet bidrar i begge retningene."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(laplace(0, 1, 0, 0, 0)), "Sjekk verdien av laplace(0, 1, 0, 0, 0)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(laplace(2, 2, 2, 2, 2)), "Sjekk verdien av laplace(2, 2, 2, 2, 2)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(laplace(.5,0,0,0,0)), "laplace(.5,0,0,0,0) skal gi 0.5."
 
 ## RIGHT ##
 def laplace(v, m, h, opp, ned):
@@ -111,21 +113,24 @@ def laplace(v, m, h, opp, ned):
 
 #### 5. Vis feilens størrelse
 
-De to flatene er lister av rader med samme størrelse. Koden beregner differansen i ett punkt. Endre den slik at den returnerer absolutt feil i dette punktet.
+`u` og `fasit` er lister av rader med like mange verdier. Endre `punktfeil(u, fasit, i, j)` slik at den returnerer den absolutte forskjellen mellom verdiene i rad `i`, kolonne `j`. Både rader og kolonner telles fra 0.
 
 ```{py-exercise}
 #| label: pde-7-punktfeil
 #| caption: Vis feilens størrelse
-#| task: Endre funksjonen punktfeil(u, fasit, i, j). De to flatene er lister av rader med samme størrelse. Koden beregner differansen i ett punkt. Endre den slik at den returnerer absolutt feil i dette punktet.
+#| task: u og fasit er lister av rader med like mange verdier. Endre punktfeil(u, fasit, i, j) slik at den returnerer den absolutte forskjellen mellom verdiene i rad i, kolonne j. Både rader og kolonner telles fra 0.
 #| show-test-hints: true
 def punktfeil(u, fasit, i, j):
     d = u[i][j] - fasit[i][j]
     return d
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 0, 1)), "En feilflate for absolutt feil skal aldri ligge under null."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)), "En feilflate for absolutt feil skal aldri ligge under null."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(punktfeil([[1]], [[1]], 0, 0)), "En feilflate for absolutt feil skal aldri ligge under null."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 0, 1)), "En feilflate for absolutt feil skal aldri ligge under null."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)), "Sjekk verdien av punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(punktfeil([[1]], [[1]], 0, 0)), "Sjekk verdien av punktfeil([[1]], [[1]], 0, 0)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1.0)) < 1e-8)(punktfeil([[-0.75]], [[0.25]], 0, 0)), "punktfeil([[-0.75]], [[0.25]], 0, 0) skal gi 1.0."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(punktfeil([[.5]],[[0]],0,0)), "punktfeil([[.5]],[[0]],0,0) skal gi 0.5."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1)), "punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1) skal gi 2."
 
 ## RIGHT ##
 def punktfeil(u, fasit, i, j):

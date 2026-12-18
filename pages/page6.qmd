@@ -6,7 +6,7 @@ title: "1 – Løsninger av partielle differensialligninger"
 
 {{< include ../_includes/module_pde/m6_1.md >}}
 
-## 1.5 Grunnoppgaver {#grunnoppgaver}
+## 1.5 Basic python {#basicpython}
 {{< include ../_includes/skills/pde-1.md >}}
 
 :::

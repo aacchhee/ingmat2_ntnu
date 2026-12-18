@@ -1,25 +1,28 @@
 ### Funksjoner og koordinater
 
-Hver oppgave kjøres for seg. Bruk `return` for å gi svaret tilbake.
+**Bruk vanlig Python uten SymPy.** Finn først uttrykket du trenger. Skriv så beregningen i Python. Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
 
-**Oppgave 1–3 · Skriv funksjonen selv**
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom. I Python skriver du $x^2$ som `x**2`. Du kan returnere et par med `return (a, b)`.
 
 #### 1. Høyden i et punkt
 
-Skriv `hoyde(x, y)` for flaten $z=x^2+2y$. Returner høyden i punktet $(x,y)$.
+Fullfør `hoyde(x, y)`. Returner høyden $z$ på flaten $z=x^2+2y$ i punktet $(x,y)$.
 
 ```{py-exercise}
 #| label: felles-1-hoyde
 #| caption: Høyden i et punkt
-#| task: Skriv funksjonen hoyde(x, y) for flaten z=x^2+2y. Returner høyden i punktet (x,y).
+#| task: Bruk vanlig Python uten SymPy. Fullfør hoyde(x, y). Returner høyden z på flaten z=x^2+2y i punktet (x,y).
 #| show-test-hints: true
-# Skriv koden her
+def hoyde(x, y):
+    pass
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(hoyde(2, 3)), "Kvadrer x og ta med hele bidraget fra y."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(hoyde(-3, 1)), "Kvadrer x og ta med hele bidraget fra y."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(hoyde(0, -2)), "Kvadrer x og ta med hele bidraget fra y."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(hoyde(0.5, 0)), "Kvadrer x og ta med hele bidraget fra y."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(hoyde(2, 3)), "Kvadrer x og ta med hele bidraget fra y."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(hoyde(-3, 1)), "Sjekk verdien av hoyde(-3, 1)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(hoyde(0, -2)), "Sjekk verdien av hoyde(0, -2)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(hoyde(0.5, 0)), "Sjekk verdien av hoyde(0.5, 0)."
 
 ## RIGHT ##
 def hoyde(x, y):
@@ -32,20 +35,21 @@ def hoyde(x, y):
 
 #### 2. Koordinatene til et punkt på en kurve
 
-En kurve er gitt ved $x=t$ og $y=t^2-1$. Skriv `punkt(t)` som returnerer begge koordinatene i rekkefølgen $x,y$, som et par.
+På en kurve er $x=t$ og $y=t^2-1$. Fullfør `punkt(t)` slik at funksjonen returnerer koordinatene som et par $(x,y)$, med $x$ først.
 
 ```{py-exercise}
 #| label: felles-1-punkt
 #| caption: Koordinatene til et punkt på en kurve
-#| task: En kurve er gitt ved x=t og y=t^2-1. Skriv punkt(t) som returnerer begge koordinatene i rekkefølgen x,y, som et par.
+#| task: Bruk vanlig Python uten SymPy. På en kurve er x=t og y=t^2-1. Fullfør punkt(t) slik at funksjonen returnerer koordinatene som et par (x,y), med x først.
 #| show-test-hints: true
-# Skriv koden her
+def punkt(t):
+    pass
 
 ## TESTS ##
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -1))))(punkt(0)), "Den første koordinaten er parameteren selv."
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-2, 3))))(punkt(-2)), "Den første koordinaten er parameteren selv."
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (1, 0))))(punkt(1)), "Den første koordinaten er parameteren selv."
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -0.75))))(punkt(0.5)), "Den første koordinaten er parameteren selv."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -1))))(punkt(0)), "Den første koordinaten er parameteren selv."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-2, 3))))(punkt(-2)), "Sjekk verdien av punkt(-2)."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (1, 0))))(punkt(1)), "Sjekk verdien av punkt(1)."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -0.75))))(punkt(0.5)), "Sjekk verdien av punkt(0.5)."
 
 ## RIGHT ##
 def punkt(t):
@@ -58,20 +62,21 @@ def punkt(t):
 
 #### 3. Nivåkurven gjennom et punkt
 
-Et kart viser $f(x,y)=x^2+y^2$. Skriv `nivaa(x, y)` som returnerer nivåverdien til kurven som går gjennom punktet.
+På et kart er høyden i punktet $(x,y)$ gitt ved $f(x,y)=x^2+y^2$. Fullfør `nivaa(x, y)`. Returner høyden som alle punktene på samme nivåkurve har.
 
 ```{py-exercise}
 #| label: felles-1-nivaa
 #| caption: Nivåkurven gjennom et punkt
-#| task: Et kart viser f(x,y)=x^2+y^2. Skriv nivaa(x, y) som returnerer nivåverdien til kurven som går gjennom punktet.
+#| task: Bruk vanlig Python uten SymPy. På et kart er høyden i punktet (x,y) gitt ved f(x,y)=x^2+y^2. Fullfør nivaa(x, y). Returner høyden som alle punktene på samme nivåkurve har.
 #| show-test-hints: true
-# Skriv koden her
+def nivaa(x, y):
+    pass
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (25)) < 1e-8)(nivaa(3, 4)), "Kvadrer koordinatene hver for seg før du legger sammen."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(nivaa(-1, 1)), "Kvadrer koordinatene hver for seg før du legger sammen."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(nivaa(0, 0)), "Kvadrer koordinatene hver for seg før du legger sammen."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (4.25)) < 1e-8)(nivaa(2, -0.5)), "Kvadrer koordinatene hver for seg før du legger sammen."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (25)) < 1e-8)(nivaa(3, 4)), "Kvadrer koordinatene hver for seg før du legger sammen."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(nivaa(-1, 1)), "Sjekk verdien av nivaa(-1, 1)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(nivaa(0, 0)), "Sjekk verdien av nivaa(0, 0)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4.25)) < 1e-8)(nivaa(2, -0.5)), "Sjekk verdien av nivaa(2, -0.5)."
 
 ## RIGHT ##
 def nivaa(x, y):
@@ -82,24 +87,25 @@ def nivaa(x, y):
     return (x+y)**2
 ```
 
-**Oppgave 4–5 · Prøv startkoden og endre den**
+**Oppgave 4–5 · Endre startkoden**
 
-#### 4. Flytt kurven
+#### 4. Flytt kurven tre enheter opp
 
-Kjør `print(bane(2))` for å se et punkt på kurven. Endre så funksjonen slik at hele kurven flyttes tre enheter opp. Behold x-koordinaten.
+Startkoden gir `(2, 4)` når du kaller `bane(2)`. Endre funksjonen slik at hvert punkt flyttes tre enheter opp uten at x-koordinaten endres. Da skal `bane(2)` gi `(2, 7)`.
 
 ```{py-exercise}
 #| label: felles-1-bane
-#| caption: Flytt kurven
-#| task: Endre funksjonen bane(t). Kjør print(bane(2)) for å se et punkt på kurven. Endre så funksjonen slik at hele kurven flyttes tre enheter opp. Behold x-koordinaten.
+#| caption: Flytt kurven tre enheter opp
+#| task: Bruk vanlig Python uten SymPy. Startkoden gir (2, 4) når du kaller bane(2). Endre funksjonen slik at hvert punkt flyttes tre enheter opp uten at x-koordinaten endres. Da skal bane(2) gi (2, 7).
 #| show-test-hints: true
 def bane(t):
     return (t, t**2)
 
 ## TESTS ##
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 7))))(bane(2)), "Flytt bare den andre koordinaten. Prøv også t = 0."
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3))))(bane(0)), "Flytt bare den andre koordinaten. Prøv også t = 0."
-assert (lambda resultat: len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bane(-1)), "Flytt bare den andre koordinaten. Prøv også t = 0."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 7))))(bane(2)), "bane(2) skal gi (2, 7)."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3))))(bane(0)), "bane(0) skal gi (0, 3)."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bane(-1)), "bane(-1) skal gi (-1, 4)."
+assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, 3.25))))(bane(0.5)), "bane(0.5) skal gi (0.5, 3.25)."
 
 ## RIGHT ##
 def bane(t):
@@ -112,22 +118,22 @@ def bane(t):
 
 #### 5. Velg et nytt snitt
 
-Koden gir høyden på $z=x^2+y^2$ langs $y=1$. Endre den til snittet langs $y=3$.
+Startkoden gir høyden på flaten $z=x^2+y^2$ når $y=1$. Endre `snitt(x)` slik at den returnerer høyden i punktet $(x,3)$ for hver verdi av $x$.
 
 ```{py-exercise}
 #| label: felles-1-snitt
 #| caption: Velg et nytt snitt
-#| task: Endre funksjonen snitt(x). Koden gir høyden på z=x^2+y^2 langs y=1. Endre den til snittet langs y=3.
+#| task: Bruk vanlig Python uten SymPy. Startkoden gir høyden på flaten z=x^2+y^2 når y=1. Endre snitt(x) slik at den returnerer høyden i punktet (x,3) for hver verdi av x.
 #| show-test-hints: true
 def snitt(x):
     y = 1
     return x**2 + y**2
 
 ## TESTS ##
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(snitt(0)), "Hold y fast på den nye verdien mens x varierer."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(snitt(2)), "Hold y fast på den nye verdien mens x varierer."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (18)) < 1e-8)(snitt(-3)), "Hold y fast på den nye verdien mens x varierer."
-assert (lambda resultat: not isinstance(resultat, bool) and abs(resultat - (9.25)) < 1e-8)(snitt(0.5)), "Hold y fast på den nye verdien mens x varierer."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(snitt(0)), "Hold y fast på den nye verdien mens x varierer."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(snitt(2)), "Sjekk verdien av snitt(2)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (18)) < 1e-8)(snitt(-3)), "Sjekk verdien av snitt(-3)."
+assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (9.25)) < 1e-8)(snitt(0.5)), "Sjekk verdien av snitt(0.5)."
 
 ## RIGHT ##
 def snitt(x):

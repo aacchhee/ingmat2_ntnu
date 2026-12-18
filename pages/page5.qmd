@@ -1,5 +1,7 @@
 ---
 title: "4 – Taylors teorem"
+py-exercise:
+  forbidden-imports: [sympy]
 ---
 
 ::: {.panel-tabset}
@@ -13,7 +15,7 @@ title: "4 – Taylors teorem"
 ## 4.3 Flere variabler {#taylors-teorem-flere-variabler}
 {{< include ../_includes/module4/m4_3.md >}}
 
-## 4.4 Grunnoppgaver {#grunnoppgaver}
+## 4.4 Basic python {#basicpython}
 {{< include ../_includes/skills/felles-4.md >}}
 
 :::

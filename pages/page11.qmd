@@ -8,7 +8,7 @@ Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart beg
 
 {{< include ../_includes/module_pde/m11_1.md >}}
 
-## 6.5 Grunnoppgaver {#grunnoppgaver}
+## 6.5 Basic python {#basicpython}
 {{< include ../_includes/skills/pde-6.md >}}
 
 :::

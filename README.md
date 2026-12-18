@@ -54,12 +54,17 @@ med tomt navnerom for hver fane og tester utvalgte numeriske resultater.
 Til den siste kontrollen trenger du NumPy og Matplotlib
 (`python -m pip install numpy matplotlib`).
 
-### Grunnoppgaver
+### Basic python
 
-Hver fagdel avsluttes med fanen `#grunnoppgaver`. De fem oppgavene i
+Hver fagdel avsluttes med fanen **Basic python** (`#basicpython`). De fem oppgavene i
 `_includes/skills/` bruker `py-exercise` og deler ingen variabler med
-kodeeksemplene. De tre første har bare en kommentar i redigeringsfeltet.
-De to siste har kjørbar startkode som skal endres.
+kodeeksemplene. I de tre første skriver studenten koden selv. I fellesmodulen
+er funksjonshodet fylt ut og studenten erstatter `pass`. I disse oppgavene sperrer
+`py-exercise.forbidden-imports` import av SymPy på sidenivå.
+Regelen gjelder ikke kodevinduene i teorien. I PDE-modulen
+starter studenten med et tomt felt med en kommentar.
+De to siste har kjørbar startkode som skal endres. Vis eventuelle
+førverdier i oppgaveteksten. **Sjekk** vurderer svaret med en gang.
 
 Behold oppgavenes etiketter når du redigerer, slik at studentene finner
 igjen lagrede svar. Ta med en modelløsning etter `## RIGHT ##` og en
