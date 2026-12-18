@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11 - Varmeligning, 2D (rom) – Matematikk</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a35d343c8bdbcb87d3b82ed68e48a46c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Siste kapittel: oppsett av 2D Poisson/Laplace-problem\n# Vi ser på domenet Ω = (0,1)×(0,1) og bruker Dirichlet-randbetingelser.\n# Vi diskretiserer med 5-punkts stencil og bygger operatoren med Kroneckerprodukt.\n\n# 1) Gitter i x- og y-retning (inkl. randpunkter)\nm = 20                      # antall INDRE punkter i x-retning\nn = 20                      # antall INDRE punkter i y-retning\n\nx = np.linspace(0, 1, m + 2)\ny = np.linspace(0, 1, n + 2)\n\nh = x[1] - x[0]             # dx\nk = y[1] - y[0]             # dy\n\nx_in = x[1:-1]              # indre punkter (m stk)\ny_in = y[1:-1]              # indre punkter (n stk)\n\nprint(f\"dx = {h:.4f}, dy = {k:.4f}\")\n\n# 2) 2D-Laplace-operator L (størrelse (m*n)×(m*n))\n#    L = kron(Lx, I) + kron(I, Ly)\n\nLx = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\nIx = np.eye(m)\n\nLy = (1 / k**2) * (\n    np.diag((n - 1) * [1], -1) +\n    np.diag(n * [-2], 0) +\n    np.diag((n - 1) * [1], 1)\n)\nIy = np.eye(n)\n\nL = np.kron(Lx, Iy) + np.kron(Ix, Ly)\n\nprint(\"Størrelse på L:\", L.shape)\n\n# 3) Randbetingelser (Dirichlet)\n#   y = 0: u(x,0) = f1(x)\n#   y = 1: u(x,1) = f2(x)\n#   x = 0: u(0,y) = f3(y)\n#   x = 1: u(1,y) = f4(y)\n\ndef f1(x):\n    \"\"\"u(x,0) (bunnrand).\"\"\"\n    return 0 * x\n\ndef f2(x):\n    \"\"\"u(x,1) (topprand).\"\"\"\n    return np.sin(np.pi * x)\n\ndef f3(y):\n    \"\"\"u(0,y) (venstre rand).\"\"\"\n    return 0 * y\n\ndef f4(y):\n    \"\"\"u(1,y) (høyre rand).\"\"\"\n    return 0 * y\n\n# 4) Bygg høyresiden F fra randbetingelsene\n# Randbidraget kommer fra at naboverdier utenfor det indre området\n# erstattes av kjente randverdier og flyttes over til høyresiden.\n\n# \"Plukketøy\" for første/siste indre indeks i hver retning\nZm_l = np.zeros(m); Zm_l[0]  = -1 / h**2   # venstre side (x=0)\nZm_r = np.zeros(m); Zm_r[-1] = -1 / h**2   # høyre side (x=1)\nZn_l = np.zeros(n); Zn_l[0]  = -1 / k**2   # bunn (y=0)\nZn_r = np.zeros(n); Zn_r[-1] = -1 / k**2   # topp (y=1)\n\n# Randbidrag samlet i én vektor (lengde m*n)\nF = (\n    np.kron(f1(x_in), Zn_l) +   # y=0\n    np.kron(f2(x_in), Zn_r) +   # y=1\n    np.kron(Zm_l, f3(y_in)) +   # x=0\n    np.kron(Zm_r, f4(y_in))     # x=1\n)\n\nprint(\"Størrelse på F:\", F.shape)\n\n# 5) Liten sjekk: plott randfunksjonene i x-retning\nplt.figure(figsize=(6, 4))\nplt.plot(x_in, f1(x_in), \"--\", label=\"u(x,0)\")\nplt.plot(x_in, f2(x_in), \"-\",  label=\"u(x,1)\")\nplt.xlabel(\"x\")\nplt.ylabel(\"randverdi\")\nplt.title(\"Randbetingelser på y=0 og y=1\")\nplt.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c2849088a459091d","ctm-store-id":"m13-1-1","ctm-store-save":true,"ctm-store-source":"db5dfa11f4baf81e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel\nHer løser vi varmeligningen \\[\nu_t = u_{xx} + u_{yy}, \\quad 0<x<1, 0<y<1, t>0\n\\]\nmed samme randbetingelse som forrige kapittel: \\(u(t,x,0)=u(t,0,y)=u(t,1,y)=0\\), \\(u(t,x,1)=\\sin(\\pi x)\\). I tillegg tar vi som initialbetingelse \\(u(0,x,y)=y\\).\nVi starter på akkurat samme måte som for poissonlikningen. Koden under er som i kapittel 10."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m13-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m13-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Kjør først vinduet som lager matrisen L og høyresiden F.\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Forlengs Euler for ODE-systemet u'(t) = g(u,t)\n# Vi bruker denne etter romdiskretisering av et 2D-problem.\n# Da blir u(t) en lang vektor med lengde m*n (indre punkter).\ndef euler(g, u0, t0, t1, N):\n    \"\"\"\n    Løser ODE-systemet u' = g(u,t) med forlengs Euler.\n\n    Parametre:\n      g  : høyreside g(u,t)\n      u0 : initialtilstand (vektor)\n      t0 : starttid\n      t1 : sluttid\n      N  : antall tidspunkter (inkl. start)\n\n    Returnerer:\n      u : løsning (N x dim)\n      t : tidsgitter (N)\n    \"\"\"\n    t = np.linspace(t0, t1, N)\n    dt = t[1] - t[0]\n\n    u = np.zeros((N, u0.size))\n    u[0, :] = u0\n\n    for i in range(N - 1):\n        u[i + 1, :] = u[i, :] + dt * g(u[i, :], t[i])\n\n    return u, t\n\n# Høyresiden i ODE-systemet\n# Etter romdiskretisering får vi (typisk):\n#   u'(t) = L u(t) - F\ndef g(u, t):\n    return L @ u - F\n\n# Rutenett for indre punkter (samme som tidligere)\n# indexing='ij' gir:\n#   X[i,j] = x_in[i],  Y[i,j] = y_in[j]\nx_in = x[1:-1]\ny_in = y[1:-1]\nX, Y = np.meshgrid(x_in, y_in, indexing=\"ij\")\n\n# Initialtilstand u(x,y,0)\n# Her velger vi u(x,y,0) = y (altså en \"plan\" som øker oppover).\nU0 = Y\n\n# Vektorisering: viktig at rekkefølgen stemmer med L og F\nu0 = np.reshape(U0, m * n)\n\nprint(\"Dimensjon på u0:\", u0.shape)\n\n# Løs ODE-systemet i tid\n# Vi trenger mange tidssteg fordi forlengs Euler har streng stabilitet.\nu, t = euler(g, u0, 0.0, 0.5, 10000)\n\nprint(\"dt =\", t[1] - t[0])\nprint(\"Størrelse på u-matrisen:\", u.shape)\n\n# Sjekk-plott: initialtilstanden (2D) med imshow\nplt.figure(figsize=(6, 4))\nplt.imshow(U0.T, origin=\"lower\", aspect=\"auto\",\n           extent=[x_in[0], x_in[-1], y_in[0], y_in[-1]])\nplt.colorbar(label=\"u(x,y,0)\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.title(\"Initialtilstand u(x,y,0) = y (på indre punkter)\")\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"92b071cacca011cf","ctm-store-id":"m13-1-2","ctm-store-save":true,"ctm-store-source":"ca1e658ebae61eea","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Løsning med Eulers metode\nNå har vi fått ligningen\n\\[\n\\vec{u}_t = A\\vec{u} - \\vec{F},\n\\]\nsom kan løses med Eulers metode:\n\\[\n\\vec{u}_{n+1} = \\vec{u}_n + h\\big( A\\vec{u}_n - \\vec{F} \\big)\n\\]\nmed tilstrekkelig små tidssteg \\(t_n = nk\\). Alternativt kan vi bruke baklengs Euler\n\\[\n\\vec{u}_{n+1} = \\vec{u}_n + h\\big( A\\vec{u}_{n+1} - \\vec{F} \\big),\n\\]\nsom resulterer i et lineært system\n\\[\n(I - hA) \\vec{u}_{n+1} = \\vec{u}_n - h\\vec{F}.\n\\]\nVi viser løsningen med (forlengs) Euler under:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m13-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m13-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Kjør først Euler-metoden i vinduet over.\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# 3D-visualisering av løsningen ved et gitt tidspunkt\n# Vi har løst ODE-systemet u'(t) = L u(t) - F med forlengs Euler.\n# Her ser vi på løsningen etter et bestemt antall tidssteg.\n\n# Velg hvilket tidssteg vi vil visualisere\nstep = 500\n\nprint(f\"Visualiserer løsning ved tidssteg {step}, t = {t[step]:.4f}\")\n\n# Reshape fra vektor til 2D-rutenett (indre punkter)\nZ = np.reshape(u[step, :], (m, n))\n\n# 3D-plott av løsningen\nfig, ax = plt.subplots(\n    subplot_kw={\"projection\": \"3d\"},\n    figsize=(10, 8)\n)\n\nax.plot_surface(X, Y, Z, cmap=\"viridis\")\n\n# Samme romlige skala som tidligere figurer\nax.set_xlim(x[1], x[-2])\nax.set_ylim(y[1], y[-2])\nax.set_zlim(np.min(Z), np.max(Z))\n\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"u(x,y,t)\")\nax.set_title(f\"Løsning etter {step} tidssteg\")\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"28a879b98ba77050","ctm-store-id":"m13-1-3","ctm-store-save":true,"ctm-store-source":"df420bc3ecc77cf5","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Løsning med Eulers metode\nNå har vi fått ligningen\n\\[\n\\vec{u}_t = A\\vec{u} - \\vec{F},\n\\]\nsom kan løses med Eulers metode:\n\\[\n\\vec{u}_{n+1} = \\vec{u}_n + h\\big( A\\vec{u}_n - \\vec{F} \\big)\n\\]\nmed tilstrekkelig små tidssteg \\(t_n = nk\\). Alternativt kan vi bruke baklengs Euler\n\\[\n\\vec{u}_{n+1} = \\vec{u}_n + h\\big( A\\vec{u}_{n+1} - \\vec{F} \\big),\n\\]\nsom resulterer i et lineært system\n\\[\n(I - hA) \\vec{u}_{n+1} = \\vec{u}_n - h\\vec{F}.\n\\]\nVi viser løsningen med (forlengs) Euler under:\nVi plotter løsningene.\nPrøv med ulike antall tidssteg. Når antall tidssteg blir mange, nærmer vi oss likevektstilstanden som er løsningen vi kjenner fra kap 10."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m13-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m13-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport matplotlib.animation as animation\n\n# Animasjon av 2D-løsningen u(x,y,t) som fargekart\n# Forutsetter at du allerede har:\n#   - u : løsning fra Euler (form: (t.size, m*n))\n#   - x, y : gitter (inkl. randpunkter)\n#   - m, n : antall indre punkter i hver retning\n\n# Hvor mange frames vil vi vise?\n# Vi tar et hopp på 'stride' tidssteg mellom hver frame for å få en raskere animasjon.\nstride = 100\nn_frames = 90\n\n# Vi lager en liste med faktiske tidindekser vi vil bruke (sikrer at vi ikke går utenfor)\nframe_idx = [i * stride for i in range(n_frames) if i * stride < u.shape[0]]\n\n# Forbered \"fargeskala\" (samme skala i alle frames gir roligere animasjon)\n# Vi bruker de frame-verdiene vi faktisk skal vise når vi bestemmer min/max.\nU_frames = np.array([u[j, :] for j in frame_idx])\nvmin = np.min(U_frames)\nvmax = np.max(U_frames)\n\n# Sett opp figur\nfig, ax = plt.subplots(figsize=(8, 6))\n\n# Første frame som startbilde\nZ0 = np.reshape(u[frame_idx[0], :], (m, n))\n\nim = ax.imshow(\n    -Z0.T,                 # .T for å få \"riktig\" orientering i imshow\n    origin=\"lower\",\n    cmap=\"RdBu\",\n    vmin=-vmax, vmax=-vmin  # symmetrisk skala rundt 0 (nyttig for RdBu)\n)\n\n# Akse-etiketter (indre gitterpunkter)\nax.set_title(\"Tidsutvikling av u(x,y,t) (fargekart)\")\nax.set_xlabel(\"x-indeks (indre punkter)\")\nax.set_ylabel(\"y-indeks (indre punkter)\")\n\n# Fargebar gjør det lettere å tolke verdier\nplt.colorbar(im, ax=ax, label=\"u-verdi\")\n\n# Oppdateringsfunksjon (mer minnevennlig enn å lagre 90 bilder i en liste)\ndef animate(frame_number):\n    j = frame_idx[frame_number]\n    Z = np.reshape(u[j, :], (m, n))\n    im.set_data((-Z).T)\n    ax.set_title(f\"Tidsutvikling av u(x,y,t)  (t ≈ {j} tidssteg)\")\n    return (im,)\n\n# Lag animasjonen\nani = animation.FuncAnimation(\n    fig,\n    animate,\n    frames=len(frame_idx),\n    interval=50,\n    blit=True\n)\n\n# Vis animasjonen i både Jupyter og nettleseren.\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7011b5eac9145dc5","ctm-store-id":"m13-1-4","ctm-store-save":true,"ctm-store-source":"31cc3529c103e7ff","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Farger og animasjoner\nNår det er varmen som plottes, er det ofte bedre å vise løsningen ved hjelp av farger."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m13-1-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m13-1-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page13.html">11 - Varmeligning, 2D (rom)</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Matematikk</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IDE</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">PDE</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01 - Innføring</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">02 - Numeriske metoder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">03 - Innføring transportligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">06 - Bevaringslover</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">08 - Poissonligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">09 - Varmeligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 - Poissonligning, 2D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page6.html">PDE</a></li><li class="breadcrumb-item"><a href="../pages/page13.html">11 - Varmeligning, 2D (rom)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">11 - Varmeligning, 2D (rom)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<section id="varmeligning-2d-i-rom" class="level1">
+<h1>Varmeligning, 2D (i rom)</h1>
+<p>Dette er en utvidelse av de siste kapitlene: vi bruker samme diskretisering som i Poissons ligning til å få en differensialligning</p>
+<p><span class="math display">\[
+\vec{u}_t = A\vec{u} - \vec{F}
+\]</span></p>
+<p>Den kan da løses med Eulers metode. Vi følger altså nøyaktig samme oppskrift som i kapittel 9, bortsett fra at <span class="math inline">\(A\)</span> og <span class="math inline">\(\vec{F}\)</span> denne gangen kommer fra 10 (istedenfor 8).</p>
+<section id="eksempel" class="level2">
+<h2 class="anchored" data-anchor-id="eksempel">Eksempel</h2>
+<p>Her løser vi varmeligningen <span class="math display">\[
+u_t = u_{xx} + u_{yy}, \quad 0&lt;x&lt;1, 0&lt;y&lt;1, t&gt;0
+\]</span></p>
+<p>med samme randbetingelse som forrige kapittel: <span class="math inline">\(u(t,x,0)=u(t,0,y)=u(t,1,y)=0\)</span>, <span class="math inline">\(u(t,x,1)=\sin(\pi x)\)</span>. I tillegg tar vi som initialbetingelse <span class="math inline">\(u(0,x,y)=y\)</span>.</p>
+<p>Vi starter på akkurat samme måte som for poissonlikningen. Koden under er som i kapittel 10.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<section id="løsning-med-eulers-metode" class="level3">
+<h3 class="anchored" data-anchor-id="løsning-med-eulers-metode">Løsning med Eulers metode</h3>
+<p>Nå har vi fått ligningen</p>
+<p><span class="math display">\[
+\vec{u}_t = A\vec{u} - \vec{F},
+\]</span></p>
+<p>som kan løses med Eulers metode:</p>
+<p><span class="math display">\[
+\vec{u}_{n+1} = \vec{u}_n + h\big( A\vec{u}_n - \vec{F} \big)
+\]</span></p>
+<p>med tilstrekkelig små tidssteg <span class="math inline">\(t_n = nk\)</span>. Alternativt kan vi bruke baklengs Euler</p>
+<p><span class="math display">\[
+\vec{u}_{n+1} = \vec{u}_n + h\big( A\vec{u}_{n+1} - \vec{F} \big),
+\]</span></p>
+<p>som resulterer i et lineært system</p>
+<p><span class="math display">\[
+(I - hA) \vec{u}_{n+1} = \vec{u}_n - h\vec{F}.
+\]</span></p>
+<p>Vi viser løsningen med (forlengs) Euler under:</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vi plotter løsningene.</p>
+<p>Prøv med ulike antall tidssteg. Når antall tidssteg blir mange, nærmer vi oss likevektstilstanden som er løsningen vi kjenner fra kap 10.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Figuren viser hvordan løsningen har utviklet seg etter et gitt antall tidssteg. Ved å sammenligne slike figurer for ulike tider kan vi få en intuitiv forståelse av den tidsavhengige dynamikken i systemet.</p>
+</section>
+</section>
+<section id="farger-og-animasjoner" class="level2">
+<h2 class="anchored" data-anchor-id="farger-og-animasjoner">Farger og animasjoner</h2>
+<p>Når det er varmen som plottes, er det ofte bedre å vise løsningen ved hjelp av farger.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m13-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"db5dfa11f4baf81e"},{"component":"pyodide-interaktiv","id":"extra:m13-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"c2849088a459091d"},{"component":"pyodide-interaktiv","id":"m13-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"ca1e658ebae61eea"},{"component":"pyodide-interaktiv","id":"extra:m13-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"92b071cacca011cf"},{"component":"pyodide-interaktiv","id":"m13-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"df420bc3ecc77cf5"},{"component":"pyodide-interaktiv","id":"extra:m13-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"28a879b98ba77050"},{"component":"pyodide-interaktiv","id":"m13-1-4","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"31cc3529c103e7ff"},{"component":"pyodide-interaktiv","id":"extra:m13-1-4","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"7011b5eac9145dc5"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.querySelector("main h1.title");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!title || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-outline-primary btn-sm mt-2";
+  button.textContent = "Last ned Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  title.after(button, status);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

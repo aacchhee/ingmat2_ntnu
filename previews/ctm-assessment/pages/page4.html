@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Del 3 – Kritiske punkt og optimering – Matematikk</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a35d343c8bdbcb87d3b82ed68e48a46c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager et rutenett med 100x100 punkter på kvadratet [-5, 5]x[-5, 5]\nx, y = np.meshgrid(np.linspace(-5, 5, 100), np.linspace(-5, 5, 100))\n\n# Lager funksjonsverdiene\nz = np.sin(x) + np.cos(y)\n\n# Lager selve overflateplottet\nax.plot_surface(x, y, z)\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1b2ea4432d2f4248","ctm-store-id":"m3-1-1","ctm-store-save":true,"ctm-store-source":"6672fd7c3bed2ccc","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1\nFunksjonen \\(f(x,y) = \\sin(x) + \\cos(y)\\) er avbildet under. Da har vi at de partiellderiverte er \\[\n\\frac{\\partial f }{\\partial x}(x,y)=\\cos(x),\\qquad \\frac{\\partial f }{\\partial y}(x,y)=-\\sin(y).\n\\] For å finne de kritiske punktene må vi finne ut hvor \\[\n\\cos(x)=0,\\quad \\text{og}\\quad-\\sin(y)=0.\n\\] Dette gir oss at \\(x=\\frac{\\pi}{2}+\\pi n\\) og \\(y=\\pi m\\) er kritiske punkt for alle heltall \\(n\\) og \\(m\\). Med andre ord er \\((\\frac{\\pi}{2}+\\pi n, \\pi m)\\) de kritiske punktene til funksjonen. Om vi plotter funksjonen kan vi se hvilken type kritisk punkt vi har. Klarer du å bestemme når vi har et maksimum- og når vi har et minimumspunkt ved å se på grafen? Hva med sadelpunkter?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager et rutenett med 50x50 punkter på kvadratet [-3, 3]x[-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 50), np.linspace(-3, 3, 50))\n\n# Lager funksjonsverdiene\nz2 = -x**2 - y**2\n\n# Lager selve overflateplottet\nax.plot_surface(x, y, z2)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6b9ff85d5906cf00","ctm-store-id":"m3-1-2","ctm-store-save":true,"ctm-store-source":"86d7e1f144a25e12","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Maks\nLokalt ser et maksimum sånn ut. Funksjonen \\(f(x,y) = -x^2 - y^2\\) er avbildet under. Alternativt kunne vi ha skrevet den\n\\[\nf(\\vec{x}) = \n\\begin{pmatrix}\nx &y \n\\end{pmatrix}\n\\begin{pmatrix}\n-1 & 0 \\\\\n0 & -1\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}\n\\] I dette tilfellet har vi at \\[\\frac{\\partial f }{\\partial x}(x,y)=-2x,\\qquad \\frac{\\partial f }{\\partial y}(x,y)=-2y.\\] Dermed er punktet \\((0,0)\\) det eneste kritiske punktet.\nI dette tilfellet er \\[\\frac{\\partial^2 f }{\\partial x\\partial y}=0\\] og \\[\\frac{\\partial^2 f}{\\partial x^2}=\\frac{\\partial^2 f}{\\partial y^2}=-2<0.\\] Dermed er vi i tilfelle 1. over, og funksjonen har et lokalt makspunkt i punktet \\((0,0)\\). En grundigere forklaring kommer i neste kapittel, når vi ser på Taylors teorem."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager et rutenett med 50x50 punkter på kvadratet [-3, 3]x[-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 50), np.linspace(-3, 3, 50))\n\n# Lager funksjonsverdiene\nz1 = x**2 + y**2\n\n# Lager selve overflateplottet\nax.plot_surface(x, y, z1)\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"02440214e03e9c2a","ctm-store-id":"m3-1-3","ctm-store-save":true,"ctm-store-source":"867e5fe5ac5adda3","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Min\nFunksjonen \\(f(x,y) =  x^2 + y^2\\) er avbildet under og vi kan se at den har et minimum i punktet \\((0,0)\\). Alternativt kunne vi ha skrevet funksjonen som\n\\[\nf(\\vec{x}) = \n\\begin{pmatrix}\nx &y \n\\end{pmatrix}\n\\begin{pmatrix}\n1 & 0 \\\\\n0 & 1\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}.\n\\] I dette tilfellet har vi at \\[\\frac{\\partial f }{\\partial x}=2x,\\qquad \\frac{\\partial f }{\\partial y}=2y.\\] Dermed er punktet \\((0,0)\\) det eneste kritiske punktet.\nI dette tilfellet er \\[\\frac{\\partial^2 f }{\\partial x\\partial y}=0\\] og \\[\\frac{\\partial^2 f}{\\partial x^2}=\\frac{\\partial^2 f}{\\partial y^2}=2>0.\\] Dermed er vi i tilfelle 2. hvor \\(A\\) og \\(B\\) er positiv, og funksjonen har et lokalt minimum i punktet \\((0,0)\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager et rutenett med 50x50 punkter på kvadratet [-3, 3]x[-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 50), np.linspace(-3, 3, 50))\n\n# Lager funksjonsverdiene\nz3 = x**2 - y**2\n\n# Lager selve overflateplottet\nax.plot_surface(x, y, z3)\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fbd81df2f12088b7","ctm-store-id":"m3-1-4","ctm-store-save":true,"ctm-store-source":"70245205b0b10eb3","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Sadelpunkt\nFunksjonen \\(f(x,y) = x^2 - y^2\\) er avbildet under, og har et sadelpunkt i punktet \\((0,0)\\). Legg merke til at om vi går i en rett linje langs \\(x\\)-aksen ser det ut som et minimum, mens langs \\(y\\)-aksen ser det ut som et maksimum. Dette gjør at funksjonen ser ut som en “sadel” rundt punktet og derav navnet “sadelpunkt”. Alternativt kunne vi ha skrevet funksjonen som\n\\[\nf(\\vec{x}) = \n\\begin{pmatrix}\nx &y \n\\end{pmatrix}\n\\begin{pmatrix}\n1 & 0 \\\\\n0 & -1\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}.\n\\] I dette tilfellet har vi at \\[\\frac{\\partial f }{\\partial x}=2x,\\qquad \\frac{\\partial f }{\\partial y}=-2y.\\] Dermed er igjen punktet \\((0,0)\\) det eneste kritiske punktet.\nI dette tilfellet er \\[\\frac{\\partial^2 f }{\\partial x\\partial y}=0\\] og \\[\\frac{\\partial^2 f}{\\partial x^2}=2>0, \\qquad \\frac{\\partial^2 f}{\\partial y^2}=-2<0.\\] Dermed er vi i tilfelle 3. hvor \\(A\\) og \\(B\\) har forskjellig fortegn, og funksjonen har et sadelpunkt i \\((0,0)\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-1-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-1-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager et rutenett med 50x50 punkter på kvadratet [-3, 3]x[-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 50), np.linspace(-3, 3, 50))\n\n# Lager funksjonsverdiene\nz4 = x**3 + y**3\n\n# Lager selve overflateplottet\nax.plot_surface(x, y, z4)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"81017c6a77b871c4","ctm-store-id":"m3-1-5","ctm-store-save":true,"ctm-store-source":"67f5201d3d33579d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Andre deriverte lik null/eksisterer ikke\nSom nevnt, gir ikke andrederivertstesten noe informasjon når \\(A\\) eller \\(B\\) er null (eller ikke eksisterer).\nVi kan ikke utelukke at vi fortsatt har et kritisk punkt av en av de tre typene over. Et eksempel er funksjonen \\(f(x,y) = x^4 + y^4\\), som har et minimum i origo. Her er også hessematrisen lik null.\nDerimot vil funksjonen \\(g(x,y) = x^3 + y^3\\), ha et kritisk punkt i origo som er verken et lokalt maksimum eller minimum. Vi har plottet funksjonen under."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-1-5","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-1-5","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\n# Hessematrisen\nH = np.array([[-2, 1], [1, -2]])\n\n# Beregn egenverdiene og -vektorene\negenverdier, egenvektorer = np.linalg.eig(H)\n\nprint(f\"Egenverdiene er {egenverdier}\\n\\nEgenvektorene er\\n{egenvektorer}\")","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6e137bf42cdf1861","ctm-store-id":"m3-2-1","ctm-store-save":true,"ctm-store-source":"2f54a51c2f73edc1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 (fortsettelse)\nHusk at diagonalelementene til \\(D\\) er egenverdiene \\(\\lambda_1, \\lambda_2\\), mens \\(P=[\\vec{p}_1,\\vec{p}_2]\\) dannes av de tilsvarende egenvektorene.\nI dette tilfelle er (beregnet i kodefeltet under)\n\\[\nD = \\begin{pmatrix}\n-1 & 0 \\\\\n0 & -3\n\\end{pmatrix},\\quad\nP = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}\n1 & -1 \\\\\n1 & 1\n\\end{pmatrix}\n\\]\nBegge egenverdier har negativt fortegn. Derfor har vi et makspunkt."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager rutenettet for plotting\nx, y = np.meshgrid(np.linspace(1, 3, 100), np.linspace(2, 4, 100))\n\n# Lager funksjonsverdiene\nz = x*y - x**2 - y**2 + x + 4*y\n\n# Plotter funksjonen\nax.plot_surface(x, y, z)\n\nplt.show()","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"99ea830bba75d7cf","ctm-store-id":"m3-2-2","ctm-store-save":true,"ctm-store-source":"4498680f474f34e4","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 (fortsettelse)\nHusk at diagonalelementene til \\(D\\) er egenverdiene \\(\\lambda_1, \\lambda_2\\), mens \\(P=[\\vec{p}_1,\\vec{p}_2]\\) dannes av de tilsvarende egenvektorene.\nI dette tilfelle er (beregnet i kodefeltet under)\n\\[\nD = \\begin{pmatrix}\n-1 & 0 \\\\\n0 & -3\n\\end{pmatrix},\\quad\nP = \\frac{1}{\\sqrt{2}}\\begin{pmatrix}\n1 & -1 \\\\\n1 & 1\n\\end{pmatrix}\n\\]\nBegge egenverdier har negativt fortegn. Derfor har vi et makspunkt.\nVi kan bekrefte at dette stemmer i punktet \\((2,3)\\) ved å plotte funksjonen i \\([1,3]\\times[2,4]\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-2-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-2-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager rutenettet for plotting\nx, y = np.meshgrid(np.linspace(-2, 2, 100), np.linspace(-2, 2, 100))\n\n# Lager funksjonsverdiene\nz = np.sin(x*y)\n\n# Lager overflateplottet\nax.plot_surface(x, y, z)\n\nplt.show()","id":8,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c83975b87e5e9e6a","ctm-store-id":"m3-2-3","ctm-store-save":true,"ctm-store-source":"9ce3250a7d524052","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2\nVi ser på funksjonen\n\\[\nf(x,y) = \\sin(xy).\n\\]\nVi har\n\\[\n\\frac{\\partial f}{\\partial x}(x,y) = y\\cos(xy), \\quad\n\\frac{\\partial f}{\\partial y}(x,y) = x\\cos(xy).\n\\] For å finne de kritiske punktene løser vi ligningsettet \\(y\\cos(xy)=0\\) og \\(x\\cos(xy)=0\\). Da får vi at \\(f\\) har kritiske punkter i \\((0,0)\\) og når \\(xy=\\frac{\\pi}{2}+\\pi n\\) hvor \\(n\\) er et heltall.\nFor å klassifisere de kritiske punktene regner vi ut \\[\n\\frac{\\partial^2 f}{\\partial x^2}(x,y) = -y^2 \\sin(xy), \\quad\n\\frac{\\partial^2 f}{\\partial x\\partial y}(x,y) = \\cos(xy) - xy\\cos(xy), \\quad\n\\frac{\\partial^2 f}{\\partial y^2}(x,y) = -x^2 \\sin(xy).\n\\]\nVi ønsker å undersøke det kritisk punkt ved \\((0,0)\\). Da er hessematrisen lik\n\\[\nH = \\begin{pmatrix}\n0 & 1 \\\\\n1 & 0\n\\end{pmatrix}.\n\\]\nDeterminanten \\(\\Delta = 0^2 - 1^2 = -1\\). Siden determinanten er negativ har vi et sadelpunkt i origo. Dette bekreftes i bildet under."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-2-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-2-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Lag 100 punkter i intervallet [-2,2]\nx = np.linspace(-2, 2, 100)\n\n# Finn funksjonsverdiene\ny = x**3 - (x**2) - x + 1\n\n# Plott funksjonen\nplt.plot(x, y)\n\nplt.show()","id":9,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"56125970e5f3e909","ctm-store-id":"m3-3-1","ctm-store-save":true,"ctm-store-source":"80b8fad2466b33d9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1\nLa oss se på \\(f(x) = x^3 - x^2 - x + 1\\), \\(-2\\leq x \\leq 2\\).\nHva er maksimums- og minimumsverdien?\nVi beregner\n\\[\nf'(x) = 3x^2 - 2x - 1 = (3x+1)(x-1)\n\\]\nVi har altså kritiske punkter ved \\(x=-\\frac{1}{3}\\) og \\(x=1\\). Den andre deriverte er\n\\[\nf''(x) = 6x - 2,\n\\]\nslik at \\(f''(1)=4\\) og \\(f''(-\\frac{1}{3})=-4\\). Dermed er \\(x=1\\) et lokalt minimumspunkt og \\(x=-1\\) et lokalt maksimumspunkt.\nVi må sjekke også endepunktene/randpunktene \\(x=-2\\) og \\(x=2\\). Om vi skriver ned funksjonsverdien i disse fire punktene får vi\n\\(f(-2)=(-2)^3 - (-2)^2 - (-2) + 1 = -8 - 4 + 2 + 1 = -9\\)\n\\(f(-\\frac{1}{3}) = (-\\frac{1}{3})^3 - (-\\frac{1}{3})^2 - (-\\frac{1}{3}) + 1 = 1.185\\)\n\\(f(1) = 1^3 - 1^2 - 1 + 1 = 0\\)\n\\(f(2) = 2^3 - 2^2 - 2 + 1 = 8 - 4 - 2 + 1 = 3\\).\nSiden den minste verdien er i punktet \\(x=-2\\) er \\(-9\\) minimumsverdien til \\(f\\), mens den største er i punktet \\(x=2\\), som gir oss maksimumsverdi \\(3\\). La oss dobbeltsjekke ved å plotte funksjonen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager rutenettet for plotting\nx, y = np.meshgrid(np.linspace(0, 3, 100), np.linspace(0, 2, 100))\n\n# Lager funksjonsverdiene\nz = x ** 2 - 2*x*y + 2*(y**2) - 2*y + 1\n\n# Lager overflateplottet\nax.plot_surface(x, y, z)\n\nplt.show()","id":10,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0631f9d8c171de5c","ctm-store-id":"m3-3-2","ctm-store-save":true,"ctm-store-source":"a51031d2f1ddea57","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"\\(x=0, 0\\leq y\\leq 2\\). Her er \\[\n g_1(y)=f(0,y) = 2y^2 - 2y + 1,\n \\] Funksjonen \\(g_1\\) har kritiske punkter når \\(g_1'(y)=4y-2=0\\), altså \\(y=0.5\\). Dermed er en ny maksimums/minimumspunkt kandidat \\(x=0, y=0.5\\)\n\\(x=3, 0\\leq y\\leq 2\\). Her er \\[\n g_2(y)=f(3,y) = 2y^2 -8y + 10\n \\] Som har kritiske punkter når \\(g_2'(y)=4y-8=0\\), altså \\(y=2\\). En ny kandidat er da \\(x=0, y=2\\)\n\\(y=0, 0\\leq x\\leq 3\\). Her er \\[\n g_3(x)=f(x,0) = x^2 + 1\n \\] Som har kritiske punkter når \\(g_3'(x)=2x=0\\), alstå \\(x=0\\). En ny kandidat er da \\(x=y=0\\)\n\\(y=2, 0\\leq x\\leq 3\\). Her er \\[\n g_4(x)=f(x,2) = x^2 - 4x + 5\n \\] Som har kritiske punkter når \\(g_4'(x)=2x-4=0\\), altså \\(x=2\\). En ny kandidat er da \\(x=2, y=2\\)\nVi må også sjekke hjørnene: \\((0,0), (0,2),(3,0),\\) og \\((3,2)\\).\nVi har:\n\\[\n\\begin{align}\nf(1,1) &= 1^2 - 2\\cdot 1\\cdot 1 + 2\\cdot 1^2 - 2\\cdot 1 + 1 = 0 \\\\\nf(0,0.5) &= 0^2 - 2\\cdot 0\\cdot 0.5 + 2\\cdot 0.5^2 - 2\\cdot 0.5 + 1 = 0.5 \\\\\nf(2,2) &= 2^2 - 2\\cdot 2\\cdot 2 + 2\\cdot 2^2 - 2\\cdot 2 + 1 = 1 \\\\\nf(0,0) &= 0^2 - 2\\cdot 0\\cdot 0 + 2\\cdot 0.5^0 - 2\\cdot 0 + 1 = 1 \\\\\nf(0,2) &= 0^2 - 2\\cdot 0\\cdot 2 + 2\\cdot 2^2 - 2\\cdot 2 + 1 = 5 \\\\\nf(3,0) &= 3^2 - 2\\cdot 3\\cdot 0 + 2\\cdot 0^2 - 2\\cdot 0 + 1 = 10 \\\\\nf(3,2) &= 3^2 - 2\\cdot 3\\cdot 2 + 2\\cdot 2^2 - 2\\cdot 2 + 1 = 2 \n\\end{align}\n\\]\nDen største er \\(f(3,0)=10\\), dvs. \\(f\\) har maksimumsverdien 10 i punktet \\(x=3, y=0\\). Minimumsverdien er \\(f(1,1)=0\\) i minimumspunktet \\(x=1, y=1\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Bestemmer at vi skal plotte i 3d, samt størrelsen på plottet\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lager rutenettet for plotting\nx, y = np.meshgrid(np.linspace(-2, 2, 100), np.linspace(-2, 2, 100))\n\n# Lager funksjonsverdiene\nz = np.sqrt(2*x**2 + y**2)\n\n# Lager overflateplottet\nax.plot_surface(x, y, z)\n\nplt.show()","id":11,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1bdaf7a19e89f402","ctm-store-id":"m3-3-3","ctm-store-save":true,"ctm-store-source":"6ce367dae8725a38","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 4\nHva med funksjonen \\(f(x,y) = \\sqrt{2x^2 + y^2}\\), for \\(x^2 + y^2 \\leq 4\\)? Siden randen \\(x^2 + y^2 = 4\\) er med, og den ikke inneholder punkter uendelig langt vekke fra origo, har \\(f\\) en minimumsverdi og en maksimumsverdi.\nDet eneste kritiske punktet til funksjoen \\(f\\) er i origo som er et lokalt minimumspunkt med minimumsverdi \\(0\\) (se oppgaven under). Så vi har ingen maksimumskandidater inni sirkelen, og disse må derfor ligge på randen. Randen til \\(x^2 + y^2 \\leq 4\\) er sirkelen \\(x^2 + y^2 = 4\\). Regner vi ut \\(f\\) langs randen får vi\n\\[\nf(x,y) = \\sqrt{2x^2 + y^2} = \\sqrt{x^2 + (x^2 + y^2)} = \\sqrt{x^2 + 4}\n\\]\nMaksimumspunktene er altså hvor \\(x\\) (og dermed \\(x^2\\)) er størst i området \\(x^2 + y^2 \\leq 4\\), nemlig ved \\(x=\\pm 2\\). Tilsvarende \\(y\\)-verdi langs randen er \\(0\\), siden dette er eneste måten å oppfylle \\(x^2 + y^2 = 4\\) når \\(x=\\pm 2\\). Siden vi ikke har noen lokale maksimumspunkter inni sirkelen, vil \\((\\pm 2, 0)\\) være maksimumspunktene som gir maksimumsverdi \\(f(\\pm 2, 0)=\\sqrt{8}\\).\nMinimumspunktet lang randen er når \\(x=0\\), som gir oss \\(f(0,\\pm 2)=2\\). Dermed er minimumspunktet \\((0,0)\\) og minimumsverdien \\(0\\). #### Oppgave: Vis at det eneste kritiske punktet til funksjonen \\(f\\) er i origo, og vis at dette er et lokalt minimumspunkt."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-3-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-3-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\n# Hessematrisen\n\nH = np.array([[0,0,1],[0,0,1],[1,1,0]])\n\n# Beregn egenverdiene og -vektorene\negenverdier, egenvektorer = np.linalg.eig(H)\n\nprint(f\"Egenverdiene er {egenverdier}\\n\\nEgenvektorene er\\n{egenvektorer}\")","id":12,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1ffb3f7e2cf4e3dd","ctm-store-id":"m3-4-1","ctm-store-save":true,"ctm-store-source":"0d762514c2362c8e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"\\[\nx + y = 0, \\quad xy + z = 0.\n\\]\nVi setter \\(y=-x\\) inn i den andre ligningen, og får\n\\[\nz = x^2.\n\\]\nAlle punkter på formen \\((x, -x, x^2)\\) er altså kritiske punkter.\nVi finner de andreordens partiellderiverte:\n\\[\n\\frac{\\partial^2 f}{\\partial x^2}(x,y,z) = 2y, \\quad\n\\frac{\\partial^2 f}{\\partial x\\partial y}(x,y,z) = 2x, \\quad\n\\frac{\\partial^2 f}{\\partial y^2}(x,y,z) = 2x\n\\] \\[\n\\frac{\\partial^2 f}{\\partial x\\partial z}(x,y,z) = 1, \\quad\n\\frac{\\partial^2 f}{\\partial y\\partial z}(x,y,z) = 1, \\quad\n\\frac{\\partial^2 f}{\\partial z^2}(x,y,z) = 0.\n\\]\nHessematrisen er altså:\n\\[\nH = \n\\begin{pmatrix}\n2y & 2x & 1 \\\\\n2x & 2x & 1 \\\\\n1 & 1 & 0\n\\end{pmatrix}\n\\]\nEt kritisk punkt hvor hessematrisen kun har negative egenverdier er et maksimumspunkt, om alle egenverdiene er positive et minimumspunkt, og hvis hessematrisen har både positive og negative egenverdier et sadelpunkt (så lenge at \\(H\\) eksisterer). Merk at i tilfellene hvor hessematrisen har minst en null egenverdi og resten er ikke positiv (eller ikke negativ) kan vi ikke konkludere hvilken type kritisk punkt vi har utifra hessematrisen.\nLa oss se på det kritiske punktet i origoen. Her er\n\\[\nH = \\begin{pmatrix}\n0 & 0 & 1 \\\\\n0 & 0 & 1 \\\\\n1 & 1 & 0\n\\end{pmatrix}\n\\]\nVi ser under at egenverdiene er \\(-\\sqrt{2},0,\\sqrt{2}\\). Siden \\(H\\) har både positive og negative egenverdier har vi et sadelpunkt.\nLegg merke til at begrepet sadelpunkt kan ikke lenger tolkes som et sadel!"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m3-4-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m3-4-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page2.html">Fellesmodul</a></li><li class="breadcrumb-item"><a href="../pages/page4.html">Del 3 – Kritiske punkt og optimering</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Matematikk</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IDE</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">PDE</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01 - Innføring</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">02 - Numeriske metoder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">03 - Innføring transportligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">06 - Bevaringslover</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">08 - Poissonligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">09 - Varmeligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 - Poissonligning, 2D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page2.html">Fellesmodul</a></li><li class="breadcrumb-item"><a href="../pages/page4.html">Del 3 – Kritiske punkt og optimering</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Del 3 – Kritiske punkt og optimering</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">3.1 Kritiske punkt</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">3.2 Kritiske punkt (fortsettelse)</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3.3 Optimering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">3.4 Med tre variabler</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="kritiske-punkt" class="ctm-tab-target">
+
+</div>
+<section id="kritiske-punkt-og-optimering" class="level1">
+<h1>Kritiske punkt og optimering</h1>
+<p>Vi husker at et kritisk punkt er der hvor den deriverte <span class="math inline">\(\frac{df}{dx}=0\)</span>. Det kan brukes til å finne lokale maksimum og minimum til en funksjon (optimering). Vi får vite om vi har en maks eller min ut fra fortegnet til den andrederiverte (hvis den eksisterer).</p>
+<p>Formålet med dette kapitlet er å vise hva som skjer for funksjoner av to variable. Det blir nok ganske likt situasjonen med en variabel, bare at det finnes flere typer kritiske punkt, og fortegnet til den andre deriverte må erstattes med fortegnet til <em>egenverdiene</em> til den andrederiverte (som er den symmetriske Hessematrisen).</p>
+<ol type="1">
+<li>Kritiske punkt I. Her definerer vi et kritisk punkt, og viser hvordan man kan bruke den andrederiverte til å finne ut hva slags kritisk punkt vi har, men bare når den andrederiverte er en diagonal matrise.</li>
+<li>Kritiske punkt II. Hva gjør vi om den andrederiverte ikke er en diagonal matrise?
+<ul>
+<li>Med diagonalisering (mest intuitiv)</li>
+<li>Med andrederivertstesten (mest lettvint)</li>
+</ul></li>
+<li>Optimering og kritiske punkt. Vi viser hvordan man kan finne maks/min av en funksjon innenfor et område ved å finne kritiske punkter og deretter undersøke langs randene.</li>
+<li>Med tre variabler. Hva gjør vi med funksjoner av tre variable?</li>
+</ol>
+<p><strong>Læringsmål</strong></p>
+<ul>
+<li>Forstå intuitivt betydningen av kritiske punkt.</li>
+<li>Identifisere kritiske punkt for funksjoner av to eller tre variable.</li>
+<li>Klassifisere kritiske punkt for funksjoner av to eller tre variable med den andrederiverte (gjennom diagonalisering og andrederivertstesten).</li>
+<li>Forstå at den andrederiverte kan være null eller at den ikke eksisterer.</li>
+<li>Benytte kritiske punkt og partiellderivasjon til optimering av funksjoner av to variable.</li>
+</ul>
+<section id="kritiske-punkter" class="level3">
+<h3 class="anchored" data-anchor-id="kritiske-punkter">Kritiske punkter</h3>
+<p>Et punkt er et <em>kritisk punkt</em> når den deriverte <span class="math inline">\(\frac{\partial f}{\partial \vec{n}} = 0\)</span> for alle retninger <span class="math inline">\(\vec{n}\)</span>. I praksis holder det å sjekke at <span class="math inline">\(\frac{\partial f}{\partial x} = 0\)</span> og <span class="math inline">\(\frac{\partial f}{\partial y} = 0\)</span>. (<em>Hvorfor? Tenk på lineær algebra!</em>).</p>
+<p>Fra kalkulus av en variabel vet vi at i (lokale) maksimum- og minimumspunkt så er den deriverte lik null. Det samme gjelder for funksjoner av flere variable. I tillegg har vi i flere dimensjoner <em>sadelpunkter</em>. Sadelpunkter er punkter som ikke er lokale maksimum eller minimum.</p>
+</section>
+<section id="eksempel-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1">Eksempel 1</h3>
+<p>Funksjonen <span class="math inline">\(f(x,y) = \sin(x) + \cos(y)\)</span> er avbildet under. Da har vi at de partiellderiverte er <span class="math display">\[
+\frac{\partial f }{\partial x}(x,y)=\cos(x),\qquad \frac{\partial f }{\partial y}(x,y)=-\sin(y).
+\]</span> For å finne de kritiske punktene må vi finne ut hvor <span class="math display">\[
+\cos(x)=0,\quad \text{og}\quad-\sin(y)=0.
+\]</span> Dette gir oss at <span class="math inline">\(x=\frac{\pi}{2}+\pi n\)</span> og <span class="math inline">\(y=\pi m\)</span> er kritiske punkt for alle heltall <span class="math inline">\(n\)</span> og <span class="math inline">\(m\)</span>. Med andre ord er <span class="math inline">\((\frac{\pi}{2}+\pi n, \pi m)\)</span> de kritiske punktene til funksjonen. Om vi plotter funksjonen kan vi se hvilken type kritisk punkt vi har. Klarer du å bestemme når vi har et maksimum- og når vi har et minimumspunkt ved å se på grafen? Hva med sadelpunkter?</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="kritiske-punkt-i-når-den-andrederiverte-er-en-diagonal-matrise" class="level3">
+<h3 class="anchored" data-anchor-id="kritiske-punkt-i-når-den-andrederiverte-er-en-diagonal-matrise">Kritiske punkt I: Når den andrederiverte er en diagonal matrise</h3>
+<p>Eksempel 1 viser alle de tre typene kritiske punkt vi er interesert i; (lokale) maksimum, (lokale) minimum og sadelpunkter. Det er enda ikke helt klart hvordan vi kan vite hva slags kritisk punkt vi har uten å plotte funksjonen. Det er dette vi skal se på nå.</p>
+<p>Husk at den andrederiverte av en funksjon <span class="math inline">\(f(x,y)\)</span> er hessematrisen <span class="math display">\[
+H =
+\left(\begin{array}{cc}
+     \frac{\partial^2 f}{\partial x^2} &amp; \frac{\partial^2 f}{\partial x
+     \partial y}\\
+     \frac{\partial^2 f}{\partial y \partial x} &amp; \frac{\partial^2 f}{\partial
+     y^2}
+   \end{array}\right)
+\]</span> Når <span class="math inline">\(H\)</span> er en diagonalmatrise i det kritiske punktet <span class="math inline">\((x_0,y_0)\)</span>, dvs. <span class="math inline">\(\frac{\partial^2 f }{\partial x\partial y}(x_0,y_0) = 0\)</span>, finnes det en lett regel for å klassifisere det kritiske punktet. I dette tilfellet er det nok å skjekke fortegnet til <span class="math inline">\(A=\frac{\partial^2 f}{\partial x^2}(x_0,y_0)\)</span> og <span class="math inline">\(B=\frac{\partial^2 f}{\partial y^2}(x_0,y_0)\)</span>. Det er hovedsakelig tre muligheter:</p>
+<ol type="1">
+<li>Når <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> er negative er det kritiske punktet et lokalt maksimum.</li>
+<li>Når <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> er positive er det kritiske punktet et lokalt minimum.</li>
+<li>Vi får et sadelpunkt når <span class="math inline">\(AB\)</span> er negativ, det vil si at <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> har forskjellig fortegn.</li>
+</ol>
+<p>Den siste muligheten er at <span class="math inline">\(A\)</span> eller <span class="math inline">\(B\)</span> er lik null (eller ikke finnes), og da kan vi ikke bruke andrederivertstesten for å klasifisere det kritiske punktet. Å klasifisere det kritiske punktet i dette tilfellet er <strong>ikke pensum</strong>.</p>
+</section>
+<section id="maks" class="level3">
+<h3 class="anchored" data-anchor-id="maks">1. Maks</h3>
+<p>Lokalt ser et maksimum sånn ut. Funksjonen <span class="math inline">\(f(x,y) = -x^2 - y^2\)</span> er avbildet under. Alternativt kunne vi ha skrevet den</p>
+<p><span class="math display">\[
+f(\vec{x}) =
+\begin{pmatrix}
+x &amp;y
+\end{pmatrix}
+\begin{pmatrix}
+-1 &amp; 0 \\
+0 &amp; -1
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]</span> I dette tilfellet har vi at <span class="math display">\[\frac{\partial f }{\partial x}(x,y)=-2x,\qquad \frac{\partial f }{\partial y}(x,y)=-2y.\]</span> Dermed er punktet <span class="math inline">\((0,0)\)</span> det eneste kritiske punktet.</p>
+<p>I dette tilfellet er <span class="math display">\[\frac{\partial^2 f }{\partial x\partial y}=0\]</span> og <span class="math display">\[\frac{\partial^2 f}{\partial x^2}=\frac{\partial^2 f}{\partial y^2}=-2&lt;0.\]</span> Dermed er vi i tilfelle 1. over, og funksjonen har et lokalt makspunkt i punktet <span class="math inline">\((0,0)\)</span>. En grundigere forklaring kommer i neste kapittel, når vi ser på Taylors teorem.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="min" class="level3">
+<h3 class="anchored" data-anchor-id="min">2. Min</h3>
+<p>Funksjonen <span class="math inline">\(f(x,y) =  x^2 + y^2\)</span> er avbildet under og vi kan se at den har et minimum i punktet <span class="math inline">\((0,0)\)</span>. Alternativt kunne vi ha skrevet funksjonen som</p>
+<p><span class="math display">\[
+f(\vec{x}) =
+\begin{pmatrix}
+x &amp;y
+\end{pmatrix}
+\begin{pmatrix}
+1 &amp; 0 \\
+0 &amp; 1
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}.
+\]</span> I dette tilfellet har vi at <span class="math display">\[\frac{\partial f }{\partial x}=2x,\qquad \frac{\partial f }{\partial y}=2y.\]</span> Dermed er punktet <span class="math inline">\((0,0)\)</span> det eneste kritiske punktet.</p>
+<p>I dette tilfellet er <span class="math display">\[\frac{\partial^2 f }{\partial x\partial y}=0\]</span> og <span class="math display">\[\frac{\partial^2 f}{\partial x^2}=\frac{\partial^2 f}{\partial y^2}=2&gt;0.\]</span> Dermed er vi i tilfelle 2. hvor <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> er positiv, og funksjonen har et lokalt minimum i punktet <span class="math inline">\((0,0)\)</span>.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="sadelpunkt" class="level3">
+<h3 class="anchored" data-anchor-id="sadelpunkt">3. Sadelpunkt</h3>
+<p>Funksjonen <span class="math inline">\(f(x,y) = x^2 - y^2\)</span> er avbildet under, og har et sadelpunkt i punktet <span class="math inline">\((0,0)\)</span>. Legg merke til at om vi går i en rett linje langs <span class="math inline">\(x\)</span>-aksen ser det ut som et minimum, mens langs <span class="math inline">\(y\)</span>-aksen ser det ut som et maksimum. Dette gjør at funksjonen ser ut som en “sadel” rundt punktet og derav navnet “sadelpunkt”. Alternativt kunne vi ha skrevet funksjonen som</p>
+<p><span class="math display">\[
+f(\vec{x}) =
+\begin{pmatrix}
+x &amp;y
+\end{pmatrix}
+\begin{pmatrix}
+1 &amp; 0 \\
+0 &amp; -1
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}.
+\]</span> I dette tilfellet har vi at <span class="math display">\[\frac{\partial f }{\partial x}=2x,\qquad \frac{\partial f }{\partial y}=-2y.\]</span> Dermed er igjen punktet <span class="math inline">\((0,0)\)</span> det eneste kritiske punktet.</p>
+<p>I dette tilfellet er <span class="math display">\[\frac{\partial^2 f }{\partial x\partial y}=0\]</span> og <span class="math display">\[\frac{\partial^2 f}{\partial x^2}=2&gt;0, \qquad \frac{\partial^2 f}{\partial y^2}=-2&lt;0.\]</span> Dermed er vi i tilfelle 3. hvor <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span> har forskjellig fortegn, og funksjonen har et sadelpunkt i <span class="math inline">\((0,0)\)</span>.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="andre-deriverte-lik-nulleksisterer-ikke" class="level3">
+<h3 class="anchored" data-anchor-id="andre-deriverte-lik-nulleksisterer-ikke">Andre deriverte lik null/eksisterer ikke</h3>
+<p>Som nevnt, gir ikke andrederivertstesten noe informasjon når <span class="math inline">\(A\)</span> eller <span class="math inline">\(B\)</span> er null (eller ikke eksisterer).</p>
+<p>Vi kan ikke utelukke at vi fortsatt har et kritisk punkt av en av de tre typene over. Et eksempel er funksjonen <span class="math inline">\(f(x,y) = x^4 + y^4\)</span>, som har et minimum i origo. Her er også hessematrisen lik null.</p>
+<p>Derimot vil funksjonen <span class="math inline">\(g(x,y) = x^3 + y^3\)</span>, ha et kritisk punkt i origo som er verken et lokalt maksimum eller minimum. Vi har plottet funksjonen under.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="eksempel-1-fortsettelse" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-fortsettelse">Eksempel 1 (fortsettelse)</h3>
+<p>La oss gå tilbake til eksempelet <span class="math inline">\(f(x,y) = \sin(x) + \cos(y)\)</span>.</p>
+<p>Som vi har vist er <span class="math display">\[
+\frac{\partial f}{\partial x}(x,y) = \cos(x), \quad \frac{\partial f}{\partial y}(x,y) = -\sin(y)
+\]</span></p>
+<p>Da har vi kritiske punkter der <span class="math inline">\(\cos(x) = 0\)</span> og <span class="math inline">\(-\sin(y)=0\)</span>. Med andre ord har vi uendelig mange løsninger <span class="math inline">\((x,y)\)</span>, hvor <span class="math display">\[x=
+\ldots,-\frac{\pi}{2},\frac{\pi}{2}, \frac{3\pi}{2}, \ldots = \frac{m\pi + 1}{2}\]</span> og <span class="math display">\[y=\ldots,-\pi, 0, \pi, 2\pi, \ldots = n\pi.\]</span></p>
+<p>De andre deriverte er <span class="math display">\[
+\frac{\partial^2 f}{\partial x^2}(x,y) = -\sin(x), \quad
+\frac{\partial^2 f}{\partial y^2}(x,y) = -\cos(y), \quad
+\frac{\partial^2 f}{\partial x\partial y}(x,y) = 0,
+\]</span></p>
+<p>slik at Hessematrisa er diagonal. Vi beregner</p>
+<p><span class="math display">\[
+\frac{\partial^2 f}{\partial x^2}\left(\frac{m\pi + 1}{2},n\pi \right) = -\sin\left(\frac{m\pi + 1}{2}\right) = (-1)^m, \quad
+\frac{\partial^2 f}{\partial y^2}\left(\frac{m\pi + 1}{2},n\pi\right) = -\cos(n\pi)=(-1)^{n+1}
+\]</span></p>
+<p>Dermed får kritiske punkter av alle de tre typene:</p>
+<ol type="1">
+<li>Maks når <span class="math inline">\(m\)</span> er odde og <span class="math inline">\(n\)</span> er jevn</li>
+<li>Min når <span class="math inline">\(m\)</span> er jevn og <span class="math inline">\(n\)</span> er odde</li>
+<li>Sadel om <span class="math inline">\(m\)</span> og <span class="math inline">\(n\)</span> er begge odde eller begge jevn.</li>
+</ol>
+<p>For eksempel, har vi et makspunkt ved <span class="math inline">\((x,y) = (\frac{\pi + 1}{2},0)\)</span>, siden det tilsvarer <span class="math inline">\(m=1\)</span> og <span class="math inline">\(n=0\)</span>.</p>
+</section>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="kritiske-punkt-fortsettelse" class="ctm-tab-target">
+
+</div>
+<section id="diagonalisering-og-andrederivertstesten" class="level1">
+<h1>Diagonalisering og andrederivertstesten</h1>
+<p>I 3_1 så vi kun på tilfellet når hessematrisen var diagonal. La oss se hvordan vi kan klassifisere de kritiske punktene når hessematrisen ikke er en diagonalmatrise.</p>
+<section id="kritiske-punkter-2-når-hessematrisen-ikke-er-diagonal" class="level3">
+<h3 class="anchored" data-anchor-id="kritiske-punkter-2-når-hessematrisen-ikke-er-diagonal">Kritiske punkter 2: Når hessematrisen ikke er diagonal</h3>
+</section>
+<section id="eksempel-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-1">Eksempel 1</h3>
+<p>La oss se på funksjonen <span class="math display">\[
+f(x,y) = xy - x^2 - y^2 + x + 4y.
+\]</span> For å finne de kritiske punktene regner vi ut de partiellderivere <span class="math display">\[
+\frac{\partial f}{\partial x}(x,y) = y - 2x + 1, \quad
+\frac{\partial f}{\partial y}(x,y) = x - 2y + 4.
+\]</span></p>
+<p>Det viser seg at vi har et kritisk punkt, nemlig punktet hvor <span class="math inline">\(x = 2\)</span> og <span class="math inline">\(y=3\)</span>. Dette kan vi bekrefte ved å løse ligningssystemet <span class="math display">\[
+\begin{align}
+y - 2x + 1 &amp;= 0 \\
+x - 2y + 4 &amp;= 0.
+\end{align}
+\]</span></p>
+<p>For å finne hessematrisen regner vi ut <span class="math display">\[
+\frac{\partial^2 f}{\partial x^2} = -2, \quad
+\frac{\partial^2 f}{\partial y^2} = -2, \quad
+\frac{\partial^2 f}{\partial x\partial y} = 1
+\]</span></p>
+<p>Hessematrisen er altså ikke diagonal og lik <span class="math display">\[
+H = \begin{pmatrix}
+-2 &amp; 1 \\
+1 &amp; -2
+\end{pmatrix}
+\]</span></p>
+<p>Hva gjør vi da? Vi har to muligheter:</p>
+<ol type="1">
+<li>Diagonalisering av <span class="math inline">\(H\)</span> for å deretter bruke testen vi lærte i 3_1.</li>
+<li>Andrederivertstesten som vi lærer i dette notatet.</li>
+</ol>
+<p>Mulighet 2 er, som vi skal se, mer lettvint, mens mulighet 1 gir bedre forståelse av hva som foregår.</p>
+</section>
+<section id="diagonalisering" class="level3">
+<h3 class="anchored" data-anchor-id="diagonalisering">1. Diagonalisering</h3>
+<p>Matrisen <span class="math inline">\(H\)</span> er symmetrisk, og kan dermed diagonaliseres. Det vil si (husk matte 1!) det finnes en basis <span class="math inline">\(P=[\vec{p}_1,\vec{p}_2]\)</span> slik at <span class="math display">\[
+H = PDP^{-1},
+\]</span> hvor <span class="math inline">\(D\)</span> er en diagonalmatrise. Basisen vi velger har ingen inflytelse på om et punkt er et lokalt maksimum, lokalt minimum eller sadelpunkt. Derfor kan vi se bort fra <span class="math inline">\(P\)</span>, og det kritiske punktet kan karakterises ut fra fortegnet til elementene i <span class="math inline">\(D\)</span> (altså egenverdiene), akkurat som i 3_1.</p>
+</section>
+<section id="eksempel-1-fortsettelse-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-fortsettelse-1">Eksempel 1 (fortsettelse)</h3>
+<p>Husk at diagonalelementene til <span class="math inline">\(D\)</span> er egenverdiene <span class="math inline">\(\lambda_1, \lambda_2\)</span>, mens <span class="math inline">\(P=[\vec{p}_1,\vec{p}_2]\)</span> dannes av de tilsvarende egenvektorene.</p>
+<p>I dette tilfelle er (beregnet i kodefeltet under)</p>
+<p><span class="math display">\[
+D = \begin{pmatrix}
+-1 &amp; 0 \\
+0 &amp; -3
+\end{pmatrix},\quad
+P = \frac{1}{\sqrt{2}}\begin{pmatrix}
+1 &amp; -1 \\
+1 &amp; 1
+\end{pmatrix}
+\]</span></p>
+<p>Begge egenverdier har negativt fortegn. Derfor har vi et makspunkt.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vi kan bekrefte at dette stemmer i punktet <span class="math inline">\((2,3)\)</span> ved å plotte funksjonen i <span class="math inline">\([1,3]\times[2,4]\)</span>.</p>
+<div id="qpyodide-insertion-location-7"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="andrederivertstesten" class="level3">
+<h3 class="anchored" data-anchor-id="andrederivertstesten">2. Andrederivertstesten</h3>
+<p>Det finnes en del oppskrifter som lar deg hoppe over å diagonalisere (men som egentlig utledes fra dette). Disse blir ofte kalt andrederivert-testen.</p>
+<p>La <span class="math inline">\(\Delta=|H|\)</span> være determinanten til hessematrisen i det kritiske punktet <span class="math inline">\((x_0,y_0)\)</span>. Da har vi at 1. hvis <span class="math inline">\(\Delta&gt;0\)</span> og <span class="math inline">\(\frac{\partial^2 f}{\partial x^2}(x_0,y_0)&lt; 0\)</span>, så har vi et lokalt maksimumspunkt. 2. hvis <span class="math inline">\(\Delta&gt;0\)</span> og <span class="math inline">\(\frac{\partial^2 f}{\partial x^2}(x_0,y_0)&gt;0\)</span>, så har vi et lokalt minimumspunkt. 3. hvis <span class="math inline">\(\Delta&lt;0\)</span> så har vi et sadelpunkt.</p>
+<p>Om <span class="math inline">\(\Delta=0\)</span> betyr det at en av egenverdiene til <span class="math inline">\(H\)</span> må være null. Dermed ender vi opp i tilfellet hvor vi ikke får noe informasjon.</p>
+</section>
+<section id="eksempel-1-fortsettelse-2" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-fortsettelse-2">Eksempel 1 (fortsettelse)</h3>
+<p>La oss igjen se på funksjonen <span class="math display">\[
+f(x,y) = xy - x^2 - y^2 + x + 4y.
+\]</span> Tar vi determinanten til hessematrisen får vi <span class="math display">\[
+|H| = \left|
+\begin{pmatrix}
+-2 &amp; 1 \\
+1 &amp; -2
+\end{pmatrix}
+\right|
+= -2\cdot (-2) - 1\cdot 1 = 3
+\]</span></p>
+<p>Siden <span class="math inline">\(\Delta = 3 &gt; 0\)</span>, og <span class="math inline">\(\frac{\partial^2 f}{\partial x^2}(2,3)= \frac{\partial^2 f}{\partial y^2}(2,3) = -2 &lt; 0\)</span>, har vi et maksimumspunkt.</p>
+</section>
+<section id="eksempel-2" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2">Eksempel 2</h3>
+<p>Vi ser på funksjonen</p>
+<p><span class="math display">\[
+f(x,y) = \sin(xy).
+\]</span></p>
+<p>Vi har</p>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x}(x,y) = y\cos(xy), \quad
+\frac{\partial f}{\partial y}(x,y) = x\cos(xy).
+\]</span> For å finne de kritiske punktene løser vi ligningsettet <span class="math inline">\(y\cos(xy)=0\)</span> og <span class="math inline">\(x\cos(xy)=0\)</span>. Da får vi at <span class="math inline">\(f\)</span> har kritiske punkter i <span class="math inline">\((0,0)\)</span> og når <span class="math inline">\(xy=\frac{\pi}{2}+\pi n\)</span> hvor <span class="math inline">\(n\)</span> er et heltall.</p>
+<p>For å klassifisere de kritiske punktene regner vi ut <span class="math display">\[
+\frac{\partial^2 f}{\partial x^2}(x,y) = -y^2 \sin(xy), \quad
+\frac{\partial^2 f}{\partial x\partial y}(x,y) = \cos(xy) - xy\cos(xy), \quad
+\frac{\partial^2 f}{\partial y^2}(x,y) = -x^2 \sin(xy).
+\]</span></p>
+<p>Vi ønsker å undersøke det kritisk punkt ved <span class="math inline">\((0,0)\)</span>. Da er hessematrisen lik</p>
+<p><span class="math display">\[
+H = \begin{pmatrix}
+0 &amp; 1 \\
+1 &amp; 0
+\end{pmatrix}.
+\]</span></p>
+<p>Determinanten <span class="math inline">\(\Delta = 0^2 - 1^2 = -1\)</span>. Siden determinanten er negativ har vi et sadelpunkt i origo. Dette bekreftes i bildet under.</p>
+<div id="qpyodide-insertion-location-8"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="hvorfor-fungerer-andrederivertstesten-ikke-pensum" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-fungerer-andrederivertstesten-ikke-pensum">Hvorfor fungerer andrederivertstesten? [Ikke pensum]</h3>
+<p>Det er på grunn av at determinanten til en diagonaliserbar matrise er lik produktet av egenverdiene. Hvis fortegnet til disse er forskjellige, får vi at <span class="math inline">\(\Delta\)</span> er negativ, ellers blir <span class="math inline">\(\Delta\)</span> positiv. Dette vil si at metode 1 og 2 i dette notatet er ekvivalente.</p>
+</section>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="optimering" class="ctm-tab-target">
+
+</div>
+<section id="optimering-1" class="level1">
+<h1>Optimering</h1>
+<p>Her skal vi se på hvordan vi kan bruke kritiske punkter til å finne globale maksimum og minimum på lukkede domener i <span class="math inline">\(\mathbb{R}^2\)</span>.</p>
+<p>Vi begynner med en repetisjon av tilsvarende optimering i 1D, før vi gå videre til 2D.</p>
+<section id="funksjoner-av-en-variabel-repetisjon" class="level3">
+<h3 class="anchored" data-anchor-id="funksjoner-av-en-variabel-repetisjon">1. Funksjoner av en variabel (repetisjon)</h3>
+<p>Nøkkelen her er følgende setning: en kontinuerlig funksjon <span class="math inline">\(f:[a,b]\rightarrow \mathbb{R}\)</span> har en maksimumsverdi og en minimumsverdi.</p>
+<p>Er funksjonen i tillegg deriverbar kan vi finner maksimumsverdien og minimumsverdien som følger:</p>
+<ol type="1">
+<li>Finn alle kritiske punkter <span class="math inline">\(x\)</span>.</li>
+<li>Maksimums- og minimumspunkter er enten et kritisk punkt eller på randen (<span class="math inline">\(a\)</span> eller <span class="math inline">\(b\)</span>).</li>
+<li>Beregne <span class="math inline">\(f(x)\)</span> for alle kritiske punkter, i tillegg til <span class="math inline">\(f(a)\)</span> og <span class="math inline">\(f(b)\)</span>.</li>
+<li>Velg den minste/største verdien.</li>
+</ol>
+</section>
+<section id="eksempel-1-2" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-2">Eksempel 1</h3>
+<p>La oss se på <span class="math inline">\(f(x) = x^3 - x^2 - x + 1\)</span>, <span class="math inline">\(-2\leq x \leq 2\)</span>.</p>
+<p>Hva er maksimums- og minimumsverdien?</p>
+<p>Vi beregner</p>
+<p><span class="math display">\[
+f'(x) = 3x^2 - 2x - 1 = (3x+1)(x-1)
+\]</span></p>
+<p>Vi har altså kritiske punkter ved <span class="math inline">\(x=-\frac{1}{3}\)</span> og <span class="math inline">\(x=1\)</span>. Den andre deriverte er</p>
+<p><span class="math display">\[
+f''(x) = 6x - 2,
+\]</span></p>
+<p>slik at <span class="math inline">\(f''(1)=4\)</span> og <span class="math inline">\(f''(-\frac{1}{3})=-4\)</span>. Dermed er <span class="math inline">\(x=1\)</span> et lokalt minimumspunkt og <span class="math inline">\(x=-1\)</span> et lokalt maksimumspunkt.</p>
+<p>Vi må sjekke også endepunktene/randpunktene <span class="math inline">\(x=-2\)</span> og <span class="math inline">\(x=2\)</span>. Om vi skriver ned funksjonsverdien i disse fire punktene får vi</p>
+<ol type="1">
+<li><span class="math inline">\(f(-2)=(-2)^3 - (-2)^2 - (-2) + 1 = -8 - 4 + 2 + 1 = -9\)</span></li>
+<li><span class="math inline">\(f(-\frac{1}{3}) = (-\frac{1}{3})^3 - (-\frac{1}{3})^2 - (-\frac{1}{3}) + 1 = 1.185\)</span></li>
+<li><span class="math inline">\(f(1) = 1^3 - 1^2 - 1 + 1 = 0\)</span></li>
+<li><span class="math inline">\(f(2) = 2^3 - 2^2 - 2 + 1 = 8 - 4 - 2 + 1 = 3\)</span>.</li>
+</ol>
+<p>Siden den minste verdien er i punktet <span class="math inline">\(x=-2\)</span> er <span class="math inline">\(-9\)</span> minimumsverdien til <span class="math inline">\(f\)</span>, mens den største er i punktet <span class="math inline">\(x=2\)</span>, som gir oss maksimumsverdi <span class="math inline">\(3\)</span>. La oss dobbeltsjekke ved å plotte funksjonen.</p>
+<div id="qpyodide-insertion-location-9"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="eksempel-2-funksjon-uten-maksmin" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-funksjon-uten-maksmin">Eksempel 2: Funksjon uten maks/min</h3>
+<p>Livet er ikke alltid like lett! La <span class="math inline">\(f:(0,1)\rightarrow \mathbb{R}\)</span> være definert som</p>
+<p><span class="math display">\[
+f(x) = \frac{1}{x}.
+\]</span></p>
+<p>Denne funksjonen har ikke noen maksimumsverdi, siden <span class="math inline">\(f(x)\)</span> går mot uendelig når <span class="math inline">\(x\rightarrow 0\)</span>. Vi kan heller ikke sette inn <span class="math inline">\(x=0\)</span>, siden dette punktet ikke er i definisjonsområdet til funksjonen.</p>
+<p>Dette strider ikke mot vår tidligere setning, som kun gjaldt for deriverbare funksjoner hvor definisjonsområdet <span class="math inline">\([a,b]\)</span> er et lukket intervall, dvs. endepunktene er med.</p>
+</section>
+<section id="funksjoner-av-to-variabler" class="level3">
+<h3 class="anchored" data-anchor-id="funksjoner-av-to-variabler">2. Funksjoner av to variabler</h3>
+<p>En funksjon <span class="math inline">\(f: D \subset \mathbb{R}^2 \rightarrow \mathbb{R}\)</span> har garantert en maksimumsverdi/minimumsverdi hvis <span class="math inline">\(D\)</span> er <em>kompakt</em>. Kompakt betyr at randen er med i <span class="math inline">\(D\)</span>, samtidig som <span class="math inline">\(D\)</span> ikke inneholder punkter uendelig langt vekke fra origo. Vi skal ikke fokusere på hva det vil si å være kompakt, men et eksempel er et lukket rektangel <span class="math inline">\([a,b]\times[c,d]\)</span>.</p>
+<p>I så fall kan vi finne maks/min punkter ved å følge samme fremgangsmåte som for en variabel, med en forskjell: randen består ikke lenger av to punkter <span class="math inline">\((a,b)\)</span>, men er generelt mer komplisert.</p>
+<p>For eksempel, for <span class="math inline">\([a,b]\times [c,d]\)</span> består randen av 4 linjer: 1. <span class="math inline">\(x=a, c\leq y \leq d\)</span> 2. <span class="math inline">\(x=b, c\leq y \leq d\)</span> 3. <span class="math inline">\(a\leq x\leq b, y=c\)</span> 4. <span class="math inline">\(a\leq x\leq b, y=d\)</span></p>
+<p>Vi må altså sjekke hvor <span class="math inline">\(f(x)\)</span> er største/minste på de fire linjene over. Hver linje gir oss et optimeringsproblem i en variabel, f.eks. på linje 1 må vi finne maksimums-/minimumsverdien av</p>
+<p><span class="math display">\[
+g(y) = f(a,y), \quad c\leq y\leq d.
+\]</span></p>
+<p>Maksimums- og minimumsverdien av <span class="math inline">\(f\)</span> kan også befinne seg i hjørnene av <span class="math inline">\([a,b]\times[c,d]\)</span>. Det vil si at vi må finne den største/minste verdien av de kritiske punktene, på punktene på linjene 1.-4., og de fire hjørnepunktene <span class="math inline">\((a,c), (a,d), (b,c), (b,d)\)</span>.</p>
+</section>
+<section id="eksempel-3" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3">Eksempel 3</h3>
+<p>La oss se på <span class="math display">\[
+f(x,y) = x^2 - 2xy + 2y^2 - 2y + 1,
+\]</span> definert på <span class="math inline">\(0\leq x\leq 3, 0\leq y\leq 2\)</span>.</p>
+<ol type="1">
+<li>Første finner vi de partiellderiverte:</li>
+</ol>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x}(x,y) = 2x - 2y, \quad
+\frac{\partial f}{\partial y}(x,y) = -2x + 4y - 2
+\]</span></p>
+<ol start="2" type="1">
+<li><p>Deretter finner vi de kritiske punktene ved å løse: <span class="math display">\[
+\begin{pmatrix}
+2 &amp; -2 \\
+-2 &amp; 4
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\
+2
+\end{pmatrix}.
+\]</span> Her får vi en entydig løsning <span class="math inline">\(x=1, y=1\)</span>.</p></li>
+<li><p>Vi får fire endimensjonale optimeringsproblemer langs randen:</p>
+<ol type="1">
+<li><p><span class="math inline">\(x=0, 0\leq y\leq 2\)</span>. Her er <span class="math display">\[
+g_1(y)=f(0,y) = 2y^2 - 2y + 1,
+\]</span> Funksjonen <span class="math inline">\(g_1\)</span> har kritiske punkter når <span class="math inline">\(g_1'(y)=4y-2=0\)</span>, altså <span class="math inline">\(y=0.5\)</span>. Dermed er en ny maksimums/minimumspunkt kandidat <span class="math inline">\(x=0, y=0.5\)</span></p></li>
+<li><p><span class="math inline">\(x=3, 0\leq y\leq 2\)</span>. Her er <span class="math display">\[
+g_2(y)=f(3,y) = 2y^2 -8y + 10
+\]</span> Som har kritiske punkter når <span class="math inline">\(g_2'(y)=4y-8=0\)</span>, altså <span class="math inline">\(y=2\)</span>. En ny kandidat er da <span class="math inline">\(x=0, y=2\)</span></p></li>
+<li><p><span class="math inline">\(y=0, 0\leq x\leq 3\)</span>. Her er <span class="math display">\[
+g_3(x)=f(x,0) = x^2 + 1
+\]</span> Som har kritiske punkter når <span class="math inline">\(g_3'(x)=2x=0\)</span>, alstå <span class="math inline">\(x=0\)</span>. En ny kandidat er da <span class="math inline">\(x=y=0\)</span></p></li>
+<li><p><span class="math inline">\(y=2, 0\leq x\leq 3\)</span>. Her er <span class="math display">\[
+g_4(x)=f(x,2) = x^2 - 4x + 5
+\]</span> Som har kritiske punkter når <span class="math inline">\(g_4'(x)=2x-4=0\)</span>, altså <span class="math inline">\(x=2\)</span>. En ny kandidat er da <span class="math inline">\(x=2, y=2\)</span></p></li>
+</ol></li>
+<li><p>Vi må også sjekke hjørnene: <span class="math inline">\((0,0), (0,2),(3,0),\)</span> og <span class="math inline">\((3,2)\)</span>.</p></li>
+</ol>
+<p>Vi har:</p>
+<p><span class="math display">\[
+\begin{align}
+f(1,1) &amp;= 1^2 - 2\cdot 1\cdot 1 + 2\cdot 1^2 - 2\cdot 1 + 1 = 0 \\
+f(0,0.5) &amp;= 0^2 - 2\cdot 0\cdot 0.5 + 2\cdot 0.5^2 - 2\cdot 0.5 + 1 = 0.5 \\
+f(2,2) &amp;= 2^2 - 2\cdot 2\cdot 2 + 2\cdot 2^2 - 2\cdot 2 + 1 = 1 \\
+f(0,0) &amp;= 0^2 - 2\cdot 0\cdot 0 + 2\cdot 0.5^0 - 2\cdot 0 + 1 = 1 \\
+f(0,2) &amp;= 0^2 - 2\cdot 0\cdot 2 + 2\cdot 2^2 - 2\cdot 2 + 1 = 5 \\
+f(3,0) &amp;= 3^2 - 2\cdot 3\cdot 0 + 2\cdot 0^2 - 2\cdot 0 + 1 = 10 \\
+f(3,2) &amp;= 3^2 - 2\cdot 3\cdot 2 + 2\cdot 2^2 - 2\cdot 2 + 1 = 2
+\end{align}
+\]</span></p>
+<p>Den største er <span class="math inline">\(f(3,0)=10\)</span>, dvs. <span class="math inline">\(f\)</span> har maksimumsverdien 10 i punktet <span class="math inline">\(x=3, y=0\)</span>. Minimumsverdien er <span class="math inline">\(f(1,1)=0\)</span> i minimumspunktet <span class="math inline">\(x=1, y=1\)</span>.</p>
+<div id="qpyodide-insertion-location-10"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="eksempel-4" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-4">Eksempel 4</h3>
+<p>Hva med funksjonen <span class="math inline">\(f(x,y) = \sqrt{2x^2 + y^2}\)</span>, for <span class="math inline">\(x^2 + y^2 \leq 4\)</span>? Siden randen <span class="math inline">\(x^2 + y^2 = 4\)</span> er med, og den ikke inneholder punkter uendelig langt vekke fra origo, har <span class="math inline">\(f\)</span> en minimumsverdi og en maksimumsverdi.</p>
+<p>Det eneste kritiske punktet til funksjoen <span class="math inline">\(f\)</span> er i origo som er et lokalt minimumspunkt med minimumsverdi <span class="math inline">\(0\)</span> (se oppgaven under). Så vi har ingen maksimumskandidater inni sirkelen, og disse må derfor ligge på randen. Randen til <span class="math inline">\(x^2 + y^2 \leq 4\)</span> er sirkelen <span class="math inline">\(x^2 + y^2 = 4\)</span>. Regner vi ut <span class="math inline">\(f\)</span> langs randen får vi</p>
+<p><span class="math display">\[
+f(x,y) = \sqrt{2x^2 + y^2} = \sqrt{x^2 + (x^2 + y^2)} = \sqrt{x^2 + 4}
+\]</span></p>
+<p>Maksimumspunktene er altså hvor <span class="math inline">\(x\)</span> (og dermed <span class="math inline">\(x^2\)</span>) er størst i området <span class="math inline">\(x^2 + y^2 \leq 4\)</span>, nemlig ved <span class="math inline">\(x=\pm 2\)</span>. Tilsvarende <span class="math inline">\(y\)</span>-verdi langs randen er <span class="math inline">\(0\)</span>, siden dette er eneste måten å oppfylle <span class="math inline">\(x^2 + y^2 = 4\)</span> når <span class="math inline">\(x=\pm 2\)</span>. Siden vi ikke har noen lokale maksimumspunkter inni sirkelen, vil <span class="math inline">\((\pm 2, 0)\)</span> være maksimumspunktene som gir maksimumsverdi <span class="math inline">\(f(\pm 2, 0)=\sqrt{8}\)</span>.</p>
+<p>Minimumspunktet lang randen er når <span class="math inline">\(x=0\)</span>, som gir oss <span class="math inline">\(f(0,\pm 2)=2\)</span>. Dermed er minimumspunktet <span class="math inline">\((0,0)\)</span> og minimumsverdien <span class="math inline">\(0\)</span>. #### Oppgave: Vis at det eneste kritiske punktet til funksjonen <span class="math inline">\(f\)</span> er i origo, og vis at dette er et lokalt minimumspunkt.</p>
+<div id="qpyodide-insertion-location-11"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="med-tre-variabler" class="ctm-tab-target">
+
+</div>
+<section id="funksjoner-av-tre-variabler" class="level1">
+<h1>Funksjoner av tre variabler</h1>
+<p>En god del av det vi har diskutert gjelder også funksjoner med 3 variabler. Derimot er det vanskeligere å visualisere kritiske punkter for funksjoner med tre variabler.</p>
+<p>Samme optimeringsmetode som 3_3 fungerer, men blir fort mer tidkrevende. For eksempel om vi optimerer over en kube, må løse 2-dimensjonale optimeringsproblemer på 6 overflater og 8 kanter, i tillegg til å sjekke de kritiske punktene.</p>
+<p>Vi nøyer oss med et eksempel av kritiske punkter for en funksjon med tre variabler.</p>
+<section id="eksempel-1." class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1.">Eksempel 1.</h3>
+<p>La</p>
+<p><span class="math display">\[
+f(x,y,z) = (x+y)(xy + z).
+\]</span></p>
+<p>Da er</p>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x}(x,y,z) = (xy + z) + y(x+y), \quad
+\frac{\partial f}{\partial y}(x,y,z) = (xy + z) + x(x+y), \quad
+\frac{\partial f}{\partial z}(x,y,z) = (x + y).
+\]</span></p>
+<p>Vi må sette de partiellderiverte lik null, for å finne de kritiske punktene. Dette medfører at <span class="math inline">\(x+y=0\)</span>, som vi kan sette inn i uttrykket for <span class="math inline">\(\frac{\partial f}{\partial x}\)</span> og <span class="math inline">\(\frac{\partial f}{\partial y}\)</span>. Da får vi ligningssystemet</p>
+<p><span class="math display">\[
+x + y = 0, \quad xy + z = 0.
+\]</span></p>
+<p>Vi setter <span class="math inline">\(y=-x\)</span> inn i den andre ligningen, og får</p>
+<p><span class="math display">\[
+z = x^2.
+\]</span></p>
+<p>Alle punkter på formen <span class="math inline">\((x, -x, x^2)\)</span> er altså kritiske punkter.</p>
+<p>Vi finner de andreordens partiellderiverte:</p>
+<p><span class="math display">\[
+\frac{\partial^2 f}{\partial x^2}(x,y,z) = 2y, \quad
+\frac{\partial^2 f}{\partial x\partial y}(x,y,z) = 2x, \quad
+\frac{\partial^2 f}{\partial y^2}(x,y,z) = 2x
+\]</span> <span class="math display">\[
+\frac{\partial^2 f}{\partial x\partial z}(x,y,z) = 1, \quad
+\frac{\partial^2 f}{\partial y\partial z}(x,y,z) = 1, \quad
+\frac{\partial^2 f}{\partial z^2}(x,y,z) = 0.
+\]</span></p>
+<p>Hessematrisen er altså:</p>
+<p><span class="math display">\[
+H =
+\begin{pmatrix}
+2y &amp; 2x &amp; 1 \\
+2x &amp; 2x &amp; 1 \\
+1 &amp; 1 &amp; 0
+\end{pmatrix}
+\]</span></p>
+<p><strong>Et kritisk punkt hvor hessematrisen kun har negative egenverdier er et maksimumspunkt, om alle egenverdiene er positive et minimumspunkt, og hvis hessematrisen har både positive og negative egenverdier et sadelpunkt</strong> (så lenge at <span class="math inline">\(H\)</span> eksisterer). Merk at i tilfellene hvor hessematrisen har minst en null egenverdi og resten er ikke positiv (eller ikke negativ) kan vi ikke konkludere hvilken type kritisk punkt vi har utifra hessematrisen.</p>
+<p>La oss se på det kritiske punktet i origoen. Her er</p>
+<p><span class="math display">\[
+H = \begin{pmatrix}
+0 &amp; 0 &amp; 1 \\
+0 &amp; 0 &amp; 1 \\
+1 &amp; 1 &amp; 0
+\end{pmatrix}
+\]</span></p>
+<p>Vi ser under at egenverdiene er <span class="math inline">\(-\sqrt{2},0,\sqrt{2}\)</span>. Siden <span class="math inline">\(H\)</span> har både positive og negative egenverdier har vi et sadelpunkt.</p>
+<p>Legg merke til at begrepet <em>sadelpunkt</em> kan ikke lenger tolkes som et sadel!</p>
+<div id="qpyodide-insertion-location-12"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</section>
+</div>
+</div>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m3-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"6672fd7c3bed2ccc"},{"component":"pyodide-interaktiv","id":"extra:m3-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"1b2ea4432d2f4248"},{"component":"pyodide-interaktiv","id":"m3-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"86d7e1f144a25e12"},{"component":"pyodide-interaktiv","id":"extra:m3-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"6b9ff85d5906cf00"},{"component":"pyodide-interaktiv","id":"m3-1-3","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"867e5fe5ac5adda3"},{"component":"pyodide-interaktiv","id":"extra:m3-1-3","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"02440214e03e9c2a"},{"component":"pyodide-interaktiv","id":"m3-1-4","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"70245205b0b10eb3"},{"component":"pyodide-interaktiv","id":"extra:m3-1-4","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"fbd81df2f12088b7"},{"component":"pyodide-interaktiv","id":"m3-1-5","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"67f5201d3d33579d"},{"component":"pyodide-interaktiv","id":"extra:m3-1-5","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"81017c6a77b871c4"},{"component":"pyodide-interaktiv","id":"m3-2-1","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"2f54a51c2f73edc1"},{"component":"pyodide-interaktiv","id":"extra:m3-2-1","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"6e137bf42cdf1861"},{"component":"pyodide-interaktiv","id":"m3-2-2","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"4498680f474f34e4"},{"component":"pyodide-interaktiv","id":"extra:m3-2-2","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"99ea830bba75d7cf"},{"component":"pyodide-interaktiv","id":"m3-2-3","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"9ce3250a7d524052"},{"component":"pyodide-interaktiv","id":"extra:m3-2-3","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"c83975b87e5e9e6a"},{"component":"pyodide-interaktiv","id":"m3-3-1","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"80b8fad2466b33d9"},{"component":"pyodide-interaktiv","id":"extra:m3-3-1","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"56125970e5f3e909"},{"component":"pyodide-interaktiv","id":"m3-3-2","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"a51031d2f1ddea57"},{"component":"pyodide-interaktiv","id":"extra:m3-3-2","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"0631f9d8c171de5c"},{"component":"pyodide-interaktiv","id":"m3-3-3","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"6ce367dae8725a38"},{"component":"pyodide-interaktiv","id":"extra:m3-3-3","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"1bdaf7a19e89f402"},{"component":"pyodide-interaktiv","id":"m3-4-1","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"0d762514c2362c8e"},{"component":"pyodide-interaktiv","id":"extra:m3-4-1","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"1ffb3f7e2cf4e3dd"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.querySelector("main h1.title");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!title || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-outline-primary btn-sm mt-2";
+  button.textContent = "Last ned Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  title.after(button, status);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

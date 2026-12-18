@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Del 4 – Taylors teorem – Matematikk</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-a35d343c8bdbcb87d3b82ed68e48a46c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\n\n# Sammenlign hele intervallet med et utsnitt rundt x = 1.\nx = np.linspace(0.2,3,100)\n\ny = np.linspace(0.8,1.2,100)\n\nf = np.log(x)\ng = np.log(y)\n\n# plottene til venstre, 0.2<x<3\nvenstre.plot(x,f)\nvenstre.plot(x,x-1)\n\n# plottene til høyre, 0.8<x<1.2\nhoyre.plot(y,g)\nhoyre.plot(y,y-1)\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9d68cf6e226bde32","ctm-store-id":"m4-1-1","ctm-store-save":true,"ctm-store-source":"d08571a226535851","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2\nFinn en lineær tilnærming til \\(\\log(x)\\).\nDet er ikke så smart å ta \\(x_0=0\\) siden \\(\\log(0)\\) er ikke definert. La oss heller prøve med \\(x_0=1\\).\nVi har \\(f'(x) = \\frac{1}{x}\\).\nDen linære tilnærmingen av \\(\\log(x)\\) rundt \\(x_0 = 1\\) blir altså\n\\[\n\\log(x) \\approx x-1\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\n\n# Sammenlign hele intervallet med et utsnitt rundt x = 1.\nx = np.linspace(0.2,3,100)\ny = np.linspace(0.7,1.3,100)\n\nf = np.log(x)\ng = np.log(y)\n\nf2 = (x-1) - 0.5*(x-1)**2\ng2 = (y-1) - 0.5*(y-1)**2\n\n# til venstre, 0.2<x<3\nvenstre.plot(x,f)\nvenstre.plot(x,f2)\n\n# til høyre, 0.7<x<1.3\nhoyre.plot(y,g)\nhoyre.plot(y,g2)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c6bbf574db1a1be0","ctm-store-id":"m4-1-2","ctm-store-save":true,"ctm-store-source":"eb99a5746db4c746","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 3\nLa oss fortsette med \\(\\log(x)\\). Vi har \\(f''(x) = -x^{-2}\\), slik at \\(f''(1)=-1\\). Vi får altså:\n\\[\n\\log(x) \\approx (x-1) - \\frac{1}{2}(x-1)^2\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# 100 punkter mellom 1 og 3\nx = np.linspace(1,3,100)\n\n# funksjonen f(x) defineres; kan nå kalles som f(x)\ndef f(x):\n    return x + (x-1)*(x-2)*(x-3)\n\n# plotter y=x i mørk blå, som er sekanten mellom f(1) og f(3)\nplt.plot(x,x)\n# plotter y=f(x) i oransje, selveste funksjonen\nplt.plot(x,f(x))\n\n# plotter 2 tangentlinjer med samme stigningstall som sekanten, begge i cyan\n\n# plotter tangentlinjen gjennom 2-1/sqrt(3)\nplt.plot(x,x+f(2-1/np.sqrt(3)) - (2-1/np.sqrt(3)),color='c' )\n# plotter tangentlinjen gjennom 2+1/sqrt(3)\nplt.plot(x,x+f(2+1/np.sqrt(3)) - (2+1/np.sqrt(3)),color='c' )\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"4ab3855fa830e0c3","ctm-store-id":"m4-2-1","ctm-store-save":true,"ctm-store-source":"f5b47a95a99c8f3f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1\nMen hva sier egentlig teoremet?\nVi ser på funksjonen\n\\[\nf(x) = x + (x-1)(x-2)(x-3), \\quad 1\\leq x\\leq 3\n\\]\nMiddelverdisetningen sier at det finnes et punkt \\(a\\) mellom 1 og 3, slik at\n\\[\nf(3) = f(1) + f'(a)(3-1),\n\\]\nDet kan vi skrive om til\n\\[\n\\frac{f(3)-f(1)}{3-1} = f'(a),\n\\]\nhvor venstresiden er gjennomsnittlig veksthastighet fra 1 til 3. Setningen sier altså at det finnes minst en verdi \\(a\\) hvor veksthastigheten \\(f'(a)\\) er nøyaktig lik gjennomsnittsveksthastigheten over hele intervallet.\nVi beregner\n\\[\nf'(x) = 1 + (x-1)(x-2) + (x-1)(x-3) + (x-2)(x-3) = 1 + (x^2 - 3x + 2) + (x^2 - 4x + 3) + (x^2 - 5x + 6) = 3x^2 -12x + 12\n\\]\nNå er \\(f(1)=1, f(3)=3\\), slik at\n\\[\n\\frac{f(3)-f(1)}{3-1} = 1.\n\\]\nVi kan løse \\(f'(a)=1\\), og finner to løsninger\n\\[\na = \\frac{12 \\pm \\sqrt{(-12)^2 - 4\\cdot 3\\cdot 11}}{2\\cdot 3} = 2 \\pm \\frac{\\sqrt{12}}{6} = 2 \\pm \\frac{\\sqrt{3}}{3}\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(\n    1, 2, figsize=(10, 5), subplot_kw={\"projection\": \"3d\"}\n)\n\n# Lag ett rutenett rundt hvert av punktene.\nX, Y = np.meshgrid(np.linspace(-1, 1, 256), np.linspace(-1, 1, 256))\n\n# Begrens utsnittet slik at x**2 + y**2 ikke overstiger 9.\nXX, YY = np.meshgrid(np.linspace(1.8, 2.1, 256), np.linspace(1.8, 2.1, 256))\n\n# f(x,y) på rutenettet til venstre\nZ1 = np.sqrt(9- X**2 - Y**2)\n\n# lineærisering på rutenettet til venstre\n# 0*Y gir planet samme form som rutenettet.\nZ2 = 3 + 0*Y\n\n# f(x,y) på rutenettet til høyre\nZZ1 = np.sqrt(9- XX**2 - YY**2)\n\n# lineærisering på rutenettet til høyre\nZZ2 = 9 - 2*XX - 2*YY\n\n# Blå overflate og oransje tangentplan ved hvert punkt.\nvenstre.set_title(\"Rundt (0, 0)\")\nvenstre.plot_surface(X, Y, Z1, color=\"tab:blue\")\nvenstre.plot_surface(X, Y, Z2, color=\"tab:orange\", alpha=0.65)\nhoyre.set_title(\"Rundt (2, 2)\")\nhoyre.plot_surface(XX, YY, ZZ1, color=\"tab:blue\")\nhoyre.plot_surface(XX, YY, ZZ2, color=\"tab:orange\", alpha=0.65)\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5a7a07ce58d4288a","ctm-store-id":"m4-3-1","ctm-store-save":true,"ctm-store-source":"f30555c652e18049","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1\nLa\n\\[\nf(x,y) = \\sqrt{9-x^2-y^2} = (9-x^2-y^2)^{\\frac{1}{2}} \n\\]\nFinn\nlinearisering rundt \\((0,0)\\)\nlinearisering rundt \\((2,2)\\)\nI vårt eksempel er \\[\n\\frac{\\partial f}{\\partial x} = -x (9-x^2-y^2)^{-\\frac{1}{2}}, \\quad\n\\frac{\\partial f}{\\partial y} = -y (9-x^2-y^2)^{-\\frac{1}{2}}\n\\]\nVi finner en lineær tilnærming rundt \\(x=0,y=0\\). Der er \\(\\frac{Df}{D\\vec{x}} = \\vec{0}\\), slik at tilnærmingen blir konstant:\n\\[\nf(x,y) \\approx f(0,0) = 3\n\\]\nTar vi tilnærmingen rundt \\(x=y=2\\) istedet, får vi \\(\\frac{Df}{D\\vec{x}} = (-2, -2)\\), og\n\\[\nf(x,y) \\approx f(2,2) + (-2, -2)\\begin{pmatrix}\nx-2 \\\\\ny-2\n\\end{pmatrix}\n= 1 + -2(x-2) + -2(y-2) = 9 - 2x - 2y\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Kjør først forrige vindu for å lage X, Y og Z1.\n\n# den andreordens taylor tilnærming rundt origo\nZ3 = 3 - (1/3)*(X**2 + Y**2)\n\n# Tegn overflaten fra forrige eksempel i blått.\nax.plot_surface(X, Y, Z1)\n# plotter den andre ordens taylor tilnærming rundt origo i oransje\nax.plot_surface(X, Y, Z3)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8928fd4c6b360a90","ctm-store-id":"m4-3-2","ctm-store-save":true,"ctm-store-source":"27aee3307a796a60","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2\nVi fortsetter med samme funksjon \\(f(x,y) = \\sqrt{9-x^2-y^2}\\) som i eksempel 1.\nVi har \\[\n\\begin{align}\n\\frac{\\partial^2 f}{\\partial x^2} &= -(9-x^2-y^2)^{-\\frac{1}{2}} - x^2 (9-x^2-y^2)^{-\\frac{3}{2}} \\\\\n\\frac{\\partial^2 f}{\\partial x\\partial y} &= -xy (9-x^2-y^2)^{-\\frac{3}{2}} \\\\\n\\frac{\\partial^2 f}{\\partial y^2} &= -(9-x^2-y^2)^{-\\frac{1}{2}} - y^2 (9-x^2-y^2)^{-\\frac{3}{2}}\n\\end{align}\n\\]\nDa er \\[\n\\frac{Df}{D\\vec{x}}(0,0) = \\begin{pmatrix}\n-9^{\\frac{-1}{2}} & 0 \\\\\n0  & -9^{\\frac{-1}{2}}\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n-\\frac{1}{3} & 0 \\\\\n0 & -\\frac{1}{3}\n\\end{pmatrix}\n\\]\nAndreordens tilnærmingen rundt \\(x=0, y=0\\) blir da\n\\[\nf(x,y) \\approx f(0,0) + (x,y)\\begin{pmatrix}\n-\\frac{1}{3} & 0 \\\\\n0 & -\\frac{1}{3}\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}\n= 3 - \\frac{1}{3}x^2 - \\frac{1}{3}y^2\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page2.html">Fellesmodul</a></li><li class="breadcrumb-item"><a href="../pages/page5.html">Del 4 – Taylors teorem</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Matematikk</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">IDE</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Del 4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">PDE</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">01 - Innføring</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">02 - Numeriske metoder</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">03 - Innføring transportligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">06 - Bevaringslover</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">08 - Poissonligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">09 - Varmeligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10 - Poissonligning, 2D</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/page13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[],"pageLayers":[]};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/page2.html">Fellesmodul</a></li><li class="breadcrumb-item"><a href="../pages/page5.html">Del 4 – Taylors teorem</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Del 4 – Taylors teorem</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Taylors teorem</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Restledd</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Taylors teorem – flere variabler</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="taylors-teorem" class="ctm-tab-target">
+
+</div>
+<section id="taylors-teorem-1" class="level1">
+<h1>Taylors teorem</h1>
+<p>Det finnes et uendelig mangfold av funksjoner der ute! For å gjøre det litt mer håndterlig, er det ofte nyttig å bruke bedre kjente funksjoner som en tilnærming.</p>
+<p>Den aller viktigste slik tilnærminger bruker Taylors teorem, som handler om approksimasjon med polynomer.</p>
+<ol type="1">
+<li>Funksjoner av en variabel</li>
+<li>Funksjoner av en variabel II: restledd</li>
+<li>Funksjoner av flere variabler <span class="math inline">\(\mathbb{R}^n\rightarrow\mathbb{R}\)</span></li>
+</ol>
+<p><strong>Læringsmål</strong></p>
+<ul>
+<li>Forstår funksjonstilnærming av 1d funksjoner med Taylors teorem</li>
+<li>Forstår middelverdisetning og uttrykk for restledd</li>
+<li>Bruk restleddet til å estimere feilen ved Taylortilnærming</li>
+<li>Undersøk (med datamaskin) hva slags problemer kan oppstå med slike tilnærminger</li>
+<li>Utfør linearisering av skalare funksjoner av to variabler</li>
+<li>Utfør andre ordens Taylortilnærminger av funksjoner av to variabler, og koble mot kritisk punkter og den andre deriverte</li>
+</ul>
+<p>Vi skal altså finne tilnærminger</p>
+<p><span class="math display">\[
+f(x) \approx P_k(x),
+\]</span></p>
+<p>hvor <span class="math inline">\(P_k(x)\)</span> er et polynom av orden <span class="math inline">\(k\)</span>, dvs. <span class="math inline">\(P_k(x) = a_k x^k + a_{k-1} x^{k-1} + \cdots\)</span>. Vi begynner med <span class="math inline">\(k=1\)</span>, som vi kaller for en lineær tilnærming, eller lineærisering. Etterpå tar vi <span class="math inline">\(k=2\)</span>, og så ser vi på helt vilkårlig <span class="math inline">\(k\)</span>.</p>
+<section id="lineær-tilnærming" class="level3">
+<h3 class="anchored" data-anchor-id="lineær-tilnærming">1. Lineær tilnærming</h3>
+<p>Vi kan bruke tangentlinjen gjennom et punkt <span class="math inline">\(x_0\)</span> til å tilnærme <span class="math inline">\(f(x)\)</span>, hvor <span class="math inline">\(x\)</span> er i nærheten av <span class="math inline">\(x_0\)</span>.</p>
+<p>Husk at tangentlinjen gjennom <span class="math inline">\((x_0, f(x_0))\)</span> er gitt av <span class="math display">\[
+y = f(x_0) + f'(x_0)(x-x_0)
+\]</span></p>
+<p>altså blir vår tilnærming <span class="math display">\[
+f(x) \approx f(x_0) + f'(x_0)(x-x_0).
+\]</span></p>
+</section>
+<section id="eksempel-1-geometrisk-optikk" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-geometrisk-optikk">Eksempel 1: geometrisk optikk</h3>
+<p>La <span class="math inline">\(f(x)=\sin(x)\)</span> og <span class="math inline">\(x_0 = 0\)</span>. Da får vi</p>
+<p><span class="math display">\[
+f(x_0) = f(0) = \sin(0) = 0
+\]</span> og siden <span class="math inline">\(f'(x) = \cos(x)\)</span> får vi <span class="math display">\[
+f'(x_0) = \cos(x_0) = 1
+\]</span></p>
+<p>Vi har derfor <span class="math display">\[
+\sin(x) \approx 0 + 1\cdot x = x
+\]</span></p>
+<p>Vi har også <span class="math inline">\(\sin(x)\approx x\)</span> for små vinkler <span class="math inline">\(x\)</span>.</p>
+<p>Denne tilnærmingen er ekstremt viktig i optikk, blant annet. Snells lov (https://snl.no/Snells_lov) forklarer brytingen i en overflate ved</p>
+<p><span class="math display">\[
+n_1 \sin(\theta_1) = n_2 \sin(\theta_2),
+\]</span></p>
+<p>hvor <span class="math inline">\(n_i\)</span> er brytningsindeksene til materialene, og <span class="math inline">\(\theta_i\)</span> vinklene mot normalen til inn- og utfallende lys. Det kan vises ut fra Snells lov (<em>prøv selv, det er god repitisjon i videregående trigonometri!</em>) at parallelle linjer møter i det samme punkt om <span class="math inline">\(\sin(\theta_i)=\theta_i\)</span>. Avstand til punktet heter fokallengde.</p>
+<p>Hvis tilnærmingen bryter ned, kommer ikke punktene sammen likevel. Vi får da <em>sfærisk aberrasjon</em> (https://no.wikipedia.org/wiki/Sfærisk_aberrasjon). Bildet under viser den ideelle mot den reelle.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Spherical_aberration_2.svg/500px-Spherical_aberration_2.svg.png" class="img-fluid figure-img"></p>
+<figcaption>Spherical aberration</figcaption>
+</figure>
+</div>
+</section>
+<section id="eksempel-2" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2">Eksempel 2</h3>
+<p>Finn en lineær tilnærming til <span class="math inline">\(\log(x)\)</span>.</p>
+<p>Det er ikke så smart å ta <span class="math inline">\(x_0=0\)</span> siden <span class="math inline">\(\log(0)\)</span> er ikke definert. La oss heller prøve med <span class="math inline">\(x_0=1\)</span>.</p>
+<p>Vi har <span class="math inline">\(f'(x) = \frac{1}{x}\)</span>.</p>
+<p>Den linære tilnærmingen av <span class="math inline">\(\log(x)\)</span> rundt <span class="math inline">\(x_0 = 1\)</span> blir altså</p>
+<p><span class="math display">\[
+\log(x) \approx x-1
+\]</span></p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="andreordens-tilnærming" class="level3">
+<h3 class="anchored" data-anchor-id="andreordens-tilnærming">2. Andreordens tilnærming</h3>
+<p>Vi får bedre nøyaktighet hvis vi heller bruker et parabel. Det kan vises at den beste tilnærming av <span class="math inline">\(f(x)\)</span> med et andreordens polynom blir</p>
+<p><span class="math display">\[
+f(x) \approx  f(x_0) + f'(x_0) (x-x_0) + \frac{1}{2}f''(x_0) (x-x_0)^2
+\]</span></p>
+</section>
+<section id="eksempel-3" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3">Eksempel 3</h3>
+<p>La oss fortsette med <span class="math inline">\(\log(x)\)</span>. Vi har <span class="math inline">\(f''(x) = -x^{-2}\)</span>, slik at <span class="math inline">\(f''(1)=-1\)</span>. Vi får altså:</p>
+<p><span class="math display">\[
+\log(x) \approx (x-1) - \frac{1}{2}(x-1)^2
+\]</span></p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="generell-tilnærming-orden-k" class="level3">
+<h3 class="anchored" data-anchor-id="generell-tilnærming-orden-k">3. Generell tilnærming (orden <span class="math inline">\(k\)</span>)</h3>
+<p>Vi kan fortsette med så mange deriverte som vi vil (forutsatt at de eksisterer). Det viser seg at den beste tilnærming er:</p>
+<p><span class="math display">\[
+\begin{align*}
+f(x) \approx &amp; f(x_0) + f'(x_0) (x-x_0) %+ \frac{1}{2}f''(x) (x-x_0)^2
++ \ldots
++ \frac{1}{k!} f^{(k)}(x_0) (x-x_0)^k \\
+% &amp;+ \frac{1}{(n+1)!} f^{(n+1)}(a) (x-x_0)^{n+1}
+\end{align*}
+\]</span></p>
+<p>Den kalles for <em>Taylor utviklingen</em> av orden <span class="math inline">\(k\)</span>.</p>
+</section>
+<section id="eksempel-4" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-4">Eksempel 4</h3>
+<p>Regn ut Taylor tilnærming av orden <span class="math inline">\(k\)</span> til <span class="math inline">\(f=\log(x)\)</span>, rundt <span class="math inline">\(x_0 = 1\)</span>.</p>
+<p>Vi har allerede beregnet <span class="math inline">\(f'(x)=x^{-1}\)</span> og <span class="math inline">\(f''(x) = -x^{-2}\)</span>. Den tredje deriverte er da <span class="math inline">\(f^{(3)}(x) = 2x^{-3}\)</span>, den fjerde er <span class="math inline">\(f^{(4)}(x)=2\cdot -3x^{-4}\)</span>, og generelt er <span class="math inline">\(f^{(k)}(x) = (-1)^{k-1} (k-1)! x^{-k}\)</span>. Vi har</p>
+<p><span class="math display">\[
+\log(x) \approx (x-1) - \frac{1}{2} (x-1)^2 + \ldots + (-1)^{k-1} \frac{(k-1)!}{k!} (x-1)^2
+\]</span></p>
+<p>Siden <span class="math inline">\(\frac{(k-1)!}{k!} = \frac{1}{k}\)</span> har vi</p>
+<p><span class="math display">\[
+\log(x) \approx (x-1) - \frac{1}{2} (x-1)^2 + \ldots + (-1)^{k-1} \frac{1}{k} (x-1)^2
+\]</span></p>
+</section>
+<section id="eksempel-5" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-5">Eksempel 5</h3>
+<p>Bruk den tredje ordens Taylor utviklingen rundt <span class="math inline">\(x_0=1\)</span> til å finne an approksimasjon til <span class="math inline">\(\sqrt{1.1}\)</span>.</p>
+<p>Vi tar altså <span class="math inline">\(f(x)=\sqrt{x}\)</span>, slik at</p>
+<p><span class="math display">\[
+f'(x) = \frac{1}{2}x^{-\frac{1}{2}}, \quad
+f''(x) = -\frac{1}{4}x^{-\frac{3}{2}}, \quad
+f^{(3)}(x) = \frac{3}{8}x^{-\frac{5}{2}}
+\]</span></p>
+<p>Ved å sette inn <span class="math inline">\(x=1\)</span> får vi <span class="math display">\[
+f'(1) = \frac{1}{2}, \quad
+f''(1) = -\frac{1}{4}, \quad
+f^{(3)}(1) = \frac{3}{8}.
+\]</span></p>
+<p>Siden <span class="math inline">\(f(1) = \sqrt{1} = 1\)</span>, får vi</p>
+<p><span class="math display">\[
+\begin{align*}
+f(x+1) &amp;\approx f(1) + \frac{1}{2}x - \frac{1}{4}\frac{1}{2!}x^2 + \frac{3}{8}\frac{1}{3!}x^3 \\
+&amp;= 1 + \frac{1}{2}x - \frac{1}{8} x^2 + \frac{1}{16}x^3
+\end{align*}
+\]</span></p>
+<p>La oss bruke det til å finne en tilnærming til <span class="math inline">\(\sqrt{1.1}\)</span>. Vi har:</p>
+<p><span class="math display">\[
+\sqrt{1.1}=f(0.1 + 1) \approx 1 + \frac{1}{2} 0.1 - \frac{1}{8} 0.01 + \frac{1}{16} 0.001 = 1 + 0.05 - 0.00125 + 0.0000625 = 1.0488125
+\]</span></p>
+<p>Den ekte verdien er <span class="math inline">\(\sqrt{1.1} = 1.04880884\ldots\)</span></p>
+</section>
+<section id="er-tilnærmingen-bra" class="level3">
+<h3 class="anchored" data-anchor-id="er-tilnærmingen-bra">Er tilnærmingen bra?</h3>
+<p>Vi skal undersøke tilnærmingen til logaritmen i øvingen. I den neste seksjonen vil vi vise en presis måte å estimere feilen.</p>
+</section>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="restledd" class="ctm-tab-target">
+
+</div>
+<section id="restledd-1" class="level1">
+<h1>Restledd</h1>
+<p>Her fokuserer vi på restleddet i Taylors teorem, noe som også gjøre teoremet presist og forklarer hvorfor det fungerer.</p>
+<p>Hovedfokuset vårt er på anvendelser med feilestimering.</p>
+<section id="bakgrunn-middelverdisetningen" class="level3">
+<h3 class="anchored" data-anchor-id="bakgrunn-middelverdisetningen">1. Bakgrunn: Middelverdisetningen</h3>
+<p>Den enkleste versjonen av middelverdisteningen sier at det finnes et tall <span class="math inline">\(a\in(x_0,x)\)</span> slik at</p>
+<p><span class="math display">\[
+f(x) = f(x_0) + f'(a)(x-x_0)
+\]</span></p>
+<p>Dette er da den enkleste mulig form av Taylors teorem. Litt forenklet får vi Taylors teorem ved å anvende middelverdisetningen en gang til på <span class="math inline">\(f'(x)\)</span>, og så på <span class="math inline">\(f''(x)\)</span> og så videre.</p>
+<p>For eksempel har vi at <span class="math display">\[
+f'(a) = f'(x_0) + f''(b)(a-x_0)
+\]</span></p>
+<p>Setter vi dette inn i forrige uttrykk får vi at</p>
+<p><span class="math display">\[
+\begin{align}
+f(x) &amp;= f(x_0) + \big(f'(x_0) + f''(b)(a-x_0)\big)(x-x_0) \\
+&amp;= f(x_0) + f'(x_0)(x-x_0) + f''(b)(a-x_0)(x-x_0)
+\end{align}
+\]</span></p>
+<p>Det er ikke helt den formuleringen vi ønsker, men for å komme skal vi se på en alternativ versjon av middelverdisetningen.</p>
+</section>
+<section id="eksempel-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1">Eksempel 1</h3>
+<p>Men hva sier egentlig teoremet?</p>
+<p>Vi ser på funksjonen</p>
+<p><span class="math display">\[
+f(x) = x + (x-1)(x-2)(x-3), \quad 1\leq x\leq 3
+\]</span></p>
+<p>Middelverdisetningen sier at det finnes et punkt <span class="math inline">\(a\)</span> mellom 1 og 3, slik at</p>
+<p><span class="math display">\[
+f(3) = f(1) + f'(a)(3-1),
+\]</span></p>
+<p>Det kan vi skrive om til</p>
+<p><span class="math display">\[
+\frac{f(3)-f(1)}{3-1} = f'(a),
+\]</span></p>
+<p>hvor venstresiden er gjennomsnittlig veksthastighet fra 1 til 3. Setningen sier altså at det finnes minst en verdi <span class="math inline">\(a\)</span> hvor veksthastigheten <span class="math inline">\(f'(a)\)</span> er nøyaktig lik gjennomsnittsveksthastigheten over hele intervallet.</p>
+<p>Vi beregner</p>
+<p><span class="math display">\[
+f'(x) = 1 + (x-1)(x-2) + (x-1)(x-3) + (x-2)(x-3) = 1 + (x^2 - 3x + 2) + (x^2 - 4x + 3) + (x^2 - 5x + 6) = 3x^2 -12x + 12
+\]</span></p>
+<p>Nå er <span class="math inline">\(f(1)=1, f(3)=3\)</span>, slik at</p>
+<p><span class="math display">\[
+\frac{f(3)-f(1)}{3-1} = 1.
+\]</span></p>
+<p>Vi kan løse <span class="math inline">\(f'(a)=1\)</span>, og finner to løsninger</p>
+<p><span class="math display">\[
+a = \frac{12 \pm \sqrt{(-12)^2 - 4\cdot 3\cdot 11}}{2\cdot 3} = 2 \pm \frac{\sqrt{12}}{6} = 2 \pm \frac{\sqrt{3}}{3}
+\]</span></p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="cauchys-middelverdisetning" class="level3">
+<h3 class="anchored" data-anchor-id="cauchys-middelverdisetning">Cauchys middelverdisetning</h3>
+<p>[ikke pensum, men tas med for opplysningens skyld]</p>
+<p>Det finnes et tall <span class="math inline">\(a\in[x_0,x]\)</span> slik at</p>
+<p><span class="math display">\[
+\frac{f(x)-f(x_0)}{g(x)-g(x_0)} = \frac{f'(a)}{g'(a)}
+\]</span></p>
+<p>Dette kan brukes til å bevise l’Hopitals regel, en gammel favoritt fra videregående kalkulus. Men her kan vi få et nøyaktig uttrykk for restleddet ved å sette funksjonen i telleren til å være restleddet fra en Taylor-tilnærming med orden <span class="math inline">\(k-1\)</span>, altså</p>
+<p><span class="math display">\[
+R_k(x) = f(x) - \left( f(x_0) + f'(x_0) (x-x_0) + \ldots + \frac{1}{k!} f^{(k-1)}(x_0) (x-x_0)^{k-1} \right)
+\]</span></p>
+<p>og funksjonen i nevneren</p>
+<p><span class="math display">\[
+g(x)=g_k(x)=\frac{(x-x_0)^k}{k!}.
+\]</span></p>
+<p>Cauchys middelverdisetning gir</p>
+<p><span class="math display">\[
+\frac{R_k(x)}{g_k(x)} =
+\frac{R_k(x)-R_k(x_0)}{g_k(x)-g_k(x_0)} = \frac{R'_k(a_1)}{g_k'(a_1)} = \frac{R'_k(a_1)-R'_k(x_0)}{g'_k(a_1)-g'_k(x_0)}
+= \frac{R''_k(a_2)}{g''_k(a_2)},
+\]</span></p>
+<p>hvor vi har brukt at både <span class="math inline">\(R_k(x_0), R'_k(x_0), \ldots\)</span>, <span class="math inline">\(g_k(x_0),g'_k(x_0),\ldots\)</span> og alle første <span class="math inline">\(k-1\)</span> deriverte er null ved <span class="math inline">\(x_0\)</span>. Ved å fortsette slik <span class="math inline">\(k\)</span> ganger, får vi</p>
+<p><span class="math display">\[
+\frac{R_k(x)}{g_k(x)} = \frac{R_k^{(k)}(a_k)}{g^{(k)}_k(a_k)} = f^{(k)}(a_k),
+\]</span></p>
+<p>siden <span class="math inline">\(R_k^{(k)}(x) = f^{(k)}(x)\)</span> og <span class="math inline">\(g^{(k)}_k(x) = 1\)</span>, slik at</p>
+<p><span class="math display">\[
+R_k(x) = \frac{(x-x_0)^k}{k!} f^{(k)}(a_k),
+\]</span></p>
+<p>hvor <span class="math inline">\(a_k\)</span> er en konstant mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span>. Siden vi ikke er interessert i de andre konstantene <span class="math inline">\(a_1, a_2, \ldots\)</span> døper vi om <span class="math inline">\(a_k\)</span> til <span class="math inline">\(a\)</span>. Vi har bevist vårt feilestimat.</p>
+</section>
+<section id="feilestimering" class="level3">
+<h3 class="anchored" data-anchor-id="feilestimering">2. Feilestimering</h3>
+<p>Restleddet i en Taylor-tilnærming med <span class="math inline">\(k-1\)</span> ledd er altså <span class="math display">\[
+R_k(x) = \frac{(x-x_0)^k}{k!} f^{(k)}(a)
+\]</span></p>
+<p>Det er oftest ikke mulig å finneut hva som <span class="math inline">\(a\)</span> faktisk er. I praksis vil vi heller ofte si at</p>
+<p><span class="math display">\[
+R_k(x) \leq \frac{(x-x_0)^k}{k!} \max_{a\in(x_0,x)} f^{(k)}(a)
+\]</span></p>
+</section>
+<section id="eksempel-2-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-1">Eksempel 2</h3>
+<p>Finn et estimat av feilen i tilnærmingen</p>
+<p><span class="math display">\[
+\log(2) \approx (2-1) - \frac{1}{2}(2-1)^2 = \frac{1}{2}.
+\]</span></p>
+<p>La <span class="math inline">\(f(x)=\log(x)\)</span>. Vi har <span class="math inline">\(f'(x)=\frac{1}{x}=x^{-1}\)</span>, og <span class="math inline">\(f''(x)=-x^{-2}\)</span>, slik at <span class="math inline">\(f^{(3)}(x)=2x^{-3}\)</span>. Altså</p>
+<p><span class="math display">\[
+R_3(x) = \frac{(x-1)^3}{3!} 2 a^{-3} = \frac{(x-1)^3}{3a^3},\quad 1&lt;a&lt;x.
+\]</span></p>
+<p>For <span class="math inline">\(x=2\)</span>, har vi</p>
+<p><span class="math display">\[
+R_3(2) = \frac{1}{3a^3}, \quad 1&lt;a&lt;2.
+\]</span></p>
+<p>Vi vet ikke hva <span class="math inline">\(a\)</span> er, men vi kan iallfall forsikre oss at feilen ikke blir større en maksverdien til <span class="math inline">\(R_3(2)\)</span>, betraktet som en funksjon av <span class="math inline">\(a\)</span>. Siden den er en avtagende funksjon for positive <span class="math inline">\(a\)</span> er den definitivt mindre enn verdien med <span class="math inline">\(a=1\)</span>, altså</p>
+<p><span class="math display">\[
+R_3(2) &lt; \frac{1}{3}.
+\]</span></p>
+<p>Den ekte feilen er</p>
+<p><span class="math display">\[
+R_3(2) = \log(2) - \frac{1}{2} = 0.193.
+\]</span></p>
+</section>
+<section id="eksempel-3-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3-1">Eksempel 3</h3>
+<p>Hvor mange ledd trenger vi i Taylor-tilnærmingen til <span class="math inline">\(\sin(x)\)</span> rundt <span class="math inline">\(x_0=0\)</span> for å finne <span class="math inline">\(\sin(1)\)</span> til 4 desimalers nøyaktighet?</p>
+<p>Først finner vi Taylor utviklingen. Vi har <span class="math inline">\(f'(x)=-\cos(x)\)</span>, <span class="math inline">\(f''(x)=-\sin(x)\)</span>, <span class="math inline">\(f^{(3)}(x)=-\cos(x)\)</span>, osv. i samme mønster. Vi kan uttrykke det matematisk med:</p>
+<p><span class="math display">\[
+f^{(2k)}=(-1)^k \sin(x), \quad f^{(2k+1)}=(-1)^k \cos(x),
+\]</span></p>
+<p>siden alle partall er av formen <span class="math inline">\(n=2k\)</span>, og alle oddetall <span class="math inline">\(n=2k+1\)</span>.</p>
+<p>Siden <span class="math inline">\(\sin(0)=0\)</span> og <span class="math inline">\(\cos(0)=1\)</span> får vi</p>
+<p><span class="math display">\[
+f^{(2k)}(0)=0, \quad f^{(2k+1)}(0)=(-1)^k
+\]</span></p>
+<p>Alle partallsledd forsvinner altså, og Taylor-tilnærmingen blir</p>
+<p><span class="math display">\[
+\sin(x) = x - \frac{1}{3!}x^3 + \ldots + \frac{1}{(2k-1)!} (-1)^{k-1} x^{2k-1} + R_{2k+1},
+\]</span></p>
+<p>hvor uttrykket for restleddet er</p>
+<p><span class="math display">\[
+R_{2k+1} = \frac{1}{(2k+1)!} (-1)^k \cos(a), \quad 0\leq a\leq 1
+\]</span></p>
+<p>Siden <span class="math inline">\(0&lt;\cos(a)\leq 1\)</span> på intervallet vet vi</p>
+<p><span class="math display">\[
+|R_{2k+1}| \leq \frac{1}{(2k+1)!}
+\]</span></p>
+<p>For at <span class="math inline">\(|R_{2k+1}|&lt;10^{-4}\)</span> trenger vi dermed at <span class="math inline">\((2k+1)! &gt; 10^4\)</span>. Det får vi først når <span class="math inline">\(k=4\)</span>. Dvs vi får 4 desimalers nøyaktighet med</p>
+<p><span class="math display">\[
+\sin(1) \approx 1 - \frac{1}{3!} + \frac{1}{5!} - \frac{1}{7!} = 1 - \frac{1}{3} + \frac{1}{120} - \frac{1}{5040} =
+0.8415
+\]</span></p>
+</section>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="taylors-teorem-flere-variabler" class="ctm-tab-target">
+
+</div>
+<section id="taylors-teorem-med-flere-variabler" class="level1">
+<h1>Taylors teorem med flere variabler</h1>
+<p>Vi fokuserer på funksjoner av type <span class="math inline">\(\mathbb{R}^n\rightarrow\mathbb{R}\)</span>, og ser spesielt på <span class="math inline">\(n=2\)</span>.</p>
+<p>Vi skal altså finne tilnærminger</p>
+<p><span class="math display">\[
+f(x,y) = P_k(x,y) + R_{k+1}(x,y)
+\]</span></p>
+<p>hvor <span class="math inline">\(P_k(x,y)\)</span> er et polynom. Vi fokuserer bare på <span class="math inline">\(k=1\)</span> (linearisering) og <span class="math inline">\(k=2\)</span>.</p>
+<section id="linearisering" class="level3">
+<h3 class="anchored" data-anchor-id="linearisering">Linearisering</h3>
+<p>Et lineært polynom i 2 variabler tar formen</p>
+<p><span class="math display">\[
+P_1(x,y) = ax + by + c = c + \vec{a}\cdot\vec{x}, \quad
+\vec{a}=\begin{pmatrix}
+a \\
+b
+\end{pmatrix}^T, \quad
+\vec{x}=\begin{pmatrix}
+x \\
+y
+\end{pmatrix},
+\]</span></p>
+<p>Første ordens Taylor-tilnærming, <span class="math inline">\(\textit{lineariseringen}\)</span>, er</p>
+<p><span class="math display">\[
+f(\vec{x}) = f(\vec{x}_0) + \Big[\frac{Df}{D\vec{x}}(\vec{x_0})\Big](\vec{x}-\vec{x_0}) + R_2
+\]</span></p>
+</section>
+<section id="eksempel-1-1" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-1-1">Eksempel 1</h3>
+<p>La</p>
+<p><span class="math display">\[
+f(x,y) = \sqrt{9-x^2-y^2} = (9-x^2-y^2)^{\frac{1}{2}}
+\]</span></p>
+<p>Finn</p>
+<ol type="1">
+<li>linearisering rundt <span class="math inline">\((0,0)\)</span></li>
+<li>linearisering rundt <span class="math inline">\((2,2)\)</span></li>
+</ol>
+<p>I vårt eksempel er <span class="math display">\[
+\frac{\partial f}{\partial x} = -x (9-x^2-y^2)^{-\frac{1}{2}}, \quad
+\frac{\partial f}{\partial y} = -y (9-x^2-y^2)^{-\frac{1}{2}}
+\]</span></p>
+<ol type="1">
+<li>Vi finner en lineær tilnærming rundt <span class="math inline">\(x=0,y=0\)</span>. Der er <span class="math inline">\(\frac{Df}{D\vec{x}} = \vec{0}\)</span>, slik at tilnærmingen blir konstant:</li>
+</ol>
+<p><span class="math display">\[
+f(x,y) \approx f(0,0) = 3
+\]</span></p>
+<ol start="2" type="1">
+<li>Tar vi tilnærmingen rundt <span class="math inline">\(x=y=2\)</span> istedet, får vi <span class="math inline">\(\frac{Df}{D\vec{x}} = (-2, -2)\)</span>, og</li>
+</ol>
+<p><span class="math display">\[
+f(x,y) \approx f(2,2) + (-2, -2)\begin{pmatrix}
+x-2 \\
+y-2
+\end{pmatrix}
+= 1 + -2(x-2) + -2(y-2) = 9 - 2x - 2y
+\]</span></p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="andreordens" class="level3">
+<h3 class="anchored" data-anchor-id="andreordens">Andreordens</h3>
+<p>Et andregradens polynom i to dimensjoner tar formen</p>
+<p><span class="math display">\[
+P_2(x,y) = \vec{x}^T A \vec{x} + \vec{b}\cdot\vec{x} + c,
+\]</span></p>
+<p>for en gitt matrise <span class="math inline">\(A\)</span>, vektor <span class="math inline">\(b\)</span> og skalar <span class="math inline">\(c\)</span>.</p>
+<p>Andreordens Taylor-utvikling gir</p>
+<p><span class="math display">\[
+f(\vec{x}) = f(\vec{x}_0) + \Big[\frac{Df}{D\vec{x}}(\vec{x}_0)\Big](\vec{x}-\vec{x_0}) + \frac{1}{2}(\vec{x}-\vec{x}_0)^T \Big[\frac{D^2f}{D\vec{x}^2}(\vec{x_0})\Big] (\vec{x}-\vec{x_0})  + R_3,
+\]</span></p>
+<p>der <span class="math inline">\(\frac{Df}{D\vec{x}}\)</span> er en vektor, og <span class="math inline">\(\frac{D^2f}{D\vec{x}^2}\)</span> er en matrise (Hessematrisen).</p>
+</section>
+<section id="eksempel-2-2" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-2-2">Eksempel 2</h3>
+<p>Vi fortsetter med samme funksjon <span class="math inline">\(f(x,y) = \sqrt{9-x^2-y^2}\)</span> som i eksempel 1.</p>
+<p>Vi har <span class="math display">\[
+\begin{align}
+\frac{\partial^2 f}{\partial x^2} &amp;= -(9-x^2-y^2)^{-\frac{1}{2}} - x^2 (9-x^2-y^2)^{-\frac{3}{2}} \\
+\frac{\partial^2 f}{\partial x\partial y} &amp;= -xy (9-x^2-y^2)^{-\frac{3}{2}} \\
+\frac{\partial^2 f}{\partial y^2} &amp;= -(9-x^2-y^2)^{-\frac{1}{2}} - y^2 (9-x^2-y^2)^{-\frac{3}{2}}
+\end{align}
+\]</span></p>
+<p>Da er <span class="math display">\[
+\frac{Df}{D\vec{x}}(0,0) = \begin{pmatrix}
+-9^{\frac{-1}{2}} &amp; 0 \\
+0  &amp; -9^{\frac{-1}{2}}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-\frac{1}{3} &amp; 0 \\
+0 &amp; -\frac{1}{3}
+\end{pmatrix}
+\]</span></p>
+<p>Andreordens tilnærmingen rundt <span class="math inline">\(x=0, y=0\)</span> blir da</p>
+<p><span class="math display">\[
+f(x,y) \approx f(0,0) + (x,y)\begin{pmatrix}
+-\frac{1}{3} &amp; 0 \\
+0 &amp; -\frac{1}{3}
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+= 3 - \frac{1}{3}x^2 - \frac{1}{3}y^2
+\]</span></p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="kritiske-punkter-kommentar" class="level3">
+<h3 class="anchored" data-anchor-id="kritiske-punkter-kommentar">Kritiske punkter (kommentar)</h3>
+<p>Når ser vi hvorfor kritiske punkter er slik som vi har beskrevet tidligere! I et kritisk punkt er <span class="math inline">\(\frac{Df}{D\vec{x}} = \vec{0}\)</span>, slik at</p>
+<p><span class="math display">\[
+f(\vec{x}) = f(\vec{x}_0) + \frac{1}{2}(\vec{x}-\vec{x}_0)^T \Big[\frac{D^2f}{D\vec{x}^2}(\vec{x_0})\Big] (\vec{x}-\vec{x_0})  + R_3,
+\]</span> funksjonen kan attså tilnærmes av en av de tre variantene fra forrige uke.</p>
+</section>
+<section id="restledd-og-nøyaktighet" class="level3">
+<h3 class="anchored" data-anchor-id="restledd-og-nøyaktighet">Restledd og nøyaktighet</h3>
+<p>[ikke pensum]</p>
+<p>La oss skrive den generelle formen slik:</p>
+<p><span class="math display">\[
+f(\vec{x})=f(\vec{x_0}) + \Big[\frac{Df}{D\vec{x}}(\vec{x}_0)\Big](\vec{x}-\vec{x}_0) + \ldots
++ \frac{1}{n!}\Big[\frac{D^n f}{D\vec{x}^n}(\vec{x}_0)\Big] (\vec{x}-\vec{x}_0,\ldots,\vec{x}-\vec{x}_0)
++ \frac{1}{(n+1)!}\Big[\frac{D^{n+1} f}{D\vec{x}^{n+1}}(\vec{a})\Big] (\vec{x}-\vec{x}_0,\ldots,\vec{x}-\vec{x}_0)
+\]</span></p>
+<p>Her er <span class="math inline">\(\vec{a}\)</span> en vektor som er minst like nær <span class="math inline">\(\vec{x}_0\)</span> som <span class="math inline">\(\vec{x}\)</span>.</p>
+<p>Vi forstår den deriverte <span class="math inline">\(D^n f (x;h_1,\ldots,h_n)\)</span> som en funksjon som tar en posisjon <span class="math inline">\(\vec{x}\)</span> og <span class="math inline">\(n\)</span> retninger <span class="math inline">\(h_1,\ldots,h_n\)</span>. I Taylors teorem er hver retning <span class="math inline">\(\vec{x}-\vec{x}_0\)</span>.</p>
+</section>
+<section id="eksempel-3-restledd-i-lineærisering" class="level3">
+<h3 class="anchored" data-anchor-id="eksempel-3-restledd-i-lineærisering">Eksempel 3: restledd i lineærisering</h3>
+<p>La oss se ta en titt på lineærisering av funksjonen <span class="math inline">\(f(x,y) = \sqrt{9-x^2-y^2}\)</span> rundt origoen. Restleddet er altså</p>
+<p><span class="math display">\[
+R_2 = (x,y)
+\begin{pmatrix}
+-(9-a^2-b^2)^{\frac{-1}{2}} - a^2 (9-a^2-b^2)^{\frac{-3}{2}} &amp; -ab (9-a^2-b^2)^{\frac{-3}{2}} \\
+-ab (9-a^2-b^2)^{\frac{-3}{2}} &amp; -(9-a^2-b^2)^{\frac{-1}{2}} - b^2 (9-a^2-b^2)^{\frac{-3}{2}}
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix}
+\]</span></p>
+<p>Ikke spesielt pent!</p>
+</section>
+</section>
+</div>
+</div>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"pyodide-interaktiv","id":"m4-1-1","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"d08571a226535851"},{"component":"pyodide-interaktiv","id":"extra:m4-1-1","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"9d68cf6e226bde32"},{"component":"pyodide-interaktiv","id":"m4-1-2","order":3,"runtimeId":"ctm-runtime-3","save":true,"source":"eb99a5746db4c746"},{"component":"pyodide-interaktiv","id":"extra:m4-1-2","order":4,"runtimeId":"ctm-runtime-4","save":true,"source":"c6bbf574db1a1be0"},{"component":"pyodide-interaktiv","id":"m4-2-1","order":5,"runtimeId":"ctm-runtime-5","save":true,"source":"f5b47a95a99c8f3f"},{"component":"pyodide-interaktiv","id":"extra:m4-2-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"4ab3855fa830e0c3"},{"component":"pyodide-interaktiv","id":"m4-3-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"f30555c652e18049"},{"component":"pyodide-interaktiv","id":"extra:m4-3-1","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"5a7a07ce58d4288a"},{"component":"pyodide-interaktiv","id":"m4-3-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"27aee3307a796a60"},{"component":"pyodide-interaktiv","id":"extra:m4-3-2","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"8928fd4c6b360a90"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.querySelector("main h1.title");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!title || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn btn-outline-primary btn-sm mt-2";
+  button.textContent = "Last ned Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  title.after(button, status);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
