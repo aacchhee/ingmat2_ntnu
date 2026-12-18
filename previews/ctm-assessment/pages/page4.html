@@ -906,13 +906,13 @@ H = \begin{pmatrix}
 </main> <!-- /main -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const title = document.querySelector("main h1.title");
+  const chapter = document.querySelector("main");
   const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
-  if (!title || !windows.length) return;
+  if (!chapter || !windows.length) return;
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "btn btn-outline-primary btn-sm mt-2";
-  button.textContent = "Last ned Jupyter-notatbok (.ipynb)";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
   button.addEventListener("click", () => {
     const cells = window.qpyodideCellContainer?.cells;
     if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
@@ -935,7 +935,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const status = document.createElement("span");
   status.setAttribute("role", "status");
-  title.after(button, status);
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

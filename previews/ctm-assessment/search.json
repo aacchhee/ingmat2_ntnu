@@ -219,7 +219,7 @@
     "href": "pages/page1.html#ta-vare-på-arbeidet-ditt",
     "title": "Mini-IDE (Python i nettleseren)",
     "section": "Ta vare på arbeidet ditt",
-    "text": "Ta vare på arbeidet ditt\nNettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.\nVelg Last ned Jupyter-notatbok (.ipynb) øverst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.",
+    "text": "Ta vare på arbeidet ditt\nNettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.\nVelg Last ned som Jupyter-notatbok (.ipynb) nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.",
     "crumbs": [
       "IDE"
     ]
@@ -239,7 +239,7 @@
     "href": "index.html",
     "title": "Matematikk for ingeniørfag 2",
     "section": "",
-    "text": "Velg en del i menyen eller prøv Python i nettleseren.\nKodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk Last ned Jupyter-notatbok (.ipynb) øverst på en side med kode for å fortsette i Jupyter med dine egne endringer."
+    "text": "Velg en del i menyen eller prøv Python i nettleseren.\nKodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk Last ned som Jupyter-notatbok (.ipynb) nederst på en side med kode for å fortsette i Jupyter med dine egne endringer."
   },
   {
     "objectID": "pages/page10.html",

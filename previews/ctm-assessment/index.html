@@ -256,7 +256,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Velg en del i menyen eller <a href="./pages/page1.html">prøv Python i nettleseren</a>.</p>
-<p>Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk <strong>Last ned Jupyter-notatbok (.ipynb)</strong> øverst på en side med kode for å fortsette i Jupyter med dine egne endringer.</p>
+<p>Kodevinduene på hver side deler variabler. Kjør dem ovenfra og ned, også når du bytter fane på samme side. Bruk <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på en side med kode for å fortsette i Jupyter med dine egne endringer.</p>
 
 
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
@@ -264,13 +264,13 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const title = document.querySelector("main h1.title");
+  const chapter = document.querySelector("main");
   const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
-  if (!title || !windows.length) return;
+  if (!chapter || !windows.length) return;
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "btn btn-outline-primary btn-sm mt-2";
-  button.textContent = "Last ned Jupyter-notatbok (.ipynb)";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
   button.addEventListener("click", () => {
     const cells = window.qpyodideCellContainer?.cells;
     if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
@@ -293,7 +293,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const status = document.createElement("span");
   status.setAttribute("role", "status");
-  title.after(button, status);
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
 });
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

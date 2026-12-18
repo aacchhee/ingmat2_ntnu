@@ -30,3 +30,22 @@
 h2, h3 {
   margin-top: 2rem;
 }
+
+.notebook-download {
+  padding: .45rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--bs-secondary-color, #59636e);
+  text-align: left;
+}
+
+.notebook-download::before {
+  content: "↓";
+  margin-right: .35em;
+}
+
+.notebook-download:hover,
+.notebook-download:focus-visible {
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
