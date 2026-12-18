@@ -49,3 +49,12 @@ h2, h3 {
   color: var(--bs-link-color);
   text-decoration: underline;
 }
+
+/* Keep long equations scrollable without widening the whole lesson. */
+main mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: .2em;
+}
+
+main { overflow-wrap: anywhere; }
