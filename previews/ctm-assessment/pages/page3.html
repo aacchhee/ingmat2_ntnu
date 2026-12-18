@@ -78,6 +78,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -165,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import matplotlib.pyplot as plt\nimport numpy as np\n\n# Bestem størrelsen til plottet og at det skal være i 3D\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lag et \"rutenett\" med 100x100 punkter i rektangelet [-3, 3] x [-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 100), np.linspace(-3, 3, 100))\n\n# Finn funksjonsverdiene for disse verdiene\nz = np.sin(x * y)\n\n# Plot overflaten\nax.plot_surface(x, y, z)\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0b94368986cd5a98","ctm-store-id":"m2-1-1","ctm-store-save":true,"ctm-store-source":"03318000af8438a4","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Stigning på en sinusflate\nLa oss se hvordan det fungerer for funksjonen \\(f(x,y)=\\sin(xy)\\).\nLa \\(\\vec{n}\\) være retningen \\(\\vec{n} = \\frac{1}{\\sqrt{2}}(1,-1)\\) og la \\(\\vec{x}\\) være punktet \\(\\vec{x} = (2,-1)\\). Da er \\[\n\\vec{x} + t\\vec{n} = \\begin{pmatrix}\n2 + \\frac{1}{\\sqrt{2}}t \\\\\n-1  -\\frac{1}{\\sqrt{2}}t\n\\end{pmatrix},\n\\]\nog\n\\[\nf(\\vec{x}+t\\vec{n}) = \\sin\\left(\\left(2 + \\frac{1}{\\sqrt{2}}t \\right)\\left(-1  -\\frac{1}{\\sqrt{2}}t\\right)\\right) = \\sin\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSiden \\(f(\\vec{x}+t\\vec{n})\\) er en vanlig envariabelfunksjon som vi kjenner fra matematikk 1, så kan vi beregne den deriverte til \\(f(\\vec{x}+t\\vec{n})\\) med hensyn på \\(t\\) og ved å bruke kjerneregelen. Vi får da\n\\[\n\\frac{df}{dt} = (-t-3/\\sqrt{2})\\cos\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSetter vi inn for \\(t=0\\) får vi at den retningsderiverte er\n\\[\n\\left.\\frac{d}{dt}f(\\vec{x} + t\\vec{n})\\right|_{t=0} = -\\frac{3}{\\sqrt{2}}\\cos\\left(-2\\right)=-\\frac{3}{\\sqrt{2}}\\cos\\left(2\\right)\\approx 0.8828.\n\\]\nVi viser funksjonene \\(f(x,y)\\) og \\(f(\\vec{x}+t\\vec{n})\\) i koden under:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nimport numpy as np\n\n# Lag 100 punkter mellom -3 og 3\nt = np.linspace(-3,3,100)\n\n# Lag funksjonsverdiene for f(x+tn)\nz2 = np.sin(-2 - 3*t/np.sqrt(2) - t**2/2)\n\n# Plot funksjonen\nplt.plot(t, z2)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7158802cf45d5691","ctm-store-id":"m2-1-2","ctm-store-save":true,"ctm-store-source":"7fa3b2bdc9b7626a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Stigning på en sinusflate\nLa oss se hvordan det fungerer for funksjonen \\(f(x,y)=\\sin(xy)\\).\nLa \\(\\vec{n}\\) være retningen \\(\\vec{n} = \\frac{1}{\\sqrt{2}}(1,-1)\\) og la \\(\\vec{x}\\) være punktet \\(\\vec{x} = (2,-1)\\). Da er \\[\n\\vec{x} + t\\vec{n} = \\begin{pmatrix}\n2 + \\frac{1}{\\sqrt{2}}t \\\\\n-1  -\\frac{1}{\\sqrt{2}}t\n\\end{pmatrix},\n\\]\nog\n\\[\nf(\\vec{x}+t\\vec{n}) = \\sin\\left(\\left(2 + \\frac{1}{\\sqrt{2}}t \\right)\\left(-1  -\\frac{1}{\\sqrt{2}}t\\right)\\right) = \\sin\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSiden \\(f(\\vec{x}+t\\vec{n})\\) er en vanlig envariabelfunksjon som vi kjenner fra matematikk 1, så kan vi beregne den deriverte til \\(f(\\vec{x}+t\\vec{n})\\) med hensyn på \\(t\\) og ved å bruke kjerneregelen. Vi får da\n\\[\n\\frac{df}{dt} = (-t-3/\\sqrt{2})\\cos\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSetter vi inn for \\(t=0\\) får vi at den retningsderiverte er\n\\[\n\\left.\\frac{d}{dt}f(\\vec{x} + t\\vec{n})\\right|_{t=0} = -\\frac{3}{\\sqrt{2}}\\cos\\left(-2\\right)=-\\frac{3}{\\sqrt{2}}\\cos\\left(2\\right)\\approx 0.8828.\n\\]\nVi viser funksjonene \\(f(x,y)\\) og \\(f(\\vec{x}+t\\vec{n})\\) i koden under:"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lag et gitter i polarkoordinater.\nr = np.linspace(0.1, 1.25, 50)\np = np.linspace(0, 2*np.pi, 50)\nR, P = np.meshgrid(r, p)\n\n# Beregner f\nZ = -1/R\n\n# Uttrykker gitteret i vanlige (kartesiske koordinater).\nX, Y = R*np.cos(P), R*np.sin(P)\n\n# Plott overflaten.\nax.plot_surface(X, Y, Z, cmap=plt.cm.YlGnBu_r)\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1b41feb3d6c6ccb7","ctm-store-id":"m2-3-1","ctm-store-save":true,"ctm-store-source":"4bc8deefb2529331","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gradienten som vektorfelt\nHva er isåfall vektoren \\(\\nabla f(\\vec{x})\\)?\nSvaret er at den peker i retningen hvor funksjonen øker fortest. En mer jordnær tolkning er at hvis funksjonen \\(f(x,y)\\) viser høyden over bakken i punktet \\(\\vec{x}\\), så viser \\(\\nabla f(\\vec{x})\\) retningen som er brattest. En (ekstremt dyktig!) klatrer vil da alltid følge gradienten i sin ferd oppover.\nTilbake til funksjonen over. Det viser at \\(f(x)\\) er en (uendelig) dyp symmetrisk “brønn” (se under). For å komme fortest mulig ut, følger vi \\(\\nabla f(\\vec{x})\\), som peker i retning \\(\\vec{x}\\), dvs bort fra origoen. Vi klatrer da i en rett linje (se eksempel 4 under bildene).\nEkstra forklaring: i polarkoordinater hvor \\(r\\) er avstand fra origo og \\(\\theta\\) vinkelen, er \\(f(r,\\theta) = -\\frac{1}{r}\\). Forøvrig har vi \\[\n\\nabla f(r,\\theta) = \\frac{1}{r^2} \\vec{e}_r,\n\\] hvor \\(\\vec{e}_r\\) er basis vektoren som peker bort fra origoen. Det er et ekstremt viktig eksempel i fysikk da det forklarer en invers kvadratlov, kjent fra blant annet tyngdekraft (Newtons lov) og elektrolære (Coulombs lov). Her er \\(f\\) potentialet og \\(\\nabla f\\) kraftfeltet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Plotter nabla f for eksempelet over (strømlinjer)\n\n# forskyver gitteret med 0.25 for å unngå problemet i origo, hvor nabla f ikke er definert\nx = 0.25+np.linspace(-5, 5, 21)\ny = 0.25+np.linspace(-5, 5, 21)\n\nX, Y = np.meshgrid(x, y)\n\n# U og V er henholdsvis x- og y- komponentene til nabla f(X,Y)\nU = X / ((X**2 + Y**2)**(3/2))\nV = Y / ((X**2 + Y**2)**(3/2))\n\n# plot\nfig, ax = plt.subplots()\n\nax.quiver(X, Y, U, V)\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e208f62cd8e8f655","ctm-store-id":"m2-3-2","ctm-store-save":true,"ctm-store-source":"4df04f9fae947b30","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gradienten som vektorfelt\nHva er isåfall vektoren \\(\\nabla f(\\vec{x})\\)?\nSvaret er at den peker i retningen hvor funksjonen øker fortest. En mer jordnær tolkning er at hvis funksjonen \\(f(x,y)\\) viser høyden over bakken i punktet \\(\\vec{x}\\), så viser \\(\\nabla f(\\vec{x})\\) retningen som er brattest. En (ekstremt dyktig!) klatrer vil da alltid følge gradienten i sin ferd oppover.\nTilbake til funksjonen over. Det viser at \\(f(x)\\) er en (uendelig) dyp symmetrisk “brønn” (se under). For å komme fortest mulig ut, følger vi \\(\\nabla f(\\vec{x})\\), som peker i retning \\(\\vec{x}\\), dvs bort fra origoen. Vi klatrer da i en rett linje (se eksempel 4 under bildene).\nEkstra forklaring: i polarkoordinater hvor \\(r\\) er avstand fra origo og \\(\\theta\\) vinkelen, er \\(f(r,\\theta) = -\\frac{1}{r}\\). Forøvrig har vi \\[\n\\nabla f(r,\\theta) = \\frac{1}{r^2} \\vec{e}_r,\n\\] hvor \\(\\vec{e}_r\\) er basis vektoren som peker bort fra origoen. Det er et ekstremt viktig eksempel i fysikk da det forklarer en invers kvadratlov, kjent fra blant annet tyngdekraft (Newtons lov) og elektrolære (Coulombs lov). Her er \\(f\\) potentialet og \\(\\nabla f\\) kraftfeltet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import matplotlib.pyplot as plt\nimport numpy as np\n\n# Lag et koordinatsystem i rommet.\nfig, ax = plt.subplots(subplot_kw={'projection': '3d'})\n\n# Lag et \"rutenett\" med 100x100 punkter i rektangelet [-3, 3] x [-3, 3]\nx, y = np.meshgrid(np.linspace(-3, 3, 100), np.linspace(-3, 3, 100))\n\n# Finn funksjonsverdiene for disse verdiene\nz = np.sin(x * y)\n\n# Tegn snittkurven på flaten.\nax.plot_surface(x, y, z, alpha=0.5)\nt = np.linspace(-1, 1, 201)\nu = 2 + t/np.sqrt(2)\nv = -1 - t/np.sqrt(2)\nax.plot(u, v, np.sin(u*v), color=\"darkred\", linewidth=3, zorder=5)\nax.set(xlabel=\"x\", ylabel=\"y\", zlabel=\"f(x, y)\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"514b64edc1e0aefa","ctm-store-id":"m2-1-1","ctm-store-save":true,"ctm-store-source":"92bb943f4f36bd74","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Stigning på en sinusflate\nLa oss se hvordan det fungerer for funksjonen \\(f(x,y)=\\sin(xy)\\).\nLa \\(\\vec{n}\\) være retningen \\(\\vec{n} = \\frac{1}{\\sqrt{2}}(1,-1)\\) og la \\(\\vec{x}\\) være punktet \\(\\vec{x} = (2,-1)\\). Da er \\[\n\\vec{x} + t\\vec{n} = \\begin{pmatrix}\n2 + \\frac{1}{\\sqrt{2}}t \\\\\n-1  -\\frac{1}{\\sqrt{2}}t\n\\end{pmatrix},\n\\]\nog\n\\[\nf(\\vec{x}+t\\vec{n}) = \\sin\\left(\\left(2 + \\frac{1}{\\sqrt{2}}t \\right)\\left(-1  -\\frac{1}{\\sqrt{2}}t\\right)\\right) = \\sin\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nLa oss kalle funksjonen langs linjen \\(g(t)=f(\\vec{x}+t\\vec{n})\\). Med kjerneregelen for én variabel får vi\n\\[\ng'(t)=(-t-3/\\sqrt{2})\\cos\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSetter vi inn for \\(t=0\\) får vi at den retningsderiverte er\n\\[\n\\left.\\frac{d}{dt}f(\\vec{x} + t\\vec{n})\\right|_{t=0} = -\\frac{3}{\\sqrt{2}}\\cos\\left(-2\\right)=-\\frac{3}{\\sqrt{2}}\\cos\\left(2\\right)\\approx 0.8828.\n\\]\nLa oss sammenligne flaten \\(z=f(x,y)\\) med grafen til \\(g(t)\\). Vi velger \\(-1\\leq t\\leq 1\\) slik at hele den viste delen av linjen ligger innenfor rutenettet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nimport numpy as np\n\n# Ta med t = 0 midt i intervallet.\nt = np.linspace(-1, 1, 201)\nz2 = np.sin(-2 - 3*t/np.sqrt(2) - t**2/2)\n\n# Tegn grafen og tangenten i t = 0.\nstigning = -3/np.sqrt(2) * np.cos(2)\nfig, ax = plt.subplots()\nax.plot(t, z2, label=\"g(t)\")\nax.plot(t, np.sin(-2) + stigning*t, \"--\", label=\"Tangent\")\nax.plot(0, np.sin(-2), \"ko\")\nax.set(xlabel=\"t\", ylabel=\"Høyde\")\nax.legend()\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"00b2bca95ce3f01a","ctm-store-id":"m2-1-2","ctm-store-save":true,"ctm-store-source":"a99ede5ff3e08fa5","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Stigning på en sinusflate\nLa oss se hvordan det fungerer for funksjonen \\(f(x,y)=\\sin(xy)\\).\nLa \\(\\vec{n}\\) være retningen \\(\\vec{n} = \\frac{1}{\\sqrt{2}}(1,-1)\\) og la \\(\\vec{x}\\) være punktet \\(\\vec{x} = (2,-1)\\). Da er \\[\n\\vec{x} + t\\vec{n} = \\begin{pmatrix}\n2 + \\frac{1}{\\sqrt{2}}t \\\\\n-1  -\\frac{1}{\\sqrt{2}}t\n\\end{pmatrix},\n\\]\nog\n\\[\nf(\\vec{x}+t\\vec{n}) = \\sin\\left(\\left(2 + \\frac{1}{\\sqrt{2}}t \\right)\\left(-1  -\\frac{1}{\\sqrt{2}}t\\right)\\right) = \\sin\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nLa oss kalle funksjonen langs linjen \\(g(t)=f(\\vec{x}+t\\vec{n})\\). Med kjerneregelen for én variabel får vi\n\\[\ng'(t)=(-t-3/\\sqrt{2})\\cos\\left(-2-\\frac{3}{\\sqrt{2}}t-t^2/2\\right).\n\\]\nSetter vi inn for \\(t=0\\) får vi at den retningsderiverte er\n\\[\n\\left.\\frac{d}{dt}f(\\vec{x} + t\\vec{n})\\right|_{t=0} = -\\frac{3}{\\sqrt{2}}\\cos\\left(-2\\right)=-\\frac{3}{\\sqrt{2}}\\cos\\left(2\\right)\\approx 0.8828.\n\\]\nLa oss sammenligne flaten \\(z=f(x,y)\\) med grafen til \\(g(t)\\). Vi velger \\(-1\\leq t\\leq 1\\) slik at hele den viste delen av linjen ligger innenfor rutenettet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Lag et gitter i polarkoordinater.\nr = np.linspace(0.1, 1.25, 50)\np = np.linspace(0, 2*np.pi, 50)\nR, P = np.meshgrid(r, p)\n\n# Beregner f\nZ = -1/R\n\n# Skriv gitterpunktene i kartesiske koordinater.\nX, Y = R*np.cos(P), R*np.sin(P)\n\n# Plott overflaten.\nax.plot_surface(X, Y, Z, cmap=plt.cm.YlGnBu_r)\nax.set(xlabel=\"x\", ylabel=\"y\", zlabel=\"f(x, y)\")\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"671d6b9313bb621d","ctm-store-id":"m2-3-1","ctm-store-save":true,"ctm-store-source":"2d054398ebb5a653","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gradienten som vektorfelt\nI hvilken retning stiger terrenget mest akkurat der vi står? For en enhetsvektor \\(\\vec{n}\\) og en gradient som er forskjellig fra null, kan vi bruke vinkelen \\(\\alpha\\) mellom dem til å skrive\n\\[\nD_{\\vec{n}}f(\\vec{x})=\\|\\nabla f(\\vec{x})\\|\\cos\\alpha.\n\\]\nDette uttrykket er størst når \\(\\alpha=0\\). Vi får altså størst stigning i retning av gradienten, og stigningstallet er \\(\\|\\nabla f(\\vec{x})\\|\\). Hvis gradienten er null, er alle retningsderiverte null. Da peker ingen retning seg ut ved hjelp av førsteordens deriverte.\nFlaten i eksempel 3 har form som en dyp brønn. Høyden går mot \\(-\\infty\\) når vi nærmer oss origo. Skriver vi \\(r=\\sqrt{x^2+y^2}\\) og \\(\\vec{e}_r=\\vec{x}/r\\), får vi for \\(r>0\\)\n\\[\nf(x,y)=-\\frac{1}{r},\\qquad\n\\nabla f(\\vec{x})=\\frac{1}{r^2}\\vec{e}_r.\n\\]\nEn klatrer som følger den bratteste retningen oppover her, går rett bort fra origo. For andre landskap er bratteste retning i hvert punkt ingen garanti for den korteste veien til toppen.\nI fysikken møter vi den samme avhengigheten av avstanden i Newtons gravitasjonslov og Coulombs lov. Hvis \\(f\\) er potensiell energi, er kraften \\(\\vec{F}=-\\nabla f\\). For brønnen vår peker kraften derfor inn mot origo. For et gravitasjonspotensial gir den negative gradienten akselerasjonen. For et elektrostatisk potensial gir den feltet \\(\\vec{E}\\), og kraften på en ladning \\(q\\) er \\(q\\vec{E}\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfrom matplotlib.colors import LogNorm\n\n# Forskyv punktene slik at vi unngår origo.\nx = 0.25 + np.arange(-5, 5, 0.5)\ny = 0.25 + np.arange(-5, 5, 0.5)\nX, Y = np.meshgrid(x, y)\nR = np.sqrt(X**2 + Y**2)\n\n# Pilene viser retningen, og fargen viser lengden av gradienten.\nfig, ax = plt.subplots()\npiler = ax.quiver(X, Y, X/R, Y/R, 1/R**2, angles=\"xy\",\n                  scale_units=\"xy\", scale=3, norm=LogNorm())\nax.set_aspect(\"equal\")\nax.set(xlim=(-5.25, 5.25), ylim=(-5.25, 5.25), xlabel=\"x\", ylabel=\"y\")\nfig.colorbar(piler, ax=ax, label=\"Lengden av gradienten\")\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e8f59dd49c9cbaa9","ctm-store-id":"m2-3-2","ctm-store-save":true,"ctm-store-source":"e9729e58e3b70b07","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gradienten som vektorfelt\nI hvilken retning stiger terrenget mest akkurat der vi står? For en enhetsvektor \\(\\vec{n}\\) og en gradient som er forskjellig fra null, kan vi bruke vinkelen \\(\\alpha\\) mellom dem til å skrive\n\\[\nD_{\\vec{n}}f(\\vec{x})=\\|\\nabla f(\\vec{x})\\|\\cos\\alpha.\n\\]\nDette uttrykket er størst når \\(\\alpha=0\\). Vi får altså størst stigning i retning av gradienten, og stigningstallet er \\(\\|\\nabla f(\\vec{x})\\|\\). Hvis gradienten er null, er alle retningsderiverte null. Da peker ingen retning seg ut ved hjelp av førsteordens deriverte.\nFlaten i eksempel 3 har form som en dyp brønn. Høyden går mot \\(-\\infty\\) når vi nærmer oss origo. Skriver vi \\(r=\\sqrt{x^2+y^2}\\) og \\(\\vec{e}_r=\\vec{x}/r\\), får vi for \\(r>0\\)\n\\[\nf(x,y)=-\\frac{1}{r},\\qquad\n\\nabla f(\\vec{x})=\\frac{1}{r^2}\\vec{e}_r.\n\\]\nEn klatrer som følger den bratteste retningen oppover her, går rett bort fra origo. For andre landskap er bratteste retning i hvert punkt ingen garanti for den korteste veien til toppen.\nI fysikken møter vi den samme avhengigheten av avstanden i Newtons gravitasjonslov og Coulombs lov. Hvis \\(f\\) er potensiell energi, er kraften \\(\\vec{F}=-\\nabla f\\). For brønnen vår peker kraften derfor inn mot origo. For et gravitasjonspotensial gir den negative gradienten akselerasjonen. For et elektrostatisk potensial gir den feltet \\(\\vec{E}\\), og kraften på en ladning \\(q\\) er \\(q\\vec{E}\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m2-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m2-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -427,31 +428,23 @@ window.Quarto = {
 </div>
 <section id="fra-én-til-flere-variabler" class="level3">
 <h3 class="anchored" data-anchor-id="fra-én-til-flere-variabler">Fra én til flere variabler</h3>
-<p>Vi begynner kalkulus for funksjoner av flere variabler med derivasjon.</p>
-<ol type="1">
-<li>Retningsderiverte (innføring)</li>
-<li>De partiell deriverte</li>
-<li>Retningsderiverte II og gradient</li>
-<li>Kjerneregel [ikke pensum]</li>
-<li>Den andre deriverte</li>
-</ol>
-<p><strong>Læringsmål:</strong></p>
+<p>Hvordan kan vi finne ut hvor bratt en fjellside er? I dette kapitlet skal du lære å</p>
 <ul>
-<li>Beregne de partiell deriverte og forstå deres betydning</li>
-<li>Beregne retningsderiverte og gradient</li>
-<li>Beregne den andre deriverte</li>
+<li>beregne og tolke partiellderiverte</li>
+<li>finne gradienten og bruke den til å beregne retningsderiverte</li>
+<li>beregne andrederiverte.</li>
 </ul>
+<p>I 2.4 ser vi også på kjerneregelen i flere variabler. Dette er en fordypning utenfor pensum.</p>
 </section>
 <section id="den-deriverte-langs-en-retning" class="level3">
 <h3 class="anchored" data-anchor-id="den-deriverte-langs-en-retning">Den deriverte langs en retning</h3>
-<p>La oss begynne med en funksjon <span class="math inline">\(f:\mathbb{R}^2\rightarrow\mathbb{R}.\)</span></p>
-<p>Vi er vant til å tenke på den deriverte som en vekstrate/stigningstall. Hva vil det i så fall være i to dimensjoner? Står vi på en fjellside, er det klart at hvor bratt terrenget er avhengig av hvilken retning vi går i. Det samme gjelder for andre funksjoner. Så vi må oppgi en retning for å snakke om den deriverte i flere dimensjoner. Om vi skriver dette formelt får vi:</p>
+<p>La <span class="math inline">\(f:\mathbb R^2\to\mathbb R\)</span> beskrive høyden i et landskap. Hvor bratt det er i et punkt <span class="math inline">\(\vec{x}\)</span>, avhenger av hvilken vei vi går. Velger vi en vektor <span class="math inline">\(\vec{n}\ne\vec{0}\)</span>, kan vi følge den rette linjen <span class="math inline">\(\vec{x}+t\vec{n}\)</span>. Høyden langs linjen er en funksjon av én variabel, <span class="math inline">\(t\)</span>.</p>
+<p>Den <em>retningsderiverte</em> i punktet <span class="math inline">\(\vec{x}\)</span> er den deriverte av denne funksjonen ved <span class="math inline">\(t=0\)</span>, dersom grenseverdien finnes.</p>
 <p><span class="math display">\[
 \frac{\partial f}{\partial \vec{n}}(\vec{x}) = \left.\frac{d}{dt}f(\vec{x} + t\vec{n})\right|_{t=0} =  \lim_{t\rightarrow 0} \frac{f(\vec{x}+t\vec{n}) - f(\vec{x})}{t}.
 \]</span></p>
-<p>Vi sier at <span class="math inline">\(\frac{\partial f}{\partial \vec{n}}(\vec{x})\)</span> er <em>den retningsderiverte</em> til <span class="math inline">\(f\)</span> i punktet <span class="math inline">\(\vec{x}\)</span> i retningen<span class="math inline">\(\vec{n}\)</span>.</p>
-<p>Det er vanlig å bruke enhetsvektorer når vi snakker om en retning. Alle vektorer (bortsett fra nullvektor) har derimot en retning, og vi finner denne ved å dele vektoren på lengden.</p>
-<p>Det er også vanlig å skrive <span class="math inline">\(\operatorname{D}_{\vec{n}}(f)\)</span> for den retningsderiverte. Det er dette som er skrivemåten du stort sett vil se i forelesningene og i oppgavene.</p>
+<p>Vi bruker også skrivemåten <span class="math inline">\(D_{\vec{n}}f(\vec{x})\)</span> for denne deriverte.</p>
+<p>Når <span class="math inline">\(\vec{n}\)</span> er en enhetsvektor, måler vi høydeendringen per lengdeenhet i horisontalplanet. Ellers måler vi endringen per enhet av parameteren <span class="math inline">\(t\)</span>. For å sammenligne stigningen i ulike retninger bruker vi derfor enhetsvektorer. Du kan gjøre en vektor <span class="math inline">\(\vec{v}\ne\vec{0}\)</span> om til en enhetsvektor ved å dele på lengden, <span class="math inline">\(\vec{n}=\vec{v}/\|\vec{v}\|\)</span>.</p>
 </section>
 <section id="stigning-på-en-sinusflate" class="level3">
 <h3 class="anchored" data-anchor-id="stigning-på-en-sinusflate">Stigning på en sinusflate</h3>
@@ -466,28 +459,31 @@ window.Quarto = {
 <p><span class="math display">\[
 f(\vec{x}+t\vec{n}) = \sin\left(\left(2 + \frac{1}{\sqrt{2}}t \right)\left(-1  -\frac{1}{\sqrt{2}}t\right)\right) = \sin\left(-2-\frac{3}{\sqrt{2}}t-t^2/2\right).
 \]</span></p>
-<p>Siden <span class="math inline">\(f(\vec{x}+t\vec{n})\)</span> er en vanlig envariabelfunksjon som vi kjenner fra matematikk 1, så kan vi beregne den deriverte til <span class="math inline">\(f(\vec{x}+t\vec{n})\)</span> med hensyn på <span class="math inline">\(t\)</span> og ved å bruke kjerneregelen. Vi får da</p>
+<p>La oss kalle funksjonen langs linjen <span class="math inline">\(g(t)=f(\vec{x}+t\vec{n})\)</span>. Med kjerneregelen for én variabel får vi</p>
 <p><span class="math display">\[
-\frac{df}{dt} = (-t-3/\sqrt{2})\cos\left(-2-\frac{3}{\sqrt{2}}t-t^2/2\right).
+g'(t)=(-t-3/\sqrt{2})\cos\left(-2-\frac{3}{\sqrt{2}}t-t^2/2\right).
 \]</span></p>
 <p>Setter vi inn for <span class="math inline">\(t=0\)</span> får vi at den retningsderiverte er</p>
 <p><span class="math display">\[
 \left.\frac{d}{dt}f(\vec{x} + t\vec{n})\right|_{t=0} = -\frac{3}{\sqrt{2}}\cos\left(-2\right)=-\frac{3}{\sqrt{2}}\cos\left(2\right)\approx 0.8828.
 \]</span></p>
-<p>Vi viser funksjonene <span class="math inline">\(f(x,y)\)</span> og <span class="math inline">\(f(\vec{x}+t\vec{n})\)</span> i koden under:</p>
+<p>La oss sammenligne flaten <span class="math inline">\(z=f(x,y)\)</span> med grafen til <span class="math inline">\(g(t)\)</span>. Vi velger <span class="math inline">\(-1\leq t\leq 1\)</span> slik at hele den viste delen av linjen ligger innenfor rutenettet.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Som vi ser fra grafen, så er stigningstallet i punktet <span class="math inline">\(t=0\)</span> omtrent lik $ .f( + t)|_{t=0} . $</p>
-<p>Om vi nå ønsker finne den retningsderiverte i en annen retning eller i et annet punkt, så må vi gå igjennom hele denne prossesen på nytt. Heldigvis finnes det en lettere måte å regne ut den retningsderiverte på enn metoden vi viste over. Dette kommer vi til å lære om i seksjon 2_3.</p>
+<p>Tangenten stiger mot høyre. Det stemmer med det positive stigningstallet vi regnet ut,</p>
+<p><span class="math display">\[
+g'(0)=D_{\vec{n}}f(\vec{x})\approx 0.8828.
+\]</span></p>
+<p>For et nytt punkt eller en ny retning må vi finne et nytt uttrykk for <span class="math inline">\(g(t)\)</span>. I 2.3 skal vi se hvordan vi kan bruke gradienten til å finne stigningstallet direkte.</p>
 </section>
 <section id="oppgave-om-stigning-langs-x-aksen" class="level3">
-<h3 class="anchored" data-anchor-id="oppgave-om-stigning-langs-x-aksen">Oppgave om stigning langs x-aksen</h3>
+<h3 class="anchored" data-anchor-id="oppgave-om-stigning-langs-x-aksen">Oppgave om stigning i x-retningen</h3>
 <ol type="1">
 <li>Finn den retningsderiverte til funksjonen <span class="math inline">\(f\)</span> i punktet <span class="math inline">\(\vec{x}=(0,1)\)</span> i retningen <span class="math inline">\(\vec{n}=(1,0)\)</span>.</li>
-<li>Modifiser koden over til å plotte funksjonen langs denne retningen. Stemmer svarene dine overens?</li>
-<li>I vårt eksempel har vi tatt <span class="math inline">\(\vec{n}\)</span> til å være en <em>enhetsvektor</em>, dvs <span class="math inline">\(||\vec{n}||=1\)</span>. Hva skjer hvis vi velger en vektor med en annen størrelse? For eksempel om <span class="math inline">\(\vec{n}=(3,0)\)</span>?</li>
+<li>Endre det siste kodevinduet slik at grafen, punktet og tangenten passer til denne linjen. Stemmer stigningstallet med svaret ditt?</li>
+<li>Hva skjer med den deriverte med hensyn på <span class="math inline">\(t\)</span> hvis du bytter fra <span class="math inline">\(\vec{n}=(1,0)\)</span> til <span class="math inline">\(\vec{n}=(3,0)\)</span>? Hvor langt går du i horisontalplanet når <span class="math inline">\(t\)</span> øker med én enhet?</li>
 </ol>
 </section>
 </div>
@@ -496,15 +492,15 @@ f(\vec{x}+t\vec{n}) = \sin\left(\left(2 + \frac{1}{\sqrt{2}}t \right)\left(-1  -
 
 </div>
 <section id="derivasjon-langs-koordinataksene" class="level3">
-<h3 class="anchored" data-anchor-id="derivasjon-langs-koordinataksene">Derivasjon langs koordinataksene</h3>
-<p>Det viser seg at det er lettest å jobbe med retningsderiverte langs koordinataksene. Disse heter de <em>partiellderiverte</em>. Vi forkuserer på beregninger og tolkninger av de partiellederiverte. I arket <em>2_3 - Gradient og retningsderverte</em>, skal vi bruke de partiellderiverte til å finne andre generelle retningsderiverte på en enkel måte.</p>
+<h3 class="anchored" data-anchor-id="derivasjon-langs-koordinataksene">Derivasjon i koordinatretningene</h3>
+<p>De retningsderiverte i de positive koordinatretningene kalles <em>partiellderiverte</em>. Vi skal se på hvordan vi beregner og tolker dem. I 2.3 bruker vi dem til å finne den deriverte i andre retninger for deriverbare funksjoner.</p>
 </section>
 <section id="grafisk-tolkning-av-partiellderiverte" class="level3">
 <h3 class="anchored" data-anchor-id="grafisk-tolkning-av-partiellderiverte">Grafisk tolkning av partiellderiverte</h3>
 <p>La <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span> være en funksjon.</p>
-<p>Den partiellderiverte <span class="math inline">\(\frac{\partial f}{\partial x} (x, y)\)</span> defineres som den deriverte av <span class="math inline">\(f (x, y)\)</span> når <span class="math inline">\(y\)</span> betraktes som konstant. Ekvivalent kan vi definere det som den retningsderiverte i punktet <span class="math inline">\((x,y)\)</span> i retningen <span class="math inline">\(\vec{e_1}=(1,0)\)</span>.</p>
-<p>Likedan er <span class="math inline">\(\frac{\partial f}{\partial y}(x, y)\)</span> den deriverte når <span class="math inline">\(x\)</span> betraktes som konstant. Den ekvivalente definisjonen i dette tilfellet er da at <span class="math inline">\(\frac{\partial f}{\partial y}(x, y)\)</span> kan betraktes som den retningsderiverte i punktet <span class="math inline">\((x,y)\)</span> i retningen <span class="math inline">\(\vec{e_2}=(0,1)\)</span>.</p>
-<p>Den geometriske tolkningen av <span class="math inline">\(\frac{\partial f}{\partial x} (x, y)\)</span> er at dette er stigningstallet i et tverrsnitt som går langs <span class="math inline">\(x\)</span>-aksen. Samme gjelder for <span class="math inline">\(\frac{\partial f}{\partial y} (x, y)\)</span>, bare da langs <span class="math inline">\(y\)</span>-aksen. La oss gjøre det hele mer konkret ved å se på noen eksempler.</p>
+<p>Den partiellderiverte <span class="math inline">\(\frac{\partial f}{\partial x} (x, y)\)</span> defineres som den deriverte av <span class="math inline">\(f (x, y)\)</span> når <span class="math inline">\(y\)</span> betraktes som konstant. Der dette uttrykket finnes, er det lik den retningsderiverte i punktet <span class="math inline">\((x,y)\)</span> i retningen <span class="math inline">\(\vec{e}_x=(1,0)^T\)</span>.</p>
+<p>Likedan er <span class="math inline">\(\frac{\partial f}{\partial y}(x, y)\)</span> den deriverte når <span class="math inline">\(x\)</span> betraktes som konstant. Den ekvivalente definisjonen i dette tilfellet er da at <span class="math inline">\(\frac{\partial f}{\partial y}(x, y)\)</span> kan betraktes som den retningsderiverte i punktet <span class="math inline">\((x,y)\)</span> i retningen <span class="math inline">\(\vec{e}_y=(0,1)^T\)</span>.</p>
+<p>Tenk deg at vi skjærer gjennom grafen <span class="math inline">\(z=f(x,y)\)</span> med det vertikale planet <span class="math inline">\(y=b\)</span>. Snittkurven har høyde <span class="math inline">\(f(x,b)\)</span> langs en linje parallell med <span class="math inline">\(x\)</span>-aksen i grunnplanet. Stigningstallet ved <span class="math inline">\(x=a\)</span> er <span class="math inline">\(\frac{\partial f}{\partial x}(a,b)\)</span>. Snittet <span class="math inline">\(x=a\)</span> gir på samme måte <span class="math inline">\(\frac{\partial f}{\partial y}(a,b)\)</span> ved <span class="math inline">\(y=b\)</span>.</p>
 </section>
 <section id="eksempel-1-et-produkt" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-et-produkt">Eksempel 1 – et produkt</h3>
@@ -518,7 +514,7 @@ f(\vec{x}+t\vec{n}) = \sin\left(\left(2 + \frac{1}{\sqrt{2}}t \right)\left(-1  -
 </section>
 <section id="eksempel-3-sinus-av-et-produkt" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-sinus-av-et-produkt">Eksempel 3 – sinus av et produkt</h3>
-<p>Siste eksempel vi kommer til å gå igjenom er <span class="math inline">\(h(x,y) = \sin(xy).\)</span> Vi beregner ved å bruke kjerneregelen at <span class="math display">\[\frac{\partial h}{\partial x}(x,y) =\frac{\partial \sin(xy)}{\partial x}= y\cos(xy).\]</span> En lignende beregning gir oss at <span class="math display">\[\frac{\partial h}{\partial y}(x,y)=\frac{\partial \sin(xy)}{\partial y} = x\cos(xy).\]</span></p>
+<p>Det siste eksemplet er <span class="math inline">\(h(x,y) = \sin(xy).\)</span> Vi beregner ved å bruke kjerneregelen at <span class="math display">\[\frac{\partial h}{\partial x}(x,y) =\frac{\partial \sin(xy)}{\partial x}= y\cos(xy).\]</span> En lignende beregning gir oss at <span class="math display">\[\frac{\partial h}{\partial y}(x,y)=\frac{\partial \sin(xy)}{\partial y} = x\cos(xy).\]</span></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -530,60 +526,48 @@ f(\vec{x}+t\vec{n}) = \sin\left(\left(2 + \frac{1}{\sqrt{2}}t \right)\left(-1  -
 </div>
 <section id="den-deriverte-som-lineær-avbildning" class="level3">
 <h3 class="anchored" data-anchor-id="den-deriverte-som-lineær-avbildning">Den deriverte som lineær avbildning</h3>
-<p><em>En del av denne teksten ligger på et litt høyere nivå enn det vi forventer i dette kurset. Hvis du synes det blir for vanskelig så henviser vi til forelesningsnotatene</em></p>
-<p>Anta at vi har en funksjon <span class="math inline">\(f:\mathbb{R}^m\rightarrow\mathbb{R}\)</span>. Som vi lærte i 2_1, er den retningsderiverte</p>
-<p><span class="math display">\[
-\frac{\partial f}{\partial \vec{n}}(\vec{x})
-\]</span></p>
-<p>både avhengig av <span class="math inline">\(\vec{x}\)</span>, som beskriver hvor vi er i rommet, og <span class="math inline">\(\vec{n}\)</span>, som beskriver retning vi tar den deriverte i. Så vi kan tenkte på den retningsderiverte som en funksjon av både <span class="math inline">\(\vec{x}\)</span> og <span class="math inline">\(\vec{n}\)</span>.</p>
-<p>Det viser seg at om vi holder <span class="math inline">\(\vec{x}\)</span> fast og ser på retningseriverte som en funksjon av retning <span class="math inline">\(\vec{n}\)</span> så får vi en lineærtransformasjon. Om vi beskriver lineærtransformasjonen på matriseform så får vi det vi kommer til å kalle <em>gradienten</em> i punktet <span class="math inline">\(\vec{x}\)</span>. I dette jupyternotatet skal vi vise hvordan:</p>
-<ol type="1">
-<li>vi kan utrykke den retningsderiverte via de partiellderiverte.</li>
-<li>tolke den deriverte som en funksjon gitt som <span class="math inline">\(\nabla f (\vec{x}):\mathbb{R}^m\to \mathbb{R}^m\)</span>.</li>
-</ol>
+<p>I 2.1 fant vi stigningen i én retning ved å følge en linje gjennom et punkt. Hva om vi vil sammenligne mange retninger fra samme punkt? Da lønner det seg å regne ut de partiellderiverte én gang og samle dem i en vektor, <em>gradienten</em>.</p>
+<p>Vi forutsetter her at <span class="math inline">\(f\)</span> er deriverbar i punktet vi undersøker. Det er for eksempel nok at de partiellderiverte finnes og er kontinuerlige i en omegn av punktet.</p>
 </section>
 <section id="tema-2-3-1" class="level3">
 <h3 class="anchored" data-anchor-id="tema-2-3-1">Retningens betydning for stigningen</h3>
-<p>La oss forklare det første punktet mer detaljert. La oss si at vi har en funksjon <span class="math inline">\(f:\mathbb{R}^m\to\mathbb{R}\)</span>. Som vi sa i introduksjonen, er <span class="math inline">\(\frac{Df}{D\vec{x}}\)</span> gitt som</p>
+<p>La <span class="math inline">\(f\)</span> være en skalar funksjon på et åpent område i <span class="math inline">\(\mathbb R^m\)</span>. Når <span class="math inline">\(f\)</span> er deriverbar i <span class="math inline">\(\vec{x}\)</span>, kan vi tilnærme endringen i funksjonsverdien med en lineær avbildning av forflytningen <span class="math inline">\(\vec{h}\)</span>,</p>
 <p><span class="math display">\[
-\frac{\partial f}{\partial \vec{n}}= \frac{Df}{D\vec{x}}(\vec{n})
-\]</span> en lineær transformasjon i <span class="math inline">\(\vec{n}\)</span>. Det er også vanlig å bruke notasjonen <span class="math inline">\(Df\)</span>. Transformasjonen <span class="math inline">\(Df\)</span> kaller vi den <em>deriverte</em> av funksjonen <span class="math inline">\(f\)</span>. Dessverre finnes det mange andre alternative notasjoner for den deriverte, men den vi har valgt er den vanligste.</p>
-<p>Som vi vet fra “matematikk 1”, kan vi skrive alle lineærtransformasjoner på matriseform. La oss gjøre dette når <span class="math inline">\(m=2\)</span>. Da er enhetsvektorene gitt som <span class="math inline">\(\vec{e}_x = (1,0)\)</span> og <span class="math inline">\(\vec{e}_y = (0,1)\)</span>. Som vi vet fra 2_3, er definisjonen av de partiellderiverte</p>
-<p><span class="math display">\[
-\frac{\partial f}{\partial \vec{e}_x} = \frac{\partial f}{\partial x}, \quad
-\frac{\partial f}{\partial \vec{e}_y} = \frac{\partial f}{\partial y}.
+f(\vec{x}+\vec{h})-f(\vec{x})\approx Df(\vec{x})\vec{h}.
 \]</span></p>
-<p>Husk at enhver lineær transformasjon <span class="math inline">\(T:\mathbb{R}^2\rightarrow\mathbb{R}\)</span> tar matriseformen <span class="math display">\[
-T = \big[
-T(\vec{e}_x), T(\vec{e}_y)
-\big].
-\]</span></p>
-<p>I praksis betyr det at det er nok å vite de partiellderiverte <span class="math inline">\(\frac{\partial f}{\partial x}\)</span> og <span class="math inline">\(\frac{\partial f}{\partial y}\)</span> for å finne den deriverte i hvilket som helst retning <span class="math inline">\(\vec{n}\)</span>. Vi får nemlig</p>
+<p>Her er <span class="math inline">\(Df(\vec{x}):\mathbb R^m\to\mathbb R\)</span> den deriverte i punktet. Feilen delt på <span class="math inline">\(\|\vec{h}\|\)</span> går mot null når <span class="math inline">\(\vec{h}\to\vec{0}\)</span>. Setter vi <span class="math inline">\(\vec{h}=t\vec{n}\)</span>, deler på <span class="math inline">\(t\)</span> og lar <span class="math inline">\(t\)</span> gå mot null, får vi derfor</p>
 <p><span class="math display">\[
-\frac{Df}{D\vec{x}} = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right).
+D_{\vec{n}}f(\vec{x})=Df(\vec{x})\vec{n}.
 \]</span></p>
-<p>Det fungerer for funksjoner for <span class="math inline">\(f:\mathbb{R}^m\to \mathbb{R}\)</span>. Om vi går igjennom samme prosedyre på nytt får vi at</p>
+<p>I to dimensjoner kan vi skrive enhver vektor som <span class="math inline">\(\vec{n}=n_x\vec{e}_x+n_y\vec{e}_y\)</span>, der <span class="math inline">\(\vec{e}_x=(1,0)^T\)</span> og <span class="math inline">\(\vec{e}_y=(0,1)^T\)</span>. Fra 2.2 vet vi at</p>
 <p><span class="math display">\[
-\frac{Df}{D\vec{x}} = \left( \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2},
-\ldots, \frac{\partial f}{\partial x_m}\right).
+Df(\vec{x})\vec{e}_x=\frac{\partial f}{\partial x}(\vec{x}),
+\qquad
+Df(\vec{x})\vec{e}_y=\frac{\partial f}{\partial y}(\vec{x}).
+\]</span></p>
+<p>Disse to tallene er kolonnene i matrisen til den lineære avbildningen. Siden <span class="math inline">\(f\)</span> gir oss ett tall, har matrisen bare én rad,</p>
+<p><span class="math display">\[
+Df(\vec{x})=
+\begin{pmatrix}
+\frac{\partial f}{\partial x}(\vec{x}) &amp;
+\frac{\partial f}{\partial y}(\vec{x})
+\end{pmatrix}.
 \]</span></p>
 </section>
 <section id="tema-2-3-2" class="level3">
 <h3 class="anchored" data-anchor-id="tema-2-3-2">Fra partiellderiverte til retningsderivert</h3>
-<p>Analysen over er nøkkelen til å beregne alle retningsderiverte ved de partielle deriverte. Vi har nemlig at for at en funksjon <span class="math inline">\(f:\mathbb{R}^2\to \mathbb{R}\)</span> er den retningsderiverte</p>
+<p>Nå kan vi multiplisere raden med kolonnevektoren <span class="math inline">\(\vec{n}\)</span> for å finne stigningen,</p>
 <p><span class="math display">\[
-\frac{\partial f}{\partial \vec{n}}=\frac{Df}{D\vec{x}}(\vec{n}) =  \left( \frac{\partial
-   f}{\partial x}, \frac{\partial f}{\partial y} \right)\cdot \vec{n}.
-\]</span> Om vi ønsker å finne den retningsderiverte i et bestemt punkt <span class="math inline">\(\vec{x}_0\)</span>, får vi nå <span class="math display">\[
-\frac{\partial f}{\partial \vec{n}}(\vec{x}_0) =  \left( \frac{\partial
-   f}{\partial x}(\vec{x}_0), \frac{\partial f}{\partial y}(\vec{x}_0) \right)\cdot \vec{n}.
-\]</span> Vi har også den mer generelle formelen for en funksjon <span class="math inline">\(f:\mathbb{R}^m\to \mathbb{R}\)</span> hvor den retningsderiverte kan skrives som <span class="math display">\[
-\frac{\partial f}{\partial \vec{n}} =  \left( \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2},
-\ldots, \frac{\partial f}{\partial x_m}\right) \cdot \vec{n}.
-\]</span> På samme måte får vi nå at den retningsderiverte i et bestemt punkt <span class="math inline">\(\vec{x}_0\)</span> er <span class="math display">\[
-\frac{\partial f}{\partial \vec{n}}(\vec{x}_0) =  \left(\frac{\partial f}{\partial x_1}(\vec{x}_0), \frac{\partial f}{\partial x_2}(\vec{x}_0),
-\ldots, \frac{\partial f}{\partial x_m}(\vec{x}_0) \right)\cdot \vec{n}.
+D_{\vec{n}}f(\vec{x})
+= n_x\frac{\partial f}{\partial x}(\vec{x})
++ n_y\frac{\partial f}{\partial y}(\vec{x}).
 \]</span></p>
+<p>I <span class="math inline">\(m\)</span> dimensjoner får vi på samme måte</p>
+<p><span class="math display">\[
+D_{\vec{n}}f(\vec{x})=
+\sum_{i=1}^m n_i\frac{\partial f}{\partial x_i}(\vec{x}).
+\]</span></p>
+<p>Deriverbarheten er viktig her. For eksempel har funksjonen <span class="math inline">\(f(x,y)=x^3/(x^2+y^2)\)</span> med <span class="math inline">\(f(0,0)=0\)</span> partiellderiverte <span class="math inline">\(1\)</span> og <span class="math inline">\(0\)</span> i origo. Langs linjen <span class="math inline">\((t,t)\)</span> har vi derimot <span class="math inline">\(f(t,t)=t/2\)</span>. Den deriverte med hensyn på <span class="math inline">\(t\)</span> er <span class="math inline">\(1/2\)</span>, mens formelen over ville gitt <span class="math inline">\(1\)</span>. Denne funksjonen er ikke deriverbar i origo.</p>
 </section>
 <section id="eksempel-1-stigning-i-en-gitt-retning" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-stigning-i-en-gitt-retning">Eksempel 1 – stigning i en gitt retning</h3>
@@ -595,7 +579,7 @@ T(\vec{e}_x), T(\vec{e}_y)
 \left(\frac{\partial f}{\partial x}(-1,1),
 \frac{\partial f}{\partial y}(-1,1)\right) =(-2, 1) .
 \]</span></p>
-<p>Bruker formelen over får vi at den retningsderiverte er <span class="math display">\[
+<p>Bruker vi formelen over, får vi <span class="math display">\[
 \frac{\partial f}{\partial \vec{n}}(-1, 1) =
 (-2, 1)\cdot \frac{1}{\sqrt{5}}(1,-2)
 = \frac{1}{\sqrt{5}}(-2\cdot 1 + 1\cdot (-2)) = \frac{-4}{\sqrt{5}}.
@@ -603,30 +587,30 @@ T(\vec{e}_x), T(\vec{e}_y)
 </section>
 <section id="tema-2-3-3" class="level3">
 <h3 class="anchored" data-anchor-id="tema-2-3-3">Gradienten i et punkt</h3>
-<p>Vi har sett at den deriverte <span class="math inline">\(\frac{Df}{D\vec{x}}(\vec{x})\)</span> av en skalar funksjon <span class="math inline">\(f(\vec{x}):\mathbb{R}^m \rightarrow \mathbb{R}\)</span> på et bestemt punkt <span class="math inline">\(\vec{x}\)</span> er en radvektor.</p>
-<p>Avbildning <span class="math inline">\(\vec{x}\mapsto \frac{Df}{d\vec{x}}(\vec{x})\)</span> er da en vektor funksjon <span class="math inline">\(\mathbb{R}^m\rightarrow\mathbb{R}^m\)</span>. Den kalles for <strong>gradient</strong> og skrives ofte</p>
+<p>Vi får <em>gradienten</em> ved å skrive de partiellderiverte i en kolonne. Den er altså den transponerte av raden <span class="math inline">\(Df(\vec{x})\)</span>,</p>
 <p><span class="math display">\[
-\nabla f(\vec{x}) = \begin{pmatrix}
-\frac{\partial f}{\partial x_1} \\
-\frac{\partial f}{\partial x_2} \\
-\vdots \\
-\frac{\partial f}{\partial x_m}
-\end{pmatrix}
+\nabla f(\vec{x})=Df(\vec{x})^T
+=\begin{pmatrix}
+\frac{\partial f}{\partial x_1}(\vec{x})\\
+\vdots\\
+\frac{\partial f}{\partial x_m}(\vec{x})
+\end{pmatrix}.
 \]</span></p>
-<p><strong>Obs! Det er vanlig i denne sammenheng å skrive den som en kolonnevektor, altså <span class="math inline">\(\nabla f(\vec{x}) = (\frac{Df}{d\vec{x}})^T\)</span>. Vi har da</strong></p>
+<p>I et bestemt punkt er gradienten en vektor i <span class="math inline">\(\mathbb R^m\)</span>. Når vi lar punktet variere, får vi et <em>vektorfelt</em> <span class="math inline">\(\vec{x}\mapsto\nabla f(\vec{x})\)</span>.</p>
+<p>Formelen for den retningsderiverte kan vi nå skrive som et skalarprodukt,</p>
 <p><span class="math display">\[
-\frac{\partial f}{\partial \vec{n}} = \frac{Df}{d\vec{x}}(\vec{n}) = \vec{n}^T \nabla f = \vec{n}\cdot \nabla f
+D_{\vec{n}}f(\vec{x})=Df(\vec{x})\vec{n}
+=\nabla f(\vec{x})\cdot\vec{n}.
 \]</span></p>
-<p><strong>siden <span class="math inline">\((AB)^T = B^T A^T\)</span> for alle matrise <span class="math inline">\(A,B\)</span>. Denne konflikt i notasjon kan være forvirrende, men jeg finner ingen utvei. Vi velger vår måte å gjøre det siden det gjør kjerneregelen lettere å forstå.</strong></p>
 </section>
 <section id="eksempel-2-gradienten-til-et-polynom" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-gradienten-til-et-polynom">Eksempel 2 – gradienten til et polynom</h3>
-<p>La oss tilbake til <span class="math inline">\(f(x,y)=x^2 y\)</span> fra eksempel 1. Vi beregnet de partielle deriverte</p>
+<p>La oss gå tilbake til <span class="math inline">\(f(x,y)=x^2 y\)</span> fra eksempel 1. Vi fant de partiellderiverte</p>
 <p><span class="math display">\[
 \frac{\partial f}{\partial x} = 2xy, \quad
 \frac{\partial f}{\partial y} = x^2
 \]</span></p>
-<p>Vi får gradienten ved å sette dem opp i en vektor:</p>
+<p>Dermed er gradienten</p>
 <p><span class="math display">\[
 \nabla f(x,y) = \begin{pmatrix}
 2xy \\
@@ -636,29 +620,40 @@ x^2
 </section>
 <section id="eksempel-3-en-rotasjonssymmetrisk-flate" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-en-rotasjonssymmetrisk-flate">Eksempel 3 – en rotasjonssymmetrisk flate</h3>
-<p>La <span class="math inline">\(f(x) = -\frac{1}{\sqrt{x^2 + y^2}} = -(x^2 + y^2)^{-\frac{1}{2}}\)</span>. Da er</p>
+<p>La <span class="math inline">\(\vec{x}=(x,y)^T\)</span> og se på funksjonen</p>
 <p><span class="math display">\[
-\frac{\partial f}{\partial x} = 2x \cdot -\frac{-1}{2}(x^2 + y^2)^{-\frac{3}{2}}
-\]</span> <span class="math display">\[
-\frac{\partial f}{\partial y} = 2y \cdot -\frac{-1}{2}(x^2 + y^2)^{-\frac{3}{2}}
+f(x,y)=-\frac{1}{\sqrt{x^2+y^2}}=-(x^2+y^2)^{-1/2},\qquad (x,y)\ne(0,0).
 \]</span></p>
-<p>Slik at <span class="math display">\[
+<p>Vi bruker kjerneregelen for én variabel mens vi holder den andre variabelen fast. Da får vi</p>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x}
+=\frac{1}{2}(x^2+y^2)^{-3/2}\cdot 2x,\qquad
+\frac{\partial f}{\partial y}
+=\frac{1}{2}(x^2+y^2)^{-3/2}\cdot 2y.
+\]</span></p>
+<p>Dermed er <span class="math display">\[
 \nabla f(\vec{x}) = \begin{pmatrix}
 \frac{x}{(x^2 + y^2)^{\frac{3}{2}}} \\
 \frac{y}{(x^2 + y^2)^{\frac{3}{2}}}
 \end{pmatrix}
 =
-\frac{\vec{x}}{||\vec{x}||^3}
+\frac{\vec{x}}{\|\vec{x}\|^3}
 \]</span></p>
 </section>
 <section id="tema-2-3-4" class="level3">
 <h3 class="anchored" data-anchor-id="tema-2-3-4">Gradienten som vektorfelt</h3>
-<p>Hva er isåfall vektoren <span class="math inline">\(\nabla f(\vec{x})\)</span>?</p>
-<p>Svaret er at den peker i retningen hvor funksjonen øker fortest. En mer jordnær tolkning er at hvis funksjonen <span class="math inline">\(f(x,y)\)</span> viser høyden over bakken i punktet <span class="math inline">\(\vec{x}\)</span>, så viser <span class="math inline">\(\nabla f(\vec{x})\)</span> retningen som er brattest. En (ekstremt dyktig!) klatrer vil da alltid følge gradienten i sin ferd oppover.</p>
-<p>Tilbake til funksjonen over. Det viser at <span class="math inline">\(f(x)\)</span> er en (uendelig) dyp symmetrisk “brønn” (se under). For å komme fortest mulig ut, følger vi <span class="math inline">\(\nabla f(\vec{x})\)</span>, som peker i retning <span class="math inline">\(\vec{x}\)</span>, dvs bort fra origoen. Vi klatrer da i en rett linje (se eksempel 4 under bildene).</p>
-<p>Ekstra forklaring: i polarkoordinater hvor <span class="math inline">\(r\)</span> er avstand fra origo og <span class="math inline">\(\theta\)</span> vinkelen, er <span class="math inline">\(f(r,\theta) = -\frac{1}{r}\)</span>. Forøvrig har vi <span class="math display">\[
-\nabla f(r,\theta) = \frac{1}{r^2} \vec{e}_r,
-\]</span> hvor <span class="math inline">\(\vec{e}_r\)</span> er basis vektoren som peker bort fra origoen. Det er et ekstremt viktig eksempel i fysikk da det forklarer en invers kvadratlov, kjent fra blant annet tyngdekraft (Newtons lov) og elektrolære (Coulombs lov). Her er <span class="math inline">\(f\)</span> <em>potentialet</em> og <span class="math inline">\(\nabla f\)</span> kraftfeltet.</p>
+<p>I hvilken retning stiger terrenget mest akkurat der vi står? For en enhetsvektor <span class="math inline">\(\vec{n}\)</span> og en gradient som er forskjellig fra null, kan vi bruke vinkelen <span class="math inline">\(\alpha\)</span> mellom dem til å skrive</p>
+<p><span class="math display">\[
+D_{\vec{n}}f(\vec{x})=\|\nabla f(\vec{x})\|\cos\alpha.
+\]</span></p>
+<p>Dette uttrykket er størst når <span class="math inline">\(\alpha=0\)</span>. Vi får altså størst stigning i retning av gradienten, og stigningstallet er <span class="math inline">\(\|\nabla f(\vec{x})\|\)</span>. Hvis gradienten er null, er alle retningsderiverte null. Da peker ingen retning seg ut ved hjelp av førsteordens deriverte.</p>
+<p>Flaten i eksempel 3 har form som en dyp brønn. Høyden går mot <span class="math inline">\(-\infty\)</span> når vi nærmer oss origo. Skriver vi <span class="math inline">\(r=\sqrt{x^2+y^2}\)</span> og <span class="math inline">\(\vec{e}_r=\vec{x}/r\)</span>, får vi for <span class="math inline">\(r&gt;0\)</span></p>
+<p><span class="math display">\[
+f(x,y)=-\frac{1}{r},\qquad
+\nabla f(\vec{x})=\frac{1}{r^2}\vec{e}_r.
+\]</span></p>
+<p>En klatrer som følger den bratteste retningen oppover her, går rett bort fra origo. For andre landskap er bratteste retning i hvert punkt ingen garanti for den korteste veien til toppen.</p>
+<p>I fysikken møter vi den samme avhengigheten av avstanden i Newtons gravitasjonslov og Coulombs lov. Hvis <span class="math inline">\(f\)</span> er potensiell energi, er kraften <span class="math inline">\(\vec{F}=-\nabla f\)</span>. For brønnen vår peker kraften derfor <strong>inn</strong> mot origo. For et gravitasjonspotensial gir den negative gradienten akselerasjonen. For et elektrostatisk potensial gir den feltet <span class="math inline">\(\vec{E}\)</span>, og kraften på en ladning <span class="math inline">\(q\)</span> er <span class="math inline">\(q\vec{E}\)</span>.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <div id="qpyodide-insertion-location-4"></div>
@@ -666,17 +661,9 @@ x^2
 </section>
 <section id="tema-2-3-5" class="level3">
 <h3 class="anchored" data-anchor-id="tema-2-3-5">Eksempel 4 – bevegelse langs gradienten</h3>
-<p>Pilene over viser gradienten til funksjonen fra Eksempel 3, altså <span class="math display">\[
-\nabla f(\vec{x}) = \begin{pmatrix}
-\frac{x}{(x^2 + y^2)^{\frac{3}{2}}} \\
-\frac{y}{(x^2 + y^2)^{\frac{3}{2}}}
-\end{pmatrix}
-=
-\frac{\vec{x}}{||\vec{x}||^3}
-\]</span></p>
-<p>Den peker alltid i retning bort fra origo. Lengden på pilene er altså <span class="math inline">\(\frac{1}{r^2}\)</span>, hvor <span class="math inline">\(r\)</span> er avstand til origo. Det blir veldig stort når vi nærmere oss origoen, siden brønnen blir brattere og brattere.</p>
+<p>Alle pilene i figuren er tegnet like lange for at vi skal se retningene tydelig. Fargen viser lengden av gradienten, <span class="math inline">\(1/r^2\)</span>, på en logaritmisk skala. Når vi halverer avstanden til origo, blir stigningen i den bratteste retningen fire ganger så stor.</p>
 <p>La oss anta at klatreren står i punktet <span class="math inline">\(\vec{x}=(3,4)^T\)</span>.</p>
-<p>Da blir <span class="math inline">\(||(3,4)||=\sqrt{3^2+4^2}=5\)</span>, slik at</p>
+<p>Da blir <span class="math inline">\(\|(3,4)\|=\sqrt{3^2+4^2}=5\)</span>, slik at</p>
 <p><span class="math display">\[
 \nabla f(3,4) = \frac{(3,4)^T}{5^3} = \frac{1}{125}
 \begin{pmatrix}
@@ -684,11 +671,12 @@ x^2
 4
 \end{pmatrix}
 \]</span></p>
-<p>En vanlig metode i optimering innebærer å klatre opp/ned en viss avstand i samme retning som gradienten, mer presist å dra fra <span class="math inline">\(\vec{x}\)</span> til</p>
+<p>Hvordan kan vi bruke gradienten til å ta et steg oppover? Vi velger en positiv skrittfaktor <span class="math inline">\(h\)</span> og går fra <span class="math inline">\(\vec{x}\)</span> til</p>
 <p><span class="math display">\[
 \vec{x} + h\nabla f(\vec{x}).
 \]</span></p>
-<p>Hvis vi gjør det med <span class="math inline">\(h=5\)</span> i dette tilfelle havner vi på</p>
+<p>Når gradienten er forskjellig fra null, gir dette en økning i funksjonsverdien for tilstrekkelig små <span class="math inline">\(h\)</span>. Bytter vi ut pluss med minus, får vi i stedet en nedstigning.</p>
+<p>Med <span class="math inline">\(h=5\)</span> i eksemplet vårt kommer vi til</p>
 <p><span class="math display">\[
 \begin{pmatrix}
 3 \\
@@ -705,7 +693,7 @@ x^2
 4.16
 \end{pmatrix}.
 \]</span></p>
-<p>Vi kan gjenta steget så mange ganger vi vil. I dette tilfelle bytter vi ikke retning, men for mer kompliserte funksjoner vil retningen typisk endrer seg fra steg til steg.</p>
+<p>Steget har lengde <span class="math inline">\(h\|\nabla f(3,4)\|=5/25=0.2\)</span>. Vi kan nå beregne gradienten på nytt i det nye punktet og ta et nytt steg. I denne brønnen fortsetter vi i samme retning, mens retningen i andre landskap kan endre seg fra steg til steg.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -714,35 +702,32 @@ x^2
 </div>
 <section id="derivasjon-av-sammensatte-funksjoner" class="level3">
 <h3 class="anchored" data-anchor-id="derivasjon-av-sammensatte-funksjoner">Derivasjon av sammensatte funksjoner</h3>
-<p>Obs! Dette er ikke pensum (kommer ikke på eksamen).</p>
-<p>Formålet her er å vise at kjerneregelen <span class="math display">\[
-\frac{df}{dx} = \frac{df}{dg}\frac{dg}{dx}
-\]</span> holder også i flere dimensjoner. I denne sammenheng vil vi tenke på den deriverte <span class="math inline">\(\frac{Df}{Dx}\)</span> som en lineær avbildning, slik som den forrige notaten. Kort fortalt vil kjerneregelen da ta nøyaktig samme form som over. Vi viser to tilfeller:</p>
-<ol type="1">
-<li>Den derivert langs en parametrisk kurve (også kalt den totale deriverte)</li>
-<li>Variablebytte og den deriverte</li>
-</ol>
+<p>Denne fanen er en fordypning utenfor pensum og kommer ikke på eksamen.</p>
+<p>For deriverbare funksjoner av én variabel kjenner vi kjerneregelen</p>
+<p><span class="math display">\[
+(f\circ g)'(t)=f'(g(t))\,g'(t).
+\]</span></p>
+<p>Vi deriverer den ytre funksjonen i punktet <span class="math inline">\(g(t)\)</span> og ganger med den deriverte av den indre funksjonen. I flere dimensjoner kan vi gjøre det samme med matrisemultiplikasjon. Vi forutsetter at funksjonene er deriverbare i punktene der vi bruker regelen.</p>
 </section>
 <section id="endring-langs-en-kurve" class="level3">
 <h3 class="anchored" data-anchor-id="endring-langs-en-kurve">Endring langs en kurve</h3>
-<p>Hvis vi har en funksjon <span class="math display">\[
-\vec{x} = \begin{pmatrix}
-x(t) \\
-y(t)
-\end{pmatrix}
-\]</span></p>
-<p>Og vil finne ut <span class="math inline">\(\frac{df}{dt}\)</span>, når <span class="math inline">\(f(t) = f\big(x(t),y(t) \big)\)</span>, blir kjerneregelen multiplikasjon:</p>
+<p>La en partikkel følge banen <span class="math inline">\(\vec{x}(t)=(x(t),y(t))^T\)</span>. Hvis <span class="math inline">\(f(x,y)\)</span> er temperaturen i punktet <span class="math inline">\((x,y)\)</span>, blir temperaturen som partikkelen opplever, <span class="math inline">\(F(t)=f(x(t),y(t))\)</span>. Hvor fort endrer den seg?</p>
+<p>Kjerneregelen gir</p>
 <p><span class="math display">\[
-\frac{df}{dt} = \frac{Df}{D\vec{x}} \frac{d\vec{x}}{dt} =
-\begin{pmatrix}
+\begin{aligned}
+F'(t)
+&amp;=Df(\vec{x}(t))\,\vec{x}'(t)\\
+&amp;=\begin{pmatrix}
 \frac{\partial f}{\partial x} &amp; \frac{\partial f}{\partial y}
 \end{pmatrix}
 \begin{pmatrix}
-\frac{dx}{dt} \\
-\frac{dy}{dt}
-\end{pmatrix}
-= \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}
+x'(t)\\
+y'(t)
+\end{pmatrix}\\
+&amp;=\frac{\partial f}{\partial x}x'(t)+\frac{\partial f}{\partial y}y'(t).
+\end{aligned}
 \]</span></p>
+<p>Her regner vi ut begge de partiellderiverte i punktet <span class="math inline">\((x(t),y(t))\)</span>.</p>
 </section>
 <section id="eksempel-1-en-sirkelbane" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-en-sirkelbane">Eksempel 1 – en sirkelbane</h3>
@@ -750,71 +735,85 @@ y(t)
 <p>Da har vi <span class="math display">\[
 \frac{\partial f}{\partial x} = 4x = 4\cos(t), \quad \frac{\partial f}{\partial y} = 1.
 \]</span></p>
-<p>I tilleg har vi <span class="math display">\[
+<p>I tillegg har vi <span class="math display">\[
 \frac{dx}{dt} = -\sin(t), \quad \frac{dy}{dt} = \cos(t).
 \]</span></p>
 <p>Da blir <span class="math display">\[
-\frac{df}{dt} = \frac{\partial f}{\partial x} \frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt}
-= 4\cos(t)\cdot (-\sin(t)) + 1\cdot\cos(t) = \cos(t)\big(1-4\sin(t)\big).
+F'(t)=4\cos(t)\cdot(-\sin(t))+1\cdot\cos(t)
+=\cos(t)\big(1-4\sin(t)\big).
 \]</span></p>
+<p>Vi kan sjekke svaret ved å sette inn <span class="math inline">\(x(t)\)</span> og <span class="math inline">\(y(t)\)</span> først. Da får vi <span class="math inline">\(F(t)=2\cos^2(t)+\sin(t)\)</span>, som vi kan derivere direkte.</p>
 </section>
 <section id="variabelskifte" class="level3">
 <h3 class="anchored" data-anchor-id="variabelskifte">Variabelskifte</h3>
-<p>Det kan også gjøres med matrisemultiplikasjon, men her vil en variabelbytte <span class="math inline">\(g:\mathbb{R}^2\rightarrow\mathbb{R}^2\)</span> være en funksjon av type vi fokusere på i matte 3. Dens deriverte blir en matrise:</p>
+<p>La nå <span class="math inline">\(g\)</span> ha to innvariabler og to utvariabler, <span class="math inline">\((u,v)=g(x,y)=(g_1(x,y),g_2(x,y))\)</span>. Den deriverte av <span class="math inline">\(g\)</span> er en <span class="math inline">\(2\times2\)</span>-matrise som kalles <em>Jacobimatrisen</em>,</p>
 <p><span class="math display">\[
-\frac{D\vec{g}}{D\vec{x}} = \begin{pmatrix}
-\frac{\partial g_1}{\partial x} &amp; \frac{g_1}{\partial y} \\
-\frac{\partial g_2}{\partial x} &amp; \frac{g_2}{\partial y}
-\end{pmatrix}
+Dg(x,y)=\begin{pmatrix}
+\frac{\partial g_1}{\partial x} &amp; \frac{\partial g_1}{\partial y}\\
+\frac{\partial g_2}{\partial x} &amp; \frac{\partial g_2}{\partial y}
+\end{pmatrix}.
 \]</span></p>
-<p>Da får vi</p>
+<p>Når <span class="math inline">\(f(u,v)\)</span> er en skalar funksjon, gir kjerneregelen i punktet <span class="math inline">\(p=(x,y)\)</span></p>
 <p><span class="math display">\[
-\frac{D\vec{f}}{D\vec{x}} =
-\frac{D\vec{f}}{D\vec{g}}\frac{D\vec{g}}{D\vec{x}}
-=
-\begin{pmatrix}
-\frac{\partial f}{\partial g_1} &amp;
-\frac{\partial f}{\partial g_2}
+\begin{aligned}
+D(f\circ g)(p)
+&amp;=Df(g(p))\,Dg(p)\\
+&amp;=\begin{pmatrix}
+\frac{\partial f}{\partial u} &amp; \frac{\partial f}{\partial v}
 \end{pmatrix}
 \begin{pmatrix}
-\frac{\partial g_1}{\partial x} &amp; \frac{g_1}{\partial y} \\
-\frac{\partial g_2}{\partial x} &amp; \frac{g_2}{\partial y}
-\end{pmatrix}
+\frac{\partial g_1}{\partial x} &amp; \frac{\partial g_1}{\partial y}\\
+\frac{\partial g_2}{\partial x} &amp; \frac{\partial g_2}{\partial y}
+\end{pmatrix}.
+\end{aligned}
 \]</span></p>
-<p>Matrisen over er ofte kalt <strong>Jacobimatrisen</strong>.</p>
+<p>I den første faktoren setter vi inn <span class="math inline">\((u,v)=g(p)\)</span> og i den andre setter vi inn <span class="math inline">\(p\)</span>.</p>
 </section>
 <section id="polarkoordinater" class="level3">
 <h3 class="anchored" data-anchor-id="polarkoordinater">Polarkoordinater</h3>
-<p>Transformasjonen fra kartesiske til polarkoordinater tar formen</p>
+<p>Når vi går fra polarkoordinater <span class="math inline">\((r,\theta)\)</span> til kartesiske koordinater <span class="math inline">\((x,y)\)</span>, bruker vi avbildningen <span class="math inline">\(g\)</span> gitt ved</p>
 <p><span class="math display">\[x = r\cos\theta, \quad y=r\sin\theta\]</span></p>
 <p>Vi har altså <span class="math display">\[
 \frac{\partial x}{\partial r} = \cos\theta, \quad \frac{\partial x}{\partial \theta} = -r\sin\theta
 \]</span> <span class="math display">\[
-\frac{\partial y}{\partial r} = \sin\theta, \quad \frac{\partial x}{\partial \theta} = r\cos\theta
+\frac{\partial y}{\partial r} = \sin\theta, \quad \frac{\partial y}{\partial \theta} = r\cos\theta.
 \]</span> Vi har da <span class="math display">\[
-J = \begin{pmatrix}
+J=Dg(r,\theta)=\begin{pmatrix}
 \cos\theta &amp; -r\sin\theta \\
 \sin\theta &amp; r\cos\theta
 \end{pmatrix}
+\]</span></p>
+<p>Hvis <span class="math inline">\(F(r,\theta)=f(r\cos\theta,r\sin\theta)\)</span>, gir kjerneregelen</p>
+<p><span class="math display">\[
+\begin{pmatrix} F_r &amp; F_\theta \end{pmatrix}
+=\begin{pmatrix} f_x &amp; f_y \end{pmatrix} J.
+\]</span></p>
+<p>For å gå motsatt vei trenger vi den inverse matrisen. Siden <span class="math inline">\(\det J=r\)</span>, kan vi for <span class="math inline">\(r&gt;0\)</span> velge vinkelen lokalt og bruke</p>
+<p><span class="math display">\[
+J^{-1}=\begin{pmatrix}
+\cos\theta &amp; \sin\theta\\
+-\sin\theta/r &amp; \cos\theta/r
+\end{pmatrix}.
 \]</span></p>
 </section>
 <section id="eksempel-2-derivasjon-i-polarkoordinater" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-derivasjon-i-polarkoordinater">Eksempel 2 – derivasjon i polarkoordinater</h3>
-<p>La oss se på <span class="math inline">\(f(r,\theta)=\cos(\theta)\)</span>. Vi har <span class="math display">\[
-\frac{\partial f}{\partial r} = 0, \quad \frac{\partial f}{\partial \theta} = -\sin\theta,
-\]</span> slik at <span class="math display">\[
-\frac{Df}{D\vec{x}} = \begin{pmatrix}
-0 &amp; -\sin\theta
-\end{pmatrix}
-\begin{pmatrix}
-\cos\theta &amp; -r\sin\theta \\
-\sin\theta &amp; r\cos\theta
-\end{pmatrix}
-=
-\begin{pmatrix}
--\sin^2(\theta) &amp; r\sin\theta\cos\theta
-\end{pmatrix}
+<p>La <span class="math inline">\(F(r,\theta)=\cos\theta\)</span> for <span class="math inline">\(r&gt;0\)</span>. Vi kjenner funksjonen i polarkoordinater og vil finne de partiellderiverte med hensyn på <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span>. Siden <span class="math inline">\(F_r=0\)</span> og <span class="math inline">\(F_\theta=-\sin\theta\)</span>, får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+\begin{pmatrix} f_x &amp; f_y \end{pmatrix}
+&amp;=\begin{pmatrix}0 &amp; -\sin\theta\end{pmatrix}J^{-1}\\
+&amp;=\begin{pmatrix}
+\dfrac{\sin^2\theta}{r} &amp; -\dfrac{\sin\theta\cos\theta}{r}
+\end{pmatrix}.
+\end{aligned}
 \]</span></p>
+<p>Vi kan kontrollere svaret ved å skrive <span class="math inline">\(f(x,y)=x/\sqrt{x^2+y^2}\)</span>. Direkte derivasjon gir</p>
+<p><span class="math display">\[
+f_x=\frac{y^2}{(x^2+y^2)^{3/2}},\qquad
+f_y=-\frac{xy}{(x^2+y^2)^{3/2}}.
+\]</span></p>
+<p>Setter vi inn <span class="math inline">\(x=r\cos\theta\)</span> og <span class="math inline">\(y=r\sin\theta\)</span>, får vi de samme uttrykkene som over.</p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -823,8 +822,9 @@ J = \begin{pmatrix}
 </div>
 <section id="andrederiverte-og-hessematrisen" class="level3">
 <h3 class="anchored" data-anchor-id="andrederiverte-og-hessematrisen">Andrederiverte og hessematrisen</h3>
-<p>Hva skjer når vi derivere en funksjon <span class="math inline">\(f:\mathbb{R}^2\rightarrow\mathbb{R}\)</span> to ganger?</p>
-<p>Siden <span class="math inline">\(\frac{\partial f}{\partial \vec{n}} (x, y)\)</span> er en funksjon <span class="math inline">\(\mathbb{R }^2\rightarrow\mathbb{R }\)</span>, kan vi derivere den med hensyn på en annen retning <span class="math inline">\(\vec{m}\)</span>. Vi får da den andrederiverte <span class="math inline">\(\frac{\partial^2f}{\partial \vec{n} \partial \vec{m}}\)</span>. Akkurat som før er det nok å kun beregne de partiellderiverte</p>
+<p>Hva skjer når vi deriverer to ganger? Vi begynner med en funksjon <span class="math inline">\(f\)</span> som har kontinuerlige første- og andreordens partiellderiverte på et åpent område i planet. Det skriver vi som <span class="math inline">\(f\in C^2\)</span>.</p>
+<p>Først deriverer vi i en fast retning <span class="math inline">\(\vec{n}\)</span> og deretter i en fast retning <span class="math inline">\(\vec{m}\)</span>. Da får vi <span class="math inline">\(D_{\vec{m}}(D_{\vec{n}}f)\)</span>. Vi leser rekkefølgen fra høyre mot venstre, akkurat som i <span class="math inline">\(\frac{\partial^2 f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)\)</span>.</p>
+<p>Vi samler de andreordens partiellderiverte i <em>Hessematrisen</em></p>
 <p><span class="math display">\[
 H =
 \left(\begin{array}{cc}
@@ -834,26 +834,19 @@ H =
      y^2}
    \end{array}\right)
 \]</span></p>
-<p>Vi har ikke samlet de i en matrise <span class="math inline">\(H\)</span> (som heter <em>Hessematrisen</em>) uten grunn! Generelt er den andrederiverte lik</p>
+<p>For å finne <span class="math inline">\(D_{\vec{m}}(D_{\vec{n}}f)\)</span> kan vi nå bruke matrisemultiplikasjon,</p>
 <p><span class="math display">\[
-\frac{\partial^2 f}{\partial \vec{n} \partial \vec{m}} =
-   \left(\begin{array}{cc}
-     n_x &amp; n_y
-   \end{array}\right) \left(\begin{array}{cc}
-     \frac{\partial^2 f}{\partial x^2} &amp; \frac{\partial^2 f}{\partial x
-     \partial y}\\
-     \frac{\partial^2 f}{\partial y \partial x} &amp; \frac{\partial^2 f}{\partial
-     y^2}
-   \end{array}\right) \left(\begin{array}{c}
-     m_x\\
-     m_y
-   \end{array}\right)
+\frac{\partial^2 f}{\partial\vec{m}\,\partial\vec{n}}
+=\vec{m}^T H\vec{n}
+=\begin{pmatrix}m_x&amp;m_y\end{pmatrix}
+H\begin{pmatrix}n_x\\n_y\end{pmatrix}.
 \]</span></p>
-<p>Det viser seg at (<em>stort sett, se eksempel 2 under</em>) <span class="math inline">\(\frac{\partial^2f}{\partial y \partial x}\)</span>=<span class="math inline">\(\frac{\partial^2 f}{\partial x \partial y}\)</span>. Det betyr at Hessematrisen er symmetrisk, og at rekkefølgen av retningene ikke har noe å si, altså</p>
+<p>Fordi de andreordens partiellderiverte er kontinuerlige, får vi</p>
 <p><span class="math display">\[
-\frac{\partial^2 f}{\partial \vec{n} \partial \vec{m}} = \frac{\partial^2
-   f}{\partial \vec{m} \partial \vec{n}}
+\frac{\partial^2 f}{\partial y\,\partial x}
+=\frac{\partial^2 f}{\partial x\,\partial y}.
 \]</span></p>
+<p>Dermed er Hessematrisen symmetrisk, og vi får samme svar hvis vi bytter om rekkefølgen på retningene. I eksempel 3 og 4 ser vi hva som kan skje når forutsetningene mangler.</p>
 </section>
 <section id="eksempel-1-en-funksjon-av-to-variabler" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-en-funksjon-av-to-variabler">Eksempel 1 – en funksjon av to variabler</h3>
@@ -875,7 +868,7 @@ H =
 \frac{\partial^2 f}{\partial y^2} = \frac{\partial}{\partial y} \frac{\partial f}{\partial y}
 = \frac{\partial}{\partial y} \big( \exp(-x)\cos{y} + 2y \big) = -\exp(-x)\sin{y} + 2
 \]</span></p>
-<p>Linjene 2 og 3 over er som forventet helt like, så vi trengte egentlig bare å beregne ut en av dem. Vi får altså Hessematrisen</p>
+<p>De to blandede deriverte er like, som forventet. Vi får altså Hessematrisen</p>
 <p><span class="math display">\[
 H(x,y) =
 \begin{pmatrix}
@@ -926,7 +919,7 @@ H =
       \frac{\partial^2 f}{\partial z \partial x} &amp; \frac{\partial^2 f}{\partial z \partial y} &amp; \frac{\partial^2 f}{\partial z^2}
    \end{array}\right)
 \]</span></p>
-<p>Matrisen er symmetrisk, og vi har <span class="math inline">\(\frac{\partial^2 f}{\partial x_i \partial x_j}=\frac{\partial^2 f}{\partial x_j \partial x_i}\)</span> for alle <span class="math inline">\(i,j\)</span>.</p>
+<p>Også her er matrisen symmetrisk når <span class="math inline">\(f\in C^2\)</span>. Da er <span class="math inline">\(\frac{\partial^2 f}{\partial x_i\partial x_j}=\frac{\partial^2 f}{\partial x_j\partial x_i}\)</span> for alle <span class="math inline">\(i,j\)</span>.</p>
 </section>
 <section id="eksempel-2-en-funksjon-av-tre-variabler" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-en-funksjon-av-tre-variabler">Eksempel 2 – en funksjon av tre variabler</h3>
@@ -967,22 +960,23 @@ H =
 </section>
 <section id="fordypning-utenfor-pensum-blandede-deriverte" class="level3">
 <h3 class="anchored" data-anchor-id="fordypning-utenfor-pensum-blandede-deriverte">Fordypning utenfor pensum – blandede deriverte</h3>
-<p>Det er mulig å finne på eksempler hvor <span class="math inline">\(\frac{\partial^2 f}{\partial y \partial x}\neq\frac{\partial^2 f}{\partial x \partial y}\)</span>. Det kan skje hvis de partielle deriverte ikke er kontinuerlige i nærheten av et punkt. Dette er egentlig ikke eksamenspensum, men eksemplene under kan bidra til økt forståelse.</p>
+<p>Når vi slipper kravet om kontinuerlige andrederiverte, kan det hende at bare én av de blandede deriverte finnes. Det kan også hende at begge finnes, men har ulike verdier.</p>
 </section>
 <section id="eksempel-3-når-en-derivert-mangler" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-når-en-derivert-mangler">Eksempel 3 – når en derivert mangler</h3>
-<p>Kanskje det letteste eksemplet på en slik funksjon er <span class="math display">\[
+<p>Se først på funksjonen <span class="math display">\[
 f(x,y) =
 \begin{cases}
 0 &amp; y \neq 0 \\
 1 &amp; y=0
 \end{cases}
 \]</span></p>
-<p>Siden <span class="math inline">\(f(x,y)\)</span> er uavhengig av <span class="math inline">\(x\)</span> er <span class="math inline">\(\frac{\partial f}{\partial x} = 0\)</span>. Dermed er <span class="math inline">\(\frac{\partial^2 f}{\partial y \partial x} = 0\)</span>. Men <span class="math inline">\(\frac{\partial f}{\partial y}\)</span> er ikke definert i origo, så <span class="math inline">\(\frac{\partial^2 f}{\partial y \partial x}\)</span> finnes ikke.</p>
+<p>Siden <span class="math inline">\(f\)</span> er uavhengig av <span class="math inline">\(x\)</span>, er <span class="math inline">\(\frac{\partial f}{\partial x}=0\)</span> overalt. Dermed er også <span class="math inline">\(\frac{\partial^2 f}{\partial y\,\partial x}=0\)</span> overalt.</p>
+<p>Holder vi derimot <span class="math inline">\(x\)</span> fast og lar <span class="math inline">\(y\)</span> variere, er funksjonen diskontinuerlig ved <span class="math inline">\(y=0\)</span>. Differansekvotienten er <span class="math inline">\((f(x,h)-f(x,0))/h=-1/h\)</span> for <span class="math inline">\(h\ne 0\)</span>. Dermed finnes verken <span class="math inline">\(\frac{\partial f}{\partial y}\)</span> eller <span class="math inline">\(\frac{\partial^2 f}{\partial x\,\partial y}\)</span> på linjen <span class="math inline">\(y=0\)</span>.</p>
 </section>
 <section id="eksempel-4-rekkefølgen-av-derivasjonene" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-4-rekkefølgen-av-derivasjonene">Eksempel 4 – rekkefølgen av derivasjonene</h3>
-<p>En muligens mer opplysende (men litt vanskeligere) eksempel er</p>
+<p>Nå ser vi på et eksempel der begge de blandede deriverte finnes i origo.</p>
 <p><span class="math display">\[
 f(x,y) =
 \begin{cases}
@@ -991,23 +985,25 @@ f(x,y) =
 \end{cases}
 \]</span></p>
 <p>Om vi ser bort fra origo, har vi at de partiellderiverte er <span class="math display">\[
-\frac{\partial f}{\partial x} = \frac{x^4 y + 4y^2 x^3 - y^5}{(x^2 + y^2)^2}
+\frac{\partial f}{\partial x} = \frac{x^4 y + 4x^2 y^3 - y^5}{(x^2 + y^2)^2}
 \]</span> <span class="math display">\[
 \frac{\partial f}{\partial y} = \frac{x^5 - 4x^3 y^2 - xy^4}{(x^2 + y^2)^2}.
 \]</span></p>
-<p>For å forstå hva som skjer i origo trenger vi et par grenseverdier. Det viser seg nemlig at</p>
+<p>Siden <span class="math inline">\(f(h,0)=f(0,h)=0\)</span> for alle <span class="math inline">\(h\)</span>, gir definisjonen av partiellderivert at <span class="math inline">\(f_x(0,0)=f_y(0,0)=0\)</span>. Utenfor origo kan vi sette inn <span class="math inline">\(x=0\)</span> i den første formelen og <span class="math inline">\(y=0\)</span> i den andre. Langs aksene får vi altså</p>
 <p><span class="math display">\[
 \frac{\partial f}{\partial x}(0,y) = -y, \quad
 \frac{\partial f}{\partial y}(x,0) = x
 \]</span></p>
-<p>Dermed har vi <span class="math display">\[
-\frac{\partial^2 f}{\partial x\partial y}(0,0) = -1, \quad
-\frac{\partial^2 f}{\partial y\partial x}(0,0) = 1
-\]</span> som ikke er like hverandre.</p>
+<p>Deriverer vi den første likheten med hensyn på <span class="math inline">\(y\)</span> og den andre med hensyn på <span class="math inline">\(x\)</span>, får vi</p>
+<p><span class="math display">\[
+\frac{\partial^2 f}{\partial y\,\partial x}(0,0)=-1,\qquad
+\frac{\partial^2 f}{\partial x\,\partial y}(0,0)=1.
+\]</span></p>
+<p>Her har altså rekkefølgen betydning. De <strong>første</strong> partiellderiverte er likevel kontinuerlige i origo. Setter vi <span class="math inline">\(x=r\cos\theta\)</span> og <span class="math inline">\(y=r\sin\theta\)</span> i uttrykkene over, blir hver av dem <span class="math inline">\(r\)</span> ganger et begrenset uttrykk i <span class="math inline">\(\theta\)</span>. Begge går derfor mot null når <span class="math inline">\(r\to 0\)</span>.</p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
-<div id="basicpython" class="ctm-tab-target">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
 <section id="deriverte-og-gradient" class="level3">
@@ -1018,62 +1014,62 @@ f(x,y) =
 <section id="partiell-derivert" class="level4">
 <h4 class="anchored" data-anchor-id="partiell-derivert">1. Partiell derivert</h4>
 <p>La <span class="math inline">\(f(x,y)=x^2+3xy\)</span>. Finn den deriverte med hensyn på <span class="math inline">\(x\)</span> mens du holder <span class="math inline">\(y\)</span> fast. Fullfør <code>fx(x, y)</code> slik at den returnerer verdien av denne deriverte i punktet <span class="math inline">\((x,y)\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="felles-2-fx" data-ctm-runtime-id="ctm-block-5" data-ctm-source="1bf5fb2ad80bba76" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="felles-2-fx" data-ctm-runtime-id="ctm-block-5" data-ctm-source="5842c7db28dccdff" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Partiell derivert","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":1,"label":"felles-2-fx","learnerLevel":"","save":true,"showTestHints":true,"source":"1bf5fb2ad80bba76","starter":"def fx(x, y):\n    pass","storeId":"felles-2-fx","task":"Bruk vanlig Python uten SymPy. La f(x,y)=x^2+3xy. Finn den deriverte med hensyn på x mens du holder y fast. Fullfør fx(x, y) slik at den returnerer verdien av denne deriverte i punktet (x,y).","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(fx(1, 2)), \"Hold y konstant når du deriverer med hensyn på x.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-4)) \u003c 1e-8)(fx(-2, 0)), \"Sjekk verdien av fx(-2, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-3)) \u003c 1e-8)(fx(0, -1)), \"Sjekk verdien av fx(0, -1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(fx(0.5, 1)), \"Sjekk verdien av fx(0.5, 1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(fx(.25,0)), \"fx(.25,0) skal gi 0.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Partiell derivert","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":1,"label":"felles-2-fx","learnerLevel":"","save":true,"showTestHints":true,"source":"5842c7db28dccdff","starter":"def fx(x, y):\n    pass","storeId":"felles-2-fx","task":"Bruk vanlig Python uten SymPy. La f(x,y)=x^2+3xy. Finn den deriverte med hensyn på x mens du holder y fast. Fullfør fx(x, y) slik at den returnerer verdien av denne deriverte i punktet (x,y).","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(fx(1, 2)), \"Hold y konstant når du deriverer med hensyn på x.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-4)) \u003c 1e-8)(fx(-2, 0)), \"Sjekk verdien av fx(-2, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-3)) \u003c 1e-8)(fx(0, -1)), \"Sjekk verdien av fx(0, -1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(fx(0.5, 1)), \"Sjekk verdien av fx(0.5, 1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(fx(.25,0)), \"fx(.25,0) skal gi 0.5.\""});
 </script>
 </section>
 <section id="gradienten-i-et-punkt" class="level4">
 <h4 class="anchored" data-anchor-id="gradienten-i-et-punkt">2. Gradienten i et punkt</h4>
 <p>La <span class="math inline">\(f(x,y)=x^2+2y^2\)</span>. Fullfør <code>gradient(x, y)</code>. Returner gradienten i punktet <span class="math inline">\((x,y)\)</span> som et par. Ta den deriverte med hensyn på <span class="math inline">\(x\)</span> først og den med hensyn på <span class="math inline">\(y\)</span> som nummer to.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="felles-2-gradient" data-ctm-runtime-id="ctm-block-6" data-ctm-source="36ddb72d88480714" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="felles-2-gradient" data-ctm-runtime-id="ctm-block-6" data-ctm-source="85105df77054e057" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Gradienten i et punkt","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":2,"label":"felles-2-gradient","learnerLevel":"","save":true,"showTestHints":true,"source":"36ddb72d88480714","starter":"def gradient(x, y):\n    pass","storeId":"felles-2-gradient","task":"Bruk vanlig Python uten SymPy. La f(x,y)=x^2+2y^2. Fullfør gradient(x, y). Returner gradienten i punktet (x,y) som et par. Ta den deriverte med hensyn på x først og den med hensyn på y som nummer to.","tests":"assert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (2, 8))))(gradient(1, 2)), \"Husk faktoren foran y i andre potens.\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (-4, 0))))(gradient(-2, 0)), \"Sjekk verdien av gradient(-2, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0, -4))))(gradient(0, -1)), \"Sjekk verdien av gradient(0, -1).\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0.5, 0.5))))(gradient(0.25, 0.125)), \"gradient(0.25, 0.125) skal gi (0.5, 0.5).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Gradienten i et punkt","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":2,"label":"felles-2-gradient","learnerLevel":"","save":true,"showTestHints":true,"source":"85105df77054e057","starter":"def gradient(x, y):\n    pass","storeId":"felles-2-gradient","task":"Bruk vanlig Python uten SymPy. La f(x,y)=x^2+2y^2. Fullfør gradient(x, y). Returner gradienten i punktet (x,y) som et par. Ta den deriverte med hensyn på x først og den med hensyn på y som nummer to.","tests":"assert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(hasattr(x, \"__float__\") and not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (2, 8))))(gradient(1, 2)), \"Husk faktoren foran y i andre potens.\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(hasattr(x, \"__float__\") and not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (-4, 0))))(gradient(-2, 0)), \"På x-aksen er den andre komponenten null. Sjekk den første ved x = −2.\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(hasattr(x, \"__float__\") and not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0, -4))))(gradient(0, -1)), \"På y-aksen er den første komponenten null. Sjekk den andre ved y = −1.\"\nassert (lambda resultat: hasattr(resultat, \"__len__\") and len(resultat) == 2 and all(hasattr(x, \"__float__\") and not isinstance(x, bool) and abs(x-y) \u003c 1e-8 for x, y in zip(resultat, (0.5, 0.5))))(gradient(0.25, 0.125)), \"gradient(0.25, 0.125) skal gi (0.5, 0.5).\""});
 </script>
 </section>
 <section id="stigning-i-en-retning" class="level4">
 <h4 class="anchored" data-anchor-id="stigning-i-en-retning">3. Stigning i en retning</h4>
 <p>I et punkt kjenner du gradienten <code>(gx, gy)</code>. Retningen du skal gå i, er gitt ved vektoren <code>(nx, ny)</code> med lengde 1. Fullfør <code>stigning(gx, gy, nx, ny)</code>. Returner stigningen i denne retningen, altså skalarproduktet av de to vektorene.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="felles-2-stigning" data-ctm-runtime-id="ctm-block-7" data-ctm-source="3325b3ad9007c07b" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="felles-2-stigning" data-ctm-runtime-id="ctm-block-7" data-ctm-source="196303bdd02a6438" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Stigning i en retning","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":3,"label":"felles-2-stigning","learnerLevel":"","save":true,"showTestHints":true,"source":"3325b3ad9007c07b","starter":"def stigning(gx, gy, nx, ny):\n    pass","storeId":"felles-2-stigning","task":"Bruk vanlig Python uten SymPy. I et punkt kjenner du gradienten (gx, gy). Retningen du skal gå i, er gitt ved vektoren (nx, ny) med lengde 1. Fullfør stigning(gx, gy, nx, ny). Returner stigningen i denne retningen, altså skalarproduktet av de to vektorene.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(stigning(2, 5, 1, 0)), \"Gang sammen komponenter langs samme akse.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-5)) \u003c 1e-8)(stigning(2, 5, 0, -1)), \"Sjekk verdien av stigning(2, 5, 0, -1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(stigning(3, 4, 0.6, 0.8)), \"Sjekk verdien av stigning(3, 4, 0.6, 0.8).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(stigning(-2, 1, -1, 0)), \"Sjekk verdien av stigning(-2, 1, -1, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(stigning(.5,0,1,0)), \"stigning(.5,0,1,0) skal gi 0.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Stigning i en retning","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":3,"label":"felles-2-stigning","learnerLevel":"","save":true,"showTestHints":true,"source":"196303bdd02a6438","starter":"def stigning(gx, gy, nx, ny):\n    pass","storeId":"felles-2-stigning","task":"Bruk vanlig Python uten SymPy. I et punkt kjenner du gradienten (gx, gy). Retningen du skal gå i, er gitt ved vektoren (nx, ny) med lengde 1. Fullfør stigning(gx, gy, nx, ny). Returner stigningen i denne retningen, altså skalarproduktet av de to vektorene.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(stigning(2, 5, 1, 0)), \"Gang sammen komponenter langs samme akse.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-5)) \u003c 1e-8)(stigning(2, 5, 0, -1)), \"Sjekk verdien av stigning(2, 5, 0, -1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(stigning(3, 4, 0.6, 0.8)), \"Sjekk verdien av stigning(3, 4, 0.6, 0.8).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(stigning(-2, 1, -1, 0)), \"Sjekk verdien av stigning(-2, 1, -1, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(stigning(.5,0,1,0)), \"stigning(.5,0,1,0) skal gi 0.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(stigning(2, 1, 0.6, 0.8)), \"stigning(2, 1, 0.6, 0.8) skal gi 2.\""});
 </script>
 <p><strong>Oppgave 4–5 · Endre startkoden</strong></p>
 </section>
 <section id="den-deriverte-langs-en-ny-kurve" class="level4">
 <h4 class="anchored" data-anchor-id="den-deriverte-langs-en-ny-kurve">4. Den deriverte langs en ny kurve</h4>
-<p>Vi følger en kurve på flaten <span class="math inline">\(z=xy\)</span>. Startkoden bruker <span class="math inline">\(x=t\)</span> og <span class="math inline">\(y=t\)</span>. Endre <code>langs(t)</code> til å bruke <span class="math inline">\(x=t\)</span> og <span class="math inline">\(y=t^2\)</span>. Husk å endre både <span class="math inline">\(y\)</span> og den deriverte av <span class="math inline">\(y\)</span> med hensyn på <span class="math inline">\(t\)</span>. Returner den deriverte av <span class="math inline">\(z\)</span> med hensyn på <span class="math inline">\(t\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="felles-2-langs" data-ctm-runtime-id="ctm-block-8" data-ctm-source="577303909824c475" data-ctm-save="true">
+<p>Vi følger en kurve på flaten <span class="math inline">\(z=xy\)</span>. Startkoden bruker <span class="math inline">\(x=t\)</span> og <span class="math inline">\(y=t\)</span>. Endre <code>langs(t)</code> til å bruke <span class="math inline">\(x=t\)</span> og <span class="math inline">\(y=t^2\)</span>. Husk å endre både <span class="math inline">\(y\)</span> og den deriverte av <span class="math inline">\(y\)</span> med hensyn på <span class="math inline">\(t\)</span>. Returner den deriverte av <span class="math inline">\(z\)</span> med hensyn på <span class="math inline">\(t\)</span>. I koden er <code>dx</code> og <code>dy</code> de deriverte av <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> med hensyn på <span class="math inline">\(t\)</span>. Du kan også sette inn uttrykkene for <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> først og så derivere med hensyn på <span class="math inline">\(t\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="felles-2-langs" data-ctm-runtime-id="ctm-block-8" data-ctm-source="5513a2e5657606eb" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Den deriverte langs en ny kurve","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":4,"label":"felles-2-langs","learnerLevel":"","save":true,"showTestHints":true,"source":"577303909824c475","starter":"def langs(t):\n    x, y = t, t\n    dx, dy = 1, 1\n    return y*dx + x*dy","storeId":"felles-2-langs","task":"Bruk vanlig Python uten SymPy. Vi følger en kurve på flaten z=xy. Startkoden bruker x=t og y=t. Endre langs(t) til å bruke x=t og y=t^2. Husk å endre både y og den deriverte av y med hensyn på t. Returner den deriverte av z med hensyn på t.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(langs(1)), \"Når y endres, må du endre både y og dy.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (12)) \u003c 1e-8)(langs(-2)), \"Sjekk verdien av langs(-2).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(langs(0)), \"Sjekk verdien av langs(0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.75)) \u003c 1e-8)(langs(0.5)), \"Sjekk verdien av langs(0.5).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Den deriverte langs en ny kurve","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":4,"label":"felles-2-langs","learnerLevel":"","save":true,"showTestHints":true,"source":"5513a2e5657606eb","starter":"def langs(t):\n    x = t\n    y = t\n    dx = 1\n    dy = 1\n    return y*dx + x*dy","storeId":"felles-2-langs","task":"Bruk vanlig Python uten SymPy. Vi følger en kurve på flaten z=xy. Startkoden bruker x=t og y=t. Endre langs(t) til å bruke x=t og y=t^2. Husk å endre både y og den deriverte av y med hensyn på t. Returner den deriverte av z med hensyn på t. I koden er dx og dy de deriverte av x og y med hensyn på t. Du kan også sette inn uttrykkene for x og y først og så derivere med hensyn på t.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(langs(1)), \"Når y endres, må du endre både y og dy.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (12)) \u003c 1e-8)(langs(-2)), \"Sjekk verdien av langs(-2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(langs(0)), \"Sjekk verdien av langs(0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.75)) \u003c 1e-8)(langs(0.5)), \"Sjekk verdien av langs(0.5).\""});
 </script>
 </section>
 <section id="deriver-én-gang-til" class="level4">
 <h4 class="anchored" data-anchor-id="deriver-én-gang-til">5. Deriver én gang til</h4>
-<p>For <span class="math inline">\(f(x,y)=x^3+xy\)</span> gir startkoden den førstederiverte med hensyn på <span class="math inline">\(x\)</span>. Endre <code>derivert(x, y)</code> slik at den returnerer den andrederiverte med hensyn på <span class="math inline">\(x\)</span> i punktet <span class="math inline">\((x,y)\)</span>. Hold <span class="math inline">\(y\)</span> fast begge gangene du deriverer.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="felles-2-derivert" data-ctm-runtime-id="ctm-block-9" data-ctm-source="547030ffb674a19c" data-ctm-save="true">
+<p>For <span class="math inline">\(f(x,y)=x^3+xy\)</span> gir startkoden den førstederiverte med hensyn på <span class="math inline">\(x\)</span>. Endre <code>derivert(x, y)</code> slik at den returnerer den andrederiverte med hensyn på <span class="math inline">\(x\)</span> i punktet <span class="math inline">\((x,y)\)</span>. Hold <span class="math inline">\(y\)</span> fast begge gangene du deriverer. Behold begge argumentene selv om ett av dem faller bort når du deriverer.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="felles-2-derivert" data-ctm-runtime-id="ctm-block-9" data-ctm-source="e0905ebe3d75fc14" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Deriver én gang til","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":5,"label":"felles-2-derivert","learnerLevel":"","save":true,"showTestHints":true,"source":"547030ffb674a19c","starter":"def derivert(x, y):\n    return 3*x**2 + y","storeId":"felles-2-derivert","task":"Bruk vanlig Python uten SymPy. For f(x,y)=x^3+xy gir startkoden den førstederiverte med hensyn på x. Endre derivert(x, y) slik at den returnerer den andrederiverte med hensyn på x i punktet (x,y). Hold y fast begge gangene du deriverer.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (6)) \u003c 1e-8)(derivert(1, 3)), \"Deriver uttrykket i startkoden én gang til med hensyn på x.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(derivert(0, 2)), \"Sjekk verdien av derivert(0, 2).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-12)) \u003c 1e-8)(derivert(-2, 4)), \"Sjekk verdien av derivert(-2, 4).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(derivert(0.5, 0)), \"Sjekk verdien av derivert(0.5, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1.5)) \u003c 1e-8)(derivert(.25,0)), \"derivert(.25,0) skal gi 1.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Deriver én gang til","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":5,"label":"felles-2-derivert","learnerLevel":"","save":true,"showTestHints":true,"source":"e0905ebe3d75fc14","starter":"def derivert(x, y):\n    return 3*x**2 + y","storeId":"felles-2-derivert","task":"Bruk vanlig Python uten SymPy. For f(x,y)=x^3+xy gir startkoden den førstederiverte med hensyn på x. Endre derivert(x, y) slik at den returnerer den andrederiverte med hensyn på x i punktet (x,y). Hold y fast begge gangene du deriverer. Behold begge argumentene selv om ett av dem faller bort når du deriverer.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (6)) \u003c 1e-8)(derivert(1, 3)), \"Deriver uttrykket i startkoden én gang til med hensyn på x.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(derivert(0, 2)), \"Sjekk verdien av derivert(0, 2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-12)) \u003c 1e-8)(derivert(-2, 4)), \"Sjekk verdien av derivert(-2, 4).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(derivert(0.5, 0)), \"Sjekk verdien av derivert(0.5, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1.5)) \u003c 1e-8)(derivert(.25,0)), \"derivert(.25,0) skal gi 1.5.\""});
 </script>
 </section>
 </section>
@@ -1085,7 +1081,7 @@ f(x,y) =
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-fx","order":5,"runtimeId":"ctm-block-5","save":true,"source":"1bf5fb2ad80bba76"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-gradient","order":6,"runtimeId":"ctm-block-6","save":true,"source":"36ddb72d88480714"},{"component":"pyodide-interaktiv","id":"m2-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"03318000af8438a4"},{"component":"pyodide-interaktiv","id":"extra:m2-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"0b94368986cd5a98"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-stigning","order":7,"runtimeId":"ctm-block-7","save":true,"source":"3325b3ad9007c07b"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-langs","order":8,"runtimeId":"ctm-block-8","save":true,"source":"577303909824c475"},{"component":"pyodide-interaktiv","id":"m2-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"7fa3b2bdc9b7626a"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-derivert","order":9,"runtimeId":"ctm-block-9","save":true,"source":"547030ffb674a19c"},{"component":"pyodide-interaktiv","id":"extra:m2-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"7158802cf45d5691"},{"component":"pyodide-interaktiv","id":"m2-3-1","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"4bc8deefb2529331"},{"component":"pyodide-interaktiv","id":"extra:m2-3-1","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"1b41feb3d6c6ccb7"},{"component":"pyodide-interaktiv","id":"m2-3-2","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"4df04f9fae947b30"},{"component":"pyodide-interaktiv","id":"extra:m2-3-2","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"e208f62cd8e8f655"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-fx","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"5842c7db28dccdff"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-gradient","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"85105df77054e057"},{"component":"pyodide-interaktiv","id":"m2-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"92bb943f4f36bd74"},{"component":"pyodide-interaktiv","id":"extra:m2-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"514b64edc1e0aefa"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-stigning","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"196303bdd02a6438"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-langs","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"5513a2e5657606eb"},{"component":"pyodide-interaktiv","id":"m2-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"a99ede5ff3e08fa5"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-2-derivert","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"e0905ebe3d75fc14"},{"component":"pyodide-interaktiv","id":"extra:m2-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"00b2bca95ce3f01a"},{"component":"pyodide-interaktiv","id":"m2-3-1","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"2d054398ebb5a653"},{"component":"pyodide-interaktiv","id":"extra:m2-3-1","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"671d6b9313bb621d"},{"component":"pyodide-interaktiv","id":"m2-3-2","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"e9729e58e3b70b07"},{"component":"pyodide-interaktiv","id":"extra:m2-3-2","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"e8f59dd49c9cbaa9"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1113,6 +1109,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (nav.childElementCount) pane.append(nav);
   });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
 });
 </script>
 <script>

@@ -78,6 +78,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -165,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\n\n# Sammenlign hele intervallet med et utsnitt rundt x = 1.\nx = np.linspace(0.2,3,100)\n\ny = np.linspace(0.8,1.2,100)\n\nf = np.log(x)\ng = np.log(y)\n\n# plottene til venstre, 0.2<x<3\nvenstre.plot(x,f)\nvenstre.plot(x,x-1)\n\n# plottene til høyre, 0.8<x<1.2\nhoyre.plot(y,g)\nhoyre.plot(y,y-1)\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ee8c824429c42e97","ctm-store-id":"m4-1-1","ctm-store-save":true,"ctm-store-source":"e3074a9d89720e24","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2 – en tangent til logaritmefunksjonen\nFinn en lineær tilnærming til \\(\\log(x)\\).\nDet er ikke så smart å ta \\(x_0=0\\) siden \\(\\log(0)\\) er ikke definert. La oss heller prøve med \\(x_0=1\\).\nVi har \\(f'(x) = \\frac{1}{x}\\).\nDen linære tilnærmingen av \\(\\log(x)\\) rundt \\(x_0 = 1\\) blir altså\n\\[\n\\log(x) \\approx x-1\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\n\n# Sammenlign hele intervallet med et utsnitt rundt x = 1.\nx = np.linspace(0.2,3,100)\ny = np.linspace(0.7,1.3,100)\n\nf = np.log(x)\ng = np.log(y)\n\nf2 = (x-1) - 0.5*(x-1)**2\ng2 = (y-1) - 0.5*(y-1)**2\n\n# til venstre, 0.2<x<3\nvenstre.plot(x,f)\nvenstre.plot(x,f2)\n\n# til høyre, 0.7<x<1.3\nhoyre.plot(y,g)\nhoyre.plot(y,g2)\n\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"021fcf5a4b5c87a2","ctm-store-id":"m4-1-2","ctm-store-save":true,"ctm-store-source":"1a8b5851e0d37b9b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 3 – en andregradstilnærming til logaritmen\nLa oss fortsette med \\(\\log(x)\\). Vi har \\(f''(x) = -x^{-2}\\), slik at \\(f''(1)=-1\\). Vi får altså:\n\\[\n\\log(x) \\approx (x-1) - \\frac{1}{2}(x-1)^2\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# 100 punkter mellom 1 og 3\nx = np.linspace(1,3,100)\n\n# funksjonen f(x) defineres; kan nå kalles som f(x)\ndef f(x):\n    return x + (x-1)*(x-2)*(x-3)\n\n# plotter y=x i mørk blå, som er sekanten mellom f(1) og f(3)\nplt.plot(x,x)\n# plotter y=f(x) i oransje, selveste funksjonen\nplt.plot(x,f(x))\n\n# plotter 2 tangentlinjer med samme stigningstall som sekanten, begge i cyan\n\n# plotter tangentlinjen gjennom 2-1/sqrt(3)\nplt.plot(x,x+f(2-1/np.sqrt(3)) - (2-1/np.sqrt(3)),color='c' )\n# plotter tangentlinjen gjennom 2+1/sqrt(3)\nplt.plot(x,x+f(2+1/np.sqrt(3)) - (2+1/np.sqrt(3)),color='c' )\n\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"96706cc765367ce6","ctm-store-id":"m4-2-1","ctm-store-save":true,"ctm-store-source":"625b1722948b37d0","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 – middelverdisetningen i praksis\nMen hva sier egentlig teoremet?\nVi ser på funksjonen\n\\[\nf(x) = x + (x-1)(x-2)(x-3), \\quad 1\\leq x\\leq 3\n\\]\nMiddelverdisetningen sier at det finnes et punkt \\(a\\) mellom 1 og 3, slik at\n\\[\nf(3) = f(1) + f'(a)(3-1),\n\\]\nDet kan vi skrive om til\n\\[\n\\frac{f(3)-f(1)}{3-1} = f'(a),\n\\]\nhvor venstresiden er gjennomsnittlig veksthastighet fra 1 til 3. Setningen sier altså at det finnes minst en verdi \\(a\\) hvor veksthastigheten \\(f'(a)\\) er nøyaktig lik gjennomsnittsveksthastigheten over hele intervallet.\nVi beregner\n\\[\nf'(x) = 1 + (x-1)(x-2) + (x-1)(x-3) + (x-2)(x-3) = 1 + (x^2 - 3x + 2) + (x^2 - 4x + 3) + (x^2 - 5x + 6) = 3x^2 -12x + 12\n\\]\nNå er \\(f(1)=1, f(3)=3\\), slik at\n\\[\n\\frac{f(3)-f(1)}{3-1} = 1.\n\\]\nVi kan løse \\(f'(a)=1\\), og finner to løsninger\n\\[\na = \\frac{12 \\pm \\sqrt{(-12)^2 - 4\\cdot 3\\cdot 11}}{2\\cdot 3} = 2 \\pm \\frac{\\sqrt{12}}{6} = 2 \\pm \\frac{\\sqrt{3}}{3}\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfig, (venstre, hoyre) = plt.subplots(\n    1, 2, figsize=(10, 5), subplot_kw={\"projection\": \"3d\"}\n)\n\n# Lag ett rutenett rundt hvert av punktene.\nX, Y = np.meshgrid(np.linspace(-1, 1, 256), np.linspace(-1, 1, 256))\n\n# Begrens utsnittet slik at x**2 + y**2 ikke overstiger 9.\nXX, YY = np.meshgrid(np.linspace(1.8, 2.1, 256), np.linspace(1.8, 2.1, 256))\n\n# f(x,y) på rutenettet til venstre\nZ1 = np.sqrt(9- X**2 - Y**2)\n\n# lineærisering på rutenettet til venstre\n# 0*Y gir planet samme form som rutenettet.\nZ2 = 3 + 0*Y\n\n# f(x,y) på rutenettet til høyre\nZZ1 = np.sqrt(9- XX**2 - YY**2)\n\n# lineærisering på rutenettet til høyre\nZZ2 = 9 - 2*XX - 2*YY\n\n# Blå overflate og oransje tangentplan ved hvert punkt.\nvenstre.set_title(\"Rundt (0, 0)\")\nvenstre.plot_surface(X, Y, Z1, color=\"tab:blue\")\nvenstre.plot_surface(X, Y, Z2, color=\"tab:orange\", alpha=0.65)\nhoyre.set_title(\"Rundt (2, 2)\")\nhoyre.plot_surface(XX, YY, ZZ1, color=\"tab:blue\")\nhoyre.plot_surface(XX, YY, ZZ2, color=\"tab:orange\", alpha=0.65)\n\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"89ff33dd9a6a5a0a","ctm-store-id":"m4-3-1","ctm-store-save":true,"ctm-store-source":"7397338c719eccbe","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 – tangentplanet til en halvkule\nLa\n\\[\nf(x,y) = \\sqrt{9-x^2-y^2} = (9-x^2-y^2)^{\\frac{1}{2}} \n\\]\nFinn\nlinearisering rundt \\((0,0)\\)\nlinearisering rundt \\((2,2)\\)\nI vårt eksempel er \\[\n\\frac{\\partial f}{\\partial x} = -x (9-x^2-y^2)^{-\\frac{1}{2}}, \\quad\n\\frac{\\partial f}{\\partial y} = -y (9-x^2-y^2)^{-\\frac{1}{2}}\n\\]\nVi finner en lineær tilnærming rundt \\(x=0,y=0\\). Der er \\(\\frac{Df}{D\\vec{x}} = \\vec{0}\\), slik at tilnærmingen blir konstant:\n\\[\nf(x,y) \\approx f(0,0) = 3\n\\]\nTar vi tilnærmingen rundt \\(x=y=2\\) istedet, får vi \\(\\frac{Df}{D\\vec{x}} = (-2, -2)\\), og\n\\[\nf(x,y) \\approx f(2,2) + (-2, -2)\\begin{pmatrix}\nx-2 \\\\\ny-2\n\\end{pmatrix}\n= 1 + -2(x-2) + -2(y-2) = 9 - 2x - 2y\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"})\n\n# Kjør først forrige vindu for å lage X, Y og Z1.\n\n# den andreordens taylor tilnærming rundt origo\nZ3 = 3 - (1/3)*(X**2 + Y**2)\n\n# Tegn overflaten fra forrige eksempel i blått.\nax.plot_surface(X, Y, Z1)\n# plotter den andre ordens taylor tilnærming rundt origo i oransje\nax.plot_surface(X, Y, Z3)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d153bafb3ac3f128","ctm-store-id":"m4-3-2","ctm-store-save":true,"ctm-store-source":"e871299d04c9aa8f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2 – en andregradstilnærming til en halvkule\nVi fortsetter med samme funksjon \\(f(x,y) = \\sqrt{9-x^2-y^2}\\) som i eksempel 1.\nVi har \\[\n\\begin{align}\n\\frac{\\partial^2 f}{\\partial x^2} &= -(9-x^2-y^2)^{-\\frac{1}{2}} - x^2 (9-x^2-y^2)^{-\\frac{3}{2}} \\\\\n\\frac{\\partial^2 f}{\\partial x\\partial y} &= -xy (9-x^2-y^2)^{-\\frac{3}{2}} \\\\\n\\frac{\\partial^2 f}{\\partial y^2} &= -(9-x^2-y^2)^{-\\frac{1}{2}} - y^2 (9-x^2-y^2)^{-\\frac{3}{2}}\n\\end{align}\n\\]\nDa er \\[\n\\frac{Df}{D\\vec{x}}(0,0) = \\begin{pmatrix}\n-9^{\\frac{-1}{2}} & 0 \\\\\n0  & -9^{\\frac{-1}{2}}\n\\end{pmatrix}\n=\n\\begin{pmatrix}\n-\\frac{1}{3} & 0 \\\\\n0 & -\\frac{1}{3}\n\\end{pmatrix}\n\\]\nAndreordens tilnærmingen rundt \\(x=0, y=0\\) blir da\n\\[\nf(x,y) \\approx f(0,0) + (x,y)\\begin{pmatrix}\n-\\frac{1}{3} & 0 \\\\\n0 & -\\frac{1}{3}\n\\end{pmatrix}\n\\begin{pmatrix}\nx \\\\\ny\n\\end{pmatrix}\n= 3 - \\frac{1}{3}x^2 - \\frac{1}{3}y^2\n\\]"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\nx = np.linspace(0.2, 3, 281)\nutsnitt = np.linspace(0.7, 1.3, 121)\n\nfor ax, t in [(venstre, x), (hoyre, utsnitt)]:\n    ax.plot(t, np.log(t), label=\"ln(x)\")\n    ax.plot(t, t - 1, \"--\", label=\"Tangent\")\n    ax.plot(1, 0, \"ko\", markersize=4)\n    ax.set_xlabel(\"x\")\n    ax.legend()\n\nfig.tight_layout()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0968b430968a39a2","ctm-store-id":"m4-1-1","ctm-store-save":true,"ctm-store-source":"d9a9a34c251f0696","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2 – en tangent til logaritmefunksjonen\nVi bruker den naturlige logaritmen \\(f(x)=\\ln(x)\\), definert for \\(x>0\\). I Python skriver vi np.log(x). Siden \\(\\ln(0)\\) er udefinert, velger vi heller \\(x_0=1\\). Da er\n\\[\nf(1)=0,\\qquad f'(x)=\\frac{1}{x},\\qquad f'(1)=1.\n\\]\nDen lineære tilnærmingen blir dermed\n\\[\n\\ln(x)\\approx P_1(x)=0+1\\cdot(x-1)=x-1.\n\\]\nSe på avstanden mellom grafen og tangenten. Hva skjer når vi zoomer inn rundt \\(x=1\\)?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nfig, (venstre, hoyre) = plt.subplots(1, 2, figsize=(9, 4))\nx = np.linspace(0.2, 3, 281)\nutsnitt = np.linspace(0.7, 1.3, 121)\n\nfor ax, t in [(venstre, x), (hoyre, utsnitt)]:\n    p1 = t - 1\n    p2 = p1 - p1**2 / 2\n    ax.plot(t, np.log(t), label=\"ln(x)\")\n    ax.plot(t, p1, \"--\", label=\"Første orden\")\n    ax.plot(t, p2, \":\", linewidth=2, label=\"Andre orden\")\n    ax.plot(1, 0, \"ko\", markersize=4)\n    ax.set_xlabel(\"x\")\n    ax.legend()\n\nfig.tight_layout()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"946e4549ca762e26","ctm-store-id":"m4-1-2","ctm-store-save":true,"ctm-store-source":"feff839e11d0ca58","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 3 – en andregradstilnærming til logaritmen\nFor \\(f(x)=\\ln(x)\\) er \\(f''(x)=-x^{-2}\\), slik at \\(f''(1)=-1\\). Vi får\n\\[\n\\ln(x)\\approx P_2(x)=(x-1)-\\frac{1}{2}(x-1)^2.\n\\]\nVi bruker de samme intervallene som i eksempel 2. Sammenlign de to tilnærmingene nær \\(x=1\\) og ved \\(x=3\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef f(x):\n    return x + (x - 1)*(x - 2)*(x - 3)\n\nx = np.linspace(1, 3, 201)\na1 = 2 - 1/np.sqrt(3)\na2 = 2 + 1/np.sqrt(3)\n\nfig, ax = plt.subplots()\nax.plot(x, x, \"--\", label=\"Sekant\")\nax.plot(x, f(x), label=\"f(x)\")\nax.plot(x, f(a1) + (x - a1), color=\"tab:green\", label=\"Tangenter\")\nax.plot(x, f(a2) + (x - a2), color=\"tab:green\")\nax.plot([a1, a2], [f(a1), f(a2)], \"ko\", markersize=5, label=\"Tangeringspunkter\")\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f2e38dfacf78cff2","ctm-store-id":"m4-2-1","ctm-store-save":true,"ctm-store-source":"35db11de300939e1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 – middelverdisetningen i praksis\nVi ser på funksjonen\n\\[\nf(x)=x+(x-1)(x-2)(x-3),\\qquad 1\\le x\\le 3.\n\\]\nVi har \\(f(1)=1\\) og \\(f(3)=3\\). Stigningstallet til sekanten gjennom \\((1,1)\\) og \\((3,3)\\) er derfor\n\\[\n\\frac{f(3)-f(1)}{3-1}=1.\n\\]\nMiddelverdisetningen sier at det finnes minst ett tall \\(a\\) mellom 1 og 3 der tangenten er parallell med sekanten. La oss finne alle slike \\(a\\). Produktregelen gir\n\\[\n\\begin{aligned}\nf'(x)&=1+(x-1)(x-2)+(x-1)(x-3)+(x-2)(x-3)\\\\\n&=3x^2-12x+12=3(x-2)^2.\n\\end{aligned}\n\\]\nLigningen \\(f'(a)=1\\) gir \\(3(a-2)^2=1\\). Begge løsningene\n\\[\na=2\\pm\\frac{1}{\\sqrt{3}}\n\\]\nligger i intervallet \\((1,3)\\). Hver tangent har ligningen \\(y=f(a)+(x-a)\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-2-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-2-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Begge rutenettene inneholder utviklingspunktet.\nt = np.linspace(-1, 1, 61)\nX, Y = np.meshgrid(t, t)\nZ1 = np.sqrt(9 - X**2 - Y**2)\nZ2 = 3 + 0*Y  # Samme form som rutenettet\n\nu = np.linspace(1.8, 2.1, 61)\nXX, YY = np.meshgrid(u, u)\nZZ1 = np.sqrt(9 - XX**2 - YY**2)\nZZ2 = 9 - 2*XX - 2*YY\n\nfig, (venstre, hoyre) = plt.subplots(\n    1, 2, figsize=(10, 5), subplot_kw={\"projection\": \"3d\"}\n)\nvenstre.set_title(\"Rundt (0, 0)\")\nvenstre.plot_surface(X, Y, Z1, color=\"tab:blue\", alpha=0.8)\nvenstre.plot_wireframe(X, Y, Z2, color=\"tab:orange\", rstride=5, cstride=5)\nvenstre.plot([0], [0], [3], \"ko\", zorder=5)\n\nhoyre.set_title(\"Rundt (2, 2)\")\nhoyre.plot_surface(XX, YY, ZZ1, color=\"tab:blue\", alpha=0.8)\nhoyre.plot_wireframe(XX, YY, ZZ2, color=\"tab:orange\", rstride=5, cstride=5)\nhoyre.plot([2], [2], [1], \"ko\", zorder=5)\n\nfor ax in (venstre, hoyre):\n    ax.set_xlabel(\"x\")\n    ax.set_ylabel(\"y\")\n    ax.set_zlabel(\"z\")\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"40fabd759df5b6b5","ctm-store-id":"m4-3-1","ctm-store-save":true,"ctm-store-source":"241441a0c25dc2e2","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 1 – tangentplanet til en halvkule\nGrafen til\n\\[\nf(x,y)=\\sqrt{9-x^2-y^2},\\qquad x^2+y^2\\le9,\n\\]\ner den øvre halvdelen av en kuleflate med radius 3. Vi skal finne tangentplanene ved \\((0,0)\\) og \\((2,2)\\). Begge punktene ligger innenfor sirkelen \\(x^2+y^2=9\\). For \\(x^2+y^2<9\\) finner vi\n\\[\nf_x(x,y)=\\frac{-x}{\\sqrt{9-x^2-y^2}},\\qquad\nf_y(x,y)=\\frac{-y}{\\sqrt{9-x^2-y^2}}.\n\\]\nRundt \\((0,0)\\) er \\(f(0,0)=3\\) og \\(Df(0,0)=(0,0)\\). Tangentplanet er vannrett,\n\\[\nP_1(x,y)=3+0\\cdot x+0\\cdot y=3.\n\\]\nRundt \\((2,2)\\) er \\(f(2,2)=1\\) og \\(Df(2,2)=(-2,-2)\\). Da får vi\n\\[\n\\begin{aligned}\nP_1(x,y)&=1+(-2,-2)\\begin{pmatrix}x-2\\\\y-2\\end{pmatrix}\\\\\n&=1-2(x-2)-2(y-2)=9-2x-2y.\n\\end{aligned}\n\\]\nDen blå flaten viser halvkulen og det oransje nettet viser tangentplanet. Den svarte prikken markerer tangeringspunktet. Legg merke til at vi bruker et mindre utsnitt rundt \\((2,2)\\) for å holde oss innenfor sirkelen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\n\n# X, Y og Z1 kommer fra forrige kodevindu.\nZ3 = 3 - (X**2 + Y**2) / 6\nfeil = abs(Z1 - Z3)\n\nfig, (venstre, hoyre) = plt.subplots(\n    1, 2, figsize=(10, 5), subplot_kw={\"projection\": \"3d\"}\n)\nvenstre.set_title(\"Halvkule og Taylorpolynom av andre orden\")\nvenstre.plot_surface(X, Y, Z1, color=\"tab:blue\", alpha=0.8)\nvenstre.plot_wireframe(X, Y, Z3, color=\"tab:orange\", rstride=5, cstride=5)\nvenstre.plot([0], [0], [3], \"ko\", zorder=5)\nvenstre.set_zlabel(\"z\")\n\nhoyre.set_title(\"Absolutt feil\")\nhoyre.plot_surface(X, Y, feil, cmap=\"viridis\")\nhoyre.plot([0], [0], [0], \"ko\", zorder=5)\n\nfor ax in (venstre, hoyre):\n    ax.set_xlabel(\"x\")\n    ax.set_ylabel(\"y\")\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b4f281203ac7b06d","ctm-store-id":"m4-3-2","ctm-store-save":true,"ctm-store-source":"11a8f919c01f7e67","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel 2 – en andregradstilnærming til en halvkule\nVi fortsetter med \\(f(x,y)=\\sqrt{9-x^2-y^2}\\) og setter \\(q=9-x^2-y^2\\). Når \\(q>0\\), kan vi derivere uttrykkene fra eksempel 1 én gang til,\n\\[\n\\begin{aligned}\nf_{xx}&=-q^{-1/2}-x^2q^{-3/2},\\\\\nf_{xy}=f_{yx}&=-xyq^{-3/2},\\\\\nf_{yy}&=-q^{-1/2}-y^2q^{-3/2}.\n\\end{aligned}\n\\]\nI origo er \\(q=9\\). Hessematrisen blir derfor\n\\[\nH_f(0,0)=\n\\begin{pmatrix}\n-1/3&0\\\\\n0&-1/3\n\\end{pmatrix}.\n\\]\nSiden \\(Df(0,0)=(0,0)\\), forsvinner førsteordensleddet. Vi får\n\\[\n\\begin{aligned}\nP_2(x,y)&=3+\\frac12(x,y)\n\\begin{pmatrix}-1/3&0\\\\0&-1/3\\end{pmatrix}\n\\begin{pmatrix}x\\\\y\\end{pmatrix}\\\\\n&=3-\\frac{x^2+y^2}{6}.\n\\end{aligned}\n\\]\nVed \\((1,1)\\) er \\(f(1,1)=\\sqrt7\\approx2{,}646\\). Tangentplanet gir høyden \\(3\\), mens \\(P_2(1,1)=8/3\\approx2{,}667\\).\nKjør først kodevinduet i eksempel 1. Til venstre sammenligner vi halvkulen med det oransje nettet som viser \\(P_2\\). Flatene ligger så nær hverandre at vi viser den absolutte feilen \\(|R_3|=|f-P_2|\\) for seg til høyre."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m4-3-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m4-3-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -430,146 +431,134 @@ window.Quarto = {
 </div>
 <section id="tilnærming-med-polynomer" class="level3">
 <h3 class="anchored" data-anchor-id="tilnærming-med-polynomer">Tilnærming med polynomer</h3>
-<p>Det finnes et uendelig mangfold av funksjoner der ute! For å gjøre det litt mer håndterlig, er det ofte nyttig å bruke bedre kjente funksjoner som en tilnærming.</p>
-<p>Den aller viktigste slik tilnærminger bruker Taylors teorem, som handler om approksimasjon med polynomer.</p>
-<ol type="1">
-<li>Funksjoner av en variabel</li>
-<li>Funksjoner av en variabel II: restledd</li>
-<li>Funksjoner av flere variabler <span class="math inline">\(\mathbb{R}^n\rightarrow\mathbb{R}\)</span></li>
-</ol>
+<p>Hvordan regner vi ut <span class="math inline">\(\sqrt{1{,}1}\)</span> for hånd? Vi kjenner <span class="math inline">\(\sqrt{1}=1\)</span>. Hvis vi også vet hvor fort kvadratroten vokser nær <span class="math inline">\(1\)</span>, kan vi anslå hvor mye verdien endrer seg når vi går fra <span class="math inline">\(1\)</span> til <span class="math inline">\(1{,}1\)</span>.</p>
+<p>Med Taylors teorem kan vi tilnærme en funksjon <span class="math inline">\(f\)</span> nær et valgt punkt <span class="math inline">\(x_0\)</span> med et polynom <span class="math inline">\(P_k\)</span> av grad høyst <span class="math inline">\(k\)</span>. Vi kaller <span class="math inline">\(x_0\)</span> for <em>utviklingspunktet</em> og <span class="math inline">\(k\)</span> for <em>ordenen</em> til tilnærmingen.</p>
 <p><strong>Læringsmål</strong></p>
 <ul>
-<li>Forstår funksjonstilnærming av 1d funksjoner med Taylors teorem</li>
-<li>Forstår middelverdisetning og uttrykk for restledd</li>
-<li>Bruk restleddet til å estimere feilen ved Taylortilnærming</li>
-<li>Undersøk (med datamaskin) hva slags problemer kan oppstå med slike tilnærminger</li>
-<li>Utfør linearisering av skalare funksjoner av to variabler</li>
-<li>Utfør andre ordens Taylortilnærminger av funksjoner av to variabler, og koble mot kritisk punkter og den andre deriverte</li>
+<li>Finn Taylorpolynomer for funksjoner av én variabel.</li>
+<li>Undersøk i Python hvordan nøyaktigheten avhenger av avstanden til utviklingspunktet.</li>
+<li>Forklar middelverdisetningen og bruk restleddet til å anslå feilen.</li>
+<li>Finn tangentplanet og Taylorpolynomet av andre orden for en funksjon av to variabler.</li>
+<li>Bruk andregradsleddene til å forklare hvordan vi kan klassifisere kritiske punkter.</li>
 </ul>
-<p>Vi skal altså finne tilnærminger</p>
-<p><span class="math display">\[
-f(x) \approx P_k(x),
-\]</span></p>
-<p>hvor <span class="math inline">\(P_k(x)\)</span> er et polynom av orden <span class="math inline">\(k\)</span>, dvs. <span class="math inline">\(P_k(x) = a_k x^k + a_{k-1} x^{k-1} + \cdots\)</span>. Vi begynner med <span class="math inline">\(k=1\)</span>, som vi kaller for en lineær tilnærming, eller lineærisering. Etterpå tar vi <span class="math inline">\(k=2\)</span>, og så ser vi på helt vilkårlig <span class="math inline">\(k\)</span>.</p>
 </section>
 <section id="tema-4-1-1" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-1-1">Lineær tilnærming</h3>
-<p>Vi kan bruke tangentlinjen gjennom et punkt <span class="math inline">\(x_0\)</span> til å tilnærme <span class="math inline">\(f(x)\)</span>, hvor <span class="math inline">\(x\)</span> er i nærheten av <span class="math inline">\(x_0\)</span>.</p>
-<p>Husk at tangentlinjen gjennom <span class="math inline">\((x_0, f(x_0))\)</span> er gitt av <span class="math display">\[
-y = f(x_0) + f'(x_0)(x-x_0)
+<p>La <span class="math inline">\(f\)</span> være deriverbar i <span class="math inline">\(x_0\)</span>. Tangentlinjen gjennom <span class="math inline">\((x_0,f(x_0))\)</span> har stigningstall <span class="math inline">\(f'(x_0)\)</span>. Nær <span class="math inline">\(x_0\)</span> bruker vi derfor tilnærmingen</p>
+<p><span class="math display">\[
+f(x)\approx P_1(x)=f(x_0)+f'(x_0)(x-x_0).
 \]</span></p>
-<p>altså blir vår tilnærming <span class="math display">\[
-f(x) \approx f(x_0) + f'(x_0)(x-x_0).
-\]</span></p>
+<p>Dette kaller vi å <em>linearisere</em> <span class="math inline">\(f\)</span> rundt <span class="math inline">\(x_0\)</span>.</p>
 </section>
 <section id="eksempel-1-små-vinkler-i-geometrisk-optikk" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-små-vinkler-i-geometrisk-optikk">Eksempel 1 – små vinkler i geometrisk optikk</h3>
-<p>La <span class="math inline">\(f(x)=\sin(x)\)</span> og <span class="math inline">\(x_0 = 0\)</span>. Da får vi</p>
+<p>La <span class="math inline">\(f(x)=\sin(x)\)</span>, der vinkelen <span class="math inline">\(x\)</span> er målt i radianer. Vi velger <span class="math inline">\(x_0=0\)</span>. Da er <span class="math inline">\(f(0)=0\)</span> og <span class="math inline">\(f'(0)=\cos(0)=1\)</span>. For små vinkler får vi</p>
 <p><span class="math display">\[
-f(x_0) = f(0) = \sin(0) = 0
-\]</span> og siden <span class="math inline">\(f'(x) = \cos(x)\)</span> får vi <span class="math display">\[
-f'(x_0) = \cos(x_0) = 1
+\sin(x)\approx 0+1\cdot x=x.
 \]</span></p>
-<p>Vi har derfor <span class="math display">\[
-\sin(x) \approx 0 + 1\cdot x = x
-\]</span></p>
-<p>Vi har også <span class="math inline">\(\sin(x)\approx x\)</span> for små vinkler <span class="math inline">\(x\)</span>.</p>
-<p>Denne tilnærmingen er ekstremt viktig i optikk, blant annet. Snells lov (https://snl.no/Snells_lov) forklarer brytingen i en overflate ved</p>
+<p><strong>Anvendelse i optikk (ikke pensum)</strong></p>
+<p>Når lys går fra ett materiale til et annet, beskriver <a href="https://snl.no/Snells_lov">Snells lov</a> hvordan lyset brytes,</p>
 <p><span class="math display">\[
-n_1 \sin(\theta_1) = n_2 \sin(\theta_2),
+n_1\sin(\theta_1)=n_2\sin(\theta_2).
 \]</span></p>
-<p>hvor <span class="math inline">\(n_i\)</span> er brytningsindeksene til materialene, og <span class="math inline">\(\theta_i\)</span> vinklene mot normalen til inn- og utfallende lys. Det kan vises ut fra Snells lov (<em>prøv selv, det er god repitisjon i videregående trigonometri!</em>) at parallelle linjer møter i det samme punkt om <span class="math inline">\(\sin(\theta_i)=\theta_i\)</span>. Avstand til punktet heter fokallengde.</p>
-<p>Hvis tilnærmingen bryter ned, kommer ikke punktene sammen likevel. Vi får da <em>sfærisk aberrasjon</em> (https://no.wikipedia.org/wiki/Sfærisk_aberrasjon). Bildet under viser den ideelle mot den reelle.</p>
+<p>Her er <span class="math inline">\(n_1\)</span> og <span class="math inline">\(n_2\)</span> brytningsindeksene til materialene. Vi måler innfallsvinkelen <span class="math inline">\(\theta_1\)</span> og brytningsvinkelen <span class="math inline">\(\theta_2\)</span> fra normalen til flaten. For små vinkler i radianer får vi <span class="math inline">\(n_1\theta_1\approx n_2\theta_2\)</span>.</p>
+<p>Tenk deg at lysstråler treffer en samlelinse parallelt med den optiske aksen. Strålene nær aksen samles omtrent i ett punkt, <em>brennpunktet</em>. For en tynn linse kaller vi avstanden fra linsens optiske sentrum til brennpunktet for <em>brennvidden</em>.</p>
+<p>I en linse med sfærisk overflate kan strålene lenger fra aksen krysse den i andre punkter. Da får vi <a href="https://no.wikipedia.org/wiki/Sfærisk_aberrasjon">sfærisk aberrasjon</a>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Spherical_aberration_2.svg/500px-Spherical_aberration_2.svg.png" class="img-fluid figure-img"></p>
-<figcaption>Spherical aberration</figcaption>
+<p><img src="../_includes/module4/linse.svg" class="img-fluid figure-img" alt="Stråler nær den optiske aksen møtes lenger fra linsen enn stråler som treffer linsen nær kanten."></p>
+<figcaption>Lys gjennom en samlelinse med én plan og én sfærisk flate.</figcaption>
 </figure>
 </div>
 </section>
 <section id="eksempel-2-en-tangent-til-logaritmefunksjonen" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-en-tangent-til-logaritmefunksjonen">Eksempel 2 – en tangent til logaritmefunksjonen</h3>
-<p>Finn en lineær tilnærming til <span class="math inline">\(\log(x)\)</span>.</p>
-<p>Det er ikke så smart å ta <span class="math inline">\(x_0=0\)</span> siden <span class="math inline">\(\log(0)\)</span> er ikke definert. La oss heller prøve med <span class="math inline">\(x_0=1\)</span>.</p>
-<p>Vi har <span class="math inline">\(f'(x) = \frac{1}{x}\)</span>.</p>
-<p>Den linære tilnærmingen av <span class="math inline">\(\log(x)\)</span> rundt <span class="math inline">\(x_0 = 1\)</span> blir altså</p>
+<p>Vi bruker den naturlige logaritmen <span class="math inline">\(f(x)=\ln(x)\)</span>, definert for <span class="math inline">\(x&gt;0\)</span>. I Python skriver vi <code>np.log(x)</code>. Siden <span class="math inline">\(\ln(0)\)</span> er udefinert, velger vi heller <span class="math inline">\(x_0=1\)</span>. Da er</p>
 <p><span class="math display">\[
-\log(x) \approx x-1
+f(1)=0,\qquad f'(x)=\frac{1}{x},\qquad f'(1)=1.
 \]</span></p>
+<p>Den lineære tilnærmingen blir dermed</p>
+<p><span class="math display">\[
+\ln(x)\approx P_1(x)=0+1\cdot(x-1)=x-1.
+\]</span></p>
+<p>Se på avstanden mellom grafen og tangenten. Hva skjer når vi zoomer inn rundt <span class="math inline">\(x=1\)</span>?</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="tema-4-1-2" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-1-2">Tilnærming av andre orden</h3>
-<p>Vi får bedre nøyaktighet hvis vi heller bruker et parabel. Det kan vises at den beste tilnærming av <span class="math inline">\(f(x)\)</span> med et andreordens polynom blir</p>
+<p>Tangenten har samme verdi og stigningstall som funksjonen i <span class="math inline">\(x_0\)</span>. Hvis også <span class="math inline">\(f''(x_0)\)</span> finnes, kan vi velge et polynom som i tillegg har samme andrederiverte i <span class="math inline">\(x_0\)</span>. Vi får</p>
 <p><span class="math display">\[
-f(x) \approx  f(x_0) + f'(x_0) (x-x_0) + \frac{1}{2}f''(x_0) (x-x_0)^2
+P_2(x)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2}(x-x_0)^2.
 \]</span></p>
+<p>Hvor kommer faktoren <span class="math inline">\(1/2\)</span> fra? Deriverer vi <span class="math inline">\((x-x_0)^2\)</span> to ganger, får vi <span class="math inline">\(2\)</span>. Dermed er <span class="math inline">\(P_2''(x_0)=f''(x_0)\)</span>.</p>
 </section>
 <section id="eksempel-3-en-andregradstilnærming-til-logaritmen" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-en-andregradstilnærming-til-logaritmen">Eksempel 3 – en andregradstilnærming til logaritmen</h3>
-<p>La oss fortsette med <span class="math inline">\(\log(x)\)</span>. Vi har <span class="math inline">\(f''(x) = -x^{-2}\)</span>, slik at <span class="math inline">\(f''(1)=-1\)</span>. Vi får altså:</p>
+<p>For <span class="math inline">\(f(x)=\ln(x)\)</span> er <span class="math inline">\(f''(x)=-x^{-2}\)</span>, slik at <span class="math inline">\(f''(1)=-1\)</span>. Vi får</p>
 <p><span class="math display">\[
-\log(x) \approx (x-1) - \frac{1}{2}(x-1)^2
+\ln(x)\approx P_2(x)=(x-1)-\frac{1}{2}(x-1)^2.
 \]</span></p>
+<p>Vi bruker de samme intervallene som i eksempel 2. Sammenlign de to tilnærmingene nær <span class="math inline">\(x=1\)</span> og ved <span class="math inline">\(x=3\)</span>.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Nær <span class="math inline">\(1\)</span> følger parabelen grafen tettere enn tangenten. Ved <span class="math inline">\(x=3\)</span> er <span class="math inline">\(P_1(3)=2\)</span>, <span class="math inline">\(P_2(3)=0\)</span> og <span class="math inline">\(\ln(3)\approx1{,}099\)</span>. Her er altså tangenten nærmest. Høyere orden gir ingen garanti for bedre nøyaktighet langt fra utviklingspunktet.</p>
 </section>
 <section id="tema-4-1-3" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-1-3">Taylorpolynomer av vilkårlig grad</h3>
-<p>Vi kan fortsette med så mange deriverte som vi vil (forutsatt at de eksisterer). Det viser seg at den beste tilnærming er:</p>
+<p>La <span class="math inline">\(k\)</span> være et heltall med <span class="math inline">\(k\ge 0\)</span>. Når <span class="math inline">\(f\)</span> har deriverte til og med orden <span class="math inline">\(k\)</span> i <span class="math inline">\(x_0\)</span>, er <em>Taylorpolynomet av orden <span class="math inline">\(k\)</span></em> gitt ved</p>
 <p><span class="math display">\[
-\begin{align*}
-f(x) \approx &amp; f(x_0) + f'(x_0) (x-x_0) %+ \frac{1}{2}f''(x) (x-x_0)^2
-+ \ldots
-+ \frac{1}{k!} f^{(k)}(x_0) (x-x_0)^k \\
-% &amp;+ \frac{1}{(n+1)!} f^{(n+1)}(a) (x-x_0)^{n+1}
-\end{align*}
+P_k(x)=\sum_{j=0}^{k}\frac{f^{(j)}(x_0)}{j!}(x-x_0)^j.
 \]</span></p>
-<p>Den kalles for <em>Taylor utviklingen</em> av orden <span class="math inline">\(k\)</span>.</p>
+<p>Her betyr <span class="math inline">\(f^{(0)}=f\)</span> og <span class="math inline">\(0!=1\)</span>. Polynomet og funksjonen har samme verdi og samme deriverte til og med orden <span class="math inline">\(k\)</span> i <span class="math inline">\(x_0\)</span>. Graden kan være lavere enn <span class="math inline">\(k\)</span> hvis <span class="math inline">\(f^{(k)}(x_0)=0\)</span>.</p>
+<p>Hvis <span class="math inline">\(f\)</span> har <span class="math inline">\(k+1\)</span> kontinuerlige deriverte nær <span class="math inline">\(x_0\)</span>, er den absolutte feilen høyst en konstant ganger <span class="math inline">\(|x-x_0|^{k+1}\)</span> nær <span class="math inline">\(x_0\)</span>. I avsnitt 4.2 finner vi en slik konstant.</p>
 </section>
 <section id="eksempel-4-taylorpolynomet-til-logaritmen" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-4-taylorpolynomet-til-logaritmen">Eksempel 4 – Taylorpolynomet til logaritmen</h3>
-<p>Regn ut Taylor tilnærming av orden <span class="math inline">\(k\)</span> til <span class="math inline">\(f=\log(x)\)</span>, rundt <span class="math inline">\(x_0 = 1\)</span>.</p>
-<p>Vi har allerede beregnet <span class="math inline">\(f'(x)=x^{-1}\)</span> og <span class="math inline">\(f''(x) = -x^{-2}\)</span>. Den tredje deriverte er da <span class="math inline">\(f^{(3)}(x) = 2x^{-3}\)</span>, den fjerde er <span class="math inline">\(f^{(4)}(x)=2\cdot -3x^{-4}\)</span>, og generelt er <span class="math inline">\(f^{(k)}(x) = (-1)^{k-1} (k-1)! x^{-k}\)</span>. Vi har</p>
+<p>Vi skal finne <span class="math inline">\(P_k\)</span> for <span class="math inline">\(f(x)=\ln(x)\)</span> rundt <span class="math inline">\(x_0=1\)</span>. For <span class="math inline">\(x&gt;0\)</span> har vi</p>
 <p><span class="math display">\[
-\log(x) \approx (x-1) - \frac{1}{2} (x-1)^2 + \ldots + (-1)^{k-1} \frac{(k-1)!}{k!} (x-1)^2
+f'(x)=x^{-1},\quad f''(x)=-x^{-2},\quad
+f^{(3)}(x)=2x^{-3},\quad f^{(4)}(x)=-6x^{-4}.
 \]</span></p>
-<p>Siden <span class="math inline">\(\frac{(k-1)!}{k!} = \frac{1}{k}\)</span> har vi</p>
+<p>For hvert heltall <span class="math inline">\(j\ge1\)</span> gir mønsteret <span class="math inline">\(f^{(j)}(x)=(-1)^{j-1}(j-1)!\,x^{-j}\)</span>. Setter vi inn <span class="math inline">\(x_0=1\)</span>, blir leddet av orden <span class="math inline">\(j\)</span></p>
 <p><span class="math display">\[
-\log(x) \approx (x-1) - \frac{1}{2} (x-1)^2 + \ldots + (-1)^{k-1} \frac{1}{k} (x-1)^2
+\frac{f^{(j)}(1)}{j!}(x-1)^j
+=(-1)^{j-1}\frac{(j-1)!}{j!}(x-1)^j
+=(-1)^{j-1}\frac{(x-1)^j}{j}.
 \]</span></p>
+<p>Siden <span class="math inline">\(\ln(1)=0\)</span>, får vi for <span class="math inline">\(k\ge1\)</span></p>
+<p><span class="math display">\[
+P_k(x)=\sum_{j=1}^{k}(-1)^{j-1}\frac{(x-1)^j}{j}.
+\]</span></p>
+<p>For eksempel er <span class="math inline">\(P_3(x)=(x-1)-(x-1)^2/2+(x-1)^3/3\)</span>.</p>
 </section>
 <section id="eksempel-5-kvadratroten-av-11" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-5-kvadratroten-av-11">Eksempel 5 – kvadratroten av 1,1</h3>
-<p>Bruk den tredje ordens Taylor utviklingen rundt <span class="math inline">\(x_0=1\)</span> til å finne an approksimasjon til <span class="math inline">\(\sqrt{1.1}\)</span>.</p>
-<p>Vi tar altså <span class="math inline">\(f(x)=\sqrt{x}\)</span>, slik at</p>
+<p>La oss bruke Taylorpolynomet av tredje orden rundt <span class="math inline">\(x_0=1\)</span> til å anslå <span class="math inline">\(\sqrt{1{,}1}\)</span>. Funksjonen <span class="math inline">\(f(x)=\sqrt{x}\)</span> er definert for <span class="math inline">\(x\ge0\)</span>. For <span class="math inline">\(x&gt;0\)</span> har vi</p>
 <p><span class="math display">\[
-f'(x) = \frac{1}{2}x^{-\frac{1}{2}}, \quad
-f''(x) = -\frac{1}{4}x^{-\frac{3}{2}}, \quad
-f^{(3)}(x) = \frac{3}{8}x^{-\frac{5}{2}}
+f'(x)=\frac12 x^{-1/2},\quad
+f''(x)=-\frac14 x^{-3/2},\quad
+f^{(3)}(x)=\frac38 x^{-5/2}.
 \]</span></p>
-<p>Ved å sette inn <span class="math inline">\(x=1\)</span> får vi <span class="math display">\[
-f'(1) = \frac{1}{2}, \quad
-f''(1) = -\frac{1}{4}, \quad
-f^{(3)}(1) = \frac{3}{8}.
-\]</span></p>
-<p>Siden <span class="math inline">\(f(1) = \sqrt{1} = 1\)</span>, får vi</p>
+<p>I utviklingspunktet er <span class="math inline">\(f(1)=1\)</span>, <span class="math inline">\(f'(1)=1/2\)</span>, <span class="math inline">\(f''(1)=-1/4\)</span> og <span class="math inline">\(f^{(3)}(1)=3/8\)</span>. Skriver vi <span class="math inline">\(x=1+h\)</span>, får vi</p>
 <p><span class="math display">\[
-\begin{align*}
-f(x+1) &amp;\approx f(1) + \frac{1}{2}x - \frac{1}{4}\frac{1}{2!}x^2 + \frac{3}{8}\frac{1}{3!}x^3 \\
-&amp;= 1 + \frac{1}{2}x - \frac{1}{8} x^2 + \frac{1}{16}x^3
-\end{align*}
+\begin{aligned}
+P_3(1+h)&amp;=1+\frac12 h-\frac{1}{4\cdot 2!}h^2+\frac{3}{8\cdot3!}h^3\\
+&amp;=1+\frac12 h-\frac18 h^2+\frac1{16}h^3.
+\end{aligned}
 \]</span></p>
-<p>La oss bruke det til å finne en tilnærming til <span class="math inline">\(\sqrt{1.1}\)</span>. Vi har:</p>
+<p>Nå setter vi inn <span class="math inline">\(h=0{,}1\)</span> og regner for hånd,</p>
 <p><span class="math display">\[
-\sqrt{1.1}=f(0.1 + 1) \approx 1 + \frac{1}{2} 0.1 - \frac{1}{8} 0.01 + \frac{1}{16} 0.001 = 1 + 0.05 - 0.00125 + 0.0000625 = 1.0488125
+\begin{aligned}
+\sqrt{1{,}1}=f(1+0{,}1)&amp;\approx P_3(1+0{,}1)\\
+&amp;=1+0{,}05-0{,}00125+0{,}0000625\\
+&amp;=1{,}0488125.
+\end{aligned}
 \]</span></p>
-<p>Den ekte verdien er <span class="math inline">\(\sqrt{1.1} = 1.04880884\ldots\)</span></p>
 </section>
 <section id="tema-4-1-4" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-1-4">Nøyaktigheten til tilnærmingen</h3>
-<p>Vi skal undersøke tilnærmingen til logaritmen i øvingen. I den neste seksjonen vil vi vise en presis måte å estimere feilen.</p>
+<p>En kalkulator gir <span class="math inline">\(\sqrt{1{,}1}=1{,}048808848\ldots\)</span>. Anslaget vårt er altså omtrent <span class="math inline">\(0{,}00000365\)</span> for høyt. Kunne vi sagt noe om nøyaktigheten uten kalkulator? I <a href="#restledd">avsnitt 4.2</a> bruker vi restleddet til å finne en feilgrense for både kvadratroten og logaritmen.</p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -580,153 +569,168 @@ f(x+1) &amp;\approx f(1) + \frac{1}{2}x - \frac{1}{4}\frac{1}{2!}x^2 + \frac{3}{
 <p><a href="#tema-4-2-1">Middelverdisetningen</a> · <a href="#tema-4-2-2">Cauchys middelverdisetning</a> · <a href="#tema-4-2-3">Feilestimering</a></p>
 </div>
 <section id="feilen-i-en-taylor-tilnærming" class="level3">
-<h3 class="anchored" data-anchor-id="feilen-i-en-taylor-tilnærming">Feilen i en Taylor-tilnærming</h3>
-<p>Her fokuserer vi på restleddet i Taylors teorem, noe som også gjøre teoremet presist og forklarer hvorfor det fungerer.</p>
-<p>Hovedfokuset vårt er på anvendelser med feilestimering.</p>
+<h3 class="anchored" data-anchor-id="feilen-i-en-taylor-tilnærming">Feilen i en Taylortilnærming</h3>
+<p>Vi får et anslag på <span class="math inline">\(f(x)\)</span> ved å sette <span class="math inline">\(x\)</span> inn i Taylorpolynomet. Hvor mye kan anslaget bomme? Vi kaller differansen mellom funksjonsverdien og anslaget for <em>restleddet</em>. Bruker vi polynomet av orden <span class="math inline">\(k-1\)</span>, skriver vi</p>
+<p><span class="math display">\[
+R_k(x)=f(x)-P_{k-1}(x).
+\]</span></p>
+<p>Indeksen <span class="math inline">\(k\)</span> forteller hvilken derivert vi skal bruke for å anslå den absolutte feilen <span class="math inline">\(|R_k(x)|\)</span>.</p>
 </section>
 <section id="tema-4-2-1" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-2-1">Middelverdisetningen</h3>
-<p>Den enkleste versjonen av middelverdisteningen sier at det finnes et tall <span class="math inline">\(a\in(x_0,x)\)</span> slik at</p>
+<p>La <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span> være to forskjellige tall. Vi skriver <span class="math inline">\(I\)</span> for det lukkede intervallet med disse endepunktene, uansett hvilket tall som er størst.</p>
+<p>Hvis <span class="math inline">\(f\)</span> er kontinuerlig på <span class="math inline">\(I\)</span> og deriverbar i det indre av <span class="math inline">\(I\)</span>, finnes det et tall <span class="math inline">\(a\)</span> strengt mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span> slik at</p>
 <p><span class="math display">\[
-f(x) = f(x_0) + f'(a)(x-x_0)
+f(x)=f(x_0)+f'(a)(x-x_0).
 \]</span></p>
-<p>Dette er da den enkleste mulig form av Taylors teorem. Litt forenklet får vi Taylors teorem ved å anvende middelverdisetningen en gang til på <span class="math inline">\(f'(x)\)</span>, og så på <span class="math inline">\(f''(x)\)</span> og så videre.</p>
-<p>For eksempel har vi at <span class="math display">\[
-f'(a) = f'(x_0) + f''(b)(a-x_0)
-\]</span></p>
-<p>Setter vi dette inn i forrige uttrykk får vi at</p>
+<p>Dette er Taylors teorem i det enkleste tilfellet. Vi bruker konstanten <span class="math inline">\(P_0(x)=f(x_0)\)</span> som anslag og får restleddet <span class="math inline">\(R_1(x)=f'(a)(x-x_0)\)</span>.</p>
+<p>Hva skjer hvis vi bruker middelverdisetningen én gang til? Anta nå at <span class="math inline">\(f\)</span> har to kontinuerlige deriverte på <span class="math inline">\(I\)</span>. Da kan vi bruke setningen på <span class="math inline">\(f'\)</span> mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(a\)</span>. For et tall <span class="math inline">\(b\)</span> strengt mellom disse to punktene har vi</p>
 <p><span class="math display">\[
-\begin{align}
-f(x) &amp;= f(x_0) + \big(f'(x_0) + f''(b)(a-x_0)\big)(x-x_0) \\
-&amp;= f(x_0) + f'(x_0)(x-x_0) + f''(b)(a-x_0)(x-x_0)
-\end{align}
+f'(a)=f'(x_0)+f''(b)(a-x_0).
 \]</span></p>
-<p>Det er ikke helt den formuleringen vi ønsker, men for å komme skal vi se på en alternativ versjon av middelverdisetningen.</p>
+<p>Setter vi dette inn i den første formelen, får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(x)&amp;=f(x_0)+\big(f'(x_0)+f''(b)(a-x_0)\big)(x-x_0)\\
+&amp;=P_1(x)+f''(b)(a-x_0)(x-x_0).
+\end{aligned}
+\]</span></p>
+<p>Vi kjenner ikke <span class="math inline">\(a\)</span>, så vi kan ikke uten videre erstatte <span class="math inline">\(a-x_0\)</span> med <span class="math inline">\((x-x_0)/2\)</span>. Med Cauchys middelverdisetning finner vi en formel for <span class="math inline">\(R_2\)</span> med bare ett ukjent punkt.</p>
 </section>
 <section id="eksempel-1-middelverdisetningen-i-praksis" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-middelverdisetningen-i-praksis">Eksempel 1 – middelverdisetningen i praksis</h3>
-<p>Men hva sier egentlig teoremet?</p>
 <p>Vi ser på funksjonen</p>
 <p><span class="math display">\[
-f(x) = x + (x-1)(x-2)(x-3), \quad 1\leq x\leq 3
+f(x)=x+(x-1)(x-2)(x-3),\qquad 1\le x\le 3.
 \]</span></p>
-<p>Middelverdisetningen sier at det finnes et punkt <span class="math inline">\(a\)</span> mellom 1 og 3, slik at</p>
+<p>Vi har <span class="math inline">\(f(1)=1\)</span> og <span class="math inline">\(f(3)=3\)</span>. Stigningstallet til sekanten gjennom <span class="math inline">\((1,1)\)</span> og <span class="math inline">\((3,3)\)</span> er derfor</p>
 <p><span class="math display">\[
-f(3) = f(1) + f'(a)(3-1),
+\frac{f(3)-f(1)}{3-1}=1.
 \]</span></p>
-<p>Det kan vi skrive om til</p>
+<p>Middelverdisetningen sier at det finnes minst ett tall <span class="math inline">\(a\)</span> mellom 1 og 3 der tangenten er parallell med sekanten. La oss finne alle slike <span class="math inline">\(a\)</span>. Produktregelen gir</p>
 <p><span class="math display">\[
-\frac{f(3)-f(1)}{3-1} = f'(a),
+\begin{aligned}
+f'(x)&amp;=1+(x-1)(x-2)+(x-1)(x-3)+(x-2)(x-3)\\
+&amp;=3x^2-12x+12=3(x-2)^2.
+\end{aligned}
 \]</span></p>
-<p>hvor venstresiden er gjennomsnittlig veksthastighet fra 1 til 3. Setningen sier altså at det finnes minst en verdi <span class="math inline">\(a\)</span> hvor veksthastigheten <span class="math inline">\(f'(a)\)</span> er nøyaktig lik gjennomsnittsveksthastigheten over hele intervallet.</p>
-<p>Vi beregner</p>
+<p>Ligningen <span class="math inline">\(f'(a)=1\)</span> gir <span class="math inline">\(3(a-2)^2=1\)</span>. Begge løsningene</p>
 <p><span class="math display">\[
-f'(x) = 1 + (x-1)(x-2) + (x-1)(x-3) + (x-2)(x-3) = 1 + (x^2 - 3x + 2) + (x^2 - 4x + 3) + (x^2 - 5x + 6) = 3x^2 -12x + 12
+a=2\pm\frac{1}{\sqrt{3}}
 \]</span></p>
-<p>Nå er <span class="math inline">\(f(1)=1, f(3)=3\)</span>, slik at</p>
-<p><span class="math display">\[
-\frac{f(3)-f(1)}{3-1} = 1.
-\]</span></p>
-<p>Vi kan løse <span class="math inline">\(f'(a)=1\)</span>, og finner to løsninger</p>
-<p><span class="math display">\[
-a = \frac{12 \pm \sqrt{(-12)^2 - 4\cdot 3\cdot 11}}{2\cdot 3} = 2 \pm \frac{\sqrt{12}}{6} = 2 \pm \frac{\sqrt{3}}{3}
-\]</span></p>
+<p>ligger i intervallet <span class="math inline">\((1,3)\)</span>. Hver tangent har ligningen <span class="math inline">\(y=f(a)+(x-a)\)</span>.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="tema-4-2-2" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-2-2">Cauchys middelverdisetning</h3>
-<p>[ikke pensum, men tas med for opplysningens skyld]</p>
-<p>Det finnes et tall <span class="math inline">\(a\in[x_0,x]\)</span> slik at</p>
+<p><strong>Beviset i dette avsnittet er ikke pensum.</strong> Du kan gå rett til <a href="#tema-4-2-3">feilgrensene</a>.</p>
+<p>La <span class="math inline">\(f\)</span> og <span class="math inline">\(g\)</span> være kontinuerlige på <span class="math inline">\(I\)</span> og deriverbare i det indre av <span class="math inline">\(I\)</span>. Anta i tillegg at <span class="math inline">\(g'(t)\ne0\)</span> i hele det indre. Da er <span class="math inline">\(g(x)\ne g(x_0)\)</span> ved middelverdisetningen, og Cauchys middelverdisetning gir et tall <span class="math inline">\(a\)</span> strengt mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span> slik at</p>
 <p><span class="math display">\[
-\frac{f(x)-f(x_0)}{g(x)-g(x_0)} = \frac{f'(a)}{g'(a)}
+\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{f'(a)}{g'(a)}.
 \]</span></p>
-<p>Dette kan brukes til å bevise l’Hopitals regel, en gammel favoritt fra videregående kalkulus. Men her kan vi få et nøyaktig uttrykk for restleddet ved å sette funksjonen i telleren til å være restleddet fra en Taylor-tilnærming med orden <span class="math inline">\(k-1\)</span>, altså</p>
+<p><strong>Fra Cauchys setning til Taylors teorem</strong></p>
+<p>La <span class="math inline">\(k\ge1\)</span> være et heltall og anta at <span class="math inline">\(f\)</span> har <span class="math inline">\(k\)</span> kontinuerlige deriverte på <span class="math inline">\(I\)</span>. Vi bruker Cauchys setning på funksjonene</p>
 <p><span class="math display">\[
-R_k(x) = f(x) - \left( f(x_0) + f'(x_0) (x-x_0) + \ldots + \frac{1}{k!} f^{(k-1)}(x_0) (x-x_0)^{k-1} \right)
+\begin{aligned}
+R_k(t)&amp;=f(t)-\sum_{j=0}^{k-1}\frac{f^{(j)}(x_0)}{j!}(t-x_0)^j,\\
+g_k(t)&amp;=\frac{(t-x_0)^k}{k!}.
+\end{aligned}
 \]</span></p>
-<p>og funksjonen i nevneren</p>
+<p>Taylorpolynomet har samme verdi og samme deriverte som <span class="math inline">\(f\)</span> i <span class="math inline">\(x_0\)</span> til og med orden <span class="math inline">\(k-1\)</span>. Dermed er</p>
 <p><span class="math display">\[
-g(x)=g_k(x)=\frac{(x-x_0)^k}{k!}.
+R_k^{(j)}(x_0)=g_k^{(j)}(x_0)=0,\qquad 0\le j&lt;k.
 \]</span></p>
-<p>Cauchys middelverdisetning gir</p>
+<p>Første gang vi bruker Cauchys setning, får vi et tall <span class="math inline">\(a_1\)</span> strengt mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span> slik at</p>
 <p><span class="math display">\[
-\frac{R_k(x)}{g_k(x)} =
-\frac{R_k(x)-R_k(x_0)}{g_k(x)-g_k(x_0)} = \frac{R'_k(a_1)}{g_k'(a_1)} = \frac{R'_k(a_1)-R'_k(x_0)}{g'_k(a_1)-g'_k(x_0)}
-= \frac{R''_k(a_2)}{g''_k(a_2)},
+\frac{R_k(x)}{g_k(x)}
+=\frac{R_k(x)-R_k(x_0)}{g_k(x)-g_k(x_0)}
+=\frac{R'_k(a_1)}{g'_k(a_1)}.
 \]</span></p>
-<p>hvor vi har brukt at både <span class="math inline">\(R_k(x_0), R'_k(x_0), \ldots\)</span>, <span class="math inline">\(g_k(x_0),g'_k(x_0),\ldots\)</span> og alle første <span class="math inline">\(k-1\)</span> deriverte er null ved <span class="math inline">\(x_0\)</span>. Ved å fortsette slik <span class="math inline">\(k\)</span> ganger, får vi</p>
+<p>For <span class="math inline">\(k=1\)</span> er vi allerede ferdige. Hvis <span class="math inline">\(k\ge2\)</span>, kan vi bruke setningen på <span class="math inline">\(R'_k\)</span> og <span class="math inline">\(g'_k\)</span> mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(a_1\)</span>. Da får vi</p>
 <p><span class="math display">\[
-\frac{R_k(x)}{g_k(x)} = \frac{R_k^{(k)}(a_k)}{g^{(k)}_k(a_k)} = f^{(k)}(a_k),
+\frac{R'_k(a_1)-R'_k(x_0)}{g'_k(a_1)-g'_k(x_0)}
+=\frac{R''_k(a_2)}{g''_k(a_2)}.
 \]</span></p>
-<p>siden <span class="math inline">\(R_k^{(k)}(x) = f^{(k)}(x)\)</span> og <span class="math inline">\(g^{(k)}_k(x) = 1\)</span>, slik at</p>
+<p>Vi fortsetter på samme måte. Med <span class="math inline">\(a_0=x\)</span> ligger hvert <span class="math inline">\(a_j\)</span> strengt mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(a_{j-1}\)</span>. For <span class="math inline">\(1\le j\le k\)</span> er <span class="math inline">\(g_k^{(j)}(t)=(t-x_0)^{k-j}/(k-j)!\)</span> forskjellig fra null i det indre av hvert slikt intervall.</p>
+<p>Etter <span class="math inline">\(k\)</span> anvendelser får vi</p>
 <p><span class="math display">\[
-R_k(x) = \frac{(x-x_0)^k}{k!} f^{(k)}(a_k),
+\frac{R_k(x)}{g_k(x)}
+=\frac{R_k^{(k)}(a_k)}{g_k^{(k)}(a_k)}
+=f^{(k)}(a_k),
 \]</span></p>
-<p>hvor <span class="math inline">\(a_k\)</span> er en konstant mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span>. Siden vi ikke er interessert i de andre konstantene <span class="math inline">\(a_1, a_2, \ldots\)</span> døper vi om <span class="math inline">\(a_k\)</span> til <span class="math inline">\(a\)</span>. Vi har bevist vårt feilestimat.</p>
+<p>siden den deriverte av orden <span class="math inline">\(k\)</span> er null for <span class="math inline">\(P_{k-1}\)</span> og én for <span class="math inline">\(g_k\)</span>. Vi ganger med <span class="math inline">\(g_k(x)\)</span> og skriver <span class="math inline">\(a\)</span> for <span class="math inline">\(a_k\)</span>.</p>
 </section>
 <section id="tema-4-2-3" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-2-3">Feilgrenser for Taylorpolynomer</h3>
-<p>Restleddet i en Taylor-tilnærming med <span class="math inline">\(k-1\)</span> ledd er altså <span class="math display">\[
-R_k(x) = \frac{(x-x_0)^k}{k!} f^{(k)}(a)
-\]</span></p>
-<p>Det er oftest ikke mulig å finneut hva som <span class="math inline">\(a\)</span> faktisk er. I praksis vil vi heller ofte si at</p>
+<p>La <span class="math inline">\(k\ge1\)</span> være et heltall, og la <span class="math inline">\(f\)</span> ha <span class="math inline">\(k\)</span> kontinuerlige deriverte på det lukkede intervallet <span class="math inline">\(I\)</span> med endepunkter <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span>. Når <span class="math inline">\(x\ne x_0\)</span>, gir <strong>Taylors teorem</strong> med restledd på Lagranges form</p>
 <p><span class="math display">\[
-R_k(x) \leq \frac{(x-x_0)^k}{k!} \max_{a\in(x_0,x)} f^{(k)}(a)
+f(x)=P_{k-1}(x)+R_k(x),\qquad
+R_k(x)=\frac{f^{(k)}(a)}{k!}(x-x_0)^k.
 \]</span></p>
+<p>Punktet <span class="math inline">\(a\)</span> ligger strengt mellom <span class="math inline">\(x_0\)</span> og <span class="math inline">\(x\)</span> og kan avhenge av <span class="math inline">\(x\)</span>. Når <span class="math inline">\(x=x_0\)</span>, er restleddet null.</p>
+<p>Vi trenger ikke finne <span class="math inline">\(a\)</span> for å få en feilgrense. Siden <span class="math inline">\(f^{(k)}\)</span> er kontinuerlig, har <span class="math inline">\(|f^{(k)}|\)</span> en største verdi på <span class="math inline">\(I\)</span>. Dermed får vi</p>
+<p><span class="math display">\[
+|R_k(x)|\le \frac{|x-x_0|^k}{k!}\max_{t\in I}|f^{(k)}(t)|.
+\]</span></p>
+<p><strong>Hvor nøyaktig var anslaget for kvadratroten?</strong></p>
+<p>I avsnitt 4.1 brukte vi <span class="math inline">\(P_3(1{,}1)=1{,}0488125\)</span>. For <span class="math inline">\(f(x)=\sqrt{x}\)</span> er <span class="math inline">\(f^{(4)}(t)=-15t^{-7/2}/16\)</span> for <span class="math inline">\(t&gt;0\)</span>. På intervallet fra <span class="math inline">\(1\)</span> til <span class="math inline">\(1{,}1\)</span> er absoluttverdien størst i <span class="math inline">\(t=1\)</span>. Det gir</p>
+<p><span class="math display">\[
+|R_4(1{,}1)|\le\frac{(0{,}1)^4}{4!}\frac{15}{16}
+=0{,}00000390625.
+\]</span></p>
+<p>Den fjerdederiverte er negativ på hele intervallet. Derfor er anslaget for høyt, og vi vet nå at feilen er mindre enn fire milliondeler.</p>
 </section>
 <section id="eksempel-2-feilen-i-en-tilnærming-til-logaritmen" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-feilen-i-en-tilnærming-til-logaritmen">Eksempel 2 – feilen i en tilnærming til logaritmen</h3>
-<p>Finn et estimat av feilen i tilnærmingen</p>
+<p>Hvor stor er feilen når vi bruker <span class="math inline">\(P_2\)</span> rundt <span class="math inline">\(x_0=1\)</span> til å anslå <span class="math inline">\(\ln(2)\)</span>?</p>
 <p><span class="math display">\[
-\log(2) \approx (2-1) - \frac{1}{2}(2-1)^2 = \frac{1}{2}.
+\ln(2)\approx P_2(2)=(2-1)-\frac12(2-1)^2=\frac12.
 \]</span></p>
-<p>La <span class="math inline">\(f(x)=\log(x)\)</span>. Vi har <span class="math inline">\(f'(x)=\frac{1}{x}=x^{-1}\)</span>, og <span class="math inline">\(f''(x)=-x^{-2}\)</span>, slik at <span class="math inline">\(f^{(3)}(x)=2x^{-3}\)</span>. Altså</p>
+<p>For <span class="math inline">\(f(x)=\ln(x)\)</span> har vi <span class="math inline">\(f^{(3)}(t)=2t^{-3}\)</span> for <span class="math inline">\(t&gt;0\)</span>. Når <span class="math inline">\(x&gt;1\)</span>, gir Taylors teorem</p>
 <p><span class="math display">\[
-R_3(x) = \frac{(x-1)^3}{3!} 2 a^{-3} = \frac{(x-1)^3}{3a^3},\quad 1&lt;a&lt;x.
+R_3(x)=\frac{(x-1)^3}{3!}\frac{2}{a^3}
+=\frac{(x-1)^3}{3a^3},\qquad 1&lt;a&lt;x.
 \]</span></p>
-<p>For <span class="math inline">\(x=2\)</span>, har vi</p>
+<p>Setter vi <span class="math inline">\(x=2\)</span>, får vi <span class="math inline">\(R_3(2)=1/(3a^3)\)</span> med <span class="math inline">\(1&lt;a&lt;2\)</span>. Dermed er</p>
 <p><span class="math display">\[
-R_3(2) = \frac{1}{3a^3}, \quad 1&lt;a&lt;2.
+0&lt;R_3(2)&lt;\frac13.
 \]</span></p>
-<p>Vi vet ikke hva <span class="math inline">\(a\)</span> er, men vi kan iallfall forsikre oss at feilen ikke blir større en maksverdien til <span class="math inline">\(R_3(2)\)</span>, betraktet som en funksjon av <span class="math inline">\(a\)</span>. Siden den er en avtagende funksjon for positive <span class="math inline">\(a\)</span> er den definitivt mindre enn verdien med <span class="math inline">\(a=1\)</span>, altså</p>
-<p><span class="math display">\[
-R_3(2) &lt; \frac{1}{3}.
-\]</span></p>
-<p>Den ekte feilen er</p>
-<p><span class="math display">\[
-R_3(2) = \log(2) - \frac{1}{2} = 0.193.
-\]</span></p>
+<p>Til sammenligning er den faktiske feilen <span class="math inline">\(R_3(2)=\ln(2)-1/2\approx0{,}193\)</span>.</p>
 </section>
 <section id="eksempel-3-sinus-med-fire-desimaler" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-sinus-med-fire-desimaler">Eksempel 3 – sinus med fire desimaler</h3>
-<p>Hvor mange ledd trenger vi i Taylor-tilnærmingen til <span class="math inline">\(\sin(x)\)</span> rundt <span class="math inline">\(x_0=0\)</span> for å finne <span class="math inline">\(\sin(1)\)</span> til 4 desimalers nøyaktighet?</p>
-<p>Først finner vi Taylor utviklingen. Vi har <span class="math inline">\(f'(x)=-\cos(x)\)</span>, <span class="math inline">\(f''(x)=-\sin(x)\)</span>, <span class="math inline">\(f^{(3)}(x)=-\cos(x)\)</span>, osv. i samme mønster. Vi kan uttrykke det matematisk med:</p>
+<p>Hvor mange ledd trenger vi for å finne <span class="math inline">\(\sin(1)\)</span> avrundet til fire desimaler? Vi måler vinkelen i radianer og utvikler rundt <span class="math inline">\(x_0=0\)</span>.</p>
+<p>For <span class="math inline">\(f(x)=\sin(x)\)</span> har vi <span class="math inline">\(f'(x)=\cos(x)\)</span>, <span class="math inline">\(f''(x)=-\sin(x)\)</span> og <span class="math inline">\(f^{(3)}(x)=-\cos(x)\)</span>. For hvert heltall <span class="math inline">\(j\ge0\)</span> får vi</p>
 <p><span class="math display">\[
-f^{(2k)}=(-1)^k \sin(x), \quad f^{(2k+1)}=(-1)^k \cos(x),
+\begin{aligned}
+f^{(2j)}(x)&amp;=(-1)^j\sin(x), &amp; f^{(2j)}(0)&amp;=0,\\
+f^{(2j+1)}(x)&amp;=(-1)^j\cos(x), &amp; f^{(2j+1)}(0)&amp;=(-1)^j.
+\end{aligned}
 \]</span></p>
-<p>siden alle partall er av formen <span class="math inline">\(n=2k\)</span>, og alle oddetall <span class="math inline">\(n=2k+1\)</span>.</p>
-<p>Siden <span class="math inline">\(\sin(0)=0\)</span> og <span class="math inline">\(\cos(0)=1\)</span> får vi</p>
+<p>Alle ledd med partallseksponent forsvinner. Taylorpolynomet av orden <span class="math inline">\(2k\)</span> har altså <span class="math inline">\(k\)</span> ledd når <span class="math inline">\(k\ge1\)</span>,</p>
 <p><span class="math display">\[
-f^{(2k)}(0)=0, \quad f^{(2k+1)}(0)=(-1)^k
+P_{2k}(x)=\sum_{j=0}^{k-1}(-1)^j\frac{x^{2j+1}}{(2j+1)!}.
 \]</span></p>
-<p>Alle partallsledd forsvinner altså, og Taylor-tilnærmingen blir</p>
+<p>For <span class="math inline">\(x\ne0\)</span> er restleddet</p>
 <p><span class="math display">\[
-\sin(x) = x - \frac{1}{3!}x^3 + \ldots + \frac{1}{(2k-1)!} (-1)^{k-1} x^{2k-1} + R_{2k+1},
+R_{2k+1}(x)=(-1)^k\frac{x^{2k+1}\cos(a)}{(2k+1)!},
 \]</span></p>
-<p>hvor uttrykket for restleddet er</p>
+<p>der <span class="math inline">\(a\)</span> ligger strengt mellom <span class="math inline">\(0\)</span> og <span class="math inline">\(x\)</span>. For <span class="math inline">\(x=1\)</span> er <span class="math inline">\(0&lt;\cos(1)\le\cos(a)\le1\)</span>. Derfor er</p>
 <p><span class="math display">\[
-R_{2k+1} = \frac{1}{(2k+1)!} (-1)^k \cos(a), \quad 0\leq a\leq 1
+\frac{\cos(1)}{(2k+1)!}
+\le |R_{2k+1}(1)|\le\frac{1}{(2k+1)!}.
 \]</span></p>
-<p>Siden <span class="math inline">\(0&lt;\cos(a)\leq 1\)</span> på intervallet vet vi</p>
+<p><strong>Holder det med tre ledd?</strong> For <span class="math inline">\(k\le3\)</span> er feilen minst <span class="math inline">\(\cos(1)/7!\approx0{,}0001072\)</span>. Det er mer enn avstanden <span class="math inline">\(0{,}0001\)</span> mellom to tall med fire desimaler som følger etter hverandre. Anslaget og den eksakte verdien kan derfor ikke avrundes til samme tall.</p>
+<p><strong>Vi prøver fire ledd.</strong> For <span class="math inline">\(k=4\)</span> får vi</p>
 <p><span class="math display">\[
-|R_{2k+1}| \leq \frac{1}{(2k+1)!}
+\begin{aligned}
+P_8(1)&amp;=1-\frac{1}{3!}+\frac{1}{5!}-\frac{1}{7!}\\
+&amp;=1-\frac16+\frac{1}{120}-\frac{1}{5040}\\
+&amp;=0{,}841468253968\ldots
+\end{aligned}
 \]</span></p>
-<p>For at <span class="math inline">\(|R_{2k+1}|&lt;10^{-4}\)</span> trenger vi dermed at <span class="math inline">\((2k+1)! &gt; 10^4\)</span>. Det får vi først når <span class="math inline">\(k=4\)</span>. Dvs vi får 4 desimalers nøyaktighet med</p>
-<p><span class="math display">\[
-\sin(1) \approx 1 - \frac{1}{3!} + \frac{1}{5!} - \frac{1}{7!} = 1 - \frac{1}{3} + \frac{1}{120} - \frac{1}{5040} =
-0.8415
-\]</span></p>
+<p>Nå er feilen høyst <span class="math inline">\(1/9!&lt;0{,}00000276\)</span>. Selv om vi trekker denne grensen fra eller legger den til anslaget, ligger vi mellom <span class="math inline">\(0{,}84145\)</span> og <span class="math inline">\(0{,}84155\)</span>. Hele intervallet avrundes til samme tall. Fire ledd er altså nok til å slå fast at <span class="math inline">\(\sin(1)\approx0{,}8415\)</span>.</p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -738,153 +742,164 @@ R_{2k+1} = \frac{1}{(2k+1)!} (-1)^k \cos(a), \quad 0\leq a\leq 1
 </div>
 <section id="taylorpolynomer-i-flere-variabler" class="level3">
 <h3 class="anchored" data-anchor-id="taylorpolynomer-i-flere-variabler">Taylorpolynomer i flere variabler</h3>
-<p>Vi fokuserer på funksjoner av type <span class="math inline">\(\mathbb{R}^n\rightarrow\mathbb{R}\)</span>, og ser spesielt på <span class="math inline">\(n=2\)</span>.</p>
-<p>Vi skal altså finne tilnærminger</p>
+<p>Hva spiller rollen til tangentlinjen når grafen er en flate? Vi skal finne tangentplanet og deretter se hvordan vi kan få med krumningen til flaten.</p>
+<p>Vi ser på funksjoner <span class="math inline">\(f:U\to\mathbb R\)</span>, der <span class="math inline">\(U\subseteq\mathbb R^n\)</span>. I eksemplene er <span class="math inline">\(n=2\)</span>. For et utviklingspunkt i det indre av <span class="math inline">\(U\)</span> skriver vi</p>
 <p><span class="math display">\[
-f(x,y) = P_k(x,y) + R_{k+1}(x,y)
+f(x,y)=P_k(x,y)+R_{k+1}(x,y),
 \]</span></p>
-<p>hvor <span class="math inline">\(P_k(x,y)\)</span> er et polynom. Vi fokuserer bare på <span class="math inline">\(k=1\)</span> (linearisering) og <span class="math inline">\(k=2\)</span>.</p>
+<p>der <span class="math inline">\(P_k\)</span> er Taylorpolynomet av orden <span class="math inline">\(k\)</span> og <span class="math inline">\(R_{k+1}\)</span> er restleddet.</p>
 </section>
 <section id="tema-4-3-1" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-3-1">Lineær tilnærming</h3>
-<p>Et lineært polynom i 2 variabler tar formen</p>
+<p>Et polynom av grad høyst én i to variabler har formen</p>
 <p><span class="math display">\[
-P_1(x,y) = ax + by + c = c + \vec{a}\cdot\vec{x}, \quad
-\vec{a}=\begin{pmatrix}
-a \\
-b
-\end{pmatrix}^T, \quad
-\vec{x}=\begin{pmatrix}
-x \\
-y
-\end{pmatrix},
+P_1(x,y)=ax+by+c=\vec a\cdot\vec x+c,
+\qquad
+\vec a=\begin{pmatrix}a\\b\end{pmatrix},
+\quad
+\vec x=\begin{pmatrix}x\\y\end{pmatrix}.
 \]</span></p>
-<p>Første ordens Taylor-tilnærming, <span class="math inline">\(\textit{lineariseringen}\)</span>, er</p>
+<p>Anta at <span class="math inline">\(f\)</span> er deriverbar i <span class="math inline">\(\vec x_0=(x_0,y_0)^T\)</span>. Vi skriver <span class="math inline">\(\vec h=\vec x-\vec x_0\)</span> for forflytningen. Den deriverte <span class="math inline">\(Df(\vec x_0)\)</span> er en radvektor, og gradienten <span class="math inline">\(\nabla f(\vec x_0)=Df(\vec x_0)^T\)</span> er en kolonnevektor.</p>
+<p><em>Lineariseringen</em> er polynomet</p>
 <p><span class="math display">\[
-f(\vec{x}) = f(\vec{x}_0) + \Big[\frac{Df}{D\vec{x}}(\vec{x_0})\Big](\vec{x}-\vec{x_0}) + R_2
+\begin{aligned}
+P_1(\vec x)&amp;=f(\vec x_0)+Df(\vec x_0)\vec h\\
+&amp;=f(\vec x_0)+\nabla f(\vec x_0)\cdot\vec h.
+\end{aligned}
 \]</span></p>
+<p>Grafen <span class="math inline">\(z=P_1(x,y)\)</span> er tangentplanet. Bruker vi planet til å anslå høyden på flaten, er restleddet <span class="math inline">\(R_2(x,y)=f(x,y)-P_1(x,y)\)</span>.</p>
 </section>
 <section id="eksempel-1-tangentplanet-til-en-halvkule" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-1-tangentplanet-til-en-halvkule">Eksempel 1 – tangentplanet til en halvkule</h3>
-<p>La</p>
+<p>Grafen til</p>
 <p><span class="math display">\[
-f(x,y) = \sqrt{9-x^2-y^2} = (9-x^2-y^2)^{\frac{1}{2}}
+f(x,y)=\sqrt{9-x^2-y^2},\qquad x^2+y^2\le9,
 \]</span></p>
-<p>Finn</p>
-<ol type="1">
-<li>linearisering rundt <span class="math inline">\((0,0)\)</span></li>
-<li>linearisering rundt <span class="math inline">\((2,2)\)</span></li>
-</ol>
-<p>I vårt eksempel er <span class="math display">\[
-\frac{\partial f}{\partial x} = -x (9-x^2-y^2)^{-\frac{1}{2}}, \quad
-\frac{\partial f}{\partial y} = -y (9-x^2-y^2)^{-\frac{1}{2}}
-\]</span></p>
-<ol type="1">
-<li>Vi finner en lineær tilnærming rundt <span class="math inline">\(x=0,y=0\)</span>. Der er <span class="math inline">\(\frac{Df}{D\vec{x}} = \vec{0}\)</span>, slik at tilnærmingen blir konstant:</li>
-</ol>
+<p>er den øvre halvdelen av en kuleflate med radius 3. Vi skal finne tangentplanene ved <span class="math inline">\((0,0)\)</span> og <span class="math inline">\((2,2)\)</span>. Begge punktene ligger innenfor sirkelen <span class="math inline">\(x^2+y^2=9\)</span>. For <span class="math inline">\(x^2+y^2&lt;9\)</span> finner vi</p>
 <p><span class="math display">\[
-f(x,y) \approx f(0,0) = 3
+f_x(x,y)=\frac{-x}{\sqrt{9-x^2-y^2}},\qquad
+f_y(x,y)=\frac{-y}{\sqrt{9-x^2-y^2}}.
 \]</span></p>
-<ol start="2" type="1">
-<li>Tar vi tilnærmingen rundt <span class="math inline">\(x=y=2\)</span> istedet, får vi <span class="math inline">\(\frac{Df}{D\vec{x}} = (-2, -2)\)</span>, og</li>
-</ol>
+<p><strong>Rundt <span class="math inline">\((0,0)\)</span></strong> er <span class="math inline">\(f(0,0)=3\)</span> og <span class="math inline">\(Df(0,0)=(0,0)\)</span>. Tangentplanet er vannrett,</p>
 <p><span class="math display">\[
-f(x,y) \approx f(2,2) + (-2, -2)\begin{pmatrix}
-x-2 \\
-y-2
-\end{pmatrix}
-= 1 + -2(x-2) + -2(y-2) = 9 - 2x - 2y
+P_1(x,y)=3+0\cdot x+0\cdot y=3.
 \]</span></p>
+<p><strong>Rundt <span class="math inline">\((2,2)\)</span></strong> er <span class="math inline">\(f(2,2)=1\)</span> og <span class="math inline">\(Df(2,2)=(-2,-2)\)</span>. Da får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_1(x,y)&amp;=1+(-2,-2)\begin{pmatrix}x-2\\y-2\end{pmatrix}\\
+&amp;=1-2(x-2)-2(y-2)=9-2x-2y.
+\end{aligned}
+\]</span></p>
+<p>Den blå flaten viser halvkulen og det oransje nettet viser tangentplanet. Den svarte prikken markerer tangeringspunktet. Legg merke til at vi bruker et mindre utsnitt rundt <span class="math inline">\((2,2)\)</span> for å holde oss innenfor sirkelen.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="tema-4-3-2" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-3-2">Tilnærming av andre orden</h3>
-<p>Et andregradens polynom i to dimensjoner tar formen</p>
+<p>Et polynom av grad høyst to i to variabler kan skrives på formen</p>
 <p><span class="math display">\[
-P_2(x,y) = \vec{x}^T A \vec{x} + \vec{b}\cdot\vec{x} + c,
+P_2(x,y)=\vec x^T A\vec x+\vec b\cdot\vec x+c,
 \]</span></p>
-<p>for en gitt matrise <span class="math inline">\(A\)</span>, vektor <span class="math inline">\(b\)</span> og skalar <span class="math inline">\(c\)</span>.</p>
-<p>Andreordens Taylor-utvikling gir</p>
+<p>der <span class="math inline">\(A\)</span> er en <span class="math inline">\(2\times2\)</span>-matrise, <span class="math inline">\(\vec b\)</span> er en kolonnevektor og <span class="math inline">\(c\)</span> er et tall.</p>
+<p>Anta at <span class="math inline">\(f\)</span> har kontinuerlige partiellderiverte til og med andre orden nær <span class="math inline">\(\vec x_0\)</span>. La <span class="math inline">\(H_f(\vec x_0)=D^2f(\vec x_0)\)</span> være hessematrisen i punktet. Med <span class="math inline">\(\vec h=\vec x-\vec x_0\)</span> får vi</p>
 <p><span class="math display">\[
-f(\vec{x}) = f(\vec{x}_0) + \Big[\frac{Df}{D\vec{x}}(\vec{x}_0)\Big](\vec{x}-\vec{x_0}) + \frac{1}{2}(\vec{x}-\vec{x}_0)^T \Big[\frac{D^2f}{D\vec{x}^2}(\vec{x_0})\Big] (\vec{x}-\vec{x_0})  + R_3,
+P_2(\vec x)=f(\vec x_0)+Df(\vec x_0)\vec h
++\frac12\vec h^T H_f(\vec x_0)\vec h.
 \]</span></p>
-<p>der <span class="math inline">\(\frac{Df}{D\vec{x}}\)</span> er en vektor, og <span class="math inline">\(\frac{D^2f}{D\vec{x}^2}\)</span> er en matrise (Hessematrisen).</p>
+<p>For <span class="math inline">\(\vec h=(h_1,h_2)^T\)</span> blir det siste leddet</p>
+<p><span class="math display">\[
+\frac12\big(f_{xx}h_1^2+2f_{xy}h_1h_2+f_{yy}h_2^2\big),
+\]</span></p>
+<p>der alle de deriverte er evaluert i <span class="math inline">\(\vec x_0\)</span>. De to blandede deriverte er like og gir til sammen faktoren <span class="math inline">\(2\)</span> foran <span class="math inline">\(f_{xy}\)</span>.</p>
 </section>
 <section id="eksempel-2-en-andregradstilnærming-til-en-halvkule" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-2-en-andregradstilnærming-til-en-halvkule">Eksempel 2 – en andregradstilnærming til en halvkule</h3>
-<p>Vi fortsetter med samme funksjon <span class="math inline">\(f(x,y) = \sqrt{9-x^2-y^2}\)</span> som i eksempel 1.</p>
-<p>Vi har <span class="math display">\[
-\begin{align}
-\frac{\partial^2 f}{\partial x^2} &amp;= -(9-x^2-y^2)^{-\frac{1}{2}} - x^2 (9-x^2-y^2)^{-\frac{3}{2}} \\
-\frac{\partial^2 f}{\partial x\partial y} &amp;= -xy (9-x^2-y^2)^{-\frac{3}{2}} \\
-\frac{\partial^2 f}{\partial y^2} &amp;= -(9-x^2-y^2)^{-\frac{1}{2}} - y^2 (9-x^2-y^2)^{-\frac{3}{2}}
-\end{align}
-\]</span></p>
-<p>Da er <span class="math display">\[
-\frac{Df}{D\vec{x}}(0,0) = \begin{pmatrix}
--9^{\frac{-1}{2}} &amp; 0 \\
-0  &amp; -9^{\frac{-1}{2}}
-\end{pmatrix}
-=
-\begin{pmatrix}
--\frac{1}{3} &amp; 0 \\
-0 &amp; -\frac{1}{3}
-\end{pmatrix}
-\]</span></p>
-<p>Andreordens tilnærmingen rundt <span class="math inline">\(x=0, y=0\)</span> blir da</p>
+<p>Vi fortsetter med <span class="math inline">\(f(x,y)=\sqrt{9-x^2-y^2}\)</span> og setter <span class="math inline">\(q=9-x^2-y^2\)</span>. Når <span class="math inline">\(q&gt;0\)</span>, kan vi derivere uttrykkene fra eksempel 1 én gang til,</p>
 <p><span class="math display">\[
-f(x,y) \approx f(0,0) + (x,y)\begin{pmatrix}
--\frac{1}{3} &amp; 0 \\
-0 &amp; -\frac{1}{3}
-\end{pmatrix}
-\begin{pmatrix}
-x \\
-y
-\end{pmatrix}
-= 3 - \frac{1}{3}x^2 - \frac{1}{3}y^2
+\begin{aligned}
+f_{xx}&amp;=-q^{-1/2}-x^2q^{-3/2},\\
+f_{xy}=f_{yx}&amp;=-xyq^{-3/2},\\
+f_{yy}&amp;=-q^{-1/2}-y^2q^{-3/2}.
+\end{aligned}
 \]</span></p>
+<p>I origo er <span class="math inline">\(q=9\)</span>. Hessematrisen blir derfor</p>
+<p><span class="math display">\[
+H_f(0,0)=
+\begin{pmatrix}
+-1/3&amp;0\\
+0&amp;-1/3
+\end{pmatrix}.
+\]</span></p>
+<p>Siden <span class="math inline">\(Df(0,0)=(0,0)\)</span>, forsvinner førsteordensleddet. Vi får</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_2(x,y)&amp;=3+\frac12(x,y)
+\begin{pmatrix}-1/3&amp;0\\0&amp;-1/3\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}\\
+&amp;=3-\frac{x^2+y^2}{6}.
+\end{aligned}
+\]</span></p>
+<p>Ved <span class="math inline">\((1,1)\)</span> er <span class="math inline">\(f(1,1)=\sqrt7\approx2{,}646\)</span>. Tangentplanet gir høyden <span class="math inline">\(3\)</span>, mens <span class="math inline">\(P_2(1,1)=8/3\approx2{,}667\)</span>.</p>
+<p>Kjør først kodevinduet i eksempel 1. Til venstre sammenligner vi halvkulen med det oransje nettet som viser <span class="math inline">\(P_2\)</span>. Flatene ligger så nær hverandre at vi viser den absolutte feilen <span class="math inline">\(|R_3|=|f-P_2|\)</span> for seg til høyre.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="tema-4-3-3" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-3-3">Sammenhengen med kritiske punkter</h3>
-<p>Når ser vi hvorfor kritiske punkter er slik som vi har beskrevet tidligere! I et kritisk punkt er <span class="math inline">\(\frac{Df}{D\vec{x}} = \vec{0}\)</span>, slik at</p>
+<p>I et kritisk punkt <span class="math inline">\(\vec x_0\)</span> er <span class="math inline">\(Df(\vec x_0)=\vec 0^T\)</span>. For en funksjon med kontinuerlige andrederiverte i nærheten har vi</p>
 <p><span class="math display">\[
-f(\vec{x}) = f(\vec{x}_0) + \frac{1}{2}(\vec{x}-\vec{x}_0)^T \Big[\frac{D^2f}{D\vec{x}^2}(\vec{x_0})\Big] (\vec{x}-\vec{x_0})  + R_3,
-\]</span> funksjonen kan attså tilnærmes av en av de tre variantene fra forrige uke.</p>
+f(\vec x_0+\vec h)-f(\vec x_0)
+=\frac12\vec h^T H_f(\vec x_0)\vec h+R_3(\vec x_0+\vec h),
+\]</span></p>
+<p>der <span class="math inline">\(R_3(\vec x_0+\vec h)/\|\vec h\|^2\to0\)</span> når <span class="math inline">\(\vec h\to\vec 0\)</span>. Restleddet blir altså lite sammenlignet med kvadratet av avstanden til <span class="math inline">\(\vec x_0\)</span>.</p>
+<p>Dette forklarer <a href="../pages/page4.html#kritiske-punkt-fortsettelse">andrederivertstesten i kapittel 3</a>. I to variabler får vi tre tilfeller når begge egenverdiene til hessematrisen er forskjellige fra null.</p>
+<ul>
+<li>To positive egenverdier gir et strengt lokalt minimum.</li>
+<li>To negative egenverdier gir et strengt lokalt maksimum, som for halvkulen i origo.</li>
+<li>Én positiv og én negativ egenverdi gir et sadelpunkt. Funksjonen stiger i én egenvektorretning og synker i den andre når vi går ut fra punktet.</li>
+</ul>
+<p>Hvis minst én av de to egenverdiene er null, kan vi ikke avgjøre typen med denne testen. For eksempel har <span class="math inline">\(x^4+y^4\)</span> og <span class="math inline">\(x^4-y^4\)</span> begge nullmatrisen som hessematrise i origo. Den første har et minimum der, og den andre har et sadelpunkt.</p>
 </section>
 <section id="tema-4-3-4" class="level3">
 <h3 class="anchored" data-anchor-id="tema-4-3-4">Restledd og nøyaktighet</h3>
-<p>[ikke pensum]</p>
-<p>La oss skrive den generelle formen slik:</p>
+<p><strong>Dette avsnittet og eksempel 3 er ikke pensum.</strong></p>
+<p>Vi kan bruke Taylors teorem i én variabel langs linjestykket fra <span class="math inline">\(\vec x_0\)</span> til <span class="math inline">\(\vec x=\vec x_0+\vec h\)</span>. Anta at <span class="math inline">\(f\)</span> har kontinuerlige deriverte til og med orden <span class="math inline">\(k+1\)</span> i en åpen mengde som inneholder hele linjestykket. Sett</p>
 <p><span class="math display">\[
-f(\vec{x})=f(\vec{x_0}) + \Big[\frac{Df}{D\vec{x}}(\vec{x}_0)\Big](\vec{x}-\vec{x}_0) + \ldots
-+ \frac{1}{n!}\Big[\frac{D^n f}{D\vec{x}^n}(\vec{x}_0)\Big] (\vec{x}-\vec{x}_0,\ldots,\vec{x}-\vec{x}_0)
-+ \frac{1}{(n+1)!}\Big[\frac{D^{n+1} f}{D\vec{x}^{n+1}}(\vec{a})\Big] (\vec{x}-\vec{x}_0,\ldots,\vec{x}-\vec{x}_0)
+g(t)=f(\vec x_0+t\vec h),\qquad 0\le t\le1.
 \]</span></p>
-<p>Her er <span class="math inline">\(\vec{a}\)</span> en vektor som er minst like nær <span class="math inline">\(\vec{x}_0\)</span> som <span class="math inline">\(\vec{x}\)</span>.</p>
-<p>Vi forstår den deriverte <span class="math inline">\(D^n f (x;h_1,\ldots,h_n)\)</span> som en funksjon som tar en posisjon <span class="math inline">\(\vec{x}\)</span> og <span class="math inline">\(n\)</span> retninger <span class="math inline">\(h_1,\ldots,h_n\)</span>. I Taylors teorem er hver retning <span class="math inline">\(\vec{x}-\vec{x}_0\)</span>.</p>
+<p>Vi utvikler <span class="math inline">\(g\)</span> rundt <span class="math inline">\(t=0\)</span> og setter inn <span class="math inline">\(t=1\)</span>. Da er <span class="math inline">\(g(0)=f(\vec x_0)\)</span> og <span class="math inline">\(g(1)=f(\vec x)\)</span>. For et tall <span class="math inline">\(s\)</span> med <span class="math inline">\(0&lt;s&lt;1\)</span> får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_k(\vec x)&amp;=f(\vec x_0)+\sum_{j=1}^k\frac{g^{(j)}(0)}{j!},\\
+R_{k+1}(\vec x)&amp;=\frac{g^{(k+1)}(s)}{(k+1)!}.
+\end{aligned}
+\]</span></p>
+<p>Kjerneregelen gir <span class="math inline">\(g^{(j)}(t)=D^jf(\vec x_0+t\vec h)[\vec h,\ldots,\vec h]\)</span>. Her tar den deriverte av orden <span class="math inline">\(j\)</span> inn <span class="math inline">\(j\)</span> vektorer, og vi setter inn samme forflytning <span class="math inline">\(\vec h\)</span> i alle plassene. Dermed er</p>
+<p><span class="math display">\[
+R_{k+1}(\vec x)=\frac{1}{(k+1)!}
+D^{k+1}f(\vec a)[\vec h,\ldots,\vec h],
+\qquad \vec a=\vec x_0+s\vec h.
+\]</span></p>
+<p>Punktet <span class="math inline">\(\vec a\)</span> ligger altså på selve linjestykket. Når <span class="math inline">\(\vec h=\vec 0\)</span>, er restleddet null.</p>
 </section>
 <section id="eksempel-3-restleddet-ved-linearisering" class="level3">
 <h3 class="anchored" data-anchor-id="eksempel-3-restleddet-ved-linearisering">Eksempel 3 – restleddet ved linearisering</h3>
-<p>La oss se ta en titt på lineærisering av funksjonen <span class="math inline">\(f(x,y) = \sqrt{9-x^2-y^2}\)</span> rundt origoen. Restleddet er altså</p>
+<p>For halvkulen i eksempel 1 er lineariseringen i origo <span class="math inline">\(P_1(x,y)=3\)</span>. La <span class="math inline">\(x^2+y^2&lt;9\)</span>. Med <span class="math inline">\((a,b)=(sx,sy)\)</span> for et tall <span class="math inline">\(0&lt;s&lt;1\)</span> gir formelen med <span class="math inline">\(k=1\)</span></p>
 <p><span class="math display">\[
-R_2 = (x,y)
-\begin{pmatrix}
--(9-a^2-b^2)^{\frac{-1}{2}} - a^2 (9-a^2-b^2)^{\frac{-3}{2}} &amp; -ab (9-a^2-b^2)^{\frac{-3}{2}} \\
--ab (9-a^2-b^2)^{\frac{-3}{2}} &amp; -(9-a^2-b^2)^{\frac{-1}{2}} - b^2 (9-a^2-b^2)^{\frac{-3}{2}}
-\end{pmatrix}
-\begin{pmatrix}
-x \\
-y
-\end{pmatrix}
+R_2(x,y)=\frac12(x,y)H_f(a,b)
+\begin{pmatrix}x\\y\end{pmatrix}.
 \]</span></p>
-<p>Ikke spesielt pent!</p>
+<p>Vi kan kontrollere fortegnet uten å finne <span class="math inline">\(s\)</span>. Siden <span class="math inline">\(R_2=f-P_1\)</span>, kan vi også regne ut restleddet direkte ved å gange teller og nevner med konjugatet,</p>
+<p><span class="math display">\[
+R_2(x,y)=\sqrt{9-x^2-y^2}-3
+=-\frac{x^2+y^2}{3+\sqrt{9-x^2-y^2}}.
+\]</span></p>
+<p>Restleddet er negativt utenfor origo. Tangentplanet ligger altså over halvkulen, slik vi så i det første plottet.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<div id="basicpython" class="ctm-tab-target">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
 <section id="taylorpolynomer-og-feil" class="level3">
@@ -894,63 +909,63 @@ y
 <p>Behold linjen som begynner med <code>def</code>. Bytt ut <code>pass</code> med din egen kode. Behold innrykket på fire mellomrom.</p>
 <section id="lineær-tilnærming-til-kvadratroten" class="level4">
 <h4 class="anchored" data-anchor-id="lineær-tilnærming-til-kvadratroten">1. Lineær tilnærming til kvadratroten</h4>
-<p>For <span class="math inline">\(f(x)=\sqrt{x}\)</span> er <span class="math inline">\(f(1)=1\)</span> og <span class="math inline">\(f'(1)=1/2\)</span>. Bruk tangentlinjen ved <span class="math inline">\(x=1\)</span> til å anslå <span class="math inline">\(\sqrt{1+h}\)</span>. Fullfør <code>lineaer(h)</code> slik at den returnerer anslaget.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="felles-4-lineaer" data-ctm-runtime-id="ctm-block-6" data-ctm-source="b0f63850e9e62b4e" data-ctm-save="true">
+<p>For <span class="math inline">\(f(x)=\sqrt{x}\)</span> er <span class="math inline">\(f(1)=1\)</span> og <span class="math inline">\(f'(1)=1/2\)</span>. Bruk tangentlinjen ved <span class="math inline">\(x=1\)</span> til å anslå <span class="math inline">\(\sqrt{1+h}\)</span>. Fullfør <code>lineaer(h)</code> slik at den returnerer anslaget. Her er <span class="math inline">\(h\)</span> endringen fra 1. Anta at <span class="math inline">\(h\)</span> er nær 0 og <span class="math inline">\(1+h&gt;0\)</span>. Med <span class="math inline">\(h=0{,}1\)</span> får du et anslag for <span class="math inline">\(\sqrt{1{,}1}\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="felles-4-lineaer" data-ctm-runtime-id="ctm-block-6" data-ctm-source="e7539246f5681201" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Lineær tilnærming til kvadratroten","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":1,"label":"felles-4-lineaer","learnerLevel":"","save":true,"showTestHints":true,"source":"b0f63850e9e62b4e","starter":"def lineaer(h):\n    pass","storeId":"felles-4-lineaer","task":"Bruk vanlig Python uten SymPy. For f(x)=\\sqrt{x} er f(1)=1 og f'(1)=1/2. Bruk tangentlinjen ved x=1 til å anslå \\sqrt{1+h}. Fullfør lineaer(h) slik at den returnerer anslaget.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(lineaer(0)), \"Gang endringen h med stigningstallet i utviklingspunktet.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1.05)) \u003c 1e-8)(lineaer(0.1)), \"Sjekk verdien av lineaer(0.1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.8)) \u003c 1e-8)(lineaer(-0.4)), \"Sjekk verdien av lineaer(-0.4).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1.25)) \u003c 1e-8)(lineaer(0.5)), \"Sjekk verdien av lineaer(0.5).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Lineær tilnærming til kvadratroten","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":1,"label":"felles-4-lineaer","learnerLevel":"","save":true,"showTestHints":true,"source":"e7539246f5681201","starter":"def lineaer(h):\n    pass","storeId":"felles-4-lineaer","task":"Bruk vanlig Python uten SymPy. For f(x)=\\sqrt{x} er f(1)=1 og f'(1)=1/2. Bruk tangentlinjen ved x=1 til å anslå \\sqrt{1+h}. Fullfør lineaer(h) slik at den returnerer anslaget. Her er h endringen fra 1. Anta at h er nær 0 og 1+h\u003e0. Med h=0{,}1 får du et anslag for \\sqrt{1{,}1}.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(lineaer(0)), \"Gang endringen h med stigningstallet i utviklingspunktet.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1.05)) \u003c 1e-8)(lineaer(0.1)), \"Sjekk verdien av lineaer(0.1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.8)) \u003c 1e-8)(lineaer(-0.4)), \"Sjekk verdien av lineaer(-0.4).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1.25)) \u003c 1e-8)(lineaer(0.5)), \"Sjekk verdien av lineaer(0.5).\""});
 </script>
 </section>
 <section id="andregradstilnærming-til-eksponentialfunksjonen" class="level4">
 <h4 class="anchored" data-anchor-id="andregradstilnærming-til-eksponentialfunksjonen">2. Andregradstilnærming til eksponentialfunksjonen</h4>
-<p>Fullfør <code>andre(h)</code>. Returner verdien av Taylorpolynomet av grad 2 for <span class="math inline">\(e^x\)</span> ved <span class="math inline">\(x=h\)</span>. Lag polynomet rundt <span class="math inline">\(x=0\)</span>, der funksjonen og de to første deriverte har verdien 1.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="felles-4-andre" data-ctm-runtime-id="ctm-block-7" data-ctm-source="f0c5b159aee0eac8" data-ctm-save="true">
+<p>Fullfør <code>andre(h)</code>. Returner verdien av Taylorpolynomet av grad 2 for <span class="math inline">\(e^x\)</span> ved <span class="math inline">\(x=h\)</span>. Lag polynomet rundt <span class="math inline">\(x=0\)</span>, der funksjonen og de to første deriverte har verdien 1. Når <span class="math inline">\(h=0\)</span>, skal svaret være 1.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="felles-4-andre" data-ctm-runtime-id="ctm-block-7" data-ctm-source="2c6b6e4c30ab6815" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Andregradstilnærming til eksponentialfunksjonen","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":2,"label":"felles-4-andre","learnerLevel":"","save":true,"showTestHints":true,"source":"f0c5b159aee0eac8","starter":"def andre(h):\n    pass","storeId":"felles-4-andre","task":"Bruk vanlig Python uten SymPy. Fullfør andre(h). Returner verdien av Taylorpolynomet av grad 2 for e^x ved x=h. Lag polynomet rundt x=0, der funksjonen og de to første deriverte har verdien 1.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(andre(0)), \"Andregradsleddet har en fakultet i nevneren.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2.5)) \u003c 1e-8)(andre(1)), \"Sjekk verdien av andre(1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(andre(-1)), \"Sjekk verdien av andre(-1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1.22)) \u003c 1e-8)(andre(0.2)), \"Sjekk verdien av andre(0.2).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Andregradstilnærming til eksponentialfunksjonen","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":2,"label":"felles-4-andre","learnerLevel":"","save":true,"showTestHints":true,"source":"2c6b6e4c30ab6815","starter":"def andre(h):\n    pass","storeId":"felles-4-andre","task":"Bruk vanlig Python uten SymPy. Fullfør andre(h). Returner verdien av Taylorpolynomet av grad 2 for e^x ved x=h. Lag polynomet rundt x=0, der funksjonen og de to første deriverte har verdien 1. Når h=0, skal svaret være 1.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(andre(0)), \"Andregradsleddet har en fakultet i nevneren.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2.5)) \u003c 1e-8)(andre(1)), \"Sjekk verdien av andre(1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(andre(-1)), \"Sjekk verdien av andre(-1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1.22)) \u003c 1e-8)(andre(0.2)), \"Sjekk verdien av andre(0.2).\""});
 </script>
 </section>
 <section id="absolutt-feil" class="level4">
 <h4 class="anchored" data-anchor-id="absolutt-feil">3. Absolutt feil</h4>
-<p><code>eksakt</code> er riktig verdi og <code>anslag</code> er en tilnærming. Fullfør <code>feil(eksakt, anslag)</code> slik at den returnerer avstanden mellom tallene på tallinjen. Denne avstanden kalles absolutt feil.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="felles-4-feil" data-ctm-runtime-id="ctm-block-8" data-ctm-source="51949a9cf7ea5150" data-ctm-save="true">
+<p><code>eksakt</code> er riktig verdi og <code>anslag</code> er en tilnærming. Fullfør <code>feil(eksakt, anslag)</code> slik at den returnerer avstanden mellom tallene på tallinjen. Denne avstanden kalles absolutt feil. Bruk gjerne <code>abs</code> for absoluttverdi. Både <code>feil(3, 2)</code> og <code>feil(2, 3)</code> skal gi 1.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="felles-4-feil" data-ctm-runtime-id="ctm-block-8" data-ctm-source="d8a2762836d6a230" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Absolutt feil","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":3,"label":"felles-4-feil","learnerLevel":"","save":true,"showTestHints":true,"source":"51949a9cf7ea5150","starter":"def feil(eksakt, anslag):\n    pass","storeId":"felles-4-feil","task":"Bruk vanlig Python uten SymPy. eksakt er riktig verdi og anslag er en tilnærming. Fullfør feil(eksakt, anslag) slik at den returnerer avstanden mellom tallene på tallinjen. Denne avstanden kalles absolutt feil.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(feil(2, 3)), \"Feilen skal være like stor enten anslaget er for høyt eller for lavt.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(feil(3, 2)), \"Sjekk verdien av feil(3, 2).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(feil(0, 0)), \"Sjekk verdien av feil(0, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (0.3)) \u003c 1e-8)(feil(-1.5, -1.2)), \"Sjekk verdien av feil(-1.5, -1.2).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(feil(-1, 1)), \"feil(-1, 1) skal gi 2.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Absolutt feil","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":3,"label":"felles-4-feil","learnerLevel":"","save":true,"showTestHints":true,"source":"d8a2762836d6a230","starter":"def feil(eksakt, anslag):\n    pass","storeId":"felles-4-feil","task":"Bruk vanlig Python uten SymPy. eksakt er riktig verdi og anslag er en tilnærming. Fullfør feil(eksakt, anslag) slik at den returnerer avstanden mellom tallene på tallinjen. Denne avstanden kalles absolutt feil. Bruk gjerne abs for absoluttverdi. Både feil(3, 2) og feil(2, 3) skal gi 1.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(feil(2, 3)), \"Feilen skal være like stor enten anslaget er for høyt eller for lavt.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(feil(3, 2)), \"Sjekk verdien av feil(3, 2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(feil(0, 0)), \"Sjekk verdien av feil(0, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.3)) \u003c 1e-8)(feil(-1.5, -1.2)), \"Sjekk verdien av feil(-1.5, -1.2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(feil(-1, 1)), \"feil(-1, 1) skal gi 2.\""});
 </script>
 <p><strong>Oppgave 4–5 · Endre startkoden</strong></p>
 </section>
 <section id="tangentlinjen-ved-x-2" class="level4">
 <h4 class="anchored" data-anchor-id="tangentlinjen-ved-x-2">4. Tangentlinjen ved x = 2</h4>
-<p>Startkoden gir høyden på tangentlinjen til <span class="math inline">\(f(x)=x^2\)</span> ved <span class="math inline">\(a=1\)</span>. Endre <code>taylor(x)</code> slik at den returnerer høyden ved <span class="math inline">\(x\)</span> på linjen som tangerer grafen i punktet <span class="math inline">\((2,4)\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="felles-4-taylor" data-ctm-runtime-id="ctm-block-9" data-ctm-source="e23df5489cb731cd" data-ctm-save="true">
+<p>Startkoden gir høyden på tangentlinjen til <span class="math inline">\(f(x)=x^2\)</span> ved <span class="math inline">\(a=1\)</span>. Endre <code>taylor(x)</code> slik at den returnerer høyden ved <span class="math inline">\(x\)</span> på linjen som tangerer grafen i punktet <span class="math inline">\((2,4)\)</span>. For eksempel skal <code>taylor(2)</code> gi 4.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="felles-4-taylor" data-ctm-runtime-id="ctm-block-9" data-ctm-source="1083667756e95359" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tangentlinjen ved x = 2","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":4,"label":"felles-4-taylor","learnerLevel":"","save":true,"showTestHints":true,"source":"e23df5489cb731cd","starter":"def taylor(x):\n    a = 1\n    return a**2 + 2*a*(x-a)","storeId":"felles-4-taylor","task":"Bruk vanlig Python uten SymPy. Startkoden gir høyden på tangentlinjen til f(x)=x^2 ved a=1. Endre taylor(x) slik at den returnerer høyden ved x på linjen som tangerer grafen i punktet (2,4).","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(taylor(2)), \"I det nye utviklingspunktet skal linjen treffe grafen.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(taylor(3)), \"Sjekk verdien av taylor(3).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-4)) \u003c 1e-8)(taylor(0)), \"Sjekk verdien av taylor(0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(taylor(1.5)), \"Sjekk verdien av taylor(1.5).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (-3.5)) \u003c 1e-8)(taylor(.125)), \"taylor(.125) skal gi -3.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tangentlinjen ved x = 2","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":4,"label":"felles-4-taylor","learnerLevel":"","save":true,"showTestHints":true,"source":"1083667756e95359","starter":"def taylor(x):\n    a = 1\n    return a**2 + 2*a*(x-a)","storeId":"felles-4-taylor","task":"Bruk vanlig Python uten SymPy. Startkoden gir høyden på tangentlinjen til f(x)=x^2 ved a=1. Endre taylor(x) slik at den returnerer høyden ved x på linjen som tangerer grafen i punktet (2,4). For eksempel skal taylor(2) gi 4.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(taylor(2)), \"I det nye utviklingspunktet skal linjen treffe grafen.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (8)) \u003c 1e-8)(taylor(3)), \"Bruk stigningstallet f'(2) = 4 for hele linjen.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-4)) \u003c 1e-8)(taylor(0)), \"Sjekk verdien av taylor(0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(taylor(1.5)), \"Sjekk verdien av taylor(1.5).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-3.5)) \u003c 1e-8)(taylor(.125)), \"taylor(.125) skal gi -3.5.\""});
 </script>
 </section>
 <section id="anslag-med-tangentplanet" class="level4">
 <h4 class="anchored" data-anchor-id="anslag-med-tangentplanet">5. Anslag med tangentplanet</h4>
-<p>I startpunktet er funksjonsverdien 4 og gradienten <span class="math inline">\((2,-3)\)</span>. Vi flytter oss <code>dx</code> i <span class="math inline">\(x\)</span>-retningen og <code>dy</code> i <span class="math inline">\(y\)</span>-retningen. Startkoden tar bare med den første endringen. Endre <code>plan(dx, dy)</code> slik at den returnerer anslaget fra tangentplanet i det nye punktet.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="felles-4-plan" data-ctm-runtime-id="ctm-block-10" data-ctm-source="fca05a725d6d29ac" data-ctm-save="true">
+<p>I startpunktet er funksjonsverdien 4 og gradienten <span class="math inline">\((2,-3)\)</span>. Vi flytter oss <code>dx</code> i <span class="math inline">\(x\)</span>-retningen og <code>dy</code> i <span class="math inline">\(y\)</span>-retningen. Startkoden tar bare med den første endringen. Endre <code>plan(dx, dy)</code> slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både <code>dx</code> og <code>dy</code> kan være negative.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="felles-4-plan" data-ctm-runtime-id="ctm-block-10" data-ctm-source="0319ad79b43e65ff" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Anslag med tangentplanet","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":5,"label":"felles-4-plan","learnerLevel":"","save":true,"showTestHints":true,"source":"fca05a725d6d29ac","starter":"def plan(dx, dy):\n    return 4 + 2*dx","storeId":"felles-4-plan","task":"Bruk vanlig Python uten SymPy. I startpunktet er funksjonsverdien 4 og gradienten (2,-3). Vi flytter oss dx i x-retningen og dy i y-retningen. Startkoden tar bare med den første endringen. Endre plan(dx, dy) slik at den returnerer anslaget fra tangentplanet i det nye punktet.","tests":"assert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(plan(0, 1)), \"Bruk andre komponent av gradienten sammen med dy.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (11)) \u003c 1e-8)(plan(2, -1)), \"Sjekk verdien av plan(2, -1).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(plan(0, 0)), \"Sjekk verdien av plan(0, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(plan(-1, 0)), \"Sjekk verdien av plan(-1, 0).\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(plan(1, 0.5)), \"plan(1, 0.5) skal gi 4.5.\"\nassert (lambda resultat: resultat is not None and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(plan(.25,0)), \"plan(.25,0) skal gi 4.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Anslag med tangentplanet","feedbackLanguage":"nb","forbiddenImports":["sympy"],"forbiddenKeywords":[],"id":5,"label":"felles-4-plan","learnerLevel":"","save":true,"showTestHints":true,"source":"0319ad79b43e65ff","starter":"def plan(dx, dy):\n    return 4 + 2*dx","storeId":"felles-4-plan","task":"Bruk vanlig Python uten SymPy. I startpunktet er funksjonsverdien 4 og gradienten (2,-3). Vi flytter oss dx i x-retningen og dy i y-retningen. Startkoden tar bare med den første endringen. Endre plan(dx, dy) slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både dx og dy kan være negative.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(plan(0, 1)), \"Bruk andre komponent av gradienten sammen med dy.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (11)) \u003c 1e-8)(plan(2, -1)), \"Sjekk verdien av plan(2, -1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(plan(0, 0)), \"Sjekk verdien av plan(0, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(plan(-1, 0)), \"Sjekk verdien av plan(-1, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(plan(1, 0.5)), \"plan(1, 0.5) skal gi 4.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(plan(.25,0)), \"plan(.25,0) skal gi 4.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-2)) \u003c 1e-8)(plan(0, 2)), \"plan(0, 2) skal gi -2.\""});
 </script>
 </section>
 </section>
@@ -962,7 +977,7 @@ y
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-lineaer","order":6,"runtimeId":"ctm-block-6","save":true,"source":"b0f63850e9e62b4e"},{"component":"pyodide-interaktiv","id":"m4-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"e3074a9d89720e24"},{"component":"pyodide-interaktiv","id":"extra:m4-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"ee8c824429c42e97"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-andre","order":7,"runtimeId":"ctm-block-7","save":true,"source":"f0c5b159aee0eac8"},{"component":"pyodide-interaktiv","id":"m4-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"1a8b5851e0d37b9b"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-feil","order":8,"runtimeId":"ctm-block-8","save":true,"source":"51949a9cf7ea5150"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-taylor","order":9,"runtimeId":"ctm-block-9","save":true,"source":"e23df5489cb731cd"},{"component":"pyodide-interaktiv","id":"extra:m4-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"021fcf5a4b5c87a2"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-plan","order":10,"runtimeId":"ctm-block-10","save":true,"source":"fca05a725d6d29ac"},{"component":"pyodide-interaktiv","id":"m4-2-1","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"625b1722948b37d0"},{"component":"pyodide-interaktiv","id":"extra:m4-2-1","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"96706cc765367ce6"},{"component":"pyodide-interaktiv","id":"m4-3-1","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"7397338c719eccbe"},{"component":"pyodide-interaktiv","id":"extra:m4-3-1","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"89ff33dd9a6a5a0a"},{"component":"pyodide-interaktiv","id":"m4-3-2","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"e871299d04c9aa8f"},{"component":"pyodide-interaktiv","id":"extra:m4-3-2","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"d153bafb3ac3f128"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"exercises":[{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-lineaer","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"e7539246f5681201"},{"component":"pyodide-interaktiv","id":"m4-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"d9a9a34c251f0696"},{"component":"pyodide-interaktiv","id":"extra:m4-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"0968b430968a39a2"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-andre","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"2c6b6e4c30ab6815"},{"component":"pyodide-interaktiv","id":"m4-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"feff839e11d0ca58"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-feil","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"d8a2762836d6a230"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-taylor","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"1083667756e95359"},{"component":"pyodide-interaktiv","id":"extra:m4-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"946e4549ca762e26"},{"component":"py-exercise","grader":"84262dcce161fc96bed7dee16766b59500d5bfdd","id":"felles-4-plan","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"0319ad79b43e65ff"},{"component":"pyodide-interaktiv","id":"m4-2-1","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"35db11de300939e1"},{"component":"pyodide-interaktiv","id":"extra:m4-2-1","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"f2e38dfacf78cff2"},{"component":"pyodide-interaktiv","id":"m4-3-1","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"241441a0c25dc2e2"},{"component":"pyodide-interaktiv","id":"extra:m4-3-1","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"40fabd759df5b6b5"},{"component":"pyodide-interaktiv","id":"m4-3-2","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"11a8f919c01f7e67"},{"component":"pyodide-interaktiv","id":"extra:m4-3-2","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"b4f281203ac7b06d"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.4 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -990,6 +1005,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (nav.childElementCount) pane.append(nav);
   });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
 });
 </script>
 <script>

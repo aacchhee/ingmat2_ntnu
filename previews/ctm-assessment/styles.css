@@ -246,3 +246,47 @@ main .lesson-bar .lesson-more {
     padding: 0 0.5rem 0.8rem;
   }
 }
+
+/* CTM keeps the scores, focus and navigation for all five graded tasks. */
+.practice-progress-inline .ctm-quiz-rail:empty,
+.practice-progress-inline .ctm-questions-toggle { display: none; }
+#basicpython .ctm-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .75rem;
+  margin: .5rem 0 1rem;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+}
+#basicpython .ctm-progress ol {
+  grid-template-columns: repeat(5, 44px);
+  gap: 2px;
+}
+#basicpython .ctm-progress-total {
+  order: 1;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+#basicpython .ctm-question-tile[data-status="correct"]:not(.ctm-progress-outdated) {
+  color: #12633f;
+  background: #d7f4e6;
+}
+
+/* Give each adjacent chapter title a full line on a narrow phone. */
+@media (max-width: 480px) {
+  nav.page-navigation {
+    flex-direction: column;
+    gap: .75rem;
+  }
+  nav.page-navigation .nav-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  nav.page-navigation .nav-page-text {
+    overflow-wrap: anywhere;
+  }
+}
