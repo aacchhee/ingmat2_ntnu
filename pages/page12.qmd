@@ -1,14 +1,14 @@
 ---
-title: "Del 7 – Poissonligning, 2D"
+title: "Del 7 – Poissonligningen i to dimensjoner"
 ---
 
-Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.
 
 ::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m12_1.md >}}
 
-## 7.7 Grunnoppgaver {#grunnoppgaver}
+## 7.5 Grunnoppgaver {#grunnoppgaver}
 {{< include ../_includes/skills/pde-7.md >}}
 
 :::

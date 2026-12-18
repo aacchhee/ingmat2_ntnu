@@ -1,19 +1,19 @@
 ---
-title: "Del 3 – Kritiske punkt og optimering"
+title: "Del 3 – Kritiske punkter og optimering"
 ---
 
 ::: {.panel-tabset}
 
-## 3.1 Kritiske punkt
+## 3.1 Kritiske punkter {#kritiske-punkt}
 {{< include ../_includes/module3/m3_1.md >}}
 
-## 3.2 Kritiske punkt (fortsettelse)
+## 3.2 Andrederivertstesten {#kritiske-punkt-fortsettelse}
 {{< include ../_includes/module3/m3_2.md >}}
 
 ## 3.3 Optimering
 {{< include ../_includes/module3/m3_3.md >}}
 
-## 3.4 Med tre variabler
+## 3.4 Tre variabler {#med-tre-variabler}
 {{< include ../_includes/module3/m3_4.md >}}
 
 ## 3.5 Grunnoppgaver {#grunnoppgaver}

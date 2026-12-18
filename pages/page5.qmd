@@ -4,13 +4,13 @@ title: "Del 4 – Taylors teorem"
 
 ::: {.panel-tabset}
 
-## 4.1 Taylors teorem
+## 4.1 Taylorpolynomer {#taylors-teorem}
 {{< include ../_includes/module4/m4_1.md >}}
 
-## 4.2 Restledd
+## 4.2 Restledd og feilgrenser {#restledd}
 {{< include ../_includes/module4/m4_2.md >}}
 
-## 4.3 Taylors teorem – flere variabler
+## 4.3 Flere variabler {#taylors-teorem-flere-variabler}
 {{< include ../_includes/module4/m4_3.md >}}
 
 ## 4.4 Grunnoppgaver {#grunnoppgaver}
@@ -19,5 +19,5 @@ title: "Del 4 – Taylors teorem"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Gradient](page3.qmd#gradient-og-retningsderiverte) · [Kritiske punkt](page4.qmd#kritiske-punkt) · [Numerisk derivasjon](page7.qmd#pde-2-3)
+**Se også** · [Gradient](page3.qmd#gradient-og-retningsderiverte) · [Kritiske punkter](page4.qmd#kritiske-punkt) · [Numerisk derivasjon](page7.qmd#pde-2-3)
 :::

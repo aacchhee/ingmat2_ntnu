@@ -1,5 +1,5 @@
 ---
-title: "Del 2 – Numeriske metoder"
+title: "Del 2 – Rutenett og numerisk derivasjon"
 ---
 
 ::: {.panel-tabset}

@@ -8,19 +8,21 @@ lang: nb
 engine: markdown
 
 filters:
+  - path: scripts/tab-examples.lua
+    at: pre-ast
   - path: _extensions/ctm-assessment/tab-ids.lua
     at: pre-ast
   - ctm-assessment
 
 website:
-  title: "Matematikk"
+  title: "Matematikk 2"
   page-navigation: true
   sidebar:
     style: "docked"
     contents:
       - text: "Oversikt"
         file: index.qmd
-      - text: "IDE"
+      - text: "Python i nettleseren"
         file: pages/page1.qmd
 
       - section: "Fellesmodul"
@@ -30,7 +32,7 @@ website:
           - pages/page4.qmd
           - pages/page5.qmd
 
-      - section: "PDE"
+      - section: "Partielle differensialligninger"
         contents:
           - pages/page6.qmd
           - pages/page7.qmd

@@ -1,10 +1,10 @@
 ---
-title: "Mini-IDE (Python i nettleseren)"
+title: "Python i nettleseren"
 ---
 
 ::: {.panel-tabset}
 
-## Python i nettleseren
+## Kjør Python-kode {#python-i-nettleseren}
 
 Denne siden er en **mini-IDE** for Python som kjører direkte i nettleseren ved hjelp av **Pyodide**.
 Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
@@ -18,11 +18,11 @@ Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
 - På små skjermer vises **+** for ny kodeblokk og en snakkeboble for KI-tilbakemelding. Tannhjulet ved siden av snakkeboblen åpner KI-innstillingene. Under **•••** finner du blant annet kopiering, lagringsstatus og tilbakestilling.
 - Velg **Stopp** for å avbryte en beregning. Hvis Python starter på nytt, må du kjøre koden som lager variablene på nytt. Teksten du har skrevet, blir stående.
 
-Alle kodevinduene på én side deler variabler og funksjoner. Kjør dem ovenfra og ned første gang. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.
+Eksemplene på én side deler variabler og funksjoner. Du kan starte i hvilken som helst fane. Kjør kodevinduene i fanen ovenfra og ned, også når du kommer tilbake fra en annen fane eller starter Python på nytt. Hvis du endrer en verdi, må du også kjøre vinduene som bruker verdien.
 
 ---
 
-### Python-eksempel
+### Eksempel – grafen til sinusfunksjonen
 
 ```{pyodide-python}
 #| label: ide
@@ -41,7 +41,7 @@ plt.show()
 
 ---
 
-### Figurer
+### Arbeid med figurer
 
 Avslutt med `plt.show()` for å vise figuren. Du kan laste den ned under plottet. Prøv å endre funksjonen i eksempelet og kjør koden igjen.
 
@@ -51,15 +51,15 @@ Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av l
 
 Velg **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.
 
-## Tilbakemelding
+## Feil og forbedringsforslag {#tilbakemelding}
 
-### Ordentlig metode
+### Meld en feil på GitHub
 Åpne ei sak på github <https://github.com/aacchhee/ingmat2_ntnu>. Lag en god beskrivelse av saka.
 
-### Den beste metoden
+### Foreslå en endring på GitHub
 Gå til github <https://github.com/aacchhee/ingmat2_ntnu>, clone repository (via fork), fix a bug, send pull request. 
 
-### Siste utvei
+### Kontakt faglærer på e-post
 Det er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til <andrey.chesnokov@ntnu.no> og beskriv saka i eposten.
 
 :::

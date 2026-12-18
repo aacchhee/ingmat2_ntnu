@@ -1,8 +1,8 @@
 ---
-title: "Del 3 – Transportligninger"
+title: "Del 3 – Transport med konstant hastighet"
 ---
 
-Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.
 
 ::: {.panel-tabset}
 

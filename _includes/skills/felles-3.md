@@ -4,13 +4,13 @@ Hver oppgave kjøres for seg. Bruk `return` for å gi svaret tilbake.
 
 **Oppgave 1–3 · Skriv funksjonen selv**
 
-#### 1. Hvor er bunnen?
+#### 1. Finn minimumspunktet
 
 Skriv `bunn(a, b)` som returnerer koordinatparet der $f(x,y)=(x-a)^2+(y+b)^2$ er minst.
 
 ```{py-exercise}
 #| label: felles-3-bunn
-#| caption: Hvor er bunnen?
+#| caption: Finn minimumspunktet
 #| task: Skriv bunn(a, b) som returnerer koordinatparet der f(x,y)=(x-a)^2+(y+b)^2 er minst.
 #| show-test-hints: true
 # Skriv koden her
@@ -29,13 +29,13 @@ def bunn(a, b):
     return (a, b)
 ```
 
-#### 2. Teststørrelsen
+#### 2. Determinanten til hessematrisen
 
 Hessematrisen har $a$ og $c$ på diagonalen og $b$ begge andre steder. Skriv `determinant(a, b, c)` som returnerer determinanten.
 
 ```{py-exercise}
 #| label: felles-3-determinant
-#| caption: Teststørrelsen
+#| caption: Determinanten til hessematrisen
 #| task: Hessematrisen har a og c på diagonalen og b begge andre steder. Skriv determinant(a, b, c) som returnerer determinanten.
 #| show-test-hints: true
 # Skriv koden her
@@ -55,13 +55,13 @@ def determinant(a, b, c):
     return a*c - b
 ```
 
-#### 3. Topp, bunn eller sadel?
+#### 3. Klassifiser det kritiske punktet
 
 I et kritisk punkt er Hessematrisen diagonal med to tall $a,c$ som ikke er null. Skriv `type_punkt(a, c)` som returnerer teksten `"min"`, `"maks"` eller `"sadel"`.
 
 ```{py-exercise}
 #| label: felles-3-type-punkt
-#| caption: Topp, bunn eller sadel?
+#| caption: Klassifiser det kritiske punktet
 #| task: I et kritisk punkt er Hessematrisen diagonal med to tall a,c som ikke er null. Skriv type_punkt(a, c) som returnerer teksten "min", "maks" eller "sadel".
 #| show-test-hints: true
 # Skriv koden her

@@ -56,13 +56,13 @@ def profil(x, t):
     return x**2-2*t
 ```
 
-#### 3. Velg riktig rand
+#### 3. Finn innstrømningssiden
 
 Skriv `innstrom(a)` som gir teksten `"venstre"` eller `"høyre"` for siden der signalet kommer inn i intervallet. Hastigheten $a$ er positiv mot høyre og aldri null.
 
 ```{py-exercise}
 #| label: pde-3-innstrom
-#| caption: Velg riktig rand
+#| caption: Finn innstrømningssiden
 #| task: Skriv innstrom(a) som gir teksten "venstre" eller "høyre" for siden der signalet kommer inn i intervallet. Hastigheten a er positiv mot høyre og aldri null.
 #| show-test-hints: true
 # Skriv koden her
@@ -86,33 +86,33 @@ def innstrom(a):
 
 #### 4. Tidsavhengig randverdi
 
-Koden setter begge endene av en liste med minst tre verdier til null. Endre venstre randverdi til $2t$. Returner listen med uendrede indre verdier og høyre rand lik null.
+Et signal kommer inn fra venstre. Koden setter den første verdien i listen til null. Endre venstre randverdi til $2t$. Returner listen med alle de andre verdiene uendret, også den ved utgangen.
 
 ```{py-exercise}
 #| label: pde-3-rand
 #| caption: Tidsavhengig randverdi
-#| task: Endre funksjonen rand(u, t). Koden setter begge endene av en liste med minst tre verdier til null. Endre venstre randverdi til 2t. Returner listen med uendrede indre verdier og høyre rand lik null.
+#| task: Endre funksjonen rand(u, t). Et signal kommer inn fra venstre. Koden setter den første verdien i listen til null. Endre venstre randverdi til 2t. Returner listen med alle de andre verdiene uendret, også den ved utgangen.
 #| show-test-hints: true
 def rand(u, t):
     v = u.copy()
-    v[0], v[-1] = 0, 0
+    v[0] = 0
     return v
 
 ## TESTS ##
-assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 4, 0))))(rand([1, 4, 5], 1)), "Den venstre randen har indeks 0."
-assert (lambda resultat: len(resultat) == 4 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -2, 4, 0))))(rand([3, -2, 4, 8], 0.25)), "Den venstre randen har indeks 0."
-assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 0))))(rand([2, 1, 3], 0)), "Den venstre randen har indeks 0."
+assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 4, 5))))(rand([1, 4, 5], 1)), "Den venstre randen har indeks 0."
+assert (lambda resultat: len(resultat) == 4 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -2, 4, 8))))(rand([3, -2, 4, 8], 0.25)), "Den venstre randen har indeks 0."
+assert (lambda resultat: len(resultat) == 3 and all(not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 3))))(rand([2, 1, 3], 0)), "Den venstre randen har indeks 0."
 
 ## RIGHT ##
 def rand(u, t):
     v = u.copy()
-    v[0], v[-1] = 2*t, 0
+    v[0] = 2*t
     return v
 
 ## WRONG ##
 def rand(u, t):
     v = u.copy()
-    v[0], v[-1] = 0, 0
+    v[0] = 0
     return v
 ```
 

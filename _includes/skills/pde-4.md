@@ -30,13 +30,13 @@ def fluks(u):
     return u**2
 ```
 
-#### 2. Hva blir igjen?
+#### 2. Netto endring i mengde
 
 Skriv `endring(inn, ut, dt)` som gir endringen i mengde når det strømmer `inn` enheter inn og `ut` enheter ut per sekund i `dt` sekunder.
 
 ```{py-exercise}
 #| label: pde-4-endring
-#| caption: Hva blir igjen?
+#| caption: Netto endring i mengde
 #| task: Skriv endring(inn, ut, dt) som gir endringen i mengde når det strømmer inn enheter inn og ut enheter ut per sekund i dt sekunder.
 #| show-test-hints: true
 # Skriv koden her
@@ -117,13 +117,13 @@ def bolge(v, h):
     return "sprang"
 ```
 
-#### 5. Bytt til Burgers-fluks
+#### 5. Bruk fluksen i Burgers ligning
 
 Startkoden bruker fluksen $f(u)=u$. Endre bare fluksfunksjonen til $f(u)=u^2/2$. Behold oppdateringen med naboverdiene `v` og `h` og forholdet `r` mellom tidssteg og romsteg.
 
 ```{py-exercise}
 #| label: pde-4-steg
-#| caption: Bytt til Burgers-fluks
+#| caption: Bruk fluksen i Burgers ligning
 #| task: Endre funksjonen steg(v, h, r). Startkoden bruker fluksen f(u)=u. Endre bare fluksfunksjonen til f(u)=u^2/2. Behold oppdateringen med naboverdiene v og h og forholdet r mellom tidssteg og romsteg.
 #| show-test-hints: true
 def steg(v, h, r):

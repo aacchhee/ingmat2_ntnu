@@ -30,13 +30,13 @@ def hoyde(x, y):
     return x**2 + y
 ```
 
-#### 2. Et punkt på en kurve
+#### 2. Koordinatene til et punkt på en kurve
 
 En kurve er gitt ved $x=t$ og $y=t^2-1$. Skriv `punkt(t)` som returnerer begge koordinatene i rekkefølgen $x,y$, som et par.
 
 ```{py-exercise}
 #| label: felles-1-punkt
-#| caption: Et punkt på en kurve
+#| caption: Koordinatene til et punkt på en kurve
 #| task: En kurve er gitt ved x=t og y=t^2-1. Skriv punkt(t) som returnerer begge koordinatene i rekkefølgen x,y, som et par.
 #| show-test-hints: true
 # Skriv koden her

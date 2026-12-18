@@ -54,13 +54,13 @@ def frem(f0, f1, h):
     return f1-f0
 ```
 
-#### 3. Les en rute
+#### 3. Hent en verdi fra rutenettet
 
 En flate er lagret som en liste av rader. Skriv `verdi(z, i, j)` som henter verdien i rad `i`, kolonne `j`. Begge indeksene starter på null.
 
 ```{py-exercise}
 #| label: pde-2-verdi
-#| caption: Les en rute
+#| caption: Hent en verdi fra rutenettet
 #| task: En flate er lagret som en liste av rader. Skriv verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null.
 #| show-test-hints: true
 # Skriv koden her

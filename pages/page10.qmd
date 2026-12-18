@@ -1,18 +1,18 @@
 ---
-title: "Del 5 – Poissonligning"
+title: "Del 5 – Poissonligningen i én dimensjon"
 ---
 
-Kjør eksemplene i rekkefølge fra første fane. Grunnoppgavene kan du gjøre uavhengig av eksemplene.
+Velg en fane og kjør kodevinduene i den fanen ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen.
 
 ::: {.panel-tabset}
 
 {{< include ../_includes/module_pde/m10_1.md >}}
 
-## 5.6 Grunnoppgaver {#grunnoppgaver}
+## 5.5 Grunnoppgaver {#grunnoppgaver}
 {{< include ../_includes/skills/pde-5.md >}}
 
 :::
 
 ::: {.lesson-related}
-**Se også** · [Numerisk derivasjon](page7.qmd#pde-2-3) · [Fra Poisson til varme](page11.qmd#pde-9-2) · [Poisson i 2D](page12.qmd#pde-10-1)
+**Se også** · [Numerisk derivasjon](page7.qmd#pde-2-3) · [Fra Poissonligningen til varmeligningen](page11.qmd#pde-9-2) · [Poisson i 2D](page12.qmd#pde-10-1)
 :::

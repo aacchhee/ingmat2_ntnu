@@ -38,12 +38,12 @@ Hver del avsluttes med fem **grunnoppgaver** i Python. I de tre første skriver 
 
 ## Animasjoner {#animasjoner}
 
-Kjør koden fra starten av kapitlet før du starter animasjonen.
+Åpne fanen du vil se. Kjør kodevinduene i den fanen ovenfra og ned.
 
-- [Transport](pages/page6.qmd#pde-1-2) · [Analytisk løsning](pages/page8.qmd#pde-3-1) · [Lax–Friedrichs](pages/page8.qmd#pde-3-3)
-- [Sjokk](pages/page9.qmd#pde-6-3) · [Sjokk i fart](pages/page9.qmd#pde-6-4) · [Fortynningsbølge](pages/page9.qmd#pde-6-5)
-- [Varme i 1D](pages/page11.qmd#pde-9-4) · [Varme i 2D](pages/page13.qmd#pde-11-4)
+- [Transport](pages/page6.qmd#pde-1-2) · [Analytisk løsning](pages/page8.qmd#pde-3-1) · [Numerisk transport](pages/page8.qmd#pde-3-3)
+- [Hvordan sjokk oppstår](pages/page9.qmd#pde-6-3) · [Sjokkets hastighet](pages/page9.qmd#pde-6-4) · [Fortynningsbølge](pages/page9.qmd#pde-6-5)
+- [Varmeledning i en stav](pages/page11.qmd#pde-9-4) · [Varmeledning i en plate](pages/page13.qmd#pde-11-4)
 
 ## Arbeid med Python
 
-Kodevinduene i eksemplene på samme side deler variabler. Grunnoppgavene kjøres hver for seg. Kjør dem ovenfra og ned, fra første fane. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.
+Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver grunnoppgave kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.

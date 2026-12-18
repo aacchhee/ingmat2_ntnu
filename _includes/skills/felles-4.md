@@ -4,13 +4,13 @@ Hver oppgave kjøres for seg. Bruk `return` for å gi svaret tilbake.
 
 **Oppgave 1–3 · Skriv funksjonen selv**
 
-#### 1. Første orden
+#### 1. Lineær tilnærming til kvadratroten
 
 For $f(x)=\sqrt{x}$ er $f(1)=1$ og $f'(1)=1/2$. Skriv `lineaer(h)` som returnerer førsteordens Taylor-tilnærming til $f(1+h)$.
 
 ```{py-exercise}
 #| label: felles-4-lineaer
-#| caption: Første orden
+#| caption: Lineær tilnærming til kvadratroten
 #| task: For f(x)=\sqrt{x} er f(1)=1 og f'(1)=1/2. Skriv lineaer(h) som returnerer førsteordens Taylor-tilnærming til f(1+h).
 #| show-test-hints: true
 # Skriv koden her
@@ -30,13 +30,13 @@ def lineaer(h):
     return 1 + h
 ```
 
-#### 2. Andre orden
+#### 2. Andregradstilnærming til eksponentialfunksjonen
 
 Skriv `andre(h)` for Taylorpolynomet av grad 2 til $e^h$ om null. Funksjonen og de to første deriverte er alle 1 i null.
 
 ```{py-exercise}
 #| label: felles-4-andre
-#| caption: Andre orden
+#| caption: Andregradstilnærming til eksponentialfunksjonen
 #| task: Skriv andre(h) for Taylorpolynomet av grad 2 til e^h om null. Funksjonen og de to første deriverte er alle 1 i null.
 #| show-test-hints: true
 # Skriv koden her

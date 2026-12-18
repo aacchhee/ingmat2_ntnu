@@ -20,7 +20,7 @@ Rediger sidene i `pages/` og eksemplene i `_includes/`.
 [Figurveiledningen](MATPLOTLIB_STYLE_GUIDE.md) viser hvordan du lager
 plott og animasjoner som virker både på nettsiden og i Jupyter.
 
-Kjør kodevinduene ovenfra og ned på hver side. Prøv også en endring
+Kjør kodevinduene ovenfra og ned i hver fane. Prøv også en endring
 uten å kjøre cellen. Velg **Last ned som Jupyter-notatbok (.ipynb)** og
 sjekk at den nye koden er med. Bruk Jupyter med NumPy og Matplotlib
 for å kjøre notatboken fra starten.
@@ -31,16 +31,28 @@ av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
 ### Navigasjon
 
 Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
-`## 7.3 Kroneckerprodukt {#pde-10-3}`. Bruk vanlige underoverskrifter
+`## 7.3 Matrise og randverdier {#pde-10-3}`. Bruk vanlige underoverskrifter
 og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
 fane hentes fra overskriftene. Legg lenker til beslektede temaer i
 `.lesson-related` etter fanene, for eksempel
 `[Kroneckerprodukt](page12.qmd#pde-10-3)`.
 
-Fanene deler Python-tilstand. En lenke til en annen side åpner et eget
-Python-miljø. Oppgi hvilke tidligere kodevinduer som må kjøres når et
-eksempel bygger på dem. Kjør `python scripts/check-course.py` etter
-rendering for å kontrollere fanene og lokale lenker med fragment.
+Du kan starte i hvilken som helst fane. Kodevinduene på en side bruker
+samme Python-miljø. Ved fanebytte eller omstart kjører du vinduene i den
+valgte fanen fra toppen. Endringer i en annen fane overføres ikke til
+startkoden her.
+
+Legg felles beregninger mellom `# begin: navn` og `# end` i et kodevindu.
+Skriv `# reuse: navn` i senere kodevinduer som trenger egne kopier.
+`scripts/tab-examples.lua` setter inn koden ved rendering. Studentene
+ser den i kodevinduet og får den med i Jupyter. Hold figurer, animasjoner
+og kode som ber om inndata utenfor slike utdrag.
+
+Etter rendering sjekker `python scripts/check-course.py` lenkene og
+fanene. `python scripts/check-examples.py` kjører de ferdige eksemplene
+med tomt navnerom for hver fane og tester utvalgte numeriske resultater.
+Til den siste kontrollen trenger du NumPy og Matplotlib
+(`python -m pip install numpy matplotlib`).
 
 ### Grunnoppgaver
 

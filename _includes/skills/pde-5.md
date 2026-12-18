@@ -56,13 +56,13 @@ def krumning(v, m, h, dx):
     return (v-2*m+h)/dx
 ```
 
-#### 3. Midten av matrisen
+#### 3. Koeffisienten på hoveddiagonalen
 
 For $u_{xx}=f$ bruker vi trepunktsformelen. Skriv `diagonal(dx)` som returnerer koeffisienten foran den midtre verdien når steglengden er `dx`.
 
 ```{py-exercise}
 #| label: pde-5-diagonal
-#| caption: Midten av matrisen
+#| caption: Koeffisienten på hoveddiagonalen
 #| task: For u_{xx}=f bruker vi trepunktsformelen. Skriv diagonal(dx) som returnerer koeffisienten foran den midtre verdien når steglengden er dx.
 #| show-test-hints: true
 # Skriv koden her
