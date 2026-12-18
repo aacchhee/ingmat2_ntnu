@@ -59,6 +59,13 @@ jobs:
         with:
           name: site
           path: _site
+      - name: Keep shared preview links working after publication
+        run: |
+          test -f _site/index.html
+          test ! -e _site/previews
+          cp -a _site "$RUNNER_TEMP/ctm-assessment"
+          mkdir _site/previews
+          mv "$RUNNER_TEMP/ctm-assessment" _site/previews/
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

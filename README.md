@@ -27,6 +27,8 @@ for å kjøre notatboken fra starten.
 
 GitHub Actions bygger og kontrollerer endringsforslag. Bare en oppdatering
 av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
+Etter overgangen publiseres samme versjon også på `previews/ctm-assessment/`
+slik at delte lenker til kapitler og faner fortsatt virker.
 
 ### Navigasjon
 
