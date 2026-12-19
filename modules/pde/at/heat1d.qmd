@@ -1,0 +1,28 @@
+---
+title: "6 – Varmeledning i en stav"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+## 6.1 Randbetingelser {#pde-9-1}
+{{< include /_includes/pde/at/heat1d/boundaries.md >}}
+
+## 6.2 Fra rom til tid {#pde-9-2}
+{{< include /_includes/pde/at/heat1d/time-stepping.md >}}
+
+## 6.3 Eulers metode {#pde-9-3}
+{{< include /_includes/pde/at/heat1d/euler.md >}}
+
+## 6.4 Avkjøling over tid {#pde-9-4}
+{{< include /_includes/pde/at/heat1d/cooling.md >}}
+
+## 6.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/heat1d/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Dirichletbetingelser](poisson1d.qmd#pde-8-4) · [Eulers metode i to dimensjoner](heat2d.qmd#pde-11-2)
+:::

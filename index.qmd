@@ -10,10 +10,10 @@ Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hv
 
 Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den første linjen i funksjonen er fylt ut i alle oppgavene. I de tre første skriver du resten av koden selv. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart. I kapitlene om partielle differensialligninger får du også en sjette oppgave. Der skal du finne og rette en feil i en løsning. Bruk **Kjør** og sammenlign resultatet med det du forventer.
 
-{{< include _includes/overview.md >}}
+{{< include _includes/site/overview.md >}}
 
 ## Arbeid med Python
 
 Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver oppgave i **Basic python** kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.
 
-{{< include _includes/contributors.md >}}
+{{< include _includes/site/contributors.md >}}

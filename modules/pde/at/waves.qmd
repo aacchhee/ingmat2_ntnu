@@ -1,0 +1,31 @@
+---
+title: "4 – Bevaringslover og bølger"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+## 4.1 Strøm og bevaring {#pde-6-1}
+{{< include /_includes/pde/at/waves/conservation.md >}}
+
+## 4.2 Burgers ligning {#pde-6-2}
+{{< include /_includes/pde/at/waves/burgers.md >}}
+
+## 4.3 Hvordan sjokk oppstår {#pde-6-3}
+{{< include /_includes/pde/at/waves/shock-formation.md >}}
+
+## 4.4 Sjokkets hastighet {#pde-6-4}
+{{< include /_includes/pde/at/waves/shock-speed.md >}}
+
+## 4.5 Fortynningsbølge {#pde-6-5}
+{{< include /_includes/pde/at/waves/rarefaction.md >}}
+
+## 4.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/waves/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Lax–Friedrichs for transport](transport.qmd#pde-3-3) · [Varmeligningen](heat1d.qmd#pde-9-1)
+:::

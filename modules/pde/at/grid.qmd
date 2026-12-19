@@ -1,0 +1,26 @@
+---
+title: "2 – Rutenett og numerisk derivasjon"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Grafer og flater {#pde-2-1}
+{{< include /_includes/pde/at/grid/graphs.md >}}
+
+## 2.2 Rutenett {#pde-2-2}
+{{< include /_includes/pde/at/grid/mesh.md >}}
+
+## 2.3 Differanseformler {#pde-2-3}
+{{< include /_includes/pde/at/grid/differences.md >}}
+
+## 2.4 Partiellderiverte {#pde-2-4}
+{{< include /_includes/pde/at/grid/partials.md >}}
+
+## 2.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/grid/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Visualisering](surfaces.qmd#visualisering) · [Partiellderiverte](partials.qmd#partiellderiverte) · [Taylors teorem](taylor.qmd#taylors-teorem)
+:::

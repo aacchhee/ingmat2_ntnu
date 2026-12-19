@@ -12,6 +12,7 @@ import symtable
 from tempfile import TemporaryDirectory
 
 import yaml
+from chapters import GUIDE, chapter_folder
 from course_links import Links, verify
 from overview import ROOT, anchor, module, read_yaml, tables
 
@@ -26,7 +27,7 @@ def plan(code):
     modules = [module(name) for name in read_yaml(COURSES / f"{code}.yml")["modules"]]
     if len(modules) < 2 or modules[0]["name"] != "felles" or len({m["key"] for m in modules}) != len(modules):
         raise ValueError(f"{code}: start with felles and select one variant per subject")
-    pages = {"python": ROOT / "pages/python.qmd"}
+    pages = {"python": GUIDE}
     for m in modules:
         if pages.keys() & m["paths"].keys():
             raise ValueError(f"{code}: duplicate chapter names in {m['name']}")
@@ -57,14 +58,14 @@ Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic pyt
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
 egne endringer nederst på siden. Du finner også nedlastingen under **Eksporter svarene mine** i innstillingene.
 
-{{{{< include _includes/contributors.md >}}}}
+{{{{< include _includes/site/contributors.md >}}}}
 """
 
 
 def prepare(code, work, modules, pages):
     # Keep only selected sources in the render tree, including for Quarto search.
     (work / "pages").mkdir(parents=True)
-    for folder in ("_includes", "_extensions", "feedback", "figures"):
+    for folder in ("_includes/site", "_extensions", "feedback", "figures"):
         shutil.copytree(ROOT / folder, work / folder)
     (work / "scripts").mkdir()
     shutil.copy2(ROOT / "scripts/tab-examples.lua", work / "scripts")
@@ -93,9 +94,9 @@ def prepare(code, work, modules, pages):
 
     for slug, source in pages.items():
         text = source.read_text()
-        # Only copy the local reference plots used by this chapter.
-        for image in re.findall(r"!\[[^\]]*\]\(([\w-]+\.webp)\)", text):
-            shutil.copy2(source.with_name(image), work / "pages")
+        if source != GUIDE:  # The guide is part of the shared site files.
+            folder = chapter_folder(source)
+            shutil.copytree(folder, work / folder.relative_to(ROOT))
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if slug in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)

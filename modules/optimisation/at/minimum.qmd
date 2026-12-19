@@ -5,44 +5,15 @@ title: "2 – Minste verdi"
 ::: {.panel-tabset}
 
 ## 2.1 Innføring
-
-Hvilket tilbud er billigst? Vi kan sammenligne kostnadene ved to valg.
+{{< include /_includes/optimisation/at/minimum/intro.md >}}
 
 ## 2.2 Eksempel
-
-Vi trenger 3 deler. Fra forrige kapittel vet vi at det koster 16 kroner å lage dem. En leverandør tilbyr alle tre for 15 kroner. Den minste kostnaden er 15 kroner, og valget som gir denne kostnaden, er å kjøpe delene.
+{{< include /_includes/optimisation/at/minimum/example.md >}}
 
 ## 2.3 Tenk gjennom
-
-Hva bør vi returnere hvis prisene er like?
+{{< include /_includes/optimisation/at/minimum/reflection.md >}}
 
 ## 2.4 Basic python {#basicpython quiz=basic-python}
-
-#### 1. Minste verdi
-
-Fullfør `billigst(a, b)`. Returner den laveste av prisene a og b. Du kan bruke min. Bytt ut `pass` med en linje som begynner med `return`.
-
-```{py-exercise}
-#| label: optimisation-at-minimum
-#| caption: Minste verdi
-#| task: Fullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min.
-#| show-test-hints: true
-def billigst(a, b):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 2) < 1e-8)(billigst(2, 3)), "Sjekk verdien av billigst(2, 3)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(billigst(1.5, 2)), "Ta med ørene når du returnerer prisen."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(billigst(5, 1)), "Sjekk verdien av billigst(5, 1)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 4) < 1e-8)(billigst(4, 4)), "Sjekk verdien av billigst(4, 4)."
-
-## RIGHT ##
-def billigst(a, b):
-    return min(a,b)
-
-## WRONG ##
-def billigst(a, b):
-    return -1
-```
+{{< include /_includes/optimisation/at/minimum/basic-python.md >}}
 
 :::

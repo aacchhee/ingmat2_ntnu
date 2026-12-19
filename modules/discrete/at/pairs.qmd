@@ -5,46 +5,15 @@ title: "1 – Par og oddetall"
 ::: {.panel-tabset}
 
 ## 1.1 Innføring
-
-Vi har brukt rutenett og tidssteg for å beregne temperaturer. Hva kan vi telle i et slikt rutenett? Hvis vi setter ni målepunkter sammen to og to, hvor mange blir til overs?
-
-Vi kan stille det samme spørsmålet om personer som danner par. Når vi deler et heltall på 2, er resten enten 0 eller 1.
+{{< include /_includes/discrete/at/pairs/intro.md >}}
 
 ## 1.2 Eksempel
-
-Med 7 personer kan vi lage 3 par. Én person blir til overs.
+{{< include /_includes/discrete/at/pairs/example.md >}}
 
 ## 1.3 Tenk gjennom
-
-Hvor mange blir til overs med 12 personer?
+{{< include /_includes/discrete/at/pairs/reflection.md >}}
 
 ## 1.4 Basic python {#basicpython quiz=basic-python}
-
-#### 1. Par og oddetall
-
-Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren `%`. Bytt ut `pass` med en linje som begynner med `return`.
-
-```{py-exercise}
-#| label: discrete-at-pairs
-#| caption: Par og oddetall
-#| task: Fullfør til_overs(n). Returner resten når n deles på 2. Bruk operatoren %.
-#| show-test-hints: true
-def til_overs(n):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(2)), "Sjekk verdien av til_overs(2)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(5)), "Sjekk verdien av til_overs(5)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(4)), "Sjekk verdien av til_overs(4)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(9)), "Lag par av de ni målepunktene. Hvor mange mangler en partner?"
-
-## RIGHT ##
-def til_overs(n):
-    return n%2
-
-## WRONG ##
-def til_overs(n):
-    return -1
-```
+{{< include /_includes/discrete/at/pairs/basic-python.md >}}
 
 :::

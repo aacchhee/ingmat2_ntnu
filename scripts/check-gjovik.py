@@ -10,7 +10,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from numpy.testing import assert_allclose
 
-from overview import module
+from overview import ROOT, module
+from chapters import chapter_folder, lesson_text
 
 
 def run(code, label):
@@ -27,7 +28,7 @@ def run(code, label):
 def examples(name, figures=False):
     data = {}
     for path in module(name)["paths"].values():
-        text = path.read_text()
+        text = lesson_text(path)
         for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
             label = re.search(r"^#\| label: (.+)$", code, re.M)[1]
             assert label not in data, label
@@ -35,12 +36,12 @@ def examples(name, figures=False):
             env["source"] = code
             data[label] = env
             if name == "optimisation/g" and "matplotlib" in code:
-                stem = label.removeprefix("opti-g-")
+                stem = label.removeprefix(f"opti-g-{path.stem}-")
                 assert "#| code-fold: true" not in code, label
                 assert "plt.show()" in code, label
-                large = stem in ("descent-bowl", "search-baner")
-                image = path.with_suffix(".webp") if large else path.with_name(stem + ".webp")
-                if f"]({image.name})" in text:
+                large = stem in ("bowl", "baner")
+                image = chapter_folder(path) / f"{stem}.webp"
+                if f"](/{image.relative_to(ROOT).as_posix()})" in text:
                     if figures:
                         env["fig"].savefig(image, dpi=160 if large else 125, bbox_inches="tight",
                                            pil_kwargs={"quality": 93 if large else 87})

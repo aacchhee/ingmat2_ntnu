@@ -1,0 +1,25 @@
+---
+title: "8 – Varmeledning i en plate"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+## 8.1 Start- og randverdier {#pde-11-1}
+{{< include /_includes/pde/at/heat2d/initial-boundary-data.md >}}
+
+## 8.2 Temperatur i 3D {#pde-11-2}
+{{< include /_includes/pde/at/heat2d/temperature-map.md >}}
+
+## 8.3 Temperatur over tid {#pde-11-4}
+{{< include /_includes/pde/at/heat2d/animation.md >}}
+
+## 8.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/heat2d/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Eulers metode i én dimensjon](heat1d.qmd#pde-9-3) · [Kroneckerprodukt](poisson2d.qmd#pde-10-3) · [Randbetingelser i 2D](poisson2d.qmd#pde-10-4)
+:::

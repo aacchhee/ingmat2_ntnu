@@ -26,4 +26,4 @@ __pycache__/
 
 # Generated course sites and reference overview
 /site/
-/_includes/overview.md
+/_includes/site/overview.md

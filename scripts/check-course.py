@@ -1,7 +1,7 @@
 """Check source cells against the rendered CTM pages after quarto render."""
 from html.parser import HTMLParser
 from pathlib import Path
-from chapters import PDE, COMMON
+from chapters import PDE, COMMON, lesson_text
 import ast
 import json
 import re
@@ -34,10 +34,6 @@ class Page(HTMLParser):
             self.cells += 1
 
 
-def expand(match):
-    return (page.parent / match[1]).read_text(encoding="utf8")
-
-
 root = Path(__file__).resolve().parents[1]
 site = root / "_site"
 assert (site / "index.html").exists() and (site / "coi-serviceworker.js").exists()
@@ -46,7 +42,7 @@ exercise_ids = set()
 pages = sorted((root / "pages").glob("*.qmd"))
 documents = {}
 for page in pages:
-    source = re.sub(r"\{\{< include (\S+) >\}\}", expand, page.read_text(encoding="utf8"))
+    source = lesson_text(page)
     output = page.with_suffix(".html").name
     cells = re.findall(r"^```\{pyodide-python\}\n(.*?)^```", source, re.M | re.S)
     html = (site / "pages" / output).read_text(encoding="utf8")

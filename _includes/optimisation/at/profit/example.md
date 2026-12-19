@@ -1,0 +1,1 @@
+Vi kan velge én av to leveranser. Tre kasser gir 12 kroner i inntekt og koster 8 kroner å frakte. Fortjenesten er $12-8=4$ kroner. Fire kasser gir 14 kroner i inntekt og koster 11 kroner å frakte. Hvilken leveranse gir størst fortjeneste?

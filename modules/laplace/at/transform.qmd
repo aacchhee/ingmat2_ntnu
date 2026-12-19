@@ -5,54 +5,15 @@ title: "4 – Fra tid til transform"
 ::: {.panel-tabset}
 
 ## 4.1 Innføring
-
-Hvordan kan vi beskrive et konstant signal på en annen måte? Vi ganger signalet $f(t)$ med en avtakende vekt $e^{-st}$ og finner arealet med fortegn fra tid null. For hvert positivt tall $s$ får vi én verdi av laplacetransformen $F(s)$ når integralet finnes.
+{{< include /_includes/laplace/at/transform/intro.md >}}
 
 ## 4.2 Eksempel
-
-For et konstant signal med verdi 1 fra tid null får vi
-
-$$
-F(s)=\int_0^\infty e^{-st}\,dt
-=\left[-\frac{e^{-st}}s\right]_0^\infty
-=\frac1s,\qquad s>0.
-$$
-
-Vekten går mot 0 når tiden øker. Med $s=0$ ville vekten vært 1 hele tiden og arealet uendelig.
+{{< include /_includes/laplace/at/transform/example.md >}}
 
 ## 4.3 Tenk gjennom
-
-Hvilken verdi får transformen når $s=4$? Hva skjer med arealet hvis du dobler $s$?
-
-Vi har sett på et signal som er konstant etter start. I fourieranalyse undersøker vi signaler som svinger. Hvordan kan flere svingninger til sammen gi én tone?
+{{< include /_includes/laplace/at/transform/reflection.md >}}
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
-
-#### 1. Fra tid til transform
-
-Fullfør `transform(s)`. Returner verdien av 1/s for et positivt tall s. Bytt ut `pass` med en linje som begynner med `return`.
-
-```{py-exercise}
-#| label: laplace-at-transform
-#| caption: Fra tid til transform
-#| task: Fullfør transform(s). Returner verdien av 1/s for et positivt tall s.
-#| show-test-hints: true
-def transform(s):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(transform(2)), "Sjekk verdien av transform(2)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.2) < 1e-8)(transform(5)), "Sjekk verdien av transform(5)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.25) < 1e-8)(transform(4)), "Sjekk verdien av transform(4)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1/3)) < 1e-8)(transform(3)), "Bruk brøken uten å runde av."
-
-## RIGHT ##
-def transform(s):
-    return 1/s
-
-## WRONG ##
-def transform(s):
-    return -1
-```
+{{< include /_includes/laplace/at/transform/basic-python.md >}}
 
 :::

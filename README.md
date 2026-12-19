@@ -16,18 +16,48 @@ på emnesidene, inkludert tekst, figurer, oppgaver og kode, publisert under
 Se [LICENSE](LICENSE) for hele lisensteksten. Tredjepartsmateriale og
 avhengigheter beholder sine egne lisenser og krav til kreditering.
 
-Bidragsyterne står i [den felles oversikten](_includes/contributors.md).
+Bidragsyterne står i [den felles oversikten](_includes/site/contributors.md).
 Listen vises på forsiden av hvert emne.
+
+## Finn riktig fane
+
+Hver fane har én Markdown-fil. Dette gjelder også prøvekapitlene og
+Python-veiledningen. Start i `courses/<emnekode>.yml` og følg modulnavnet til
+`modules/`. Der finner du kapittelrekkefølgen i `module.yml`.
+
+I kapitlets `.qmd`-fil står innledningen, fanetitlene i riktig rekkefølge og
+lenkene til andre kapitler. Under hver fanetittel peker én `include` på
+filen du redigerer. Du kan følge stien direkte i GitHub.
+
+```text
+_includes/<modul>/<studiested>/<kapittel>/<fane>.md
+```
+
+| Mappe | Hvem bruker innholdet? | Eksempel |
+| --- | --- | --- |
+| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/surfaces/plotting.md) |
+| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/transport/numerical-transport.md) |
+| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/filters/resonance.md) |
+| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/string/weekly-problem.md) |
+
+For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/fit.qmd).
+Endre oppgavene i [basic-python.md](_includes/optimisation/g/fit/basic-python.md).
+En endring i en delt fil gjelder alle emnene som bruker den.
+
+[Python-veiledningen](pages/python.qmd) bruker `_includes/site/all/python/`.
+Felles navigasjon, verktøylinje, nedlasting og bidragsytere ligger i
+`_includes/site/`. Skriptet `scripts/overview.py` lager oversikten for
+referansebygget fra modulbeskrivelsene.
 
 ## Interaktive figurer
 
 Hold kapitlene i Quarto og Markdown. Legg hver interaktive figur i en egen
-fil i `_includes/figures/` og JavaScript-koden i `figures/`. Dette gjelder
+fil i samme mappe som fanen og JavaScript-koden i `figures/`. Dette gjelder
 også eventuelle JSXGraph-figurer. I kapitlet trenger du bare én linje,
 for eksempel
 
 ```markdown
-{{< include /_includes/figures/road.html >}}
+{{< include /_includes/optimisation/g/constraints/road.html >}}
 ```
 
 Bruk vanlige bildelenker med alternativ tekst for SVG-tegninger.
@@ -76,6 +106,8 @@ bare de valgte kapitlene i et midlertidig prosjekt. Hvert emne får egen
 søkefil, innholdsfortegnelse, oversikt og nøkkel for lagrede svar.
 
 Et kodevindu og en oppgave på samme side må ha ulike verdier for `#| label:`.
+For nye kodevinduer kan du bruke modul, studiested, kapittel og tema,
+for eksempel `pde-at-transport-characteristics`.
 Bruk samme etikett når et kapittel deles mellom emner. Emnekoden og siden
 skiller de lagrede svarene. Bygget stopper hvis en etikett brukes to ganger
 på samme side eller lagring blir slått av. Gi også funksjonene i oppgavene
@@ -119,8 +151,9 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
 1. Finn modulens `module.yml`. Listen `chapters` gir rekkefølgen.
    Bruk korte filnavn som `grid.qmd` og behold dem når du endrer tittelen.
 2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
-   felleskapitlene og PDE-kapitlene ligger i `pages/`. Kapittelnummeret i
-   tittelen følger plasseringen i modulen og begynner på 1 i hver modul.
+   kapitlene viser hvordan du legger én `include` under hver fanetittel.
+   Kapittelnummeret i tittelen begynner på 1 i hver modul. Bruk beskrivende
+   filnavn som `sampling.md` slik at du kan endre rekkefølgen uten å flytte filer.
 3. Skriv et spørsmål og et sammendrag under den samme nøkkelen i `overview`.
    Alle kursoversiktene henter teksten herfra. Byggingen stopper hvis
    beskrivelsen mangler.
@@ -143,7 +176,7 @@ beregningene og figurene. Lydforsøket lager tonene i nettleseren.
 ### Laplacetransformasjon på Gjøvik
 
 IMAG2012 bruker de seks kapitlene i `modules/laplace/g/`.
-Rediger kapitteltekst, kodevinduer og oppgaver i den aktuelle QMD-filen og
+Rediger tekst, kodevinduer og oppgaver i fanefilene under `_includes/laplace/g/` og
 oppdater beskrivelsen i `module.yml` når innholdet endres. Hvert kodevindu
 kan kjøres for seg. Bygg emnet med `python scripts/build_courses.py imag2012`.
 Kjør `python scripts/check-laplace.py` med NumPy, Matplotlib, SciPy og
@@ -157,8 +190,8 @@ resultatet. De fem oppgavene i **Basic python** trener på små deler av
 beregningen. Bygg med `python scripts/build_courses.py imag2023`.
 
 Regneeksemplene kan følges for hånd. Koden som tegner figurene med Matplotlib,
-er synlig fra starten. Referansefigurene ligger ved siden
-av kapitlene som WebP-filer. Tegneprogrammene kan kjøres uavhengig av
+er synlig fra starten. Referansefigurene ligger sammen
+med fanefilene i `_includes/optimisation/g/` som WebP-filer. Tegneprogrammene kan kjøres uavhengig av
 de korte eksemplene.
 Etter endringer i tegnekoden lager du figurene på nytt med
 `python scripts/check-gjovik.py --figures`. Uten `--figures` kontrollerer
@@ -177,7 +210,9 @@ velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
 når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
 
-Rediger sidene i `pages/` og eksemplene i `_includes/`.
+Referansesidene i `pages/` henter kapitlene fra `modules/felles/` og
+`modules/pde/at/`. Slik har hvert kapittel én kilde og samme nettadresse
+som før. Unntaket er Python-veiledningen, som brukes i alle emner.
 [Figurveiledningen](MATPLOTLIB_STYLE_GUIDE.md) viser hvordan du lager
 plott og animasjoner som virker både på nettsiden og i Jupyter.
 
@@ -226,9 +261,10 @@ for check in scripts/check-*.py; do python "$check" || exit 1; done
 
 ### Basic python
 
-Hver fagdel avsluttes med fanen **Basic python** (`#basicpython`). De fem oppgavene i
-`_includes/skills/` bruker `py-exercise` og deler ingen variabler med
-kodeeksemplene. Alle fem har et ferdig funksjonshode. I de tre første
+Hvert kapittel avsluttes med fanen **Basic python** (`#basicpython`).
+Oppgavene ligger i `basic-python.md` i kapittelmappen. De bruker
+`py-exercise` og deler ingen variabler med kodeeksemplene. I et ferdig
+kapittel er det fem oppgaver. Alle fem har et ferdig funksjonshode. I de tre første
 erstatter studenten `pass` med sin egen kode. I fellesmodulen sperrer
 `py-exercise.forbidden-imports` import av SymPy på sidenivå.
 Regelen gjelder ikke kodevinduene i teorien eller oppgavene i PDE-modulen.
@@ -248,7 +284,7 @@ nivåer skal KI la studenten finne svaret og skrive rettingen selv.
 
 Behold `{#basicpython quiz=basic-python}` på faneoverskriften.
 CTM Assessment beregner poengsummen for de fem oppgavene og viser
-delpoeng. `_includes/navigation.html` flytter de samme fem knappene inn
+delpoeng. `_includes/site/navigation.html` flytter de samme fem knappene inn
 i fanen på både små og store skjermer. Ingen egen poengsum lagres.
 
 Hvert ferdige PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker

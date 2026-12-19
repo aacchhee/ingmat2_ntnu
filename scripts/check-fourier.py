@@ -10,6 +10,7 @@ import numpy as np
 from numpy.testing import assert_allclose
 
 from overview import module
+from chapters import lesson_text
 
 
 def run_example(code, label):
@@ -26,7 +27,7 @@ def run_example(code, label):
 def examples():
     data = {}
     for week, path in enumerate(module("fourier")["paths"].values(), 1):
-        text = path.read_text()
+        text = lesson_text(path)
         assert text.count("::: {.panel-tabset}") == 1
         assert text.count("```{py-exercise}") == 5
         assert f"## {week}.7 Basic python " in text

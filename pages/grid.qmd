@@ -1,16 +1,1 @@
----
-title: "2 – Rutenett og numerisk derivasjon"
----
-
-::: {.panel-tabset}
-
-{{< include ../_includes/module_pde/m7_1.md >}}
-
-## 2.5 Basic python {#basicpython quiz=basic-python}
-{{< include ../_includes/skills/pde-2.md >}}
-
-:::
-
-::: {.lesson-related}
-**Se også** · [Visualisering](surfaces.qmd#visualisering) · [Partiellderiverte](partials.qmd#partiellderiverte) · [Taylors teorem](taylor.qmd#taylors-teorem)
-:::
+{{< include /modules/pde/at/grid.qmd >}}

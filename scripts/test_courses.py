@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 import overview
+from chapters import GUIDE, chapter_folder
 from overview import module, tables
 
 import build_courses as courses
@@ -42,6 +43,48 @@ class Courses(unittest.TestCase):
         for code in ("imag2012", "imaa2022", "imat2022", "imag2023"):
             modules, _ = courses.plan(code)
             self.assertEqual("Prøveinnhold" in courses.homepage(code, modules), code == "imag2023")
+
+    def test_one_markdown_file_per_tab(self):
+        # Only the introduction, tab titles and chapter links live in the QMD.
+        root = courses.ROOT
+        seen = set()
+        for source in [GUIDE, *overview.MODULES.rglob("*.qmd")]:
+            with self.subTest(chapter=source.relative_to(root)):
+                folder = chapter_folder(source)
+                panel = source.read_text().split("::: {.panel-tabset}", 1)[1].split("\n:::", 1)[0]
+                before, *tabs = re.split(r"^## .+\n", panel, flags=re.M)
+                self.assertFalse(before.strip())
+                self.assertTrue(tabs)
+                for tab in tabs:
+                    ref = re.fullmatch(r"\{\{< include /(_includes/[\w/-]+\.md) >\}\}", tab.strip())
+                    self.assertIsNotNone(ref, tab[:120])
+                    path = root / ref[1]
+                    self.assertEqual(path.parent, folder)
+                    self.assertNotIn(path, seen)
+                    content = path.read_text()
+                    self.assertTrue(content.strip(), path)
+                    if "```{py-exercise}" in content:
+                        self.assertEqual(path.name, "basic-python.md")
+                    seen.add(path)
+                    for asset in re.findall(r"/(_includes/[\w/-]+\.(?:svg|html|webp))\b", content):
+                        self.assertEqual((root / asset).parent, folder)
+                        self.assertTrue((root / asset).is_file(), asset)
+                        seen.add(root / asset)
+                if source != GUIDE:
+                    self.assertEqual(path.name, "basic-python.md")
+        includes = root / "_includes"
+        site_files = {includes / "site" / name for name in
+                      ("contributors.md", "overview.md", "navigation.html", "toolbar.html", "notebook.html")}
+        files = {p for p in includes.rglob("*") if p.is_file() and p.suffix in (".md", ".html", ".svg", ".webp")}
+        self.assertEqual(files - site_files, seen)
+
+    def test_reference_pages_use_the_same_chapters(self):
+        for name in ("felles", "pde/at"):
+            for path in module(name)["paths"].values():
+                self.assertEqual(path.parent, overview.MODULES / name)
+                reference = courses.ROOT / "pages" / path.name
+                self.assertEqual(reference.read_text().strip(),
+                                 "{{< include /" + path.relative_to(courses.ROOT).as_posix() + " >}}")
 
     def test_lesson_sources_keep_figures_in_separate_files(self):
         # Leave comparisons in equations alone, e.g. 0<a<b.
@@ -104,7 +147,7 @@ class Courses(unittest.TestCase):
                         for path in mods[1]["paths"].values():
                             self.assertEqual(path.parent, overview.MODULES / "pde/g2024")
                     for slug in ("surfaces", "partials", "extrema", "taylor"):
-                        self.assertEqual(pages[slug], courses.ROOT / f"pages/{slug}.qmd")
+                        self.assertEqual(pages[slug], overview.MODULES / "felles" / f"{slug}.qmd")
                     self.assertEqual(tables(mods).count("| Nr."), 3)
 
     def test_overview_uses_local_description(self):

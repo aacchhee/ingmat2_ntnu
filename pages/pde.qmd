@@ -1,16 +1,1 @@
----
-title: "1 – Løsninger av partielle differensialligninger"
----
-
-::: {.panel-tabset}
-
-{{< include ../_includes/module_pde/m6_1.md >}}
-
-## 1.5 Basic python {#basicpython quiz=basic-python}
-{{< include ../_includes/skills/pde-1.md >}}
-
-:::
-
-::: {.lesson-related}
-**Se også** · [Transportligninger](transport.qmd#pde-3-1) · [Bevaringslover](waves.qmd#pde-6-1)
-:::
+{{< include /modules/pde/at/pde.qmd >}}

@@ -1,0 +1,73 @@
+### Hva hvis vannet bare rekker en halv rute?
+
+Røret har målepunkter med avstand $h$. Vannet beveger seg mot høyre med hastighet $c>0$. I løpet av $\Delta t$ sekunder forflytter det seg $c\Delta t$ meter. Vi må altså se $c\Delta t$ meter **til venstre** for å finne fargen som snart kommer til punkt $i$.
+
+Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Som i [uke 4](rod.qmd#oppdater) teller $i$ punkter og $j$ tidssteg i $u_i^j$. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
+
+$$
+u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
+$$
+
+For eksempel vil $\nu=0{,}5$ gi gjennomsnittet av verdiene. Ved $\nu=1$ kopierer vi naboen, akkurat som i animasjonen. Dette kalles **oppstrømsmetoden** fordi vi bruker naboen vannet kommer fra.
+
+Vi får den samme formelen fra transportligningen. Bruk en foroverdifferanse i tid og en bakoverdifferanse i rom,
+
+$$
+\frac{u_i^{j+1}-u_i^j}{\Delta t}
+=-c\frac{u_i^j-u_{i-1}^j}{h}.
+$$
+
+Løs for $u_i^{j+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til høyre og la $\nu=|c|\Delta t/h$.
+
+### To beregninger av samme utslipp
+
+Vi tar et 10 m langt rør, klart vann i innløpet og $c=2$ m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.
+
+```{pyodide-python}
+#| label: flow-g-oppstroms
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 20
+m = 24
+T = 3
+c = 2
+x = np.linspace(0, 10, n+1)
+h = 10/n
+dt = T/m
+nu = c*dt/h
+print("Couranttall:", nu)
+
+def f(x):
+    return np.maximum(0, 1-abs(x-2))
+
+u = f(x)
+for steg in range(m):
+    ny = u.copy()
+    ny[0] = 0
+    for i in range(1, n+1):
+        ny[i] = (1-nu)*u[i] + nu*u[i-1]
+    u = ny
+
+eksakt = f(x-c*T)
+print("Høyeste verdi:", max(u))
+print("Største feil:", max(abs(u-eksakt)))
+fig, ax = plt.subplots()
+ax.plot(x, eksakt, "--", label="Nøyaktig")
+ax.plot(x, u, "o-", label="Oppstrømsmetoden")
+ax.set(xlabel="Sted (m)", ylabel="Fargestyrke")
+ax.legend()
+plt.show()
+```
+
+Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles **numerisk diffusjon**. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.
+
+### Hvor stort tidssteg kan vi ta?
+
+For $\nu>1$ kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten $1-\nu$ blir negativ. Prøv å regne ut neste verdi for $u_i^j=1$, $u_{i-1}^j=0$ og $\nu=1{,}2$. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er
+
+$$
+\frac{|c|\Delta t}{h}\leq 1.
+$$
+
+Dette er et eksempel på et **CFL-krav**. Sammenlign med [varmeligningen](rod.qmd#stabilitet). Hvor mye må det største tillatte tidssteget reduseres i de to metodene når vi halverer $h$?

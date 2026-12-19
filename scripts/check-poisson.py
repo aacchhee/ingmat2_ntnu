@@ -32,7 +32,7 @@ def check_1d(cells):
     # The nonresonant problem has a unique exact solution.
     errors = []
     for m in (9, 19, 39):
-        env = run(cells["m10-1-4"], [("m = 100", f"m = {m}")])
+        env = run(cells["pde-at-poisson1d-exact-solution"], [("m = 100", f"m = {m}")])
         x = np.linspace(0, 1, m + 2)
         exact = np.sin(np.pi*x) + 2*x - 1
         np.testing.assert_allclose(env["U_exact"], exact[1:-1])
@@ -43,9 +43,9 @@ def check_1d(cells):
 
 
 def check_2d(cells):
-    loop = run(cells["m12-1-2"])
+    loop = run(cells["pde-at-poisson2d-matrix-loop"])
     grid = [("m = 20", "m = 2"), ("n = 20", "n = 3")]
-    np.testing.assert_allclose(loop["L_for"], run(cells["m12-1-3"], grid)["L"])
+    np.testing.assert_allclose(loop["L_for"], run(cells["pde-at-poisson2d-kronecker"], grid)["L"])
 
     # Central differences reproduce this quadratic, including all four edges.
     data = [
@@ -57,7 +57,7 @@ def check_2d(cells):
     ]
     for m, n in [(4, 7), (1, 1)]:
         grid = [("m = 20", f"m = {m}"), ("n = 20", f"n = {n}")]
-        env = run(cells["m12-1-6"], grid + data)
+        env = run(cells["pde-at-poisson2d-numerical"], grid + data)
         x = np.linspace(0, 1, m + 2)[:, None]
         y = np.linspace(0, 1, n + 2)[None, :]
         np.testing.assert_allclose(env["U_full"], x**2 + x*y + 2*y**2, atol=1e-12)

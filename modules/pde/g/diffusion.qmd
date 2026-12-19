@@ -5,59 +5,16 @@ title: "4 – Varmefordeling"
 ::: {.panel-tabset}
 
 ## 4.1 Innføring
-
-Hva kan målinger på hver side fortelle oss? Vi holder endene av den ensartede staven på 10 og 26 °C. Vi antar at staven er isolert langs sidene og uten indre varmekilder.
-
-**Varmeligningen** knytter temperaturendringen i et fast punkt til krumningen av temperaturprofilen,
-
-$$
-u_t=\kappa u_{xx},\qquad \kappa>0.
-$$
-
-Her er $u_t$ den deriverte med hensyn på tid og $u_{xx}$ den andrederiverte med hensyn på posisjon. Konstanten $\kappa$ er materialets termiske diffusivitet. Dette er en **partiell differensialligning** fordi den inneholder partiellderiverte av den ukjente funksjonen $u(x,t)$.
+{{< include /_includes/pde/g/diffusion/intro.md >}}
 
 ## 4.2 Eksempel
-
-I likevekt endrer temperaturen seg ikke med tiden. Da er $u_t=0$, så $u_{xx}=0$. Profilen er en rett linje, akkurat som startprofilen vår. Midt på staven er temperaturen $(10+26)/2=18$ °C.
-
-Også de to nærmeste naboene gir samme gjennomsnitt, $(14+22)/2=18$. Endringen fra 14 til 18 er like stor som fra 18 til 22. Differansen mellom de to endringene blir derfor $22-2\cdot18+14=0$.
+{{< include /_includes/pde/g/diffusion/example.md >}}
 
 ## 4.3 Tenk gjennom
-
-Hva blir temperaturen i midten ved likevekt hvis begge endene er like varme?
-
-Tenk deg at vi varmer opp midten kortvarig til 24 °C mens naboene fortsatt holder 14 og 22 °C. Nå blir $22-2\cdot24+14=-12$. Deler vi på $h^2$ med $h=2$ meter, får vi et anslag på $u_{xx}$, nemlig $-12/4=-3$ grader per kvadratmeter. Hvilket fortegn gir da varmeligningen for $u_t$? Vil midten bli varmere eller kaldere når vi slutter å varme?
-
-For å følge utviklingen med varmeligningen trenger vi starttemperaturen langs hele staven i tillegg til temperaturene i endene.
+{{< include /_includes/pde/g/diffusion/reflection.md >}}
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
-
-#### 1. Varmefordeling
-
-Fullfør `midten(a, b)`. Returner gjennomsnittet av temperaturene a og b i endene. Bytt ut `pass` med en linje som begynner med `return`.
-
-```{py-exercise}
-#| label: pde-g-diffusion
-#| caption: Varmefordeling
-#| task: Fullfør midten(a, b). Returner gjennomsnittet av temperaturene a og b i endene.
-#| show-test-hints: true
-def midten(a, b):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 2.5) < 1e-8)(midten(2, 3)), "Sjekk verdien av midten(2, 3)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(midten(-8, 2)), "Temperaturen i midten kan ligge under null."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 3.0) < 1e-8)(midten(5, 1)), "Sjekk verdien av midten(5, 1)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 4.0) < 1e-8)(midten(4, 4)), "Sjekk verdien av midten(4, 4)."
-
-## RIGHT ##
-def midten(a, b):
-    return (a+b)/2
-
-## WRONG ##
-def midten(a, b):
-    return -1
-```
+{{< include /_includes/pde/g/diffusion/basic-python.md >}}
 
 :::
 

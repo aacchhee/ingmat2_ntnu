@@ -49,7 +49,7 @@ def passes(answer, tests):
 
 
 def check():
-    paths = [*(ROOT / "_includes/skills").glob("*.md"), *(ROOT / "modules").rglob("*.qmd")]
+    paths = (ROOT / "_includes").rglob("basic-python.md")
     checked = set()
     count = 0
     for path in sorted(paths):

@@ -12,12 +12,13 @@ from scipy import signal
 import sympy as sp
 
 from overview import module
+from chapters import lesson_text
 
 
 def run_examples():
     examples = {}
     for path in module("laplace/g")["paths"].values():
-        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", path.read_text(), re.M | re.S):
+        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", lesson_text(path), re.M | re.S):
             label = re.search(r"^#\| label: laplace-(.+)$", code, re.M)[1]
             assert label not in examples, label
             env = {}

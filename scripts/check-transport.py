@@ -30,33 +30,33 @@ def run(*cells):
 
 def check_transport(cells):
     for profile in ("2*np.sin(x)", "3"):
-        code = cells["m8-1-1"].replace("return np.sin(x)", f"return {profile}")
-        assert code != cells["m8-1-1"]
-        result = run(code, cells["m8-1-2"])
+        code = cells["pde-at-transport-initial-profile"].replace("return np.sin(x)", f"return {profile}")
+        assert code != cells["pde-at-transport-initial-profile"]
+        result = run(code, cells["pde-at-transport-exact-animation"])
         u = result["u"]
         assert u.shape == result["X"].shape
         low, high = result["ax"].get_ylim()
         assert low < u.min() <= u.max() < high
         result["animate"](-1)
         np.testing.assert_allclose(result["line"].get_ydata(), u[-1])
-        contour = run(code, cells["m8-1-3"])
+        contour = run(code, cells["pde-at-transport-characteristics"])
         line, = contour["ax"].lines
         x0 = line.get_xdata()[0]
         xmin, xmax = contour["ax"].get_xlim()
         assert xmin < x0 < xmax and line.get_ydata()[0] == 0
         np.testing.assert_allclose(line.get_xdata(), x0 + contour["a"] * contour["t"])
 
-    boundary = run(cells["m8-1-4"])
+    boundary = run(cells["pde-at-transport-boundary-values"])
     values = boundary["randlosning"](0.5, np.array([0.25, 0.5, 0.75]))
     np.testing.assert_allclose(values, [np.sin(0.25), 2, 2+np.sin(0.25)])
     plotted = boundary["kart"].get_array()
     assert np.all((plotted <= np.sin(1)) | (plotted >= 2))
 
     # At CFL = 1 every time step translates the profile by exactly one mesh interval.
-    solver = run(cells["m8-1-5"], cells["m8-1-6"].replace("n = 201", "n = 161"))
+    solver = run(cells["pde-at-transport-lax-friedrichs"], cells["pde-at-transport-numerical-solution"].replace("n = 201", "n = 161"))
     assert solver["k"] == solver["h"]
     # Running both parts of the downloaded lesson must leave the boundary function callable.
-    notebook = run(cells["m8-1-4"], cells["m8-1-5"], cells["m8-1-6"])
+    notebook = run(cells["pde-at-transport-boundary-values"], cells["pde-at-transport-lax-friedrichs"], cells["pde-at-transport-numerical-solution"])
     np.testing.assert_allclose(notebook["randlosning"](0.5, 0.75), 2 + np.sin(0.25))
     np.testing.assert_allclose(notebook["u"][100, -1], 0.99314, atol=1e-5)
     np.testing.assert_allclose(solver["u"][80, -1], 1)
@@ -69,28 +69,28 @@ def check_transport(cells):
 
 
 def check_burgers(cells):
-    step = run(cells["m9-1-1"])["lax_friedrichs_step"]
+    step = run(cells["pde-at-waves-flux"])["lax_friedrichs_step"]
     # An integer start array must not round the incoming boundary value.
     np.testing.assert_allclose(step(np.zeros(4, dtype=int), 1, 0.8, 0.5, 0)[0], 0.3)
     for left, right in [(4, 0), (0, -4)]:
         with np.testing.assert_raises(ValueError):
             step(np.zeros(4), 1, 0.8, left, right)
     # The even default grid skips x=0. An odd grid must use the right state there.
-    for label, right in [("m9-1-3", -1), ("m9-1-4", 0)]:
+    for label, right in [("pde-at-waves-shock-speed", -1), ("pde-at-waves-rarefaction", 0)]:
         result = run(cells[label].replace("nx = 800", "nx = 801"))
         x = result["x_grid"]
         assert x[400] == 0 and result["u0"][400] == right
         result["animate"](125)
         assert result["tid"].get_text() == "t = 1.000"
-        if label == "m9-1-3":
+        if label == "pde-at-waves-shock-speed":
             np.testing.assert_allclose(result["position"].get_xdata(), [-0.5, -0.5])
 
     # The shorter runs in the two experiments must end at the chosen time.
-    for label in ("m9-1-3", "m9-1-4"):
+    for label in ("pde-at-waves-shock-speed", "pde-at-waves-rarefaction"):
         result = run(cells[label].replace("T = 1.6", "T = 0.8"))
         result["animate"](-1)
         assert result["t_grid"][-1] == 0.8
-        if label == "m9-1-3":
+        if label == "pde-at-waves-shock-speed":
             np.testing.assert_allclose(result["position"].get_xdata(), [-0.4, -0.4])
         else:
             assert abs(np.interp(-0.4, result["x_grid"], result["u"][-1]) + 0.5) < 0.03

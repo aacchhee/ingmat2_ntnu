@@ -65,6 +65,6 @@ format:
       url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js
     css: styles.css
     include-after-body:
-      - _includes/navigation.html
-      - _includes/toolbar.html
-      - _includes/notebook.html
+      - _includes/site/navigation.html
+      - _includes/site/toolbar.html
+      - _includes/site/notebook.html

@@ -33,8 +33,8 @@ def module(name, seen=()):
             if not str(description.get(field) or "").strip():
                 raise ValueError(f"{name}/{chapter}: missing {field}")
         source = directory / f"{chapter}.qmd"
-        if not source.exists():
-            source = config.get("paths", {}).get(chapter, ROOT / "pages" / source.name)
+        if not source.exists() and parent:
+            source = base["paths"].get(chapter, source)
         if not source.is_file():
             raise FileNotFoundError(source)
         paths[chapter] = source
@@ -67,7 +67,7 @@ def tables(modules):
 
 def reference_overview():
     # The reference render runs all numerical checks on the full original modules.
-    dest = ROOT / "_includes/overview.md"
+    dest = ROOT / "_includes/site/overview.md"
     body = tables([module("felles"), module("pde/at")])
     if not dest.exists() or dest.read_text(encoding="utf8") != body:
         dest.write_text(body, encoding="utf8")

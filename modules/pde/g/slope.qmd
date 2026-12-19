@@ -5,49 +5,15 @@ title: "3 – Endring langs en stav"
 ::: {.panel-tabset}
 
 ## 3.1 Innføring
-
-Hvor raskt endrer temperaturen seg fra sted til sted? Vi deler temperaturforskjellen på avstanden mellom målepunktene.
+{{< include /_includes/pde/g/slope/intro.md >}}
 
 ## 3.2 Eksempel
-
-De fire intervallene på staven gir fem målepunkter. Ved start har vi
-
-| Posisjon i meter | 0 | 2 | 4 | 6 | 8 |
-|:---|---:|---:|---:|---:|---:|
-| Temperatur i °C | 10 | 14 | 18 | 22 | 26 |
-
-Mellom 2 og 4 meter er stigningen $(18-14)/2=2$ grader per meter. Tegn punktene med posisjon langs den vannrette aksen. Hvorfor er stigningen den samme mellom alle naboparene?
+{{< include /_includes/pde/g/slope/example.md >}}
 
 ## 3.3 Tenk gjennom
-
-Hva blir fortegnet på stigningen hvis temperaturen synker fra 18 til 14 °C når vi går 2 meter mot høyre?
+{{< include /_includes/pde/g/slope/reflection.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
-
-#### 1. Endring langs en stav
-
-Fullfør `stigning(a, b)`. Returner gjennomsnittlig temperaturendring per meter fra a til b grader over 2 meter. Bytt ut `pass` med en linje som begynner med `return`.
-
-```{py-exercise}
-#| label: pde-g-slope
-#| caption: Endring langs en stav
-#| task: Fullfør stigning(a, b). Returner gjennomsnittlig temperaturendring per meter fra a til b grader over 2 meter.
-#| show-test-hints: true
-def stigning(a, b):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(stigning(2, 3)), "Sjekk verdien av stigning(2, 3)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - -2.0) < 1e-8)(stigning(5, 1)), "Sjekk verdien av stigning(5, 1)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.0) < 1e-8)(stigning(4, 4)), "Sjekk verdien av stigning(4, 4)."
-
-## RIGHT ##
-def stigning(a, b):
-    return (b-a)/2
-
-## WRONG ##
-def stigning(a, b):
-    return -1
-```
+{{< include /_includes/pde/g/slope/basic-python.md >}}
 
 :::
