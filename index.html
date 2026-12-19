@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.8.27">
@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Matematikk for ingeniørfag 2 – Matematikk</title>
+<title>Matematikk for ingeniørfag 2 – Matematikk 2</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,6 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./pages/page1.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -40,7 +41,21 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c30451789a0a2bcd5e941535c675cd30.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-d2057b5b274a0cac3cb42cdf6dca2aa5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -55,19 +70,20 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
   }
 }</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
 
 
 <link rel="stylesheet" href="styles.css">
@@ -79,15 +95,13 @@ ul.task-list li input[type="checkbox"] {
   <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
-      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Matematikk
-      </li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Oversikt</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
       </button>
     </div>
@@ -99,27 +113,33 @@ ul.task-list li input[type="checkbox"] {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">Matematikk</a> 
+      <a href="./">Matematikk 2</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
         <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
+        <div id="quarto-search" class="" title="Søk"></div>
         </div>
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./pages/page1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">IDE</span></a>
+ <span class="menu-text">Python i nettleseren</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
  <span class="menu-text">Fellesmodul</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
@@ -127,25 +147,25 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 1 – Funksjoner av flere variabler</span></a>
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 2 – Derivasjon i flere dimensjoner</span></a>
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 3 – Kritiske punkt og optimering</span></a>
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Del 4 – Taylors teorem</span></a>
+ <span class="menu-text">4 – Taylors teorem</span></a>
   </div>
 </li>
       </ul>
@@ -153,8 +173,8 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">PDE</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
@@ -162,49 +182,49 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">01 - Innføring</span></a>
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">02 - Numeriske metoder</span></a>
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">03 - Innføring transportligninger</span></a>
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">06 - Bevaringslover</span></a>
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 - Poissonligning</span></a>
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page11.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">09 - Varmeligning</span></a>
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">10 - Poissonligning, 2D</span></a>
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/page13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">11 - Varmeligning, 2D (rom)</span></a>
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -217,6 +237,9 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":""};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -237,11 +260,258 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Velg ei side fra venstre kolonne.</p>
+<p>Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.</p>
+<p><a href="./pages/page1.html">Prøv Python</a> · <a href="#fellesmodul">Fellesmodul</a> · <a href="#pde">Partielle differensialligninger</a></p>
+<p>Hvert kapittel avsluttes med fanen <strong>Basic python</strong> med fem oppgaver. Den første linjen i funksjonen er fylt ut i alle oppgavene. I de tre første skriver du resten av koden selv. I de to siste endrer du eksisterende kode. Velg <strong>Sjekk</strong> når svaret er klart. I kapitlene om partielle differensialligninger får du også en sjette oppgave. Der skal du finne og rette en feil i en løsning. Bruk <strong>Kjør</strong> og sammenlign resultatet med det du forventer.</p>
+<div class="course-overview">
+<section id="fellesmodul" class="level2">
+<h2 class="anchored" data-anchor-id="fellesmodul">Fellesmodul</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nr.</th>
+<th style="text-align: left;">Hva undersøker vi?</th>
+<th style="text-align: left;">Matematisk innhold og anvendelser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page2.html" aria-label="Fellesmodul 1 – Funksjoner av flere variabler">1</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi vise det samme landskapet i 3D og med høydekurver på et kart?</strong></td>
+<td style="text-align: left;">Vi tegner kurver i planet og i rommet. Overflateplott, nivåkurver og fargekart viser ulike sider av den samme funksjonen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page3.html" aria-label="Fellesmodul 2 – Derivasjon i flere variabler">2</a></td>
+<td style="text-align: left;"><strong>I hvilken retning stiger terrenget mest der du står i en fjellside?</strong></td>
+<td style="text-align: left;">Partiellderiverte måler endring i de positive koordinatretningene. Med gradienten finner vi stigningen i en vilkårlig retning. I en fordypning bruker vi kjerneregelen til å finne endringen langs en kurve.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page4.html" aria-label="Fellesmodul 3 – Kritiske punkter og optimering">3</a></td>
+<td style="text-align: left;"><strong>Hvordan finner vi det høyeste og det laveste punktet i et lukket og begrenset område?</strong></td>
+<td style="text-align: left;">Andrederivertstesten kan skille mellom toppunkt, bunnpunkt og sadelpunkt. For å finne største og minste verdi av en kontinuerlig funksjon undersøker vi både det indre av området og randen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page5.html" aria-label="Fellesmodul 4 – Taylors teorem">4</a></td>
+<td style="text-align: left;"><strong>Hvor nær den virkelige verdien kommer vi når vi regner ut kvadratroten av 1,1 for hånd?</strong></td>
+<td style="text-align: left;">Taylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet hjelper oss å anslå feilen. Vi utvider metoden til flere variabler.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pde" class="level2">
+<h2 class="anchored" data-anchor-id="pde">Partielle differensialligninger</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nr.</th>
+<th style="text-align: left;">Hva undersøker vi?</th>
+<th style="text-align: left;">Matematisk innhold og anvendelser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page6.html" aria-label="Partielle differensialligninger 1 – Løsninger av partielle differensialligninger">1</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi beskrive en bølge som flytter seg med konstant fart uten å endre form?</strong></td>
+<td style="text-align: left;">Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page7.html" aria-label="Partielle differensialligninger 2 – Rutenett og numerisk derivasjon">2</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi anslå hvor bratt terrenget er ut fra høydemålinger i et rutenett?</strong></td>
+<td style="text-align: left;">Vi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme de partiellderiverte.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page8.html" aria-label="Partielle differensialligninger 3 – Transport med konstant hastighet">3</a></td>
+<td style="text-align: left;"><strong>Når merker vi en endring i et signal midt på en strekning hvis endringen starter i venstre ende?</strong></td>
+<td style="text-align: left;">Vi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page9.html" aria-label="Partielle differensialligninger 4 – Bevaringslover og bølger">4</a></td>
+<td style="text-align: left;"><strong>Hva skjer med en bølge når toppen beveger seg raskere enn delen foran?</strong></td>
+<td style="text-align: left;">Fluks beskriver hvor mye som passerer en grense per tidsenhet. Med Burgers ligning ser vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page10.html" aria-label="Partielle differensialligninger 5 – Poissonligningen i én dimensjon">5</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi tegne en kurve når vi kjenner endepunktene og vet hvordan stigningen endrer seg?</strong></td>
+<td style="text-align: left;">Vi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene inngår i et lineært ligningssystem for de indre punktene.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page11.html" aria-label="Partielle differensialligninger 6 – Varmeledning i en stav">6</a></td>
+<td style="text-align: left;"><strong>Hvordan kjøles en varm stav ned når vi holder begge endene på null grader?</strong></td>
+<td style="text-align: left;">Vi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi undersøker hva som skjer når tidssteget blir for stort.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/page12.html" aria-label="Partielle differensialligninger 7 – Poissonligningen i to dimensjoner">7</a></td>
+<td style="text-align: left;"><strong>Hvordan fyller vi ut et rutenett der hvert indre tall skal være gjennomsnittet av de fire nærmeste naboene?</strong></td>
+<td style="text-align: left;">Vi kjenner tallene langs kanten og finner alle tallene innenfor samtidig. Vi bygger matrisen for Poissonligningen med løkker og med Kroneckerproduktet og tegner feilen i hvert punkt.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/page13.html" aria-label="Partielle differensialligninger 8 – Varmeledning i en plate">8</a></td>
+<td style="text-align: left;"><strong>Hvordan fordeler varmen seg i en plate når vi varmer opp én kant og holder de tre andre kalde?</strong></td>
+<td style="text-align: left;">Vi kombinerer rutenettet fra kapittel 7 med tidsstegene fra kapittel 6. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</div>
+<section id="arbeid-med-python" class="level2">
+<h2 class="anchored" data-anchor-id="arbeid-med-python">Arbeid med Python</h2>
+<p>Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver oppgave i <strong>Basic python</strong> kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden.</p>
 
 
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+</section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -267,12 +537,12 @@ ul.task-list li input[type="checkbox"] {
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Kopiert!");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Kopiert!");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -315,7 +585,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/aacchhee\.github\.io\/ingmat2_ntnu\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -642,6 +912,15 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./pages/page1.html" class="pagination-link" aria-label="Python i nettleseren">
+        <span class="nav-page-text">Python i nettleseren</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 
 
