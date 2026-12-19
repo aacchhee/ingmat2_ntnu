@@ -57,7 +57,29 @@ Felles navigasjon, verktøylinje, nedlasting og bidragsytere ligger i
 `_includes/site/`. Skriptet `scripts/overview.py` lager oversikten for
 referansebygget fra modulbeskrivelsene.
 
-## Interaktive figurer
+## Matplotlib i kodevinduene
+
+La studentene se koden som tegner figuren. Start med et spørsmål de kan
+undersøke ved å endre én verdi. Her er to eksempler du kan bruke som mal.
+
+- **En kurve.** I [fellesmodulen, fane 1.2](_includes/felles/all/01-surfaces/02-plotting.md#fra-punkter-til-en-kurve)
+  tegner studentene en parabel med fire punkter. Hvorfor blir det tre rette
+  linjestykker? La dem bytte fra 4 til 40 punkter i `np.linspace` og kjøre
+  på nytt. Til den første kurven holder det med `plt.plot(x, y)` og `plt.show()`.
+- **En animasjon.** I [IMAG2024, PDE, fane 4.2](_includes/pde/g2024/04-rod/02-hot-spot.md)
+  følger studentene temperaturen i en stav. Først regner de ut temperaturene.
+  Så oppdaterer `vis(j)` den samme kurven for hvert tidspunkt. Faste aksegrenser
+  gjør det lett å se at toppen synker. Ta med hele avslutningen fra
+  `ani = FuncAnimation(...)` når du kopierer eksemplet. Den viser filmen
+  både i nettleseren og i en Jupyter-notatbok.
+
+Legg koden i et `pyodide-python`-vindu i fanens Markdown-fil. Gi en ny kopi
+en egen, stabil `#| label:`. Ta med importene i vinduet, og prøv eksemplet
+fra en nyåpnet fane. Last også ned notatboken og kjør den fra starten.
+Kontroller eksemplene over med `python scripts/check-common-figures.py`
+og `python scripts/check-gjovik.py`.
+
+## Interaktive figurer med JavaScript
 
 Hold kapitlene i Quarto og Markdown. Legg hver interaktive figur i en egen
 fil i samme mappe som fanen og JavaScript-koden i `figures/`. Dette gjelder
@@ -70,11 +92,6 @@ for eksempel
 
 Bruk vanlige bildelenker med alternativ tekst for SVG-tegninger.
 Stien starter i prosjektroten, så den fungerer også i de enkelte emnebyggene.
-
-I fellesmodulen er Matplotlib-koden synlig fra første kurve. Begynn med
-enkel tegning i planet og innfør nye kommandoer der studentene trenger dem.
-Hvert kodevindu skal kunne kjøres for seg. Kontroller eksemplene med
-`python scripts/check-common-figures.py`.
 
 Figurene i `figures/` kjøres lokalt i nettleseren uten ekstra pakker.
 Skyveknappene kan styres med piltastene. Romfigurene kan dreies ved å dra
@@ -225,8 +242,6 @@ når versjonen endres. Se de installerte versjonene i
 Referansesidene i `pages/` henter kapitlene fra `modules/felles/` og
 `modules/pde/at/`. De bruker samme filnavn som kapitlene i emnebyggene.
 Python-veiledningen har nummer `00` og brukes i alle emner.
-[Figurveiledningen](MATPLOTLIB_STYLE_GUIDE.md) viser hvordan du lager
-plott og animasjoner som virker både på nettsiden og i Jupyter.
 
 Kjør kodevinduene ovenfra og ned i hver fane. Prøv også en endring
 uten å kjøre cellen. Velg **Last ned som Jupyter-notatbok (.ipynb)** og
