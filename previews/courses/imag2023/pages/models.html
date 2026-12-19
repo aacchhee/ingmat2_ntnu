@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2 – Minste verdi – IMAG2023 · Gjøvik</title>
+<title>4 – Rette linjer og krumme modeller – IMAG2023 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,8 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/capacity.html" rel="next">
-<link href="../pages/cost.html" rel="prev">
+<link href="../pages/constraints.html" rel="next">
+<link href="../pages/fit.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -65,6 +65,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
 <script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
 <script id="quarto-search-options" type="application/json">{
@@ -96,7 +108,127 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
 <script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
 
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = [0, 5, 10, 15, 20]\nmaalt = [80, 57, 42, 33, 28]\nlinjer = [[0, 1], [5, 1], [10, 1], [15, 1], [20, 1]]\nparabler = [[0, 0, 1], [25, 5, 1], [100, 10, 1],\n            [225, 15, 1], [400, 20, 1]]\na, b = np.linalg.lstsq(linjer, maalt, rcond=None)[0]\np, q, r = np.linalg.lstsq(parabler, maalt, rcond=None)[0]\n\ntid = np.linspace(0, 35, 141)\nfig, ax = plt.subplots()\nax.scatter(t, maalt, color=\"black\", label=\"Målinger\", zorder=3)\nax.plot(tid, a*tid+b, label=\"Linje\")\nax.plot(tid, p*tid**2+q*tid+r, label=\"Parabel\")\nax.axhline(20, color=\"grey\", linestyle=\"--\", label=\"Romtemperatur\")\nax.set(xlabel=\"Tid (min)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6752a872451e2dfd","ctm-store-id":"opti-g-models-parabel","ctm-store-save":false,"ctm-store-source":"d86d2dd2037822e1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv to modeller\nI forrige kapittel brukte vi raden \\([t,1]\\) for en linje. For en parabel trenger vi \\([t^2,t,1]\\). Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-models-parabel","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-models-parabel","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array([0, 5, 10, 15, 20])\nmaalt = np.array([80, 57, 42, 33, 28])\nk = 0.05\ndef temperatur(t, k):\n    return 20 + 60*np.exp(-k*t)\n\navvik = temperatur(t, k) - maalt\nprint(\"Sum av kvadrerte avvik:\", round(sum(avvik**2), 2))\ntid = np.linspace(0, 35, 141)\nfig, ax = plt.subplots()\nax.scatter(t, maalt, color=\"black\", label=\"Målinger\", zorder=3)\nax.plot(tid, temperatur(tid, k), label=\"Modell\")\nax.axhline(20, color=\"grey\", linestyle=\"--\", label=\"Romtemperatur\")\nax.set(xlabel=\"Tid (min)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e3183390faab6629","ctm-store-id":"opti-g-models-kopp","ctm-store-save":true,"ctm-store-source":"b7334945d05ba114","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Finn en kurve som passer\nPrøv \\(k=0{,}05\\), så \\(0{,}10\\) og \\(0{,}15\\). Bruk både figuren og summen av kvadrerte avvik til å vurdere hvilken verdi som passer best."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-models-kopp","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-models-kopp","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nfrom scipy.optimize import least_squares\n\nt = np.array([0, 5, 10, 15, 20])\nmaalt = np.array([80, 57, 42, 33, 28])\ndef avvik(forslag):\n    k = forslag[0]\n    return 20 + 60*np.exp(-k*t) - maalt\n\nbeste = 0.01\nfor k in np.linspace(0.01, 0.20, 20):\n    if sum(avvik([k])**2) < sum(avvik([beste])**2):\n        beste = k\nprint(\"Best på gitteret:\", round(beste, 5))\n\nsvar = least_squares(avvik, [0.05], bounds=(0, np.inf))\nprint(\"Beregningen lyktes:\", svar.success)\nif svar.success:\n    print(\"Tilpasset rate:\", round(svar.x[0], 5))\n    print(\"Kvadratsum:\", round(sum(svar.fun**2), 3))","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"28087b9a304a7b92","ctm-store-id":"opti-g-models-tilpasning","ctm-store-save":true,"ctm-store-source":"91a67cfec0991d7c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gi Python avvikene\nFunksjonen avvik skal returnere ett tall per måling. SciPy kvadrerer og summerer selv. Den sender inn en listeformet verdi selv når vi bare leter etter ett tall. Derfor henter vi \\(k\\) med forslag[0]."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-models-tilpasning","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-models-tilpasning","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -110,7 +242,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/cost.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/minimum.html">2 – Minste verdi</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/search.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/models.html">4 – Rette linjer og krumme modeller</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -228,26 +360,44 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/cost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Kostnad</span></a>
+  <a href="../pages/search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Hvordan finner vi det beste valget?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/minimum.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2 – Minste verdi</span></a>
+  <a href="../pages/descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Gradientmetoden og Newtons metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/capacity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Kapasitet</span></a>
+  <a href="../pages/fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – En linje gjennom målingene</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/profit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Fortjeneste</span></a>
+  <a href="../pages/models.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4 – Rette linjer og krumme modeller</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Optimering med bibetingelser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/linear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Lineær programmering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/dual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Dualitet og heltallsprogrammering</span></a>
   </div>
 </li>
       </ul>
@@ -264,10 +414,20 @@ ul.task-list li input[type="checkbox"] {
 <script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2023"};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
 <script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/cost.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/minimum.html">2 – Minste verdi</a></li></ol></nav>
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/search.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/models.html">4 – Rette linjer og krumme modeller</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">2 – Minste verdi</h1>
+<h1 class="title">4 – Rette linjer og krumme modeller</h1>
 </div>
 
 
@@ -288,51 +448,172 @@ ul.task-list li input[type="checkbox"] {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p><em>Prøveinnhold · Dette kapitlet er under utvikling.</em></p>
+<p>En kopp kaffe blir stående på bordet. Temperaturen faller raskest i starten. Etter hvert som kaffen nærmer seg romtemperaturen, går avkjølingen saktere. Hvor godt kan en rett linje beskrive dette?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Innføring</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Eksempel</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Tenk gjennom</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Linje eller parabel</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Én ukjent avkjølingsrate</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Fra forsøk til beregning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="innføring" class="ctm-tab-target">
+<div id="parabel" class="ctm-tab-target">
 
 </div>
-<p>Hvilket tilbud er billigst? Vi kan sammenligne kostnadene ved to valg.</p>
+<section id="se-på-temperaturfallet" class="level3">
+<h3 class="anchored" data-anchor-id="se-på-temperaturfallet">Se på temperaturfallet</h3>
+<p>Her er et tenkt forsøk i et rom som holder 20 °C.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tid i minutter</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">15</th>
+<th style="text-align: right;">20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Temperatur i °C</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">28</td>
+</tr>
+</tbody>
+</table>
+<p>De første fem minuttene faller temperaturen 23 grader. De siste fem faller den 5 grader. Vi vil prøve en rett linje <span class="math inline">\(T(t)=at+b\)</span> og en parabel <span class="math inline">\(T(t)=at^2+bt+c\)</span>. Bokstavene viser til egne koeffisienter i hver modell.</p>
+</section>
+<section id="prøv-to-modeller" class="level3">
+<h3 class="anchored" data-anchor-id="prøv-to-modeller">Prøv to modeller</h3>
+<p>I <a href="../pages/fit.html#linje">forrige kapittel</a> brukte vi raden <span class="math inline">\([t,1]\)</span> for en linje. For en parabel trenger vi <span class="math inline">\([t^2,t,1]\)</span>. Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="hva-skjer-utenfor-måleperioden" class="level3">
+<h3 class="anchored" data-anchor-id="hva-skjer-utenfor-måleperioden">Hva skjer utenfor måleperioden?</h3>
+<p>Linjen fortsetter nedover og går under romtemperaturen. Parabelen passer godt i måleperioden, men snur og begynner å stige. Ingen av delene passer med en kopp som står i ro i det samme rommet.</p>
+<p>Begge beregningene er <strong>lineære minste kvadraters problemer</strong>. Selv om grafen til en parabel krummer, er <span class="math inline">\(t^2\)</span> kjent når vi har målt tiden. De ukjente <span class="math inline">\(a,b,c\)</span> står alle i første potens og ganges bare med kjente tall.</p>
+</section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="eksempel" class="ctm-tab-target">
+<div id="avkjoling" class="ctm-tab-target">
 
 </div>
-<p>Av 8 og 5 kroner er 5 kroner den laveste prisen.</p>
+<section id="ta-med-romtemperaturen" class="level3">
+<h3 class="anchored" data-anchor-id="ta-med-romtemperaturen">Ta med romtemperaturen</h3>
+<p>Ved start er kaffen 60 grader varmere enn rommet. Vi antar at denne forskjellen minker med samme prosent i hvert like langt tidsrom. Da får vi modellen</p>
+<p><span class="math display">\[
+T(t)=20+60e^{-kt},\qquad k&gt;0.
+\]</span></p>
+<p>Tiden <span class="math inline">\(t\)</span> måles i minutter, og <strong>avkjølingsraten</strong> <span class="math inline">\(k\)</span> måles i inverse minutter. En større <span class="math inline">\(k\)</span> betyr raskere avkjøling. Ved <span class="math inline">\(t=0\)</span> får vi 80 uansett hvilken verdi vi velger for <span class="math inline">\(k\)</span>. Når tiden blir stor, nærmer temperaturen seg 20.</p>
+</section>
+<section id="finn-en-kurve-som-passer" class="level3">
+<h3 class="anchored" data-anchor-id="finn-en-kurve-som-passer">Finn en kurve som passer</h3>
+<p>Prøv <span class="math inline">\(k=0{,}05\)</span>, så <span class="math inline">\(0{,}10\)</span> og <span class="math inline">\(0{,}15\)</span>. Bruk både figuren og summen av kvadrerte avvik til å vurdere hvilken verdi som passer best.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="hva-er-det-som-er-ikke-lineært" class="level3">
+<h3 class="anchored" data-anchor-id="hva-er-det-som-er-ikke-lineært">Hva er det som er ikke-lineært?</h3>
+<p>Her står det ukjente tallet <span class="math inline">\(k\)</span> <strong>i eksponenten</strong>. Vi kan ikke lage en kolonne med kjente tall som vi bare ganger med <span class="math inline">\(k\)</span> for å få modellens bidrag. Dette er et eksempel på <strong>ikke-lineær minste kvadraters metode</strong>. Vi må fremdeles finne den minste kvadratsummen. Det er måten vi leter på som endrer seg.</p>
+</section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="tenk-gjennom" class="ctm-tab-target">
+<div id="tilpasning" class="ctm-tab-target">
 
 </div>
-<p>Hva bør vi returnere hvis prisene er like?</p>
+<section id="fra-tre-forslag-til-en-finere-inndeling" class="level3">
+<h3 class="anchored" data-anchor-id="fra-tre-forslag-til-en-finere-inndeling">Fra tre forslag til en finere inndeling</h3>
+<p>Forsøkene tyder på at <span class="math inline">\(k\)</span> ligger nær <span class="math inline">\(0{,}10\)</span>. Vi kan undersøke mange verdier og beholde den beste. Dette er <a href="../pages/search.html#opti-g-search-gitter">gittersøk</a> i én variabel. Vi sammenligner med <code>least_squares</code> i SciPy. Den starter med et forslag og forbedrer det i flere steg.</p>
+</section>
+<section id="gi-python-avvikene" class="level3">
+<h3 class="anchored" data-anchor-id="gi-python-avvikene">Gi Python avvikene</h3>
+<p>Funksjonen <code>avvik</code> skal returnere <strong>ett tall per måling</strong>. SciPy kvadrerer og summerer selv. Den sender inn en listeformet verdi selv når vi bare leter etter ett tall. Derfor henter vi <span class="math inline">\(k\)</span> med <code>forslag[0]</code>.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="hvor-mye-kan-vi-stole-på-svaret" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-mye-kan-vi-stole-på-svaret">Hvor mye kan vi stole på svaret?</h3>
+<p>Gittersøket prøver bare multipler av <span class="math inline">\(0{,}01\)</span>. SciPy kan også prøve verdier mellom dem. Endre startforslaget <code>[0.05]</code> til <code>[0.15]</code> og sammenlign. Her finner vi omtrent samme rate fra begge startpunktene. For andre modeller kan ulike startpunkter gi ulike lokale minima.</p>
+<p>Grensen <code>(0, np.inf)</code> lar oss prøve alle ikke-negative rater, også grensetilfellet <span class="math inline">\(k=0\)</span> uten avkjøling. Med <span class="math inline">\(k\approx 0{,}10\)</span> har vi etter ti minutter omtrent <span class="math inline">\(60e^{-1}\approx 22\)</span> grader igjen av forskjellen til rommet. Sammenlign med målingen ved ti minutter. Å sjekke modellen mot det vi har målt er like viktig som å få en beskjed om at beregningen lyktes.</p>
+</section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
-<section id="minste-verdi" class="level4">
-<h4 class="anchored" data-anchor-id="minste-verdi">1. Minste verdi</h4>
-<p>Fullfør <code>billigst(a, b)</code>. Returner den laveste av prisene a og b. Du kan bruke min. Bytt ut <code>pass</code> med en linje som begynner med <code>return</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="optimisation-g-minimum" data-ctm-runtime-id="ctm-block-1" data-ctm-source="26a27f465f82fd57" data-ctm-save="true">
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="fall-i-temperatur" class="level4">
+<h4 class="anchored" data-anchor-id="fall-i-temperatur">1. Fall i temperatur</h4>
+<p>Fullfør <code>fall(start, slutt)</code>. Returner temperaturen ved starten av en periode minus temperaturen ved slutten.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="opti-g-models-fall" data-ctm-runtime-id="ctm-block-4" data-ctm-source="73fb01cdc843141e" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Minste verdi","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Minste verdi\nFullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min. Bytt ut pass med en linje som begynner med return."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"optimisation-g-minimum","learnerLevel":"","policySelection":{"exercise":"optimisation-g-minimum","name":""},"save":true,"showTestHints":true,"source":"26a27f465f82fd57","starter":"def billigst(a, b):\n    pass","storeId":"optimisation-g-minimum","task":"Fullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min.","tests":"assert (lambda v: type(v) in (int, float) and abs(v - 2) \u003c 1e-8)(billigst(2, 3)), \"Sjekk verdien av billigst(2, 3).\"\nassert (lambda v: type(v) in (int, float) and abs(v - 1) \u003c 1e-8)(billigst(5, 1)), \"Sjekk verdien av billigst(5, 1).\"\nassert (lambda v: type(v) in (int, float) and abs(v - 4) \u003c 1e-8)(billigst(4, 4)), \"Sjekk verdien av billigst(4, 4).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fall i temperatur","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Fall i temperatur\nFullfør fall(start, slutt). Returner temperaturen ved starten av en periode minus temperaturen ved slutten."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"opti-g-models-fall","learnerLevel":"","policySelection":{"exercise":"opti-g-models-fall","name":""},"save":true,"showTestHints":true,"source":"73fb01cdc843141e","starter":"def fall(start, slutt):\n    pass","storeId":"opti-g-models-fall","task":"\"Fullfør fall(start, slutt). Returner temperaturen ved starten av en periode minus temperaturen ved slutten.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (23)) \u003c 1e-8)(fall(80, 57)), \"Når temperaturen synker, skal du få et positivt tall.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (5)) \u003c 1e-8)(fall(33, 28)), \"Sjekk verdien av fall(33, 28).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(fall(20, 20)), \"Sjekk verdien av fall(20, 20).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(fall(16.5, 15)), \"Sjekk verdien av fall(16.5, 15).\""});
+</script>
+</section>
+<section id="en-parabel" class="level4">
+<h4 class="anchored" data-anchor-id="en-parabel">2. En parabel</h4>
+<p>Fullfør <code>parabel(a, b, c, t)</code>. Returner temperaturen fra modellen <span class="math inline">\(at^2+bt+c\)</span> ved tiden <span class="math inline">\(t\)</span>. Bruk <code>**</code> for potens.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="opti-g-models-parabel" data-ctm-runtime-id="ctm-block-5" data-ctm-source="63403f615d50a5d6" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En parabel","feedbackContext":{"mode":"auto","refs":"auto","text":"2. En parabel\nFullfør parabel(a, b, c, t). Returner temperaturen fra modellen \\(at^2+bt+c\\) ved tiden \\(t\\). Bruk ** for potens."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"opti-g-models-parabel","learnerLevel":"","policySelection":{"exercise":"opti-g-models-parabel","name":""},"save":true,"showTestHints":true,"source":"63403f615d50a5d6","starter":"def parabel(a, b, c, t):\n    pass","storeId":"opti-g-models-parabel","task":"\"Fullfør parabel(a, b, c, t). Returner temperaturen fra modellen $at^2+bt+c$ ved tiden $t$. Bruk ** for potens.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (13)) \u003c 1e-8)(parabel(2, 1, 3, 2)), \"Hvilket ledd inneholder tiden i andre potens?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(parabel(1, 2, 3, 0)), \"Sjekk verdien av parabel(1, 2, 3, 0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-13)) \u003c 1e-8)(parabel(-1, 0, 3, 4)), \"Sjekk verdien av parabel(-1, 0, 3, 4).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(parabel(0, 2, 1, 0.5)), \"Sjekk verdien av parabel(0, 2, 1, 0.5).\""});
+</script>
+</section>
+<section id="over-romtemperaturen" class="level4">
+<h4 class="anchored" data-anchor-id="over-romtemperaturen">3. Over romtemperaturen</h4>
+<p>Fullfør <code>forskjell(t, k)</code>. Returner antall grader kaffen er varmere enn rommet, altså <span class="math inline">\(60e^{-kt}\)</span>. Tiden <span class="math inline">\(t\)</span> er i minutter. Bruk <code>math.exp</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="opti-g-models-forskjell" data-ctm-runtime-id="ctm-block-6" data-ctm-source="0b1417c09a54ec3c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Over romtemperaturen","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Over romtemperaturen\nFullfør forskjell(t, k). Returner antall grader kaffen er varmere enn rommet, altså \\(60e^{-kt}\\). Tiden \\(t\\) er i minutter. Bruk math.exp."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"opti-g-models-forskjell","learnerLevel":"","policySelection":{"exercise":"opti-g-models-forskjell","name":""},"save":true,"showTestHints":true,"source":"0b1417c09a54ec3c","starter":"import math\n\ndef forskjell(t, k):\n    pass","storeId":"opti-g-models-forskjell","task":"\"Fullfør forskjell(t, k). Returner antall grader kaffen er varmere enn rommet, altså $60e^{-kt}$. Tiden $t$ er i minutter. Bruk math.exp.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (60.0)) \u003c 1e-8)(forskjell(0, 0.1)), \"Hvor mange grader over romtemperaturen er kaffen ved start?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (22.07276647028654)) \u003c 1e-8)(forskjell(10, 0.1)), \"Sjekk verdien av forskjell(10, 0.1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (22.07276647028654)) \u003c 1e-8)(forskjell(5, 0.2)), \"Sjekk verdien av forskjell(5, 0.2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (28.34199316446088)) \u003c 1e-8)(forskjell(15, 0.05)), \"Sjekk verdien av forskjell(15, 0.05).\""});
+</script>
+</section>
+<section id="ny-starttemperatur" class="level4">
+<h4 class="anchored" data-anchor-id="ny-starttemperatur">4. Ny starttemperatur</h4>
+<p>Rett <code>kaffe(t, k)</code>. Koden gjelder en kopp som starter på 80 grader. Endre modellen slik at kaffen starter på 90 grader og nærmer seg 20 grader. Returner temperaturen ved tiden <span class="math inline">\(t\)</span> med samme positive avkjølingsrate <span class="math inline">\(k\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="opti-g-models-kaffe" data-ctm-runtime-id="ctm-block-7" data-ctm-source="6ffe736754b1a65c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Ny starttemperatur","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Ny starttemperatur\nRett kaffe(t, k). Koden gjelder en kopp som starter på 80 grader. Endre modellen slik at kaffen starter på 90 grader og nærmer seg 20 grader. Returner temperaturen ved tiden \\(t\\) med samme positive avkjølingsrate \\(k\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"opti-g-models-kaffe","learnerLevel":"","policySelection":{"exercise":"opti-g-models-kaffe","name":""},"save":true,"showTestHints":true,"source":"6ffe736754b1a65c","starter":"import math\n\ndef kaffe(t, k):\n    return 20+60*math.exp(-k*t)","storeId":"opti-g-models-kaffe","task":"\"Rett kaffe(t, k). Koden gjelder en kopp som starter på 80 grader. Endre modellen slik at kaffen starter på 90 grader og nærmer seg 20 grader. Returner temperaturen ved tiden $t$ med samme positive avkjølingsrate $k$.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (90.0)) \u003c 1e-8)(kaffe(0, 0.1)), \"Hva er forskjellen mellom ny starttemperatur og romtemperaturen?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (45.75156088200096)) \u003c 1e-8)(kaffe(10, 0.1)), \"Sjekk verdien av kaffe(10, 0.1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (20.0)) \u003c 1e-8)(kaffe(100, 1)), \"Sjekk verdien av kaffe(100, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (66.92240322249475)) \u003c 1e-8)(kaffe(2, 0.2)), \"Sjekk verdien av kaffe(2, 0.2).\""});
+</script>
+</section>
+<section id="bidrag-fra-én-måling" class="level4">
+<h4 class="anchored" data-anchor-id="bidrag-fra-én-måling">5. Bidrag fra én måling</h4>
+<p>Rett <code>bidrag(t, k, maalt)</code>. Koden gir avviket for koppen som starter på 80 grader. Returner i stedet bidraget fra denne målingen til summen av kvadrerte avvik.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="opti-g-models-bidrag" data-ctm-runtime-id="ctm-block-8" data-ctm-source="ac42d3a9fae01831" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Bidrag fra én måling","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Bidrag fra én måling\nRett bidrag(t, k, maalt). Koden gir avviket for koppen som starter på 80 grader. Returner i stedet bidraget fra denne målingen til summen av kvadrerte avvik."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"opti-g-models-bidrag","learnerLevel":"","policySelection":{"exercise":"opti-g-models-bidrag","name":""},"save":true,"showTestHints":true,"source":"ac42d3a9fae01831","starter":"import math\n\ndef bidrag(t, k, maalt):\n    return 20+60*math.exp(-k*t)-maalt","storeId":"opti-g-models-bidrag","task":"\"Rett bidrag(t, k, maalt). Koden gir avviket for koppen som starter på 80 grader. Returner i stedet bidraget fra denne målingen til summen av kvadrerte avvik.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (4.0)) \u003c 1e-8)(bidrag(0, 0.1, 82)), \"Også et negativt avvik skal gi et positivt bidrag.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(bidrag(0, 0.1, 80)), \"Sjekk verdien av bidrag(0, 0.1, 80).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.3698590930999601)) \u003c 1e-8)(bidrag(5, 0.1, 57)), \"Sjekk verdien av bidrag(5, 0.1, 57).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (119.43644359569774)) \u003c 1e-8)(bidrag(3, 0.2, 42)), \"Sjekk verdien av bidrag(3, 0.2, 42).\""});
 </script>
 </section>
 </div>
 </div>
 </div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/fit.html#linje">Beste tilpasning</a> · <a href="../pages/constraints.html#veien">Nærmeste punkt på veien</a></p>
+</div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2023","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"optimisation-g-minimum","order":1,"quiz":"basic-python","runtimeId":"ctm-block-1","save":true,"source":"26a27f465f82fd57"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2023","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-models-fall","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"73fb01cdc843141e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-models-parabel","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":false,"source":"63403f615d50a5d6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-models-forskjell","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"0b1417c09a54ec3c"},{"component":"pyodide-interaktiv","id":"opti-g-models-parabel","order":6,"runtimeId":"ctm-runtime-6","save":false,"source":"d86d2dd2037822e1"},{"component":"pyodide-interaktiv","id":"extra:opti-g-models-parabel","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"6752a872451e2dfd"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-models-kaffe","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"6ffe736754b1a65c"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-models-bidrag","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"ac42d3a9fae01831"},{"component":"pyodide-interaktiv","id":"opti-g-models-kopp","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"b7334945d05ba114"},{"component":"pyodide-interaktiv","id":"extra:opti-g-models-kopp","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"e3183390faab6629"},{"component":"pyodide-interaktiv","id":"opti-g-models-tilpasning","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"91a67cfec0991d7c"},{"component":"pyodide-interaktiv","id":"extra:opti-g-models-tilpasning","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"28087b9a304a7b92"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.4 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy","scipy"]},"packages":["matplotlib","numpy","scipy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
 <script>
@@ -887,13 +1168,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/cost.html" class="pagination-link" aria-label="1 – Kostnad">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Kostnad</span>
+      <a href="../pages/fit.html" class="pagination-link" aria-label="3 – En linje gjennom målingene">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – En linje gjennom målingene</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/capacity.html" class="pagination-link" aria-label="3 – Kapasitet">
-        <span class="nav-page-text">3 – Kapasitet</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/constraints.html" class="pagination-link" aria-label="5 – Optimering med bibetingelser">
+        <span class="nav-page-text">5 – Optimering med bibetingelser</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -904,4 +1185,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
 <script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
 </body></html>

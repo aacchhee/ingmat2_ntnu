@@ -216,26 +216,38 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/initial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Startverdi</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/decay.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Eksponentiell nedgang</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/step.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Sprang i et signal</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./pages/transform.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Fra tid til transform</span></a>
+ <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/inverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/impulse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/response.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Høypassfilter og resonans</span></a>
   </div>
 </li>
       </ul>
@@ -347,7 +359,6 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="laplace" class="level2">
 <h2 class="anchored" data-anchor-id="laplace">Laplacetransformasjon</h2>
-<p><em>Prøveinnhold · Fire korte eksempler viser hvordan modulen kan bygges opp.</em></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -358,24 +369,34 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/initial.html" aria-label="Laplacetransformasjon 1 – Startverdi">1</a></td>
-<td style="text-align: left;"><strong>Hva er verdien når målingen starter?</strong></td>
-<td style="text-align: left;">Startverdien er verdien ved tid null.</td>
+<td style="text-align: left;"><a href="./pages/transform.html" aria-label="Laplacetransformasjon 1 – Fra tid til laplacetransform">1</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi beskrive et signal som slås på, vokser og forsvinner igjen?</strong></td>
+<td style="text-align: left;">Vi regner ut en laplacetransform og bygger en trekantpuls av tre rette linjer.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/decay.html" aria-label="Laplacetransformasjon 2 – Eksponentiell nedgang">2</a></td>
-<td style="text-align: left;"><strong>Hva er igjen etter én halveringstid?</strong></td>
-<td style="text-align: left;">Etter én halveringstid er halvparten av den opprinnelige mengden igjen.</td>
+<td style="text-align: left;"><a href="./pages/rules.html" aria-label="Laplacetransformasjon 2 – Regneregler og startverdier">2</a></td>
+<td style="text-align: left;"><strong>Hva betyr det at en kondensator allerede er ladet når vi slår på strømmen?</strong></td>
+<td style="text-align: left;">Regnereglene for integrasjon og derivasjon viser hvordan startverdiene kommer med.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/step.html" aria-label="Laplacetransformasjon 3 – Sprang i et signal">3</a></td>
-<td style="text-align: left;"><strong>Hva skjer når vi slår på en bryter?</strong></td>
-<td style="text-align: left;">Et sprang beskriver en brå endring i signalet.</td>
+<td style="text-align: left;"><a href="./pages/inverse.html" aria-label="Laplacetransformasjon 3 – Fra brøker til løsninger">3</a></td>
+<td style="text-align: left;"><strong>Hvordan finner vi tilbake til en kurve vi kan tegne mot tiden?</strong></td>
+<td style="text-align: left;">Vi løser differensialligninger og deler brøker i enklere ledd for å finne løsningen.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/transform.html" aria-label="Laplacetransformasjon 4 – Fra tid til transform">4</a></td>
-<td style="text-align: left;"><strong>Hvordan kan vi beskrive et konstant signal på en annen måte?</strong></td>
-<td style="text-align: left;">Laplacetransformasjonen gir oss en ny funksjon av variabelen s.</td>
+<td style="text-align: left;"><a href="./pages/impulse.html" aria-label="Laplacetransformasjon 4 – Pulser, impulser og elektriske kretser">4</a></td>
+<td style="text-align: left;"><strong>Hva skjer med strømmen og spenningen når vi kobler til et batteri?</strong></td>
+<td style="text-align: left;">Vi beskriver brå endringer med sprang og impulser og finner toppverdiene i en krets.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/response.html" aria-label="Laplacetransformasjon 5 – Overføringsfunksjon og respons">5</a></td>
+<td style="text-align: left;"><strong>Hvorfor fortsetter et system å bevege seg etter at påvirkningen har tatt slutt?</strong></td>
+<td style="text-align: left;">Vi beregner responsen på en puls og undersøker hvilke svingninger som blir igjen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/filters.html" aria-label="Laplacetransformasjon 6 – Høypassfilter og resonans">6</a></td>
+<td style="text-align: left;"><strong>Hvordan kan en krets dempe dype toner og slippe gjennom lyse toner?</strong></td>
+<td style="text-align: left;">Vi velger komponenter til et høypassfilter og ser hvordan dempingen påvirker resonans.</td>
 </tr>
 </tbody>
 </table>
