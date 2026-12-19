@@ -8,20 +8,20 @@ chapters:
 - string
 overview:
   readings:
-    question: Hvorfor kan to termometre på samme stav vise forskjellig temperatur?
-    summary: Vi leser av temperatur ved et bestemt sted og tidspunkt og sjekker en foreslått løsning.
+    question: Hvorfor kan den ene enden av en stav være kald når den andre er varm?
+    summary: Vi utleder varmeligningen og sjekker en foreslått løsning mot ligningen, starttemperaturen og verdiene ved endene.
   grid:
-    question: Hva kan tre målepunkter fortelle om kurven mellom dem?
-    summary: Vi beregner stigning og krumning fra naboverdier og prøver med kortere avstander.
+    question: Hvordan kan vi finne temperaturen mellom to målepunkter?
+    summary: Vi undersøker feilen i endelige differanser og løser Poissons ligning for en stav med ujevn oppvarming.
   plate:
-    question: Hvilken temperatur får vi midt i en plate med én varm kant?
-    summary: Vi finner likevekt med og uten varmekilde ved å løse små ligningssystemer for Laplace- og Poissonligningen.
+    question: Hvor bør vi plassere et varmeelement for å varme opp midten av en plate?
+    summary: Vi setter opp og løser ligningssystemer for Laplaces og Poissons ligninger og kontrollerer temperaturkartet.
   rod:
-    question: Hva skjer med det varmeste punktet på en stav når tiden går?
-    summary: Vi beregner ett tidssteg, følger avkjølingen og ser hva som går galt med for store steg.
+    question: Hvor raskt kjøles ulike materialer ned?
+    summary: Vi velger stabile tidssteg for Eulers metode og sammenligner med en analytisk løsning av varmeligningen.
   flow:
-    question: Når kommer en fargeflekk fram til enden av et rør?
-    summary: Vi følger transport med vannstrømmen og undersøker hvilken ende vi må kjenne fargen i.
+    question: Vil en måler i et rør varsle når et utslipp passerer?
+    summary: Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.
   string:
-    question: Hva skjer når vi slipper en stram streng?
-    summary: Vi ser bølgen dele seg og bli reflektert og sammenligner med transport og varmeledning.
+    question: Kan en streng være rett og likevel være i bevegelse?
+    summary: Vi beregner utslag fra startform og startfart, studerer refleksjon og finner knutepunkter i stående bølger.

@@ -30,12 +30,21 @@ $$
 
 Det minste mulige kvadratet av avstanden er 2. Punktet er $(1,1)$ og avstanden er $\sqrt 2$ km.
 
-### Flytt punktet langs veien
+### Sammenlign tre plasseringer
 
-Prøv først `x = 0`, så `x = 1` og `x = 1.5`. Følg sirkelen med sentrum ved hytta og radius lik avstanden til det valgte punktet.
+Flytter vi oss fra $x=1$ til $x=1{,}5$, må vi samtidig gå fra $y=1$ til $y=0{,}5$. Avstanden i andre blir $1{,}5^2+0{,}5^2=2{,}5$. I figuren over må du ta kvadratroten for å komme fra høyden i skålen til avstanden på kartet.
+
+| Punkt på veien | Kvadrert avstand (km²) | Avstand (km) |
+|:---|---:|---:|
+| $(0,2)$ | 4 | 2,00 |
+| $(1,1)$ | 2 | 1,41 |
+| $(1{,}5,0{,}5)$ | 2,5 | 1,58 |
+
+Du kan også tegne kartet i Python. Åpne tegnekoden og velg `x = 1.5`. Sjekk radiusen mot tabellen.
 
 ```{pyodide-python}
 #| label: opti-g-constraints-vei
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -79,7 +88,10 @@ Vi kan samle ligningene ved å lage **Lagrange-funksjonen** $\mathcal L(x,y,\lam
 For veien er $\nabla f=(2x,2y)$ og $\nabla g=(1,1)$. Vi får
 
 $$
-2x=\lambda,\qquad 2y=\lambda,\qquad x+y=2.
+\begin{gathered}
+2x=\lambda,\quad 2y=\lambda,\\
+x+y=2.
+\end{gathered}
 $$
 
 De to første ligningene gir $x=y$. Den siste gir da $x=y=1$ og $\lambda=2$. Vi kjenner igjen punktet fra forrige fane. Der viste vi også at det faktisk gir den minste avstanden.
@@ -117,6 +129,19 @@ x-1=\lambda x,\qquad y-2=\lambda y.
 $$
 
 Dermed er $(1-\lambda)x=1$ og $(1-\lambda)y=2$. Vi kan utelukke $\lambda=1$ fra første ligning. Nå ser vi at $y=2x$. Setter vi dette inn i sirkelkravet, får vi $5x^2=1$. Begge fortegn er mulige.
+
+### Regn ut avstanden uten avrunding
+
+På sirkelen har vi $x^2+y^2=1$. Ganger vi ut kvadratene i målfunksjonen, får vi derfor
+
+$$
+\begin{aligned}
+f &= x^2+y^2-2x-4y+5\\
+  &=6-2x-4y.
+\end{aligned}
+$$
+
+I de to kandidatene er $y=2x$, så $f=6-10x$. Med $x=1/\sqrt5$ blir dette $6-2\sqrt5=(\sqrt5-1)^2$. Med $x=-1/\sqrt5$ får vi $6+2\sqrt5=(\sqrt5+1)^2$. Nå gjenstår det å ta kvadratroten.
 
 ### Sammenlign de to punktene
 

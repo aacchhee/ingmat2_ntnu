@@ -20,10 +20,15 @@ De første fem minuttene faller temperaturen 23 grader. De siste fem faller den 
 
 ### Prøv to modeller
 
-I [forrige kapittel](fit.qmd#linje) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter.
+I [forrige kapittel](fit.qmd#linje) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se for eksempel på målingen ved 5 minutter. Setter vi inn $t=5$ i $pt^2+qt+r=57$, får vi $25p+5q+r=57$. Da blir raden $[25,5,1]$. Hva blir raden når $t=0$?
+
+Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. Du kan åpne tegnekoden for å undersøke en annen måleserie.
+
+![](models-parabel.webp){width=430 fig-alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden."}
 
 ```{pyodide-python}
 #| label: opti-g-models-parabel
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -64,12 +69,45 @@ $$
 
 Tiden $t$ måles i minutter, og **avkjølingsraten** $k$ måles i inverse minutter. En større $k$ betyr raskere avkjøling. Ved $t=0$ får vi 80 uansett hvilken verdi vi velger for $k$. Når tiden blir stor, nærmer temperaturen seg 20.
 
+### Et første anslag med kalkulator
+
+Ved ti minutter er målingen 42 °C. Hva måtte $k$ ha vært for at kurven skulle gå akkurat gjennom det punktet?
+
+$$
+\begin{aligned}
+42 &= 20+60e^{-10k},\\
+22/60 &= e^{-10k},\\
+\ln(22/60)&=-10k.
+\end{aligned}
+$$
+
+Vi får $k=-\ln(22/60)/10\approx0{,}1003$. Ved fem minutter ville det samme regnestykket gitt $-\ln(37/60)/5\approx0{,}0967$. Målingene gir litt forskjellige svar.
+
+La oss prøve $k=0{,}10$ på målingen etter fem minutter. Modellen gir $20+60e^{-0{,}5}\approx56{,}39$. Avviket er omtrent $-0{,}61$ grader. Bidraget til kvadratsummen er dermed omtrent $0{,}61^2=0{,}37$. Gjør det samme ved ti minutter. Hva bidrar den første målingen med, uansett hvilken rate du velger?
+
 ### Finn en kurve som passer
 
-Prøv $k=0{,}05$, så $0{,}10$ og $0{,}15$. Bruk både figuren og summen av kvadrerte avvik til å vurdere hvilken verdi som passer best.
+Prøv $k=0{,}05$, så $0{,}10$ og $0{,}15$. Hvilken rate gir minst kvadratsum når alle målingene teller med?
+
+```{pyodide-python}
+#| label: opti-g-models-rate
+import numpy as np
+
+t = np.array([0, 5, 10, 15, 20])
+maalt = np.array([80, 57, 42, 33, 28])
+k = 0.05
+avvik = 20 + 60*np.exp(-k*t) - maalt
+print("Avvik:", avvik.round(2))
+print("Kvadratsum:", round(sum(avvik**2), 2))
+```
+
+Figuren viser det første forsøket, med $k=0{,}05$. Hvorfor ligger kurven for høyt? Prøv din egen verdi av `k` i tegnekoden under figuren.
+
+![](models-kopp.webp){width=400 fig-alt="Med k lik 0,05 ligger modellens temperatur over alle målingene etter start."}
 
 ```{pyodide-python}
 #| label: opti-g-models-kopp
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 

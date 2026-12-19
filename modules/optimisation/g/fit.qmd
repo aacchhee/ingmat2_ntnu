@@ -18,12 +18,43 @@ Vi måler temperaturen $T$ i grader celsius hvert minutt. Tiden $t$ er antall mi
 
 Vi prøver en modell $T(t)=at+b$. Vi velger **stigningstallet** $a$ i grader per minutt og **starttemperaturen** $b$ i grader. Med $a=0{,}5$ og $b=0$ gir modellen $T(3)=1{,}5$. Målingen var 3. Forskjellen mellom beregnet og målt verdi er $1{,}5-3=-1{,}5$. Denne forskjellen kaller vi et **avvik** eller en **residual**.
 
-### Flytt linjen i Python
+### Regn gjennom alle fem målingene
 
-De loddrette strekene viser avvikene. Prøv $b=0{,}5$ og deretter $b=1$ uten å endre $a$. Hvilken linje ser best ut?
+Vi beholder $a=0{,}5$ og $b=0$. I hver rad trekker vi målingen fra det modellen gir. Til slutt kvadrerer vi forskjellen.
+
+| Minutt | Målt | Modell | Avvik | Kvadrat |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 0,5 | −0,5 | 0,25 |
+| 2 | 1 | 1 | 0 | 0 |
+| 3 | 3 | 1,5 | −1,5 | 2,25 |
+| 4 | 2 | 2 | 0 | 0 |
+| 5 | 3 | 2,5 | −0,5 | 0,25 |
+
+Summen i siste kolonne er $0{,}25+2{,}25+0{,}25=2{,}75$. Målingen etter tre minutter står alene for det meste av summen.
+
+![](fit-avvik.webp){width=405 fig-alt="Tre av fem målinger ligger over linjen. Det største avviket er 1,5 grader etter tre minutter."}
+
+### Flytt linjen opp en halv grad
+
+Når vi øker $b$ med en halv grad, øker alle de fem avvikene med en halv grad. De blir nå $0$, $0{,}5$, $-1$, $0{,}5$ og $0$. Kvadratsummen faller til $0{,}25+1+0{,}25=1{,}5$. Hva skjer hvis vi flytter linjen like langt én gang til?
+
+```{pyodide-python}
+#| label: opti-g-fit-tall
+import numpy as np
+
+t = np.array([1, 2, 3, 4, 5])
+maalt = np.array([1, 1, 3, 2, 3])
+b = 0.5
+avvik = 0.5*t + b - maalt
+print("Avvik:", avvik)
+print("Kvadratsum:", sum(avvik**2))
+```
+
+Vil du se hvordan de loddrette strekene endres? Åpne tegnekoden og velg `b` i linjen `a, b = 0.5, 0`.
 
 ```{pyodide-python}
 #| label: opti-g-fit-avvik
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -57,7 +88,11 @@ Med $b=0{,}5$ blir summen av avvikene null, selv om tre punkter ligger utenfor l
 Vi tar et mindre eksempel for å se hvordan vi kan finne et best mulig svar med papir og blyant. Kan du finne $x$ og $y$ slik at alle tre ligningene stemmer?
 
 $$
-x+y=1,\qquad x+2y=2,\qquad y=2.
+\begin{gathered}
+x+y=1,\\
+x+2y=2,\\
+y=2.
+\end{gathered}
 $$
 
 Trekk den første ligningen fra den andre. Da må $y=1$, mens den siste krever $y=2$. Vi lar hvert krav telle like mye og skriver ned summen av kvadrerte avvik,
@@ -65,14 +100,18 @@ Trekk den første ligningen fra den andre. Da må $y=1$, mens den siste krever $
 $$
 \begin{aligned}
 S(x,y)={}&(x+y-1)^2\\
-&+(x+2y-2)^2+(y-2)^2.
+&+(x+2y-2)^2\\
+&+(y-2)^2.
 \end{aligned}
 $$
 
 I et bunnpunkt må begge de partiellderiverte være null. Deriver ett ledd om gangen. For eksempel gir $(x+2y-2)^2$ bidraget $4(x+2y-2)$ når vi deriverer med hensyn på $y$. Etter å ha delt begge ligningene på 2 og samlet ledd får vi
 
 $$
-2x+3y=3,\qquad 3x+6y=7.
+\begin{gathered}
+2x+3y=3,\\
+3x+6y=7.
+\end{gathered}
 $$
 
 Disse kalles **normalligningene**. Løs dem ved å trekke tre ganger den første fra to ganger den andre. Da får vi $3y=5$ og dermed $y=5/3$ og $x=-1$. Grafen til $S$ er en skål. Vi har funnet bunnen.
@@ -108,17 +147,48 @@ $$
 S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 $$
 
-Når vi deriverer med hensyn på $a$, får hvert avvik en faktor $2t_i$. For $b$ får vi bare faktoren 2. Dermed blir normalligningene
+Når vi deriverer med hensyn på $a$, får hvert avvik en faktor $2t_i$. For $b$ får vi bare faktoren 2. Vi setter begge de deriverte lik null og deler på 2. I den første ligningen får vi ett ledd $t_i(at_i+b-T_i)$ per måling. For eksempel gir målingen ved tre minutter $3(3a+b-3)=9a+3b-9$.
+
+### Hvor kommer tallene fra?
+
+Vi samler tallene foran $a$ og $b$ og flytter måleverdiene over på høyre side. For å slippe å holde alle summene i hodet lager vi en tabell.
+
+| $t_i$ | $T_i$ | $t_i^2$ | $t_i T_i$ |
+|---:|---:|---:|---:|
+| 1 | 1 | 1 | 1 |
+| 2 | 1 | 4 | 2 |
+| 3 | 3 | 9 | 9 |
+| 4 | 2 | 16 | 8 |
+| 5 | 3 | 25 | 15 |
+| **15** | **10** | **55** | **35** |
+
+Nederste rad er summene. Første ligning bruker summene av $t_i^2$, $t_i$ og $t_iT_i$. I den andre tar vi hvert avvik én gang. Da får $b$ koeffisienten 5 fordi vi har fem målinger.
 
 $$
-55a+15b=35,\qquad 15a+5b=10.
+\begin{aligned}
+55a+15b&=35,\\
+15a+5b&=10.
+\end{aligned}
 $$
 
-Kontroller gjerne det første tallet ved å summere $1^2+2^2+3^2+4^2+5^2$. Trekker vi tre ganger den andre ligningen fra den første, får vi $10a=5$. Det gir $a=0{,}5$ og $b=0{,}5$.
+Tre ganger den andre ligningen gir $45a+15b=30$. Trekk dette fra den første. Da forsvinner $b$ og vi står igjen med $10a=5$, altså $a=0{,}5$. Sett inn i den andre ligningen. Vi får $7{,}5+5b=10$, så $b=0{,}5$.
 
 ### Hva om den siste målingen var 4?
 
-Kjør eksempelet først slik det står. Endre så bare det siste tallet i `maalt` fra 3 til 4. Prøv å forutsi hvilken vei linjen vil vippe før du kjører igjen.
+Hvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i `maalt` fra 3 til 4.
+
+```{pyodide-python}
+#| label: opti-g-fit-beregn
+import numpy as np
+
+maalt = [1, 1, 3, 2, 3]
+A = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]
+a, b = np.linalg.lstsq(A, maalt, rcond=None)[0]
+print("a og b:", round(a, 2), round(b, 2))
+print("Etter seks minutter:", round(6*a+b, 2))
+```
+
+Vi tegner målingene som punkter og den tilpassede linjen som en strek. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?
 
 ```{pyodide-python}
 #| label: opti-g-fit-linje
@@ -129,16 +199,12 @@ t = np.array([1, 2, 3, 4, 5])
 maalt = np.array([1, 1, 3, 2, 3])
 A = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]
 a, b = np.linalg.lstsq(A, maalt, rcond=None)[0]
-print("Stigningstall og starttemperatur:", round(a, 2), round(b, 2))
-print("Sum av kvadrerte avvik:", round(sum((a*t+b-maalt)**2), 2))
-print("Etter seks minutter:", round(a*6+b, 2))
 
 tid = np.linspace(0, 6, 61)
-fig, ax = plt.subplots()
-ax.scatter(t, maalt, color="black", label="Målinger", zorder=3)
-ax.plot(tid, a*tid+b, label="Tilpasset linje")
-ax.set(xlabel="Tid (min)", ylabel="Temperatur (°C)")
-ax.legend()
+plt.plot(t, maalt, "o")
+plt.plot(tid, a*tid+b)
+plt.xlabel("Tid (min)")
+plt.ylabel("Temperatur (°C)")
 plt.show()
 ```
 

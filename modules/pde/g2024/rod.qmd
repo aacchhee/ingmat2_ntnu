@@ -1,18 +1,27 @@
 ---
-title: "4 – Varme i en stav"
+title: "4 – Varmeligningen og Eulers metode"
 ---
 
-En varm flekk på en stav blir kjøligere mens områdene ved siden av blir varmere. Hvor mye endres temperaturen på ett sekund? Vi skal regne på ett punkt først. Deretter får Python gjenta samme beregning langs hele staven.
+Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.
+
+Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
 
 ::: {.panel-tabset}
 
-## 4.1 Ett sekund om gangen {#oppdater}
+## 4.1 Eulers metode {#oppdater}
 
 ### Fra tre temperaturer til én ny
 
-Vi bruker [varmeligningen](readings.qmd#sjekk) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **Eulers metode**.
+Vi bruker [varmeligningen](readings.qmd#sjekk) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **eksplisitt Euler** fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.
 
-Med naboene $V$ og $H$ i avstand $h$ har vi [et anslag for den andrederiverte](grid.qmd#pde-2-3). Sett det inn i varmeligningen. Samle først tallene som er like for alle punktene i én vekt $r$.
+La $u_i^n$ være temperaturanslaget ved $x_i=ih$ og $t_n=n\Delta t$. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for $V=u_{i-1}^n$, $M=u_i^n$ og $H=u_{i+1}^n$. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi
+
+$$
+\frac{M_{\text{ny}}-M}{\Delta t}
+=\kappa\frac{V-2M+H}{h^2}.
+$$
+
+På høyre side kjenner vi igjen [anslaget for den andrederiverte](grid.qmd#pde-2-3). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
 
 $$
 \begin{aligned}
@@ -91,17 +100,28 @@ else:
 
 Ved første steg synker midtverdien fra 80 til 50. Begge naboene stiger fra 20 til 35. Senere blir kurven stadig flatere. Etter lang tid nærmer hele staven seg 20 grader, siden begge endene holdes der og vi ikke tilfører mer varme.
 
-## 4.3 Når steget blir for stort {#stabilitet}
+## 4.3 Stabilitet {#stabilitet}
 
 ### Kan en stav bli kaldere enn begge endene?
 
 Vi skriver samme oppdatering på en annen måte,
 
 $$
-M_{\text{ny}}=rV+(1-2r)M+rH.
+M_{\text{ny}}=r(V+H)+(1-2r)M.
 $$
 
 De tre vektene summerer seg til 1. Når $0\leq r\leq 1/2$, er alle vektene ikke-negative. Da ligger den nye verdien alltid mellom den laveste og den høyeste av de tre gamle. Dette er en trygg regel for tidssteget med vår metode i én romretning.
+
+Hva kan skje med små avvik? Tenk deg at annenhver verdi er $\varepsilon$ for høy og annenhver $\varepsilon$ for lav. Ved et indre punkt med avvik $+\varepsilon$ og to naboer med $-\varepsilon$ blir avviket etter ett steg
+
+$$
+\begin{gathered}
+-2r\varepsilon+(1-2r)\varepsilon\\
+=(1-4r)\varepsilon.
+\end{gathered}
+$$
+
+For $r>1/2$ er $|1-4r|>1$. I et langt, vekslende mønster kan små feil dermed vokse og skifte fortegn fra steg til steg. Det er en grunn til at vi undersøker **stabilitet** før vi stoler på en beregning. Ved $r=1/2$ blir dette mønsteret ikke dempet i det indre.
 
 ### Test grensen
 
@@ -120,7 +140,101 @@ Med tre sekunder blir vekten i midten negativ. Vi får $-10$ grader ved første 
 
 For å holde $r\leq 1/2$ må $\Delta t\leq h^2/(2\kappa)$. Hvis vi halverer avstanden mellom punktene, blir det største trygge tidssteget en firedel så stort. Derfor kan et finere gitter også bety mange flere steg i tid.
 
-## 4.4 Basic python {#basicpython quiz=basic-python}
+## 4.4 Måling av feil {#sammenligning}
+
+### En løsning vi kjenner
+
+Vi går tilbake til [staven fra uke 1](readings.qmd#start-rand). Lengden er 4 cm, begge endene holdes på 20 °C og $\kappa=0{,}25$ cm²/s. Med $k=\pi/4$ og $b=\kappa k^2$ er den nøyaktige løsningen
+
+$$
+u(x,t)=20+40e^{-bt}\sin(kx).
+$$
+
+Ved $t=0$ kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.
+
+Vi velger $n$ intervaller og $m$ tidssteg. Da er $h=4/n$ og $\Delta t=T/m$. Legg merke til at `range(1, n)` hopper over begge endene. De ligger fast på 20 °C.
+
+```{pyodide-python}
+#| label: rod-g-feil
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 8
+m = 16
+T = 4
+kappa = 0.25
+h = 4/n
+dt = T/m
+r = kappa*dt/h**2
+print("r =", r)
+
+x = np.linspace(0, 4, n+1)
+k = np.pi/4
+u = 20 + 40*np.sin(k*x)
+u[0] = u[-1] = 20
+for steg in range(m):
+    ny = u.copy()
+    for i in range(1, n):
+        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
+    u = ny
+
+eksakt = 20 + 40*np.exp(-kappa*k**2*T)*np.sin(k*x)
+feil = abs(u-eksakt)
+print("Største feil i grader:", max(feil))
+fig, ax = plt.subplots()
+ax.plot(x, eksakt, label="Nøyaktige verdier")
+ax.plot(x, u, "o", label="Euler")
+ax.set(xlabel="Sted (cm)", ylabel="Temperatur (°C)")
+ax.legend()
+plt.show()
+```
+
+### Når to kurver ser like ut
+
+`abs(u-eksakt)` finner den absolutte feilen ved hvert gitterpunkt. Vi bruker den største av disse feilene som ett mål for hele staven ved $T=4$ s.
+
+Prøv parene $(n,m)=(8,16)$, $(16,64)$ og $(32,256)$. Hvorfor beholder vi samme $r$? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.
+
+For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden $\Delta t$ fra Euler og et av størrelsesorden $h^2$ fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. **Bare** å øke antall tidssteg fjerner ikke feilen i rom. Prøv `n = 8` sammen med `m = 256` og sammenlign.
+
+## 4.5 Ukesoppgave {#ukesoppgave}
+
+### Hvilket materiale kjøles raskt nok?
+
+Tre staver har samme lengde og starttemperatur. Materialene har $\kappa$ lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er $20+40\sin(\pi x/4)$ på intervallet $0\le x\le 4$.
+
+1. Bruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for **alle tre** materialene. Velg deretter et passende antall steg.
+2. Startkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.
+3. Gjenta med dobbelt så mange intervaller og et nytt valg av tidssteg. Sammenlign med den nøyaktige temperaturen i midten. For hvilket materiale er det viktigst å vite hvor stor feilen er?
+4. Begrunn anbefalingen din med både temperaturer og et anslag for feilen. Hvorfor er det utilstrekkelig å vise at programmet kjører uten feilmelding?
+
+```{pyodide-python}
+#| label: rod-g-oppgave
+#| task: "Sammenlign tre staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s."
+#| feedback-policy: basic-python
+import numpy as np
+
+kappa = 0.10
+n = 8
+m = 32
+h = 4/n
+dt = 8/m
+r = kappa*dt/h**2
+print("r =", r)
+
+x = np.linspace(0, 4, n+1)
+u = 20 + 40*np.sin(np.pi*x/4)
+u[0] = u[-1] = 20
+for steg in range(m):
+    ny = u.copy()
+    for i in range(1, n):
+        ny[i] = u[i]  # Legg til endringen i temperatur
+    u = ny
+
+print("Høyeste temperatur:", max(u))
+```
+
+## 4.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

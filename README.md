@@ -33,6 +33,11 @@ for eksempel
 Bruk vanlige bildelenker med alternativ tekst for SVG-tegninger.
 Stien starter i prosjektroten, så den fungerer også i de enkelte emnebyggene.
 
+I fellesmodulen er Matplotlib-koden synlig fra første kurve. Begynn med
+enkel tegning i planet og innfør nye kommandoer der studentene trenger dem.
+Hvert kodevindu skal kunne kjøres for seg. Kontroller eksemplene med
+`python scripts/check-common-figures.py`.
+
 Figurene i `figures/` kjøres lokalt i nettleseren uten ekstra pakker.
 Skyveknappene kan styres med piltastene. Romfigurene kan dreies ved å dra
 i dem eller bruke knappene. Avlesningen i tekst oppdateres samtidig.
@@ -87,16 +92,16 @@ modules:
 
 | Emne | Etter fellesmodulen |
 | --- | --- |
-| 2012 | Fourieranalyse og laplacetransformasjon |
-| 2022 | Partielle differensialligninger og laplacetransformasjon |
+| 2012 | Laplacetransformasjon og fourieranalyse |
+| 2022 | Partielle differensialligninger og fourieranalyse |
 | 2023 | Partielle differensialligninger og optimering |
 | 2024 | Partielle differensialligninger og diskret matematikk |
 
 For moduler med campusvarianter deler Ålesund og Trondheim `at`. Gjøvik
 bruker `g`. IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`.
-Den har seks kapitler med korte
-regneeksempler, fem vurderte Python-oppgaver og én feilsøkingsoppgave
-per kapittel. Endringer her påvirker bare IMAG2024. Bygg den med
+Hver av de seks ukene har en innledning, fire fagfaner og en ukesoppgave
+med et eget kodevindu. **Basic python** har fem vurderte oppgaver og én
+feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
 `python scripts/build_courses.py imag2024`.
 
 ### Endre innhold og oversikt
@@ -118,19 +123,19 @@ per kapittel. Endringer her påvirker bare IMAG2024. Bygg den med
 
 ### Fourieranalyse på alle tre studiesteder
 
-IMAA2012, IMAT2012 og IMAG2012 bruker samme kapitler og beskrivelser i
+Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
 `modules/fourier/`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
-Bygg alle tre med `python scripts/build_courses.py imaa2012 imat2012 imag2012`.
+Bygg alle seks med
+`python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Kjør `python scripts/check-fourier.py` med NumPy og Matplotlib for å kontrollere
 beregningene og figurene. Lydforsøket lager tonene i nettleseren.
 
 ### Laplacetransformasjon på Gjøvik
 
-IMAG2012 og IMAG2022 bruker de samme seks kapitlene i `modules/laplace/g/`.
+IMAG2012 bruker de seks kapitlene i `modules/laplace/g/`.
 Rediger kapitteltekst, kodevinduer og oppgaver i den aktuelle QMD-filen og
 oppdater beskrivelsen i `module.yml` når innholdet endres. Hvert kodevindu
-kan kjøres for seg. Bygg begge emner med
-`python scripts/build_courses.py --jobs 2 imag2012 imag2022`.
+kan kjøres for seg. Bygg emnet med `python scripts/build_courses.py imag2012`.
 Kjør `python scripts/check-laplace.py` med NumPy, Matplotlib, SciPy og
 SymPy installert for å kontrollere eksemplene direkte fra kildene.
 
@@ -141,8 +146,10 @@ undersøker ett eksempel for hånd, prøver det i et kodevindu og tolker
 resultatet. De fem oppgavene i **Basic python** trener på små deler av
 beregningen. Bygg med `python scripts/build_courses.py imag2023`.
 
-I kapittel 1 og 2 kan studentene se søkebanene før de åpner Python.
-Figurene ligger ved siden av kapitlene som `search.webp` og `descent.webp`.
+Regneeksemplene kan følges for hånd. Koden for å tegne en profil eller en
+tilpasset linje er synlig. Lengre tegneprogrammer kan åpnes ved behov. Referansefigurene ligger ved siden
+av kapitlene som WebP-filer. Tegneprogrammene kan kjøres uavhengig av
+de korte eksemplene.
 Etter endringer i tegnekoden lager du figurene på nytt med
 `python scripts/check-gjovik.py --figures`. Uten `--figures` kontrollerer
 skriptet regneeksemplene i optimering og PDE for IMAG2024 uten å skrive

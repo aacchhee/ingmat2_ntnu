@@ -1,8 +1,10 @@
 ---
-title: "1 – Temperatur i rom og tid"
+title: "1 – Partielle differensialligninger og løsninger"
 ---
 
-Du holder den ene enden av en metallstav i varmt vann. Et termometer nær vannet og et termometer i den andre enden vil ikke nødvendigvis vise samme temperatur. Hva må vi skrive ned for å kunne sammenligne målingene?
+Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.
+
+Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.
 
 ::: {.panel-tabset}
 
@@ -10,7 +12,7 @@ Du holder den ene enden av en metallstav i varmt vann. Et termometer nær vannet
 
 ### To måter å lese samme tabell på
 
-Vi måler langs en 4 cm lang stav. Tabellen viser et tenkt forsøk med temperaturer i °C.
+Vi måler langs en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C. Tabellen viser beregnede temperaturer i °C. I [uke 4](rod.qmd#oppdater) skal vi lage tallene selv.
 
 | Tid | 0 cm | 1 cm | 2 cm | 3 cm | 4 cm |
 |:---|---:|---:|---:|---:|---:|
@@ -41,7 +43,7 @@ print("Hele staven:", maaling[t])
 
 Det første tallet er 35. Bytt om verdiene av `x` og `t`. Nå får du 20. Du leser både et annet termometer og et annet tidspunkt.
 
-## 1.2 To typer endring {#endring}
+## 1.2 Varmeflyt {#endring}
 
 ### Endring per sekund eller per centimeter?
 
@@ -52,6 +54,24 @@ Zoomer vi inn mot et enkelt punkt, får vi de [partiellderiverte](partials.qmd).
 - $u_t$ er endring per tidsenhet når vi holder stedet fast.
 - $u_x$ er endring per lengdeenhet når vi holder tiden fast.
 - $u_{xx}$ forteller hvor raskt stigningen $u_x$ endrer seg langs staven.
+
+### Fra varmestrøm til temperatur
+
+Tenk deg et lite stykke av staven mellom $x$ og $x+h$. Varme strømmer fra varmt til kaldt. Vi regner strøm mot høyre som positiv og lar $J$ være varmestrømmen i watt gjennom et tverrsnitt. I en ensartet stav med konstant tverrsnitt sier Fouriers lov at
+
+$$
+J=-K u_x,\qquad K>0.
+$$
+
+Her omfatter $K$ både materialets varmeledningsevne og tverrsnittets areal. Faller temperaturen mot høyre, er $u_x<0$ og $J>0$. Men blir stykket varmere av den grunn?
+
+Det avhenger av hvor mye varme som **blir igjen**. Vi antar at det ikke lekker varme gjennom siden, og at det ikke er noen varmekilde inne i staven. Inn kommer $J(x,t)$, ut går $J(x+h,t)$. La $C$ være varmekapasiteten per centimeter. Vi ser på ett tidspunkt og utelater $t$ i skrivemåten for $J$. For et kort stykke er energibalansen omtrent
+
+$$
+Ch\,u_t \approx J(x)-J(x+h).
+$$
+
+Del på $h$ og la $h$ gå mot null. Da får vi $C u_t=-J_x=K u_{xx}$. Det er altså endringen i varmestrøm langs staven som bestemmer om et punkt blir varmere eller kaldere.
 
 ### Sammenlign to øyeblikk
 
@@ -72,7 +92,7 @@ plt.show()
 
 Den største endringen blant målepunktene er 15 grader ved 1 cm. Den varmeste enden har derimot samme temperatur hele tiden. Et høyt tall og en rask endring er to forskjellige opplysninger.
 
-## 1.3 Sjekk en løsning {#sjekk}
+## 1.3 Løsningsprøve {#sjekk}
 
 ### Hva sier ligningen?
 
@@ -82,14 +102,14 @@ $$
 u_t=\kappa u_{xx}.
 $$
 
-Her beskriver det positive tallet $\kappa$ hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger.
+Her er $\kappa=K/C$ fra energibalansen. Det positive tallet $\kappa$ beskriver hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
 
 ### Prøv en annen stav
 
 I et eget eksempel er $\kappa=1$ og vi får forslaget $u(x,t)=20+x^2+2t$. Vi deriverer og finner
 
 $$
-u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
+u_t=2,\quad u_x=2x,\quad u_{xx}=2.
 $$
 
 Begge sider i varmeligningen er 2 for alle $x$ og $t$. Dette er en løsning. Hva skjer hvis vi erstatter $2t$ med $3t$? Prøv å endre `a`.
@@ -110,7 +130,96 @@ Med `a = 3` blir forskjellen 1. Da oppfyller forslaget ikke ligningen. I dette e
 
 Ved start gir forslaget $20+x^2$. Ved venstre ende gir det $20+2t$. Dette stemmer ikke med tabellen i første fane. For å velge riktig løsning trenger vi også **startverdier** langs staven og **randverdier** ved endene. I [kapittel 4](rod.qmd#oppdater) gjenskaper vi tabellen med disse opplysningene.
 
-## 1.4 Basic python {#basicpython quiz=basic-python}
+## 1.4 Start og rand {#start-rand}
+
+### Hvilke opplysninger trenger vi?
+
+Legg en 4 cm lang stav med en varm midte mellom to kjøleblokker. Begge endene holdes på 20 °C. Vi måler $x$ i cm og $t$ i sekunder og setter $\kappa=0{,}25$ cm²/s. Vi skal finne en funksjon som oppfyller tre krav.
+
+1. **Ligning** i det indre, $u_t=0{,}25u_{xx}$ for $0<x<4$ og $t>0$.
+2. **Randbetingelser** ved endene, $u(0,t)=u(4,t)=20$.
+3. **Startbetingelse** langs hele staven, $u(x,0)=20+40\sin(\pi x/4)$.
+
+Ved start er temperaturen i midten 60 °C. Hvorfor passer en sinuskurve så godt her? Den er null i begge ender og får samme form tilbake når vi deriverer to ganger, med en faktor foran. Vi prøver derfor å la bare høyden over 20 grader avta med tiden.
+
+Sett $k=\pi/4$ og prøv $u(x,t)=20+A(t)\sin(kx)$. Da er
+
+$$
+\begin{aligned}
+u_t &= A'(t)\sin(kx),\\
+u_{xx} &= -k^2 A(t)\sin(kx).
+\end{aligned}
+$$
+
+For at ligningen skal gjelde på hele staven, må $A'=-\kappa k^2 A$. Vi kjenner denne typen vekstligning. Med $A(0)=40$ blir løsningen
+
+$$
+A(t)=40e^{-\kappa k^2t}.
+$$
+
+### Hvor lenge er midten varm?
+
+Se på temperaturforskjellen mellom midten og endene. Hva er temperaturen i midten når **denne forskjellen** er halvert?
+
+```{pyodide-python}
+#| label: readings-g-avkjoling
+import numpy as np
+import matplotlib.pyplot as plt
+
+k = np.pi/4
+kappa = 0.25
+x = np.linspace(0, 4, 101)
+fig, ax = plt.subplots()
+for t in [0, 4, 8]:
+    A = 40*np.exp(-kappa*k**2*t)
+    u = 20 + A*np.sin(k*x)
+    ax.plot(x, u, label=f"{t} s")
+    print(t, "s, midten:", round(20+A, 2), "°C")
+ax.set(xlabel="Sted (cm)", ylabel="Temperatur (°C)")
+ax.legend()
+plt.show()
+```
+
+En halvering betyr at forskjellen går fra 40 til 20 grader. Løs $e^{-\kappa k^2t}=1/2$ ved å ta logaritmen på begge sider. Du får $t=\ln(2)/(\kappa k^2)$, omtrent 4,5 sekunder. Sammenlign med utskriften og prøv tidspunktet i koden.
+
+Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](rod.qmd#sammenligning) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
+
+## 1.5 Ukesoppgave {#ukesoppgave}
+
+### To forslag til samme forsøk
+
+Vi dobler lengden på staven til 8 cm. Materialet er det samme, $\kappa=0{,}25$ cm²/s. Endene holdes på 20 °C, og ved start er temperaturen $20+40\sin(\pi x/8)$. To ingeniører er enige om formen
+
+$$
+u(x,t)=20+40e^{-bt}\sin(kx).
+$$
+
+Her er $k=\pi/8$. Den ene foreslår $b=\pi^2/64$, den andre $b=\pi^2/256$. Tallene for $b$ er gitt i s⁻¹.
+
+1. Vis at begge forslagene oppfyller start- og randbetingelsene. Regn ut $u_t$ og $u_{xx}$ og avgjør hvilket forslag som oppfyller varmeligningen.
+2. Tegn temperaturen **i midten som funksjon av tiden** for begge forslagene på samme akser. Startkoden viser det ene. Merk kurvene, og les av når midten når 40 °C.
+3. En kollega har bare målt temperaturen ved endene. Kan disse målingene skille forslagene? Foreslå et sted og et tidspunkt for en bedre måling og begrunn valget med tall.
+4. Hvordan endres halveringstiden når lengden dobles? Forklar sammenhengen med den andrederiverte.
+
+```{pyodide-python}
+#| label: readings-g-oppgave
+#| task: "En 8 cm lang stav har kappa=0,25 og ender på 20 grader. Sammenlign b=pi²/64 og pi²/256 i u=20+40 exp(-bt) sin(pi x/8). Bruk ligning, start- og randdata og foreslå en måling som skiller modellene."
+#| feedback-policy: basic-python
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 30, 151)
+x = 4
+b = np.pi**2/64
+u = 20 + 40*np.exp(-b*t)*np.sin(np.pi*x/8)
+fig, ax = plt.subplots()
+ax.plot(t, u, label="Forslag 1")
+ax.set(xlabel="Tid (s)", ylabel="Temperatur (°C)")
+ax.legend()
+plt.show()
+```
+
+## 1.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

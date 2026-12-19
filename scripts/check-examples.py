@@ -80,5 +80,5 @@ def run(path):
 if __name__ == "__main__":
     site = Path(__file__).resolve().parents[1] / "_site" / "pages"
     count = sum(run(path) for path in site.glob("*.html"))
-    assert count == 71 + len(CASES), count
+    assert count == 75 + len(CASES), count
     print(f"{count - len(CASES)} examples and {len(CASES)} debugging tasks passed")

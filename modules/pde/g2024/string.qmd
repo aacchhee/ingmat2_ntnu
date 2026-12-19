@@ -1,12 +1,14 @@
 ---
-title: "6 – Bølger på en streng"
+title: "6 – Bølgeligningen og stående bølger"
 ---
 
-Trekk midten av en stram streng opp og slipp den uten å gi den et dytt. Begge endene er festet. Hvorfor beveger midten seg ned igjen? Og hvorfor fortsetter den forbi hvilestillingen?
+Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?
+
+Denne uken skal vi bruke både startformen og startfarten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
 
 ::: {.panel-tabset}
 
-## 6.1 Fra form til bevegelse {#streng}
+## 6.1 Utslag og fart {#streng}
 
 ### En bølge har både posisjon og fart
 
@@ -26,6 +28,16 @@ Vi trenger tre opplysninger i tillegg til ligningen.
 - Hvor raskt beveger hvert punkt seg ved start? Vi oppgir $u_t(x,0)$. Når vi slipper uten å dytte, er denne null.
 - Hva skjer ved endene? For en streng med lengde $L$ og faste ender er $u(0,t)=u(L,t)=0$.
 
+### Fra krefter til bølgefart
+
+Tenk på en kort bit av strengen med lengde $h$, masse per lengdeenhet $\mu$ og tilnærmet konstant strekkraft $S$. For små helninger er den vertikale delen av kraften omtrent strekkraften ganger helningen. Endene av biten trekkes i motsatt retning. Sett $a=u_x(x,t)$ og $b=u_x(x+h,t)$ for helningene i endene av biten. Med alle lengder i meter gir Newtons andre lov
+
+$$
+\mu h\,u_{tt}\approx S(b-a).
+$$
+
+Del på $h$ og la $h$ gå mot null. Vi får $\mu u_{tt}=S u_{xx}$, altså $c=\sqrt{S/\mu}$. Dobler vi strekkraften, hvor mye øker bølgefarten? Om vi oppgir alle utslag i centimeter i stedet, blir begge sider av bølgeligningen ganget med samme faktor.
+
 ### Se på første bevegelse
 
 Vi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er $h=1$ m. Vi velger $c=1$ m/s og $\Delta t=1$ s, slik at bølgen beveger seg ett mellomrom per steg.
@@ -42,7 +54,7 @@ for i in [1, 2, 3]:
 
 Midten går fra 2 til 0. Punktet på hver side går fra 0 til 1. I stedet for én topp på vei i én retning får vi nå to mindre topper som går hver sin vei.
 
-## 6.2 To tider i minnet {#tidssteg}
+## 6.2 Tidssteg {#tidssteg}
 
 ### Hvor var punktet sist?
 
@@ -50,18 +62,48 @@ Vi har brukt nabopunkter til å beregne $u_{xx}$. Vi kan gjøre akkurat det samm
 
 $$
 \begin{aligned}
-u_{tt}&\approx (N-2M+F)/(\Delta t)^2,\\
-u_{xx}&\approx (V-2M+H)/h^2.
+u_{tt}&\approx \frac{N-2M+F}{(\Delta t)^2},\\
+u_{xx}&\approx \frac{V-2M+H}{h^2}.
 \end{aligned}
 $$
 
-I vårt eksempel er $c\Delta t=h$. Setter vi anslagene inn i bølgeligningen, får vi $N-2M+F=V-2M+H$. De to leddene med $M$ faller bort. Dermed er
+Kall differansen i rom $D=V-2M+H$ og sett $\nu=c\Delta t/h$. Vi setter anslagene inn i bølgeligningen, ganger med $(\Delta t)^2$ og løser for det nye utslaget.
+
+$$
+N=2M-F+\nu^2D.
+$$
+
+Stabilitetskravet for denne eksplisitte metoden i én romretning er $\nu\leq1$. Bølgen kan altså gå høyst én gitteravstand per steg. En måte å forstå begrensningen på er å følge et utslag som begynner i ett punkt. Metoden kan bare gi det videre til de nærmeste naboene i første steg. Hvis den fysiske bølgen går raskere, klarer ikke beregningen å følge den.
+
+I eksempelet fra første fane er $\nu=1$. Leddet $2M$ faller da bort mot $-2M$, og vi får
 
 $$
 N=V+H-F.
 $$
 
-Ved start mangler vi $F$. Null startfart betyr at vi kan bruke det symmetriske anslaget $(N-F)/(2\Delta t)=0$. Da er $N=F$ og første steg blir $N=(V+H)/2$.
+### Det første steget er annerledes
+
+Ved start mangler vi $F$. I stedet kjenner vi startfarten $v$ i punktet. Bruk en sentral differanse i tid, $(N-F)/(2\Delta t)=v$. Da er $F=N-2\Delta t\,v$. Sett dette inn i den generelle formelen over og samle de to leddene med $N$. Første steg blir
+
+$$
+N=M+\Delta t\,v+\frac{\nu^2}{2}D.
+$$
+
+Med null startfart og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et punkt med $V=H=0$, $M=2$ cm og startfart 1 cm/s. Sett $h=1$ m, $c=1$ m/s og $\Delta t=0{,}5$ s. Regn ut de tre bidragene før du kjører.
+
+```{pyodide-python}
+#| label: string-g-fart
+V, M, H = 0, 2, 0
+v = 1
+dt = 0.5
+c = 1
+h = 1
+nu = c*dt/h
+N = M + dt*v + nu**2/2*(V-2*M+H)
+print("Første utslag i cm:", N)
+```
+
+Fartsleddet gir $+0{,}5$ cm og krumningen gir $-0{,}5$ cm. Punktet har samme utslag ved de to tidene. Betyr det at det har stått stille?
 
 ### Samme utslag, ulik bevegelse
 
@@ -78,7 +120,11 @@ print("Neste utslag i cm:", neste)
 
 Med forrige utslag 2 blir neste utslag $-2$. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.
 
-## 6.3 Når bølgen treffer enden {#refleksjon}
+## 6.3 Refleksjon {#refleksjon}
+
+### Hvorfor snur fortegnet?
+
+Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved $x=0$, kan vi skrive en bølge som går mot venstre som $f(x+ct)$. Den reflekterte bølgen $-f(ct-x)$ går mot høyre. Ved $x=0$ får vi $f(ct)-f(ct)=0$. En topp kommer derfor tilbake som en bølgedal.
 
 ### Følg toppene i animasjonen
 
@@ -139,7 +185,116 @@ else:
 
 I tillegg må vi vite hva som skjer ved grensene. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](plate.qmd#naboer) trengte vi ingen starttid i det hele tatt.
 
-## 6.4 Basic python {#basicpython quiz=basic-python}
+## 6.4 Stående bølger {#staaende}
+
+### Når noen punkter alltid står stille
+
+Etter en refleksjon kan bølger som går hver sin vei, ligge oppå hverandre. Sinusformede bølger med samme amplitude og frekvens kan da danne en **stående bølge**. Vi prøver en løsning med fast form og varierende utslag,
+
+$$
+u(x,t)=A\sin(kx)\cos(\omega t).
+$$
+
+Deriverer vi to ganger i hver variabel, får vi $u_{xx}=-k^2u$ og $u_{tt}=-\omega^2u$. Bølgeligningen krever derfor $\omega=ck$ når vi velger positive verdier. Her er $\omega$ vinkelfrekvensen, målt i radianer per sekund.
+
+Venstre ende står fast fordi $\sin(0)=0$. I høyre ende trenger vi $\sin(kL)=0$. Vi kan altså bare bruke bestemte bølgetall,
+
+$$
+k=\frac{p\pi}{L},\qquad p=1,2,3,\ldots
+$$
+
+Tallet $p$ teller halve bølgelengder langs strengen. Perioden er tiden for én hel svingning, $T=2\pi/\omega=2L/(pc)$. Punkter som alltid har utslag null, kalles **knutepunkter**. De ligger der $\sin(kx)=0$.
+
+### Samme streng, flere svingemønstre
+
+Vi velger $L=10$ m, $c=1$ m/s og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?
+
+```{pyodide-python}
+#| label: string-g-staaende
+import numpy as np
+import matplotlib.pyplot as plt
+
+L = 10
+c = 1
+p = 2
+k = p*np.pi/L
+T = 2*L/(p*c)
+x = np.linspace(0, L, 201)
+fig, ax = plt.subplots()
+for t in [0, T/4, T/2]:
+    u = 2*np.sin(k*x)*np.cos(c*k*t)
+    ax.plot(x, u, label=f"{t:.2f} s")
+ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)")
+ax.legend()
+plt.show()
+print("Periode i sekunder:", T)
+```
+
+Ved $t=T/4$ er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på $t$ og undersøk farten ved $x=2{,}5$ m og $x=5$ m. Prøv så $p=3$. Er midten fremdeles et knutepunkt?
+
+## 6.5 Ukesoppgave {#ukesoppgave}
+
+### Kan vi se forskjell på to måter å starte på?
+
+Strengen er 10 m lang, begge endene står fast og $c=1$ m/s. I begge forsøk starter vi med $u(x,0)=2\sin(\pi x/10)$ cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi den startfart $v(x)=\sin(\pi x/10)$ cm/s.
+
+1. Finn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?
+2. Programmet nedenfor bruker et halvt gittersteg per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.
+3. Kjør først med `fart = 0` og deretter med `fart = 1`. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?
+4. Sett $k=\pi/10$. Prøv en løsning $u(x,t)=A(t)\sin(kx)$ der
+
+   $$
+   A(t)=2\cos(ckt)+B\sin(ckt).
+   $$
+
+   Bestem $B$ fra startfarten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både $h$ og $\Delta t$ og gjenta.
+
+```{pyodide-python}
+#| label: string-g-oppgave
+#| task: "En 10 m streng med faste ender, c=1, starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og startfart sin(pi x/10). Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s."
+#| feedback-policy: basic-python
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 20
+h = 10/n
+dt = h/2
+c = 1
+nu = c*dt/h
+fart = 0
+x = np.linspace(0, 10, n+1)
+start = 2*np.sin(np.pi*x/10)
+start[0] = start[-1] = 0
+v = fart*np.sin(np.pi*x/10)
+
+u = start.copy()
+for i in range(1, n):
+    D = start[i-1] - 2*start[i] + start[i+1]
+    u[i] = start[i] + dt*v[i]  # Legg til et ledd med D
+
+forrige = start
+midt = [start[n//2], u[n//2]]
+steg = round(20/dt)
+for j in range(1, steg):
+    ny = u.copy()
+    for i in range(1, n):
+        D = u[i-1] - 2*u[i] + u[i+1]
+        ny[i] = 2*u[i] - forrige[i]  # Legg til et ledd med D
+    forrige = u
+    u = ny
+    midt.append(u[n//2])
+
+tid = np.linspace(0, 20, steg+1)
+print("Ved 5 s:", midt[round(5/dt)])
+fig, ax = plt.subplots()
+ax.plot(tid, midt)
+ax.set(xlabel="Tid (s)", ylabel="Utslag i midten (cm)")
+plt.show()
+```
+
+`n//2` er nummeret til det midterste punktet når `n` er et partall. Listen `midt` inneholder allerede startverdien og det første steget før tidsløkken begynner. Derfor starter løkken på 1.
+
+## 6.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

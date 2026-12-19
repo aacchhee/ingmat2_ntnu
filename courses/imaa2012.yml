@@ -1,4 +1,4 @@
 modules:
 - felles
-- fourier
 - laplace/at
+- fourier

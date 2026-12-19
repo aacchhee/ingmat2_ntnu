@@ -1,12 +1,14 @@
 ---
-title: "3 – Temperatur i en plate i likevekt"
+title: "3 – Laplaces og Poissons ligninger i en plate"
 ---
 
-En metallplate har én varm kant. De andre kantene holdes kjølige. Vi venter til temperaturen ikke lenger endrer seg. Da er platen i **likevekt**. Kan vi anslå temperaturen inne i platen bare ved å regne med naboene?
+En metallplate varmes langs én kant. Hvor varm blir platen i midten når vi har ventet lenge nok? Og hva endrer seg hvis vi i tillegg plasserer en liten varmekilde inne i platen?
+
+Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rutenett, tegne et temperaturkart og bruke kartet til å vurdere hvor en varmekilde bør plasseres.
 
 ::: {.panel-tabset}
 
-## 3.1 Fire naboer {#naboer}
+## 3.1 Laplaces ligning {#naboer}
 
 ### Et punkt midt i platen
 
@@ -19,10 +21,15 @@ $$
 Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](grid.qmd#pde-2-3) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
 
 $$
-\frac{V-2M+H}{h^2}+\frac{U-2M+O}{h^2}=0.
+\begin{aligned}
+0={}&\frac{V-2M+H}{h^2}\\
+    &+\frac{U-2M+O}{h^2}.
+\end{aligned}
 $$
 
 Ganger vi med $h^2$ og samler de to leddene med $M$, får vi $4M=V+H+O+U$. **I rutenettet er midtverdien gjennomsnittet av de fire naboene.** Dette er en tilnærming til løsningen i den virkelige platen.
+
+Regelen binder punktene sammen. Uten en kilde kan et indre punkt ikke være varmere enn alle sine naboer. Hvis et indre punkt har den største temperaturen på hele gitteret, må alle fire naboene ha samme temperatur. Gjentar vi argumentet, når vi kanten. Dermed må hele løsningen ligge mellom laveste og høyeste temperatur på kanten. Dette kalles et **maksimumsprinsipp** og gir oss en nyttig kontroll.
 
 ### Endre den varme kanten
 
@@ -74,7 +81,7 @@ print("Kontroll av venstre side:", 4*a-b, -a+4*b)
 
 Begge temperaturene blir 40 grader. For punktet $a$ kan vi sjekke direkte at $(20+80+20+40)/4=40$. Prøv å senke temperaturen over $b$ fra 80 til 50. Da endrer du det **andre** tallet i listen `[120, 120]` til 90. Hvorfor endres også $a$?
 
-## 3.3 En varmekilde {#kilde}
+## 3.3 Poissons ligning {#kilde}
 
 ### Hva om platen også varmes innenfra?
 
@@ -87,7 +94,7 @@ $$
 Her er $q$ varmetilførselen skalert med materialets varmeledningsevne. Med våre enheter måles $q$ i °C/cm². Ganger vi differanseligningen med $h^2$, får vi
 
 $$
-4M=V+H+O+U+q h^2.
+4M=V+H+O+U+qh^2.
 $$
 
 Når $q=0$, får vi tilbake Laplaces ligning. Med $h=1$ cm og $q=15$ ved $a$ øker første høyreside fra 120 til 135. Ved $b$ er det ingen ovn.
@@ -117,9 +124,106 @@ plt.show()
 
 Vi får $a=44$ og $b=41$. Den andre verdien har steget én grad selv om kilden ligger ved $a$. Sjekk at $4\cdot44-41=135$ og $4\cdot41-44=120$. Bytt om `q_a` og `q_b`. Hvilke to tall bør da bytte plass?
 
-Vi har funnet temperaturen etter lang ventetid. [Neste kapittel](rod.qmd#oppdater) handler om det som skjer underveis.
+Øk varmetilførselen ved $a$ til $q_a=180$ og sett $q_b=0$. Kan en temperatur nå komme over 80 grader? Sjekk tallene i utskriften. Fargeskalaen i figuren stopper ved 80. Hva må du endre for å se forskjell på 80 og 90 grader?
 
-## 3.4 Basic python {#basicpython quiz=basic-python}
+## 3.4 Temperaturkart {#temperaturkart}
+
+### Hvordan blir et rutenett til en matrise?
+
+En kvadratisk plate har side 3 cm. Vi bruker $h=1$ cm. Øvre kant holder 80 °C, de andre 20 °C. Vi nummererer de fire indre punktene fra venstre mot høyre, én rad om gangen. Strekene markerer hjørner. Ingen indre punkter har et hjørne som direkte nabo.
+
+| 0 cm | 1 cm | 2 cm | 3 cm |
+|:---:|:---:|:---:|:---:|
+| – | 80 | 80 | – |
+| 20 | $u_0$ | $u_1$ | 20 |
+| 20 | $u_2$ | $u_3$ | 20 |
+| – | 20 | 20 | – |
+
+Ved $u_0$ er to naboer kjente, og to er ukjente. Uten varmekilder får vi $4u_0=80+20+u_1+u_2$. Første rad i matrisen blir `[4, -1, -1, 0]`. Hvorfor står det null foran $u_3$?
+
+I hvert punkt gjør vi det samme. Skriv 4 på punktets egen plass i raden, $-1$ for hver ukjent nabo og 0 ellers. Summer de kjente naboverdiene på høyre side. Hvis vi har en varmekilde, legger vi til $q_i h^2$ der også.
+
+```{pyodide-python}
+#| label: plate-g-kart
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = np.array([[ 4, -1, -1,  0],
+              [-1,  4,  0, -1],
+              [-1,  0,  4, -1],
+              [ 0, -1, -1,  4]])
+b = [100, 100, 40, 40]
+u = np.linalg.solve(A, b)
+kart = u.reshape(2, 2)
+print("Indre temperaturer:")
+print(kart)
+print("Til overs i hver ligning:", A @ u - b)
+
+fig, ax = plt.subplots()
+bilde = ax.imshow(kart, vmin=20, vmax=80, cmap="inferno")
+fig.colorbar(bilde, ax=ax, label="Temperatur (°C)")
+ax.set(xticks=[0, 1], yticks=[0, 1], xlabel="Kolonne", ylabel="Rad")
+plt.show()
+```
+
+`reshape(2, 2)` legger de fire tallene tilbake i to rader. Vi får 42,5 °C i øverste rad og 27,5 °C i nederste. Kartet viser bare de indre punktene.
+
+### To ulike kontroller
+
+- **Har vi løst ligningene?** `A @ u` beregner venstresidene. Differansen `A @ u - b` kalles **residualen**. Den skal være null bortsett fra små avrundingsfeil.
+- **Har vi satt opp riktige ligninger?** Bytt ut én av de to verdiene 100 med 40. Se på residualen og på symmetrien i kartet. Hvilken kontroll oppdager at du har glemt et bidrag fra den varme kanten?
+
+Selv en riktig løsning av ligningssystemet er en tilnærming til temperaturen i en virkelig plate. For å undersøke feilen fra selve gitteret kan vi sammenligne løsninger på flere gitter ved de samme fysiske punktene.
+
+## 3.5 Ukesoppgave {#ukesoppgave}
+
+### Hvor bør varmeelementet ligge?
+
+En plate på 4 cm × 4 cm holdes på 20 °C langs alle fire kantene. Vi ønsker en temperatur på minst 30 °C i midten. Et lite varmeelement kan plasseres i ett av de ni indre punktene. I gittermodellen gir det $q=30$ °C/cm² i det valgte punktet og null ellers. Avstanden er 1 cm.
+
+| Rad | Venstre | Midten | Høyre |
+|:---|:---:|:---:|:---:|
+| Øvre rad | 0 | 1 | 2 |
+| Midtre rad | 3 | 4 | 5 |
+| Nedre rad | 6 | 7 | 8 |
+
+1. Skriv opp ligningene for punkt 0 og punkt 4 med elementet i punkt 0. Tegn inn naboene. Finn de samme to radene i koden.
+2. Koden løser først problemet uten varmeelement. Kontroller at du får 20 °C overalt. Legg så til kildebidraget på riktig sted i `b`.
+3. Sammenlign plasseringene 0, 1 og 4. Hvilke oppfyller temperaturkravet? Hvorfor trenger du bare disse tre forsøkene for å vurdere alle ni plasseringer?
+4. Finn en verdi av $q$ som gir akkurat 30 °C i midten når elementet står i punkt 1. Prøv deg fram eller undersøk hva som skjer med **økningen over 20 grader** når du dobler $q$. Sjekk til slutt ligningen for punkt 4 for hånd.
+
+Listen `naboer` inneholder bare indre naboer. For hvert punkt er resten av de fire naboene på kanten. `len(rad)` teller hvor mange indre naboer punktet har.
+
+```{pyodide-python}
+#| label: plate-g-oppgave
+#| task: "En plate på 4 cm × 4 cm har 20 grader på alle kanter, h=1 og ni indre punkter. Sammenlign en varmekilde med q=30 i punkt 0, 1 eller 4. Hvilke gir minst 30 grader i midten? Finn q for 30 grader med kilden i punkt 1."
+#| feedback-policy: basic-python
+import numpy as np
+
+naboer = [[1, 3],    [0, 2, 4],    [1, 5],
+          [0, 4, 6], [1, 3, 5, 7], [2, 4, 8],
+          [3, 7],    [4, 6, 8],    [5, 7]]
+A = np.zeros((9, 9))
+b = np.zeros(9)
+for i in range(9):
+    rad = naboer[i]
+    A[i, i] = 4
+    for j in rad:
+        A[i, j] = -1
+    b[i] = 20*(4-len(rad))
+
+plass = 0
+q = 30
+h = 1
+# Legg til bidraget fra varmeelementet her
+u = np.linalg.solve(A, b)
+print(u.reshape(3, 3))
+print("Temperatur i midten:", u[4])
+```
+
+Her har vi regnet på temperaturen etter lang ventetid. I [neste uke](rod.qmd#oppdater) skal vi følge oppvarmingen og avkjølingen underveis.
+
+## 3.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

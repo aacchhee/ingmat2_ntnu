@@ -51,12 +51,23 @@ Den siste ulikheten bruker at $u$ og $v$ er ikke-negative. Med prisene vi prøvd
 
 I **primalproblemet** velger fabrikken mengder for å få høyest mulig inntekt. I **dualproblemet** velger vi ressurspriser for å finne den laveste øvre grensen av typen vi nettopp fant.
 
-| Primalproblem | Dualproblem |
-|:---|:---|
-| Maksimer $25x+20y$ | Minimer $120u+1800v$ |
-| $x+y\le 120$ | $u+20v\ge 25$ |
-| $20x+12y\le 1800$ | $u+12v\ge 20$ |
-| $x,y\ge 0$ | $u,v\ge 0$ |
+**Produksjonsplan.** Maksimer $25x+20y$ med $x,y\ge 0$ og kravene
+
+$$
+\begin{aligned}
+x+y&\le 120,\\
+20x+12y&\le 1800.
+\end{aligned}
+$$
+
+**Ressurspriser.** Minimer $120u+1800v$ med $u,v\ge 0$ og kravene
+
+$$
+\begin{aligned}
+u+20v&\ge 25,\\
+u+12v&\ge 20.
+\end{aligned}
+$$
 
 **Slik lager du dualproblemet for denne formen.** Hvert ressurskrav får én pris. Gang hver kapasitet med prisen og legg sammen for å få målet. Les deretter én produktkolonne om gangen. Den første kassetypen krever én plass og 20 kg plast, så det første priskravet blir $u+20v\ge 25$. Den andre kolonnen gir det andre kravet.
 
@@ -65,10 +76,31 @@ I **primalproblemet** velger fabrikken mengder for å få høyest mulig inntekt.
 Den beste planen fra [kapittel 6](linear.qmd#opti-g-hjorner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
 
 $$
-u+20v=25,\qquad u+12v=20.
+\begin{gathered}
+u+20v=25,\\
+u+12v=20.
+\end{gathered}
 $$
 
 Trekk den andre ligningen fra den første. Vi får $8v=5$, altså $v=0{,}625$ kr per kg. Dermed er $u=20-12v=12{,}50$ kr per plass.
+
+### Kontroller hele regnestykket
+
+Vi har to måter å komme fram til samme beløp på. Fabrikken kan selge glassene eller selge ressursene. Vi setter inn mengdene fra planen og de to prisene vi nettopp fant.
+
+| Inntekt fra glass | Kroner |
+|:---|---:|
+| Ølglass, $45\cdot25$ | 1125 |
+| Champagneglass, $75\cdot20$ | 1500 |
+| **Til sammen** | **2625** |
+
+| Verdi av ressursene | Kroner |
+|:---|---:|
+| Plasser, $120\cdot12{,}50$ | 1500 |
+| Plast, $1800\cdot0{,}625$ | 1125 |
+| **Til sammen** | **2625** |
+
+Det er ikke nødvendig at enkeltradene stemmer overens. Den første tabellen deler inn etter produkt, den andre etter ressurs. Det viktige er at den tillatte planen oppnår hele den øvre grensen.
 
 ### Sjekk begge sider i Python
 
@@ -128,10 +160,24 @@ Legger vi heltallskravet til side, får vi flere planer å velge mellom. Dette k
 For å finne en grense kan vi prise ett minutt på A og B til 10 kr og ett minutt på C til 0 kr. Da er tiden for et parti av type 1 verdt $10\cdot 10+10\cdot 30=400$ kr. For type 2 får vi $10\cdot 10+10\cdot 10=200$ kr. Prisene dekker begge produktene, så inntekten kan høyst bli
 
 $$
-10\cdot30+10\cdot60+0\cdot150=900\text{ kr}.
+300+600+0=900\text{ kr}.
 $$
 
 Planen $(1{,}5,1{,}5)$ bruker 30, 60 og 120 minutter og gir 900 kr. Den er best når partiene kan deles. Runder vi begge tall opp, krever $(2,2)$ for mye tid på A og B. Runder vi begge ned, gir $(1,1)$ bare 600 kr. Kan vi gjøre det bedre?
+
+### Fra seksten forsøk til tre regnestykker
+
+Maskin B bruker 30 minutter per parti av type 1 og har bare 60 minutter. Da må $x$ være 0, 1 eller 2. Når $x$ er valgt, lønner det seg å ta så mange partier av type 2 som vi har tid til.
+
+La oss ta $x=1$. Etter dette partiet er det igjen 20 minutter på A, 30 på B og 100 på C. Det gir plass til henholdsvis $20/10=2$, $30/10=3$ og $100/30\approx3{,}33$ partier av type 2. Alle tre maskinene må rekke jobben. Vi kan derfor lage høyst to hele partier til.
+
+| $x$ | Største hele $y$ | Inntekt i kr |
+|---:|---:|---:|
+| 0 | 3 | 600 |
+| 1 | 2 | 800 |
+| 2 | 0 | 800 |
+
+Sjekk siste rad. Hvilken maskin hindrer oss i å lage et parti av type 2 når $x=2$?
 
 ### Prøv alle hele partier
 

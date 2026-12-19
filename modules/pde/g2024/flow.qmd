@@ -1,12 +1,14 @@
 ---
-title: "5 – Transport i et rør"
+title: "5 – Transportligningen og oppstrømsmetoden"
 ---
 
-En kort flekk med farget vann følger strømmen gjennom et gjennomsiktig rør. Vi ser bort fra blanding og lar alt vannet bevege seg med samme fart. Hvor er flekken etter tre sekunder?
+Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? Hvis måleren viser en svakere topp enn vi ventet, er det da vannet som har blandet seg, eller kan selve beregningen ha jevnet ut toppen?
+
+Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.
 
 ::: {.panel-tabset}
 
-## 5.1 Følg en flekk {#flekk}
+## 5.1 En profil i bevegelse {#flekk}
 
 ### Samme form på et nytt sted
 
@@ -45,7 +47,7 @@ plt.show()
 
 Prøv `t = 4`. Toppen er nå ved høyre ende. Et halvt sekund senere er hele flekken ute. Vi skal la fargen passere utløpet. Setter vi fargen der til null hele tiden, mister vi blant annet toppen ved fire sekunder.
 
-## 5.2 Transportligningen {#adveksjon}
+## 5.2 Karakteristikker {#adveksjon}
 
 ### Hvorfor er fortegnet viktig?
 
@@ -58,10 +60,26 @@ $$
 Vi kan kontrollere en glatt profil $u(x,t)=f(x-ct)$ med kjerneregelen. Sett $z=x-ct$. Da er
 
 $$
-u_t=-c f'(z),\qquad u_x=f'(z).
+u_t=-c f'(z),\quad u_x=f'(z).
 $$
 
 De to leddene i ligningen opphever hverandre. På hver rette del av trekanten kan vi sjekke dette på samme måte. Akkurat i knekkene finnes ingen vanlig derivert, men vi kan fortsatt følge hvert punkt med strømmen.
+
+### Hva ser vi hvis vi følger vannet?
+
+Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. Nå endrer både stedet og tiden seg. Kjerneregelen gir
+
+$$
+\begin{aligned}
+\frac{d}{dt}u(x(t),t)&=u_x x'(t)+u_t\\
+&=c u_x+u_t\\
+&=0.
+\end{aligned}
+$$
+
+Langs denne banen er altså fargestyrken konstant. Tegner vi banen i et diagram med sted og tid som akser, får vi en rett linje. Den kalles en **karakteristikk**. For å finne fargen i punktet $(x,t)$ følger vi linjen bakover til $t=0$ eller til vi treffer innløpet.
+
+La $c=2$ m/s og se på $x=3$ m etter 2 s. Regner vi oss helt tilbake til start, får vi $3-2\cdot2=-1$ m. Det ligger utenfor røret. Vannet har bare brukt $3/2$ s på å nå måleren. Vi trenger dermed fargestyrken ved innløpet ved tiden $2-3/2=0{,}5$ s.
 
 ### Hva ser et fast måleinstrument?
 
@@ -84,7 +102,7 @@ plt.show()
 
 Ved 8 m kommer den fremste kanten etter $2{,}5$ s, toppen etter 3 s og den bakerste kanten etter $3{,}5$ s. Nå er det **tid** langs vannrett akse. I første fane var det **sted**.
 
-## 5.3 Fra nabo til nabo {#innlop}
+## 5.3 Innløp og utløp {#innlop}
 
 ### Velg riktig ende
 
@@ -133,7 +151,126 @@ Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargesty
 
 **Kontroll.** Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.
 
-## 5.4 Basic python {#basicpython quiz=basic-python}
+## 5.4 Oppstrømsmetoden {#oppstroms}
+
+### Hva hvis vannet bare rekker en halv rute?
+
+Røret har målepunkter med avstand $h$. Vannet beveger seg mot høyre med hastighet $c>0$. I løpet av $\Delta t$ sekunder forflytter det seg $c\Delta t$ meter. Vi må altså se $c\Delta t$ meter **til venstre** for å finne fargen som snart kommer til punkt $i$.
+
+Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
+
+$$
+u_i^{n+1}=(1-\nu)u_i^n+\nu u_{i-1}^n.
+$$
+
+For eksempel vil $\nu=0{,}5$ gi gjennomsnittet av verdiene. Ved $\nu=1$ kopierer vi naboen, akkurat som i animasjonen. Dette kalles **oppstrømsmetoden** fordi vi bruker naboen vannet kommer fra.
+
+Vi får den samme formelen fra transportligningen. Bruk en foroverdifferanse i tid og en bakoverdifferanse i rom,
+
+$$
+\frac{u_i^{n+1}-u_i^n}{\Delta t}
+=-c\frac{u_i^n-u_{i-1}^n}{h}.
+$$
+
+Løs for $u_i^{n+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til høyre og la $\nu=|c|\Delta t/h$.
+
+### To beregninger av samme utslipp
+
+Vi tar et 10 m langt rør, klart vann i innløpet og $c=2$ m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.
+
+```{pyodide-python}
+#| label: flow-g-oppstroms
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 20
+m = 24
+T = 3
+c = 2
+x = np.linspace(0, 10, n+1)
+h = 10/n
+dt = T/m
+nu = c*dt/h
+print("Couranttall:", nu)
+
+def f(x):
+    return np.maximum(0, 1-abs(x-2))
+
+u = f(x)
+for steg in range(m):
+    ny = u.copy()
+    ny[0] = 0
+    for i in range(1, n+1):
+        ny[i] = (1-nu)*u[i] + nu*u[i-1]
+    u = ny
+
+eksakt = f(x-c*T)
+print("Høyeste verdi:", max(u))
+print("Største feil:", max(abs(u-eksakt)))
+fig, ax = plt.subplots()
+ax.plot(x, eksakt, "--", label="Nøyaktig")
+ax.plot(x, u, "o-", label="Oppstrømsmetoden")
+ax.set(xlabel="Sted (m)", ylabel="Fargestyrke")
+ax.legend()
+plt.show()
+```
+
+Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles **numerisk diffusjon**. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.
+
+### Hvor stort tidssteg kan vi ta?
+
+For $\nu>1$ kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten $1-\nu$ blir negativ. Prøv å regne ut neste verdi for $u_i^n=1$, $u_{i-1}^n=0$ og $\nu=1{,}2$. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er
+
+$$
+\frac{|c|\Delta t}{h}\leq 1.
+$$
+
+Dette er et eksempel på et **CFL-krav**. Sammenlign med [varmeligningen](rod.qmd#stabilitet). Hvor mye må det største tillatte tidssteget reduseres i de to metodene når vi halverer $h$?
+
+## 5.5 Ukesoppgave {#ukesoppgave}
+
+### Strømmen snur
+
+I et 10 m langt rør strømmer vannet nå mot venstre med $c=-1{,}5$ m/s. Ved start ligger en trekantet fargeflekk med topp ved 8 m. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.
+
+1. Bruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.
+2. Velg innløp og riktig nabo. På papir, skriv opp formelen for ett steg. Forklar hvorfor `nu` i koden er positiv selv om hastigheten er negativ.
+3. Koden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.
+4. Sammenlign 24 og 12 steg. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.
+
+```{pyodide-python}
+#| label: flow-g-oppgave
+#| task: "Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. En trekant har topp ved 8 m. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker."
+#| feedback-policy: basic-python
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 20
+m = 24
+c = -1.5
+h = 10/n
+dt = 4/m
+nu = abs(c)*dt/h
+x = np.linspace(0, 10, n+1)
+u = np.maximum(0, 1-abs(x-8))
+maaler = n//2
+verdier = [u[maaler]]
+for steg in range(m):
+    ny = u.copy()
+    # Sett innløpsverdien og oppdater resten av punktene
+    u = ny
+    verdier.append(u[maaler])
+
+t = np.linspace(0, 4, m+1)
+print("Couranttall:", nu, "Høyeste måling:", max(verdier))
+fig, ax = plt.subplots()
+ax.plot(t, verdier, "o-")
+ax.axhline(0.7, color="red", linestyle="--")
+ax.set(xlabel="Tid (s)", ylabel="Fargestyrke ved 5 m")
+plt.show()
+```
+
+## 5.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

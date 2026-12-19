@@ -22,6 +22,12 @@ $$
 
 Ved $x=10$ blir kostnaden $10^2+20^2=500$. Hva tror du skjer om vi flytter pilaren fem meter mot høyre?
 
+### Regn ut hva flyttingen sparer
+
+Det korte spennet øker fra 10 til 15 meter. Kostnaden øker med $15^2-10^2=125$. Det lange spennet blir fem meter kortere. Der sparer vi $20^2-15^2=175$. Til sammen sparer vi $175-125=50$. Hvorfor betyr det mer å korte inn det lange spennet enn det koster å forlenge det korte?
+
+Kontroller regnestykket for tre plasseringer.
+
 ```{pyodide-python}
 #| label: opti-g-search-spenn
 def kostnad(x):
@@ -31,10 +37,15 @@ for x in [10, 15, 20]:
     print("Plassering i meter", x, "  Kostnad", kostnad(x))
 ```
 
-Når spennene er like lange, får vi 450. Begge de andre plasseringene gir 500. Vi kan kontrollere alle plasseringene på én gang. Skriver vi om uttrykket, får vi
+Når spennene er like lange, får vi 450. Begge de andre plasseringene gir 500. Vi kan kontrollere alle plasseringene på én gang. Vi ganger ut og fullfører kvadratet. For å få $(x-15)^2$ må vi legge til $15^2$ inne i parentesen. Det vi legger til, trekker vi også fra.
 
 $$
-K(x)=2(x-15)^2+450.
+\begin{aligned}
+K(x)&=2x^2-60x+900\\
+&=2(x^2-30x+225)\\
+&\quad+900-2\cdot225\\
+&=2(x-15)^2+450.
+\end{aligned}
 $$
 
 Kvadratet er aldri negativt og blir null akkurat når $x=15$. Dermed er 450 den laveste kostnaden i modellen.
@@ -62,7 +73,7 @@ Tenk deg en profil som består av rette linjestykker mellom målepunktene i tabe
 |:--|--:|--:|--:|--:|--:|--:|
 | $f(x)$ | 2 | 0 | 1 | 0 | $-1$ | 0 |
 
-Koden tegner profilen. `np.argmin` finner plassen til den minste verdien i listen. Python teller fra null. Prøv å endre den første høyden fra 2 til $-2$.
+Vi tegner profilen med `"o-"` for å se både punktene og linjestykkene. Med `np.argmin` finner vi plassen til den minste verdien i listen. Python teller fra null. Hva skjer med det røde punktet hvis første høyde endres fra 2 til $-2$?
 
 ```{pyodide-python}
 #| label: opti-g-search-profil
@@ -74,11 +85,8 @@ hoyde = [2, 0, 1, 0, -1, 0]
 i = np.argmin(hoyde)
 print("Lavest ved x =", x[i], "  Høyde =", hoyde[i])
 
-fig, ax = plt.subplots()
-ax.plot(x, hoyde, "o-")
-ax.scatter(x[i], hoyde[i], s=100, color="crimson", zorder=3)
-ax.set(xlabel="Posisjon x", ylabel="Høyde f(x)")
-ax.grid(alpha=0.3)
+plt.plot(x, hoyde, "o-")
+plt.plot(x[i], hoyde[i], "ro")
 plt.show()
 ```
 
@@ -103,10 +111,28 @@ $$
 -1,\quad -\tfrac13,\quad \tfrac13,\quad 1.
 $$
 
-Hvor mange av de 16 punktene ligger like nær origo? Kjør koden med `n = 4` og deretter med `n = 5`. Den indre løkken går gjennom alle $y$ for hver $x$.
+Hold $x=-1/3$ fast og prøv de fire verdiene av $y$ på papir. Ved $y=-1$ får vi $1/9+1=10/9$. Ved $y=-1/3$ får vi $1/9+1/9=2/9$. De to siste verdiene av $y$ gir de samme tallene i motsatt rekkefølge. Hvilken annen rad får de samme fire svarene?
+
+Prøv `n = 4` og så `n = 5`. Den innerste løkken går gjennom alle $y$ for hver $x$. `min` beholder det minste av to tall.
+
+```{pyodide-python}
+#| label: opti-g-search-gittertall
+import numpy as np
+
+n = 4
+akse = np.linspace(-1, 1, n)
+best = 2
+for x in akse:
+    for y in akse:
+        best = min(best, x**2 + y**2)
+print("Minste verdi:", best)
+```
+
+Vil du se akkurat hvor søket treffer? I tegnekoden under kan du velge `n` på nytt.
 
 ```{pyodide-python}
 #| label: opti-g-search-rutenett
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -139,7 +165,23 @@ Hva om vi bruker de 16 forsøkene på tilfeldige punkt i det samme kvadratet? N�
 `uniform(-1, 1)` trekker et tall jevnt fordelt mellom $-1$ og $1$. Tallet i `seed` gjør at vi kan gjenta forsøket. Bytt 7 med 8 og sammenlign med gittersøket.
 
 ```{pyodide-python}
+#| label: opti-g-search-tilfeldige
+import random
+
+random.seed(7)
+best = 2
+for i in range(16):
+    x = random.uniform(-1, 1)
+    y = random.uniform(-1, 1)
+    best = min(best, x**2 + y**2)
+print("Minste verdi:", best)
+```
+
+Du kan også tegne de 16 punktene. Bruk samme tall i `seed` i de to kodevinduene hvis du vil sammenligne.
+
+```{pyodide-python}
 #| label: opti-g-search-trekk
+#| code-fold: true
 import random
 import matplotlib.pyplot as plt
 
@@ -177,8 +219,11 @@ Prøv $(3,2)$ for hånd. Begge parentesene blir null. Siden en sum av kvadrater 
 
 Kartet viser nivåkurver. De innerste kurvene omgir områder med små funksjonsverdier. Finn én dal i hver av de fire delene av kartet.
 
+![](search-kart.webp){width=410 fig-alt="Nivåkurvene danner fire grupper rundt lave verdier, én i hver kvadrant."}
+
 ```{pyodide-python}
 #| label: opti-g-search-kart
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 

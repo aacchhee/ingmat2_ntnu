@@ -37,7 +37,7 @@ class Courses(unittest.TestCase):
         subprocess.run(["node", Path(__file__).with_name("test-figures.mjs")], check=True)
 
     def test_programmes(self):
-        choices = {"2012": ("fourier", "laplace"), "2022": ("pde", "laplace"),
+        choices = {"2012": ("laplace", "fourier"), "2022": ("pde", "fourier"),
                    "2023": ("pde", "optimisation"), "2024": ("pde", "discrete")}
         for campus in "atg":
             for year, pair in choices.items():
@@ -62,8 +62,8 @@ class Courses(unittest.TestCase):
                     counts = {"fourier": 5, "pde/at": 8, "pde/g2024": 6, "laplace/g": 6, "optimisation/g": 7}
                     self.assertEqual(len(pages), 1 + sum(counts.get(m["name"], 4) for m in mods))
                     if campus == "g" and "laplace" in pair:
-                        self.assertFalse(mods[-1].get("draft"))
-                        self.assertEqual(mods[-1]["chapters"], [
+                        self.assertFalse(mods[1].get("draft"))
+                        self.assertEqual(mods[1]["chapters"], [
                             "transform", "rules", "inverse", "impulse", "response", "filters"])
                     if code == "imag2023":
                         self.assertFalse(mods[-1].get("draft"))

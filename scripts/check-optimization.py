@@ -12,7 +12,7 @@ from numpy.testing import assert_allclose
 
 
 def check_plot(label, env):
-    ax = env["ax"]
+    ax = plt.gca()
     assert ax.get_xlabel() and ax.get_ylabel(), label
     if label == "m3-3-1":
         x = env["kandidater"]
@@ -55,7 +55,9 @@ def run():
             env = {}
             with redirect_stdout(StringIO()):
                 exec(compile(code, label, "exec"), env)
-            if label == "m3-2-1":
+            if label == "m3-1-snitt":
+                assert env["f"](1, 0) == 1 and env["f"](0, 1) == -1
+            elif label == "m3-2-1":
                 assert_allclose(env["egenverdier"], [-3, -1])
             elif label == "m3-4-1":
                 assert_allclose(env["egenverdier"], [-np.sqrt(2), 0, np.sqrt(2)], atol=1e-12)
@@ -65,8 +67,8 @@ def run():
                 assert_allclose(env["egenverdier"], [-np.sqrt(18), 0, np.sqrt(18)], atol=1e-12)
             else:
                 check_plot(label, env)
-                plt.close(env["fig"])
-    assert count == 12, count
+                plt.close("all")
+    assert count == 13, count
     print(f"Checked {count} optimization examples")
 
 

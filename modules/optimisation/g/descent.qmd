@@ -18,10 +18,26 @@ $$
 x_{\text{ny}}=x-\alpha f'(x).
 $$
 
-Prøv først $\alpha=1$. Da får vi $x_{\text{ny}}=3-1\cdot 2=1$. Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$?
+Prøv først $\alpha=1$. Da får vi $x_{\text{ny}}=3-1\cdot 2=1$. På figuren ser du at starten og slutten av steget ligger like høyt på hver sin side av bunnen.
+
+![](descent-snitt.webp){width=395 fig-alt="På parabelen ligger startpunktet (3, 6) og det nye punktet (1, 6) like høyt. Bunnen ligger i (2, 5)."}
+
+Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$? Prøv å endre bare `alfa`.
+
+```{pyodide-python}
+#| label: opti-g-descent-tall
+alfa = 1
+x = 3
+ny = x - alfa*(2*x-4)
+print("Nytt punkt:", ny)
+print("Høyde:", (ny-2)**2 + 5)
+```
+
+For å tegne ditt eget steg kan du åpne tegnekoden og sette `alfa` til samme verdi.
 
 ```{pyodide-python}
 #| label: opti-g-descent-snitt
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -127,6 +143,15 @@ for k in range(maks_steg + 1):
 
 print("Punkt", x, y, "  Gradientlengde", lengde)
 ```
+
+### Hvor kommer de ti stegene fra?
+
+Avstanden til bunnen halveres i hvert steg når $\alpha=1/4$. Det samme skjer med begge komponentene i gradienten. Etter $k$ steg er lengden derfor $\sqrt{40}/2^k$. La oss prøve de to siste stegene for hånd.
+
+| Antall steg | Gradientlengde | Under 0,01? |
+|:---|:---|:---|
+| 9 | $\sqrt{40}/512\approx0{,}0124$ | Nei |
+| 10 | $\sqrt{40}/1024\approx0{,}0062$ | Ja |
 
 Med de opprinnelige tallene stopper vi etter 10 steg. Da er gradientlengden omtrent $0{,}0062$. Vi kontrollerer også startpunktet, så den første sjekken skjer når `k` er null. Med $\alpha=1$ når vi grensen på 30 steg uten å oppfylle toleransen.
 
@@ -245,6 +270,30 @@ $$
 
 Alle deriverte regnes ut i punktet der vi står. Tallene på venstre side er de fire andrederiverte i hessematrisen fra fellesmodulen. I de to skålene var $f_{xy}=f_{yx}=0$. Derfor kunne vi løse én ligning om gangen.
 
+### Et regnestykke med et blandet ledd
+
+Prøv $f(x,y)=x^2+xy+y^2-4x-5y$. Vi starter i $(0,0)$. De partiellderiverte er $2x+y-4$ og $x+2y-5$. I startpunktet er de $-4$ og $-5$. Deriverer vi én gang til, får vi 2 i begge hovedretningene og 1 i de blandede leddene.
+
+$$
+\begin{aligned}
+2p_x+p_y&=4,\\
+p_x+2p_y&=5.
+\end{aligned}
+$$
+
+Gang den første ligningen med 2 og trekk fra den andre. Da får vi $3p_x=3$, altså $p_x=1$. Den første ligningen gir $p_y=4-2=2$. Vi ender i $(1,2)$.
+
+En kontroll er å sette $x=1+s$ og $y=2+t$. Når vi ganger ut, blir endringen fra verdien i $(1,2)$
+
+$$
+\begin{gathered}
+s^2+st+t^2\\
+=(s+t/2)^2+3t^2/4.
+\end{gathered}
+$$
+
+Den er positiv for alle flyttinger unntatt $s=t=0$. Derfor fant vi faktisk bunnen.
+
 ### Kan Newton treffe et sadelpunkt?
 
 Prøv $f(x,y)=x^2+y^2-3xy$. I origo er begge partiellderiverte null. For en start i $(1,1)$ blir Newtons ligninger $2p_x-3p_y=1$ og $-3p_x+2p_y=1$. Flyttingen $(-1,-1)$ oppfyller begge. Dermed havner vi i origo.
@@ -274,7 +323,18 @@ $$
 
 Vi starter i $(5,0)$. Blir veien ned kortest hvis vi hele tiden velger den retningen som er brattest akkurat der vi står?
 
-Se først på skålen med $b=4$ og steglengde $\alpha=0{,}225$. De blå prikkene viser hvor vi lander etter hvert steg med gradientmetoden. Den oransje streken viser ett Newton-steg. Under skålen ser du samme vei ovenfra. Hver grå kurve binder sammen punkter med lik høyde.
+### Hvorfor går vi i sikksakk?
+
+Bruk $b=4$ og $\alpha=0{,}225$. Fra startpunktet $(5,0)$ er gradienten $(6,8)$. Vi får
+
+$$
+\begin{aligned}
+x_1 &= 5-0{,}225\cdot6=3{,}65,\\
+y_1 &= 0-0{,}225\cdot8=-1{,}8.
+\end{aligned}
+$$
+
+Vi er forbi $y=-1$. Nå har den andre komponenten skiftet fortegn, $8(-1{,}8+1)=-6{,}4$. Dermed blir $y_2=-1{,}8+0{,}225\cdot6{,}4=-0{,}36$. Vi krysser linjen én gang til. Finn de to stegene i kartet under skålen. De blå prikkene viser hvor vi lander etter hvert steg med gradientmetoden. Den oransje streken viser ett Newton-steg. Under skålen ser du samme vei ovenfra. Hver grå kurve binder sammen punkter med lik høyde.
 
 ![](descent.webp){width=590 fig-alt="Gradientmetoden går i sikksakk fra (5, 0) mot bunnen i (2, −1). Newtons metode treffer bunnen i ett steg."}
 

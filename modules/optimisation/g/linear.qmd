@@ -43,7 +43,9 @@ print("Ledige plasser", 120 - (x + y))
 print("Plast igjen i kg", 1800 - (20*x + 12*y))
 ```
 
-Plastslakken blir $-120$. Vi mangler 120 kg, så vi kan ikke oppnå inntekten på 2700 kr med denne planen. Prøv å bytte én kasse ølglass mot én kasse champagneglass. Hvert bytte sparer 8 kg plast. Hvor mange bytter trenger vi for å spare 120 kg?
+Plastslakken blir $-120$. Vi mangler 120 kg, så vi kan ikke oppnå inntekten på 2700 kr med denne planen. Prøv å bytte én kasse ølglass mot én kasse champagneglass. Hvert bytte sparer $20-12=8$ kg plast og reduserer inntekten med $25-20=5$ kr.
+
+Vi trenger $120/8=15$ bytter. Antall kasser med ølglass går fra 60 til 45, og antall kasser med champagneglass går fra 60 til 75. Inntekten blir $2700-15\cdot5=2625$ kr. Vi har funnet en plan som går an å gjennomføre. Kan en plan som bruker færre enn 120 plasser gi enda mer?
 
 ## 6.2 Finn beste hjørne {#opti-g-hjorner}
 
@@ -52,17 +54,25 @@ Plastslakken blir $-120$. Vi mangler 120 kg, så vi kan ikke oppnå inntekten p�
 Se for deg at vi setter ett punkt på et kart for hver plan $(x,y)$. Punktet må ligge i første kvadrant, medregnet aksene. Begge ressurskravene gir en øvre grense for $y$.
 
 $$
-y\le 120-x,\qquad y\le \frac{1800-20x}{12}.
+\begin{gathered}
+y\le 120-x,\\
+y\le \frac{1800-20x}{12}.
+\end{gathered}
 $$
 
 Den laveste av de to grensene bestemmer hvor høyt vi kan gå. Hva begrenser produksjonen når $x=0$? Hva med $x=80$?
 
 ### Flytt inntektslinjen
 
-Alle planer som gir samme inntekt $I$, ligger på linjen $y=(I-25x)/20$. Kjør koden med 2400 kr. Endre så `inntekt` til 2700. Hvor må den stiplede linjen ligge for å treffe det fargede området så vidt?
+Alle planer som gir samme inntekt $I$, ligger på linjen $y=(I-25x)/20$. Ved 2400 kr får vi to punkter uten å løse et ligningssystem. Setter vi $x=0$, blir $y=2400/20=120$. Setter vi $y=0$, blir $x=2400/25=96$. Tegn en rett linje mellom punktene. Hvilket av dem er tillatt?
+
+![](linear-omrade.webp){width=430 fig-alt="Det tillatte området har fire hjørner. Inntektslinjen for 2400 kroner går gjennom området fra punktet (0, 120)."}
+
+Når inntekten øker til 2700 kr, blir de nye skjæringspunktene $(0,135)$ og $(108,0)$. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Åpne tegnekoden for å prøve en annen verdi av `inntekt`.
 
 ```{pyodide-python}
 #| label: opti-g-linear-omrade
+#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 

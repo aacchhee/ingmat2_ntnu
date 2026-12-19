@@ -1,12 +1,14 @@
 ---
-title: "2 – Fra naboverdier til deriverte"
+title: "2 – Endelige differanser og Poissons ligning"
 ---
 
-Et termometer viser 30 grader. Er dette et varmt eller kaldt punkt sammenlignet med resten av staven? Vi kan lære mye av ett termometer på hver side.
+Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne oss fram til temperaturene vi mangler, hvis vi vet hvor mye varme staven får tilført?
+
+Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.
 
 ::: {.panel-tabset}
 
-## 2.1 Målepunktene {#pde-2-2}
+## 2.1 Gitter {#pde-2-2}
 
 ### Tell mellomrommene
 
@@ -33,7 +35,7 @@ print("Avstand i cm:", x[1] - x[0])
 
 Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet i listen.
 
-## 2.2 Stigningen {#pde-2-4}
+## 2.2 Førstederivert {#pde-2-4}
 
 ### Se til venstre og høyre
 
@@ -49,6 +51,8 @@ $$
 u_x\approx\frac{H-V}{2h}.
 $$
 
+Dette kalles en **sentral differanse** fordi vi går like langt til begge sider av punktet. Ved venstre ende har vi bare en nabo til høyre. Da kan vi bruke $(H-M)/h$, en **foroverdifferanse**. Tilsvarende er $(M-V)/h$ en **bakoverdifferanse**.
+
 ### Sammenlign tre stigningstall
 
 ```{pyodide-python}
@@ -62,7 +66,7 @@ print("Over begge intervallene:", (H-V)/(2*h))
 
 De to korte linjene har stigning $-30$ og $-10$ °C/cm. Den lange har stigning $-20$ °C/cm. Prøv å endre `M` til 40. Hvorfor endres bare de to første svarene?
 
-## 2.3 Endring i stigning {#pde-2-3}
+## 2.3 Andrederivert {#pde-2-3}
 
 ### To forskjeller etter hverandre
 
@@ -70,12 +74,25 @@ Når vi går fra venstre til høyre, endres stigningen fra $-30$ til $-10$. Det 
 
 $$
 \begin{aligned}
-u_{xx}&\approx\frac{(H-M)/h-(M-V)/h}{h}\\
+u_{xx}&\approx\frac{1}{h}\left(\frac{H-M}{h}-\frac{M-V}{h}\right)\\
 &=\frac{V-2M+H}{h^2}.
 \end{aligned}
 $$
 
 Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.
+
+### Hvorfor hjelper det å bruke begge sider?
+
+Bruk [Taylors formel](taylor.qmd) om punktet $x$. La $H=u(x+h)$, $M=u(x)$ og $V=u(x-h)$. Når vi legger sammen de to utviklingene, forsvinner både leddet med $h$ og leddet med $h^3$ fordi de har motsatt fortegn. For en glatt funksjon får vi
+
+$$
+\begin{aligned}
+H+V={}&2M+h^2u''(x)\\
+       &+\frac{h^4}{12}u^{(4)}(x)+\cdots
+\end{aligned}
+$$
+
+Trekk fra $2M$ og del på $h^2$. Det første leddet vi utelater når vi bruker differansen som anslag for $u''$, er $h^2u^{(4)}(x)/12$. Når dette leddet dominerer, vil en halvering av $h$ omtrent dele feilen på fire. Vi kaller dette **andre ordens nøyaktighet**.
 
 ### Prøv en kurve vi kjenner
 
@@ -95,9 +112,106 @@ for h in [1, 0.5, 0.25]:
     print("Avstand", h, "Anslag", anslag, "Feil", abs(anslag-12))
 ```
 
-Når $h$ halveres, går feilen fra 2 til 0,5 og så til 0,125. Tettere punkter hjelper her. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.
+Når $h$ halveres, går feilen fra 2 til 0,5 og så til 0,125. Her er $u^{(4)}=24$ og alle høyere deriverte null. Derfor er feilen nøyaktig $2h^2$. Anslagene nærmer seg det riktige svaret når $h$ går mot null. Det er dette vi mener med **konvergens**. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.
 
-## 2.4 Basic python {#basicpython quiz=basic-python}
+## 2.4 Poisson i én dimensjon {#poisson}
+
+### Når endene er kjent
+
+En 4 cm lang stav får tilført varme langs hele lengden. Den venstre enden holdes på 20 °C, den høyre på 24 °C. Etter lang tid blir temperaturen konstant i tid. Den kan fortsatt variere med stedet.
+
+Med en varmekilde får vi et ekstra ledd i [energibalansen](readings.qmd#endring). I likevekt må tilført varme per lengdeenhet oppveies av varmen som strømmer ut. Deler vi på varmeledningsfaktoren $K$, får vi **Poissons ligning i én dimensjon**,
+
+$$
+-u''(x)=q(x).
+$$
+
+Her er $q$ tilført effekt per lengdeenhet delt på $K$. Enheten er °C/cm². En positiv kilde gir negativ andrederivert. Temperaturen kan da få en topp inne i staven.
+
+Bruk $h=1$ cm og $q=2$ overalt. Vi kaller den ukjente temperaturen i punkt $x_i=ih$ for $u_i$. Med [andre differanser](#pde-2-3) får vi
+
+$$
+-u_{i-1}+2u_i-u_{i+1}=h^2q_i.
+$$
+
+Her er $q_i=q(x_i)$. For $i=1$ er $u_0=20$ kjent. Flytter vi den over på høyre side, får vi $2u_1-u_2=2+20$. Gjør det samme ved høyre ende. Da blir de tre ligningene
+
+$$
+\begin{aligned}
+ 2u_1-u_2&=22,\\
+ -u_1+2u_2-u_3&=2,\\
+ -u_2+2u_3&=26.
+\end{aligned}
+$$
+
+### Én linje i koden for hver ligning
+
+Vi skriver koeffisientene i rekkefølgen $u_1,u_2,u_3$. I første ligning er det ikke noe ledd med $u_3$, så den første raden blir `[2, -1, 0]`. Samlingen av rader kalles en **matrise**. Vi skriver systemet kort som $A\mathbf u=\mathbf b$. Python løser alle ligningene samtidig med `np.linalg.solve`.
+
+```{pyodide-python}
+#| label: grid-g-poisson
+import numpy as np
+
+A = [[ 2, -1,  0],
+     [-1,  2, -1],
+     [ 0, -1,  2]]
+q = 2
+b = [20+q, q, 24+q]
+u = np.linalg.solve(A, b)
+print("Indre temperaturer:", u)
+print("Venstre side i første ligning:", 2*u[0]-u[1])
+```
+
+Vi får 24, 26 og 26 grader. Første ukjente $u_1$ ligger i `u[0]` fordi endepunktene ikke er med i listen over ukjente.
+
+Prøv nå `q = 0`. Tegn en rett linje mellom endeverdiene på papir før du kjører. Hvorfor må de tre nye tallene ligge på den linjen? Hva må du endre i koden hvis bare venstre ende får ny temperatur?
+
+## 2.5 Ukesoppgave {#ukesoppgave}
+
+### En stav med ujevn oppvarming
+
+En 1 cm lang stav holdes på 20 °C i begge ender. Oppvarmingen øker mot høyre. Modellen er
+
+$$
+-u''(x)=12x^2,\;0<x<1.
+$$
+
+1. Kontroller ved derivasjon og innsetting at $u(x)=20+x-x^4$ er en løsning. Finn stedet med høyest temperatur ved å regne på $u'(x)$. Hvorfor er det ikke akkurat ved den kraftigste oppvarmingen?
+2. Bruk først to like lange intervaller. Skriv ligningen for det ene indre punktet og regn ut temperaturen der for hånd.
+3. Koden nedenfor løser foreløpig problemet **uten** kilde. Legg til kildebidraget $h^2q(x_i)$ på riktig plass for hvert indre punkt. Undersøk først om du får samme svar som for hånd.
+4. Prøv 4, 8 og 16 intervaller. Lag en tabell med $h$, temperaturen i midten og absolutt feil der. Hvor mye mindre blir feilen fra rad til rad? Sammenlign med det du fant for den andrederiverte.
+
+`n` teller nå **intervallene**. Vi har $n-1$ indre punkter. Rad `j` i matrisen hører til $x=(j+1)h$. De to `if`-setningene setter inn en nabo bare når naboen er ukjent.
+
+```{pyodide-python}
+#| label: grid-g-oppgave
+#| task: "Løs -u''=12x² på [0,1] med 20 grader i begge ender. Legg kilden inn i høyresiden. Sammenlign midtverdien for 2, 4, 8 og 16 intervaller med u=20+x-x⁴."
+#| feedback-policy: basic-python
+import numpy as np
+
+n = 2
+h = 1/n
+A = np.zeros((n-1, n-1))
+b = np.zeros(n-1)
+for j in range(n-1):
+    x = (j+1)*h
+    A[j, j] = 2
+    if j > 0:
+        A[j, j-1] = -1
+    if j < n-2:
+        A[j, j+1] = -1
+    b[j] = 0  # Bytt ut med bidraget fra varmekilden
+
+b[0] += 20
+b[-1] += 20
+u = np.linalg.solve(A, b)
+print("Indre temperaturer:", u)
+print("I midten:", u[n//2-1])
+```
+
+Med bare én ukjent havner begge randbidragene i samme ligning. Tegnet `+=` legger til det som står på høyre side. Hva ville skjedd om vi brukte `=` på de to siste linjene som endrer `b`?
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
 

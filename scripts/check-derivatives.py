@@ -18,7 +18,8 @@ def example(label):
     env = {}
     try:
         exec(compile(block[1], label, "exec"), env)
-        env["fig"].canvas.draw()
+        plt.gcf().canvas.draw()
+        env["ax"] = plt.gca()
     finally:
         plt.close("all")
     return env
@@ -28,7 +29,7 @@ def check_maps():
     circles = example("m1-2-7")
     assert circles["ax"].get_aspect() == 1
     # Linear interpolation across a grid cell gives a squared-radius error of order h².
-    h = circles["x"][0, 1] - circles["x"][0, 0]
+    h = circles["X"][0, 1] - circles["X"][0, 0]
     for level, paths in zip(circles["kurver"].levels, circles["kurver"].allsegs):
         points = np.concatenate(paths)
         np.testing.assert_allclose(np.sum(points**2, axis=1), level, atol=h**2)
@@ -41,11 +42,11 @@ def check_maps():
     data = example("m1-2-9")
     z = contours["z"]
     j, i = np.unravel_index(z.argmax(), z.shape)
-    np.testing.assert_allclose([data["x"][j, i], data["y"][j, i]], [-0.22, 0], atol=0.02)
+    np.testing.assert_allclose([data["X"][j, i], data["Y"][j, i]], [-0.22, 0], atol=0.02)
     np.testing.assert_allclose(z.max(), 1.05706, atol=0.001)
-    np.testing.assert_allclose(data["pos"].get_array().reshape(z.shape), z)
+    np.testing.assert_allclose(data["ax"].collections[0].get_array().reshape(z.shape), z)
     for plot in (contours, data):
-        ax = plot["ax1"]
+        ax = plot["ax"]
         assert ax.get_aspect() == 1
         np.testing.assert_allclose(ax.axis(), [-3, 3, -4, 4])
 
