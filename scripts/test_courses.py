@@ -6,6 +6,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from urllib.parse import urljoin
 
 import overview
 from chapters import GUIDE, chapter_folder
@@ -15,6 +16,14 @@ import build_courses as courses
 
 
 class Courses(unittest.TestCase):
+    def test_shared_preview_redirect_and_link_open_the_catalogue(self):
+        html = Path(__file__).with_name("shared-preview.html").read_text()
+        shared = "/ingmat2_ntnu/previews/ctm-assessment/?v=older"
+        for pattern in (r'http-equiv="refresh" content="0; url=([^"]+)"', r'<a href="([^"]+)"'):
+            target = re.search(pattern, html)
+            self.assertIsNotNone(target)
+            self.assertEqual(urljoin(shared, target[1]), "/ingmat2_ntnu/previews/courses/")
+
     def test_storage_labels_are_scoped_to_a_course_page(self):
         cell = {"id": "shared", "component": "pyodide-interaktiv", "save": True}
         task = dict(cell, component="py-exercise")
