@@ -1,0 +1,437 @@
+---
+title: "1 – Svingninger og fourierrekker"
+---
+
+**Uke 1 av 5** · En gitar og en fløyte kan spille samme tone og likevel låte helt forskjellig. Vi skal lete etter de enkelte svingningene i et sammensatt signal. Til slutt bruker vi dem til å regne ut effekten i en motstand.
+
+::: {.panel-tabset}
+
+## 1.1 Periode og fase {#periode}
+
+### Når er vi tilbake?
+
+Tenk deg at du klipper ut et stykke av en lydkurve og legger kopiene etter hverandre. Hvis kurven fortsetter nøyaktig som før uansett hvor du begynte å klippe, er lengden $L$ av stykket en **periode**. For alle $x$ må vi ha
+
+$$
+f(x+L)=f(x),\qquad L>0.
+$$
+
+Da kan vi også gå flere perioder fram eller tilbake. For alle heltall $n$ er $f(x+nL)=f(x)$. Den minste positive perioden, når den finnes, kaller vi **grunnperioden**. Både $2\pi$ og $4\pi$ er perioder for $\sin x$, men grunnperioden er $2\pi$. Det samme gjelder $\cos x$.
+
+At to målinger er like, er i seg selv for lite. Ved både $x=0$ og $x=\pi$ er sinus null. I det første punktet er kurven på vei opp og i det andre på vei ned.
+
+### Fra sekunder til hertz
+
+Når variabelen er tiden $t$ i sekunder, betyr en grunnperiode på $0{,}005$ s at det går $1/0{,}005=200$ svingninger på ett sekund. **Frekvensen** er $\nu=1/L$ hertz (Hz). Én runde er $2\pi$ radianer, så **vinkelfrekvensen** er $\omega=2\pi\nu$ radianer per sekund.
+
+### Tre tall styrer kurven
+
+Se på $A\sin(\omega x+\varphi)$. Vi leser vinklene i radianer.
+
+- Amplituden $|A|$ er avstanden fra midtlinjen til toppen. Fra bunn til topp er det $2|A|$.
+- For $A\ne0$ og $\omega\ne0$ er grunnperioden $2\pi/|\omega|$. Minustegnet i $-\sin(2x)$ påvirker ikke perioden $\pi$.
+- Fasen $\varphi$ måler en vinkel. Siden $\omega x+\varphi=\omega(x+\varphi/\omega)$, er forskyvningen langs aksen $-\varphi/\omega$.
+
+I $3\sin(3x+2)$ er amplituden 3 og perioden $2\pi/3$. Kurven er flyttet $2/3$ mot venstre sammenlignet med $3\sin(3x)$. For $\cos(3x+\pi)$ er perioden den samme.
+
+### Se én endring om gangen
+
+Start med `A = 1`, `w = 1` og `fase = 0`. Prøv så å endre ett av tallene til verdien i eksemplet over. Den grå kurven er til sammenligning.
+
+```{pyodide-python}
+#| label: fourier-svingning
+import numpy as np
+import matplotlib.pyplot as plt
+
+A = 1
+w = 1
+fase = 0
+x = np.linspace(-np.pi, np.pi, 601)
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(x, np.sin(x), "--", color="0.5", label="sin(x)")
+ax.plot(x, A*np.sin(w*x + fase), label="Valgt kurve")
+ax.set(xlabel="x", ylabel="Utslag", ylim=(-3.5, 3.5))
+ax.legend()
+plt.show()
+```
+
+### Flere bølger samtidig
+
+Har to funksjoner samme periode $L$, har også enhver sum $af(x)+bg(x)$ med faste vekter denne perioden. Sett inn $x+L$ i begge leddene for å se hvorfor.
+
+Uttrykket $2\sin x-3\cos x$ gjentar seg etter $2\pi$. For $\sin(2x)+4\cos(2x)$ holder det å gå $\pi$, og for $2\sin(4x)-3\cos(4x+\pi)$ holder det å gå $\pi/2$. En sum kan også bli konstant. Da er alle positive tall perioder.
+
+## 1.2 Symmetri og gjentakelse {#symmetri}
+
+### Bytt fortegn på argumentet
+
+Tegn grafen til høyre for null. Hvordan ser resten av grafen ut?
+
+| Test | Navn | Eksempler |
+|:---|:---|:---|
+| $f(-x)=f(x)$ | jevn | $x^2$, $\cos x$ |
+| $f(-x)=-f(x)$ | odde | $x^3$, $\sin x$ |
+
+Eksponentialfunksjonen $e^x$ er ingen av delene. En sum av jevne funksjoner er jevn, også om vi ganger hver med en konstant. Tilsvarende gjelder for odde funksjoner.
+
+Ved multiplikasjon teller vi fortegn. To jevne eller to odde faktorer gir et jevnt produkt. Én av hver gir et odde produkt. Dermed er $x\cos(2x)/6$ odde og $x\sin(4x)/5$ jevn. Prøv å bytte $x$ med $-x$ i $e^{x/2}\sin(4x)/10$. Hvorfor passer ingen av testene?
+
+### Spar halve integralet
+
+For en odde funksjon er integralet fra $-a$ til $a$ null. De to sidene opphever hverandre. For en jevn funksjon er bidragene like, så vi kan bruke
+$$
+\int_{-a}^a f(x)\,dx=2\int_0^a f(x)\,dx.
+$$
+
+For eksempel er $x\sin x$ jevn. Delvis integrasjon gir
+$$
+\begin{aligned}
+\int_{-\pi}^{\pi}x\sin x\,dx
+&=2\int_0^\pi x\sin x\,dx\\
+&=2[-x\cos x+\sin x]_0^\pi\\
+&=2\pi.
+\end{aligned}
+$$
+
+Når du deriverer en sinus eller cosinus med vinkel $kx+\varphi$, må du gange med $k$. Ved integrasjon deler du på $k\ne0$. Den deriverte av $3\sin(4x-1)$ er altså $12\cos(4x-1)$. En antiderivert til $2\cos(3x+\pi)$ er $\tfrac23\sin(3x+\pi)$. Legg til en vilkårlig konstant $C$ for å få alle antideriverte. Sjekk ved å derivere. Husk minustegnet når du deriverer cosinus eller integrerer sinus.
+
+### Hva skjer i skjøten?
+
+Vi kjenner bare $f(x)=x^2$ for $0\le x<1$. Vi kan lage en **periodisk utvidelse** ved å gjenta dette stykket med periode 1. Da gir $1{,}5$ samme verdi som $0{,}5$, altså $0{,}25$. For $-0{,}2$ går vi én periode fram til $0{,}8$.
+
+I Python gir `x % 1` den delen som ligger i intervallet $[0,1)$. Prøv også med et negativt tall.
+
+```{pyodide-python}
+#| label: fourier-gjenta
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 1, 201, endpoint=False)
+fig, ax = plt.subplots(figsize=(6, 3))
+for start in [-1, 0, 1]:
+    ax.plot(start+x, x**2, color="C0")
+    ax.plot(start, 0, "o", color="C0")
+    ax.plot(start+1, 1, "o", color="C0", markerfacecolor="white")
+ax.set(xlabel="x", ylabel="Verdi")
+plt.show()
+print("Ved -0.2:", (-0.2 % 1)**2)
+```
+
+Når vi nærmer oss 1 fra venstre, nærmer verdien seg 1. I selve skjøten har vi valgt 0, markert med en fylt prikk. Vi kan ikke beholde begge endeverdiene dersom de er ulike og skal representere samme punkt i perioden.
+
+Et utsnitt kan like gjerne gå fra $-L/2$ til $L/2$. Har vi bare høyre halvdel, kan vi velge mellom å gjenta den med periode $L/2$ og å fylle inn venstre halvdel først. [Kapittel 2](modes.qmd#speiling) viser hvorfor valget har betydning.
+
+## 1.3 Fourierkoeffisienter {#koeffisienter}
+
+### Hvor mye av hver bølge?
+
+Vi har en periode $L$ og setter $\omega_1=2\pi/L$. Svingningene med vinkelfrekvens $n\omega_1$ får plass nøyaktig $n$ ganger i perioden. Vi kaller dem **harmoniske svingninger**. En fourierrekke består av et konstantledd og én kombinasjon av sinus og cosinus for hvert positivt heltall $n$.
+
+$$
+\begin{aligned}
+s_n(x)&=a_n\cos(n\omega_1 x)\\
+      &\quad+b_n\sin(n\omega_1 x),\\
+f(x)&\sim\frac{a_0}{2}+\sum_{n=1}^\infty s_n(x).
+\end{aligned}
+$$
+
+Tegnet $\sim$ betyr her at vi har skrevet opp den tilhørende rekken. Vi skal snart se hva summen blir i et sprang.
+
+### Hvorfor gange med en bølge?
+
+Tenk deg at du leter etter $\cos(2x)$ i en blanding med periode $2\pi$. Gang hele signalet med $\cos(2x)$ og ta gjennomsnittet over perioden. Produktet med $\sin(2x)$ har gjennomsnitt null. Det samme gjelder produktene med alle de andre frekvensene. Dette kalles **ortogonalitet**.
+
+Produktet med seg selv er annerledes. Fordi $\cos^2(2x)=(1+\cos(4x))/2$, er gjennomsnittet $1/2$. Vi får altså $a_2/2$. Derfor ganger vi gjennomsnittet med to for å finne $a_2$.
+
+Vi kan integrere over hvilken som helst hel periode $I$, for eksempel $[0,L]$ eller $[-L/2,L/2]$. For $n\ge1$ er **fourierkoeffisientene**
+
+$$
+\begin{aligned}
+a_0&=\frac2L\int_I f(x)\,dx,\\
+a_n&=\frac2L\int_I f(x)\cos(n\omega_1 x)\,dx,\\
+b_n&=\frac2L\int_I f(x)\sin(n\omega_1 x)\,dx.
+\end{aligned}
+$$
+
+Gjennomsnittet av signalet er $a_0/2$. En konstant på 3 gir dermed $a_0=6$.
+
+## 1.4 Sagtann {#sagtann}
+
+### Én tann fra 0 til 2
+
+Sett $f(x)=x$ på $[0,2)$ og gjenta stykket. Perioden er 2, så $\omega_1=\pi$. Gjennomsnittet er 1. For å beregne $b_n$ setter vi $k=n\pi$ og bruker delvis integrasjon.
+
+$$
+\begin{aligned}
+b_n&=\int_0^2 x\sin(kx)\,dx\\
+&=\left[-\frac{x\cos(kx)}k
++\frac{\sin(kx)}{k^2}\right]_0^2\\
+&=-\frac2{n\pi}.
+\end{aligned}
+$$
+
+For $a_n$ blir uttrykket i klammen $x\sin(kx)/k+\cos(kx)/k^2$. Det gir samme verdi i begge ender. Dermed er $a_n=0$ og
+
+$$
+f(x)\sim 1-\frac2\pi\sum_{n=1}^\infty
+\frac{\sin(n\pi x)}n.
+$$
+
+### Hvor godt passer ti bølger?
+
+Prøv `N = 1`, `10` og `60`. Legg spesielt merke til hva som skjer ved $x=2$. Start med gjennomsnittet og legg til én bølge om gangen.
+
+```{pyodide-python}
+#| label: fourier-sagtann
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 10
+x = np.linspace(0, 4, 1201)
+s = np.ones_like(x)
+for n in range(1, N+1):
+    s = s - 2*np.sin(n*np.pi*x)/(n*np.pi)
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot([0, 2], [0, 2], "--", color="0.4", label="Sagtann")
+ax.plot([2, 4], [0, 2], "--", color="0.4")
+ax.plot(x, s, label=f"{N} ledd etter konstanten")
+ax.set(xlabel="x", ylabel="Verdi")
+ax.legend()
+plt.show()
+```
+
+Hvert sinusledd er null ved $x=2$, uansett hvor mange vi tar med. Summen blir 1, midt mellom 2 og 0. De små områdene med oversving ved spranget blir smalere. Det største oversvinget går likevel ikke mot null. Dette kalles **Gibbs-fenomenet**.
+
+## 1.5 Summen ved et sprang {#grense}
+
+### I glatte stykker og ved sprang
+
+En nyttig versjon av Dirichlets konvergensresultat er denne. Dersom vi kan dele perioden i endelig mange glatte stykker der funksjonen og den deriverte har endelige ensidige grenser, konvergerer rekken til
+
+$$
+\frac{f(x^-)+f(x^+)}2.
+$$
+
+Her er $f(x^-)$ og $f(x^+)$ grensene fra venstre og høyre. Der funksjonen er kontinuerlig, får vi $f(x)$. I en skjøt må vi også se på naboperioden. Å endre verdien i ett punkt endrer ingen av integralene.
+
+### En annen sagtann
+
+Definer nå $f(x)=x$ på $(-\pi,\pi)$ og gjenta med periode $2\pi$. Ved skjøtene velger vi 0. Funksjonen er odde. Dermed forsvinner $a_0$ og alle $a_n$. Delvis integrasjon gir
+
+$$
+\begin{aligned}
+b_n&=\frac2\pi\int_0^\pi x\sin(nx)\,dx\\
+&=\frac{2(-1)^{n+1}}n.
+\end{aligned}
+$$
+
+Rekken begynner med $2\sin x-\sin(2x)+\tfrac23\sin(3x)$. Fortegnet skifter fordi $\cos(n\pi)=(-1)^n$.
+
+### Parabelen fra fane 1.2
+
+For $x^2$ på $[0,1)$, gjentatt med periode 1, er $a_0=2/3$. Med $k=2\pi n$ gir delvis integrasjon
+
+$$
+\begin{aligned}
+a_n&=-\frac4k\int_0^1 x\sin(kx)\,dx\\
+&=\frac4{k^2},\\
+b_n&=-\frac2k+\frac4k\int_0^1 x\cos(kx)\,dx\\
+&=-\frac2k.
+\end{aligned}
+$$
+
+Dermed er $a_n=1/(\pi n)^2$ og $b_n=-1/(\pi n)$. Selv om $x^2$ er jevn på hele tallinjen, har denne utvidelsen sinusledd. Vi gjentok bare stykket fra 0 til 1. Ved heltall konvergerer rekken til $1/2$.
+
+## 1.6 Effekt {#effekt}
+
+### To måter å måle samme effekt på
+
+En spenning $v(t)$ over en motstand $R$ gir effekt $v(t)^2/R$. Hva er gjennomsnittet over en hel periode? For et reelt signal med endelig integral av $v^2$ over én periode setter vi
+$$
+M=\frac1L\int_0^L v(t)^2\,dt.
+$$
+Gjennomsnittseffekten er $M/R$. Vi kan også regne ut $M$ direkte fra koeffisientene med **Parsevals identitet**.
+
+$$
+M=\frac{a_0^2}{4}+
+\frac12\sum_{n=1}^\infty(a_n^2+b_n^2).
+$$
+
+Blandingsleddene har gjennomsnitt null av samme grunn som i fane 1.3. Hver sinus og cosinus i andre potens har gjennomsnitt $1/2$. Konstantleddet står alene.
+
+La $R=1$ ohm, og la spenningen i volt være
+$$
+v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t).
+$$
+Gjennomsnittseffekten i watt er $\tfrac12(1+1/9+1/4)=49/72$. Kontroller med jevnt fordelte målinger. Vi utelater endepunktet for å unngå å telle starten to ganger.
+
+```{pyodide-python}
+#| label: fourier-effekt
+import numpy as np
+
+t = np.linspace(0, 2*np.pi, 1000, endpoint=False)
+v = np.cos(t) - np.sin(2*t)/3 + np.cos(3*t)/2
+effekt = np.mean(v**2)
+print("Fra målingene:", effekt, "W")
+print("Fra bølgene:", (1 + 1/9 + 1/4)/2, "W")
+```
+
+Prøv å legge 2 volt til hele signalet. Før du kjører, bruk konstantleddet til å anslå hvor mye effekten øker.
+
+## 1.7 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Fra tid til frekvens
+
+Fullfør `hertz(T)`. Én svingning varer `T` sekunder. Returner antall svingninger per sekund. Tiden er positiv.
+
+```{py-exercise}
+#| label: fourier-series-hertz
+#| caption: Fra tid til frekvens
+#| task: "Fullfør hertz(T). Én svingning varer T sekunder. Returner antall svingninger per sekund. Tiden er positiv."
+#| show-test-hints: true
+def hertz(T):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(hertz(0.2)), "Hvor mange perioder på 0,2 s får du plass til i ett sekund?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(hertz(1)), "Sjekk verdien av hertz(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(hertz(2)), "Sjekk verdien av hertz(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (200.0)) < 1e-8)(hertz(0.005)), "Sjekk verdien av hertz(0.005)."
+
+## RIGHT ##
+def hertz(T):
+    return 1/T
+
+## WRONG ##
+def hertz(T):
+    return T
+```
+
+#### 2. Vinkelfrekvens
+
+Fullfør `vinkel(hz)`. Returner vinkelfrekvensen i radianer per sekund når frekvensen er `hz` hertz. Bruk `math.pi`.
+
+```{py-exercise}
+#| label: fourier-series-vinkel
+#| caption: Vinkelfrekvens
+#| task: "Fullfør vinkel(hz). Returner vinkelfrekvensen i radianer per sekund når frekvensen er hz hertz. Bruk math.pi."
+#| show-test-hints: true
+import math
+
+def vinkel(hz):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(vinkel(1)), "Hvor mange radianer er én hel runde?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(vinkel(2)), "Sjekk verdien av vinkel(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(vinkel(0)), "Sjekk verdien av vinkel(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (15.707963267948966)) < 1e-8)(vinkel(2.5)), "Sjekk verdien av vinkel(2.5)."
+
+## RIGHT ##
+import math
+
+def vinkel(hz):
+    return 2*math.pi*hz
+
+## WRONG ##
+import math
+
+def vinkel(hz):
+    return math.pi*hz
+```
+
+#### 3. Ved et sprang
+
+Fullfør `sprang(venstre, hoyre)`. Du får verdiene som kurven nærmer seg fra hver side av et sprang. Returner verdien som fourierrekken konvergerer til.
+
+```{py-exercise}
+#| label: fourier-series-sprang
+#| caption: Ved et sprang
+#| task: "Fullfør sprang(venstre, hoyre). Du får verdiene som kurven nærmer seg fra hver side av et sprang. Returner verdien som fourierrekken konvergerer til."
+#| show-test-hints: true
+def sprang(venstre, hoyre):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(sprang(2, 0)), "Hvor ligger midten mellom 2 og 0?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(sprang(-1, 1)), "Sjekk verdien av sprang(-1, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.5)) < 1e-8)(sprang(-3, -2)), "Sjekk verdien av sprang(-3, -2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(sprang(2, 5)), "Sjekk verdien av sprang(2, 5)."
+
+## RIGHT ##
+def sprang(venstre, hoyre):
+    return (venstre+hoyre)/2
+
+## WRONG ##
+def sprang(venstre, hoyre):
+    return venstre+hoyre
+```
+
+#### 4. En ny tann
+
+Rett `sagtann(n)`. Koden gir samme tall for alle ledd. Bruk sagtannen $f(x)=x$ på $[0,2)$ fra fane 1.4 og returner sinuskoeffisienten $b_n$ for heltall $n\ge1$.
+
+```{py-exercise}
+#| label: fourier-series-sagtann
+#| caption: En ny tann
+#| task: "Rett sagtann(n). Koden gir samme tall for alle ledd. Bruk sagtannen $f(x)=x$ på $[0,2)$ fra fane 1.4 og returner sinuskoeffisienten $b_n$ for heltall $n\\ge1$."
+#| show-test-hints: true
+import math
+
+def sagtann(n):
+    return -2/math.pi
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.3183098861837907)) < 1e-8)(sagtann(2)), "Sammenlign første og andre koeffisient."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.6366197723675814)) < 1e-8)(sagtann(1)), "Sjekk verdien av sagtann(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.2122065907891938)) < 1e-8)(sagtann(3)), "Sjekk verdien av sagtann(3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.1061032953945969)) < 1e-8)(sagtann(6)), "Sjekk verdien av sagtann(6)."
+
+## RIGHT ##
+import math
+
+def sagtann(n):
+    return -2/(math.pi*n)
+
+## WRONG ##
+import math
+
+def sagtann(n):
+    return -2/math.pi
+```
+
+#### 5. Effekt fra én frekvens
+
+Rett `effekt(a, b)`. Spenningen er $a\cos(t)+b\sin(t)$ volt. Koden tar bare med cosinus. Returner gjennomsnittseffekten i watt i en motstand på 1 ohm.
+
+```{py-exercise}
+#| label: fourier-series-effekt
+#| caption: Effekt fra én frekvens
+#| task: "Rett effekt(a, b). Spenningen er $a\\cos(t)+b\\sin(t)$ volt. Koden tar bare med cosinus. Returner gjennomsnittseffekten i watt i en motstand på 1 ohm."
+#| show-test-hints: true
+def effekt(a, b):
+    return a**2/2
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(effekt(0, 2)), "Prøv først en ren sinustone."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(effekt(1, 0)), "Sjekk verdien av effekt(1, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.5)) < 1e-8)(effekt(-2, 3)), "Sjekk verdien av effekt(-2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.625)) < 1e-8)(effekt(0.5, -1)), "Sjekk verdien av effekt(0.5, -1)."
+
+## RIGHT ##
+def effekt(a, b):
+    return (a**2+b**2)/2
+
+## WRONG ##
+def effekt(a, b):
+    return a**2/2
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Speiling av en kurve](modes.qmd#speiling) · [Energi i målinger](fft.qmd#syklisk)
+:::

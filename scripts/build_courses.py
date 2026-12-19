@@ -53,6 +53,8 @@ og få tilbakemelding. Modulene merket *Prøveinnhold* er under utvikling.
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
 egne endringer nederst på siden.
+
+{{{{< include _includes/contributors.md >}}}}
 """
 
 
@@ -129,6 +131,8 @@ def check(output, code, modules, pages):
     drafts = {slug for m in modules if m.get("draft") for slug in m["paths"]}
     home = output / "index.html"
     links = Links(home)
+    assert "bidragsytere" in links.ids, code
+    assert "https://creativecommons.org/licenses/by-sa/4.0/deed.en" in links.urls, code
     assert links.sidebar == ["./index.html", *[f"./pages/{s}.html" for s in pages]], code
     assert links.overview == [f"./pages/{s}.html" for s in pages if s != "python"], code
     assert all(anchor(m) in links.ids for m in modules), code

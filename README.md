@@ -8,6 +8,17 @@ python -m pip install -r requirements.txt
 python scripts/setup.py
 ```
 
+## Lisens
+
+Med mindre annet er angitt, er originalt materiale i dette prosjektet og
+på emnesidene, inkludert tekst, figurer, oppgaver og kode, publisert under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en).
+Se [LICENSE](LICENSE) for hele lisensteksten. Tredjepartsmateriale og
+avhengigheter beholder sine egne lisenser og krav til kreditering.
+
+Bidragsyterne står i [den felles oversikten](_includes/contributors.md).
+Listen vises på forsiden av hvert emne.
+
 ## Bygg emnesidene
 
 Etter `python scripts/setup.py` kan du bygge alle emner eller velge emnekoder.
@@ -47,13 +58,14 @@ modules:
 
 | Emne | Etter fellesmodulen |
 | --- | --- |
-| 2012 | Fourierrekker og laplacetransformasjon |
+| 2012 | Fourieranalyse og laplacetransformasjon |
 | 2022 | Partielle differensialligninger og laplacetransformasjon |
 | 2023 | Partielle differensialligninger og optimering |
 | 2024 | Partielle differensialligninger og diskret matematikk |
 
-Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. IMAG2024 har en
-egen PDE-modul i `modules/pde/g2024/`. Den har seks kapitler med korte
+For moduler med campusvarianter deler Ålesund og Trondheim `at`. Gjøvik
+bruker `g`. IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`.
+Den har seks kapitler med korte
 regneeksempler, fem vurderte Python-oppgaver og én feilsøkingsoppgave
 per kapittel. Endringer her påvirker bare IMAG2024. Bygg den med
 `python scripts/build_courses.py imag2024`.
@@ -74,6 +86,14 @@ per kapittel. Endringer her påvirker bare IMAG2024. Bygg den med
 5. Bruk **Se også** for valgfrie lenker mellom kapitler. En slik lenke
    utelates hvis målkapittelet mangler. Vanlige lenker må virke i alle
    emnene som bruker siden.
+
+### Fourieranalyse på alle tre studiesteder
+
+IMAA2012, IMAT2012 og IMAG2012 bruker samme kapitler og beskrivelser i
+`modules/fourier/`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
+Bygg alle tre med `python scripts/build_courses.py imaa2012 imat2012 imag2012`.
+Kjør `python scripts/check-fourier.py` med NumPy og Matplotlib for å kontrollere
+beregningene og figurene. Lydforsøket lager tonene i nettleseren.
 
 ### Laplacetransformasjon på Gjøvik
 

@@ -24,9 +24,17 @@ class Courses(unittest.TestCase):
                         variant = "at" if campus != "g" else "g"
                         if code == "imag2024" and m["key"] == "pde":
                             variant = "g2024"
-                        self.assertEqual(m["name"], f'{m["key"]}/{variant}')
+                        if m["key"] == "fourier":
+                            self.assertEqual(m["name"], "fourier")
+                            self.assertFalse(m.get("draft"))
+                            self.assertEqual(m["chapters"], [
+                                "series", "modes", "spectrum", "convolution", "fft"])
+                            for path in m["paths"].values():
+                                self.assertEqual(path.parent, overview.MODULES / "fourier")
+                        else:
+                            self.assertEqual(m["name"], f'{m["key"]}/{variant}')
                     self.assertEqual(pages["python"], courses.ROOT / "pages/python.qmd")
-                    counts = {"pde/at": 8, "pde/g2024": 6, "laplace/g": 6, "optimisation/g": 7}
+                    counts = {"fourier": 5, "pde/at": 8, "pde/g2024": 6, "laplace/g": 6, "optimisation/g": 7}
                     self.assertEqual(len(pages), 1 + sum(counts.get(m["name"], 4) for m in mods))
                     if campus == "g" and "laplace" in pair:
                         self.assertFalse(mods[-1].get("draft"))

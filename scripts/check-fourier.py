@@ -1,0 +1,113 @@
+"""Run each Fourier example on its own and cross-check results in both domains."""
+from contextlib import redirect_stdout
+from io import StringIO
+import re
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from numpy.testing import assert_allclose
+
+from overview import module
+
+
+def examples():
+    data = {}
+    for week, path in enumerate(module("fourier")["paths"].values(), 1):
+        text = path.read_text()
+        assert text.count("::: {.panel-tabset}") == 1
+        assert text.count("```{py-exercise}") == 5
+        assert f"## {week}.7 Basic python " in text
+        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
+            label = re.search(r"^#\| label: fourier-(.+)$", code, re.M)[1]
+            assert label not in data, label
+            scope = {}
+            with redirect_stdout(StringIO()):
+                exec(compile(code, label, "exec"), scope)
+            if "plt" in scope:
+                assert len(plt.get_fignums()) == 1
+                plt.gcf().canvas.draw()
+                plt.close("all")
+            data[label] = scope
+    return data
+
+
+def series(d):
+    saw = d["sagtann"]
+    assert_allclose(saw["s"][::600], 1, atol=1e-12)
+    assert_allclose(d["effekt"]["effekt"], 49/72)
+    square = d["firkant"]
+    assert_allclose(square["s"], -square["s"][::-1], atol=1e-12)
+    triangle = d["trekant"]
+    # Integrate the two straight pieces to check the coefficients in the notes.
+    x = np.arange(20000)*np.pi/20000
+    y = np.minimum(x, (np.pi-x)/3)
+    partial = np.zeros_like(triangle["x"])
+    for n in range(1, triangle["N"]+1):
+        b = 2*np.mean(y*np.sin(n*x))
+        assert_allclose(b, 8*np.sin(n*np.pi/4)/(3*np.pi*n**2), atol=3e-9)
+        partial += b*np.sin(n*triangle["x"])
+    assert_allclose(triangle["s"], partial, atol=2e-8)
+    string = d["streng"]
+    assert_allclose(string["u"], np.sin(4*np.pi*string["x"]), atol=1e-13)
+    rod = d["stav"]
+    for line, t in zip(rod["ax"].lines, [0, 0.02, 0.1], strict=True):
+        y = line.get_ydata()
+        assert_allclose(y[[0, -1]], 0, atol=1e-12)
+        assert_allclose(y[200], -3*np.exp(-np.pi**2*t))
+    plate = d["plate"]
+    u = plate["u"]
+    assert_allclose(u[[0, -1]], 0, atol=1e-12)
+    assert_allclose(u[:, 0], 0)
+    a = np.pi*plate["akse"]
+    assert_allclose(u[:, -1], np.sin(4*a)-3*np.sin(a), atol=1e-12)
+    # Opposite signs of u_xx and u_yy distinguish equilibrium from the wave equation.
+    residual = np.diff(u, n=2, axis=0)[:, 1:-1] + np.diff(u, n=2, axis=1)[1:-1, :]
+    assert np.max(abs(residual)) < 1e-5
+
+
+def transforms(d):
+    pulse = d["pulstog"]
+    integral = pulse["L"]*pulse["c"]
+    w = pulse["wn"]
+    assert_allclose(integral[w == 0], 2)
+    assert_allclose(integral*w, 2*np.sin(w), atol=1e-12)
+    assert_allclose(d["stot"]["snitt"], -1, atol=5e-6)
+    delayed = d["forsinkelse"]
+    assert_allclose(abs(delayed["F"]), abs(delayed["G"]))
+    tone = d["baere"]
+    assert_allclose(tone["flyttet"], tone["flyttet"][::-1])
+    response = d["respons"]
+    assert_allclose(response["anslag"], response["h"], atol=response["bredde"]/2)
+    assert_allclose(response["tid"][np.argmax(response["h"])], 1)
+    assert_allclose(max(response["h"]), 1-np.exp(-2))
+
+
+def samples(d):
+    t = d["prover"]["prover"]
+    assert_allclose(np.cos(4*np.pi*t), np.cos(16*np.pi*t), atol=1e-12)
+    assert_allclose(d["dft"]["F"], [5, -4-1j*np.sqrt(3), -4+1j*np.sqrt(3)])
+    assert_allclose(d["retur"]["tilbake"], [-1, 4, 2])
+    a = d["anslag"]
+    ratio = np.exp(-(2+1j*a["w"])*a["T"])
+    assert_allclose(a["anslag"], a["T"]*(1-ratio**a["N"])/(1-ratio))
+    assert_allclose([d["energi"]["tid"], d["energi"]["frekvens"]], 21)
+    assert_allclose(d["syklus"]["h"], [-4, 13, -9])
+    assert_allclose(d["syklus"]["svar"], d["syklus"]["h"])
+    tones = d["toner"]
+    peaks = tones["hz"][abs(tones["F"]) > 1]
+    assert_allclose(sorted(peaks), [-1200, -440, 440, 1200])
+    filtered = d["filter"]
+    for label, hz, amplitude in [("dyp", 440, 1), ("lys", 1200, 0.5)]:
+        expected = amplitude*np.sin(2*np.pi*hz*filtered["t"])
+        assert_allclose(filtered[label], expected, atol=1e-10)
+    assert_allclose(filtered["dyp"]+filtered["lys"], tones["lyd"], atol=1e-10)
+
+
+if __name__ == "__main__":
+    data = examples()
+    series(data)
+    transforms(data)
+    samples(data)
+    print(f"Checked {len(data)} Fourier examples, including the PDE solutions and both filters.")

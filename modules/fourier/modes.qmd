@@ -1,0 +1,500 @@
+---
+title: "2 – Sinusrekker, bølger og varme"
+---
+
+**Uke 2 av 5** · Vi kjenner formen på en streng mellom to faste ender. Hva kan en speiling av kurven fortelle oss om bevegelsen etter at vi slipper den? Vi skal også bruke den samme startformen i et forsøk med en metallstav.
+
+::: {.panel-tabset}
+
+## 2.1 Speiling {#speiling}
+
+### Samme målinger, to kurver
+
+Kall lengden av måleintervallet $a$. Vi vil lage en periode med lengde $L=2a$. Behold $f(x)$ for $0<x<a$. For $-a<x<0$ har vi to nyttige valg.
+
+- Ved **jevn utvidelse** bruker vi $f(-x)$. Speil kurven i den loddrette aksen.
+- Ved **odde utvidelse** bruker vi $-f(-x)$. Speil først i den loddrette aksen og deretter i den vannrette.
+
+Så gjentar vi hele stykket. Prøv med $a=1$ og $f(x)=x^2$. Tenk gjennom hvilken av kurvene som skal ha negativ verdi ved $x=-0{,}5$.
+
+```{pyodide-python}
+#| label: fourier-speiling
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 1, 201)
+y = x**2
+fig, akser = plt.subplots(2, 1, figsize=(6, 4), sharex=True)
+for ax, tegn, navn in [(akser[0], 1, "Jevn"), (akser[1], -1, "Odde")]:
+    ax.plot(x, y, color="black", label="Gitt")
+    ax.plot(-x, tegn*y, color="C1", label="Speilet")
+    ax.axhline(0, color="0.7", lw=0.8)
+    ax.set(ylabel=navn, ylim=(-1.2, 1.2))
+akser[0].legend()
+akser[1].set_xlabel("x")
+plt.show()
+```
+
+Den svarte delen er lik i begge figurene. Ved $x=1{,}5$ kan vi gå to enheter tilbake til $-0{,}5$. Den jevne utvidelsen gir $0{,}25$, den odde gir $-0{,}25$. For den odde viser endene av kurvene grenseverdiene. Vi setter verdien i selve skjøten til null slik at utvidelsen blir odde og periodisk.
+
+### Sinusrekke
+
+Når den utvidede funksjonen er odde, er også produktet med cosinus odde. [Integralene](series.qmd#koeffisienter) som gir $a_0$ og $a_n$ blir null. Produktet med sinus er jevnt. Vi dobler derfor integralet fra 0 til $a$.
+
+Med $k_n=n\pi/a$ får vi for $n=1,2,\ldots$
+$$
+\begin{aligned}
+b_n&=\frac2a\int_0^a f(x)\sin(k_n x)\,dx,\\
+f(x)&\sim\sum_{n=1}^\infty b_n\sin(k_n x).
+\end{aligned}
+$$
+
+Hvert ledd er null både ved $0$ og $a$. Det passer godt når vi skal beskrive en streng som er festet i begge ender.
+
+### En kontroll med symmetri
+
+Er integralet av $x^3\sin(2\pi x)$ fra $-1$ til 1 null? Begge faktorene er odde, så produktet er jevnt. Sett $k=2\pi$. Kall integralet $I$. Vi dobler integralet på høyre side og bruker delvis integrasjon.
+
+$$
+\begin{aligned}
+I&=2\int_0^1 x^3\sin(kx)\,dx\\
+&=-\frac2k+\frac6k\int_0^1 x^2\cos(kx)\,dx\\
+&=-\frac2k+\frac{12}{k^3}\\
+&=-\frac1\pi+\frac{3}{2\pi^3}.
+\end{aligned}
+$$
+
+I tredje linje har vi brukt [integralet for parabelen](series.qmd#grense) med $n=1$.
+
+### Cosinusrekke
+
+Med jevn utvidelse blir alle $b_n$ null. Vi beregner cosinuskoeffisientene med samme formel også for $n=0$, siden $\cos(0)=1$.
+
+$$
+\begin{aligned}
+a_n&=\frac2a\int_0^a f(x)\cos(k_n x)\,dx,\\
+f(x)&\sim\frac{a_0}2+\sum_{n=1}^\infty a_n\cos(k_n x).
+\end{aligned}
+$$
+
+Faktoren $2/a$ er det samme som $4/L$ når vi bruker lengden av hele perioden. Hvert cosinusledd har vannrett tangent ved begge ender.
+
+## 2.2 Firkantbølge {#firkant}
+
+### Start med tallet 1
+
+La $f(x)=1$ for $0<x<1$. Den jevne utvidelsen er konstant. Vi får $a_0=2$ og $a_n=0$ for $n\ge1$. Den odde utvidelsen veksler mellom $-1$ og $1$. Den har sinuskoeffisienter
+
+$$
+\begin{aligned}
+b_n&=2\int_0^1\sin(n\pi x)\,dx\\
+&=\frac{2(1-(-1)^n)}{n\pi}.
+\end{aligned}
+$$
+
+Når $n$ er et partall, får vi null. For oddetall får vi $4/(n\pi)$. **Odde funksjon** forklarer at vi bare får sinusledd. At bare oddetall er med, skyldes i tillegg formen på akkurat denne firkantbølgen.
+
+### Bygg opp en flat topp
+
+I `range(1, 2*N, 2)` starter vi på 1 og går to plasser om gangen. Med `N = 3` får vi 1, 3 og 5.
+
+```{pyodide-python}
+#| label: fourier-firkant
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 3
+x = np.linspace(-1, 1, 801)
+s = np.zeros_like(x)
+for n in range(1, 2*N, 2):
+    s = s + 4*np.sin(n*np.pi*x)/(n*np.pi)
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(x, s)
+ax.axhline(1, color="0.5", ls="--")
+ax.axhline(-1, color="0.5", ls="--")
+ax.set(xlabel="x", ylabel="Sum")
+plt.show()
+```
+
+Øk til 20 ledd. Hvor er det størst forskjell mellom summen og den flate delen? Akkurat ved null får begge de ensidige grensene like stor vekt. Rekken gir null der.
+
+## 2.3 Trekant {#trekant}
+
+### Del integralet ved knekken
+
+Tenk deg en streng som er trukket opp en fjerdedel av veien fra venstre ende. På intervallet $[0,\pi]$ har den formen
+
+$$
+f(x)=
+\begin{cases}
+x & 0\le x\le\pi/4,\\
+(\pi-x)/3 & \pi/4<x\le\pi.
+\end{cases}
+$$
+
+Begge uttrykk gir $\pi/4$ ved knekken. Kurven er null i begge ender, så vi prøver en sinusrekke. Her er $a=\pi$ og $k_n=n$. Sett $p=\pi/4$.
+
+Vi bruker delvis integrasjon. Når vi summerer de to stykkene, opphever grenseleddene $-f(x)\cos(nx)/n$ hverandre ved $p$. Igjen står to integraler med stigningstallene 1 og $-1/3$.
+
+$$
+\begin{aligned}
+I_1&=\int_0^p\cos(nx)\,dx=\frac{\sin(np)}n,\\
+I_2&=\int_p^\pi\cos(nx)\,dx=-\frac{\sin(np)}n.
+\end{aligned}
+$$
+
+Vi setter inn de to bidragene og bruker $p=\pi/4$.
+
+$$
+\begin{aligned}
+b_n&=\frac2{\pi n}(I_1-I_2/3)\\
+&=\frac{8}{3\pi n^2}\sin\left(\frac{n\pi}4\right).
+\end{aligned}
+$$
+
+### Finn leddene som mangler
+
+```{pyodide-python}
+#| label: fourier-trekant
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 8
+x = np.linspace(0, np.pi, 401)
+s = np.zeros_like(x)
+for n in range(1, N+1):
+    b = 8*np.sin(n*np.pi/4)/(3*np.pi*n**2)
+    s = s + b*np.sin(n*x)
+    print(n, round(b, 4))
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(x, np.minimum(x, (np.pi-x)/3), "--", label="Streng")
+ax.plot(x, s, label="Sinusrekke")
+ax.set(xlabel="Posisjon", ylabel="Høyde")
+ax.legend()
+plt.show()
+```
+
+Hvert fjerde ledd forsvinner fordi sinusfaktoren er null. Sammenlign `N = 3` og `N = 4`. Prøv så 5. Her avtar størrelsen på koeffisientene minst like raskt som en konstant delt på $n^2$. Firkantbølgen har sprang og trenger flere ledd for å få fram de bratte overgangene.
+
+## 2.4 Streng {#streng}
+
+### Hva skjer med koeffisientene?
+
+Sett $k_n=2\pi n/L$. Når vi deriverer ett ledd, blir cosinus til minus sinus og sinus til cosinus. Begge får en faktor $k_n$.
+
+$$
+\begin{aligned}
+s_n(x)&=a_n\cos(k_nx)+b_n\sin(k_nx),\\
+s_n'(x)&=k_n b_n\cos(k_nx)\\
+&\quad-k_n a_n\sin(k_nx),\\
+s_n''(x)&=-k_n^2 s_n(x).
+\end{aligned}
+$$
+
+Ved integrasjon av et ledd med $n\ge1$ får vi i stedet $(a_n\sin(k_nx)-b_n\cos(k_nx))/k_n$ pluss en konstant. Konstantleddet $a_0/2$ gir $a_0 x/2$.
+
+For en endelig sum kan vi alltid regne ledd for ledd. For en kontinuerlig, periodisk funksjon som er stykkevis to ganger kontinuerlig deriverbar med endelige ensidige derivertverdier, gir den deriverte rekken $f'$ der $f'$ er kontinuerlig. Ved en knekk får vi gjennomsnittet av stigningstallene.
+
+### En knekk gir en firkantbølge
+
+Gjenta $|x|$ fra $-\pi$ til $\pi$. Stigningstallet er $-1$ før null og $1$ etter null. Vi kjenner igjen [firkantbølgen](#firkant), nå med periode $2\pi$. For odde $n$ har selve kurven cosinuskoeffisient $-4/(\pi n^2)$ og den deriverte sinuskoeffisient $4/(\pi n)$. For positive partall er begge null. Gjennomsnittet av $|x|$ er $\pi/2$.
+
+Prøv derimot å derivere en sagtann med et sprang i skjøten. Mellom sprangene er stigningstallet 1. En sum av deriverte sinus- og cosinusledd har gjennomsnitt null. Spranget gjør at vi ikke kan bruke regelen som om kurven var kontinuerlig.
+
+### Sjekk ligningen først
+
+En **partiell differensialligning** inneholder partiellderiverte av en ukjent funksjon. I $u_t+u_x=0$ er $u=e^{x-t}$ en løsning fordi de to deriverte er motsatte. Det gjelder også $A+B e^{x-t}$ for konstanter $A,B$. Prøv $e^{x+t}$ og $e^{2x+t}$ på samme måte.
+
+I en lineær ligning med null på høyre side kan vi legge sammen løsninger og gange dem med faste tall. Dette er **superposisjon**. Startverdier og verdier på kanten må kombineres med de samme vektene.
+
+### Følg ett sinusledd
+
+Vi velger enheter slik at lengden og bølgefarten begge er 1. Utslaget $u(x,t)$ oppfyller **bølgeligningen** $u_{tt}=u_{xx}$ for $0<x<1$. Endene er festet, så $u(0,t)=u(1,t)=0$. Vi starter med formen $g(x)$ og slipper uten å dytte. Det betyr $u(x,0)=g(x)$ og $u_t(x,0)=0$.
+
+For $g(x)=\sin(n\pi x)$ er løsningen
+$$
+u_n(x,t)=\sin(n\pi x)\cos(n\pi t).
+$$
+Enten vi deriverer to ganger i $x$ eller to ganger i $t$, får vi faktoren $-(n\pi)^2$. Ved $t=0$ er cosinus lik 1 og den deriverte av den lik 0. Sjekk selv endene.
+
+### Bland to svingninger
+
+La $g(x)=\sin(4\pi x)-3\sin(\pi x)$. Vi leser av $b_4=1$ og $b_1=-3$. Resten er null. Løsningen er $u_4-3u_1$. Prøv først å forutsi hvilke ledd som er igjen ved tiden $t=0{,}5$.
+
+```{pyodide-python}
+#| label: fourier-streng
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = 0.5
+x = np.linspace(0, 1, 401)
+kort = np.sin(4*np.pi*x)
+lang = -3*np.sin(np.pi*x)
+u = kort*np.cos(4*np.pi*t) + lang*np.cos(np.pi*t)
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(x, kort+lang, "--", label="Start")
+ax.plot(x, u, label=f"t = {t}")
+ax.set(xlabel="Sted", ylabel="Utslag", ylim=(-4, 4))
+ax.legend()
+plt.show()
+```
+
+Ved $t=0{,}5$ er bare den korte bølgen synlig. Ved $t=2$ er hele startformen tilbake. At den lange bølgen har null utslag et øyeblikk, betyr altså ikke at bevegelsen har stoppet.
+
+## 2.5 Stav {#stav}
+
+### Samme start, en annen tidsfaktor
+
+Vi holder begge ender ved null og bruker **varmeligningen** $u_t=u_{xx}$, med varmeledningstall skalert til 1. Nå inngår bare den første tidsderiverte. Vi trenger starttemperaturen, og ingen egen startfart.
+
+La $u_n(x,t)=\sin(n\pi x)T(t)$. Da må $T'=-(n\pi)^2T$. Med $T(0)=1$ får vi $T(t)=e^{-(n\pi)^2t}$. Bruk samme start som for strengen. Hvilken del av kurven forsvinner først?
+
+```{pyodide-python}
+#| label: fourier-stav
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 1, 401)
+fig, ax = plt.subplots(figsize=(6, 3))
+for t in [0, 0.02, 0.1]:
+    kort = np.sin(4*np.pi*x)*np.exp(-16*np.pi**2*t)
+    lang = -3*np.sin(np.pi*x)*np.exp(-np.pi**2*t)
+    ax.plot(x, kort+lang, label=f"t = {t}")
+ax.set(xlabel="Sted", ylabel="Temperaturforskjell")
+ax.legend()
+plt.show()
+```
+
+I eksponenten står $n^2$. Det fjerde leddet dempes derfor til en bestemt andel på en sekstendedel av tiden det første bruker.
+
+### Fra to ledd til mange
+
+For en startprofil $g$ beregner vi $b_n=2\int_0^1 g(x)\sin(n\pi x)\,dx$. Bruk så
+$$
+u(x,t)=\sum_{n=1}^\infty b_n\sin(n\pi x)T_n(t).
+$$
+
+| Modell | $T_n(t)$ |
+|:---|:---|
+| Streng sluppet fra ro | $\cos(n\pi t)$ |
+| Stav | $e^{-(n\pi)^2t}$ |
+
+Med glatte startdata som passer til randbetingelsene, gir dette løsningene til de to problemene. Med $N$ ledd løser vi problemet for den tilsvarende avkortede startprofilen.
+
+For $g(x)=x/2$ i det åpne intervallet gir delvis integrasjon $b_n=(-1)^{n+1}/(n\pi)$. Her nærmer startprofilen seg $1/2$ ved høyre ende, mens alle sinusleddene er null der. Vi får ingen kontinuerlig overgang i hjørnet $(1,0)$. Rekken beskriver startverdiene i det indre. For strengen må vi tolke løsningen med sprang som en generalisert løsning. I staven glattes spranget ut så snart $t>0$.
+
+## 2.6 Plate {#plate}
+
+### Tre kalde kanter og én med kjent temperatur
+
+Vi venter til temperaturen står stille i en kvadratisk plate uten indre varmekilder. Nå er både $x$ og $y$ posisjoner mellom 0 og 1. **Laplaces ligning** er
+
+$$
+u_{xx}+u_{yy}=0.
+$$
+
+Vi holder temperaturen null langs $x=0$, $y=0$ og $y=1$. På høyre kant gir vi temperaturen $u(1,y)=g(y)$. Dette er en verdi på kanten av platen. Her er det ingen tid i ligningen. Den samme ligningen beskriver også elektrisk potensial i et område uten ladning.
+
+### Gå fra kanten og innover
+
+For $g(y)=\sin(n\pi y)$ prøver vi $u_n=X_n(x)\sin(n\pi y)$. Da må $X_n''=(n\pi)^2 X_n$ slik at de to andrederiverte opphever hverandre. Vi trenger $X_n(0)=0$ og $X_n(1)=1$. Med $\sinh z=(e^z-e^{-z})/2$ får vi
+
+$$
+X_n(x)=\frac{\sinh(n\pi x)}{\sinh(n\pi)}.
+$$
+
+For en hel sinusrekke langs kanten er løsningen $\sum_{n=1}^\infty b_n X_n(x)\sin(n\pi y)$. Prøv den samme blandingen som for strengen, denne gangen langs høyre kant.
+
+```{pyodide-python}
+#| label: fourier-plate
+import numpy as np
+import matplotlib.pyplot as plt
+
+akse = np.linspace(0, 1, 151)
+x, y = np.meshgrid(akse, akse)
+
+def ledd(n):
+    k = n*np.pi
+    return np.sinh(k*x)/np.sinh(k) * np.sin(k*y)
+
+u = ledd(4) - 3*ledd(1)
+fig, ax = plt.subplots(figsize=(5, 4))
+bilde = ax.imshow(u, origin="lower", extent=(0, 1, 0, 1), cmap="inferno")
+fig.colorbar(bilde, ax=ax, label="Temperaturforskjell")
+ax.set(xlabel="x", ylabel="y")
+plt.show()
+```
+
+Se langs høyre kant før du flytter blikket mot midten. Den korte bølgen merkes mest nær kanten. Prøv å tegne bare `ledd(4)` og deretter bare `ledd(1)`. Sjekk at alle tre kalde kanter fortsatt er null.
+
+## 2.7 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Odde utvidelse
+
+Fullfør `odde(x)`. På $[0,1]$ er funksjonen $x^2$. Returner verdien av den odde utvidelsen for $-1<x<1$. Du kan bruke `abs(x)` eller `if`.
+
+```{py-exercise}
+#| label: fourier-modes-odde
+#| caption: Odde utvidelse
+#| task: "Fullfør odde(x). På $[0,1]$ er funksjonen $x^2$. Returner verdien av den odde utvidelsen for $-1<x<1$. Du kan bruke abs(x) eller if."
+#| show-test-hints: true
+def odde(x):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(odde(-0.5)), "Sammenlign verdiene ved motsatte argumenter."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(odde(0.5)), "Sjekk verdien av odde(0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(odde(0)), "Sjekk verdien av odde(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.5625)) < 1e-8)(odde(-0.75)), "Sjekk verdien av odde(-0.75)."
+
+## RIGHT ##
+def odde(x):
+    return x*abs(x)
+
+## WRONG ##
+def odde(x):
+    return x**2
+```
+
+#### 2. Fra lengde til bølge
+
+Fullfør `bolgetall(n, a)`. Du lager en sinusrekke på intervallet fra 0 til `a`. Returner tallet $k_n$ som står foran $x$ i $\sin(k_n x)$. Bruk `math.pi`. Her er $a>0$ og $n\ge1$.
+
+```{py-exercise}
+#| label: fourier-modes-bolgetall
+#| caption: Fra lengde til bølge
+#| task: "Fullfør bolgetall(n, a). Du lager en sinusrekke på intervallet fra 0 til a. Returner tallet $k_n$ som står foran $x$ i $\\sin(k_n x)$. Bruk math.pi. Her er $a>0$ og $n\\ge1$."
+#| show-test-hints: true
+import math
+
+def bolgetall(n, a):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(bolgetall(1, 1)), "Hele den speilede perioden er dobbelt så lang som intervallet."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0943951023931953)) < 1e-8)(bolgetall(2, 3)), "Sjekk verdien av bolgetall(2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (25.132741228718345)) < 1e-8)(bolgetall(4, 0.5)), "Sjekk verdien av bolgetall(4, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.71238898038469)) < 1e-8)(bolgetall(3, 2)), "Sjekk verdien av bolgetall(3, 2)."
+
+## RIGHT ##
+import math
+
+def bolgetall(n, a):
+    return n*math.pi/a
+
+## WRONG ##
+import math
+
+def bolgetall(n, a):
+    return 2*n*math.pi/a
+```
+
+#### 3. Tid på strengen
+
+Fullfør `svingning(n, t)`. Strengen slippes uten startfart ved tiden 0. Returner tidsfaktoren $\cos(n\pi t)$ ved tiden `t`. Bruk `math.cos` og `math.pi`.
+
+```{py-exercise}
+#| label: fourier-modes-svingning
+#| caption: Tid på strengen
+#| task: "Fullfør svingning(n, t). Strengen slippes uten startfart ved tiden 0. Returner tidsfaktoren $\\cos(n\\pi t)$ ved tiden t. Bruk math.cos og math.pi."
+#| show-test-hints: true
+import math
+
+def svingning(n, t):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(svingning(1, 0)), "Ved start skal formen være uendret."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(2, 0.5)), "Sjekk verdien av svingning(2, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(3, 1)), "Sjekk verdien av svingning(3, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.7071067811865476)) < 1e-8)(svingning(1, 0.25)), "Sjekk verdien av svingning(1, 0.25)."
+
+## RIGHT ##
+import math
+
+def svingning(n, t):
+    return math.cos(n*math.pi*t)
+
+## WRONG ##
+import math
+
+def svingning(n, t):
+    return math.sin(n*math.pi*t)
+```
+
+#### 4. Firkantbølgen
+
+Rett `firkant(n)`. Startkoden gir koeffisienten for odde `n` i fane 2.2. Sørg for riktig svar også for positive partall. Bruk `n % 2` for å sjekke om `n` er partall.
+
+```{py-exercise}
+#| label: fourier-modes-firkant
+#| caption: Firkantbølgen
+#| task: "Rett firkant(n). Startkoden gir koeffisienten for odde n i fane 2.2. Sørg for riktig svar også for positive partall. Bruk n % 2 for å sjekke om n er partall."
+#| show-test-hints: true
+import math
+
+def firkant(n):
+    return 4/(math.pi*n)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(2)), "Hva skjer med telleren når n er et partall?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.2732395447351628)) < 1e-8)(firkant(1)), "Sjekk verdien av firkant(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4244131815783876)) < 1e-8)(firkant(3)), "Sjekk verdien av firkant(3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(4)), "Sjekk verdien av firkant(4)."
+
+## RIGHT ##
+import math
+
+def firkant(n):
+    return 0 if n % 2 == 0 else 4/(math.pi*n)
+
+## WRONG ##
+import math
+
+def firkant(n):
+    return 4/(math.pi*n)
+```
+
+#### 5. Varme i en stav
+
+Rett `demping(n, t)`. Koden demper alle bølgene like raskt. Rett tidsfaktoren for ledd nummer `n` i staven i fane 2.5. Bruk `math.exp` og `math.pi`.
+
+```{py-exercise}
+#| label: fourier-modes-demping
+#| caption: Varme i en stav
+#| task: "Rett demping(n, t). Koden demper alle bølgene like raskt. Rett tidsfaktoren for ledd nummer n i staven i fane 2.5. Bruk math.exp og math.pi."
+#| show-test-hints: true
+import math
+
+def demping(n, t):
+    return math.exp(-math.pi**2*t)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6738254512314336)) < 1e-8)(demping(2, 0.01)), "Sammenlign tidsfaktorene for første og andre ledd."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.37270783885343794)) < 1e-8)(demping(1, 0.1)), "Sjekk verdien av demping(1, 0.1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(demping(3, 0)), "Sjekk verdien av demping(3, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.04249905628536254)) < 1e-8)(demping(4, 0.02)), "Sjekk verdien av demping(4, 0.02)."
+
+## RIGHT ##
+import math
+
+def demping(n, t):
+    return math.exp(-(n*math.pi)**2*t)
+
+## WRONG ##
+import math
+
+def demping(n, t):
+    return math.exp(-math.pi**2*t)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Summen ved et sprang](series.qmd#grense) · [Komplekse rekker](spectrum.qmd#kompleks)
+:::

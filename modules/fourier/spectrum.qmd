@@ -1,0 +1,466 @@
+---
+title: "3 – Fouriertransformen og pulser"
+---
+
+**Uke 3 av 5** · Et signal er på i to sekunder og kommer aldri tilbake. Hvilken periode skal vi velge? Vi begynner med å gjenta pulsen. Så lar vi avstanden mellom pulsene vokse og ser hva som skjer med frekvensene.
+
+::: {.panel-tabset}
+
+## 3.1 Komplekse tall {#euler}
+
+### To tall i én pil
+
+Et komplekst tall $z=a+jb$ har realdel $a$ og imaginærdel $b$. Her er $j^2=-1$. Det samme tallet skrives ofte med $i$ i matematikk. I Python skrives den imaginære enheten `1j`.
+
+Tegn pilen fra origo til $(a,b)$. Lengden er $r=|z|=\sqrt{a^2+b^2}$. Vinkelen $\theta$ måles fra positiv reell akse mot klokken. For $z\ne0$ finner `atan2(b, a)` riktig kvadrant, også når $a=0$. Med **Eulers formel** får vi
+
+$$
+z=r(\cos\theta+j\sin\theta)=re^{j\theta}.
+$$
+
+For $3-2j$ er lengden $\sqrt{13}$ og vinkelen omtrent $-0{,}588$ radianer. For $-3j$ peker pilen rett ned, så $-3j=3e^{-j\pi/2}$. I null har pilen ingen bestemt retning.
+
+### To piler som går hver sin vei
+
+Når vi bytter $\theta$ med $-\theta$, beholder cosinus fortegnet og sinus skifter. Legg sammen eller trekk fra for å få
+
+$$
+\begin{aligned}
+\cos\theta&=(e^{j\theta}+e^{-j\theta})/2,\\
+\sin\theta&=(e^{j\theta}-e^{-j\theta})/(2j).
+\end{aligned}
+$$
+
+Prøv $\theta=\pi/3$. Hvilke deler av pilene opphever hverandre når vi legger dem sammen?
+
+```{pyodide-python}
+#| label: fourier-piler
+import numpy as np
+import matplotlib.pyplot as plt
+
+vinkel = np.pi/3
+z = np.exp(1j*vinkel)
+fig, ax = plt.subplots(figsize=(4, 4))
+for p in [z, z.conjugate()]:
+    ax.plot([0, p.real], [0, p.imag], "o-")
+ax.plot(z.real, 0, "ks", label="Gjennomsnitt")
+ax.set(xlim=(-1.2, 1.2), ylim=(-1.2, 1.2), aspect="equal",
+       xlabel="Realdel", ylabel="Imaginærdel")
+ax.grid()
+ax.legend()
+plt.show()
+```
+
+`z.conjugate()` speiler pilen i den reelle aksen. Sett `vinkel = 2*np.pi/3`. Selv om lengdene er de samme, har gjennomsnittet nå skiftet fortegn.
+
+## 3.2 Komplekse rekker {#kompleks}
+
+### Én liste over alle frekvensene
+
+Sett $\omega_1=2\pi/L$. Bytter vi ut sinus og cosinus i [fourierrekken](series.qmd#koeffisienter) med uttrykkene over, får vi en sum over både positive og negative heltall.
+
+$$
+\begin{aligned}
+f(t)&\sim\sum_{n=-\infty}^{\infty} c_n e^{jn\omega_1t},\\
+c_n&=\frac1L\int_{-L/2}^{L/2}
+ f(t)e^{-jn\omega_1t}\,dt.
+\end{aligned}
+$$
+
+Fortegnene er motsatte. Ved beregning av $c_n$ får en bølge med akkurat samme frekvens faktoren $e^{jn\omega_1t}e^{-jn\omega_1t}=1$. De andre bølgene har gjennomsnitt null. Hvis vi kjenner $\omega_1$, er faktoren foran integralet $\omega_1/(2\pi)$.
+
+For $n>0$ blir sammenhengen
+$$
+\begin{aligned}
+c_0&=\frac{a_0}2,\\
+c_n&=\frac{a_n-jb_n}2,\\
+c_{-n}&=\frac{a_n+jb_n}2.
+\end{aligned}
+$$
+For reelle signaler er $c_{-n}$ og $c_n$ komplekskonjugerte. Eksempelvis har $\cos(3t)$ med $L=2\pi$ to bidrag på $1/2$, ved $n=3$ og $n=-3$.
+
+### Hvor mye av perioden kjenner vi?
+
+Hvis vi bare kjenner $f(t)=t$ på $(-1/2,1/2)$, har vi én hel periode ved $L=1$. Den odde symmetrien gir $c_0=0$. For $n\ne0$ forsvinner cosinusdelen i integralet. Delvis integrasjon av sinusdelen gir
+
+$$
+c_n=\frac{j(-1)^n}{2\pi n}.
+$$
+
+Krever vi i stedet periode 2, mangler vi halve perioden. Gjentar vi det kjente stykket to ganger, er bare de partallsnummererte frekvensene med i rekken for $L=2$. Fortsetter vi linjen helt fra $-1$ til 1, får vi en annen sagtann og $c_n=j(-1)^n/(\pi n)$ for $n\ne0$. Vi må altså oppgi hvordan vi fyller ut perioden.
+
+## 3.3 Én puls {#puls}
+
+### Fra sum til integral
+
+En puls har verdi 1 for $-1\le t\le1$ og 0 ellers. Gjenta den med periode $L>2$. Frekvensene i rekken ligger $\Delta\omega=2\pi/L$ fra hverandre. Når $L$ vokser, blir avstanden mindre.
+
+Fjern faktoren $1/L$ fra koeffisientintegralet og la $\omega$ variere fritt. Da får vi **fouriertransformen** av den enkelte pulsen. Generelt bruker vi
+
+$$
+F(\omega)=\int_{-\infty}^{\infty} f(t)e^{-j\omega t}\,dt.
+$$
+
+Vi skriver også $F=\mathcal F\{f\}$. Velg én $\omega$ og integrer med hensyn på tiden. Gjenta for neste $\omega$. Til sammen har vi gjort om en funksjon av tid til en funksjon av vinkelfrekvens. Absolutt integrerbarhet, $\int_{-\infty}^\infty |f(t)|\,dt<\infty$, er tilstrekkelig for at integralet skal finnes.
+
+For pulsen og $\omega\ne0$ får vi
+$$
+F(\omega)=\int_{-1}^1 e^{-j\omega t}\,dt
+=\frac{2\sin\omega}{\omega}.
+$$
+Ved $\omega=0$ gir integralet arealet 2. Vi bruker denne verdien i stedet for å dele på null.
+
+### Sett punkter på den sammenhengende kurven
+
+For den gjentatte pulsen er $Lc_n=F(n\Delta\omega)$. Vi ganger med $L$ for å sammenligne høydene. Prøv `L = 4`, `8` og `20`. NumPy bruker `np.sinc(x)` for $\sin(\pi x)/(\pi x)$ med verdi 1 i null.
+
+```{pyodide-python}
+#| label: fourier-pulstog
+import numpy as np
+import matplotlib.pyplot as plt
+
+L = 8
+w = np.linspace(-10, 10, 801)
+n = np.arange(-40, 41)
+wn = 2*np.pi*n/L
+c = 2*np.sinc(wn/np.pi)/L
+
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(w, 2*np.sinc(w/np.pi), label="Én puls")
+ax.plot(wn, L*c, "o", ms=4, label="Gjentatt puls, skalert")
+ax.set(xlim=(-10, 10), xlabel="Vinkelfrekvens", ylabel="Verdi")
+ax.legend()
+plt.show()
+```
+
+Hvert ledd i rekken har nå vekten $F(n\Delta\omega)\Delta\omega/(2\pi)$. Dette ser ut som bidragene i en integralsum. Det forklarer faktoren i neste fane.
+
+## 3.4 Invers transform {#invers}
+
+### Den inverse transformen
+
+Nå holder vi $t$ fast og legger sammen bidragene fra alle frekvensene.
+$$
+f(t)=\frac1{2\pi}\int_{-\infty}^{\infty}
+ F(\omega)e^{j\omega t}\,d\omega.
+$$
+Når både $f$ og $F$ er absolutt integrerbare, gjelder formelen i kontinuitetspunktene til $f$. For stykkevis glatte pulser kan vi ta grensen av integralet fra $-B$ til $B$ når $B$ vokser. Ved sprang får vi middelverdien. Dermed gir inversen av $2\sin(\omega)/\omega$ den opprinnelige pulsen med verdi $1/2$ i begge ender.
+
+For et reelt signal kan vi også legge sammen to integraler over positive frekvenser,
+$$
+\begin{aligned}
+f(t)&=\int_0^\infty A(\omega)\cos(\omega t)\,d\omega\\
+&\quad+\int_0^\infty B(\omega)\sin(\omega t)\,d\omega,
+\end{aligned}
+$$
+der $A=\operatorname{Re} F/\pi$ og $B=-\operatorname{Im} F/\pi$. Det er de samme cosinus- og sinusintegralene som før, nå over hele tidsaksen.
+
+### Et skjevt frekvensbånd
+
+Sett $F(\omega)=1$ på $[0,1]$ og null ellers. Integrasjon gir for $t\ne0$
+$$
+f(t)=\frac{e^{jt}-1}{2\pi jt}.
+$$
+Ved $t=0$ får vi $1/(2\pi)$. Signalet er komplekst fordi vi bare tok med positive frekvenser og mangler speilbildet.
+
+### Bytt om på tid og frekvens
+
+Hvis $f(t)\longleftrightarrow F(\omega)$, gir inversformelen også **dualitet**
+$$
+F(t)\longleftrightarrow 2\pi f(-\omega).
+$$
+Bruk dette på pulsen. Transformen av $2\sin(t)/t$ er $2\pi$ for $|\omega|<1$, null for $|\omega|>1$ og $\pi$ ved kantene med symmetrisk grense.
+
+Den ensidige laplacetransformen bruker $e^{-st}$ fra tiden 0. For et signal som er null før start og absolutt integrerbart, gir $s=j\omega$ den samme transformen som her. For et signal som også finnes før start, må vi ta med den negative delen av tidsaksen i fouriertransformen.
+
+## 3.5 Transformpar {#par}
+
+### En bryter i en formel
+
+**Enhetsspranget** $u(t)$ er 0 før $t=0$ og 1 fra og med $t=0$. Dermed er $t\,u(t)$ en rampe som starter i null. Bytter vi ut $t$ i spranget med $t-d$, slår bryteren inn ved $d$. Differansen $u(t-2)-u(t-4)$ er 1 fra 2 fram til 4 og ellers 0.
+
+La signalet starte i 1 og avta med rate $\alpha>0$. Siden $u(t)e^{-\alpha t}$ er null for negativ tid, trenger vi bare å integrere fra null.
+
+$$
+\begin{aligned}
+F(\omega)&=\int_0^\infty e^{-(\alpha+j\omega)t}\,dt\\
+&=\frac{1}{\alpha+j\omega}
+=\frac{\alpha-j\omega}{\alpha^2+\omega^2}.
+\end{aligned}
+$$
+
+Med $\alpha=1$ er realdelen $1/(1+\omega^2)$ og imaginærdelen $-\omega/(1+\omega^2)$. Størrelsen $|F(\omega)|=1/\sqrt{1+\omega^2}$ heter **amplitudespekteret**. Et spektrogram viser hvordan frekvensinnholdet endrer seg over tid ved å analysere korte utsnitt etter hverandre.
+
+### Kort i tid, bred i frekvens
+
+Prøv to ulike verdier av `a`. Legg merke til både høyden ved null og hvor langt ut vi må gå før høyden er halvert.
+
+```{pyodide-python}
+#| label: fourier-avtakende
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 5, 501)
+w = np.linspace(-10, 10, 501)
+fig, (tid, frekvens) = plt.subplots(2, 1, figsize=(6, 5))
+for a in [1, 3]:
+    F = 1/(a + 1j*w)
+    tid.plot(t, np.exp(-a*t), label=f"a = {a}")
+    frekvens.plot(w, abs(F))
+tid.set(xlabel="Tid", ylabel="Signal")
+tid.legend()
+frekvens.set(xlabel="Vinkelfrekvens", ylabel="Amplitude")
+fig.tight_layout()
+plt.show()
+```
+
+Når $\alpha$ øker, blir arealet $1/\alpha$ mindre. Det er akkurat verdien $F(0)$. Samtidig må vi lenger ut på frekvensaksen før amplituden er halvparten av sin egen toppverdi.
+
+### Speil den avtakende kurven
+
+For $e^{-\alpha|t|}$ bidrar også den negative tidsaksen. Ved å bytte variabel fra $t$ til $-t$ i denne delen får vi
+$$
+\begin{aligned}
+F(\omega)&=\frac1{\alpha-j\omega}+\frac1{\alpha+j\omega}\\
+&=\frac{2\alpha}{\alpha^2+\omega^2}.
+\end{aligned}
+$$
+De imaginære delene forsvinner. Det skjer for alle reelle, jevne, absolutt integrerbare signaler. Sinusdelen av integralet er odde.
+
+### Fire transformpar
+
+I tabellen er $a>0$. Den første raden er [pulsen fra fane 3.3](#puls) med bredde $2a$. Den siste kalles en gausspuls. Den gir en ny gausskurve i frekvens.
+
+| Signal $f(t)$ | Transform $F(\omega)$ |
+|:---|:---|
+| 1 for $\lvert t\rvert\le a$, ellers 0 | $\dfrac{2\sin(a\omega)}{\omega}$ |
+| $u(t)e^{-at}$ | $\dfrac1{a+j\omega}$ |
+| $e^{-a\lvert t\rvert}$ | $\dfrac{2a}{a^2+\omega^2}$ |
+| $e^{-at^2}$ | $\sqrt{\dfrac{\pi}{a}}\,e^{-\omega^2/(4a)}$ |
+
+For første rad bruker vi $2a$ ved null. Dobler vi høyden på pulsen fra fane 3.3, får vi $4\sin(\omega)/\omega$ med verdi 4 ved null.
+
+Prøv å finne raden og tallet $a$ før du leser hvert svar.
+
+- $3e^{-3|t|}$ gir $18/(9+\omega^2)$.
+- $4e^{-2t^2}$ gir $\sqrt{8\pi}\,e^{-\omega^2/8}$.
+- $e^{-5|t|}$ gir $10/(25+\omega^2)$, mens $e^{-5t^2}$ gir $\sqrt{\pi/5}\,e^{-\omega^2/20}$.
+
+## 3.6 Impuls og sprang {#tabell}
+
+### Behold arealet
+
+En rektangulær puls med bredde $h$ og høyde $1/h$ har alltid areal 1. Legg midten ved $d$. Hva måler vi hvis vi ganger pulsen med en kontinuerlig funksjon $g$ og integrerer? Vi får gjennomsnittet av $g$ i et lite intervall rundt $d$.
+
+```{pyodide-python}
+#| label: fourier-stot
+import numpy as np
+
+d = np.pi
+for h in [2, 1, 0.1, 0.01]:
+    t = np.linspace(d-h/2, d+h/2, 1001)
+    snitt = np.mean(np.cos(t))
+    print("Bredde", h, "  Anslag", snitt)
+print("I midten:", np.cos(d))
+```
+
+I grensen får vi $g(d)$. Denne virkningen definerer **diracimpulsen** $\delta(t-d)$,
+$$
+\int_{-\infty}^\infty \delta(t-d)g(t)\,dt=g(d).
+$$
+For $d=\pi$ og $g(t)=\cos t$ blir svaret $-1$. Impulsen er en distribusjon. Vi beskriver den gjennom hva den gjør i et integral. Pilen vi tegner, viser vekten 1. Det gir ingen mening å lese av en vanlig funksjonsverdi i toppen.
+
+### Hva er transformen?
+
+Sett $g(t)=e^{-j\omega t}$. Da får vi $\delta(t-d)\longleftrightarrow e^{-j\omega d}$. For $d=0$ blir transformen 1 ved alle frekvenser. [Dualitet](#invers) gir den motsatte sammenhengen $1\longleftrightarrow 2\pi\delta(\omega)$. En konstant på 5 gir altså $10\pi\delta(\omega)$.
+
+### En annen tolkning av integralet
+
+En ren sinustone og et enhetssprang har uendelig integral av absoluttverdien over hele tidsaksen. Vi kan likevel regne med dem ved å tillate distribusjoner også i frekvens. Da beskriver en pil ved én frekvens en tone som varer hele tiden.
+
+Fortegnsfunksjonen $\operatorname{sgn}(t)$ er $-1$ før null, 0 i null og 1 etter null. Bortsett fra verdien i ett punkt er den $2u(t)-1$. I betydningen distribusjoner gjelder $u'(t)=\delta(t)$. Et sprang med høyde 2 gir tilsvarende en impuls med vekt 2.
+
+Vi forkorter $\delta_-=\delta(\omega-a)$ og $\delta_+=\delta(\omega+a)$. Legg merke til at $\delta_-$ ligger ved **positiv** frekvens når $a>0$.
+
+| Signal | Fouriertransform |
+|:---|:---|
+| $\delta(t-d)$ | $e^{-j\omega d}$ |
+| $1$ | $2\pi\delta(\omega)$ |
+| $u(t)$ | $\pi\delta(\omega)+1/(j\omega)$ |
+| $\operatorname{sgn}(t)$ | $2/(j\omega)$ |
+| $e^{jat}$ | $2\pi\delta_-$ |
+| $\cos(at)$ | $\pi(\delta_-+\delta_+)$ |
+| $\sin(at)$ | $\dfrac{\pi}{j}(\delta_--\delta_+)$ |
+
+De to siste radene følger av [Eulers formel](#euler). Uttrykk som $1/(j\omega)$ i denne tabellen tolkes som **hovedverdi**. I et integral utelater vi et like stort stykke på begge sider av null og lar bredden gå mot null. Vi setter aldri inn $\omega=0$ i brøken.
+
+Som kontroll kan du gange raden for $u(t)$ med 2 og trekke fra raden for 1. Hvilke piler forsvinner?
+
+## 3.7 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Lengden av en pil
+
+Fullfør `lengde(a, b)`. Pilen går fra origo til punktet $(a,b)$. Returner lengden. Bruk `math.sqrt`.
+
+```{py-exercise}
+#| label: fourier-spectrum-lengde
+#| caption: Lengden av en pil
+#| task: "Fullfør lengde(a, b). Pilen går fra origo til punktet $(a,b)$. Returner lengden. Bruk math.sqrt."
+#| show-test-hints: true
+import math
+
+def lengde(a, b):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(lengde(3, -4)), "Bruk Pytagoras på de to koordinatene."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(lengde(0, -3)), "Sjekk verdien av lengde(0, -3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(lengde(0, 0)), "Sjekk verdien av lengde(0, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.23606797749979)) < 1e-8)(lengde(-2, 1)), "Sjekk verdien av lengde(-2, 1)."
+
+## RIGHT ##
+import math
+
+def lengde(a, b):
+    return math.sqrt(a**2+b**2)
+
+## WRONG ##
+import math
+
+def lengde(a, b):
+    return abs(a)+abs(b)
+```
+
+#### 2. Den virkelige delen
+
+Fullfør `realdel(r, v)`. Et komplekst tall har lengde `r` og vinkel `v` i radianer. Returner realdelen. Bruk `math.cos`.
+
+```{py-exercise}
+#| label: fourier-spectrum-realdel
+#| caption: Den virkelige delen
+#| task: "Fullfør realdel(r, v). Et komplekst tall har lengde r og vinkel v i radianer. Returner realdelen. Bruk math.cos."
+#| show-test-hints: true
+import math
+
+def realdel(r, v):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(realdel(3, 0)), "Hvilken akse peker pilen langs ved vinkel null?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.123233995736766e-17)) < 1e-8)(realdel(1, 1.5707963267948966)), "Sjekk verdien av realdel(1, 1.5707963267948966)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.0)) < 1e-8)(realdel(2, 3.141592653589793)), "Sjekk verdien av realdel(2, 3.141592653589793)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.3934134186943308)) < 1e-8)(realdel(2, 0.8)), "Sjekk verdien av realdel(2, 0.8)."
+
+## RIGHT ##
+import math
+
+def realdel(r, v):
+    return r*math.cos(v)
+
+## WRONG ##
+import math
+
+def realdel(r, v):
+    return r*math.sin(v)
+```
+
+#### 3. Avstand i frekvens
+
+Fullfør `avstand(L)`. En puls gjentas med periode `L` sekunder, der `L` er positiv. Returner avstanden i radianer per sekund mellom to nabofrekvenser. Bruk `math.pi`.
+
+```{py-exercise}
+#| label: fourier-spectrum-avstand
+#| caption: Avstand i frekvens
+#| task: "Fullfør avstand(L). En puls gjentas med periode L sekunder, der L er positiv. Returner avstanden i radianer per sekund mellom to nabofrekvenser. Bruk math.pi."
+#| show-test-hints: true
+import math
+
+def avstand(L):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(avstand(1)), "Du får spørsmål om vinkelfrekvens, målt i radianer per sekund."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(avstand(2)), "Sjekk verdien av avstand(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5707963267948966)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(avstand(0.5)), "Sjekk verdien av avstand(0.5)."
+
+## RIGHT ##
+import math
+
+def avstand(L):
+    return 2*math.pi/L
+
+## WRONG ##
+import math
+
+def avstand(L):
+    return 1/L
+```
+
+#### 4. Et fortegn i koeffisienten
+
+Rett `imaginaer(b)`. For `n` større enn null får du sinuskoeffisienten $b_n$ i et reelt signal. Koden gir imaginærdelen til $c_{-n}$. Rett den slik at den gir imaginærdelen til $c_n$. Returner et reelt tall.
+
+```{py-exercise}
+#| label: fourier-spectrum-imaginaer
+#| caption: Et fortegn i koeffisienten
+#| task: "Rett imaginaer(b). For n større enn null får du sinuskoeffisienten $b_n$ i et reelt signal. Koden gir imaginærdelen til $c_{-n}$. Rett den slik at den gir imaginærdelen til $c_n$. Returner et reelt tall."
+#| show-test-hints: true
+def imaginaer(b):
+    return b/2
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(imaginaer(2)), "Hvilken vei peker den imaginære delen ved positiv b?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(imaginaer(-3)), "Sjekk verdien av imaginaer(-3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(imaginaer(0)), "Sjekk verdien av imaginaer(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(imaginaer(0.5)), "Sjekk verdien av imaginaer(0.5)."
+
+## RIGHT ##
+def imaginaer(b):
+    return -b/2
+
+## WRONG ##
+def imaginaer(b):
+    return b/2
+```
+
+#### 5. Midten av pulsspekteret
+
+Rett `puls(w)`. Koden bruker feil verdi ved null. Pulsen har høyde 1 fra $-1$ til 1. Returner transformverdien for alle reelle vinkelfrekvenser `w`.
+
+```{py-exercise}
+#| label: fourier-spectrum-puls
+#| caption: Midten av pulsspekteret
+#| task: "Rett puls(w). Koden bruker feil verdi ved null. Pulsen har høyde 1 fra $-1$ til 1. Returner transformverdien for alle reelle vinkelfrekvenser w."
+#| show-test-hints: true
+import math
+
+def puls(w):
+    return 0 if w == 0 else 2*math.sin(w)/w
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(puls(0)), "Hva er arealet under hele pulsen?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(1)), "Sjekk verdien av puls(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(-1)), "Sjekk verdien av puls(-1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (7.796343665038751e-17)) < 1e-8)(puls(3.141592653589793)), "Sjekk verdien av puls(3.141592653589793)."
+
+## RIGHT ##
+import math
+
+def puls(w):
+    return 2 if w == 0 else 2*math.sin(w)/w
+
+## WRONG ##
+import math
+
+def puls(w):
+    return 0 if w == 0 else 2*math.sin(w)/w
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Fourierkoeffisienter](series.qmd#koeffisienter) · [Forsinkelse](convolution.qmd#forsinkelse)
+:::

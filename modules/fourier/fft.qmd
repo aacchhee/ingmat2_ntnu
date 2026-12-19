@@ -1,0 +1,514 @@
+---
+title: "5 – Diskret fouriertransform og lyd"
+---
+
+**Uke 5 av 5** · Et opptak er en liste med tall. Hvordan kan vi finne ut hvilke toner som er med, og velge hvilken vi vil høre? Vi begynner med tre tall vi kan regne på for hånd. Deretter gjør vi det samme med 8000 lydprøver.
+
+::: {.panel-tabset}
+
+## 5.1 Prøvetaking {#prover}
+
+### Tid mellom prøvene
+
+Vi tar $N$ målinger med fast avstand $T$ sekunder. En måling kalles også en **prøve**. Prøvingsraten $f_s=1/T$ er antall prøver per sekund. Med start ved null får vi
+
+$$
+f[n]=f(nT),\quad 0\le n<N.
+$$
+
+Hvis $T=0{,}1$ s, tar vi 10 prøver per sekund. Med 16 prøver er siste tidspunkt $1{,}5$ s. Neste prøve ville kommet ved $1{,}6$ s. Når vi gjentar listen, blir perioden $NT=1{,}6$ s.
+
+### Kan to toner gi de samme tallene?
+
+Vi måler en cosinus med frekvens 2 Hz og en med frekvens 8 Hz, begge med ti prøver per sekund. Se på prikkene før du følger kurvene mellom dem.
+
+```{pyodide-python}
+#| label: fourier-prover
+import numpy as np
+import matplotlib.pyplot as plt
+
+rate = 10
+t = np.linspace(0, 1, 1001)
+prover = np.arange(rate)/rate
+fig, ax = plt.subplots(figsize=(6, 3))
+for hz in [2, 8]:
+    kurve, = ax.plot(t, np.cos(2*np.pi*hz*t), label=f"{hz} Hz")
+    ax.plot(prover, np.cos(2*np.pi*hz*prover), "o", color=kurve.get_color())
+ax.set(xlabel="Tid (s)", ylabel="Signal")
+ax.legend()
+plt.show()
+```
+
+Ved $t=n/10$ er den andre vinkelen $2\pi n$ minus den første. Cosinusverdiene er like. Dette kalles **aliasing**. Prøv `rate = 20`. For å skille alle tonene i et signal med kjent øvre frekvens velger vi en prøvingsrate større enn det dobbelte av denne frekvensen. Halve prøvingsraten kalles nyquistfrekvensen.
+
+## 5.2 DFT og invers {#liste}
+
+### Hva måler en plass i den nye listen?
+
+Den **diskrete fouriertransformen**, forkortet DFT, lager $N$ nye tall av de $N$ prøvene. For hver plass $k$ fra 0 til $N-1$ bruker vi **alle** prøvene.
+
+$$
+F[k]=\sum_{n=0}^{N-1} f[n]\,e^{-2\pi jnk/N}.
+$$
+
+Ved $k=0$ er alle vektene 1, så $F[0]$ er summen av prøvene. For $k=1$ går vektene én runde rundt enhetssirkelen på $N$ steg. For $k=2$ går de to runder.
+
+La $f=[-1,4,2]$. Her er $N=3$. Med $W=e^{-2\pi j/3}=-1/2-j\sqrt3/2$ får vi $W^2=-1/2+j\sqrt3/2$ og $W^3=1$. Regn ut én rad om gangen.
+$$
+\begin{aligned}
+F[0]&=-1+4+2=5,\\
+F[1]&=-1+4W+2W^2\\
+&=-4-j\sqrt3,\\
+F[2]&=-1+4W^2+2W\\
+&=-4+j\sqrt3.
+\end{aligned}
+$$
+
+### Gjør det samme i Python
+
+```{pyodide-python}
+#| label: fourier-dft
+import numpy as np
+
+f = [-1, 4, 2]
+N = len(f)
+F = []
+for k in range(N):
+    verdi = 0
+    for n in range(N):
+        verdi = verdi + f[n]*np.exp(-2j*np.pi*n*k/N)
+    F.append(verdi)
+print("Fra summen:", np.round(F, 4))
+print("Med NumPy:", np.round(np.fft.fft(f), 4))
+```
+
+`2j` betyr $2$ ganger den imaginære enheten. `np.fft.fft` er en rask måte å beregne akkurat den samme summen på. Prøv med `f = [-1, 2]`. Da er vektene i andre rad 1 og $-1$, så svarene blir 1 og $-3$.
+
+### Bytt fortegn og del på antallet
+
+Den inverse DFT-en er
+$$
+f[n]=\frac1N\sum_{k=0}^{N-1} F[k]\,e^{2\pi jkn/N}.
+$$
+
+For første prøve fra eksemplet over får vi $(5-4-4)/3=-1$. Bruk `ifft` for å kontrollere de to andre.
+
+```{pyodide-python}
+#| label: fourier-retur
+import numpy as np
+
+F = [5, -4-1j*np.sqrt(3), -4+1j*np.sqrt(3)]
+tilbake = np.fft.ifft(F)
+print("Prøvene:", np.round(tilbake, 6))
+```
+
+### Samle vektene i en tabell
+
+Vi trenger de samme vektene hver gang vi har tre prøver. Skriv dem i en tabell, også kalt en matrise. For hver rad ganger vi tallene med prøvene på samme plass og legger sammen.
+
+$$
+\small
+\begin{pmatrix}F[0]\\F[1]\\F[2]\end{pmatrix}
+=
+\begin{pmatrix}
+1&1&1\\
+1&W&W^2\\
+1&W^2&W
+\end{pmatrix}
+\begin{pmatrix}f[0]\\f[1]\\f[2]\end{pmatrix}.
+$$
+
+For listen $[3,-1,1]$ får vi $3$, $3+j\sqrt3$ og $3-j\sqrt3$. Prøv å få fram den andre verdien fra raden $[1,W,W^2]$.
+
+For $N$ prøver er $W=e^{-2\pi j/N}$ og vekten i rad $k$, kolonne $n$ er $W^{kn}$ når vi teller fra null. I inversen bruker vi de komplekskonjugerte vektene og deler på $N$. Da opphever de ulike svingningene hverandre, akkurat som i [integralene for fourierrekker](series.qmd#koeffisienter).
+
+## 5.3 Fra sum til integral {#anslag}
+
+### Hvilken frekvens hører til hvilket tall?
+
+La signalet være null før start og lik $e^{-2t}$ fra tiden null. Vi kjenner den kontinuerlige transformen $F(\omega)=1/(2+j\omega)$. Ved å dele integralet i intervaller med bredde $T$ får vi et anslag. Bruker vi venstre endepunkt i hvert intervall og stopper etter $N$ prøver, får vi
+
+$$
+\begin{aligned}
+\omega_k&=\frac{2\pi k}{NT},\\
+F(\omega_k)&\approx T\sum_{n=0}^{N-1} f[n]e^{-j\omega_k nT}\\
+&=T\,F[k].
+\end{aligned}
+$$
+
+Runde parenteser viser det kontinuerlige svaret. Klammer viser et element i listen. Faktoren $T$ er nødvendig fordi vi tilnærmer et integral. DFT-en av selve målelisten er en eksakt endelig sum.
+
+### Seksten prøver
+
+```{pyodide-python}
+#| label: fourier-anslag
+import numpy as np
+import matplotlib.pyplot as plt
+
+N = 16
+T = 0.1
+t = T*np.arange(N)
+f = np.exp(-2*t)
+F = np.fft.fft(f)
+w = 2*np.pi*np.fft.fftfreq(N, d=T)
+anslag = T*F
+for k in range(3):
+    print(k, "Anslag", np.round(anslag[k], 4), "Eksakt", np.round(1/(2+1j*w[k]), 4))
+
+akse = np.linspace(-np.pi/T, np.pi/T, 601)
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(akse, abs(1/(2+1j*akse)), label="Integral")
+ax.plot(w, abs(anslag), "o", label="Fra målingene")
+ax.set(xlabel="Vinkelfrekvens (rad/s)", ylabel="Amplitude")
+ax.legend()
+plt.show()
+```
+
+Ved null gir summen omtrent $0{,}5292$ mot eksakt $0{,}5$. Vi har både erstattet integraler med rektangler og utelatt halen etter måletiden. Prøv `N = 32` med samme $T$. Prøv så `N = 64` og `T = 0.05`. I siste forsøk beholder vi lengden på målevinduet fra det andre forsøket og halverer avstanden mellom prøvene.
+
+`fftfreq` gir frekvenser i Hz. Vi ganger med $2\pi$ for å få radianer per sekund. De siste plassene i listen tolkes som negative frekvenser. For $N=16$ svarer for eksempel $k=15$ til $k=-1$ fordi de to vektene er like ved alle prøvetidene. Derfor tegner vi punkter på begge sider av null.
+
+## 5.4 Energi og konvolusjon {#syklisk}
+
+### Hva forteller tallene i listen?
+
+Vi bruker [DFT-en](#liste) med $N$ prøver og deler på $N$ i inversen. **FFT** står for *fast Fourier transform*. Det er en rask algoritme for å beregne DFT-en.
+
+To egenskaper følger direkte av summen i definisjonen.
+
+- **Linearitet** betyr at $af+bg$ gir $aF+bG$. Vi kan derfor analysere to toner hver for seg og legge sammen svarene.
+- **Periodisitet** betyr at $F[k+N]=F[k]$. Den ekstra faktoren $e^{-2\pi jn}$ er 1. Også inversen gjentar seg etter $N$ plasser.
+
+### Samme energi i to beskrivelser
+
+Skriv $\overline z$ for det komplekskonjugerte tallet. Vi bytter fortegn på imaginærdelen. Da er $z\overline z=|z|^2$. For to lister med samme lengde gir **Parsevals identitet**
+
+$$
+\sum_{n=0}^{N-1} f[n]\overline{g[n]}
+=\frac1N\sum_{k=0}^{N-1}F[k]\overline{G[k]}.
+$$
+
+Setter vi $g=f$, får vi energiformelen som også kalles **Rayleighs identitet**. Summen av $|f[n]|^2$ er lik summen av $|F[k]|^2$ delt på $N$.
+
+```{pyodide-python}
+#| label: fourier-energi
+import numpy as np
+
+f = np.array([-1, 4, 2])
+F = np.fft.fft(f)
+tid = sum(abs(f)**2)
+frekvens = sum(abs(F)**2)/len(f)
+print("Fra prøvene:", tid)
+print("Fra frekvensene:", frekvens)
+```
+
+Vi får $1+16+4=21$. Fra frekvensene får vi $(25+19+19)/3=21$. Dette er energien i tallfølgen. For å anslå et tidsintegral må vi også gange med prøveavstanden. For å få gjennomsnittet av prøvenes kvadrater deler vi i stedet 21 på 3.
+
+### To lister på en ring
+
+Tenk deg at $g=[-3,1,2]$ gjentas. Ett steg bak plass 0 ligger den siste verdien, altså 2. I Python gir `(-1) % 3` plassen 2. Slik kan vi bruke [konvolusjon](convolution.qmd#overlapp) også for periodiske lister.
+
+For to lister med lengde $N$ er **syklisk konvolusjon**
+$$
+h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N].
+$$
+Med $f=[2,-1,4]$ og $g$ som over får vi $h[0]=2(-3)+(-1)2+4\cdot1=-4$.
+
+### To regnemåter
+
+Konvolusjonsteoremet gir $H[k]=F[k]G[k]$. Gang tall på samme plass og bruk invers DFT på produktet. Prøv begge metodene.
+
+```{pyodide-python}
+#| label: fourier-syklus
+import numpy as np
+
+f = [2, -1, 4]
+g = [-3, 1, 2]
+N = len(f)
+h = []
+for n in range(N):
+    verdi = 0
+    for m in range(N):
+        verdi = verdi + f[m]*g[(n-m) % N]
+    h.append(verdi)
+produkt = np.fft.fft(f)*np.fft.fft(g)
+svar = np.fft.ifft(produkt)
+print("Fra summen:", h)
+print("Med FFT:", np.round(svar, 6))
+```
+
+Begge gir $[-4,13,-9]$. Prøv også $f=[5,4]$ og $g=[-1,3]$. Da blir transformene $[9,1]$ og $[2,-4]$. Produktet er $[18,-4]$ og inversen $[7,11]$.
+
+Når vi bruker FFT på to like lange lister, regnes de som periodiske. Vil vi unngå at halen legges til i starten, kan vi fylle ut med nuller før vi transformerer. For to lister med lengder $M$ og $N$ trenger vi da minst $M+N-1$ plasser i hver.
+
+## 5.5 Lytt til tonene {#toner}
+
+### Ett sekund med lyd
+
+Vi lager selv 8000 prøver på ett sekund. Den høye tonen har halvparten så stor amplitude som den lave. Lytt gjerne på lavt volum. Knappene spiller de faste eksemplene, også før Python er klar.
+
+```{=html}
+<div id="fourier-listen" role="group" aria-label="Lytt til tonene" style="display:flex;flex-wrap:wrap;gap:.5rem">
+  <button type="button" class="btn btn-outline-primary" data-tone="both">Begge tonene</button>
+  <button type="button" class="btn btn-outline-primary" data-tone="low">440 Hz</button>
+  <button type="button" class="btn btn-outline-primary" data-tone="high">1200 Hz</button>
+  <button type="button" class="btn btn-outline-secondary" data-tone="half">Halv fart</button>
+  <span role="status" style="flex-basis:100%"></span>
+</div>
+<script>
+(() => {
+  const group = document.getElementById("fourier-listen");
+  const status = group.querySelector("[role=status]");
+  let audio, source;
+  group.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-tone]");
+    if (!button) return;
+    const choice = button.dataset.tone;
+    try {
+      audio ??= new AudioContext();
+      await audio.resume();
+      if (source) source.stop();
+      const clip = audio.createBuffer(1, 8000, 8000);
+      const samples = clip.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) {
+        const angle = 2 * Math.PI * i / 8000;
+        const low = choice === "high" ? 0 : Math.sin(440 * angle);
+        const high = choice === "low" ? 0 : 0.5 * Math.sin(1200 * angle);
+        samples[i] = 0.12 * (low + high);
+      }
+      const next = audio.createBufferSource();
+      source = next;
+      next.buffer = clip;
+      next.playbackRate.value = choice === "half" ? 0.5 : 1;
+      next.connect(audio.destination);
+      next.onended = () => {
+        next.disconnect();
+        if (source === next) { source = null; status.textContent = ""; }
+      };
+      status.textContent = "Spiller " + button.textContent.toLowerCase();
+      next.start();
+    } catch {
+      status.textContent = "Kunne ikke spille av lyden. Du kan følge de samme tonene i figuren under.";
+    }
+  });
+})();
+</script>
+```
+
+Ved halv fart bruker vi de samme prøvene over to sekunder. Tonene blir 220 og 600 Hz. Her endrer vi farten ved avspilling. Å gjøre et nytt opptak med lavere prøvingsrate er et annet forsøk.
+
+### Tegn både signalet og spekteret
+
+```{pyodide-python}
+#| label: fourier-toner
+import numpy as np
+import matplotlib.pyplot as plt
+
+rate = 8000
+t = np.arange(rate)/rate
+lyd = np.sin(2*np.pi*440*t) + 0.5*np.sin(2*np.pi*1200*t)
+F = np.fft.fft(lyd)
+hz = np.fft.fftfreq(len(lyd), d=1/rate)
+
+fig, (tid, spekter) = plt.subplots(2, 1, figsize=(6, 5))
+tid.plot(t[:80], lyd[:80])
+tid.set(xlabel="Tid (s)", ylabel="Utslag")
+spekter.plot(hz, abs(F)/len(lyd), ".")
+spekter.set(xlim=(-1600, 1600), xlabel="Frekvens (Hz)", ylabel="Amplitude")
+fig.tight_layout()
+plt.show()
+```
+
+Øverst ser vi bare de første 80 prøvene. Nederst bruker vi alle 8000. Vi har delt på $N$ for å sammenligne med koeffisientene i en kompleks fourierrekke. Hver sinus gir to topper. Ved $\pm440$ Hz er høyden $0{,}5$ og ved $\pm1200$ Hz er den $0{,}25$. Hvorfor får hver topp bare halve amplituden?
+
+Her går det et helt antall svingninger i opptaket. Prøv å bytte 440 med 440,5 Hz og zoome inn rundt 440 ved å endre `xlim`. Da passer ikke endene like godt sammen når opptaket gjentas, og utslaget fordeles over flere frekvenser.
+
+## 5.6 Filtrering {#lyd}
+
+### Sett utvalgte bidrag til null
+
+Et **lavpassfilter** slipper gjennom lave frekvenser. Et **høypassfilter** slipper gjennom høye. I dette forsøket setter vi alle bidrag på feil side av grensen til null. Grensen kalles avskjæringsfrekvensen.
+
+Vi bruker `abs(hz)` slik at vi alltid behandler de to toppene fra én tone likt. Hvis bare den ene forsvinner, kan inversen bli kompleks. Før du kjører, bestem hvilken av knappene i fane 5.5 som svarer til hver av de to kurvene.
+
+```{pyodide-python}
+#| label: fourier-filter
+import numpy as np
+import matplotlib.pyplot as plt
+
+rate = 8000
+t = np.arange(rate)/rate
+lyd = np.sin(2*np.pi*440*t) + 0.5*np.sin(2*np.pi*1200*t)
+hz = np.fft.fftfreq(len(lyd), d=1/rate)
+F = np.fft.fft(lyd)
+
+lav = F.copy()
+lav[abs(hz) > 800] = 0
+hoy = F.copy()
+hoy[abs(hz) < 600] = 0
+
+dyp = np.fft.ifft(lav).real
+lys = np.fft.ifft(hoy).real
+fig, ax = plt.subplots(figsize=(6, 3))
+ax.plot(t[:80], dyp[:80], label="Lavpass")
+ax.plot(t[:80], lys[:80], label="Høypass")
+ax.set(xlabel="Tid (s)", ylabel="Utslag")
+ax.legend()
+plt.show()
+print("Største avvik etter summering:", max(abs(lyd-dyp-lys)))
+```
+
+Lavpass med grense 800 Hz beholder 440 Hz. Høypass med grense 600 Hz beholder 1200 Hz. `copy()` gir hver beregning sin egen liste. `.real` henter realdelen etter at vi har behandlet frekvensene symmetrisk.
+
+Her får vi tilbake signalet når vi legger sammen svarene, opp til avrunding. Men hva om vi legger til en tone på 700 Hz? Begge filtrene slipper den gjennom. Summen vil da telle den to ganger.
+
+### Prøv med et eget opptak i Jupyter
+
+Har du en endimensjonal liste med lydprøver lagret som en NumPy-fil, kan du bruke `lyd = np.load("lyd.npy")` i en lokal notatbok. Sett `rate` til prøvingsraten for opptaket og lag tidsaksen med `t = np.arange(len(lyd))/rate`. Bruk `from IPython.display import Audio` og deretter `Audio(dyp, rate=rate)` for å høre resultatet etter filtrering. Kjør én avspilling om gangen. Selve frekvensberegningen er den samme som her.
+
+## 5.7 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Tid mellom prøver
+
+Fullfør `avstand(rate)`. Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver.
+
+```{py-exercise}
+#| label: fourier-fft-avstand
+#| caption: Tid mellom prøver
+#| task: "Fullfør avstand(rate). Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver."
+#| show-test-hints: true
+def avstand(rate):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(avstand(10)), "Hvor mange like lange intervaller skal få plass i ett sekund?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.000125)) < 1e-8)(avstand(8000)), "Sjekk verdien av avstand(8000)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(avstand(1)), "Sjekk verdien av avstand(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
+
+## RIGHT ##
+def avstand(rate):
+    return 1/rate
+
+## WRONG ##
+def avstand(rate):
+    return rate
+```
+
+#### 2. Første tall i transformen
+
+Fullfør `forste(prover)`. `prover` er en liste med reelle målinger. Returner DFT-verdien $F[0]$. Du kan bruke `sum`.
+
+```{py-exercise}
+#| label: fourier-fft-forste
+#| caption: Første tall i transformen
+#| task: "Fullfør forste(prover). prover er en liste med reelle målinger. Returner DFT-verdien $F[0]$. Du kan bruke sum."
+#| show-test-hints: true
+def forste(prover):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(forste([-1, 4, 2])), "Hva er vekten til hver måling når k er null?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(forste([2, -2])), "Sjekk verdien av forste([2, -2])."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(forste([3])), "Sjekk verdien av forste([3])."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(forste([1, 2, 3, 4])), "Sjekk verdien av forste([1, 2, 3, 4])."
+
+## RIGHT ##
+def forste(prover):
+    return sum(prover)
+
+## WRONG ##
+def forste(prover):
+    return prover[0]
+```
+
+#### 3. Tilbake rundt ringen
+
+Fullfør `plass(n, m, N)`. Returner plassen til `g` i ledd nummer `m` når du beregner syklisk konvolusjon ved plass `n`. Listen har lengde `N`. Bruk `%` så svaret alltid ligger fra 0 til `N` minus 1.
+
+```{py-exercise}
+#| label: fourier-fft-plass
+#| caption: Tilbake rundt ringen
+#| task: "Fullfør plass(n, m, N). Returner plassen til g i ledd nummer m når du beregner syklisk konvolusjon ved plass n. Listen har lengde N. Bruk % så svaret alltid ligger fra 0 til N minus 1."
+#| show-test-hints: true
+def plass(n, m, N):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(plass(0, 1, 3)), "Hva er plassen rett før den første i en liste med tre tall?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(plass(1, 2, 4)), "Sjekk verdien av plass(1, 2, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(plass(3, 1, 4)), "Sjekk verdien av plass(3, 1, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(plass(0, 0, 2)), "Sjekk verdien av plass(0, 0, 2)."
+
+## RIGHT ##
+def plass(n, m, N):
+    return (n-m) % N
+
+## WRONG ##
+def plass(n, m, N):
+    return n-m
+```
+
+#### 4. Energi fra spekteret
+
+Rett `energi(kvadrater)`. Listen inneholder tallene $|F[k]|^2$ for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk `len(kvadrater)` for antallet.
+
+```{py-exercise}
+#| label: fourier-fft-energi
+#| caption: Energi fra spekteret
+#| task: "Rett energi(kvadrater). Listen inneholder tallene $|F[k]|^2$ for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk len(kvadrater) for antallet."
+#| show-test-hints: true
+def energi(kvadrater):
+    return sum(kvadrater)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (21.0)) < 1e-8)(energi([25, 19, 19])), "Sjekk normaliseringen i energiformelen for tre prøver."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(energi([4, 4])), "Sjekk verdien av energi([4, 4])."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(energi([2])), "Sjekk verdien av energi([2])."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(energi([1, 0, 0, 0])), "Sjekk verdien av energi([1, 0, 0, 0])."
+
+## RIGHT ##
+def energi(kvadrater):
+    return sum(kvadrater)/len(kvadrater)
+
+## WRONG ##
+def energi(kvadrater):
+    return sum(kvadrater)
+```
+
+#### 5. Lavpass med to sider
+
+Rett `lavpass(hz, verdi)`. Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet `verdi` uendret.
+
+```{py-exercise}
+#| label: fourier-fft-lavpass
+#| caption: Lavpass med to sider
+#| task: "Rett lavpass(hz, verdi). Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet verdi uendret."
+#| show-test-hints: true
+def lavpass(hz, verdi):
+    return 0 if hz > 800 else verdi
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(-1200, 2)), "Hva bør skje med toppen ved minus 1200 Hz?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(1200, -3)), "Sjekk verdien av lavpass(1200, -3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(lavpass(800, 2)), "Sjekk verdien av lavpass(800, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(lavpass(-800, 4)), "Sjekk verdien av lavpass(-800, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(lavpass(440, -1)), "Sjekk verdien av lavpass(440, -1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(lavpass(0, 3)), "Sjekk verdien av lavpass(0, 3)."
+
+## RIGHT ##
+def lavpass(hz, verdi):
+    return 0 if abs(hz) > 800 else verdi
+
+## WRONG ##
+def lavpass(hz, verdi):
+    return 0 if hz > 800 else verdi
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Effekt i en motstand](series.qmd#effekt) · [Konvolusjon](convolution.qmd#overlapp)
+:::

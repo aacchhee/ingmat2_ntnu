@@ -15,3 +15,5 @@ Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den først
 ## Arbeid med Python
 
 Du kan begynne i hvilken som helst fane. Eksemplene på samme side deler variabler. Kjør dem fra toppen av fanen etter et fanebytte eller en omstart. Hver oppgave i **Basic python** kjøres for seg. For å fortsette i Jupyter med egne endringer kan du velge **Last ned som Jupyter-notatbok (.ipynb)** nederst på siden.
+
+{{< include _includes/contributors.md >}}
