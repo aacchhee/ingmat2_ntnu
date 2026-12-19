@@ -1,10 +1,12 @@
 ---
-title: "Del 2 – Derivasjon i flere dimensjoner"
+title: "2 – Derivasjon i flere variabler"
+py-exercise:
+  forbidden-imports: [sympy]
 ---
 
 ::: {.panel-tabset}
 
-## 2.1 Derivasjon i flere dimensjoner
+## 2.1 Stigning langs en retning {#derivasjon-i-flere-dimensjoner}
 {{< include ../_includes/module2/m2_1.md >}}
 
 ## 2.2 Partiellderiverte
@@ -19,4 +21,11 @@ title: "Del 2 – Derivasjon i flere dimensjoner"
 ## 2.5 Andrederiverte
 {{< include ../_includes/module2/m2_5.md >}}
 
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/felles-2.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Visualisering](page2.qmd#visualisering) · [Kritiske punkter](page4.qmd#kritiske-punkt) · [Numerisk partiellderivasjon](page7.qmd#pde-2-4)
 :::

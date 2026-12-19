@@ -1,19 +1,28 @@
 ---
-title: "Del 3 – Kritiske punkt og optimering"
+title: "3 – Kritiske punkter og optimering"
+py-exercise:
+  forbidden-imports: [sympy]
 ---
 
 ::: {.panel-tabset}
 
-## 3.1 Kritiske punkt
+## 3.1 Kritiske punkter {#kritiske-punkt}
 {{< include ../_includes/module3/m3_1.md >}}
 
-## 3.2 Kritiske punkt (fortsettelse)
+## 3.2 Andrederivertstesten {#kritiske-punkt-fortsettelse}
 {{< include ../_includes/module3/m3_2.md >}}
 
-## 3.3 Optimering
+## 3.3 Optimering {#optimering}
 {{< include ../_includes/module3/m3_3.md >}}
 
-## 3.4 Med tre variabler
+## 3.4 Tre variabler {#med-tre-variabler}
 {{< include ../_includes/module3/m3_4.md >}}
 
+## 3.5 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/felles-3.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Andrederiverte](page3.qmd#andrederiverte) · [Taylor i flere variabler](page5.qmd#taylors-teorem-flere-variabler)
 :::

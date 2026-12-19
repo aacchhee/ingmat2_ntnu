@@ -1,5 +1,18 @@
 ---
-title: "06 - Bevaringslover"
+title: "4 – Bevaringslover og bølger"
 ---
 
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
 {{< include ../_includes/module_pde/m9_1.md >}}
+
+## 4.6 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/pde-4.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Lax–Friedrichs for transport](page8.qmd#pde-3-3) · [Varmeligningen](page11.qmd#pde-9-1)
+:::

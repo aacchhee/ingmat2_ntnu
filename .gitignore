@@ -1,5 +1,4 @@
 # Quarto
-.quarto/
 _site/
 
 # R
@@ -16,5 +15,11 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Installed from quarto-extensions.yml
+/_extensions/
+/.private-extensions/
+
+**/*.quarto_ipynb
 
 /.quarto/

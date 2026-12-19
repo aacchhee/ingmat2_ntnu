@@ -1,15 +1,36 @@
 project:
   type: website
+  render:
+    - index.qmd
+    - pages/*.qmd
+
+lang: nb
+engine: markdown
+
+py-exercise:
+  feedback: true
+
+ai-feedback:
+  policy-files: feedback/basic-python.yml
+  policy:
+    py-exercise: basic-python
 
 filters:
-  - pyodide
+  - path: scripts/tab-examples.lua
+    at: pre-ast
+  - path: _extensions/ctm-assessment/tab-ids.lua
+    at: pre-ast
+  - ctm-assessment
 
 website:
-  title: "Matematikk"
+  title: "Matematikk 2"
+  page-navigation: true
   sidebar:
     style: "docked"
     contents:
-      - text: "IDE"
+      - text: "Oversikt"
+        file: index.qmd
+      - text: "Python i nettleseren"
         file: pages/page1.qmd
 
       - section: "Fellesmodul"
@@ -19,7 +40,7 @@ website:
           - pages/page4.qmd
           - pages/page5.qmd
 
-      - section: "PDE"
+      - section: "Partielle differensialligninger"
         contents:
           - pages/page6.qmd
           - pages/page7.qmd
@@ -33,4 +54,11 @@ website:
 format:
   html:
     theme: cosmo
+    html-math-method:
+      method: mathjax
+      url: https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js
     css: styles.css
+    include-after-body:
+      - _includes/navigation.html
+      - _includes/toolbar.html
+      - _includes/notebook.html

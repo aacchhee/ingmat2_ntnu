@@ -1,50 +1,33 @@
-# Matplotlib + Pyodide Style Guide
+# Figurer i kodevinduene
 
-This project runs Matplotlib inside **Pyodide** (browser-based Python).
-Because all cells share the same interpreter, strict rules apply.
+Vinduene på én side deler Python-miljø. Gi hver celle en unik, stabil
+`#| label:` slik at lagret kode havner i riktig vindu etter redigering.
+Forklar hvilke vinduer som må kjøres først når et eksempel gjenbruker data.
 
-## Global setup (handled automatically)
-The Matplotlib backend is set once in JavaScript:
-```
-matplotlib.use("module://matplotlib_pyodide.html5_canvas_backend")
-```
-
-## Required pattern for every plot
+## Statiske og interaktive figurer
 
 ```python
+import numpy as np
 import matplotlib.pyplot as plt
-plt.close("all")
 
-fig, ax = plt.subplots(...)
-ax.plot(...)
-
+x = np.linspace(0, 2*np.pi, 200)
+fig, ax = plt.subplots()
+ax.plot(x, np.sin(x))
 plt.show()
 ```
 
-## Rules (DO NOT BREAK)
+CTM viser først et bilde. Når de interaktive knappene vises, kan du
+zoome og flytte visningen. Python kjører i samme arbeider som resten av
+siden. La CTM velge Matplotlib-motor og håndtere lukking av figurer.
 
-1. ❌ Never call `plt.figure()` if you also use `plt.subplots()`
-2. ❌ Never rely on implicit pyplot state
-3. ❌ Never omit `plt.close("all")`
-4. ❌ Never use `plt.show()` more than once per cell
-5. ✅ Exactly ONE figure per cell
+Bruk `fig, (a, b) = plt.subplots(1, 2)` til sammenligninger. For
+3D-plott kan du sende `subplot_kw={"projection": "3d"}` til
+`plt.subplots`. Tegn på riktig akse og kall `plt.show()` når alt er klart.
 
-## Symptoms of violation
+## Animasjoner
 
-| Symptom | Cause |
-|------|------|
-| Two canvases | `plt.figure()` + `plt.subplots()` |
-| Old plot appears | Missing `plt.close("all")` |
-| `Figure(600x400)` text | Wrong backend or missing `plt.show()` |
-
-## Copy-paste template
-
-```python
-import matplotlib.pyplot as plt
-plt.close("all")
-
-fig, ax = plt.subplots(figsize=(6,4))
-ax.plot(x, y)
-
-plt.show()
-```
+Behold en referanse til `animation.FuncAnimation` i en variabel som
+`ani`. Nettleseren lager en spiller når du kaller `plt.show()`.
+I Jupyter med innebygd bildevisning må selve animasjonen vises.
+Se eksempelet i `_includes/module_pde/m6_1.md`. Prøv både avspilling
+og nedlasting til Jupyter etter endringer.

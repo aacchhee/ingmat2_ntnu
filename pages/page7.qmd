@@ -1,5 +1,16 @@
 ---
-title: "02 - Numeriske metoder"
+title: "2 – Rutenett og numerisk derivasjon"
 ---
 
+::: {.panel-tabset}
+
 {{< include ../_includes/module_pde/m7_1.md >}}
+
+## 2.5 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/pde-2.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Visualisering](page2.qmd#visualisering) · [Partiellderiverte](page3.qmd#partiellderiverte) · [Taylors teorem](page5.qmd#taylors-teorem)
+:::

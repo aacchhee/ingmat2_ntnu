@@ -1,5 +1,7 @@
 ---
-title: "Del 1 – Funksjoner av flere variabler"
+title: "1 – Funksjoner av flere variabler"
+py-exercise:
+  forbidden-imports: [sympy]
 ---
 
 ::: {.panel-tabset}
@@ -10,7 +12,14 @@ title: "Del 1 – Funksjoner av flere variabler"
 ## 1.2 Visualisering
 {{< include ../_includes/module1/m1_2.md >}}
 
-## 1.3 Eksempler
+## 1.3 Anvendelser i ingeniørfag {#eksempler}
 {{< include ../_includes/module1/m1_3.md >}}
 
+## 1.4 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/felles-1.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](page3.qmd#partiellderiverte) · [Rutenett i NumPy](page7.qmd#pde-2-2)
 :::

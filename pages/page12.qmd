@@ -1,5 +1,18 @@
 ---
-title: "10 - Poissonligning, 2D"
+title: "7 – Poissonligningen i to dimensjoner"
 ---
 
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
 {{< include ../_includes/module_pde/m12_1.md >}}
+
+## 7.5 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/pde-7.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Poisson i 1D](page10.qmd#pde-8-2) · [Varmeligningen i 2D](page13.qmd#pde-11-1)
+:::
