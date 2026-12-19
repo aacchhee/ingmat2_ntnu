@@ -1,20 +1,28 @@
 # Matematikk for ingeniørfag 2
 
-Velg et av de tolv emnene i [emneoversikten](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/).
-[Forsiden](https://aacchhee.github.io/ingmat2_ntnu/) viser fellesmodulen
-og PDE for Ålesund og Trondheim.
+På [forsiden](https://aacchhee.github.io/ingmat2_ntnu/) velger du studiested
+og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
+[IMAG2012](https://aacchhee.github.io/ingmat2_ntnu/imag2012/).
 
 ## Rediger på GitHub
 
 Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
 
-1. [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
-2. Åpne Markdown-filen på GitHub, velg blyanten og gjør endringen.
-   Velg **Commit changes** og foreslå endringen på en ny gren.
-3. Opprett en pull request mot `main`. Under **Checks** ser du resultatet
-   av **Build and publish**. GitHub Actions bygger alle emnene og kontrollerer
-   lenker, regneeksempler og oppgaver. GitHub Pages oppdateres når endringen
-   er med i `main` og byggingen der har gått bra.
+1. Velg grenen [`dev`](https://github.com/aacchhee/ingmat2_ntnu/tree/dev).
+   [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
+2. Åpne Markdown-filen, velg blyanten og gjør endringen. Har du skrivetilgang,
+   lagrer du direkte i `dev` med **Commit changes**. Ellers kan du foreslå
+   endringen i en pull request til `dev`.
+3. Vent til **Build and publish** er ferdig under **Actions**. Se resultatet i
+   [forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/).
+   Alle som arbeider i `dev`, deler denne versjonen. Den er offentlig og har
+   egne lagrede svar. Hvis byggingen feiler, vises siste vellykkede versjon.
+4. Når innholdet er klart, velger du **Pull requests → New pull request**
+   med **base: main** og **compare: dev**. Se over alle endringene under
+   **Files changed**. Forslaget tar med alt som ligger i `dev` siden sist.
+5. Kontroller at testene er bestått før dere slår sammen grenene.
+   Når byggingen på `main` er ferdig, er endringene publisert på forsiden.
+   Behold `dev` til neste runde.
 
 Se [Bygg emnesidene lokalt](#bygg-emnesidene-lokalt) for oppsett og
 kontroller på egen maskin.
@@ -278,10 +286,15 @@ søkefil, innholdsfortegnelse, oversikt og nøkkel for lagrede svar.
 GitHub Actions lagrer hele `site/` som artefakten `courses`. En lokal
 webserver kan bruke denne mappen direkte.
 
+Kjør `python scripts/build_courses.py --preview` for å bygge samme versjon
+som på `dev`. Den bruker også `site/`. Kjør uten `--preview` for å bygge
+den ordinære emneoversikten igjen.
+
 ### Felles referansebygg
 
 `quarto render` i rotmappen bygger Python-veiledningen, fellesmodulen
-og PDE for Ålesund og Trondheim.
+og PDE for Ålesund og Trondheim i `_site/`. Dette er referansebygget
+for de matematiske kontrollene. GitHub Pages bruker emnene i `site/`.
 Bruk `quarto preview` for å arbeide lokalt med disse kapitlene.
 
 Referansesidene i `pages/` henter kapitlene fra `modules/felles/` og

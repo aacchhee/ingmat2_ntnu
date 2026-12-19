@@ -2,7 +2,7 @@ name: Build and publish
 
 on:
   push:
-    branches: [main, feature/course-modules]
+    branches: [main, dev]
   pull_request:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Install Quarto extensions
         run: python scripts/setup.py
-      - name: Render website
+      - name: Render the reference chapters for numerical checks
         run: quarto render
       - name: Check navigation, notebook examples, plots and mathematical results
         env:
@@ -43,24 +43,22 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
         run: |
           python scripts/test_courses.py
-          python scripts/build_courses.py --jobs 2
-      - name: Point the shared preview address to the course catalogue
-        run: install -D -m 644 scripts/shared-preview.html _site/previews/ctm-assessment/index.html
+          if [ "$GITHUB_REF" = refs/heads/dev ]; then
+            python scripts/build_courses.py --jobs 2 --preview
+          else
+            python scripts/build_courses.py --jobs 2
+            install -D -m 644 scripts/shared-preview.html site/previews/ctm-assessment/index.html
+          fi
       - name: Save course catalogue and standalone sites
         uses: actions/upload-artifact@v7
         with:
           name: courses
           path: site/
           if-no-files-found: error
-      - name: Save rendered website
-        uses: actions/upload-artifact@v7
-        with:
-          name: site
-          path: _site
 
-  # Pull requests are built and checked, but only main is published.
+  # Both branches publish to gh-pages, so serialize the two writes.
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -71,20 +69,36 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          name: site
-          path: _site
-      - uses: actions/download-artifact@v7
-        with:
           name: courses
-          path: _site/previews/courses
-      - name: Check the main site, shared address and course catalogue
+          path: site
+      - name: Check the catalogue and course folders before publishing
         run: |
-          test -s _site/index.html
-          test -s _site/previews/ctm-assessment/index.html
-          test -s _site/previews/courses/index.html
+          test -s site/index.html
+          for course in site/ima*/; do test -s "${course}index.html"; done
+          if [ "$GITHUB_REF" = refs/heads/dev ]; then
+            grep -q 'Forhåndsvisning' site/index.html
+            test ! -e site/previews
+          else
+            test -s site/previews/ctm-assessment/index.html
+            if grep -q 'Forhåndsvisning' site/index.html; then exit 1; fi
+          fi
+      - name: Read the current development preview before replacing the main site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: published
+          sparse-checkout: previews/courses
+          persist-credentials: false
+      - name: Keep the development preview with the new main site
+        if: github.ref == 'refs/heads/main'
+        run: |
+          test -s published/previews/courses/index.html
+          mv published/previews/courses site/previews/courses
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./_site
+          publish_dir: ./site
           publish_branch: gh-pages
+          destination_dir: ${{ github.ref == 'refs/heads/dev' && 'previews/courses' || '' }}

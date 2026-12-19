@@ -22,7 +22,24 @@ class Courses(unittest.TestCase):
         for pattern in (r'http-equiv="refresh" content="0; url=([^"]+)"', r'<a href="([^"]+)"'):
             target = re.search(pattern, html)
             self.assertIsNotNone(target)
-            self.assertEqual(urljoin(shared, target[1]), "/ingmat2_ntnu/previews/courses/")
+            self.assertEqual(urljoin(shared, target[1]), "/ingmat2_ntnu/")
+
+    def test_catalogue_and_saved_work_are_separate_for_development(self):
+        codes = sorted(p.stem for p in courses.COURSES.glob("*.yml"))
+        self.assertEqual(len(codes), 12)
+        with TemporaryDirectory() as folder, patch.object(courses, "SITE", Path(folder)):
+            for preview in (True, False):
+                courses.catalogue(codes, preview)
+                path = courses.SITE / "index.html"
+                html = path.read_text()
+                self.assertEqual("Forhåndsvisning" in html, preview)
+                self.assertEqual("noindex" in html, preview)
+                self.assertEqual(courses.Links(path).urls, {f"{code}/" for code in codes})
+                with self.assertRaisesRegex(ValueError, "publication settings"):
+                    courses.check_publication(path, not preview)
+        for code in codes:
+            self.assertEqual(courses.storage_key(code, False), f"ingmat2-{code}")
+            self.assertNotEqual(courses.storage_key(code, True), courses.storage_key(code, False))
 
     def test_storage_labels_are_scoped_to_a_course_page(self):
         cell = {"id": "shared", "component": "pyodide-interaktiv", "save": True}
