@@ -237,12 +237,7 @@ Skyveknappene kan styres med piltastene. Romfigurene kan dreies ved å dra
 i dem eller bruke knappene. Avlesningen i tekst oppdateres samtidig.
 I Jupyter-notatboken kan du bruke de tilhørende Python-eksemplene.
 
-Ideen om å utforske samme flate fra flere vinkler er inspirert av
-[CalcPlot3D](https://sites.monroecc.edu/multivariablecalculus/) av Paul Seeburger
-og prosjektets [læringsaktiviteter](https://sites.monroecc.edu/multivariablecalculus/3d-learning-activities/).
-Se også [eksemplene om differensialligninger](https://sites.monroecc.edu/multivariablecalculus/visualizing-differential-equations/).
-Vi har laget figurene her fra grunnen av med ligningene i kapitlene.
-De eksterne ressursene har [egne bruksvilkår](https://sites.monroecc.edu/multivariablecalculus/terms-of-use/).
+Visningen av en flate og et snitt side om side er inspirert av Paul Seeburgers CalcPlot3D.
 
 Kjør `node scripts/test-figures.mjs` med Node 22.12 eller nyere for å
 kontrollere snittene, tangentene og signalene.
