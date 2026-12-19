@@ -333,7 +333,14 @@ main .lesson-bar .lesson-more {
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
-.lesson-figure label span { white-space: nowrap; }
+/* Keep the track and its focus outline fixed as the displayed value changes. */
+.lesson-figure label span {
+  min-inline-size: 4em;
+  white-space: nowrap;
+}
+.lesson-figure:is([data-explore="slope"], [data-explore="saddle"], [data-explore="circuit"]) label span {
+  min-inline-size: 7em;
+}
 .lesson-figure input {
   flex: 1;
   height: 2.5rem;
