@@ -11,7 +11,7 @@ import numpy as np
 
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"{page}.html"
     data = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(data)
     return {cell["options"]["label"]: cell["code"] for cell in cells}
@@ -77,6 +77,6 @@ def check_burgers(cells):
 
 
 if __name__ == "__main__":
-    check_transport(examples(8))
-    check_burgers(examples(9))
+    check_transport(examples("transport"))
+    check_burgers(examples("waves"))
     print("Transport profiles, boundary values, CFL and Burgers checks passed")

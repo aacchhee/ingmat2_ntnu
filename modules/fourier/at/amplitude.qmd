@@ -1,0 +1,47 @@
+---
+title: "3 – Amplitude"
+---
+
+::: {.panel-tabset}
+
+## 3.1 Innføring
+
+Hvor stor er avstanden fra bunn til topp? En sinuskurve med amplitude A svinger mellom −A og A.
+
+## 3.2 Eksempel
+
+Når amplituden er 3, går kurven fra −3 til 3.
+
+## 3.3 Tenk gjennom
+
+Hva blir avstanden mellom bunn og topp når amplituden er 4?
+
+## 3.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Amplitude
+
+Fullfør `utslag(a)`. Returner avstanden fra bunn til topp for en sinuskurve med amplitude a. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: fourier-at-amplitude
+#| caption: Amplitude
+#| task: Fullfør utslag(a). Returner avstanden fra bunn til topp for en sinuskurve med amplitude a.
+#| show-test-hints: true
+def utslag(a):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 4) < 1e-8)(utslag(2)), "Sjekk verdien av utslag(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 10) < 1e-8)(utslag(5)), "Sjekk verdien av utslag(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 8) < 1e-8)(utslag(4)), "Sjekk verdien av utslag(4)."
+
+## RIGHT ##
+def utslag(a):
+    return 2*a
+
+## WRONG ##
+def utslag(a):
+    return -1
+```
+
+:::

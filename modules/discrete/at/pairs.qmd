@@ -1,0 +1,47 @@
+---
+title: "1 – Par og oddetall"
+---
+
+::: {.panel-tabset}
+
+## 1.1 Innføring
+
+Blir det en person til overs når vi lager par? Når vi deler et heltall på 2, er resten enten 0 eller 1.
+
+## 1.2 Eksempel
+
+Med 7 personer kan vi lage 3 par. Én person blir til overs.
+
+## 1.3 Tenk gjennom
+
+Hvor mange blir til overs med 12 personer?
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Par og oddetall
+
+Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren %. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: discrete-at-pairs
+#| caption: Par og oddetall
+#| task: Fullfør til_overs(n). Returner resten når n deles på 2. Bruk operatoren %.
+#| show-test-hints: true
+def til_overs(n):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 0) < 1e-8)(til_overs(2)), "Sjekk verdien av til_overs(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 1) < 1e-8)(til_overs(5)), "Sjekk verdien av til_overs(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 0) < 1e-8)(til_overs(4)), "Sjekk verdien av til_overs(4)."
+
+## RIGHT ##
+def til_overs(n):
+    return n%2
+
+## WRONG ##
+def til_overs(n):
+    return -1
+```
+
+:::

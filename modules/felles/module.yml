@@ -1,0 +1,25 @@
+title: Fellesmodul
+chapters:
+- surfaces
+- partials
+- extrema
+- taylor
+overview:
+  surfaces:
+    question: Hvordan kan vi vise det samme landskapet i 3D og med høydekurver på et kart?
+    summary: Vi tegner kurver i planet og i rommet. Overflateplott, nivåkurver og fargekart viser
+      ulike sider av den samme funksjonen.
+  partials:
+    question: I hvilken retning stiger terrenget mest der du står i en fjellside?
+    summary: Partiellderiverte måler endring i de positive koordinatretningene. Med gradienten finner
+      vi stigningen i en vilkårlig retning. I en fordypning bruker vi kjerneregelen til å finne endringen
+      langs en kurve.
+  extrema:
+    question: Hvordan finner vi det høyeste og det laveste punktet i et lukket og begrenset område?
+    summary: Andrederivertstesten kan skille mellom toppunkt, bunnpunkt og sadelpunkt. For å finne
+      største og minste verdi av en kontinuerlig funksjon undersøker vi både det indre av området
+      og randen.
+  taylor:
+    question: Hvor nær den virkelige verdien kommer vi når vi regner ut kvadratroten av 1,1 for hånd?
+    summary: Taylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet
+      hjelper oss å anslå feilen. Vi utvider metoden til flere variabler.

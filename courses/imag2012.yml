@@ -1,0 +1,4 @@
+modules:
+- felles
+- fourier/g
+- laplace/g

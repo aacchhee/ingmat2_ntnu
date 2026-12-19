@@ -1,0 +1,47 @@
+---
+title: "2 – Eksponentiell nedgang"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Innføring
+
+Hva er igjen etter én halveringstid? Etter én halveringstid er halvparten av den opprinnelige mengden igjen.
+
+## 2.2 Eksempel
+
+Av 10 gram er det igjen 5 gram.
+
+## 2.3 Tenk gjennom
+
+Hva er igjen av 7 gram?
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Eksponentiell nedgang
+
+Fullfør `rest(m)`. Returner massen som er igjen av m gram etter én halveringstid. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: laplace-g-decay
+#| caption: Eksponentiell nedgang
+#| task: Fullfør rest(m). Returner massen som er igjen av m gram etter én halveringstid.
+#| show-test-hints: true
+def rest(m):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 1.0) < 1e-8)(rest(2)), "Sjekk verdien av rest(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 2.5) < 1e-8)(rest(5)), "Sjekk verdien av rest(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 2.0) < 1e-8)(rest(4)), "Sjekk verdien av rest(4)."
+
+## RIGHT ##
+def rest(m):
+    return m/2
+
+## WRONG ##
+def rest(m):
+    return -1
+```
+
+:::

@@ -11,7 +11,7 @@ import numpy as np
 
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"{page}.html"
     data = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(data)
     return {c["options"]["label"]: c["code"] for c in cells}
@@ -64,6 +64,6 @@ def check_2d(cells):
 
 
 if __name__ == "__main__":
-    check_1d(examples(10))
-    check_2d(examples(12))
+    check_1d(examples("poisson1d"))
+    check_2d(examples("poisson2d"))
     print("Poisson examples passed the mesh refinement and boundary checks")

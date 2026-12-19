@@ -1,4 +1,5 @@
 """Run rendered examples with fresh globals per tab and check numerical landmarks."""
+from chapters import PDE
 import contextlib
 import io
 import json
@@ -52,7 +53,7 @@ def run(path):
             assert "# reuse:" not in code and "# begin:" not in code, label
             if label.startswith("debug-pde-"):
                 number = int(label.split("-")[-1])
-                assert path.stem == f"page{number + 5}"
+                assert path.stem == PDE[number - 1]
                 check_debugging(number, code)
                 continue
             with contextlib.redirect_stdout(io.StringIO()):
@@ -69,7 +70,7 @@ def run(path):
                         exec(edited, env)
                         np.testing.assert_allclose(env["F"], env["F_rand"] + 1)
                 plt.close("all")
-    chapter = int(path.stem[4:]) - 5
+    chapter = PDE.index(path.stem) + 1 if path.stem in PDE else None
     expected = [f"debug-pde-{chapter}"] if chapter in CASES else []
     assert [label for label in seen if label.startswith("debug-pde-")] == expected
     assert len(seen) == len(cells), path
@@ -78,6 +79,6 @@ def run(path):
 
 if __name__ == "__main__":
     site = Path(__file__).resolve().parents[1] / "_site" / "pages"
-    count = sum(run(path) for path in site.glob("page*.html"))
+    count = sum(run(path) for path in site.glob("*.html"))
     assert count == 71 + len(CASES), count
     print(f"{count - len(CASES)} examples and {len(CASES)} debugging tasks passed")

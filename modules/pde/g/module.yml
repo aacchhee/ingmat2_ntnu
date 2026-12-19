@@ -1,0 +1,21 @@
+title: Partielle differensialligninger
+draft: true
+chapters:
+- field
+- mesh
+- slope
+- diffusion
+overview:
+  field:
+    question: Hvordan varierer temperaturen langs en stav?
+    summary: En temperatur kan avhenge av både sted og tid.
+  mesh:
+    question: Hvor langt er det mellom målepunktene?
+    summary: Vi deler en strekning i like lange intervaller.
+  slope:
+    question: Hvor raskt endrer temperaturen seg fra sted til sted?
+    summary: Vi deler temperaturforskjellen på avstanden mellom målepunktene.
+  diffusion:
+    question: Hva kan målinger på hver side fortelle oss?
+    summary: Ved jevn varmeledning uten varmekilder i en ensartet stav i likevekt varierer temperaturen
+      lineært.

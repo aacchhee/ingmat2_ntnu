@@ -6,10 +6,82 @@ Quarto 1.8.27. Kjør kommandoene fra rotmappen i et virtuelt Python-miljø.
 ```sh
 python -m pip install -r requirements.txt
 python scripts/setup.py
-quarto render
-python scripts/check-course.py
-quarto preview
 ```
+
+## Bygg emnesidene
+
+Etter `python scripts/setup.py` kan du bygge alle emner eller velge emnekoder.
+Kjør fra prosjektmappen. Det er bare nødvendig å installere tilleggene én gang
+for alle emnene.
+
+```sh
+python scripts/test_courses.py
+python scripts/build_courses.py --jobs 2
+python -m http.server 8000 --directory site
+```
+
+Åpne [emneoversikten](http://localhost:8000/). For å arbeide med to emner
+kan du kjøre `python scripts/build_courses.py imag2024 imat2022`.
+Oversikten viser da de to emnene. Kjør uten emnekoder for å bygge hele
+oversikten på nytt. Bruk `python scripts/build_courses.py --check` for å
+kontrollere en eksisterende full bygging.
+
+Hvert emne har sin egen mappe, for eksempel `site/imag2024/`. Quarto bygger
+bare de valgte kapitlene i et midlertidig prosjekt. Hvert emne får egen
+søkefil, innholdsfortegnelse, oversikt og nøkkel for lagrede svar.
+GitHub Actions lagrer hele `site/` som artefakten `courses`. En lokal
+webserver kan bruke denne mappen direkte.
+
+### Velg moduler
+
+Filnavnet under `courses/` er emnekoden med små bokstaver. Emnekoden avgjør
+studiestedet. Python i nettleseren følger alltid med. I `courses/imag2024.yml`
+står modulene i den rekkefølgen studentene møter dem.
+
+```yaml
+modules:
+  - felles
+  - pde/g2024
+  - discrete/g
+```
+
+| Emne | Etter fellesmodulen |
+| --- | --- |
+| 2012 | Fourierrekker og laplacetransformasjon |
+| 2022 | Partielle differensialligninger og laplacetransformasjon |
+| 2023 | Partielle differensialligninger og optimering |
+| 2024 | Partielle differensialligninger og diskret matematikk |
+
+Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. For IMAG2024 arver
+`modules/pde/g2024/module.yml` foreløpig kapitlene fra `pde/at`. For å
+endre ett kapittel bare i IMAG2024 legger du en fil med samme navn, for
+eksempel `heat2d.qmd`, i `modules/pde/g2024/` og gir kapittelet en egen
+beskrivelse under `overview` i den lokale modulfilen. Du kan også erstatte
+hele modulfilen med en selvstendig definisjon.
+
+### Endre innhold og oversikt
+
+1. Finn modulens `module.yml`. Listen `chapters` gir rekkefølgen.
+   Bruk korte filnavn som `grid.qmd` og behold dem når du endrer tittelen.
+2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
+   felleskapitlene og PDE-kapitlene ligger i `pages/`. Kapittelnummeret i
+   tittelen følger plasseringen i modulen og begynner på 1 i hver modul.
+3. Skriv et spørsmål og et sammendrag under den samme nøkkelen i `overview`.
+   Alle kursoversiktene henter teksten herfra. Byggingen stopper hvis
+   beskrivelsen mangler.
+4. `draft: true` merker prøveinnhold. Hvert prøvekapittel har tre fagfaner
+   og én oppgave i **Basic python**. Fjern merket når modulen er ferdig og
+   kapitlene har de fem ordinære oppgavene.
+5. Bruk **Se også** for valgfrie lenker mellom kapitler. En slik lenke
+   utelates hvis målkapittelet mangler. Vanlige lenker må virke i alle
+   emnene som bruker siden.
+
+### Felles referansebygg
+
+
+`quarto render` i rotmappen bygger Python, fellesmodulen og hele PDE-modulen
+for de numeriske kontrollene. Kjør `python scripts/check-course.py` etterpå.
+Bruk `quarto preview` for å arbeide lokalt med disse kapitlene.
 
 `quarto-extensions.yml` velger én versjon av CTM Assessment. Pakken
 velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
@@ -37,7 +109,7 @@ Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
 og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
 fane hentes fra overskriftene. Legg lenker til beslektede temaer i
 `.lesson-related` etter fanene, for eksempel
-`[Kroneckerprodukt](page12.qmd#pde-10-3)`.
+`[Kroneckerprodukt](poisson2d.qmd#pde-10-3)`.
 
 Du kan starte i hvilken som helst fane. Kodevinduene på en side bruker
 samme Python-miljø. Ved fanebytte eller omstart kjører du vinduene i den
@@ -89,7 +161,7 @@ CTM Assessment beregner poengsummen for de fem oppgavene og viser
 delpoeng. `_includes/navigation.html` flytter de samme fem knappene inn
 i fanen på både små og store skjermer. Ingen egen poengsum lagres.
 
-Hvert PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker
+Hvert ferdige PDE-kapittel har også en sjette oppgave om feilsøking. Den bruker
 et vanlig kodevindu med en lokal funksjon, uten automatisk vurdering.
 Merk den tilsiktede feilen tydelig i oppgaveteksten og i kodekommentaren.
 Studentene kan be om KI-tilbakemelding fra kodevinduet. Hold statiske

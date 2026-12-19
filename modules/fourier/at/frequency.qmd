@@ -1,0 +1,47 @@
+---
+title: "2 – Frekvens"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Innføring
+
+Hvor mange svingninger får vi på ett sekund? Frekvensen er antall svingninger per sekund. Enheten er hertz (Hz).
+
+## 2.2 Eksempel
+
+Ved 3 Hz får vi 15 svingninger på 5 sekunder.
+
+## 2.3 Tenk gjennom
+
+Hvor mange svingninger får vi ved 6 Hz på 5 sekunder?
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Frekvens
+
+Fullfør `svingninger(f)`. Returner antall svingninger på 5 sekunder ved frekvens f i Hz. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: fourier-at-frequency
+#| caption: Frekvens
+#| task: Fullfør svingninger(f). Returner antall svingninger på 5 sekunder ved frekvens f i Hz.
+#| show-test-hints: true
+def svingninger(f):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 10) < 1e-8)(svingninger(2)), "Sjekk verdien av svingninger(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 25) < 1e-8)(svingninger(5)), "Sjekk verdien av svingninger(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 20) < 1e-8)(svingninger(4)), "Sjekk verdien av svingninger(4)."
+
+## RIGHT ##
+def svingninger(f):
+    return 5*f
+
+## WRONG ##
+def svingninger(f):
+    return -1
+```
+
+:::

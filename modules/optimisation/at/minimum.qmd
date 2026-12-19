@@ -1,0 +1,47 @@
+---
+title: "2 – Minste verdi"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Innføring
+
+Hvilket tilbud er billigst? Vi kan sammenligne kostnadene ved to valg.
+
+## 2.2 Eksempel
+
+Av 8 og 5 kroner er 5 kroner den laveste prisen.
+
+## 2.3 Tenk gjennom
+
+Hva bør vi returnere hvis prisene er like?
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Minste verdi
+
+Fullfør `billigst(a, b)`. Returner den laveste av prisene a og b. Du kan bruke min. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: optimisation-at-minimum
+#| caption: Minste verdi
+#| task: Fullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min.
+#| show-test-hints: true
+def billigst(a, b):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 2) < 1e-8)(billigst(2, 3)), "Sjekk verdien av billigst(2, 3)."
+assert (lambda v: type(v) in (int, float) and abs(v - 1) < 1e-8)(billigst(5, 1)), "Sjekk verdien av billigst(5, 1)."
+assert (lambda v: type(v) in (int, float) and abs(v - 4) < 1e-8)(billigst(4, 4)), "Sjekk verdien av billigst(4, 4)."
+
+## RIGHT ##
+def billigst(a, b):
+    return min(a,b)
+
+## WRONG ##
+def billigst(a, b):
+    return -1
+```
+
+:::

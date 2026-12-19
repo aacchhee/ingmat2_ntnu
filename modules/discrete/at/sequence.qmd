@@ -1,0 +1,47 @@
+---
+title: "4 – Tallfølger"
+---
+
+::: {.panel-tabset}
+
+## 4.1 Innføring
+
+Hvilket tall kommer etter det forrige? En regel kan beskrive hvordan vi går fra ett tall til det neste.
+
+## 4.2 Eksempel
+
+I følgen 1, 4, 7, 10 øker tallet med 3 i hvert steg.
+
+## 4.3 Tenk gjennom
+
+Hva kommer etter 10?
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Tallfølger
+
+Fullfør `neste(n)`. Returner tallet etter n i en følge som øker med 3 i hvert steg. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: discrete-at-sequence
+#| caption: Tallfølger
+#| task: Fullfør neste(n). Returner tallet etter n i en følge som øker med 3 i hvert steg.
+#| show-test-hints: true
+def neste(n):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 5) < 1e-8)(neste(2)), "Sjekk verdien av neste(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 8) < 1e-8)(neste(5)), "Sjekk verdien av neste(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 7) < 1e-8)(neste(4)), "Sjekk verdien av neste(4)."
+
+## RIGHT ##
+def neste(n):
+    return n+3
+
+## WRONG ##
+def neste(n):
+    return -1
+```
+
+:::

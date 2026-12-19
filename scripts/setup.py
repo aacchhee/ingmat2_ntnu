@@ -176,6 +176,9 @@ def main() -> None:
     assessment_ref = review_refs.pop("ctm-assessment", plugins[0]["ref"])
     if review_refs or assessment_ref != "main":
         print("Explicit review dependencies:", assessment_ref, review_refs)
+    # Quarto resolves includes before invoking pre-render on the first build.
+    from overview import reference_overview
+    reference_overview()
     assessment_repo = clone_or_update_plugin({**plugins[0], "ref": assessment_ref}, private_root)
     install_umbrella(assessment_repo, project_root, review_refs)
 

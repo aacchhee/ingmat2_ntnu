@@ -1,0 +1,47 @@
+---
+title: "2 – Avstand mellom målepunkter"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Innføring
+
+Hvor langt er det mellom målepunktene? Vi deler en strekning i like lange intervaller.
+
+## 2.2 Eksempel
+
+En strekning på 8 meter delt i 4 intervaller gir 2 meter per intervall.
+
+## 2.3 Tenk gjennom
+
+Hvor mange punkter må vi merke av hvis vi tar med begge endene?
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Avstand mellom målepunkter
+
+Fullfør `steg(l)`. Returner lengden av hvert intervall når l meter deles i 4 like intervaller. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: pde-g-mesh
+#| caption: Avstand mellom målepunkter
+#| task: Fullfør steg(l). Returner lengden av hvert intervall når l meter deles i 4 like intervaller.
+#| show-test-hints: true
+def steg(l):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 0.5) < 1e-8)(steg(2)), "Sjekk verdien av steg(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 1.25) < 1e-8)(steg(5)), "Sjekk verdien av steg(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 1.0) < 1e-8)(steg(4)), "Sjekk verdien av steg(4)."
+
+## RIGHT ##
+def steg(l):
+    return l/4
+
+## WRONG ##
+def steg(l):
+    return -1
+```
+
+:::

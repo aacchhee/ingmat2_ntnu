@@ -1,0 +1,54 @@
+"""Fast checks of course selection, navigation and module overrides."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import overview
+from overview import module, tables
+
+import build_courses as courses
+
+
+class Courses(unittest.TestCase):
+    def test_programmes(self):
+        choices = {"2012": ("fourier", "laplace"), "2022": ("pde", "laplace"),
+                   "2023": ("pde", "optimisation"), "2024": ("pde", "discrete")}
+        for campus in "atg":
+            for year, pair in choices.items():
+                code = "ima" + campus + year
+                with self.subTest(course=code):
+                    mods, pages = courses.plan(code)
+                    self.assertEqual([m["key"] for m in mods], ["felles", *pair])
+                    for m in mods[1:]:
+                        variant = "at" if campus != "g" else "g"
+                        if code == "imag2024" and m["key"] == "pde":
+                            variant = "g2024"
+                        self.assertEqual(m["name"], f'{m["key"]}/{variant}')
+                    self.assertEqual(pages["python"], courses.ROOT / "pages/python.qmd")
+                    self.assertEqual(len(pages), 17 if "heat2d" in pages else 13)
+                    for slug in ("surfaces", "partials", "extrema", "taylor"):
+                        self.assertEqual(pages[slug], courses.ROOT / f"pages/{slug}.qmd")
+                    self.assertEqual(tables(mods).count("| Nr."), 3)
+
+    def test_overview_uses_local_description(self):
+        m = module("pde/g2024")
+        m["overview"]["grid"]["question"] = "Et nytt spørsmål?"
+        self.assertIn("Et nytt spørsmål?", tables([m]))
+        self.assertNotIn("Et nytt spørsmål?", tables([module("pde/at")]))
+
+    def test_missing_description_and_circular_module(self):
+        with TemporaryDirectory() as folder, patch.object(overview, "MODULES", Path(folder)):
+            d = Path(folder) / "sample"
+            d.mkdir()
+            p = d / "module.yml"
+            p.write_text("title: Test\nchapters: [intro]\noverview: {intro: {question: Test}}")
+            with self.assertRaisesRegex(ValueError, "missing summary"):
+                module("sample")
+            p.write_text("extends: sample")
+            with self.assertRaisesRegex(ValueError, "circular"):
+                module("sample")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -11,7 +11,7 @@ import numpy as np
 
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"{page}.html"
     payload = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(payload)
     return {cell["options"]["label"]: cell["code"] for cell in cells}
@@ -86,6 +86,6 @@ def check_plate(cells):
 
 
 if __name__ == "__main__":
-    check_rod(examples(11))
-    check_plate(examples(13))
+    check_rod(examples("heat1d"))
+    check_plate(examples("heat2d"))
     print("Heat equation, boundary data, stability and animation checks passed")

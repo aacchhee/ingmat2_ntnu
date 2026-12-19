@@ -1,0 +1,47 @@
+---
+title: "1 – Periode"
+---
+
+::: {.panel-tabset}
+
+## 1.1 Innføring
+
+Når gjentar signalet seg? En periode er tiden det tar før en hel svingning gjentar seg.
+
+## 1.2 Eksempel
+
+Tar én svingning 3 sekunder, tar to svingninger 6 sekunder.
+
+## 1.3 Tenk gjennom
+
+Hvor lang tid tar to svingninger på 4 sekunder hver?
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+
+#### 1. Periode
+
+Fullfør `to_perioder(t)`. Returner tiden for to perioder når én periode varer t sekunder. Bytt ut `pass` med en linje som begynner med `return`.
+
+```{py-exercise}
+#| label: fourier-at-period
+#| caption: Periode
+#| task: Fullfør to_perioder(t). Returner tiden for to perioder når én periode varer t sekunder.
+#| show-test-hints: true
+def to_perioder(t):
+    pass
+
+## TESTS ##
+assert (lambda v: type(v) in (int, float) and abs(v - 4) < 1e-8)(to_perioder(2)), "Sjekk verdien av to_perioder(2)."
+assert (lambda v: type(v) in (int, float) and abs(v - 10) < 1e-8)(to_perioder(5)), "Sjekk verdien av to_perioder(5)."
+assert (lambda v: type(v) in (int, float) and abs(v - 8) < 1e-8)(to_perioder(4)), "Sjekk verdien av to_perioder(4)."
+
+## RIGHT ##
+def to_perioder(t):
+    return 2*t
+
+## WRONG ##
+def to_perioder(t):
+    return -1
+```
+
+:::

@@ -23,3 +23,7 @@ __pycache__/
 **/*.quarto_ipynb
 
 /.quarto/
+
+# Generated course sites and reference overview
+/site/
+/_includes/overview.md

@@ -1,0 +1,18 @@
+---
+title: "6 – Varmeledning i en stav"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+{{< include ../_includes/module_pde/m11_1.md >}}
+
+## 6.5 Basic python {#basicpython quiz=basic-python}
+{{< include ../_includes/skills/pde-6.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Dirichletbetingelser](poisson1d.qmd#pde-8-4) · [Eulers metode i to dimensjoner](heat2d.qmd#pde-11-2)
+:::

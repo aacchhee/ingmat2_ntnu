@@ -1,5 +1,6 @@
 project:
   type: website
+  pre-render: python scripts/overview.py
   render:
     - index.qmd
     - pages/*.qmd
@@ -31,25 +32,25 @@ website:
       - text: "Oversikt"
         file: index.qmd
       - text: "Python i nettleseren"
-        file: pages/page1.qmd
+        file: pages/python.qmd
 
       - section: "Fellesmodul"
         contents:
-          - pages/page2.qmd
-          - pages/page3.qmd
-          - pages/page4.qmd
-          - pages/page5.qmd
+          - pages/surfaces.qmd
+          - pages/partials.qmd
+          - pages/extrema.qmd
+          - pages/taylor.qmd
 
       - section: "Partielle differensialligninger"
         contents:
-          - pages/page6.qmd
-          - pages/page7.qmd
-          - pages/page8.qmd
-          - pages/page9.qmd
-          - pages/page10.qmd
-          - pages/page11.qmd
-          - pages/page12.qmd
-          - pages/page13.qmd
+          - pages/pde.qmd
+          - pages/grid.qmd
+          - pages/transport.qmd
+          - pages/waves.qmd
+          - pages/poisson1d.qmd
+          - pages/heat1d.qmd
+          - pages/poisson2d.qmd
+          - pages/heat2d.qmd
 
 format:
   html:

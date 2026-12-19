@@ -1,6 +1,7 @@
 """Check source cells against the rendered CTM pages after quarto render."""
 from html.parser import HTMLParser
 from pathlib import Path
+from chapters import PDE, COMMON
 import ast
 import json
 import re
@@ -46,21 +47,21 @@ pages = sorted((root / "pages").glob("*.qmd"))
 documents = {}
 for page in pages:
     source = re.sub(r"\{\{< include (\S+) >\}\}", expand, page.read_text(encoding="utf8"))
+    output = page.with_suffix(".html").name
     cells = re.findall(r"^```\{pyodide-python\}\n(.*?)^```", source, re.M | re.S)
-    html = (site / "pages" / page.with_suffix(".html").name).read_text(encoding="utf8")
+    html = (site / "pages" / output).read_text(encoding="utf8")
     assert not re.search(r"\bDel\s+\d", html), page
     parser = Page()
     parser.feed(html)
-    documents[(site / "pages" / page.with_suffix(".html").name).resolve()] = parser
+    documents[(site / "pages" / output).resolve()] = parser
     assert parser.tabsets == 1 and parser.tabs == parser.targets >= 2, page
     assert "lesson-related" in html and "lesson-steps" in html, page
     assert parser.cells == len(cells) > 0, (page, parser.cells, len(cells))
     assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
-    if page.stem != "page1":
-        part = int(page.stem[4:])
+    if page.stem != "python":
+        part = (PDE if page.stem in PDE else COMMON).index(page.stem) + 1
         assert "debug-hint" not in html, page
         assert "Forklaring og kontroll" not in html, page
-        part -= 1 if part <= 5 else 5
         assert f'title: "{part} – ' in source, page
         numbers = re.findall(r"^## (\d+\.\d+) ", source, re.M)
         assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
@@ -84,7 +85,7 @@ for page in pages:
             if options.get("feedback-policy"):
                 assert options["feedback-policy"] == "basic-python" and cell == notebooks[-1], page
                 assert options["task"] and "Feilsøking" in options["feedbackContext"]["text"], page
-        assert bool(notebooks[-1]["options"].get("feedback-policy")) == (int(page.stem[4:]) >= 6), page
+        assert bool(notebooks[-1]["options"].get("feedback-policy")) == (page.stem in PDE), page
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', html)[1])
         assert [q["id"] for q in manifest["quizzes"]] == ["basic-python"], page
         graded = [entry["id"] for entry in manifest["exercises"]
