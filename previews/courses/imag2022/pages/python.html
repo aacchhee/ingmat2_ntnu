@@ -198,7 +198,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nfig, ax = plt.subplots()\nax.plot(x, y)\nax.set_title(\"y = sin(x)\")\n\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"28156043c417af73","ctm-store-id":"ide","ctm-store-save":true,"ctm-store-source":"d0e91200aff17940","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel – grafen til sinusfunksjonen"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ide","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"ide","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nplt.plot(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3ffb0cf97a4319a0","ctm-store-id":"ide","ctm-store-save":true,"ctm-store-source":"6e523beb81a1dfae","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel – grafen til sinusfunksjonen"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ide","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"ide","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -233,6 +233,34 @@ globalThis.qpyodideLocalStorageOptions = {
 
 </script>
 
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -495,13 +523,24 @@ Linjen med def gir funksjonen et navn og forteller hvilke verdier den får. Bytt
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (b, a)</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Når du kaller <code>sorter_par([5, 2])</code>, er <code>tall[0]</code> lik 5 og <code>tall[1]</code> lik 2. Betingelsen <code>a &lt;= b</code> er usann, så Python går til <code>else</code> og returnerer <code>(2, 5)</code>. Innrykket viser hvilke linjer som hører sammen.</p>
 </section>
+<section id="gjenta-en-beregning" class="level3">
+<h3 class="anchored" data-anchor-id="gjenta-en-beregning">Gjenta en beregning</h3>
+<p>En <code>for</code>-løkke lar deg gjøre det samme for flere tall. Prøv å forutsi hva som skrives ut, og prøv så koden i en ny kodeblokk i fanen <strong>Kjør Python-kode</strong>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-ai-feedback-context="Gjenta en beregning
+En for-løkke lar deg gjøre det samme for flere tall. Prøv å forutsi hva som skrives ut, og prøv så koden i en ny kodeblokk i fanen Kjør Python-kode."><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sum_tall <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> tall <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">4</span>):</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    sum_tall <span class="op">=</span> sum_tall <span class="op">+</span> tall</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(sum_tall)</span></code></pre></div><button title="Kopier til utklipstavle" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>range(1, 4)</code> gir oss 1, 2 og 3. Vi stopper før 4. Først får vi <span class="math inline">\(0+1=1\)</span>, så <span class="math inline">\(1+2=3\)</span> og til slutt <span class="math inline">\(3+3=6\)</span>. Flytt <code>print(sum_tall)</code> helt ut til venstre. Hva ser du nå?</p>
+</section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="lagre-og-eksportere" class="ctm-tab-target">
 
 </div>
 <p>Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.</p>
-<p>Velg <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden for å ta med forklaringene og koden slik den står akkurat nå. Åpne fila i Jupyter med NumPy og Matplotlib installert. Kjør cellene fra toppen for å lage variabler, figurer og animasjoner på nytt.</p>
+<p>På sider med kjørbare kodeeksempler kan du velge <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden. På sider med bare oppgaver finner du nedlastingen under <strong>Eksporter svarene mine</strong> i innstillingene. Da får du med forklaringer og koden slik den står nå. Kjør cellene fra toppen i Jupyter for å lage variabler og figurer på nytt. Alle cellene i notatboka deler navn. På nettsiden sjekkes derimot hver <strong>Basic python</strong>-oppgave for seg. Gå tilbake til nettsiden for å sjekke svaret.</p>
+<p>Du trenger vanligvis NumPy og Matplotlib i Jupyter. Noen eksempler i optimering og de tre siste kapitlene om laplacetransformasjon på Gjøvik bruker også SciPy. Kapittel 4 om laplacetransformasjon bruker dessuten SymPy. Se etter <code>import</code> i eksemplet du vil kjøre.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div id="tilbakemelding" class="ctm-tab-target">
@@ -527,7 +566,7 @@ Linjen med def gir funksjonen et navn og forteller hvilke verdier den får. Bytt
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"pyodide-interaktiv","id":"ide","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"d0e91200aff17940"},{"component":"pyodide-interaktiv","id":"extra:ide","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"28156043c417af73"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"pyodide-interaktiv","id":"ide","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"6e523beb81a1dfae"},{"component":"pyodide-interaktiv","id":"extra:ide","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"3ffb0cf97a4319a0"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 

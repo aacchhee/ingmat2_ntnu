@@ -97,6 +97,34 @@ ul.task-list li input[type="checkbox"] {
 <script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
 <script src="../coi-serviceworker.js"></script>
 
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles.css">
 </head>
@@ -302,19 +330,19 @@ ul.task-list li input[type="checkbox"] {
 <div id="innføring" class="ctm-tab-target">
 
 </div>
-<p>Hvordan varierer temperaturen langs en stav? En temperatur kan avhenge av både sted og tid.</p>
+<p>Hvordan varierer temperaturen langs en stav? I fellesmodulen studerte vi funksjoner av to variabler. Her lar vi <span class="math inline">\(u(x,t)\)</span> være temperaturen i grader celsius <span class="math inline">\(x\)</span> meter fra venstre ende ved tiden <span class="math inline">\(t\)</span>.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="eksempel" class="ctm-tab-target">
 
 </div>
-<p>Ved start er temperaturen 10 grader i venstre ende og øker med 2 grader per meter.</p>
+<p>Staven er 8 meter lang. Ved start er temperaturen 10 °C i venstre ende og øker med 2 grader per meter. Vi holder tiden fast på <span class="math inline">\(t=0\)</span> og får startprofilen <span class="math inline">\(u(x,0)=10+2x\)</span>. Ved høyre ende er temperaturen altså <span class="math inline">\(10+2\cdot 8=26\)</span> °C.</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="tenk-gjennom" class="ctm-tab-target">
 
 </div>
-<p>Hva er temperaturen 3 meter fra venstre ende?</p>
+<p>Hva er starttemperaturen 3 meter fra venstre ende? Hvis vi lar en føler bli stående der og følger temperaturen over tid, hvilken variabel holder vi da fast?</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
@@ -323,13 +351,13 @@ ul.task-list li input[type="checkbox"] {
 <section id="temperaturfelt" class="level4">
 <h4 class="anchored" data-anchor-id="temperaturfelt">1. Temperaturfelt</h4>
 <p>Fullfør <code>temperatur(x)</code>. Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter. Bytt ut <code>pass</code> med en linje som begynner med <code>return</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g-field" data-ctm-runtime-id="ctm-block-1" data-ctm-source="8d425231f96287c9" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g-field" data-ctm-runtime-id="ctm-block-1" data-ctm-source="785534caf2eece3a" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Temperaturfelt","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Temperaturfelt\nFullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter. Bytt ut pass med en linje som begynner med return."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-g-field","learnerLevel":"","policySelection":{"exercise":"pde-g-field","name":""},"save":true,"showTestHints":true,"source":"8d425231f96287c9","starter":"def temperatur(x):\n    pass","storeId":"pde-g-field","task":"Fullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter.","tests":"assert (lambda v: type(v) in (int, float) and abs(v - 14) \u003c 1e-8)(temperatur(2)), \"Sjekk verdien av temperatur(2).\"\nassert (lambda v: type(v) in (int, float) and abs(v - 20) \u003c 1e-8)(temperatur(5)), \"Sjekk verdien av temperatur(5).\"\nassert (lambda v: type(v) in (int, float) and abs(v - 18) \u003c 1e-8)(temperatur(4)), \"Sjekk verdien av temperatur(4).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Temperaturfelt","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Temperaturfelt\nFullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter. Bytt ut pass med en linje som begynner med return."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-g-field","learnerLevel":"","policySelection":{"exercise":"pde-g-field","name":""},"save":true,"showTestHints":true,"source":"785534caf2eece3a","starter":"def temperatur(x):\n    pass","storeId":"pde-g-field","task":"Fullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter.","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - 14) \u003c 1e-8)(temperatur(2)), \"Sjekk verdien av temperatur(2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - 20) \u003c 1e-8)(temperatur(5)), \"Sjekk verdien av temperatur(5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - 18) \u003c 1e-8)(temperatur(4)), \"Sjekk verdien av temperatur(4).\""});
 </script>
 </section>
 </div>
@@ -337,7 +365,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g-field","order":1,"quiz":"basic-python","runtimeId":"ctm-block-1","save":true,"source":"8d425231f96287c9"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g-field","order":1,"quiz":"basic-python","runtimeId":"ctm-block-1","save":true,"source":"785534caf2eece3a"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.4 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 
 </main> <!-- /main -->
