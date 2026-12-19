@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3 – Fra brøker til løsninger – IMAG2022 · Gjøvik</title>
+<title>5 – Diskret fouriertransform og lyd – IMAG2022 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,8 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/impulse.html" rel="next">
-<link href="../pages/rules.html" rel="prev">
+<link href="../pages/convolution.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -166,7 +165,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\na = 1\nt = np.linspace(0, 6, 301)\ny = t*np.exp(-a*t)\ndy = (1-a*t)*np.exp(-a*t)\nintegral = (1-(1+a*t)*np.exp(-a*t))/a**2\navvik = dy + 2*y + integral - 1\nprint(\"Startverdi:\", y[0])\nprint(\"Største absolutte avvik:\", np.max(np.abs(avvik)))\nfig, ax = plt.subplots()\nax.plot(t, y, label=\"Forslag til løsning\")\nax.plot(t, avvik, label=\"Venstre side minus høyre side\")\nax.set_xlabel(\"Tid\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5f1bc57b9a945a83","ctm-store-id":"laplace-prove","ctm-store-save":true,"ctm-store-source":"9f21a5c6a0c28f35","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv løsningen i den opprinnelige ligningen\nDen deriverte er \\((1-t)e^{-t}\\) og integralet er \\(1-(t+1)e^{-t}\\). Samler vi leddene med \\(e^{-t}\\), står det \\(1-t+2t-(t+1)=0\\) foran eksponentialfunksjonen. Da er høyre side 1 som ønsket, og \\(y(0)=0\\).\nEndre a i koden. Hvilken del av kontrollen oppdager at du har endret løsningen? Her er \\(a>0\\), og integralet av \\(t e^{-at}\\) er regnet ut fra 0 til \\(t\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-prove","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-prove","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 4, 401)\nz = -2 + 3j\nB = -0.5 - 1j\nledd = B*np.exp(z*t)\npar = 2 + ledd + np.conj(ledd)\nreell = 2 + np.exp(-2*t)*(-np.cos(3*t)+2*np.sin(3*t))\nprint(\"Største avvik:\", np.max(np.abs(par-reell)))\nfig, ax = plt.subplots()\nax.plot(t, reell, label=\"Sinus og cosinus\")\nax.plot(t[::20], par.real[::20], \"o\", label=\"Konjugert par\")\nax.set_xlabel(\"Tid\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"596d8b27deeed101","ctm-store-id":"laplace-komplekse","ctm-store-save":true,"ctm-store-source":"1482878a45095972","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To andre veier til samme kurve\nVi kan også foreslå formen på svaret direkte fra polene. Sett \\(f(t)=a+e^{-2t}(b\\cos(3t)+c\\sin(3t))\\). Da er\n\\[\nF(s)=\\frac as+\\frac{b(s+2)+3c}{D}.\n\\]\nSammenlign tellerne etter å ha ganget med \\(sD\\). Ligningene \\(a+b=1\\), \\(4a+2b+3c=12\\) og \\(13a=26\\) gir \\((a,b,c)=(2,-1,2)\\).\nEn tredje mulighet er å bruke de to komplekse polene hver for seg. La \\(z=-2+3j\\) og \\(B_1=-1/2-j\\). En strek over et tall betyr komplekskonjugering, altså å snu fortegnet på imaginærdelen. Da blir\n\\[\n\\begin{aligned}\nF(s)&=\\frac2s+\\frac{B_1}{s-z}+\\frac{\\overline{B_1}}{s-\\bar z},\\\\\nf(t)&=2+B_1 e^{zt}+\\overline{B_1}e^{\\bar zt}.\n\\end{aligned}\n\\]\nHvordan fikk vi \\(B_1\\)? Gang med \\(s-z\\) og sett \\(s=z\\) etter forkorting. Da får vi \\(B_1=(-z+4)/(z-\\bar z)\\). I \\(f(t)\\) er de to siste leddene konjugerte for reell tid \\(t\\). Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som 1j."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-komplekse","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-komplekse","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nrate = 10\nt = np.linspace(0, 1, 1001)\nprover = np.arange(rate)/rate\nfig, ax = plt.subplots(figsize=(6, 3))\nfor hz in [2, 8]:\n    kurve, = ax.plot(t, np.cos(2*np.pi*hz*t), label=f\"{hz} Hz\")\n    ax.plot(prover, np.cos(2*np.pi*hz*prover), \"o\", color=kurve.get_color())\nax.set(xlabel=\"Tid (s)\", ylabel=\"Signal\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0a64c1880c56fdf2","ctm-store-id":"fourier-prover","ctm-store-save":true,"ctm-store-source":"e27d7b99e78939ad","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Kan to toner gi de samme tallene?\nVi måler en cosinus med frekvens 2 Hz og en med frekvens 8 Hz, begge med ti prøver per sekund. Se på prikkene før du følger kurvene mellom dem."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-prover","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-prover","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nf = [-1, 4, 2]\nN = len(f)\nF = []\nfor k in range(N):\n    verdi = 0\n    for n in range(N):\n        verdi = verdi + f[n]*np.exp(-2j*np.pi*n*k/N)\n    F.append(verdi)\nprint(\"Fra summen:\", np.round(F, 4))\nprint(\"Med NumPy:\", np.round(np.fft.fft(f), 4))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f4f6955a71ff7c1e","ctm-store-id":"fourier-dft","ctm-store-save":true,"ctm-store-source":"df3397821aeb4a6a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gjør det samme i Python"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-dft","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-dft","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nF = [5, -4-1j*np.sqrt(3), -4+1j*np.sqrt(3)]\ntilbake = np.fft.ifft(F)\nprint(\"Prøvene:\", np.round(tilbake, 6))","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3a2f1eedc2fc959e","ctm-store-id":"fourier-retur","ctm-store-save":true,"ctm-store-source":"f9c77801de8ffa60","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Bytt fortegn og del på antallet\nDen inverse DFT-en er \\[\nf[n]=\\frac1N\\sum_{k=0}^{N-1} F[k]\\,e^{2\\pi jkn/N}.\n\\]\nFor første prøve fra eksemplet over får vi \\((5-4-4)/3=-1\\). Bruk ifft for å kontrollere de to andre."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-retur","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-retur","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nN = 16\nT = 0.1\nt = T*np.arange(N)\nf = np.exp(-2*t)\nF = np.fft.fft(f)\nw = 2*np.pi*np.fft.fftfreq(N, d=T)\nanslag = T*F\nfor k in range(3):\n    print(k, \"Anslag\", np.round(anslag[k], 4), \"Eksakt\", np.round(1/(2+1j*w[k]), 4))\n\nakse = np.linspace(-np.pi/T, np.pi/T, 601)\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(akse, abs(1/(2+1j*akse)), label=\"Integral\")\nax.plot(w, abs(anslag), \"o\", label=\"Fra målingene\")\nax.set(xlabel=\"Vinkelfrekvens (rad/s)\", ylabel=\"Amplitude\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"770971bafaa1092f","ctm-store-id":"fourier-anslag","ctm-store-save":true,"ctm-store-source":"18f93649e02327d6","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Seksten prøver"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-anslag","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-anslag","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nf = np.array([-1, 4, 2])\nF = np.fft.fft(f)\ntid = sum(abs(f)**2)\nfrekvens = sum(abs(F)**2)/len(f)\nprint(\"Fra prøvene:\", tid)\nprint(\"Fra frekvensene:\", frekvens)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8e22620d6cf43235","ctm-store-id":"fourier-energi","ctm-store-save":true,"ctm-store-source":"82473e5b98819f82","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme energi i to beskrivelser\nSkriv \\(\\overline z\\) for det komplekskonjugerte tallet. Vi bytter fortegn på imaginærdelen. Da er \\(z\\overline z=|z|^2\\). For to lister med samme lengde gir Parsevals identitet\n\\[\n\\sum_{n=0}^{N-1} f[n]\\overline{g[n]}\n=\\frac1N\\sum_{k=0}^{N-1}F[k]\\overline{G[k]}.\n\\]\nSetter vi \\(g=f\\), får vi energiformelen som også kalles Rayleighs identitet. Summen av \\(|f[n]|^2\\) er lik summen av \\(|F[k]|^2\\) delt på \\(N\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-energi","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-energi","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nf = [2, -1, 4]\ng = [-3, 1, 2]\nN = len(f)\nh = []\nfor n in range(N):\n    verdi = 0\n    for m in range(N):\n        verdi = verdi + f[m]*g[(n-m) % N]\n    h.append(verdi)\nprodukt = np.fft.fft(f)*np.fft.fft(g)\nsvar = np.fft.ifft(produkt)\nprint(\"Fra summen:\", h)\nprint(\"Med FFT:\", np.round(svar, 6))","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"52245b5a15e0d458","ctm-store-id":"fourier-syklus","ctm-store-save":true,"ctm-store-source":"35b09f939509539d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To regnemåter\nKonvolusjonsteoremet gir \\(H[k]=F[k]G[k]\\). Gang tall på samme plass og bruk invers DFT på produktet. Prøv begge metodene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-syklus","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-syklus","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nrate = 8000\nt = np.arange(rate)/rate\nlyd = np.sin(2*np.pi*440*t) + 0.5*np.sin(2*np.pi*1200*t)\nF = np.fft.fft(lyd)\nhz = np.fft.fftfreq(len(lyd), d=1/rate)\n\nfig, (tid, spekter) = plt.subplots(2, 1, figsize=(6, 5))\ntid.plot(t[:80], lyd[:80])\ntid.set(xlabel=\"Tid (s)\", ylabel=\"Utslag\")\nspekter.plot(hz, abs(F)/len(lyd), \".\")\nspekter.set(xlim=(-1600, 1600), xlabel=\"Frekvens (Hz)\", ylabel=\"Amplitude\")\nfig.tight_layout()\nplt.show()","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"af123b41f946f174","ctm-store-id":"fourier-toner","ctm-store-save":true,"ctm-store-source":"1ae096c46292183a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Tegn både signalet og spekteret"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-toner","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-toner","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nrate = 8000\nt = np.arange(rate)/rate\nlyd = np.sin(2*np.pi*440*t) + 0.5*np.sin(2*np.pi*1200*t)\nhz = np.fft.fftfreq(len(lyd), d=1/rate)\nF = np.fft.fft(lyd)\n\nlav = F.copy()\nlav[abs(hz) > 800] = 0\nhoy = F.copy()\nhoy[abs(hz) < 600] = 0\n\ndyp = np.fft.ifft(lav).real\nlys = np.fft.ifft(hoy).real\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(t[:80], dyp[:80], label=\"Lavpass\")\nax.plot(t[:80], lys[:80], label=\"Høypass\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"Utslag\")\nax.legend()\nplt.show()\nprint(\"Største avvik etter summering:\", max(abs(lyd-dyp-lys)))","id":8,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9dcc3282537b2119","ctm-store-id":"fourier-filter","ctm-store-save":true,"ctm-store-source":"5ac4d4dd1ee17fe8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sett utvalgte bidrag til null\nEt lavpassfilter slipper gjennom lave frekvenser. Et høypassfilter slipper gjennom høye. I dette forsøket setter vi alle bidrag på feil side av grensen til null. Grensen kalles avskjæringsfrekvensen.\nVi bruker abs(hz) slik at vi alltid behandler de to toppene fra én tone likt. Hvis bare den ene forsvinner, kan inversen bli kompleks. Før du kjører, bestem hvilken av knappene i fane 5.5 som svarer til hver av de to kurvene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-filter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-filter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +241,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/inverse.html">3 – Fra brøker til løsninger</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/fft.html">5 – Diskret fouriertransform og lyd</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -352,7 +351,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Laplacetransformasjon</span></a>
+ <span class="menu-text">Fourieranalyse</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -360,38 +359,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/transform.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  <a href="../pages/series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/rules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  <a href="../pages/modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/inverse.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  <a href="../pages/spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/impulse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  <a href="../pages/convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/response.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pages/filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  <a href="../pages/fft.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +412,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/inverse.html">3 – Fra brøker til løsninger</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/fft.html">5 – Diskret fouriertransform og lyd</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">3 – Fra brøker til løsninger</h1>
+<h1 class="title">5 – Diskret fouriertransform og lyd</h1>
 </div>
 
 
@@ -442,301 +435,274 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Når vi har transformert en ligning, kan vi ofte løse den ved å flytte ledd og dele. Men svaret er en funksjon av <span class="math inline">\(s\)</span>. Hvordan får vi tilbake en kurve vi kan tegne mot tiden?</p>
+<p><strong>Uke 5 av 5</strong> · Et opptak er en liste med tall. Hvordan kan vi finne ut hvilke toner som er med, og velge hvilken vi vil høre? Vi begynner med tre tall vi kan regne på for hånd. Deretter gjør vi det samme med 8000 lydprøver.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">3.1 Fra ligning til brøk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">3.2 Ulike poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3.3 Gjentatte poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">3.4 Komplekse poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">3.5 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 Prøvetaking</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 DFT og invers</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Fra sum til integral</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Energi og konvolusjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Lytt til tonene</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">5.6 Filtrering</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-7" role="tab" aria-controls="tabset-1-7" aria-selected="false" href="">5.7 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="ligning" class="ctm-tab-target">
+<div id="prover" class="ctm-tab-target">
 
 </div>
-<section id="derivert-og-integral-i-samme-ligning" class="level3">
-<h3 class="anchored" data-anchor-id="derivert-og-integral-i-samme-ligning">Derivert og integral i samme ligning</h3>
-<p>Vi skal finne en funksjon <span class="math inline">\(y\)</span> med <span class="math inline">\(y(0)=0\)</span> som oppfyller</p>
+<section id="tid-mellom-prøvene" class="level3">
+<h3 class="anchored" data-anchor-id="tid-mellom-prøvene">Tid mellom prøvene</h3>
+<p>Vi tar <span class="math inline">\(N\)</span> målinger med fast avstand <span class="math inline">\(T\)</span> sekunder. En måling kalles også en <strong>prøve</strong>. Prøvingsraten <span class="math inline">\(f_s=1/T\)</span> er antall prøver per sekund. Med start ved null får vi</p>
 <p><span class="math display">\[
-y'(t)+2y(t)+\int_0^t y(\tau)\,d\tau=1.
+f[n]=f(nT),\quad 0\le n&lt;N.
 \]</span></p>
-<p>Skriv <span class="math inline">\(Y=\mathcal L\{y\}\)</span>. Den deriverte gir <span class="math inline">\(sY\)</span> fordi startverdien er null. Integralet gir <span class="math inline">\(Y/s\)</span>, og konstanten på høyre side gir <span class="math inline">\(1/s\)</span>. Nå står alle ledd med <span class="math inline">\(Y\)</span> på samme side.</p>
-<p><span class="math display">\[
-\begin{aligned}
-(s+2+1/s)Y&amp;=1/s,\\
-(s^2+2s+1)Y&amp;=1,\\
-Y(s)&amp;=\frac{1}{(s+1)^2}.
-\end{aligned}
-\]</span></p>
-<p>Les <a href="../pages/transform.html#tabell">tabellen</a> fra høyre mot venstre. Raden med <span class="math inline">\(t^n e^{-at}\)</span> passer med <span class="math inline">\(n=1\)</span> og <span class="math inline">\(a=1\)</span>. Dermed er <span class="math inline">\(y(t)=t e^{-t}\)</span>. Vi skriver <span class="math inline">\(y=\mathcal L^{-1}\{Y\}\)</span>. For kontinuerlige løsninger bestemmer transformen tidsfunksjonen entydig. I et hopp må vi i tillegg velge verdien i selve punktet.</p>
+<p>Hvis <span class="math inline">\(T=0{,}1\)</span> s, tar vi 10 prøver per sekund. Med 16 prøver er siste tidspunkt <span class="math inline">\(1{,}5\)</span> s. Neste prøve ville kommet ved <span class="math inline">\(1{,}6\)</span> s. Når vi gjentar listen, blir perioden <span class="math inline">\(NT=1{,}6\)</span> s.</p>
 </section>
-<section id="prøv-løsningen-i-den-opprinnelige-ligningen" class="level3">
-<h3 class="anchored" data-anchor-id="prøv-løsningen-i-den-opprinnelige-ligningen">Prøv løsningen i den opprinnelige ligningen</h3>
-<p>Den deriverte er <span class="math inline">\((1-t)e^{-t}\)</span> og integralet er <span class="math inline">\(1-(t+1)e^{-t}\)</span>. Samler vi leddene med <span class="math inline">\(e^{-t}\)</span>, står det <span class="math inline">\(1-t+2t-(t+1)=0\)</span> foran eksponentialfunksjonen. Da er høyre side 1 som ønsket, og <span class="math inline">\(y(0)=0\)</span>.</p>
-<p>Endre <code>a</code> i koden. Hvilken del av kontrollen oppdager at du har endret løsningen? Her er <span class="math inline">\(a&gt;0\)</span>, og integralet av <span class="math inline">\(t e^{-at}\)</span> er regnet ut fra 0 til <span class="math inline">\(t\)</span>.</p>
+<section id="kan-to-toner-gi-de-samme-tallene" class="level3">
+<h3 class="anchored" data-anchor-id="kan-to-toner-gi-de-samme-tallene">Kan to toner gi de samme tallene?</h3>
+<p>Vi måler en cosinus med frekvens 2 Hz og en med frekvens 8 Hz, begge med ti prøver per sekund. Se på prikkene før du følger kurvene mellom dem.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved <span class="math inline">\(t=n/10\)</span> er den andre vinkelen <span class="math inline">\(2\pi n\)</span> minus den første. Cosinusverdiene er like. Dette kalles <strong>aliasing</strong>. Prøv <code>rate = 20</code>. For å skille alle tonene i et signal med kjent øvre frekvens velger vi en prøvingsrate større enn det dobbelte av denne frekvensen. Halve prøvingsraten kalles nyquistfrekvensen.</p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="poler" class="ctm-tab-target">
+<div id="liste" class="ctm-tab-target">
 
 </div>
-<section id="to-startverdier" class="level3">
-<h3 class="anchored" data-anchor-id="to-startverdier">To startverdier</h3>
-<p>La <span class="math inline">\(y''+4y'+3y=9\)</span> med <span class="math inline">\(y(0)=2\)</span> og <span class="math inline">\(y'(0)=-1\)</span>. Husk begge startverdiene når du transformerer <span class="math inline">\(y''\)</span>.</p>
+<section id="hva-måler-en-plass-i-den-nye-listen" class="level3">
+<h3 class="anchored" data-anchor-id="hva-måler-en-plass-i-den-nye-listen">Hva måler en plass i den nye listen?</h3>
+<p>Den <strong>diskrete fouriertransformen</strong>, forkortet DFT, lager <span class="math inline">\(N\)</span> nye tall av de <span class="math inline">\(N\)</span> prøvene. For hver plass <span class="math inline">\(k\)</span> fra 0 til <span class="math inline">\(N-1\)</span> bruker vi <strong>alle</strong> prøvene.</p>
 <p><span class="math display">\[
-\begin{aligned}
-9/s={}&amp;(s^2Y-2s+1)\\
-&amp;+4(sY-2)+3Y.
-\end{aligned}
+F[k]=\sum_{n=0}^{N-1} f[n]\,e^{-2\pi jnk/N}.
 \]</span></p>
-<p>Samle leddene med <span class="math inline">\(Y\)</span>.</p>
-<p><span class="math display">\[
+<p>Ved <span class="math inline">\(k=0\)</span> er alle vektene 1, så <span class="math inline">\(F[0]\)</span> er summen av prøvene. For <span class="math inline">\(k=1\)</span> går vektene én runde rundt enhetssirkelen på <span class="math inline">\(N\)</span> steg. For <span class="math inline">\(k=2\)</span> går de to runder.</p>
+<p>La <span class="math inline">\(f=[-1,4,2]\)</span>. Her er <span class="math inline">\(N=3\)</span>. Med <span class="math inline">\(W=e^{-2\pi j/3}=-1/2-j\sqrt3/2\)</span> får vi <span class="math inline">\(W^2=-1/2+j\sqrt3/2\)</span> og <span class="math inline">\(W^3=1\)</span>. Regn ut én rad om gangen. <span class="math display">\[
 \begin{aligned}
-(s^2+4s+3)Y&amp;=9/s+2s+7.
+F[0]&amp;=-1+4+2=5,\\
+F[1]&amp;=-1+4W+2W^2\\
+&amp;=-4-j\sqrt3,\\
+F[2]&amp;=-1+4W^2+2W\\
+&amp;=-4+j\sqrt3.
 \end{aligned}
-\]</span></p>
-<p>Leddet <span class="math inline">\(9/s\)</span> kommer fra påvirkningen. Resten av høyre side kommer fra startverdiene. Deler vi på <span class="math inline">\(s^2+4s+3=(s+1)(s+3)\)</span> og samler til én brøk, får vi</p>
-<p><span class="math display">\[
-Y(s)=\frac{2s^2+7s+9}{s(s+1)(s+3)}.
 \]</span></p>
 </section>
-<section id="delbrøkoppspalting" class="level3">
-<h3 class="anchored" data-anchor-id="delbrøkoppspalting">Delbrøkoppspalting</h3>
-<p>Etter at felles faktorer er forkortet, kaller vi røttene i nevneren <strong>poler</strong> og røttene i telleren <strong>nullpunkter</strong>. Her er polene <span class="math inline">\(0,-1,-3\)</span>. Vi prøver ett ledd for hver pol.</p>
-<p><span class="math display">\[
-Y(s)=\frac As+\frac B{s+1}+\frac C{s+3}.
-\]</span></p>
-<p>Gang med fellesnevneren. Nå har vi en likhet mellom polynomer som gjelder for alle <span class="math inline">\(s\)</span>, også der den opprinnelige brøken ikke var definert.</p>
-<p><span class="math display">\[
-\begin{aligned}
-2s^2+7s+9={}&amp;A(s+1)(s+3)\\
-&amp;+Bs(s+3)+Cs(s+1).
-\end{aligned}
-\]</span></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Velg</th>
-<th style="text-align: left;">Ligningen som står igjen</th>
-<th style="text-align: left;">Koeffisient</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(s=0\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(3A=9\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(A=3\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(s=-1\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(-2B=4\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(B=-2\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(s=-3\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(6C=6\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(C=1\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>Dermed blir <span class="math inline">\(y(t)=3-2e^{-t}+e^{-3t}\)</span>. Kontroller <span class="math inline">\(3-2+1=2\)</span> og <span class="math inline">\(2-3=-1\)</span>. Etter lang tid er begge eksponentialleddene små, og løsningen nærmer seg 3.</p>
+<section id="gjør-det-samme-i-python" class="level3">
+<h3 class="anchored" data-anchor-id="gjør-det-samme-i-python">Gjør det samme i Python</h3>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><code>2j</code> betyr <span class="math inline">\(2\)</span> ganger den imaginære enheten. <code>np.fft.fft</code> er en rask måte å beregne akkurat den samme summen på. Prøv med <code>f = [-1, 2]</code>. Da er vektene i andre rad 1 og <span class="math inline">\(-1\)</span>, så svarene blir 1 og <span class="math inline">\(-3\)</span>.</p>
 </section>
-<section id="mønsteret" class="level3">
-<h3 class="anchored" data-anchor-id="mønsteret">Mønsteret</h3>
-<p>En brøk med tellergrad <span class="math inline">\(m\)</span> lavere enn nevnergrad <span class="math inline">\(n\)</span> kan skrives på formen</p>
-<p><span class="math display">\[
-F(s)=K\frac{\prod_{i=1}^m(s+r_i)}{\prod_{i=1}^n(s+p_i)}.
+<section id="bytt-fortegn-og-del-på-antallet" class="level3">
+<h3 class="anchored" data-anchor-id="bytt-fortegn-og-del-på-antallet">Bytt fortegn og del på antallet</h3>
+<p>Den inverse DFT-en er <span class="math display">\[
+f[n]=\frac1N\sum_{k=0}^{N-1} F[k]\,e^{2\pi jkn/N}.
 \]</span></p>
-<p>Etter forkorting er <span class="math inline">\(K\)</span> forholdet mellom koeffisientene foran de høyeste potensene i telleren og nevneren. Tallene <span class="math inline">\(r_i\)</span> og <span class="math inline">\(p_i\)</span> kan være komplekse. Her betyr <span class="math inline">\(\prod\)</span> at vi ganger sammen faktorene. Nullpunktene er <span class="math inline">\(-r_i\)</span> og polene <span class="math inline">\(-p_i\)</span>. Når polene er ulike, blir</p>
+<p>For første prøve fra eksemplet over får vi <span class="math inline">\((5-4-4)/3=-1\)</span>. Bruk <code>ifft</code> for å kontrollere de to andre.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="samle-vektene-i-en-tabell" class="level3">
+<h3 class="anchored" data-anchor-id="samle-vektene-i-en-tabell">Samle vektene i en tabell</h3>
+<p>Vi trenger de samme vektene hver gang vi har tre prøver. Skriv dem i en tabell, også kalt en matrise. For hver rad ganger vi tallene med prøvene på samme plass og legger sammen.</p>
 <p><span class="math display">\[
-\begin{aligned}
-F(s)&amp;=\sum_{i=1}^n\frac{A_i}{s+p_i},\\
-f(t)&amp;=\sum_{i=1}^n A_i e^{-p_i t}.
-\end{aligned}
+\small
+\begin{pmatrix}F[0]\\F[1]\\F[2]\end{pmatrix}
+=
+\begin{pmatrix}
+1&amp;1&amp;1\\
+1&amp;W&amp;W^2\\
+1&amp;W^2&amp;W
+\end{pmatrix}
+\begin{pmatrix}f[0]\\f[1]\\f[2]\end{pmatrix}.
 \]</span></p>
-<p>Hvis tellergraden er minst like stor som nevnergraden, starter vi med polynomdivisjon. I <a href="../pages/impulse.html#dirac">kapittel 4</a> ser vi hva et konstant ledd da betyr.</p>
+<p>For listen <span class="math inline">\([3,-1,1]\)</span> får vi <span class="math inline">\(3\)</span>, <span class="math inline">\(3+j\sqrt3\)</span> og <span class="math inline">\(3-j\sqrt3\)</span>. Prøv å få fram den andre verdien fra raden <span class="math inline">\([1,W,W^2]\)</span>.</p>
+<p>For <span class="math inline">\(N\)</span> prøver er <span class="math inline">\(W=e^{-2\pi j/N}\)</span> og vekten i rad <span class="math inline">\(k\)</span>, kolonne <span class="math inline">\(n\)</span> er <span class="math inline">\(W^{kn}\)</span> når vi teller fra null. I inversen bruker vi de komplekskonjugerte vektene og deler på <span class="math inline">\(N\)</span>. Da opphever de ulike svingningene hverandre, akkurat som i <a href="../pages/series.html#koeffisienter">integralene for fourierrekker</a>.</p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="gjentatte" class="ctm-tab-target">
+<div id="anslag" class="ctm-tab-target">
 
 </div>
-<section id="hvor-blir-det-av-de-ekstra-faktorene" class="level3">
-<h3 class="anchored" data-anchor-id="hvor-blir-det-av-de-ekstra-faktorene">Hvor blir det av de ekstra faktorene?</h3>
-<p>En pol <span class="math inline">\(-p\)</span> av orden <span class="math inline">\(n\)</span> betyr at nevneren har faktoren <span class="math inline">\((s+p)^n\)</span>. Ta med alle potensene fra 1 til <span class="math inline">\(n\)</span> i oppspaltingen. Hvert ledd har sitt eget transformpar,</p>
-<p><span class="math display">\[
-\frac{A_k}{(s+p)^k}
-\longleftrightarrow
-\frac{A_k}{(k-1)!}t^{k-1}e^{-pt}.
-\]</span></p>
-<p>Som eksempel tar vi</p>
-<p><span class="math display">\[
-F(s)=\frac{2s^2+3}{s(s+1)^3}.
-\]</span></p>
-<p>Polen <span class="math inline">\(-1\)</span> forekommer tre ganger. Derfor skriver vi</p>
+<section id="hvilken-frekvens-hører-til-hvilket-tall" class="level3">
+<h3 class="anchored" data-anchor-id="hvilken-frekvens-hører-til-hvilket-tall">Hvilken frekvens hører til hvilket tall?</h3>
+<p>La signalet være null før start og lik <span class="math inline">\(e^{-2t}\)</span> fra tiden null. Vi kjenner den kontinuerlige transformen <span class="math inline">\(F(\omega)=1/(2+j\omega)\)</span>. Ved å dele integralet i intervaller med bredde <span class="math inline">\(T\)</span> får vi et anslag. Bruker vi venstre endepunkt i hvert intervall og stopper etter <span class="math inline">\(N\)</span> prøver, får vi</p>
 <p><span class="math display">\[
 \begin{aligned}
-F(s)={}&amp;\frac As+\frac B{s+1}\\
-&amp;+\frac C{(s+1)^2}+\frac D{(s+1)^3}.
+\omega_k&amp;=\frac{2\pi k}{NT},\\
+F(\omega_k)&amp;\approx T\sum_{n=0}^{N-1} f[n]e^{-j\omega_k nT}\\
+&amp;=T\,F[k].
 \end{aligned}
 \]</span></p>
-<p>Etter multiplikasjon med fellesnevneren får vi</p>
-<p><span class="math display">\[
-\begin{aligned}
-2s^2+3={}&amp;A(s+1)^3+Bs(s+1)^2\\
-&amp;+Cs(s+1)+Ds.
-\end{aligned}
-\]</span></p>
-<p>Ved <span class="math inline">\(s=0\)</span> får vi <span class="math inline">\(A=3\)</span>. Ved <span class="math inline">\(s=-1\)</span> får vi <span class="math inline">\(-D=5\)</span>. For å finne de to siste tallene kan vi sammenligne koeffisientene foran like potenser av <span class="math inline">\(s\)</span>.</p>
-<ul>
-<li>Foran <span class="math inline">\(s^3\)</span> får vi <span class="math inline">\(A+B=0\)</span>, altså <span class="math inline">\(B=-3\)</span>.</li>
-<li>Foran <span class="math inline">\(s^2\)</span> får vi <span class="math inline">\(3A+2B+C=2\)</span>, altså <span class="math inline">\(C=-1\)</span>.</li>
-</ul>
-<p>Sett inn og les av hvert ledd. Legg særlig merke til faktoren <span class="math inline">\(2!\)</span> under <span class="math inline">\(D\)</span>.</p>
-<p><span class="math display">\[
-f(t)=3-\left(3+t+\frac52 t^2\right)e^{-t}.
-\]</span></p>
+<p>Runde parenteser viser det kontinuerlige svaret. Klammer viser et element i listen. Faktoren <span class="math inline">\(T\)</span> er nødvendig fordi vi tilnærmer et integral. DFT-en av selve målelisten er en eksakt endelig sum.</p>
 </section>
-<section id="en-regnehjelp-for-potensene" class="level3">
-<h3 class="anchored" data-anchor-id="en-regnehjelp-for-potensene">En regnehjelp for potensene</h3>
-<p>I <span class="math inline">\((s+1)^3=s^3+3s^2+3s+1\)</span> er tallene <span class="math inline">\(1,3,3,1\)</span> en rad i Pascals trekant. Start med 1. Hver ny rad har 1 ytterst på begge sider. Inni raden legger du sammen de to tallene rett over plassen. Dette gir koeffisientene i binomialformelen</p>
-<p><span class="math display">\[
-\begin{aligned}
-(a+b)^n&amp;=\sum_{k=0}^n\binom nk a^{n-k}b^k,\\
-\binom nk&amp;=\frac{n!}{k!(n-k)!}.
-\end{aligned}
-\]</span></p>
-<p>For eksempel gir femte potens</p>
-<p><span class="math display">\[
-\begin{aligned}
-(x+1)^5={}&amp;x^5+5x^4+10x^3\\
-&amp;+10x^2+5x+1.
-\end{aligned}
-\]</span></p>
-<p>For en reell eksponent <span class="math inline">\(\alpha\)</span> som ikke er et ikke-negativt heltall, får vi i stedet en uendelig rekke. For <span class="math inline">\(|x|&lt;1\)</span> er</p>
-<p><span class="math display">\[
-\begin{aligned}
-(1+x)^\alpha={}&amp;1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2\\
-&amp;+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+\cdots.
-\end{aligned}
-\]</span></p>
-<p>Koeffisienten foran <span class="math inline">\(x^k\)</span> er produktet av <span class="math inline">\(k\)</span> påfølgende faktorer fra <span class="math inline">\(\alpha\)</span> ned til <span class="math inline">\(\alpha-k+1\)</span>, delt på <span class="math inline">\(k!\)</span>.</p>
+<section id="seksten-prøver" class="level3">
+<h3 class="anchored" data-anchor-id="seksten-prøver">Seksten prøver</h3>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved null gir summen omtrent <span class="math inline">\(0{,}5292\)</span> mot eksakt <span class="math inline">\(0{,}5\)</span>. Vi har både erstattet integraler med rektangler og utelatt halen etter måletiden. Prøv <code>N = 32</code> med samme <span class="math inline">\(T\)</span>. Prøv så <code>N = 64</code> og <code>T = 0.05</code>. I siste forsøk beholder vi lengden på målevinduet fra det andre forsøket og halverer avstanden mellom prøvene.</p>
+<p><code>fftfreq</code> gir frekvenser i Hz. Vi ganger med <span class="math inline">\(2\pi\)</span> for å få radianer per sekund. De siste plassene i listen tolkes som negative frekvenser. For <span class="math inline">\(N=16\)</span> svarer for eksempel <span class="math inline">\(k=15\)</span> til <span class="math inline">\(k=-1\)</span> fordi de to vektene er like ved alle prøvetidene. Derfor tegner vi punkter på begge sider av null.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<div id="komplekse" class="ctm-tab-target">
+<div id="syklisk" class="ctm-tab-target">
 
 </div>
-<section id="behold-andregradsfaktoren" class="level3">
-<h3 class="anchored" data-anchor-id="behold-andregradsfaktoren">Behold andregradsfaktoren</h3>
-<p>Hvordan kjenner vi igjen en svingning i en brøk? Se på</p>
-<p><span class="math display">\[
-F(s)=\frac{s^2+12s+26}{s(s^2+4s+13)}.
-\]</span></p>
-<p>Siden <span class="math inline">\(s^2+4s+13=(s+2)^2+3^2\)</span>, er polene <span class="math inline">\(0\)</span> og <span class="math inline">\(-2\pm 3j\)</span>. Vi kan holde regningen reell ved å bruke en lineær teller over andregradsfaktoren.</p>
-<p><span class="math display">\[
-F(s)=\frac As+\frac{Bs+C}{s^2+4s+13}.
-\]</span></p>
-<p>Gang med fellesnevneren. Konstantleddet gir <span class="math inline">\(13A=26\)</span>, leddet med <span class="math inline">\(s^2\)</span> gir <span class="math inline">\(A+B=1\)</span> og leddet med <span class="math inline">\(s\)</span> gir <span class="math inline">\(4A+C=12\)</span>. Da er <span class="math inline">\(A=2\)</span>, <span class="math inline">\(B=-1\)</span> og <span class="math inline">\(C=4\)</span>. Skriv <span class="math inline">\(-s+4=-(s+2)+6\)</span>. Med <span class="math inline">\(D=(s+2)^2+3^2\)</span> får vi</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(s)&amp;=\frac2s-\frac{s+2}D+2\frac3D,\\
-f(t)&amp;=2+e^{-2t}\bigl(-\cos(3t)+2\sin(3t)\bigr).
-\end{aligned}
-\]</span></p>
-<p>Realdelen <span class="math inline">\(-2\)</span> bestemmer hvor raskt svingningen avtar. Tallet 3 gir vinkelfrekvensen.</p>
+<section id="hva-forteller-tallene-i-listen" class="level3">
+<h3 class="anchored" data-anchor-id="hva-forteller-tallene-i-listen">Hva forteller tallene i listen?</h3>
+<p>Vi bruker <a href="#liste">DFT-en</a> med <span class="math inline">\(N\)</span> prøver og deler på <span class="math inline">\(N\)</span> i inversen. <strong>FFT</strong> står for <em>fast Fourier transform</em>. Det er en rask algoritme for å beregne DFT-en.</p>
+<p>To egenskaper følger direkte av summen i definisjonen.</p>
+<ul>
+<li><strong>Linearitet</strong> betyr at <span class="math inline">\(af+bg\)</span> gir <span class="math inline">\(aF+bG\)</span>. Vi kan derfor analysere to toner hver for seg og legge sammen svarene.</li>
+<li><strong>Periodisitet</strong> betyr at <span class="math inline">\(F[k+N]=F[k]\)</span>. Den ekstra faktoren <span class="math inline">\(e^{-2\pi jn}\)</span> er 1. Også inversen gjentar seg etter <span class="math inline">\(N\)</span> plasser.</li>
+</ul>
 </section>
-<section id="to-andre-veier-til-samme-kurve" class="level3">
-<h3 class="anchored" data-anchor-id="to-andre-veier-til-samme-kurve">To andre veier til samme kurve</h3>
-<p>Vi kan også foreslå formen på svaret direkte fra polene. Sett <span class="math inline">\(f(t)=a+e^{-2t}(b\cos(3t)+c\sin(3t))\)</span>. Da er</p>
+<section id="samme-energi-i-to-beskrivelser" class="level3">
+<h3 class="anchored" data-anchor-id="samme-energi-i-to-beskrivelser">Samme energi i to beskrivelser</h3>
+<p>Skriv <span class="math inline">\(\overline z\)</span> for det komplekskonjugerte tallet. Vi bytter fortegn på imaginærdelen. Da er <span class="math inline">\(z\overline z=|z|^2\)</span>. For to lister med samme lengde gir <strong>Parsevals identitet</strong></p>
 <p><span class="math display">\[
-F(s)=\frac as+\frac{b(s+2)+3c}{D}.
+\sum_{n=0}^{N-1} f[n]\overline{g[n]}
+=\frac1N\sum_{k=0}^{N-1}F[k]\overline{G[k]}.
 \]</span></p>
-<p>Sammenlign tellerne etter å ha ganget med <span class="math inline">\(sD\)</span>. Ligningene <span class="math inline">\(a+b=1\)</span>, <span class="math inline">\(4a+2b+3c=12\)</span> og <span class="math inline">\(13a=26\)</span> gir <span class="math inline">\((a,b,c)=(2,-1,2)\)</span>.</p>
-<p>En tredje mulighet er å bruke de to komplekse polene hver for seg. La <span class="math inline">\(z=-2+3j\)</span> og <span class="math inline">\(B_1=-1/2-j\)</span>. En strek over et tall betyr komplekskonjugering, altså å snu fortegnet på imaginærdelen. Da blir</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(s)&amp;=\frac2s+\frac{B_1}{s-z}+\frac{\overline{B_1}}{s-\bar z},\\
-f(t)&amp;=2+B_1 e^{zt}+\overline{B_1}e^{\bar zt}.
-\end{aligned}
-\]</span></p>
-<p>Hvordan fikk vi <span class="math inline">\(B_1\)</span>? Gang med <span class="math inline">\(s-z\)</span> og sett <span class="math inline">\(s=z\)</span> etter forkorting. Da får vi <span class="math inline">\(B_1=(-z+4)/(z-\bar z)\)</span>. I <span class="math inline">\(f(t)\)</span> er de to siste leddene konjugerte for reell tid <span class="math inline">\(t\)</span>. Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som <code>1j</code>.</p>
-<div id="qpyodide-insertion-location-2"></div>
+<p>Setter vi <span class="math inline">\(g=f\)</span>, får vi energiformelen som også kalles <strong>Rayleighs identitet</strong>. Summen av <span class="math inline">\(|f[n]|^2\)</span> er lik summen av <span class="math inline">\(|F[k]|^2\)</span> delt på <span class="math inline">\(N\)</span>.</p>
+<div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vi får <span class="math inline">\(1+16+4=21\)</span>. Fra frekvensene får vi <span class="math inline">\((25+19+19)/3=21\)</span>. Dette er energien i tallfølgen. For å anslå et tidsintegral må vi også gange med prøveavstanden. For å få gjennomsnittet av prøvenes kvadrater deler vi i stedet 21 på 3.</p>
+</section>
+<section id="to-lister-på-en-ring" class="level3">
+<h3 class="anchored" data-anchor-id="to-lister-på-en-ring">To lister på en ring</h3>
+<p>Tenk deg at <span class="math inline">\(g=[-3,1,2]\)</span> gjentas. Ett steg bak plass 0 ligger den siste verdien, altså 2. I Python gir <code>(-1) % 3</code> plassen 2. Slik kan vi bruke <a href="../pages/convolution.html#overlapp">konvolusjon</a> også for periodiske lister.</p>
+<p>For to lister med lengde <span class="math inline">\(N\)</span> er <strong>syklisk konvolusjon</strong> <span class="math display">\[
+h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N].
+\]</span> Med <span class="math inline">\(f=[2,-1,4]\)</span> og <span class="math inline">\(g\)</span> som over får vi <span class="math inline">\(h[0]=2(-3)+(-1)2+4\cdot1=-4\)</span>.</p>
+</section>
+<section id="to-regnemåter" class="level3">
+<h3 class="anchored" data-anchor-id="to-regnemåter">To regnemåter</h3>
+<p>Konvolusjonsteoremet gir <span class="math inline">\(H[k]=F[k]G[k]\)</span>. Gang tall på samme plass og bruk invers DFT på produktet. Prøv begge metodene.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Begge gir <span class="math inline">\([-4,13,-9]\)</span>. Prøv også <span class="math inline">\(f=[5,4]\)</span> og <span class="math inline">\(g=[-1,3]\)</span>. Da blir transformene <span class="math inline">\([9,1]\)</span> og <span class="math inline">\([2,-4]\)</span>. Produktet er <span class="math inline">\([18,-4]\)</span> og inversen <span class="math inline">\([7,11]\)</span>.</p>
+<p>Når vi bruker FFT på to like lange lister, regnes de som periodiske. Vil vi unngå at halen legges til i starten, kan vi fylle ut med nuller før vi transformerer. For to lister med lengder <span class="math inline">\(M\)</span> og <span class="math inline">\(N\)</span> trenger vi da minst <span class="math inline">\(M+N-1\)</span> plasser i hver.</p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="toner" class="ctm-tab-target">
+
+</div>
+<section id="ett-sekund-med-lyd" class="level3">
+<h3 class="anchored" data-anchor-id="ett-sekund-med-lyd">Ett sekund med lyd</h3>
+<p>Vi lager selv 8000 prøver på ett sekund. Den høye tonen har halvparten så stor amplitude som den lave. Lytt gjerne på lavt volum. Knappene spiller de faste eksemplene, også før Python er klar.</p>
+<fieldset id="fourier-listen" aria-label="Lytt til tonene" style="display:flex;flex-wrap:wrap;gap:.5rem">
+<button type="button" class="btn btn-outline-primary" data-tone="both">
+Begge tonene
+</button>
+<button type="button" class="btn btn-outline-primary" data-tone="low">
+440 Hz
+</button>
+<button type="button" class="btn btn-outline-primary" data-tone="high">
+1200 Hz
+</button>
+<button type="button" class="btn btn-outline-secondary" data-tone="half">
+Halv fart
+</button>
+<span role="status" style="flex-basis:100%"></span>
+</fieldset>
+<script type="module" src="../figures/tones.js"></script>
+<p>Ved halv fart bruker vi de samme prøvene over to sekunder. Tonene blir 220 og 600 Hz. Her endrer vi farten ved avspilling. Å gjøre et nytt opptak med lavere prøvingsrate er et annet forsøk.</p>
+</section>
+<section id="tegn-både-signalet-og-spekteret" class="level3">
+<h3 class="anchored" data-anchor-id="tegn-både-signalet-og-spekteret">Tegn både signalet og spekteret</h3>
+<div id="qpyodide-insertion-location-7"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Øverst ser vi bare de første 80 prøvene. Nederst bruker vi alle 8000. Vi har delt på <span class="math inline">\(N\)</span> for å sammenligne med koeffisientene i en kompleks fourierrekke. Hver sinus gir to topper. Ved <span class="math inline">\(\pm440\)</span> Hz er høyden <span class="math inline">\(0{,}5\)</span> og ved <span class="math inline">\(\pm1200\)</span> Hz er den <span class="math inline">\(0{,}25\)</span>. Hvorfor får hver topp bare halve amplituden?</p>
+<p>Her går det et helt antall svingninger i opptaket. Prøv å bytte 440 med 440,5 Hz og zoome inn rundt 440 ved å endre <code>xlim</code>. Da passer ikke endene like godt sammen når opptaket gjentas, og utslaget fordeles over flere frekvenser.</p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="lyd" class="ctm-tab-target">
+
+</div>
+<section id="sett-utvalgte-bidrag-til-null" class="level3">
+<h3 class="anchored" data-anchor-id="sett-utvalgte-bidrag-til-null">Sett utvalgte bidrag til null</h3>
+<p>Et <strong>lavpassfilter</strong> slipper gjennom lave frekvenser. Et <strong>høypassfilter</strong> slipper gjennom høye. I dette forsøket setter vi alle bidrag på feil side av grensen til null. Grensen kalles avskjæringsfrekvensen.</p>
+<p>Vi bruker <code>abs(hz)</code> slik at vi alltid behandler de to toppene fra én tone likt. Hvis bare den ene forsvinner, kan inversen bli kompleks. Før du kjører, bestem hvilken av knappene i fane 5.5 som svarer til hver av de to kurvene.</p>
+<div id="qpyodide-insertion-location-8"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Lavpass med grense 800 Hz beholder 440 Hz. Høypass med grense 600 Hz beholder 1200 Hz. <code>copy()</code> gir hver beregning sin egen liste. <code>.real</code> henter realdelen etter at vi har behandlet frekvensene symmetrisk.</p>
+<p>Her får vi tilbake signalet når vi legger sammen svarene, opp til avrunding. Men hva om vi legger til en tone på 700 Hz? Begge filtrene slipper den gjennom. Summen vil da telle den to ganger.</p>
+</section>
+<section id="prøv-med-et-eget-opptak-i-jupyter" class="level3">
+<h3 class="anchored" data-anchor-id="prøv-med-et-eget-opptak-i-jupyter">Prøv med et eget opptak i Jupyter</h3>
+<p>Har du en endimensjonal liste med lydprøver lagret som en NumPy-fil, kan du bruke <code>lyd = np.load("lyd.npy")</code> i en lokal notatbok. Sett <code>rate</code> til prøvingsraten for opptaket og lag tidsaksen med <code>t = np.arange(len(lyd))/rate</code>. Bruk <code>from IPython.display import Audio</code> og deretter <code>Audio(dyp, rate=rate)</code> for å høre resultatet etter filtrering. Kjør én avspilling om gangen. Selve frekvensberegningen er den samme som her.</p>
+</section>
+</div>
+<div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
 <p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
-<section id="en-enkel-pol" class="level4">
-<h4 class="anchored" data-anchor-id="en-enkel-pol">1. En enkel pol</h4>
-<p>Fullfør <code>ledd(A, p, t)</code>. Returner tidsverdien ved <span class="math inline">\(t\geq 0\)</span> som svarer til <span class="math inline">\(A/(s+p)\)</span> for <span class="math inline">\(p&gt;0\)</span>. Bruk <code>math.exp</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-g-inverse-ledd" data-ctm-runtime-id="ctm-block-3" data-ctm-source="a903208ad763375e" data-ctm-save="true">
+<section id="tid-mellom-prøver" class="level4">
+<h4 class="anchored" data-anchor-id="tid-mellom-prøver">1. Tid mellom prøver</h4>
+<p>Fullfør <code>avstand(rate)</code>. Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="fourier-fft-avstand" data-ctm-runtime-id="ctm-block-9" data-ctm-source="0941ecf9c65bb9d5" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En enkel pol","feedbackContext":{"mode":"auto","refs":"auto","text":"1. En enkel pol\nFullfør ledd(A, p, t). Returner tidsverdien ved \\(t\\geq 0\\) som svarer til \\(A/(s+p)\\) for \\(p\u003e0\\). Bruk math.exp."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-g-inverse-ledd","learnerLevel":"","policySelection":{"exercise":"laplace-g-inverse-ledd","name":""},"save":true,"showTestHints":true,"source":"a903208ad763375e","starter":"import math\n\ndef ledd(A, p, t):\n    pass","storeId":"laplace-g-inverse-ledd","task":"\"Fullfør ledd(A, p, t). Returner tidsverdien ved $t\\\\geq 0$ som svarer til $A/(s+p)$ for $p\u003e0$. Bruk math.exp.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.4060058497098381)) \u003c 1e-8)(ledd(3, 2, 1)), \"Hva er fortegnet til polen?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(ledd(2, 1, 0)), \"Sjekk verdien av ledd(2, 1, 0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-0.36787944117144233)) \u003c 1e-8)(ledd(-1, 0.5, 2)), \"Sjekk verdien av ledd(-1, 0.5, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3.1152031322856195)) \u003c 1e-8)(ledd(4, 1, 0.25)), \"Sjekk verdien av ledd(4, 1, 0.25).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tid mellom prøver","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Tid mellom prøver\nFullfør avstand(rate). Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"fourier-fft-avstand","learnerLevel":"","policySelection":{"exercise":"fourier-fft-avstand","name":""},"save":true,"showTestHints":true,"source":"0941ecf9c65bb9d5","starter":"def avstand(rate):\n    pass","storeId":"fourier-fft-avstand","task":"\"Fullfør avstand(rate). Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.1)) \u003c 1e-8)(avstand(10)), \"Hvor mange like lange intervaller skal få plass i ett sekund?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.000125)) \u003c 1e-8)(avstand(8000)), \"Sjekk verdien av avstand(8000).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.0)) \u003c 1e-8)(avstand(1)), \"Sjekk verdien av avstand(1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(avstand(4)), \"Sjekk verdien av avstand(4).\""});
 </script>
 </section>
-<section id="verdi-ved-start" class="level4">
-<h4 class="anchored" data-anchor-id="verdi-ved-start">2. Verdi ved start</h4>
-<p>Fullfør <code>start(A, B, C)</code>. La <span class="math inline">\(y(t)=A+B e^{-t}+C e^{-3t}\)</span>. Returner verdien av <span class="math inline">\(y(0)\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-g-inverse-start" data-ctm-runtime-id="ctm-block-4" data-ctm-source="249f4b1e5d71eb20" data-ctm-save="true">
+<section id="første-tall-i-transformen" class="level4">
+<h4 class="anchored" data-anchor-id="første-tall-i-transformen">2. Første tall i transformen</h4>
+<p>Fullfør <code>forste(prover)</code>. <code>prover</code> er en liste med reelle målinger. Returner DFT-verdien <span class="math inline">\(F[0]\)</span>. Du kan bruke <code>sum</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="fourier-fft-forste" data-ctm-runtime-id="ctm-block-10" data-ctm-source="21cdd9c5c7d0619e" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Verdi ved start","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Verdi ved start\nFullfør start(A, B, C). La \\(y(t)=A+B e^{-t}+C e^{-3t}\\). Returner verdien av \\(y(0)\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-g-inverse-start","learnerLevel":"","policySelection":{"exercise":"laplace-g-inverse-start","name":""},"save":true,"showTestHints":true,"source":"249f4b1e5d71eb20","starter":"def start(A, B, C):\n    pass","storeId":"laplace-g-inverse-start","task":"\"Fullfør start(A, B, C). La $y(t)=A+B e^{-t}+C e^{-3t}$. Returner verdien av $y(0)$.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(start(3, -2, 1)), \"Hva er eksponentialfunksjonen lik når eksponenten er null?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(start(2, 1, 0)), \"Sjekk verdien av start(2, 1, 0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(start(0, 0, 3)), \"Sjekk verdien av start(0, 0, 3).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(start(-1, 0.5, 1)), \"Sjekk verdien av start(-1, 0.5, 1).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Første tall i transformen","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Første tall i transformen\nFullfør forste(prover). prover er en liste med reelle målinger. Returner DFT-verdien \\(F[0]\\). Du kan bruke sum."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"fourier-fft-forste","learnerLevel":"","policySelection":{"exercise":"fourier-fft-forste","name":""},"save":true,"showTestHints":true,"source":"21cdd9c5c7d0619e","starter":"def forste(prover):\n    pass","storeId":"fourier-fft-forste","task":"\"Fullfør forste(prover). prover er en liste med reelle målinger. Returner DFT-verdien $F[0]$. Du kan bruke sum.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (5)) \u003c 1e-8)(forste([-1, 4, 2])), \"Hva er vekten til hver måling når k er null?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(forste([2, -2])), \"Sjekk verdien av forste([2, -2]).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(forste([3])), \"Sjekk verdien av forste([3]).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (10)) \u003c 1e-8)(forste([1, 2, 3, 4])), \"Sjekk verdien av forste([1, 2, 3, 4]).\""});
 </script>
 </section>
-<section id="stigning-ved-start" class="level4">
-<h4 class="anchored" data-anchor-id="stigning-ved-start">3. Stigning ved start</h4>
-<p>Fullfør <code>stigning(A, B, C)</code>. La <span class="math inline">\(y(t)=A+B e^{-t}+C e^{-3t}\)</span>. Returner den deriverte ved <span class="math inline">\(t=0\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-g-inverse-stigning" data-ctm-runtime-id="ctm-block-5" data-ctm-source="19aa2ee38656e8e2" data-ctm-save="true">
+<section id="tilbake-rundt-ringen" class="level4">
+<h4 class="anchored" data-anchor-id="tilbake-rundt-ringen">3. Tilbake rundt ringen</h4>
+<p>Fullfør <code>plass(n, m, N)</code>. Returner plassen til <code>g</code> i ledd nummer <code>m</code> når du beregner syklisk konvolusjon ved plass <code>n</code>. Listen har lengde <code>N</code>. Bruk <code>%</code> så svaret alltid ligger fra 0 til <code>N</code> minus 1.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="fourier-fft-plass" data-ctm-runtime-id="ctm-block-11" data-ctm-source="d72a26575f39ceaa" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Stigning ved start","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Stigning ved start\nFullfør stigning(A, B, C). La \\(y(t)=A+B e^{-t}+C e^{-3t}\\). Returner den deriverte ved \\(t=0\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-g-inverse-stigning","learnerLevel":"","policySelection":{"exercise":"laplace-g-inverse-stigning","name":""},"save":true,"showTestHints":true,"source":"19aa2ee38656e8e2","starter":"def stigning(A, B, C):\n    pass","storeId":"laplace-g-inverse-stigning","task":"\"Fullfør stigning(A, B, C). La $y(t)=A+B e^{-t}+C e^{-3t}$. Returner den deriverte ved $t=0$.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-1)) \u003c 1e-8)(stigning(3, -2, 1)), \"Husk kjerneregelen for det siste leddet.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(stigning(2, 0, -1)), \"Sjekk verdien av stigning(2, 0, -1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-3)) \u003c 1e-8)(stigning(0, 3, 0)), \"Sjekk verdien av stigning(0, 3, 0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(stigning(1, 0, 0)), \"Sjekk verdien av stigning(1, 0, 0).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tilbake rundt ringen","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Tilbake rundt ringen\nFullfør plass(n, m, N). Returner plassen til g i ledd nummer m når du beregner syklisk konvolusjon ved plass n. Listen har lengde N. Bruk % så svaret alltid ligger fra 0 til N minus 1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"fourier-fft-plass","learnerLevel":"","policySelection":{"exercise":"fourier-fft-plass","name":""},"save":true,"showTestHints":true,"source":"d72a26575f39ceaa","starter":"def plass(n, m, N):\n    pass","storeId":"fourier-fft-plass","task":"\"Fullfør plass(n, m, N). Returner plassen til g i ledd nummer m når du beregner syklisk konvolusjon ved plass n. Listen har lengde N. Bruk % så svaret alltid ligger fra 0 til N minus 1.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(plass(0, 1, 3)), \"Hva er plassen rett før den første i en liste med tre tall?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(plass(1, 2, 4)), \"Sjekk verdien av plass(1, 2, 4).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(plass(3, 1, 4)), \"Sjekk verdien av plass(3, 1, 4).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(plass(0, 0, 2)), \"Sjekk verdien av plass(0, 0, 2).\""});
 </script>
 </section>
-<section id="en-dobbel-pol" class="level4">
-<h4 class="anchored" data-anchor-id="en-dobbel-pol">4. En dobbel pol</h4>
-<p>Rett <code>dobbel(t)</code>. Koden gir tidsfunksjonen til en enkel pol. Rett den så den svarer til <span class="math inline">\(1/(s+1)^2\)</span> for <span class="math inline">\(t\geq 0\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-g-inverse-dobbel" data-ctm-runtime-id="ctm-block-6" data-ctm-source="1eab59cef5825080" data-ctm-save="true">
+<section id="energi-fra-spekteret" class="level4">
+<h4 class="anchored" data-anchor-id="energi-fra-spekteret">4. Energi fra spekteret</h4>
+<p>Rett <code>energi(kvadrater)</code>. Listen inneholder tallene <span class="math inline">\(|F[k]|^2\)</span> for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk <code>len(kvadrater)</code> for antallet.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="fourier-fft-energi" data-ctm-runtime-id="ctm-block-12" data-ctm-source="29946f046ade296a" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En dobbel pol","feedbackContext":{"mode":"auto","refs":"auto","text":"4. En dobbel pol\nRett dobbel(t). Koden gir tidsfunksjonen til en enkel pol. Rett den så den svarer til \\(1/(s+1)^2\\) for \\(t\\geq 0\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-g-inverse-dobbel","learnerLevel":"","policySelection":{"exercise":"laplace-g-inverse-dobbel","name":""},"save":true,"showTestHints":true,"source":"1eab59cef5825080","starter":"import math\n\ndef dobbel(t):\n    return math.exp(-t)","storeId":"laplace-g-inverse-dobbel","task":"\"Rett dobbel(t). Koden gir tidsfunksjonen til en enkel pol. Rett den så den svarer til $1/(s+1)^2$ for $t\\\\geq 0$.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(dobbel(0)), \"Se på raden med en faktor t i transformtabellen.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.3032653298563167)) \u003c 1e-8)(dobbel(0.5)), \"Sjekk verdien av dobbel(0.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.36787944117144233)) \u003c 1e-8)(dobbel(1)), \"Sjekk verdien av dobbel(1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.2706705664732254)) \u003c 1e-8)(dobbel(2)), \"Sjekk verdien av dobbel(2).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Energi fra spekteret","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Energi fra spekteret\nRett energi(kvadrater). Listen inneholder tallene \\(|F[k]|^2\\) for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk len(kvadrater) for antallet."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"fourier-fft-energi","learnerLevel":"","policySelection":{"exercise":"fourier-fft-energi","name":""},"save":true,"showTestHints":true,"source":"29946f046ade296a","starter":"def energi(kvadrater):\n    return sum(kvadrater)","storeId":"fourier-fft-energi","task":"\"Rett energi(kvadrater). Listen inneholder tallene $|F[k]|^2$ for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk len(kvadrater) for antallet.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (21.0)) \u003c 1e-8)(energi([25, 19, 19])), \"Sjekk normaliseringen i energiformelen for tre prøver.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (4.0)) \u003c 1e-8)(energi([4, 4])), \"Sjekk verdien av energi([4, 4]).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(energi([2])), \"Sjekk verdien av energi([2]).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(energi([1, 0, 0, 0])), \"Sjekk verdien av energi([1, 0, 0, 0]).\""});
 </script>
 </section>
-<section id="en-trippel-pol" class="level4">
-<h4 class="anchored" data-anchor-id="en-trippel-pol">5. En trippel pol</h4>
-<p>Rett <code>trippel(t)</code>. Koden skal gi tidsfunksjonen til <span class="math inline">\(1/(s+1)^3\)</span> for <span class="math inline">\(t\geq 0\)</span>. En konstant faktor mangler.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-g-inverse-trippel" data-ctm-runtime-id="ctm-block-7" data-ctm-source="efe73e44d7d95603" data-ctm-save="true">
+<section id="lavpass-med-to-sider" class="level4">
+<h4 class="anchored" data-anchor-id="lavpass-med-to-sider">5. Lavpass med to sider</h4>
+<p>Rett <code>lavpass(hz, verdi)</code>. Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet <code>verdi</code> uendret.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="fourier-fft-lavpass" data-ctm-runtime-id="ctm-block-13" data-ctm-source="50c3fefd8a0571fc" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En trippel pol","feedbackContext":{"mode":"auto","refs":"auto","text":"5. En trippel pol\nRett trippel(t). Koden skal gi tidsfunksjonen til \\(1/(s+1)^3\\) for \\(t\\geq 0\\). En konstant faktor mangler."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-g-inverse-trippel","learnerLevel":"","policySelection":{"exercise":"laplace-g-inverse-trippel","name":""},"save":true,"showTestHints":true,"source":"efe73e44d7d95603","starter":"import math\n\ndef trippel(t):\n    return t**2*math.exp(-t)","storeId":"laplace-g-inverse-trippel","task":"\"Rett trippel(t). Koden skal gi tidsfunksjonen til $1/(s+1)^3$ for $t\\\\geq 0$. En konstant faktor mangler.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.18393972058572117)) \u003c 1e-8)(trippel(1)), \"Hvilket fakultet hører til andre potens av t?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.2706705664732254)) \u003c 1e-8)(trippel(2)), \"Sjekk verdien av trippel(2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(trippel(0)), \"Sjekk verdien av trippel(0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.024337524470981402)) \u003c 1e-8)(trippel(0.25)), \"Sjekk verdien av trippel(0.25).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Lavpass med to sider","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Lavpass med to sider\nRett lavpass(hz, verdi). Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet verdi uendret."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"fourier-fft-lavpass","learnerLevel":"","policySelection":{"exercise":"fourier-fft-lavpass","name":""},"save":true,"showTestHints":true,"source":"50c3fefd8a0571fc","starter":"def lavpass(hz, verdi):\n    return 0 if hz \u003e 800 else verdi","storeId":"fourier-fft-lavpass","task":"\"Rett lavpass(hz, verdi). Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet verdi uendret.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(lavpass(-1200, 2)), \"Hva bør skje med toppen ved minus 1200 Hz?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(lavpass(1200, -3)), \"Sjekk verdien av lavpass(1200, -3).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(lavpass(800, 2)), \"Sjekk verdien av lavpass(800, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (4)) \u003c 1e-8)(lavpass(-800, 4)), \"Sjekk verdien av lavpass(-800, 4).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-1)) \u003c 1e-8)(lavpass(440, -1)), \"Sjekk verdien av lavpass(440, -1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(lavpass(0, 3)), \"Sjekk verdien av lavpass(0, 3).\""});
 </script>
 </section>
 </div>
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/rules.html#derivasjon">Derivasjon i tid</a> · <a href="../pages/impulse.html#dirac">Enhetsimpulsen</a></p>
+<p><strong>Se også</strong> · <a href="../pages/series.html#effekt">Effekt i en motstand</a> · <a href="../pages/convolution.html#overlapp">Konvolusjon</a></p>
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-inverse-ledd","order":3,"quiz":"basic-python","runtimeId":"ctm-block-3","save":true,"source":"a903208ad763375e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-inverse-start","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"249f4b1e5d71eb20"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-inverse-stigning","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"19aa2ee38656e8e2"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-inverse-dobbel","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"1eab59cef5825080"},{"component":"pyodide-interaktiv","id":"laplace-prove","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"9f21a5c6a0c28f35"},{"component":"pyodide-interaktiv","id":"extra:laplace-prove","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"5f1bc57b9a945a83"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-inverse-trippel","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"efe73e44d7d95603"},{"component":"pyodide-interaktiv","id":"laplace-komplekse","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"1482878a45095972"},{"component":"pyodide-interaktiv","id":"extra:laplace-komplekse","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"596d8b27deeed101"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"3.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"pyodide-interaktiv","id":"fourier-prover","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"e27d7b99e78939ad"},{"component":"pyodide-interaktiv","id":"extra:fourier-prover","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"0a64c1880c56fdf2"},{"component":"pyodide-interaktiv","id":"fourier-dft","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"df3397821aeb4a6a"},{"component":"pyodide-interaktiv","id":"extra:fourier-dft","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"f4f6955a71ff7c1e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-fft-avstand","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"0941ecf9c65bb9d5"},{"component":"pyodide-interaktiv","id":"fourier-retur","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"f9c77801de8ffa60"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-fft-forste","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"21cdd9c5c7d0619e"},{"component":"pyodide-interaktiv","id":"extra:fourier-retur","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"3a2f1eedc2fc959e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-fft-plass","order":11,"quiz":"basic-python","runtimeId":"ctm-block-11","save":true,"source":"d72a26575f39ceaa"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-fft-energi","order":12,"quiz":"basic-python","runtimeId":"ctm-block-12","save":true,"source":"29946f046ade296a"},{"component":"pyodide-interaktiv","id":"fourier-anslag","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"18f93649e02327d6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-fft-lavpass","order":13,"quiz":"basic-python","runtimeId":"ctm-block-13","save":true,"source":"50c3fefd8a0571fc"},{"component":"pyodide-interaktiv","id":"extra:fourier-anslag","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"770971bafaa1092f"},{"component":"pyodide-interaktiv","id":"fourier-energi","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"82473e5b98819f82"},{"component":"pyodide-interaktiv","id":"extra:fourier-energi","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"8e22620d6cf43235"},{"component":"pyodide-interaktiv","id":"fourier-syklus","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"35b09f939509539d"},{"component":"pyodide-interaktiv","id":"extra:fourier-syklus","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"52245b5a15e0d458"},{"component":"pyodide-interaktiv","id":"fourier-toner","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"1ae096c46292183a"},{"component":"pyodide-interaktiv","id":"extra:fourier-toner","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"af123b41f946f174"},{"component":"pyodide-interaktiv","id":"fourier-filter","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"5ac4d4dd1ee17fe8"},{"component":"pyodide-interaktiv","id":"extra:fourier-filter","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"9dcc3282537b2119"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.7 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1293,14 +1259,11 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/rules.html" class="pagination-link" aria-label="2 – Regneregler og startverdier">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2 – Regneregler og startverdier</span>
+      <a href="../pages/convolution.html" class="pagination-link" aria-label="4 – Forskyvning og konvolusjon">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Forskyvning og konvolusjon</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/impulse.html" class="pagination-link" aria-label="4 – Pulser, impulser og elektriske kretser">
-        <span class="nav-page-text">4 – Pulser, impulser og elektriske kretser</span> <i class="bi bi-arrow-right-short"></i>
-      </a>
   </div>
 </nav>
 </div> <!-- /content -->

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1 – Temperatur i rom og tid – IMAG2024 · Gjøvik</title>
+<title>1 – Partielle differensialligninger og løsninger – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"maaling = [\n    [60, 20, 20, 20, 20],\n    [60, 30, 20, 20, 20],\n    [60, 35, 22.5, 20, 20]\n]\nx = 1\nt = 2\nprint(\"Temperatur i grader:\", maaling[t][x])\nprint(\"Hele staven:\", maaling[t])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"79385e3dece962c9","ctm-store-id":"rod-g-data","ctm-store-save":true,"ctm-store-source":"d1e50eea9fbab3a9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Finn igjen målingene i Python\nHver liste inne i maaling er én rad. Python teller fra null. Vi velger først raden med tiden og deretter kolonnen med stedet. I akkurat denne tabellen er numrene også lik antall sekunder og centimeter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-data","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-data","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\n\nx = [0, 1, 2, 3, 4]\nfig, ax = plt.subplots()\nax.plot(x, [60, 20, 20, 20, 20], \"o--\", label=\"Start\")\nax.plot(x, [60, 35, 22.5, 20, 20], \"o-\", label=\"Etter 2 s\")\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f9f2d5f5c6fa70ad","ctm-store-id":"rod-g-les","ctm-store-save":true,"ctm-store-source":"3e245bb5823b224b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign to øyeblikk\nKoden tegner to rader fra tabellen. Pek på stedet der endringen fra første til andre kurve er størst."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-les","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-les","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Forslaget er u(x,t) = 20 + x**2 + a*t\na = 2\nkappa = 1\nut = a\nuxx = 2\nprint(\"Venstre side minus høyre side:\", ut - kappa*uxx)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6c1b4cbcfe15eb4d","ctm-store-id":"rod-g-rest","ctm-store-save":true,"ctm-store-source":"67fe1169d5ca4349","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv en annen stav\nI et eget eksempel er \\(\\kappa=1\\) og vi får forslaget \\(u(x,t)=20+x^2+2t\\). Vi deriverer og finner\n\\[\nu_t=2,\\qquad u_x=2x,\\qquad u_{xx}=2.\n\\]\nBegge sider i varmeligningen er 2 for alle \\(x\\) og \\(t\\). Dette er en løsning. Hva skjer hvis vi erstatter \\(2t\\) med \\(3t\\)? Prøv å endre a."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-rest","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-rest","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\ntemperatur = [[60, 20, 20, 20, 20],\n              [60, 30, 20, 20, 20],\n              [60, 35, 22.5, 20, 20]]\nsted = 1\nfor tid in [0, 1, 2]:\n    print(tid, temperatur[sted][tid])","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"684cffd2b8d5e24e","ctm-store-id":"debug-g24-readings","ctm-store-save":true,"ctm-store-source":"5e4952bc01c663e9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Et termometer som flytter seg\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-readings","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-readings","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"maaling = [\n    [60, 20, 20, 20, 20],\n    [60, 30, 20, 20, 20],\n    [60, 35, 22.5, 20, 20]\n]\nx = 1\nt = 2\nprint(\"Temperatur i grader:\", maaling[t][x])\nprint(\"Hele staven:\", maaling[t])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"79385e3dece962c9","ctm-store-id":"rod-g-data","ctm-store-save":true,"ctm-store-source":"d1e50eea9fbab3a9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Finn igjen målingene i Python\nHver liste inne i maaling er én rad. Python teller fra null. Vi velger først raden med tiden og deretter kolonnen med stedet. I akkurat denne tabellen er numrene også lik antall sekunder og centimeter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-data","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-data","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\n\nx = [0, 1, 2, 3, 4]\nfig, ax = plt.subplots()\nax.plot(x, [60, 20, 20, 20, 20], \"o--\", label=\"Start\")\nax.plot(x, [60, 35, 22.5, 20, 20], \"o-\", label=\"Etter 2 s\")\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f9f2d5f5c6fa70ad","ctm-store-id":"rod-g-les","ctm-store-save":true,"ctm-store-source":"3e245bb5823b224b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign to øyeblikk\nKoden tegner to rader fra tabellen. Pek på stedet der endringen fra første til andre kurve er størst."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-les","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-les","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Forslaget er u(x,t) = 20 + x**2 + a*t\na = 2\nkappa = 1\nut = a\nuxx = 2\nprint(\"Venstre side minus høyre side:\", ut - kappa*uxx)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"401d36b6b6684070","ctm-store-id":"rod-g-rest","ctm-store-save":true,"ctm-store-source":"1580aaa8b5f9e59e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv en annen stav\nI et eget eksempel er \\(\\kappa=1\\) og vi får forslaget \\(u(x,t)=20+x^2+2t\\). Vi deriverer og finner\n\\[\nu_t=2,\\quad u_x=2x,\\quad u_{xx}=2.\n\\]\nBegge sider i varmeligningen er 2 for alle \\(x\\) og \\(t\\). Dette er en løsning. Hva skjer hvis vi erstatter \\(2t\\) med \\(3t\\)? Prøv å endre a."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-rest","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-rest","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nk = np.pi/4\nkappa = 0.25\nx = np.linspace(0, 4, 101)\nfig, ax = plt.subplots()\nfor t in [0, 4, 8]:\n    A = 40*np.exp(-kappa*k**2*t)\n    u = 20 + A*np.sin(k*x)\n    ax.plot(x, u, label=f\"{t} s\")\n    print(t, \"s, midten:\", round(20+A, 2), \"°C\")\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"990460d92c826d1d","ctm-store-id":"readings-g-avkjoling","ctm-store-save":true,"ctm-store-source":"99c2383a29b87221","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvor lenge er midten varm?\nSe på temperaturforskjellen mellom midten og endene. Hva er temperaturen i midten når denne forskjellen er halvert?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"readings-g-avkjoling","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"readings-g-avkjoling","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 30, 151)\nx = 4\nb = np.pi**2/64\nu = 20 + 40*np.exp(-b*t)*np.sin(np.pi*x/8)\nfig, ax = plt.subplots()\nax.plot(t, u, label=\"Forslag 1\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0f60e234835b8362","ctm-store-id":"readings-g-oppgave","ctm-store-save":true,"ctm-store-source":"b892b634f3e171fa","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"To forslag til samme forsøk\nVi dobler lengden på staven til 8 cm. Materialet er det samme, \\(\\kappa=0{,}25\\) cm²/s. Endene holdes på 20 °C, og ved start er temperaturen \\(20+40\\sin(\\pi x/8)\\). To ingeniører er enige om formen\n\\[\nu(x,t)=20+40e^{-bt}\\sin(kx).\n\\]\nHer er \\(k=\\pi/8\\). Den ene foreslår \\(b=\\pi^2/64\\), den andre \\(b=\\pi^2/256\\). Tallene for \\(b\\) er gitt i s⁻¹.\nVis at begge forslagene oppfyller start- og randbetingelsene. Regn ut \\(u_t\\) og \\(u_{xx}\\) og avgjør hvilket forslag som oppfyller varmeligningen.\nTegn temperaturen i midten som funksjon av tiden for begge forslagene på samme akser. Startkoden viser det ene. Merk kurvene, og les av når midten når 40 °C.\nEn kollega har bare målt temperaturen ved endene. Kan disse målingene skille forslagene? Foreslå et sted og et tidspunkt for en bedre måling og begrunn valget med tall.\nHvordan endres halveringstiden når lengden dobles? Forklar sammenhengen med den andrederiverte."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"readings-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"readings-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"En 8 cm lang stav har kappa=0,25 og ender på 20 grader. Sammenlign b=pi²/64 og pi²/256 i u=20+40 exp(-bt) sin(pi x/8). Bruk ligning, start- og randdata og foreslå en måling som skiller modellene.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\ntemperatur = [[60, 20, 20, 20, 20],\n              [60, 30, 20, 20, 20],\n              [60, 35, 22.5, 20, 20]]\nsted = 1\nfor tid in [0, 1, 2]:\n    print(tid, temperatur[sted][tid])","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"684cffd2b8d5e24e","ctm-store-id":"debug-g24-readings","ctm-store-save":true,"ctm-store-source":"5e4952bc01c663e9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Et termometer som flytter seg\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-readings","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-readings","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/readings.html">1 – Temperatur i rom og tid</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/readings.html">1 – Partielle differensialligninger og løsninger</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -326,37 +326,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/readings.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">1 – Temperatur i rom og tid</span></a>
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/rod.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varme i en stav</span></a>
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/flow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Transport i et rør</span></a>
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/string.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Bølger på en streng</span></a>
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/readings.html">1 – Temperatur i rom og tid</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/readings.html">1 – Partielle differensialligninger og løsninger</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">1 – Temperatur i rom og tid</h1>
+<h1 class="title">1 – Partielle differensialligninger og løsninger</h1>
 </div>
 
 
@@ -442,9 +442,10 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Du holder den ene enden av en metallstav i varmt vann. Et termometer nær vannet og et termometer i den andre enden vil ikke nødvendigvis vise samme temperatur. Hva må vi skrive ned for å kunne sammenligne målingene?</p>
+<p>Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.</p>
+<p>Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Sted og tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 To typer endring</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Sjekk en løsning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Sted og tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Varmeflyt</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Løsningsprøve</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Start og rand</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">1.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">1.6 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="maaling" class="ctm-tab-target">
@@ -452,7 +453,7 @@ window.Quarto = {
 </div>
 <section id="to-måter-å-lese-samme-tabell-på" class="level3">
 <h3 class="anchored" data-anchor-id="to-måter-å-lese-samme-tabell-på">To måter å lese samme tabell på</h3>
-<p>Vi måler langs en 4 cm lang stav. Tabellen viser et tenkt forsøk med temperaturer i °C.</p>
+<p>Vi måler langs en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C. Tabellen viser beregnede temperaturer i °C. I <a href="../pages/rod.html#oppdater">uke 4</a> skal vi lage tallene selv.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -516,6 +517,19 @@ window.Quarto = {
 <li><span class="math inline">\(u_{xx}\)</span> forteller hvor raskt stigningen <span class="math inline">\(u_x\)</span> endrer seg langs staven.</li>
 </ul>
 </section>
+<section id="fra-varmestrøm-til-temperatur" class="level3">
+<h3 class="anchored" data-anchor-id="fra-varmestrøm-til-temperatur">Fra varmestrøm til temperatur</h3>
+<p>Tenk deg et lite stykke av staven mellom <span class="math inline">\(x\)</span> og <span class="math inline">\(x+h\)</span>. Varme strømmer fra varmt til kaldt. Vi regner strøm mot høyre som positiv og lar <span class="math inline">\(J\)</span> være varmestrømmen i watt gjennom et tverrsnitt. I en ensartet stav med konstant tverrsnitt sier Fouriers lov at</p>
+<p><span class="math display">\[
+J=-K u_x,\qquad K&gt;0.
+\]</span></p>
+<p>Her omfatter <span class="math inline">\(K\)</span> både materialets varmeledningsevne og tverrsnittets areal. Faller temperaturen mot høyre, er <span class="math inline">\(u_x&lt;0\)</span> og <span class="math inline">\(J&gt;0\)</span>. Men blir stykket varmere av den grunn?</p>
+<p>Det avhenger av hvor mye varme som <strong>blir igjen</strong>. Vi antar at det ikke lekker varme gjennom siden, og at det ikke er noen varmekilde inne i staven. Inn kommer <span class="math inline">\(J(x,t)\)</span>, ut går <span class="math inline">\(J(x+h,t)\)</span>. La <span class="math inline">\(C\)</span> være varmekapasiteten per centimeter. Vi ser på ett tidspunkt og utelater <span class="math inline">\(t\)</span> i skrivemåten for <span class="math inline">\(J\)</span>. For et kort stykke er energibalansen omtrent</p>
+<p><span class="math display">\[
+Ch\,u_t \approx J(x)-J(x+h).
+\]</span></p>
+<p>Del på <span class="math inline">\(h\)</span> og la <span class="math inline">\(h\)</span> gå mot null. Da får vi <span class="math inline">\(C u_t=-J_x=K u_{xx}\)</span>. Det er altså endringen i varmestrøm langs staven som bestemmer om et punkt blir varmere eller kaldere.</p>
+</section>
 <section id="sammenlign-to-øyeblikk" class="level3">
 <h3 class="anchored" data-anchor-id="sammenlign-to-øyeblikk">Sammenlign to øyeblikk</h3>
 <p>Koden tegner to rader fra tabellen. Pek på stedet der endringen fra første til andre kurve er størst.</p>
@@ -534,13 +548,13 @@ window.Quarto = {
 <p><span class="math display">\[
 u_t=\kappa u_{xx}.
 \]</span></p>
-<p>Her beskriver det positive tallet <span class="math inline">\(\kappa\)</span> hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er <span class="math inline">\(u_{xx}&gt;0\)</span> og temperaturen stiger.</p>
+<p>Her er <span class="math inline">\(\kappa=K/C\)</span> fra energibalansen. Det positive tallet <span class="math inline">\(\kappa\)</span> beskriver hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er <span class="math inline">\(u_{xx}&gt;0\)</span> og temperaturen stiger. En rett temperaturprofil har <span class="math inline">\(u_{xx}=0\)</span>. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.</p>
 </section>
 <section id="prøv-en-annen-stav" class="level3">
 <h3 class="anchored" data-anchor-id="prøv-en-annen-stav">Prøv en annen stav</h3>
 <p>I et eget eksempel er <span class="math inline">\(\kappa=1\)</span> og vi får forslaget <span class="math inline">\(u(x,t)=20+x^2+2t\)</span>. Vi deriverer og finner</p>
 <p><span class="math display">\[
-u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
+u_t=2,\quad u_x=2x,\quad u_{xx}=2.
 \]</span></p>
 <p>Begge sider i varmeligningen er 2 for alle <span class="math inline">\(x\)</span> og <span class="math inline">\(t\)</span>. Dette er en løsning. Hva skjer hvis vi erstatter <span class="math inline">\(2t\)</span> med <span class="math inline">\(3t\)</span>? Prøv å endre <code>a</code>.</p>
 <div id="qpyodide-insertion-location-3"></div>
@@ -553,6 +567,61 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="start-rand" class="ctm-tab-target">
+
+</div>
+<section id="hvilke-opplysninger-trenger-vi" class="level3">
+<h3 class="anchored" data-anchor-id="hvilke-opplysninger-trenger-vi">Hvilke opplysninger trenger vi?</h3>
+<p>Legg en 4 cm lang stav med en varm midte mellom to kjøleblokker. Begge endene holdes på 20 °C. Vi måler <span class="math inline">\(x\)</span> i cm og <span class="math inline">\(t\)</span> i sekunder og setter <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s. Vi skal finne en funksjon som oppfyller tre krav.</p>
+<ol type="1">
+<li><strong>Ligning</strong> i det indre, <span class="math inline">\(u_t=0{,}25u_{xx}\)</span> for <span class="math inline">\(0&lt;x&lt;4\)</span> og <span class="math inline">\(t&gt;0\)</span>.</li>
+<li><strong>Randbetingelser</strong> ved endene, <span class="math inline">\(u(0,t)=u(4,t)=20\)</span>.</li>
+<li><strong>Startbetingelse</strong> langs hele staven, <span class="math inline">\(u(x,0)=20+40\sin(\pi x/4)\)</span>.</li>
+</ol>
+<p>Ved start er temperaturen i midten 60 °C. Hvorfor passer en sinuskurve så godt her? Den er null i begge ender og får samme form tilbake når vi deriverer to ganger, med en faktor foran. Vi prøver derfor å la bare høyden over 20 grader avta med tiden.</p>
+<p>Sett <span class="math inline">\(k=\pi/4\)</span> og prøv <span class="math inline">\(u(x,t)=20+A(t)\sin(kx)\)</span>. Da er</p>
+<p><span class="math display">\[
+\begin{aligned}
+u_t &amp;= A'(t)\sin(kx),\\
+u_{xx} &amp;= -k^2 A(t)\sin(kx).
+\end{aligned}
+\]</span></p>
+<p>For at ligningen skal gjelde på hele staven, må <span class="math inline">\(A'=-\kappa k^2 A\)</span>. Vi kjenner denne typen vekstligning. Med <span class="math inline">\(A(0)=40\)</span> blir løsningen</p>
+<p><span class="math display">\[
+A(t)=40e^{-\kappa k^2t}.
+\]</span></p>
+</section>
+<section id="hvor-lenge-er-midten-varm" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-lenge-er-midten-varm">Hvor lenge er midten varm?</h3>
+<p>Se på temperaturforskjellen mellom midten og endene. Hva er temperaturen i midten når <strong>denne forskjellen</strong> er halvert?</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>En halvering betyr at forskjellen går fra 40 til 20 grader. Løs <span class="math inline">\(e^{-\kappa k^2t}=1/2\)</span> ved å ta logaritmen på begge sider. Du får <span class="math inline">\(t=\ln(2)/(\kappa k^2)\)</span>, omtrent 4,5 sekunder. Sammenlign med utskriften og prøv tidspunktet i koden.</p>
+<p>Dette er en <strong>analytisk løsning</strong>. Vi har en formel som gjelder for alle steder og tider i forsøket. I <a href="../pages/rod.html#sammenligning">uke 4</a> skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="to-forslag-til-samme-forsøk" class="level3">
+<h3 class="anchored" data-anchor-id="to-forslag-til-samme-forsøk">To forslag til samme forsøk</h3>
+<p>Vi dobler lengden på staven til 8 cm. Materialet er det samme, <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s. Endene holdes på 20 °C, og ved start er temperaturen <span class="math inline">\(20+40\sin(\pi x/8)\)</span>. To ingeniører er enige om formen</p>
+<p><span class="math display">\[
+u(x,t)=20+40e^{-bt}\sin(kx).
+\]</span></p>
+<p>Her er <span class="math inline">\(k=\pi/8\)</span>. Den ene foreslår <span class="math inline">\(b=\pi^2/64\)</span>, den andre <span class="math inline">\(b=\pi^2/256\)</span>. Tallene for <span class="math inline">\(b\)</span> er gitt i s⁻¹.</p>
+<ol type="1">
+<li>Vis at begge forslagene oppfyller start- og randbetingelsene. Regn ut <span class="math inline">\(u_t\)</span> og <span class="math inline">\(u_{xx}\)</span> og avgjør hvilket forslag som oppfyller varmeligningen.</li>
+<li>Tegn temperaturen <strong>i midten som funksjon av tiden</strong> for begge forslagene på samme akser. Startkoden viser det ene. Merk kurvene, og les av når midten når 40 °C.</li>
+<li>En kollega har bare målt temperaturen ved endene. Kan disse målingene skille forslagene? Foreslå et sted og et tidspunkt for en bedre måling og begrunn valget med tall.</li>
+<li>Hvordan endres halveringstiden når lengden dobles? Forklar sammenhengen med den andrederiverte.</li>
+</ol>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
@@ -560,7 +629,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <section id="temperatur-på-et-sted" class="level4">
 <h4 class="anchored" data-anchor-id="temperatur-på-et-sted">1. Temperatur på et sted</h4>
 <p>Fullfør <code>temperatur(x, t)</code>. Returner temperaturen fra modellen <span class="math inline">\(u(x,t)=20+x^2+2t\)</span> ved stedet <span class="math inline">\(x\)</span> og tiden <span class="math inline">\(t\)</span>. Bruk <code>**</code> for potens.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-temperatur" data-ctm-runtime-id="ctm-block-4" data-ctm-source="ae67f1b443196f51" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-temperatur" data-ctm-runtime-id="ctm-block-6" data-ctm-source="ae67f1b443196f51" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -572,7 +641,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <section id="endring-på-ett-sekund" class="level4">
 <h4 class="anchored" data-anchor-id="endring-på-ett-sekund">2. Endring på ett sekund</h4>
 <p>Fullfør <code>endring(forste, siste)</code>. Du leser av samme termometer to ganger med ett sekunds mellomrom. Returner siste temperatur minus første temperatur.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-endring" data-ctm-runtime-id="ctm-block-5" data-ctm-source="6c124a86d60d9df0" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-endring" data-ctm-runtime-id="ctm-block-7" data-ctm-source="6c124a86d60d9df0" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -584,7 +653,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <section id="starttemperaturen" class="level4">
 <h4 class="anchored" data-anchor-id="starttemperaturen">3. Starttemperaturen</h4>
 <p>Fullfør <code>start(x)</code>. Ved tiden <span class="math inline">\(t=0\)</span> er temperaturen <span class="math inline">\(20+x^2\)</span>. Returner starttemperaturen ved stedet <span class="math inline">\(x\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-start" data-ctm-runtime-id="ctm-block-6" data-ctm-source="382d68a8b1a7a99d" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-start" data-ctm-runtime-id="ctm-block-8" data-ctm-source="382d68a8b1a7a99d" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -596,7 +665,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <section id="riktig-termometer" class="level4">
 <h4 class="anchored" data-anchor-id="riktig-termometer">4. Riktig termometer</h4>
 <p>Rett <code>les(x, t)</code>. Listen har en rad per sekund og en kolonne per centimeter. Begge starter ved 0. Koden blander rad og kolonne. Returner temperaturen ved stedet <span class="math inline">\(x\)</span> og tiden <span class="math inline">\(t\)</span>, begge heltall fra 0 til 2.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-les" data-ctm-runtime-id="ctm-block-7" data-ctm-source="9d51a4ab861c8c37" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-les" data-ctm-runtime-id="ctm-block-9" data-ctm-source="9d51a4ab861c8c37" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -608,7 +677,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <section id="sjekk-varmeligningen" class="level4">
 <h4 class="anchored" data-anchor-id="sjekk-varmeligningen">5. Sjekk varmeligningen</h4>
 <p>Rett <code>rest(ut, uxx, k)</code>. Du får verdiene av <span class="math inline">\(u_t\)</span>, <span class="math inline">\(u_{xx}\)</span> og varmeledningstallet <span class="math inline">\(k\)</span>. Returner venstre side minus høyre side i <span class="math inline">\(u_t=k u_{xx}\)</span>. Koden har feil fortegn.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-rest" data-ctm-runtime-id="ctm-block-8" data-ctm-source="5ccba737e1491ed6" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-readings-rest" data-ctm-runtime-id="ctm-block-10" data-ctm-source="5ccba737e1491ed6" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -621,7 +690,7 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 <h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – Et termometer som flytter seg</h3>
 <p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
 <p>Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling.</p>
-<div id="qpyodide-insertion-location-4"></div>
+<div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
@@ -632,9 +701,9 @@ u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-temperatur","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"ae67f1b443196f51"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-endring","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"6c124a86d60d9df0"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-start","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"382d68a8b1a7a99d"},{"component":"pyodide-interaktiv","id":"rod-g-data","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"d1e50eea9fbab3a9"},{"component":"pyodide-interaktiv","id":"extra:rod-g-data","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"79385e3dece962c9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-les","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"9d51a4ab861c8c37"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-rest","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"5ccba737e1491ed6"},{"component":"pyodide-interaktiv","id":"rod-g-les","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"3e245bb5823b224b"},{"component":"pyodide-interaktiv","id":"extra:rod-g-les","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"f9f2d5f5c6fa70ad"},{"component":"pyodide-interaktiv","id":"rod-g-rest","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"67fe1169d5ca4349"},{"component":"pyodide-interaktiv","id":"extra:rod-g-rest","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"6c1b4cbcfe15eb4d"},{"component":"pyodide-interaktiv","id":"debug-g24-readings","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"5e4952bc01c663e9"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-readings","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"684cffd2b8d5e24e"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-temperatur","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"ae67f1b443196f51"},{"component":"pyodide-interaktiv","id":"rod-g-data","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"d1e50eea9fbab3a9"},{"component":"pyodide-interaktiv","id":"extra:rod-g-data","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"79385e3dece962c9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-endring","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"6c124a86d60d9df0"},{"component":"pyodide-interaktiv","id":"rod-g-les","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"3e245bb5823b224b"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-start","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"382d68a8b1a7a99d"},{"component":"pyodide-interaktiv","id":"extra:rod-g-les","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"f9f2d5f5c6fa70ad"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-les","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"9d51a4ab861c8c37"},{"component":"pyodide-interaktiv","id":"rod-g-rest","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"1580aaa8b5f9e59e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-readings-rest","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"5ccba737e1491ed6"},{"component":"pyodide-interaktiv","id":"extra:rod-g-rest","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"401d36b6b6684070"},{"component":"pyodide-interaktiv","id":"readings-g-avkjoling","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"99c2383a29b87221"},{"component":"pyodide-interaktiv","id":"extra:readings-g-avkjoling","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"990460d92c826d1d"},{"component":"pyodide-interaktiv","id":"readings-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"b892b634f3e171fa"},{"component":"pyodide-interaktiv","id":"extra:readings-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"0f60e234835b8362"},{"component":"pyodide-interaktiv","id":"debug-g24-readings","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"5e4952bc01c663e9"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-readings","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"684cffd2b8d5e24e"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib"]},"packages":["matplotlib"],"release":"0.28.3","v":1}</script>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
 <script>
@@ -1194,8 +1263,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/grid.html" class="pagination-link" aria-label="2 – Fra naboverdier til deriverte">
-        <span class="nav-page-text">2 – Fra naboverdier til deriverte</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/grid.html" class="pagination-link" aria-label="2 – Endelige differanser og Poissons ligning">
+        <span class="nav-page-text">2 – Endelige differanser og Poissons ligning</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

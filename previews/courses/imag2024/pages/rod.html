@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4 – Varme i en stav – IMAG2024 · Gjøvik</title>
+<title>4 – Varmeligningen og Eulers metode – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"gammel = [60, 20, 20, 20, 20]\nr = 0.25\nprint(\"Start:\", gammel)\nfor steg in [1, 2]:\n    ny = gammel.copy()\n    for i in range(1, 4):\n        V = gammel[i-1]\n        M = gammel[i]\n        H = gammel[i+1]\n        ny[i] = M + r*(V-2*M+H)\n    gammel = ny\n    print(\"Etter\", steg, \"sekund:\", gammel)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b89d622be87893f9","ctm-store-id":"rod-g-tabell","ctm-store-save":true,"ctm-store-source":"09d64111abf03794","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gjenskap tabellen fra kapittel 1\nVi holder endene på 60 og 20 grader. gammel.copy() lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. range(1, 4) gir plassene 1, 2 og 3."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-tabell","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-tabell","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = list(range(11))\nu = [20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20]\nr = 0.25\ndt = 1\nbilder = [u]\nfor steg in range(40):\n    ny = u.copy()\n    for i in range(1, 10):\n        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])\n    u = ny\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\", ylim=(15, 85))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6dce71932cbba253","ctm-store-id":"rod-g-film","ctm-store-save":true,"ctm-store-source":"524d951b29da77a0","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvor forsvinner toppen?\nVi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80 °C ved start. Vi har nå 11 målepunkter. Hvilke to punkter blir først varmere?\nKjør animasjonen. Det er nok å følge de første linjene ned til bilder.append. Resten av koden viser temperaturene som en film. Prøv også r = 0.1. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"dt = 1\nr = 0.25*dt\nV, M, H = 20, 80, 20\nprint(\"Vekter:\", r, 1-2*r, r)\nprint(\"Ny temperatur:\", r*V + (1-2*r)*M + r*H)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"12f7ce7cb234c431","ctm-store-id":"rod-g-steg","ctm-store-save":true,"ctm-store-source":"b45be23605bd77ce","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Test grensen\nBruk \\(h=1\\) cm og \\(\\kappa=0{,}25\\) cm²/s. Prøv dt lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-steg","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-steg","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [20, 20, 80, 20, 20]\nny = u.copy()\nfor i in range(1, 4):\n    ny[i] = u[i] + 0.25*(ny[i-1]-2*u[i]+u[i+1])\nprint(ny)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"378fe73c0ac67f28","ctm-store-id":"debug-g24-rod","ctm-store-save":true,"ctm-store-source":"0f4de9de3b68089e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En skjev temperaturprofil\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-rod","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-rod","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"gammel = [60, 20, 20, 20, 20]\nr = 0.25\nprint(\"Start:\", gammel)\nfor steg in [1, 2]:\n    ny = gammel.copy()\n    for i in range(1, 4):\n        V = gammel[i-1]\n        M = gammel[i]\n        H = gammel[i+1]\n        ny[i] = M + r*(V-2*M+H)\n    gammel = ny\n    print(\"Etter\", steg, \"sekund:\", gammel)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b89d622be87893f9","ctm-store-id":"rod-g-tabell","ctm-store-save":true,"ctm-store-source":"09d64111abf03794","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gjenskap tabellen fra kapittel 1\nVi holder endene på 60 og 20 grader. gammel.copy() lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. range(1, 4) gir plassene 1, 2 og 3."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-tabell","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-tabell","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = list(range(11))\nu = [20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20]\nr = 0.25\ndt = 1\nbilder = [u]\nfor steg in range(40):\n    ny = u.copy()\n    for i in range(1, 10):\n        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])\n    u = ny\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\", ylim=(15, 85))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6dce71932cbba253","ctm-store-id":"rod-g-film","ctm-store-save":true,"ctm-store-source":"524d951b29da77a0","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvor forsvinner toppen?\nVi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80 °C ved start. Vi har nå 11 målepunkter. Hvilke to punkter blir først varmere?\nKjør animasjonen. Det er nok å følge de første linjene ned til bilder.append. Resten av koden viser temperaturene som en film. Prøv også r = 0.1. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"dt = 1\nr = 0.25*dt\nV, M, H = 20, 80, 20\nprint(\"Vekter:\", r, 1-2*r, r)\nprint(\"Ny temperatur:\", r*V + (1-2*r)*M + r*H)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"12f7ce7cb234c431","ctm-store-id":"rod-g-steg","ctm-store-save":true,"ctm-store-source":"b45be23605bd77ce","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Test grensen\nBruk \\(h=1\\) cm og \\(\\kappa=0{,}25\\) cm²/s. Prøv dt lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-steg","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-steg","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 8\nm = 16\nT = 4\nkappa = 0.25\nh = 4/n\ndt = T/m\nr = kappa*dt/h**2\nprint(\"r =\", r)\n\nx = np.linspace(0, 4, n+1)\nk = np.pi/4\nu = 20 + 40*np.sin(k*x)\nu[0] = u[-1] = 20\nfor steg in range(m):\n    ny = u.copy()\n    for i in range(1, n):\n        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])\n    u = ny\n\neksakt = 20 + 40*np.exp(-kappa*k**2*T)*np.sin(k*x)\nfeil = abs(u-eksakt)\nprint(\"Største feil i grader:\", max(feil))\nfig, ax = plt.subplots()\nax.plot(x, eksakt, label=\"Nøyaktige verdier\")\nax.plot(x, u, \"o\", label=\"Euler\")\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2cde465a8dd96232","ctm-store-id":"rod-g-feil","ctm-store-save":true,"ctm-store-source":"fbd2fc41f93d1efc","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"En løsning vi kjenner\nVi går tilbake til staven fra uke 1. Lengden er 4 cm, begge endene holdes på 20 °C og \\(\\kappa=0{,}25\\) cm²/s. Med \\(k=\\pi/4\\) og \\(b=\\kappa k^2\\) er den nøyaktige løsningen\n\\[\nu(x,t)=20+40e^{-bt}\\sin(kx).\n\\]\nVed \\(t=0\\) kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.\nVi velger \\(n\\) intervaller og \\(m\\) tidssteg. Da er \\(h=4/n\\) og \\(\\Delta t=T/m\\). Legg merke til at range(1, n) hopper over begge endene. De ligger fast på 20 °C."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-feil","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-feil","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nkappa = 0.10\nn = 8\nm = 32\nh = 4/n\ndt = 8/m\nr = kappa*dt/h**2\nprint(\"r =\", r)\n\nx = np.linspace(0, 4, n+1)\nu = 20 + 40*np.sin(np.pi*x/4)\nu[0] = u[-1] = 20\nfor steg in range(m):\n    ny = u.copy()\n    for i in range(1, n):\n        ny[i] = u[i]  # Legg til endringen i temperatur\n    u = ny\n\nprint(\"Høyeste temperatur:\", max(u))","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d64618919d7f68ec","ctm-store-id":"rod-g-oppgave","ctm-store-save":true,"ctm-store-source":"1d1aed293d5ee06b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvilket materiale kjøles raskt nok?\nTre staver har samme lengde og starttemperatur. Materialene har \\(\\kappa\\) lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er \\(20+40\\sin(\\pi x/4)\\) på intervallet \\(0\\le x\\le 4\\).\nBruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for alle tre materialene. Velg deretter et passende antall steg.\nStartkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.\nGjenta med dobbelt så mange intervaller og et nytt valg av tidssteg. Sammenlign med den nøyaktige temperaturen i midten. For hvilket materiale er det viktigst å vite hvor stor feilen er?\nBegrunn anbefalingen din med både temperaturer og et anslag for feilen. Hvorfor er det utilstrekkelig å vise at programmet kjører uten feilmelding?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Sammenlign tre staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [20, 20, 80, 20, 20]\nny = u.copy()\nfor i in range(1, 4):\n    ny[i] = u[i] + 0.25*(ny[i-1]-2*u[i]+u[i+1])\nprint(ny)","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"378fe73c0ac67f28","ctm-store-id":"debug-g24-rod","ctm-store-save":true,"ctm-store-source":"0f4de9de3b68089e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En skjev temperaturprofil\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-rod","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-rod","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/rod.html">4 – Varme i en stav</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/rod.html">4 – Varmeligningen og Eulers metode</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -326,37 +326,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/readings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperatur i rom og tid</span></a>
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/rod.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">4 – Varme i en stav</span></a>
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/flow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Transport i et rør</span></a>
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/string.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Bølger på en streng</span></a>
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/rod.html">4 – Varme i en stav</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/rod.html">4 – Varmeligningen og Eulers metode</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">4 – Varme i en stav</h1>
+<h1 class="title">4 – Varmeligningen og Eulers metode</h1>
 </div>
 
 
@@ -442,9 +442,10 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>En varm flekk på en stav blir kjøligere mens områdene ved siden av blir varmere. Hvor mye endres temperaturen på ett sekund? Vi skal regne på ett punkt først. Deretter får Python gjenta samme beregning langs hele staven.</p>
+<p>Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.</p>
+<p>Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Ett sekund om gangen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 En varm flekk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Når steget blir for stort</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Eulers metode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 En varm flekk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Stabilitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Måling av feil</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="oppdater" class="ctm-tab-target">
@@ -452,8 +453,13 @@ window.Quarto = {
 </div>
 <section id="fra-tre-temperaturer-til-én-ny" class="level3">
 <h3 class="anchored" data-anchor-id="fra-tre-temperaturer-til-én-ny">Fra tre temperaturer til én ny</h3>
-<p>Vi bruker <a href="../pages/readings.html#sjekk">varmeligningen</a> <span class="math inline">\(u_t=\kappa u_{xx}\)</span>. En temperatur som nå er <span class="math inline">\(M\)</span> og endrer seg med <span class="math inline">\(u_t\)</span> grader per sekund, vil etter en kort tid <span class="math inline">\(\Delta t\)</span> være omtrent <span class="math inline">\(M+\Delta t\,u_t\)</span>. Vi bruker stigningen ved starten av steget. Dette kalles <strong>Eulers metode</strong>.</p>
-<p>Med naboene <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span> i avstand <span class="math inline">\(h\)</span> har vi <a href="../pages/grid.html#pde-2-3">et anslag for den andrederiverte</a>. Sett det inn i varmeligningen. Samle først tallene som er like for alle punktene i én vekt <span class="math inline">\(r\)</span>.</p>
+<p>Vi bruker <a href="../pages/readings.html#sjekk">varmeligningen</a> <span class="math inline">\(u_t=\kappa u_{xx}\)</span>. En temperatur som nå er <span class="math inline">\(M\)</span> og endrer seg med <span class="math inline">\(u_t\)</span> grader per sekund, vil etter en kort tid <span class="math inline">\(\Delta t\)</span> være omtrent <span class="math inline">\(M+\Delta t\,u_t\)</span>. Vi bruker stigningen ved starten av steget. Dette kalles <strong>eksplisitt Euler</strong> fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.</p>
+<p>La <span class="math inline">\(u_i^n\)</span> være temperaturanslaget ved <span class="math inline">\(x_i=ih\)</span> og <span class="math inline">\(t_n=n\Delta t\)</span>. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for <span class="math inline">\(V=u_{i-1}^n\)</span>, <span class="math inline">\(M=u_i^n\)</span> og <span class="math inline">\(H=u_{i+1}^n\)</span>. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi</p>
+<p><span class="math display">\[
+\frac{M_{\text{ny}}-M}{\Delta t}
+=\kappa\frac{V-2M+H}{h^2}.
+\]</span></p>
+<p>På høyre side kjenner vi igjen <a href="../pages/grid.html#pde-2-3">anslaget for den andrederiverte</a>. Gang med <span class="math inline">\(\Delta t\)</span> og samle tallene som er like for alle punktene, i én vekt <span class="math inline">\(r\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
 r&amp;=\frac{\kappa\Delta t}{h^2},\\
@@ -491,9 +497,17 @@ M_{\text{ny}}&amp;=M+r(V-2M+H).
 <h3 class="anchored" data-anchor-id="kan-en-stav-bli-kaldere-enn-begge-endene">Kan en stav bli kaldere enn begge endene?</h3>
 <p>Vi skriver samme oppdatering på en annen måte,</p>
 <p><span class="math display">\[
-M_{\text{ny}}=rV+(1-2r)M+rH.
+M_{\text{ny}}=r(V+H)+(1-2r)M.
 \]</span></p>
 <p>De tre vektene summerer seg til 1. Når <span class="math inline">\(0\leq r\leq 1/2\)</span>, er alle vektene ikke-negative. Da ligger den nye verdien alltid mellom den laveste og den høyeste av de tre gamle. Dette er en trygg regel for tidssteget med vår metode i én romretning.</p>
+<p>Hva kan skje med små avvik? Tenk deg at annenhver verdi er <span class="math inline">\(\varepsilon\)</span> for høy og annenhver <span class="math inline">\(\varepsilon\)</span> for lav. Ved et indre punkt med avvik <span class="math inline">\(+\varepsilon\)</span> og to naboer med <span class="math inline">\(-\varepsilon\)</span> blir avviket etter ett steg</p>
+<p><span class="math display">\[
+\begin{gathered}
+-2r\varepsilon+(1-2r)\varepsilon\\
+=(1-4r)\varepsilon.
+\end{gathered}
+\]</span></p>
+<p>For <span class="math inline">\(r&gt;1/2\)</span> er <span class="math inline">\(|1-4r|&gt;1\)</span>. I et langt, vekslende mønster kan små feil dermed vokse og skifte fortegn fra steg til steg. Det er en grunn til at vi undersøker <strong>stabilitet</strong> før vi stoler på en beregning. Ved <span class="math inline">\(r=1/2\)</span> blir dette mønsteret ikke dempet i det indre.</p>
 </section>
 <section id="test-grensen" class="level3">
 <h3 class="anchored" data-anchor-id="test-grensen">Test grensen</h3>
@@ -505,6 +519,45 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="sammenligning" class="ctm-tab-target">
+
+</div>
+<section id="en-løsning-vi-kjenner" class="level3">
+<h3 class="anchored" data-anchor-id="en-løsning-vi-kjenner">En løsning vi kjenner</h3>
+<p>Vi går tilbake til <a href="../pages/readings.html#start-rand">staven fra uke 1</a>. Lengden er 4 cm, begge endene holdes på 20 °C og <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s. Med <span class="math inline">\(k=\pi/4\)</span> og <span class="math inline">\(b=\kappa k^2\)</span> er den nøyaktige løsningen</p>
+<p><span class="math display">\[
+u(x,t)=20+40e^{-bt}\sin(kx).
+\]</span></p>
+<p>Ved <span class="math inline">\(t=0\)</span> kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.</p>
+<p>Vi velger <span class="math inline">\(n\)</span> intervaller og <span class="math inline">\(m\)</span> tidssteg. Da er <span class="math inline">\(h=4/n\)</span> og <span class="math inline">\(\Delta t=T/m\)</span>. Legg merke til at <code>range(1, n)</code> hopper over begge endene. De ligger fast på 20 °C.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="når-to-kurver-ser-like-ut" class="level3">
+<h3 class="anchored" data-anchor-id="når-to-kurver-ser-like-ut">Når to kurver ser like ut</h3>
+<p><code>abs(u-eksakt)</code> finner den absolutte feilen ved hvert gitterpunkt. Vi bruker den største av disse feilene som ett mål for hele staven ved <span class="math inline">\(T=4\)</span> s.</p>
+<p>Prøv parene <span class="math inline">\((n,m)=(8,16)\)</span>, <span class="math inline">\((16,64)\)</span> og <span class="math inline">\((32,256)\)</span>. Hvorfor beholder vi samme <span class="math inline">\(r\)</span>? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.</p>
+<p>For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden <span class="math inline">\(\Delta t\)</span> fra Euler og et av størrelsesorden <span class="math inline">\(h^2\)</span> fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. <strong>Bare</strong> å øke antall tidssteg fjerner ikke feilen i rom. Prøv <code>n = 8</code> sammen med <code>m = 256</code> og sammenlign.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="hvilket-materiale-kjøles-raskt-nok" class="level3">
+<h3 class="anchored" data-anchor-id="hvilket-materiale-kjøles-raskt-nok">Hvilket materiale kjøles raskt nok?</h3>
+<p>Tre staver har samme lengde og starttemperatur. Materialene har <span class="math inline">\(\kappa\)</span> lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er <span class="math inline">\(20+40\sin(\pi x/4)\)</span> på intervallet <span class="math inline">\(0\le x\le 4\)</span>.</p>
+<ol type="1">
+<li>Bruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for <strong>alle tre</strong> materialene. Velg deretter et passende antall steg.</li>
+<li>Startkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.</li>
+<li>Gjenta med dobbelt så mange intervaller og et nytt valg av tidssteg. Sammenlign med den nøyaktige temperaturen i midten. For hvilket materiale er det viktigst å vite hvor stor feilen er?</li>
+<li>Begrunn anbefalingen din med både temperaturer og et anslag for feilen. Hvorfor er det utilstrekkelig å vise at programmet kjører uten feilmelding?</li>
+</ol>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
@@ -512,7 +565,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <section id="temperaturene-rundt-midten" class="level4">
 <h4 class="anchored" data-anchor-id="temperaturene-rundt-midten">1. Temperaturene rundt midten</h4>
 <p>Fullfør <code>forskjell(V, M, H)</code>. Du får tre naboverdier fra venstre mot høyre. Returner uttrykket <span class="math inline">\(V-2M+H\)</span> som brukes i varmesteget.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-forskjell" data-ctm-runtime-id="ctm-block-4" data-ctm-source="bef399c06e3996e6" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-forskjell" data-ctm-runtime-id="ctm-block-6" data-ctm-source="bef399c06e3996e6" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -524,7 +577,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <section id="vekten-til-en-nabo" class="level4">
 <h4 class="anchored" data-anchor-id="vekten-til-en-nabo">2. Vekten til en nabo</h4>
 <p>Fullfør <code>vekt(k, dt, h)</code>. Returner <span class="math inline">\(r=k\)</span> ganger tidssteget <code>dt</code> delt på kvadratet av avstanden <span class="math inline">\(h&gt;0\)</span>. Her er <span class="math inline">\(k\)</span> verdien av varmeledningstallet i ligningen.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-vekt" data-ctm-runtime-id="ctm-block-5" data-ctm-source="de75ebea1b8fc231" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-vekt" data-ctm-runtime-id="ctm-block-7" data-ctm-source="de75ebea1b8fc231" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -536,7 +589,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <section id="en-ny-temperatur" class="level4">
 <h4 class="anchored" data-anchor-id="en-ny-temperatur">3. En ny temperatur</h4>
 <p>Fullfør <code>ny(M, r, endring)</code>. Her er <code>endring</code> allerede beregnet som <span class="math inline">\(V-2M+H\)</span>. Returner temperaturen ett steg senere når midtverdien er <span class="math inline">\(M\)</span> og nabovekten er <span class="math inline">\(r\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-ny" data-ctm-runtime-id="ctm-block-6" data-ctm-source="06387e2b92cd8bee" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-ny" data-ctm-runtime-id="ctm-block-8" data-ctm-source="06387e2b92cd8bee" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -548,7 +601,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <section id="midtvekten" class="level4">
 <h4 class="anchored" data-anchor-id="midtvekten">4. Midtvekten</h4>
 <p>Rett <code>midtvekt(r)</code>. Begge naboer har vekt <span class="math inline">\(r\)</span>. Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-midtvekt" data-ctm-runtime-id="ctm-block-7" data-ctm-source="d0ad10fc0dabbf7f" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-midtvekt" data-ctm-runtime-id="ctm-block-9" data-ctm-source="d0ad10fc0dabbf7f" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -560,7 +613,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <section id="trygt-tidssteg" class="level4">
 <h4 class="anchored" data-anchor-id="trygt-tidssteg">5. Trygt tidssteg</h4>
 <p>Rett <code>grense(h, k)</code>. Programmet mangler en faktor. Returner det største tidssteget som gir en nabovekt på høyst 0,5 når avstanden er <span class="math inline">\(h\)</span> og <span class="math inline">\(k\)</span> er positiv.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-grense" data-ctm-runtime-id="ctm-block-8" data-ctm-source="7d071d2c3dd22a75" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-grense" data-ctm-runtime-id="ctm-block-10" data-ctm-source="7d071d2c3dd22a75" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -573,7 +626,7 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 <h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – En skjev temperaturprofil</h3>
 <p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
 <p>Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten.</p>
-<div id="qpyodide-insertion-location-4"></div>
+<div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
@@ -584,9 +637,9 @@ M_{\text{ny}}=rV+(1-2r)M+rH.
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-forskjell","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"bef399c06e3996e6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-vekt","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"de75ebea1b8fc231"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-ny","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"06387e2b92cd8bee"},{"component":"pyodide-interaktiv","id":"rod-g-tabell","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"09d64111abf03794"},{"component":"pyodide-interaktiv","id":"extra:rod-g-tabell","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"b89d622be87893f9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-midtvekt","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"d0ad10fc0dabbf7f"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-grense","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"7d071d2c3dd22a75"},{"component":"pyodide-interaktiv","id":"rod-g-film","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"524d951b29da77a0"},{"component":"pyodide-interaktiv","id":"extra:rod-g-film","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"6dce71932cbba253"},{"component":"pyodide-interaktiv","id":"rod-g-steg","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"b45be23605bd77ce"},{"component":"pyodide-interaktiv","id":"extra:rod-g-steg","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"12f7ce7cb234c431"},{"component":"pyodide-interaktiv","id":"debug-g24-rod","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"0f4de9de3b68089e"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-rod","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"378fe73c0ac67f28"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-forskjell","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"bef399c06e3996e6"},{"component":"pyodide-interaktiv","id":"rod-g-tabell","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"09d64111abf03794"},{"component":"pyodide-interaktiv","id":"extra:rod-g-tabell","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"b89d622be87893f9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-vekt","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"de75ebea1b8fc231"},{"component":"pyodide-interaktiv","id":"rod-g-film","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"524d951b29da77a0"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-ny","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"06387e2b92cd8bee"},{"component":"pyodide-interaktiv","id":"extra:rod-g-film","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"6dce71932cbba253"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-midtvekt","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"d0ad10fc0dabbf7f"},{"component":"pyodide-interaktiv","id":"rod-g-steg","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"b45be23605bd77ce"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-rod-grense","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"7d071d2c3dd22a75"},{"component":"pyodide-interaktiv","id":"extra:rod-g-steg","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"12f7ce7cb234c431"},{"component":"pyodide-interaktiv","id":"rod-g-feil","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"fbd2fc41f93d1efc"},{"component":"pyodide-interaktiv","id":"extra:rod-g-feil","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"2cde465a8dd96232"},{"component":"pyodide-interaktiv","id":"rod-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"1d1aed293d5ee06b"},{"component":"pyodide-interaktiv","id":"extra:rod-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"d64618919d7f68ec"},{"component":"pyodide-interaktiv","id":"debug-g24-rod","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"0f4de9de3b68089e"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-rod","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"378fe73c0ac67f28"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib"]},"packages":["matplotlib"],"release":"0.28.3","v":1}</script>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
 <script>
@@ -1141,13 +1194,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/plate.html" class="pagination-link" aria-label="3 – Temperatur i en plate i likevekt">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Temperatur i en plate i likevekt</span>
+      <a href="../pages/plate.html" class="pagination-link" aria-label="3 – Laplaces og Poissons ligninger i en plate">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Laplaces og Poissons ligninger i en plate</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/flow.html" class="pagination-link" aria-label="5 – Transport i et rør">
-        <span class="nav-page-text">5 – Transport i et rør</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/flow.html" class="pagination-link" aria-label="5 – Transportligningen og oppstrømsmetoden">
+        <span class="nav-page-text">5 – Transportligningen og oppstrømsmetoden</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

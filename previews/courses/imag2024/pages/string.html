@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>6 – Bølger på en streng – IMAG2024 · Gjøvik</title>
+<title>6 – Bølgeligningen og stående bølger – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"start = [0, 0, 2, 0, 0]\nfor i in [1, 2, 3]:\n    ny = (start[i-1] + start[i+1])/2\n    print(\"Plass i listen:\", i, \"Nytt utslag i cm:\", ny)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"aa365621b039628f","ctm-store-id":"string-g-start","ctm-store-save":true,"ctm-store-source":"4ad8d0d9d6acbd9c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se på første bevegelse\nVi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er \\(h=1\\) m. Vi velger \\(c=1\\) m/s og \\(\\Delta t=1\\) s, slik at bølgen beveger seg ett mellomrom per steg.\nMed null startfart blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-start","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-start","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"venstre = 0\nhoyre = 0\nforrige = 2\nneste = venstre + hoyre - forrige\nprint(\"Neste utslag i cm:\", neste)","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"cdce63eedff623b1","ctm-store-id":"string-g-minne","ctm-store-save":true,"ctm-store-source":"e2d3c7347af0c765","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme utslag, ulik bevegelse\nTenk deg at begge naboene og midten er i null nå. Prøv forrige lik 2 og deretter \\(-2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-minne","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-minne","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\ntopp = 5\ndt = 0.25\nx = [i/4 for i in range(41)]\nstart = [2*max(0, 1-abs(sted-topp)) for sted in x]\nu = [0]*41\nfor i in range(1, 40):\n    u[i] = (start[i-1] + start[i+1])/2\n\nbilder = [start, u]\nfor steg in range(47):\n    forrige = bilder[-2]\n    ny = [0]*41\n    for i in range(1, 40):\n        ny[i] = u[i-1] + u[i+1] - forrige[i]\n    u = ny\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Utslag (cm)\", ylim=(-2.3, 2.3))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c45ef2952f845bd5","ctm-store-id":"string-g-film","ctm-store-save":true,"ctm-store-source":"d222638ed9526726","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Følg toppene i animasjonen\nFor å se bevegelsen bedre bruker vi nå \\(h=0{,}25\\) m og \\(\\Delta t=0{,}25\\) s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.\nSe på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med topp = 3 for å flytte starttoppen til venstre."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nforrige = [0, 0, 2, 0, 0]\nu = [0, 1, 0, 1, 0]\nfor n in [2, 3, 4]:\n    ny = [0, 0, 0, 0, 0]\n    for i in range(1, 4):\n        ny[i] = u[i-1] + u[i+1] + forrige[i]\n    forrige = u\n    u = ny\n    print(\"Steg\", n, u)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5faea348baac8c47","ctm-store-id":"debug-g24-string","ctm-store-save":true,"ctm-store-source":"afb84bda087775ba","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En streng som ikke svinger tilbake\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nStrengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-string","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-string","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"start = [0, 0, 2, 0, 0]\nfor i in [1, 2, 3]:\n    ny = (start[i-1] + start[i+1])/2\n    print(\"Plass i listen:\", i, \"Nytt utslag i cm:\", ny)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"aa365621b039628f","ctm-store-id":"string-g-start","ctm-store-save":true,"ctm-store-source":"4ad8d0d9d6acbd9c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se på første bevegelse\nVi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er \\(h=1\\) m. Vi velger \\(c=1\\) m/s og \\(\\Delta t=1\\) s, slik at bølgen beveger seg ett mellomrom per steg.\nMed null startfart blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-start","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-start","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"V, M, H = 0, 2, 0\nv = 1\ndt = 0.5\nc = 1\nh = 1\nnu = c*dt/h\nN = M + dt*v + nu**2/2*(V-2*M+H)\nprint(\"Første utslag i cm:\", N)","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"864eacbf47fdb3e1","ctm-store-id":"string-g-fart","ctm-store-save":true,"ctm-store-source":"037a8237d668a8ce","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Det første steget er annerledes\nVed start mangler vi \\(F\\). I stedet kjenner vi startfarten \\(v\\) i punktet. Bruk en sentral differanse i tid, \\((N-F)/(2\\Delta t)=v\\). Da er \\(F=N-2\\Delta t\\,v\\). Sett dette inn i den generelle formelen over og samle de to leddene med \\(N\\). Første steg blir\n\\[\nN=M+\\Delta t\\,v+\\frac{\\nu^2}{2}D.\n\\]\nMed null startfart og \\(\\nu=1\\) står vi igjen med \\(N=(V+H)/2\\). Prøv nå et punkt med \\(V=H=0\\), \\(M=2\\) cm og startfart 1 cm/s. Sett \\(h=1\\) m, \\(c=1\\) m/s og \\(\\Delta t=0{,}5\\) s. Regn ut de tre bidragene før du kjører."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-fart","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-fart","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"venstre = 0\nhoyre = 0\nforrige = 2\nneste = venstre + hoyre - forrige\nprint(\"Neste utslag i cm:\", neste)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"cdce63eedff623b1","ctm-store-id":"string-g-minne","ctm-store-save":true,"ctm-store-source":"e2d3c7347af0c765","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme utslag, ulik bevegelse\nTenk deg at begge naboene og midten er i null nå. Prøv forrige lik 2 og deretter \\(-2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-minne","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-minne","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\ntopp = 5\ndt = 0.25\nx = [i/4 for i in range(41)]\nstart = [2*max(0, 1-abs(sted-topp)) for sted in x]\nu = [0]*41\nfor i in range(1, 40):\n    u[i] = (start[i-1] + start[i+1])/2\n\nbilder = [start, u]\nfor steg in range(47):\n    forrige = bilder[-2]\n    ny = [0]*41\n    for i in range(1, 40):\n        ny[i] = u[i-1] + u[i+1] - forrige[i]\n    u = ny\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Utslag (cm)\", ylim=(-2.3, 2.3))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c45ef2952f845bd5","ctm-store-id":"string-g-film","ctm-store-save":true,"ctm-store-source":"d222638ed9526726","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Følg toppene i animasjonen\nFor å se bevegelsen bedre bruker vi nå \\(h=0{,}25\\) m og \\(\\Delta t=0{,}25\\) s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.\nSe på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med topp = 3 for å flytte starttoppen til venstre."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nL = 10\nc = 1\np = 2\nk = p*np.pi/L\nT = 2*L/(p*c)\nx = np.linspace(0, L, 201)\nfig, ax = plt.subplots()\nfor t in [0, T/4, T/2]:\n    u = 2*np.sin(k*x)*np.cos(c*k*t)\n    ax.plot(x, u, label=f\"{t:.2f} s\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Utslag (cm)\")\nax.legend()\nplt.show()\nprint(\"Periode i sekunder:\", T)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a843f53fd2342602","ctm-store-id":"string-g-staaende","ctm-store-save":true,"ctm-store-source":"3f22d0f61483b5e8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme streng, flere svingemønstre\nVi velger \\(L=10\\) m, \\(c=1\\) m/s og \\(p=2\\). Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-staaende","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-staaende","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nh = 10/n\ndt = h/2\nc = 1\nnu = c*dt/h\nfart = 0\nx = np.linspace(0, 10, n+1)\nstart = 2*np.sin(np.pi*x/10)\nstart[0] = start[-1] = 0\nv = fart*np.sin(np.pi*x/10)\n\nu = start.copy()\nfor i in range(1, n):\n    D = start[i-1] - 2*start[i] + start[i+1]\n    u[i] = start[i] + dt*v[i]  # Legg til et ledd med D\n\nforrige = start\nmidt = [start[n//2], u[n//2]]\nsteg = round(20/dt)\nfor j in range(1, steg):\n    ny = u.copy()\n    for i in range(1, n):\n        D = u[i-1] - 2*u[i] + u[i+1]\n        ny[i] = 2*u[i] - forrige[i]  # Legg til et ledd med D\n    forrige = u\n    u = ny\n    midt.append(u[n//2])\n\ntid = np.linspace(0, 20, steg+1)\nprint(\"Ved 5 s:\", midt[round(5/dt)])\nfig, ax = plt.subplots()\nax.plot(tid, midt)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Utslag i midten (cm)\")\nplt.show()","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"74c744cfd60d6488","ctm-store-id":"string-g-oppgave","ctm-store-save":true,"ctm-store-source":"52e82aadc42ceed1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"Kan vi se forskjell på to måter å starte på?\nStrengen er 10 m lang, begge endene står fast og \\(c=1\\) m/s. I begge forsøk starter vi med \\(u(x,0)=2\\sin(\\pi x/10)\\) cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi den startfart \\(v(x)=\\sin(\\pi x/10)\\) cm/s.\nFinn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?\nProgrammet nedenfor bruker et halvt gittersteg per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.\nKjør først med fart = 0 og deretter med fart = 1. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?\nSett \\(k=\\pi/10\\). Prøv en løsning \\(u(x,t)=A(t)\\sin(kx)\\) der\n\\[\nA(t)=2\\cos(ckt)+B\\sin(ckt).\n\\]\nBestem \\(B\\) fra startfarten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både \\(h\\) og \\(\\Delta t\\) og gjenta."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"string-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"string-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"En 10 m streng med faste ender, c=1, starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og startfart sin(pi x/10). Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nforrige = [0, 0, 2, 0, 0]\nu = [0, 1, 0, 1, 0]\nfor n in [2, 3, 4]:\n    ny = [0, 0, 0, 0, 0]\n    for i in range(1, 4):\n        ny[i] = u[i-1] + u[i+1] + forrige[i]\n    forrige = u\n    u = ny\n    print(\"Steg\", n, u)","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5faea348baac8c47","ctm-store-id":"debug-g24-string","ctm-store-save":true,"ctm-store-source":"afb84bda087775ba","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En streng som ikke svinger tilbake\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nStrengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-string","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-string","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/string.html">6 – Bølger på en streng</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/string.html">6 – Bølgeligningen og stående bølger</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -326,37 +326,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/readings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperatur i rom og tid</span></a>
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/rod.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varme i en stav</span></a>
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/flow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Transport i et rør</span></a>
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/string.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">6 – Bølger på en streng</span></a>
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/string.html">6 – Bølger på en streng</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/string.html">6 – Bølgeligningen og stående bølger</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">6 – Bølger på en streng</h1>
+<h1 class="title">6 – Bølgeligningen og stående bølger</h1>
 </div>
 
 
@@ -442,9 +442,10 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Trekk midten av en stram streng opp og slipp den uten å gi den et dytt. Begge endene er festet. Hvorfor beveger midten seg ned igjen? Og hvorfor fortsetter den forbi hvilestillingen?</p>
+<p>Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?</p>
+<p>Denne uken skal vi bruke både startformen og startfarten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Fra form til bevegelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 To tider i minnet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Når bølgen treffer enden</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Utslag og fart</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Tidssteg</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Refleksjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Stående bølger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">6.6 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="streng" class="ctm-tab-target">
@@ -465,6 +466,14 @@ u_{tt}=c^2u_{xx}.
 <li>Hva skjer ved endene? For en streng med lengde <span class="math inline">\(L\)</span> og faste ender er <span class="math inline">\(u(0,t)=u(L,t)=0\)</span>.</li>
 </ul>
 </section>
+<section id="fra-krefter-til-bølgefart" class="level3">
+<h3 class="anchored" data-anchor-id="fra-krefter-til-bølgefart">Fra krefter til bølgefart</h3>
+<p>Tenk på en kort bit av strengen med lengde <span class="math inline">\(h\)</span>, masse per lengdeenhet <span class="math inline">\(\mu\)</span> og tilnærmet konstant strekkraft <span class="math inline">\(S\)</span>. For små helninger er den vertikale delen av kraften omtrent strekkraften ganger helningen. Endene av biten trekkes i motsatt retning. Sett <span class="math inline">\(a=u_x(x,t)\)</span> og <span class="math inline">\(b=u_x(x+h,t)\)</span> for helningene i endene av biten. Med alle lengder i meter gir Newtons andre lov</p>
+<p><span class="math display">\[
+\mu h\,u_{tt}\approx S(b-a).
+\]</span></p>
+<p>Del på <span class="math inline">\(h\)</span> og la <span class="math inline">\(h\)</span> gå mot null. Vi får <span class="math inline">\(\mu u_{tt}=S u_{xx}\)</span>, altså <span class="math inline">\(c=\sqrt{S/\mu}\)</span>. Dobler vi strekkraften, hvor mye øker bølgefarten? Om vi oppgir alle utslag i centimeter i stedet, blir begge sider av bølgeligningen ganget med samme faktor.</p>
+</section>
 <section id="se-på-første-bevegelse" class="level3">
 <h3 class="anchored" data-anchor-id="se-på-første-bevegelse">Se på første bevegelse</h3>
 <p>Vi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er <span class="math inline">\(h=1\)</span> m. Vi velger <span class="math inline">\(c=1\)</span> m/s og <span class="math inline">\(\Delta t=1\)</span> s, slik at bølgen beveger seg ett mellomrom per steg.</p>
@@ -483,20 +492,35 @@ u_{tt}=c^2u_{xx}.
 <p>Vi har brukt nabopunkter til å beregne <span class="math inline">\(u_{xx}\)</span>. Vi kan gjøre akkurat det samme i tid. La <span class="math inline">\(M\)</span> være utslaget nå, <span class="math inline">\(F\)</span> utslaget ved forrige tidspunkt og <span class="math inline">\(N\)</span> utslaget ved neste. <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span> er naboene nå.</p>
 <p><span class="math display">\[
 \begin{aligned}
-u_{tt}&amp;\approx (N-2M+F)/(\Delta t)^2,\\
-u_{xx}&amp;\approx (V-2M+H)/h^2.
+u_{tt}&amp;\approx \frac{N-2M+F}{(\Delta t)^2},\\
+u_{xx}&amp;\approx \frac{V-2M+H}{h^2}.
 \end{aligned}
 \]</span></p>
-<p>I vårt eksempel er <span class="math inline">\(c\Delta t=h\)</span>. Setter vi anslagene inn i bølgeligningen, får vi <span class="math inline">\(N-2M+F=V-2M+H\)</span>. De to leddene med <span class="math inline">\(M\)</span> faller bort. Dermed er</p>
+<p>Kall differansen i rom <span class="math inline">\(D=V-2M+H\)</span> og sett <span class="math inline">\(\nu=c\Delta t/h\)</span>. Vi setter anslagene inn i bølgeligningen, ganger med <span class="math inline">\((\Delta t)^2\)</span> og løser for det nye utslaget.</p>
+<p><span class="math display">\[
+N=2M-F+\nu^2D.
+\]</span></p>
+<p>Stabilitetskravet for denne eksplisitte metoden i én romretning er <span class="math inline">\(\nu\leq1\)</span>. Bølgen kan altså gå høyst én gitteravstand per steg. En måte å forstå begrensningen på er å følge et utslag som begynner i ett punkt. Metoden kan bare gi det videre til de nærmeste naboene i første steg. Hvis den fysiske bølgen går raskere, klarer ikke beregningen å følge den.</p>
+<p>I eksempelet fra første fane er <span class="math inline">\(\nu=1\)</span>. Leddet <span class="math inline">\(2M\)</span> faller da bort mot <span class="math inline">\(-2M\)</span>, og vi får</p>
 <p><span class="math display">\[
 N=V+H-F.
 \]</span></p>
-<p>Ved start mangler vi <span class="math inline">\(F\)</span>. Null startfart betyr at vi kan bruke det symmetriske anslaget <span class="math inline">\((N-F)/(2\Delta t)=0\)</span>. Da er <span class="math inline">\(N=F\)</span> og første steg blir <span class="math inline">\(N=(V+H)/2\)</span>.</p>
+</section>
+<section id="det-første-steget-er-annerledes" class="level3">
+<h3 class="anchored" data-anchor-id="det-første-steget-er-annerledes">Det første steget er annerledes</h3>
+<p>Ved start mangler vi <span class="math inline">\(F\)</span>. I stedet kjenner vi startfarten <span class="math inline">\(v\)</span> i punktet. Bruk en sentral differanse i tid, <span class="math inline">\((N-F)/(2\Delta t)=v\)</span>. Da er <span class="math inline">\(F=N-2\Delta t\,v\)</span>. Sett dette inn i den generelle formelen over og samle de to leddene med <span class="math inline">\(N\)</span>. Første steg blir</p>
+<p><span class="math display">\[
+N=M+\Delta t\,v+\frac{\nu^2}{2}D.
+\]</span></p>
+<p>Med null startfart og <span class="math inline">\(\nu=1\)</span> står vi igjen med <span class="math inline">\(N=(V+H)/2\)</span>. Prøv nå et punkt med <span class="math inline">\(V=H=0\)</span>, <span class="math inline">\(M=2\)</span> cm og startfart 1 cm/s. Sett <span class="math inline">\(h=1\)</span> m, <span class="math inline">\(c=1\)</span> m/s og <span class="math inline">\(\Delta t=0{,}5\)</span> s. Regn ut de tre bidragene før du kjører.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Fartsleddet gir <span class="math inline">\(+0{,}5\)</span> cm og krumningen gir <span class="math inline">\(-0{,}5\)</span> cm. Punktet har samme utslag ved de to tidene. Betyr det at det har stått stille?</p>
 </section>
 <section id="samme-utslag-ulik-bevegelse" class="level3">
 <h3 class="anchored" data-anchor-id="samme-utslag-ulik-bevegelse">Samme utslag, ulik bevegelse</h3>
 <p>Tenk deg at begge naboene og midten er i null nå. Prøv <code>forrige</code> lik 2 og deretter <span class="math inline">\(-2\)</span>.</p>
-<div id="qpyodide-insertion-location-2"></div>
+<div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med forrige utslag 2 blir neste utslag <span class="math inline">\(-2\)</span>. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.</p>
 </section>
@@ -505,11 +529,15 @@ N=V+H-F.
 <div id="refleksjon" class="ctm-tab-target">
 
 </div>
+<section id="hvorfor-snur-fortegnet" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-snur-fortegnet">Hvorfor snur fortegnet?</h3>
+<p>Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved <span class="math inline">\(x=0\)</span>, kan vi skrive en bølge som går mot venstre som <span class="math inline">\(f(x+ct)\)</span>. Den reflekterte bølgen <span class="math inline">\(-f(ct-x)\)</span> går mot høyre. Ved <span class="math inline">\(x=0\)</span> får vi <span class="math inline">\(f(ct)-f(ct)=0\)</span>. En topp kommer derfor tilbake som en bølgedal.</p>
+</section>
 <section id="følg-toppene-i-animasjonen" class="level3">
 <h3 class="anchored" data-anchor-id="følg-toppene-i-animasjonen">Følg toppene i animasjonen</h3>
 <p>For å se bevegelsen bedre bruker vi nå <span class="math inline">\(h=0{,}25\)</span> m og <span class="math inline">\(\Delta t=0{,}25\)</span> s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.</p>
 <p>Se på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med <code>topp = 3</code> for å flytte starttoppen til venstre.</p>
-<div id="qpyodide-insertion-location-3"></div>
+<div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p><code>bilder[-2]</code> er det nest siste bildet i listen. Når <code>topp = 5</code>, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på <span class="math inline">\(-2\)</span> cm.</p>
 </section>
@@ -545,6 +573,53 @@ N=V+H-F.
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="staaende" class="ctm-tab-target">
+
+</div>
+<section id="når-noen-punkter-alltid-står-stille" class="level3">
+<h3 class="anchored" data-anchor-id="når-noen-punkter-alltid-står-stille">Når noen punkter alltid står stille</h3>
+<p>Etter en refleksjon kan bølger som går hver sin vei, ligge oppå hverandre. Sinusformede bølger med samme amplitude og frekvens kan da danne en <strong>stående bølge</strong>. Vi prøver en løsning med fast form og varierende utslag,</p>
+<p><span class="math display">\[
+u(x,t)=A\sin(kx)\cos(\omega t).
+\]</span></p>
+<p>Deriverer vi to ganger i hver variabel, får vi <span class="math inline">\(u_{xx}=-k^2u\)</span> og <span class="math inline">\(u_{tt}=-\omega^2u\)</span>. Bølgeligningen krever derfor <span class="math inline">\(\omega=ck\)</span> når vi velger positive verdier. Her er <span class="math inline">\(\omega\)</span> vinkelfrekvensen, målt i radianer per sekund.</p>
+<p>Venstre ende står fast fordi <span class="math inline">\(\sin(0)=0\)</span>. I høyre ende trenger vi <span class="math inline">\(\sin(kL)=0\)</span>. Vi kan altså bare bruke bestemte bølgetall,</p>
+<p><span class="math display">\[
+k=\frac{p\pi}{L},\qquad p=1,2,3,\ldots
+\]</span></p>
+<p>Tallet <span class="math inline">\(p\)</span> teller halve bølgelengder langs strengen. Perioden er tiden for én hel svingning, <span class="math inline">\(T=2\pi/\omega=2L/(pc)\)</span>. Punkter som alltid har utslag null, kalles <strong>knutepunkter</strong>. De ligger der <span class="math inline">\(\sin(kx)=0\)</span>.</p>
+</section>
+<section id="samme-streng-flere-svingemønstre" class="level3">
+<h3 class="anchored" data-anchor-id="samme-streng-flere-svingemønstre">Samme streng, flere svingemønstre</h3>
+<p>Vi velger <span class="math inline">\(L=10\)</span> m, <span class="math inline">\(c=1\)</span> m/s og <span class="math inline">\(p=2\)</span>. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved <span class="math inline">\(t=T/4\)</span> er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på <span class="math inline">\(t\)</span> og undersøk farten ved <span class="math inline">\(x=2{,}5\)</span> m og <span class="math inline">\(x=5\)</span> m. Prøv så <span class="math inline">\(p=3\)</span>. Er midten fremdeles et knutepunkt?</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="kan-vi-se-forskjell-på-to-måter-å-starte-på" class="level3">
+<h3 class="anchored" data-anchor-id="kan-vi-se-forskjell-på-to-måter-å-starte-på">Kan vi se forskjell på to måter å starte på?</h3>
+<p>Strengen er 10 m lang, begge endene står fast og <span class="math inline">\(c=1\)</span> m/s. I begge forsøk starter vi med <span class="math inline">\(u(x,0)=2\sin(\pi x/10)\)</span> cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi den startfart <span class="math inline">\(v(x)=\sin(\pi x/10)\)</span> cm/s.</p>
+<ol type="1">
+<li><p>Finn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?</p></li>
+<li><p>Programmet nedenfor bruker et halvt gittersteg per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.</p></li>
+<li><p>Kjør først med <code>fart = 0</code> og deretter med <code>fart = 1</code>. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?</p></li>
+<li><p>Sett <span class="math inline">\(k=\pi/10\)</span>. Prøv en løsning <span class="math inline">\(u(x,t)=A(t)\sin(kx)\)</span> der</p>
+<p><span class="math display">\[
+A(t)=2\cos(ckt)+B\sin(ckt).
+\]</span></p>
+<p>Bestem <span class="math inline">\(B\)</span> fra startfarten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både <span class="math inline">\(h\)</span> og <span class="math inline">\(\Delta t\)</span> og gjenta.</p></li>
+</ol>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><code>n//2</code> er nummeret til det midterste punktet når <code>n</code> er et partall. Listen <code>midt</code> inneholder allerede startverdien og det første steget før tidsløkken begynner. Derfor starter løkken på 1.</p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
@@ -552,7 +627,7 @@ N=V+H-F.
 <section id="slipp-fra-ro" class="level4">
 <h4 class="anchored" data-anchor-id="slipp-fra-ro">1. Slipp fra ro</h4>
 <p>Fullfør <code>forste(V, H)</code>. Tidssteget er valgt slik at bølgen flytter seg én plass. Returner første utslag i midten når startfarten er null og naboverdiene ved start er <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-forste" data-ctm-runtime-id="ctm-block-4" data-ctm-source="9d45dd9e6fdaf14b" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-forste" data-ctm-runtime-id="ctm-block-7" data-ctm-source="9d45dd9e6fdaf14b" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -564,7 +639,7 @@ N=V+H-F.
 <section id="neste-utslag" class="level4">
 <h4 class="anchored" data-anchor-id="neste-utslag">2. Neste utslag</h4>
 <p>Fullfør <code>neste(V, H, F)</code>. Returner neste utslag med formelen <span class="math inline">\(N=V+H-F\)</span>. Her er <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span> naboene nå og <span class="math inline">\(F\)</span> utslaget i midten ved forrige tidspunkt.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-neste" data-ctm-runtime-id="ctm-block-5" data-ctm-source="de58eb7fd0fc66ee" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-neste" data-ctm-runtime-id="ctm-block-8" data-ctm-source="de58eb7fd0fc66ee" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -576,7 +651,7 @@ N=V+H-F.
 <section id="til-enden" class="level4">
 <h4 class="anchored" data-anchor-id="til-enden">3. Til enden</h4>
 <p>Fullfør <code>reisetid(x, L, c)</code>. En bølge går fra punktet <span class="math inline">\(x\)</span> mot høyre ende ved <span class="math inline">\(L\)</span>. Farten <span class="math inline">\(c\)</span> er positiv. Returner tiden det tar å nå enden.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-reisetid" data-ctm-runtime-id="ctm-block-6" data-ctm-source="4088be0efcfe7df9" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-reisetid" data-ctm-runtime-id="ctm-block-9" data-ctm-source="4088be0efcfe7df9" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -588,7 +663,7 @@ N=V+H-F.
 <section id="tilpass-tiden" class="level4">
 <h4 class="anchored" data-anchor-id="tilpass-tiden">4. Tilpass tiden</h4>
 <p>Rett <code>tidssteg(h, c)</code>. Koden gir feil tidssteg. Endre den slik at bølgen flytter seg akkurat én avstand <span class="math inline">\(h\)</span> på ett steg ved positiv bølgefart <span class="math inline">\(c\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-tidssteg" data-ctm-runtime-id="ctm-block-7" data-ctm-source="f64ed981f2901ae6" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-tidssteg" data-ctm-runtime-id="ctm-block-10" data-ctm-source="f64ed981f2901ae6" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -600,7 +675,7 @@ N=V+H-F.
 <section id="refleksjon-1" class="level4">
 <h4 class="anchored" data-anchor-id="refleksjon-1">5. Refleksjon</h4>
 <p>Rett <code>tilbake(utslag)</code>. Koden beholder fortegnet. Returner utslaget til den reflekterte bølgen ved en fast ende når vi ser bort fra demping. Selve endepunktet står alltid i ro.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-tilbake" data-ctm-runtime-id="ctm-block-8" data-ctm-source="f0809bcc3c322820" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-string-tilbake" data-ctm-runtime-id="ctm-block-11" data-ctm-source="f0809bcc3c322820" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -613,7 +688,7 @@ N=V+H-F.
 <h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – En streng som ikke svinger tilbake</h3>
 <p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
 <p>Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro.</p>
-<div id="qpyodide-insertion-location-4"></div>
+<div id="qpyodide-insertion-location-7"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
@@ -624,9 +699,9 @@ N=V+H-F.
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-forste","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"9d45dd9e6fdaf14b"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-neste","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"de58eb7fd0fc66ee"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-reisetid","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"4088be0efcfe7df9"},{"component":"pyodide-interaktiv","id":"string-g-start","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"4ad8d0d9d6acbd9c"},{"component":"pyodide-interaktiv","id":"extra:string-g-start","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"aa365621b039628f"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-tidssteg","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"f64ed981f2901ae6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-tilbake","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"f0809bcc3c322820"},{"component":"pyodide-interaktiv","id":"string-g-minne","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"e2d3c7347af0c765"},{"component":"pyodide-interaktiv","id":"extra:string-g-minne","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"cdce63eedff623b1"},{"component":"pyodide-interaktiv","id":"string-g-film","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"d222638ed9526726"},{"component":"pyodide-interaktiv","id":"extra:string-g-film","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"c45ef2952f845bd5"},{"component":"pyodide-interaktiv","id":"debug-g24-string","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"afb84bda087775ba"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-string","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"5faea348baac8c47"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"6.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"pyodide-interaktiv","id":"string-g-start","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"4ad8d0d9d6acbd9c"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-forste","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"9d45dd9e6fdaf14b"},{"component":"pyodide-interaktiv","id":"extra:string-g-start","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"aa365621b039628f"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-neste","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"de58eb7fd0fc66ee"},{"component":"pyodide-interaktiv","id":"string-g-fart","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"037a8237d668a8ce"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-reisetid","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"4088be0efcfe7df9"},{"component":"pyodide-interaktiv","id":"extra:string-g-fart","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"864eacbf47fdb3e1"},{"component":"pyodide-interaktiv","id":"string-g-minne","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"e2d3c7347af0c765"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-tidssteg","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"f64ed981f2901ae6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-string-tilbake","order":11,"quiz":"basic-python","runtimeId":"ctm-block-11","save":true,"source":"f0809bcc3c322820"},{"component":"pyodide-interaktiv","id":"extra:string-g-minne","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"cdce63eedff623b1"},{"component":"pyodide-interaktiv","id":"string-g-film","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"d222638ed9526726"},{"component":"pyodide-interaktiv","id":"extra:string-g-film","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"c45ef2952f845bd5"},{"component":"pyodide-interaktiv","id":"string-g-staaende","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"3f22d0f61483b5e8"},{"component":"pyodide-interaktiv","id":"extra:string-g-staaende","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"a843f53fd2342602"},{"component":"pyodide-interaktiv","id":"string-g-oppgave","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"52e82aadc42ceed1"},{"component":"pyodide-interaktiv","id":"extra:string-g-oppgave","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"74c744cfd60d6488"},{"component":"pyodide-interaktiv","id":"debug-g24-string","order":18,"quiz":"basic-python","runtimeId":"ctm-runtime-18","save":true,"source":"afb84bda087775ba"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-string","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"5faea348baac8c47"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"6.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib"]},"packages":["matplotlib"],"release":"0.28.3","v":1}</script>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
 <script>
@@ -1181,8 +1256,8 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/flow.html" class="pagination-link" aria-label="5 – Transport i et rør">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5 – Transport i et rør</span>
+      <a href="../pages/flow.html" class="pagination-link" aria-label="5 – Transportligningen og oppstrømsmetoden">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5 – Transportligningen og oppstrømsmetoden</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

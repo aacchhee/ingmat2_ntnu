@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2 – Fra naboverdier til deriverte – IMAG2024 · Gjøvik</title>
+<title>2 – Endelige differanser og Poissons ligning – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\nL = 4\nn = 5\nx = np.linspace(0, L, n)\nprint(\"Posisjoner i cm:\", x)\nprint(\"Avstand i cm:\", x[1] - x[0])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e46ea004fdb5b49e","ctm-store-id":"rod-g-gitter","ctm-store-save":true,"ctm-store-source":"7c58ad7926ef247f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Legg til målepunkter\nnp.linspace fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-gitter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-gitter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"V, M, H = 60, 30, 20\nh = 1\nprint(\"Til venstre:\", (M-V)/h)\nprint(\"Til høyre:\", (H-M)/h)\nprint(\"Over begge intervallene:\", (H-V)/(2*h))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fbe355b68588d70b","ctm-store-id":"rod-g-stigning","ctm-store-save":true,"ctm-store-source":"fecdfc4590504df8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign tre stigningstall"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-stigning","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-stigning","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"def u(x):\n    return x**4\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    V = u(x-h)\n    M = u(x)\n    H = u(x+h)\n    anslag = (V-2*M+H)/h**2\n    print(\"Avstand\", h, \"Anslag\", anslag, \"Feil\", abs(anslag-12))","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"791db841df39c448","ctm-store-id":"rod-g-kontroll","ctm-store-save":true,"ctm-store-source":"a5ea5d358b116e07","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv en kurve vi kjenner\nLa \\(u(x)=x^4\\). Vi vet at \\(u''(x)=12x^2\\), så den nøyaktige verdien ved \\(x=1\\) er 12. Hvilket av de tre anslagene kommer nærmest?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-kontroll","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-kontroll","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\ndef u(x):\n    return x**2\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    venstre = u(x-h)\n    midt = u(x)\n    hoyre = u(x+h)\n    verdi = (venstre - 2*midt + hoyre)/h\n    print(h, verdi)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0e2d00c1f9781209","ctm-store-id":"debug-g24-grid","ctm-store-save":true,"ctm-store-source":"ac69948ff7ed1d87","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Samme kurve på to gitter\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nKurven er \\(u(x)=x^2\\). Vi anslår den andrederiverte ved \\(x=1\\). Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve \\(x=2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-grid","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-grid","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\nL = 4\nn = 5\nx = np.linspace(0, L, n)\nprint(\"Posisjoner i cm:\", x)\nprint(\"Avstand i cm:\", x[1] - x[0])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e46ea004fdb5b49e","ctm-store-id":"rod-g-gitter","ctm-store-save":true,"ctm-store-source":"7c58ad7926ef247f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Legg til målepunkter\nnp.linspace fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-gitter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-gitter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"V, M, H = 60, 30, 20\nh = 1\nprint(\"Til venstre:\", (M-V)/h)\nprint(\"Til høyre:\", (H-M)/h)\nprint(\"Over begge intervallene:\", (H-V)/(2*h))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fbe355b68588d70b","ctm-store-id":"rod-g-stigning","ctm-store-save":true,"ctm-store-source":"fecdfc4590504df8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign tre stigningstall"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-stigning","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-stigning","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"def u(x):\n    return x**4\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    V = u(x-h)\n    M = u(x)\n    H = u(x+h)\n    anslag = (V-2*M+H)/h**2\n    print(\"Avstand\", h, \"Anslag\", anslag, \"Feil\", abs(anslag-12))","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"791db841df39c448","ctm-store-id":"rod-g-kontroll","ctm-store-save":true,"ctm-store-source":"a5ea5d358b116e07","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv en kurve vi kjenner\nLa \\(u(x)=x^4\\). Vi vet at \\(u''(x)=12x^2\\), så den nøyaktige verdien ved \\(x=1\\) er 12. Hvilket av de tre anslagene kommer nærmest?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-kontroll","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-kontroll","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nA = [[ 2, -1,  0],\n     [-1,  2, -1],\n     [ 0, -1,  2]]\nq = 2\nb = [20+q, q, 24+q]\nu = np.linalg.solve(A, b)\nprint(\"Indre temperaturer:\", u)\nprint(\"Venstre side i første ligning:\", 2*u[0]-u[1])","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3c100cad8f55e3b9","ctm-store-id":"grid-g-poisson","ctm-store-save":true,"ctm-store-source":"2e74486c76605c96","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Én linje i koden for hver ligning\nVi skriver koeffisientene i rekkefølgen \\(u_1,u_2,u_3\\). I første ligning er det ikke noe ledd med \\(u_3\\), så den første raden blir [2, -1, 0]. Samlingen av rader kalles en matrise. Vi skriver systemet kort som \\(A\\mathbf u=\\mathbf b\\). Python løser alle ligningene samtidig med np.linalg.solve."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"grid-g-poisson","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"grid-g-poisson","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nn = 2\nh = 1/n\nA = np.zeros((n-1, n-1))\nb = np.zeros(n-1)\nfor j in range(n-1):\n    x = (j+1)*h\n    A[j, j] = 2\n    if j > 0:\n        A[j, j-1] = -1\n    if j < n-2:\n        A[j, j+1] = -1\n    b[j] = 0  # Bytt ut med bidraget fra varmekilden\n\nb[0] += 20\nb[-1] += 20\nu = np.linalg.solve(A, b)\nprint(\"Indre temperaturer:\", u)\nprint(\"I midten:\", u[n//2-1])","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7f904f40d8cb1ccb","ctm-store-id":"grid-g-oppgave","ctm-store-save":true,"ctm-store-source":"baba860237c75b82","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"En stav med ujevn oppvarming\nEn 1 cm lang stav holdes på 20 °C i begge ender. Oppvarmingen øker mot høyre. Modellen er\n\\[\n-u''(x)=12x^2,\\;0<x<1.\n\\]\nKontroller ved derivasjon og innsetting at \\(u(x)=20+x-x^4\\) er en løsning. Finn stedet med høyest temperatur ved å regne på \\(u'(x)\\). Hvorfor er det ikke akkurat ved den kraftigste oppvarmingen?\nBruk først to like lange intervaller. Skriv ligningen for det ene indre punktet og regn ut temperaturen der for hånd.\nKoden nedenfor løser foreløpig problemet uten kilde. Legg til kildebidraget \\(h^2q(x_i)\\) på riktig plass for hvert indre punkt. Undersøk først om du får samme svar som for hånd.\nPrøv 4, 8 og 16 intervaller. Lag en tabell med \\(h\\), temperaturen i midten og absolutt feil der. Hvor mye mindre blir feilen fra rad til rad? Sammenlign med det du fant for den andrederiverte.\nn teller nå intervallene. Vi har \\(n-1\\) indre punkter. Rad j i matrisen hører til \\(x=(j+1)h\\). De to if-setningene setter inn en nabo bare når naboen er ukjent."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"grid-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"grid-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Løs -u=12x² på [0,1] med 20 grader i begge ender. Legg kilden inn i høyresiden. Sammenlign midtverdien for 2, 4, 8 og 16 intervaller med u=20+x-x⁴.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\ndef u(x):\n    return x**2\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    venstre = u(x-h)\n    midt = u(x)\n    hoyre = u(x+h)\n    verdi = (venstre - 2*midt + hoyre)/h\n    print(h, verdi)","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0e2d00c1f9781209","ctm-store-id":"debug-g24-grid","ctm-store-save":true,"ctm-store-source":"ac69948ff7ed1d87","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Samme kurve på to gitter\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nKurven er \\(u(x)=x^2\\). Vi anslår den andrederiverte ved \\(x=1\\). Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve \\(x=2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-grid","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-grid","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Fra naboverdier til deriverte</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Endelige differanser og Poissons ligning</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -326,37 +326,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/readings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperatur i rom og tid</span></a>
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/rod.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varme i en stav</span></a>
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/flow.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Transport i et rør</span></a>
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/string.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Bølger på en streng</span></a>
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Fra naboverdier til deriverte</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Endelige differanser og Poissons ligning</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">2 – Fra naboverdier til deriverte</h1>
+<h1 class="title">2 – Endelige differanser og Poissons ligning</h1>
 </div>
 
 
@@ -442,9 +442,10 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>Et termometer viser 30 grader. Er dette et varmt eller kaldt punkt sammenlignet med resten av staven? Vi kan lære mye av ett termometer på hver side.</p>
+<p>Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne oss fram til temperaturene vi mangler, hvis vi vet hvor mye varme staven får tilført?</p>
+<p>Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Målepunktene</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Stigningen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Endring i stigning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Gitter</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Førstederivert</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Andrederivert</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Poisson i én dimensjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">2.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">2.6 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="pde-2-2" class="ctm-tab-target">
@@ -493,6 +494,7 @@ window.Quarto = {
 <p><span class="math display">\[
 u_x\approx\frac{H-V}{2h}.
 \]</span></p>
+<p>Dette kalles en <strong>sentral differanse</strong> fordi vi går like langt til begge sider av punktet. Ved venstre ende har vi bare en nabo til høyre. Da kan vi bruke <span class="math inline">\((H-M)/h\)</span>, en <strong>foroverdifferanse</strong>. Tilsvarende er <span class="math inline">\((M-V)/h\)</span> en <strong>bakoverdifferanse</strong>.</p>
 </section>
 <section id="sammenlign-tre-stigningstall" class="level3">
 <h3 class="anchored" data-anchor-id="sammenlign-tre-stigningstall">Sammenlign tre stigningstall</h3>
@@ -510,21 +512,88 @@ u_x\approx\frac{H-V}{2h}.
 <p>Når vi går fra venstre til høyre, endres stigningen fra <span class="math inline">\(-30\)</span> til <span class="math inline">\(-10\)</span>. Det er en økning på 20. Midtpunktene i de to intervallene ligger <span class="math inline">\(h\)</span> fra hverandre. Vi deler derfor forskjellen mellom stigningstallene på <span class="math inline">\(h\)</span>.</p>
 <p><span class="math display">\[
 \begin{aligned}
-u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
+u_{xx}&amp;\approx\frac{1}{h}\left(\frac{H-M}{h}-\frac{M-V}{h}\right)\\
 &amp;=\frac{V-2M+H}{h^2}.
 \end{aligned}
 \]</span></p>
 <p>Denne tilnærmingen kalles en <strong>andre differanse delt på <span class="math inline">\(h^2\)</span></strong>. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.</p>
+</section>
+<section id="hvorfor-hjelper-det-å-bruke-begge-sider" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-hjelper-det-å-bruke-begge-sider">Hvorfor hjelper det å bruke begge sider?</h3>
+<p>Bruk <a href="../pages/taylor.html">Taylors formel</a> om punktet <span class="math inline">\(x\)</span>. La <span class="math inline">\(H=u(x+h)\)</span>, <span class="math inline">\(M=u(x)\)</span> og <span class="math inline">\(V=u(x-h)\)</span>. Når vi legger sammen de to utviklingene, forsvinner både leddet med <span class="math inline">\(h\)</span> og leddet med <span class="math inline">\(h^3\)</span> fordi de har motsatt fortegn. For en glatt funksjon får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+H+V={}&amp;2M+h^2u''(x)\\
+       &amp;+\frac{h^4}{12}u^{(4)}(x)+\cdots
+\end{aligned}
+\]</span></p>
+<p>Trekk fra <span class="math inline">\(2M\)</span> og del på <span class="math inline">\(h^2\)</span>. Det første leddet vi utelater når vi bruker differansen som anslag for <span class="math inline">\(u''\)</span>, er <span class="math inline">\(h^2u^{(4)}(x)/12\)</span>. Når dette leddet dominerer, vil en halvering av <span class="math inline">\(h\)</span> omtrent dele feilen på fire. Vi kaller dette <strong>andre ordens nøyaktighet</strong>.</p>
 </section>
 <section id="prøv-en-kurve-vi-kjenner" class="level3">
 <h3 class="anchored" data-anchor-id="prøv-en-kurve-vi-kjenner">Prøv en kurve vi kjenner</h3>
 <p>La <span class="math inline">\(u(x)=x^4\)</span>. Vi vet at <span class="math inline">\(u''(x)=12x^2\)</span>, så den nøyaktige verdien ved <span class="math inline">\(x=1\)</span> er 12. Hvilket av de tre anslagene kommer nærmest?</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Når <span class="math inline">\(h\)</span> halveres, går feilen fra 2 til 0,5 og så til 0,125. Tettere punkter hjelper her. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.</p>
+<p>Når <span class="math inline">\(h\)</span> halveres, går feilen fra 2 til 0,5 og så til 0,125. Her er <span class="math inline">\(u^{(4)}=24\)</span> og alle høyere deriverte null. Derfor er feilen nøyaktig <span class="math inline">\(2h^2\)</span>. Anslagene nærmer seg det riktige svaret når <span class="math inline">\(h\)</span> går mot null. Det er dette vi mener med <strong>konvergens</strong>. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="poisson" class="ctm-tab-target">
+
+</div>
+<section id="når-endene-er-kjent" class="level3">
+<h3 class="anchored" data-anchor-id="når-endene-er-kjent">Når endene er kjent</h3>
+<p>En 4 cm lang stav får tilført varme langs hele lengden. Den venstre enden holdes på 20 °C, den høyre på 24 °C. Etter lang tid blir temperaturen konstant i tid. Den kan fortsatt variere med stedet.</p>
+<p>Med en varmekilde får vi et ekstra ledd i <a href="../pages/readings.html#endring">energibalansen</a>. I likevekt må tilført varme per lengdeenhet oppveies av varmen som strømmer ut. Deler vi på varmeledningsfaktoren <span class="math inline">\(K\)</span>, får vi <strong>Poissons ligning i én dimensjon</strong>,</p>
+<p><span class="math display">\[
+-u''(x)=q(x).
+\]</span></p>
+<p>Her er <span class="math inline">\(q\)</span> tilført effekt per lengdeenhet delt på <span class="math inline">\(K\)</span>. Enheten er °C/cm². En positiv kilde gir negativ andrederivert. Temperaturen kan da få en topp inne i staven.</p>
+<p>Bruk <span class="math inline">\(h=1\)</span> cm og <span class="math inline">\(q=2\)</span> overalt. Vi kaller den ukjente temperaturen i punkt <span class="math inline">\(x_i=ih\)</span> for <span class="math inline">\(u_i\)</span>. Med <a href="#pde-2-3">andre differanser</a> får vi</p>
+<p><span class="math display">\[
+-u_{i-1}+2u_i-u_{i+1}=h^2q_i.
+\]</span></p>
+<p>Her er <span class="math inline">\(q_i=q(x_i)\)</span>. For <span class="math inline">\(i=1\)</span> er <span class="math inline">\(u_0=20\)</span> kjent. Flytter vi den over på høyre side, får vi <span class="math inline">\(2u_1-u_2=2+20\)</span>. Gjør det samme ved høyre ende. Da blir de tre ligningene</p>
+<p><span class="math display">\[
+\begin{aligned}
+2u_1-u_2&amp;=22,\\
+-u_1+2u_2-u_3&amp;=2,\\
+-u_2+2u_3&amp;=26.
+\end{aligned}
+\]</span></p>
+</section>
+<section id="én-linje-i-koden-for-hver-ligning" class="level3">
+<h3 class="anchored" data-anchor-id="én-linje-i-koden-for-hver-ligning">Én linje i koden for hver ligning</h3>
+<p>Vi skriver koeffisientene i rekkefølgen <span class="math inline">\(u_1,u_2,u_3\)</span>. I første ligning er det ikke noe ledd med <span class="math inline">\(u_3\)</span>, så den første raden blir <code>[2, -1, 0]</code>. Samlingen av rader kalles en <strong>matrise</strong>. Vi skriver systemet kort som <span class="math inline">\(A\mathbf u=\mathbf b\)</span>. Python løser alle ligningene samtidig med <code>np.linalg.solve</code>.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vi får 24, 26 og 26 grader. Første ukjente <span class="math inline">\(u_1\)</span> ligger i <code>u[0]</code> fordi endepunktene ikke er med i listen over ukjente.</p>
+<p>Prøv nå <code>q = 0</code>. Tegn en rett linje mellom endeverdiene på papir før du kjører. Hvorfor må de tre nye tallene ligge på den linjen? Hva må du endre i koden hvis bare venstre ende får ny temperatur?</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="en-stav-med-ujevn-oppvarming" class="level3">
+<h3 class="anchored" data-anchor-id="en-stav-med-ujevn-oppvarming">En stav med ujevn oppvarming</h3>
+<p>En 1 cm lang stav holdes på 20 °C i begge ender. Oppvarmingen øker mot høyre. Modellen er</p>
+<p><span class="math display">\[
+-u''(x)=12x^2,\;0&lt;x&lt;1.
+\]</span></p>
+<ol type="1">
+<li>Kontroller ved derivasjon og innsetting at <span class="math inline">\(u(x)=20+x-x^4\)</span> er en løsning. Finn stedet med høyest temperatur ved å regne på <span class="math inline">\(u'(x)\)</span>. Hvorfor er det ikke akkurat ved den kraftigste oppvarmingen?</li>
+<li>Bruk først to like lange intervaller. Skriv ligningen for det ene indre punktet og regn ut temperaturen der for hånd.</li>
+<li>Koden nedenfor løser foreløpig problemet <strong>uten</strong> kilde. Legg til kildebidraget <span class="math inline">\(h^2q(x_i)\)</span> på riktig plass for hvert indre punkt. Undersøk først om du får samme svar som for hånd.</li>
+<li>Prøv 4, 8 og 16 intervaller. Lag en tabell med <span class="math inline">\(h\)</span>, temperaturen i midten og absolutt feil der. Hvor mye mindre blir feilen fra rad til rad? Sammenlign med det du fant for den andrederiverte.</li>
+</ol>
+<p><code>n</code> teller nå <strong>intervallene</strong>. Vi har <span class="math inline">\(n-1\)</span> indre punkter. Rad <code>j</code> i matrisen hører til <span class="math inline">\(x=(j+1)h\)</span>. De to <code>if</code>-setningene setter inn en nabo bare når naboen er ukjent.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med bare én ukjent havner begge randbidragene i samme ligning. Tegnet <code>+=</code> legger til det som står på høyre side. Hva ville skjedd om vi brukte <code>=</code> på de to siste linjene som endrer <code>b</code>?</p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
@@ -532,7 +601,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <section id="mellomrom" class="level4">
 <h4 class="anchored" data-anchor-id="mellomrom">1. Mellomrom</h4>
 <p>Fullfør <code>mellomrom(n)</code>. Vi har <span class="math inline">\(n\)</span> målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-mellomrom" data-ctm-runtime-id="ctm-block-4" data-ctm-source="e8b14af478f9e415" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-mellomrom" data-ctm-runtime-id="ctm-block-6" data-ctm-source="e8b14af478f9e415" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -544,7 +613,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <section id="avstand" class="level4">
 <h4 class="anchored" data-anchor-id="avstand">2. Avstand</h4>
 <p>Fullfør <code>avstand(L, n)</code>. Vi fordeler <span class="math inline">\(n\)</span> punkter jevnt på en stav med lengde <span class="math inline">\(L\)</span>. Begge ender er med og <span class="math inline">\(n\)</span> er minst 2. Returner avstanden mellom naboer.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-avstand" data-ctm-runtime-id="ctm-block-5" data-ctm-source="1a19387c9e359520" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-avstand" data-ctm-runtime-id="ctm-block-7" data-ctm-source="1a19387c9e359520" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -556,7 +625,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <section id="stigning-på-ett-intervall" class="level4">
 <h4 class="anchored" data-anchor-id="stigning-på-ett-intervall">3. Stigning på ett intervall</h4>
 <p>Fullfør <code>stigning(V, H, h)</code>. Temperaturen er <span class="math inline">\(V\)</span> til venstre og <span class="math inline">\(H\)</span> til høyre. Avstanden mellom punktene er <span class="math inline">\(h&gt;0\)</span>. Returner endringen fra venstre mot høyre per lengdeenhet.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-stigning" data-ctm-runtime-id="ctm-block-6" data-ctm-source="c4d5c4da08933e70" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-stigning" data-ctm-runtime-id="ctm-block-8" data-ctm-source="c4d5c4da08933e70" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -568,7 +637,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <section id="to-mellomrom" class="level4">
 <h4 class="anchored" data-anchor-id="to-mellomrom">4. To mellomrom</h4>
 <p>Rett <code>midt(V, H, h)</code>. Nå er det ett punkt midt mellom temperaturene <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span>. Avstanden fra midten til hver nabo er <span class="math inline">\(h&gt;0\)</span>. Rett nevneren i anslaget for stigningen i midten.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-midt" data-ctm-runtime-id="ctm-block-7" data-ctm-source="78d7147914366da7" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-midt" data-ctm-runtime-id="ctm-block-9" data-ctm-source="78d7147914366da7" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -580,7 +649,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <section id="andrederivert" class="level4">
 <h4 class="anchored" data-anchor-id="andrederivert">5. Andrederivert</h4>
 <p>Rett <code>andre(V, M, H, h)</code>. Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand <span class="math inline">\(h\)</span>. Verdiene er gitt fra venstre til høyre.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-andre" data-ctm-runtime-id="ctm-block-8" data-ctm-source="1ddc5371fd199fb1" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-andre" data-ctm-runtime-id="ctm-block-10" data-ctm-source="1ddc5371fd199fb1" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -593,7 +662,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 <h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – Samme kurve på to gitter</h3>
 <p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
 <p>Kurven er <span class="math inline">\(u(x)=x^2\)</span>. Vi anslår den andrederiverte ved <span class="math inline">\(x=1\)</span>. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve <span class="math inline">\(x=2\)</span>.</p>
-<div id="qpyodide-insertion-location-4"></div>
+<div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
@@ -604,7 +673,7 @@ u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-mellomrom","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"e8b14af478f9e415"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-avstand","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"1a19387c9e359520"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-stigning","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"c4d5c4da08933e70"},{"component":"pyodide-interaktiv","id":"rod-g-gitter","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"7c58ad7926ef247f"},{"component":"pyodide-interaktiv","id":"extra:rod-g-gitter","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"e46ea004fdb5b49e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-midt","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"78d7147914366da7"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-andre","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"1ddc5371fd199fb1"},{"component":"pyodide-interaktiv","id":"rod-g-stigning","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"fecdfc4590504df8"},{"component":"pyodide-interaktiv","id":"extra:rod-g-stigning","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"fbe355b68588d70b"},{"component":"pyodide-interaktiv","id":"rod-g-kontroll","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"a5ea5d358b116e07"},{"component":"pyodide-interaktiv","id":"extra:rod-g-kontroll","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"791db841df39c448"},{"component":"pyodide-interaktiv","id":"debug-g24-grid","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"ac69948ff7ed1d87"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-grid","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"0e2d00c1f9781209"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-mellomrom","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"e8b14af478f9e415"},{"component":"pyodide-interaktiv","id":"rod-g-gitter","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"7c58ad7926ef247f"},{"component":"pyodide-interaktiv","id":"extra:rod-g-gitter","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"e46ea004fdb5b49e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-avstand","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"1a19387c9e359520"},{"component":"pyodide-interaktiv","id":"rod-g-stigning","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"fecdfc4590504df8"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-stigning","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"c4d5c4da08933e70"},{"component":"pyodide-interaktiv","id":"extra:rod-g-stigning","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"fbe355b68588d70b"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-midt","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"78d7147914366da7"},{"component":"pyodide-interaktiv","id":"rod-g-kontroll","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"a5ea5d358b116e07"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-andre","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"1ddc5371fd199fb1"},{"component":"pyodide-interaktiv","id":"extra:rod-g-kontroll","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"791db841df39c448"},{"component":"pyodide-interaktiv","id":"grid-g-poisson","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"2e74486c76605c96"},{"component":"pyodide-interaktiv","id":"extra:grid-g-poisson","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"3c100cad8f55e3b9"},{"component":"pyodide-interaktiv","id":"grid-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"baba860237c75b82"},{"component":"pyodide-interaktiv","id":"extra:grid-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"7f904f40d8cb1ccb"},{"component":"pyodide-interaktiv","id":"debug-g24-grid","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"ac69948ff7ed1d87"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-grid","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"0e2d00c1f9781209"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["numpy"]},"packages":["numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1161,13 +1230,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/readings.html" class="pagination-link" aria-label="1 – Temperatur i rom og tid">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Temperatur i rom og tid</span>
+      <a href="../pages/readings.html" class="pagination-link" aria-label="1 – Partielle differensialligninger og løsninger">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Partielle differensialligninger og løsninger</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/plate.html" class="pagination-link" aria-label="3 – Temperatur i en plate i likevekt">
-        <span class="nav-page-text">3 – Temperatur i en plate i likevekt</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/plate.html" class="pagination-link" aria-label="3 – Laplaces og Poissons ligninger i en plate">
+        <span class="nav-page-text">3 – Laplaces og Poissons ligninger i en plate</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

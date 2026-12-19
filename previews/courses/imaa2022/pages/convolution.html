@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1 – Fra tid til laplacetransform – IMAG2022 · Gjøvik</title>
+<title>4 – Forskyvning og konvolusjon – IMAA2022 · Ålesund</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,8 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/rules.html" rel="next">
-<link href="../pages/diffusion.html" rel="prev">
+<link href="../pages/fft.html" rel="next">
+<link href="../pages/spectrum.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 6, 601)\nfig, ax = plt.subplots()\nfor s in (0.5, 2):\n    vektet = np.exp(-s*t) * np.exp(-t)\n    ax.plot(t, vektet, label=f\"s = {s}, F(s) = {1/(1+s):.3f}\")\n    ax.fill_between(t, vektet, alpha=0.12)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Vektet signal\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"033a7dd5752818e9","ctm-store-id":"laplace-vekter","ctm-store-save":true,"ctm-store-source":"618dcadba5455244","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv to vekter\nHer er \\(a=1\\). Arealet under hver fargede kurve er \\(F(s)\\) for den valgte verdien av \\(s\\). Prøv også \\(s=0\\). Hva skjer med halen på kurven når \\(s\\) nærmer seg \\(-1\\) ovenfra?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-vekter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-vekter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(-1, 8, 901)\nslutt = 4  # Velg en verdi større enn 1\nm = -3 / (slutt - 1)\n\ndef rampe(x):\n    return np.maximum(x, 0)\n\nf = 3*rampe(t) + (m-3)*rampe(t-1) - m*rampe(t-slutt)\nfig, ax = plt.subplots()\nax.plot(t, f)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Spenning (V)\")\nax.grid()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"05e3f4850e329fe0","ctm-store-id":"laplace-trekant","ctm-store-save":true,"ctm-store-source":"35585a47469c510c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt sluttpunktet\nEndre slutt fra 4 til 6 i koden. Hvilket stigningstall må den fallende linjen ha for fortsatt å treffe null?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-trekant","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-trekant","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\na = 6\nw = np.linspace(-12, 12, 1201)\n\ndef F(w):\n    return 2/(1+w**2)\n\nflyttet = (F(w-a) + F(w+a))/2\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(w, F(w), \"--\", label=\"Før\")\nax.plot(w, flyttet, label=\"Etter\")\nax.set(xlabel=\"Vinkelfrekvens\", ylabel=\"Transformverdi\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"71a7d8edf24430da","ctm-store-id":"fourier-baere","ctm-store-save":true,"ctm-store-source":"860140d482912693","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Legg signalet på en bærebølge\nI en sender kan vi gange signalet med en cosinus. Dette kalles modulasjon. Eulers formel deler cosinus i to rotasjoner med hver sin retning. For \\(g(t)=f(t)\\cos(at)\\) får vi to kopier av spekteret, \\[\nG(\\omega)=\n\\frac{F(\\omega-a)+F(\\omega+a)}2.\n\\]\nHer er \\(f(t)=e^{-|t|}\\). Prøv å redusere a fra 6 til 2. Hva skjer med avstanden mellom de to kopiene?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-baere","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-baere","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nd = 2\nw = np.linspace(-6, 6, 601)\nF = 1/(1+1j*w)\nG = np.exp(-1j*w*d)*F\nfig, (topp, bunn) = plt.subplots(2, 1, figsize=(6, 4), sharex=True)\ntopp.plot(w, abs(F), label=\"Før\")\ntopp.plot(w, abs(G), \"--\", label=\"Etter\")\ntopp.set_ylabel(\"Amplitude\")\ntopp.legend()\nbunn.plot(w, F.real)\nbunn.plot(w, G.real, \"--\")\nbunn.set(xlabel=\"Vinkelfrekvens\", ylabel=\"Realdel\")\nplt.show()\nprint(\"Største forskjell i amplitude:\", max(abs(abs(G)-abs(F))))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"61c04f5cfec8bfbd","ctm-store-id":"fourier-forsinkelse","ctm-store-save":true,"ctm-store-source":"f02fb42015474d5d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se på to deler av samme svar"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-forsinkelse","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-forsinkelse","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = 0.4\ns = np.linspace(-3, 3, 1201)\npuls = (abs(s) <= 1)\nsvar = np.where(s <= t, np.exp(s-t), 0)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(s, puls, label=\"Puls\")\nax.plot(s, svar, label=\"Respons bakover i tid\")\nax.fill_between(s, 0, puls*svar, alpha=0.3)\nax.set(xlabel=\"Tid for bidraget\", ylabel=\"Verdi\", ylim=(-0.1, 1.55))\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"451da2842faa7203","ctm-store-id":"fourier-overlapp","ctm-store-save":true,"ctm-store-source":"30afee10ce4992c8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Finn området der begge bidrar\nVelg en puls med høyde 1 fra \\(-1\\) til 1. La \\(g(t)=u(t)e^{-t}\\), der \\(u\\) er enhetsspranget. I integralet må både \\(-1\\le\\lambda\\le1\\) og \\(\\lambda\\le t\\) være oppfylt. Når du tegner \\(g(t-\\lambda)\\) mot \\(\\lambda\\), er kurven speilet og flyttet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-overlapp","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-overlapp","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nN = 40\nbredde = 2/N\ns = -1 + (np.arange(N)+0.5)*bredde\ntid = np.linspace(-2, 5, 351)\nanslag = []\nfor t in tid:\n    bidrag = np.where(s <= t, np.exp(s-t), 0)\n    anslag.append(sum(bidrag)*bredde)\n\nunder = 1-np.exp(-(tid+1))\netter = (1-np.exp(-2))*np.exp(-(tid-1))\nh = np.where(tid < -1, 0, np.where(tid <= 1, under, etter))\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(tid, h, label=\"Formel\")\nax.plot(tid, anslag, \"--\", label=\"Sum\")\nax.set(xlabel=\"Tid\", ylabel=\"Avlesning\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"5405befa2a47a51f","ctm-store-id":"fourier-respons","ctm-store-save":true,"ctm-store-source":"17d45be5696806d1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign arealet med formelen\nVi deler pulsen i korte intervaller og bruker verdien midt i hvert. Faktoren bredde gjør summen av høyder til en sum av arealer."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-respons","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-respons","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/transform.html">1 – Fra tid til laplacetransform</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/convolution.html">4 – Forskyvning og konvolusjon</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -257,7 +257,7 @@ window.Quarto = {
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">IMAG2022 · Gjøvik</a> 
+      <a href="../">IMAA2022 · Ålesund</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -325,26 +325,50 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/field.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperaturfelt</span></a>
+  <a href="../pages/pde.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/mesh.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Avstand mellom målepunkter</span></a>
+  <a href="../pages/grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/slope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Endring langs en stav</span></a>
+  <a href="../pages/transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/diffusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varmefordeling</span></a>
+  <a href="../pages/waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/poisson1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/heat1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/poisson2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/heat2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
   </div>
 </li>
       </ul>
@@ -352,7 +376,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Laplacetransformasjon</span></a>
+ <span class="menu-text">Fourieranalyse</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -360,38 +384,32 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/transform.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  <a href="../pages/series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/rules.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  <a href="../pages/modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/inverse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  <a href="../pages/spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/impulse.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  <a href="../pages/convolution.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/response.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pages/filters.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  <a href="../pages/fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
   </div>
 </li>
       </ul>
@@ -405,7 +423,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 <script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
-<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2022"};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imaa2022"};</script>
 <script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
 <script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
@@ -419,9 +437,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/transform.html">1 – Fra tid til laplacetransform</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/convolution.html">4 – Forskyvning og konvolusjon</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">1 – Fra tid til laplacetransform</h1>
+<h1 class="title">4 – Forskyvning og konvolusjon</h1>
 </div>
 
 
@@ -442,276 +460,269 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>En spenning stiger fra 0 til 3 volt på ett sekund. Så synker den jevnt til null i løpet av tre sekunder. Hvordan får vi med begge knekkene når vi skal regne ut hva som skjer i en krets? Vi begynner med en enklere kurve og kommer tilbake til trekanten i siste fagfane.</p>
+<p><strong>Uke 4 av 5</strong> · To mikrofoner tar opp det samme klappet. Lyden kommer litt senere fram til den ene. Hvordan kan vi se det i målingene? Og hva skjer hvis mikrofonen fortsetter å gi utslag etter at lyden er borte?</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Fra <span class="math inline">\(t\)</span> til <span class="math inline">\(s\)</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Transformpar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Demping og forsinkelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Trekantpulsen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">1.5 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Modulasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Forsinkelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Fase og dualitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Konvolusjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Konvolusjonsteoremet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Derivasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-7" role="tab" aria-controls="tabset-1-7" aria-selected="false" href="">4.7 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="definisjon" class="ctm-tab-target">
+<div id="modulasjon" class="ctm-tab-target">
 
 </div>
-<section id="én-kurve-mange-integraler" class="level3">
-<h3 class="anchored" data-anchor-id="én-kurve-mange-integraler">Én kurve, mange integraler</h3>
-<p>Tenk deg at vi måler et signal <span class="math inline">\(f(t)\)</span> fra tiden <span class="math inline">\(t=0\)</span>. Velg først et positivt tall <span class="math inline">\(s\)</span>. Vi ganger målingene med <span class="math inline">\(e^{-st}\)</span> og finner arealet med fortegn under den nye kurven. Jo større <span class="math inline">\(s\)</span> er, desto mindre teller målingene langt ute i tid.</p>
-<p>Når vi lar <span class="math inline">\(s\)</span> variere, får vi en ny funksjon <span class="math inline">\(F\)</span>. Den <strong>ensidige laplacetransformen</strong> er</p>
+<section id="ett-ledd-om-gangen" class="level3">
+<h3 class="anchored" data-anchor-id="ett-ledd-om-gangen">Ett ledd om gangen</h3>
+<p>La <span class="math inline">\(f(t)\)</span> og <span class="math inline">\(g(t)\)</span> ha transformene <span class="math inline">\(F(\omega)\)</span> og <span class="math inline">\(G(\omega)\)</span>. Integralene kan deles opp, og konstante faktorer kan flyttes ut. Denne egenskapen kalles <strong>linearitet</strong>.</p>
 <p><span class="math display">\[
-F(s)=\mathcal L\{f(t)\}=\int_0^\infty e^{-st}f(t)\,dt.
+\mathcal F\{af+bg\}=aF+bG.
 \]</span></p>
-<p>Vi skriver også <span class="math inline">\(f(t)\longleftrightarrow F(s)\)</span>. Vi kan lese et slikt <strong>transformpar</strong> begge veier. Å gå tilbake fra <span class="math inline">\(F\)</span> til <span class="math inline">\(f\)</span> kalles invers laplacetransformasjon.</p>
-<p>I elektroteknikk lar vi gjerne <span class="math inline">\(s=\sigma+j\omega\)</span> være et komplekst tall. Her er <span class="math inline">\(j^2=-1\)</span>, <span class="math inline">\(\sigma\)</span> er realdelen og <span class="math inline">\(\omega\)</span> er vinkelfrekvensen i radianer per sekund. Da er <span class="math inline">\(e^{-st}=e^{-\sigma t}e^{-j\omega t}\)</span>. Det er realdelen som bestemmer hvor fort vekten avtar.</p>
+<p>Bruk <a href="../pages/spectrum.html#tabell">tabellen</a>. Konstanten 4 gir <span class="math inline">\(8\pi\delta(\omega)\)</span>. For <span class="math inline">\(5+3\operatorname{sgn}(t)\)</span> får vi <span class="math inline">\(10\pi\delta(\omega)+6/(j\omega)\)</span>.</p>
 </section>
-<section id="en-spenning-som-avtar" class="level3">
-<h3 class="anchored" data-anchor-id="en-spenning-som-avtar">En spenning som avtar</h3>
-<p>Sett <span class="math inline">\(f(t)=e^{-at}\)</span> med <span class="math inline">\(a&gt;0\)</span>. Da får vi</p>
+<section id="en-puls-over-en-tone" class="level3">
+<h3 class="anchored" data-anchor-id="en-puls-over-en-tone">En puls over en tone</h3>
+<p>Et signal er <span class="math inline">\(3+\cos(2t)\)</span> mellom <span class="math inline">\(-1\)</span> og 1 og <span class="math inline">\(\cos(2t)\)</span> ellers. Det er en tone som varer hele tiden, pluss en rektangulær puls med høyde 3. Kall pulsen med høyde 1 på dette intervallet <span class="math inline">\(p(t)\)</span> og skriv <span class="math inline">\(P(\omega)=2\sin(\omega)/\omega\)</span>, med <span class="math inline">\(P(0)=2\)</span>. Da er transformen</p>
 <p><span class="math display">\[
 \begin{aligned}
-F(s)&amp;=\int_0^\infty e^{-(s+a)t}\,dt\\
-&amp;=\left[-\frac{e^{-(s+a)t}}{s+a}\right]_0^\infty
-=\frac{1}{s+a}.
+F(\omega)&amp;=3P(\omega)\\
+&amp;\quad+\pi[\delta(\omega-2)+\delta(\omega+2)].
 \end{aligned}
 \]</span></p>
-<p>Øvre grense gir null når <span class="math inline">\(\operatorname{Re}(s)&gt;-a\)</span>. Det samme regnestykket virker for andre reelle <span class="math inline">\(a\)</span> så lenge denne betingelsen holder. Med <span class="math inline">\(a=0\)</span> får vi for eksempel <span class="math inline">\(1\longleftrightarrow 1/s\)</span> for <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span>.</p>
-<p>Vi bruker funksjoner som er stykkevis kontinuerlige og som etter hvert vokser høyst som <span class="math inline">\(M e^{ct}\)</span> for noen konstanter <span class="math inline">\(M&gt;0\)</span> og <span class="math inline">\(c\)</span>. Da er integralet absolutt konvergent for <span class="math inline">\(\sigma&gt;c\)</span>. Regnereglene nedenfor gjelder der de aktuelle integralene konvergerer absolutt. Verdien i ett enkelt punkt påvirker ikke integralet.</p>
+<p>Pulsen fordeler bidraget sitt over mange frekvenser. Tonen bidrar bare ved to.</p>
 </section>
-<section id="prøv-to-vekter" class="level3">
-<h3 class="anchored" data-anchor-id="prøv-to-vekter">Prøv to vekter</h3>
-<p>Her er <span class="math inline">\(a=1\)</span>. Arealet under hver fargede kurve er <span class="math inline">\(F(s)\)</span> for den valgte verdien av <span class="math inline">\(s\)</span>. Prøv også <span class="math inline">\(s=0\)</span>. Hva skjer med halen på kurven når <span class="math inline">\(s\)</span> nærmer seg <span class="math inline">\(-1\)</span> ovenfra?</p>
+<section id="en-ekstra-rotasjon" class="level3">
+<h3 class="anchored" data-anchor-id="en-ekstra-rotasjon">En ekstra rotasjon</h3>
+<p>Gang signalet med <span class="math inline">\(e^{jat}\)</span>. Inne i transformintegralet kan vi samle de to eksponentialfaktorene, <span class="math display">\[
+e^{jat}e^{-j\omega t}=e^{-j(\omega-a)t}.
+\]</span> Dermed får vi <strong>første skiftteorem</strong> <span class="math display">\[
+e^{jat} f(t)\longleftrightarrow F(\omega-a).
+\]</span></p>
+<p>Hvis <span class="math inline">\(a&gt;0\)</span>, flyttes spekteret mot høyre. En topp som lå ved null, finnes nå ved <span class="math inline">\(\omega=a\)</span>. Dermed gir <span class="math inline">\(e^{2jt}\)</span> en pil med vekt <span class="math inline">\(2\pi\)</span> ved 2. Signalet <span class="math inline">\(4e^{-3jt}\)</span> gir <span class="math inline">\(8\pi\delta(\omega+3)\)</span>. Ganger vi den korte pulsen <span class="math inline">\(p(t)\)</span> med <span class="math inline">\(e^{-3jt}\)</span>, får vi i stedet den forskjøvne kurven <span class="math inline">\(P(\omega+3)\)</span>.</p>
+</section>
+<section id="legg-signalet-på-en-bærebølge" class="level3">
+<h3 class="anchored" data-anchor-id="legg-signalet-på-en-bærebølge">Legg signalet på en bærebølge</h3>
+<p>I en sender kan vi gange signalet med en cosinus. Dette kalles <strong>modulasjon</strong>. Eulers formel deler cosinus i to rotasjoner med hver sin retning. For <span class="math inline">\(g(t)=f(t)\cos(at)\)</span> får vi to kopier av spekteret, <span class="math display">\[
+G(\omega)=
+\frac{F(\omega-a)+F(\omega+a)}2.
+\]</span></p>
+<p>Her er <span class="math inline">\(f(t)=e^{-|t|}\)</span>. Prøv å redusere <code>a</code> fra 6 til 2. Hva skjer med avstanden mellom de to kopiene?</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Figuren viser de første seks sekundene. Tallene i tegnforklaringen gjelder hele integralet.</p>
+<p>Ved mottak kan vi gange med samme cosinus på nytt. Siden <span class="math inline">\(\cos^2(at)=(1+\cos(2at))/2\)</span>, får vi halvparten av det opprinnelige signalet pluss et ledd flyttet til høye frekvenser. Når frekvensområdene er godt adskilt, kan et <a href="../pages/fft.html#lyd">lavpassfilter</a> fjerne den høye delen. Så ganger vi med to. Dette er et eksempel på demodulasjon.</p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="tabell" class="ctm-tab-target">
+<div id="forsinkelse" class="ctm-tab-target">
 
 </div>
-<section id="hvor-kommer-sinus-og-cosinus-fra" class="level3">
-<h3 class="anchored" data-anchor-id="hvor-kommer-sinus-og-cosinus-fra">Hvor kommer sinus og cosinus fra?</h3>
-<p>Eulers formel gir <span class="math inline">\(e^{jbt}=\cos(bt)+j\sin(bt)\)</span> for reelt <span class="math inline">\(b\)</span>. Setter vi <span class="math inline">\(a=-jb\)</span> i integralet fra forrige fane, får vi for <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span></p>
-<p><span class="math display">\[
-\frac{1}{s-jb}=\frac{s+jb}{s^2+b^2}.
+<section id="et-klapp-kommer-senere" class="level3">
+<h3 class="anchored" data-anchor-id="et-klapp-kommer-senere">Et klapp kommer senere</h3>
+<p>En forsinkelse <span class="math inline">\(d&gt;0\)</span> gir <span class="math inline">\(g(t)=f(t-d)\)</span>. Bytt variabel til <span class="math inline">\(s=t-d\)</span> i integralet. Siden <span class="math inline">\(t=s+d\)</span>, får vi faktoren <span class="math inline">\(e^{-j\omega d}\)</span> utenfor integralet. Det gir <strong>andre skiftteorem</strong> <span class="math display">\[
+f(t-d)\longleftrightarrow e^{-j\omega d}F(\omega).
 \]</span></p>
-<p>For reell <span class="math inline">\(s&gt;0\)</span> kan vi lese av cosinus fra realdelen og sinus fra imaginærdelen. For kompleks <span class="math inline">\(s\)</span> får vi de samme formlene ved å legge sammen og trekke fra transformene av <span class="math inline">\(e^{jbt}\)</span> og <span class="math inline">\(e^{-jbt}\)</span>.</p>
+<p>Faktoren har lengde 1. Den endrer fase med <span class="math inline">\(-\omega d\)</span> radianer. Dermed kan ikke størrelsen alene fortelle hvilken mikrofon som mottok klappet først.</p>
+<p>En puls med høyde 2 fra 2 til 4 er <span class="math inline">\(2p(t-3)\)</span>. Vi flytter <strong>midten</strong> av pulsen tre enheter. Transformen er <span class="math inline">\(2e^{-3j\omega}P(\omega)\)</span>. Et annet eksempel er <span class="math inline">\(u(t-2)e^{-(t-2)}\)</span>. Her er hele den avtakende kurven flyttet to enheter. Transformen blir <span class="math inline">\(e^{-2j\omega}/(1+j\omega)\)</span>.</p>
 </section>
-<section id="en-liten-tabell" class="level3">
-<h3 class="anchored" data-anchor-id="en-liten-tabell">En liten tabell</h3>
-<p>Her er <span class="math inline">\(a,b,k\)</span> reelle konstanter og <span class="math inline">\(n=0,1,2,\ldots\)</span>. Fakultetet <span class="math inline">\(n!\)</span> er produktet av heltallene fra 1 til <span class="math inline">\(n\)</span>, med <span class="math inline">\(0!=1\)</span>. For udempede signaler i tabellen er <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span> tilstrekkelig. For ledd med <span class="math inline">\(e^{-at}\)</span> bruker vi <span class="math inline">\(\operatorname{Re}(s)&gt;-a\)</span>.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;"><span class="math inline">\(f(t)\)</span></th>
-<th style="text-align: left;"><span class="math inline">\(F(s)\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(k/s\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(1/s^2\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(t^n\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(n!/s^{n+1}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(e^{-at}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(1/(s+a)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(t^n e^{-at}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(n!/(s+a)^{n+1}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\cos(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(s/(s^2+b^2)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\sin(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(b/(s^2+b^2)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(e^{-at}\cos(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\((s+a)/((s+a)^2+b^2)\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(e^{-at}\sin(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(b/((s+a)^2+b^2)\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(t\cos(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\((s^2-b^2)/(s^2+b^2)^2\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(t\sin(bt)\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(2bs/(s^2+b^2)^2\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(1-e^{-at}\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(a/(s(s+a))\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>I siste rad må begge leddene konvergere. For eksempel gir <span class="math inline">\(n=2\)</span> og <span class="math inline">\(a=3\)</span> at <span class="math inline">\(t^2e^{-3t}\longleftrightarrow 2/(s+3)^3\)</span>. Vi utleder radene med en faktor <span class="math inline">\(t\)</span> i <a href="../pages/rules.html#skalering">kapittel 2</a>. For å ta med demping erstatter vi deretter <span class="math inline">\(s\)</span> med <span class="math inline">\(s+a\)</span>, slik vi gjør i neste fane.</p>
-</section>
-<section id="når-kan-vi-regne-ledd-for-ledd" class="level3">
-<h3 class="anchored" data-anchor-id="når-kan-vi-regne-ledd-for-ledd">Når kan vi regne ledd for ledd?</h3>
-<p>Integralet er lineært. Hvis <span class="math inline">\(f\leftrightarrow F\)</span> og <span class="math inline">\(g\leftrightarrow G\)</span>, får vi for konstanter <span class="math inline">\(c_1,c_2\)</span></p>
-<p><span class="math display">\[
-\mathcal L\{c_1f+c_2g\}=c_1F+c_2G.
-\]</span></p>
-<p>Dette er samme regel som for en lineær avbildning <span class="math inline">\(T\)</span> av vektorer. Hvis <span class="math inline">\(T(\mathbf u_i)=\mathbf v_i\)</span> for <span class="math inline">\(i=1,2\)</span>, er bildet av <span class="math inline">\(c_1\mathbf u_1+c_2\mathbf u_2\)</span> lik <span class="math inline">\(c_1\mathbf v_1+c_2\mathbf v_2\)</span>, altså matrisen med kolonner <span class="math inline">\(\mathbf v_1,\mathbf v_2\)</span> ganget med kolonnen <span class="math inline">\((c_1,c_2)^\mathsf T\)</span>.</p>
-<p>Prøv signalet <span class="math inline">\(f(t)=1-e^{-t}\cos(2t)+3e^{-t}\sin(2t)\)</span>. Med <span class="math inline">\(D=(s+1)^2+4\)</span> blir</p>
-<p><span class="math display">\[
-\begin{aligned}
-F(s)&amp;=\frac1s-\frac{s+1}{D}+\frac6D\\
-&amp;=\frac{7s+5}{s(s^2+2s+5)}.
-\end{aligned}
-\]</span></p>
-<p><strong>Hva med produkter?</strong> Slå sammen eksponentene først i <span class="math inline">\(e^t e^{-4t}=e^{-3t}\)</span>. Transformen blir <span class="math inline">\(1/(s+3)\)</span>. Ganger du derimot <span class="math inline">\(1/(s-1)\)</span> med <span class="math inline">\(1/(s+4)\)</span>, får du en annen brøk. I <a href="../pages/response.html#system">kapittel 5</a> ser vi hvilken regneoperasjon i tid som gir et produkt i <span class="math inline">\(s\)</span>.</p>
+<section id="se-på-to-deler-av-samme-svar" class="level3">
+<h3 class="anchored" data-anchor-id="se-på-to-deler-av-samme-svar">Se på to deler av samme svar</h3>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Øverst ligger kurvene oppå hverandre. Forskjeller rundt <span class="math inline">\(10^{-16}\)</span> skyldes avrunding. Nederst ser vi at realdelen har endret seg. Prøv <code>d = 0</code> som kontroll.</p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="skift" class="ctm-tab-target">
+<div id="kombinere" class="ctm-tab-target">
 
 </div>
-<section id="første-skiftteorem" class="level3">
-<h3 class="anchored" data-anchor-id="første-skiftteorem">Første skiftteorem</h3>
-<p>Ganger vi signalet med <span class="math inline">\(e^{-at}\)</span>, blir vekten i integralet <span class="math inline">\(e^{-(s+a)t}\)</span>. Dermed har vi</p>
-<p><span class="math display">\[
-e^{-at}f(t)\longleftrightarrow F(s+a).
-\]</span></p>
-<p>For <span class="math inline">\(a&gt;0\)</span> dempes signalet. På den reelle <span class="math inline">\(s\)</span>-aksen flyttes grafen til <span class="math inline">\(F\)</span> mot venstre. For eksempel blir <span class="math inline">\(1/s\)</span> til <span class="math inline">\(1/(s+1)\)</span> når vi demper et konstant enhetssignal med <span class="math inline">\(e^{-t}\)</span>.</p>
-<p>For <span class="math inline">\(g(t)=t\sin(3t)\)</span> gir tabellen <span class="math inline">\(G(s)=6s/(s^2+9)^2\)</span>. Bytt ut <strong>alle</strong> forekomster av <span class="math inline">\(s\)</span> når du demper signalet.</p>
-<p><span class="math display">\[
-\mathcal L\{e^{-2t}g(t)\}
-=\frac{6(s+2)}{((s+2)^2+9)^2}.
-\]</span></p>
-</section>
-<section id="andre-skiftteorem" class="level3">
-<h3 class="anchored" data-anchor-id="andre-skiftteorem">Andre skiftteorem</h3>
-<p>For å slå på et signal ved tiden <span class="math inline">\(d\geq 0\)</span> bruker vi <strong>enhetsspranget</strong>, også kalt Heaviside-funksjonen. Vi skriver</p>
-<p><span class="math display">\[
-u_d(t)=u(t-d)=
-\begin{cases}0,&amp;t&lt;d,\\1,&amp;t\geq d.\end{cases}
-\]</span></p>
-<p>Da er <span class="math inline">\(u(t)=u_0(t)\)</span> og <span class="math inline">\(\mathcal L\{u(t)\}=1/s\)</span>. Noen velger verdien <span class="math inline">\(1/2\)</span> akkurat i spranget. I NumPy angir andre argument i <code>np.heaviside(t-d, 1.0)</code> hvilken verdi vi vil ha der.</p>
-<p>Et forsinket signal er null før <span class="math inline">\(d\)</span> og følger deretter den opprinnelige kurven fra starten. Vi skriver dette som <span class="math inline">\(u(t-d)f(t-d)\)</span>. Sett <span class="math inline">\(\tau=t-d\)</span> i integralet.</p>
+<section id="fra-fasevinkel-til-forsinkelse" class="level3">
+<h3 class="anchored" data-anchor-id="fra-fasevinkel-til-forsinkelse">Fra fasevinkel til forsinkelse</h3>
+<p>I <span class="math inline">\(4\cos(3t-6)=4\cos(3(t-2))\)</span> er forsinkelsen 2. Start med transformen til <span class="math inline">\(\cos(3t)\)</span>, gang med 4 og bruk tidsforskyvningen. En faktor foran <span class="math inline">\(\delta(\omega-a)\)</span> kan erstattes med verdien sin ved <span class="math inline">\(a\)</span>. Dermed blir svaret</p>
 <p><span class="math display">\[
 \begin{aligned}
-&amp;\int_d^\infty e^{-st}f(t-d)\,dt\\
-&amp;\quad=e^{-sd}\int_0^\infty e^{-s\tau}f(\tau)\,d\tau\\
-&amp;\quad=e^{-sd}F(s).
+F(\omega)&amp;=4\pi e^{-6j}\delta(\omega-3)\\
+&amp;\quad+4\pi e^{6j}\delta(\omega+3).
 \end{aligned}
 \]</span></p>
-<p>Det andre skiftteoremet kan altså skrives</p>
-<p><span class="math display">\[
-u(t-d)f(t-d)\longleftrightarrow e^{-sd}F(s).
+<p>Pilene beholder plasseringen. På de to sidene av null endres fasen med motsatt fortegn.</p>
+</section>
+<section id="når-tabellen-må-leses-baklengs" class="level3">
+<h3 class="anchored" data-anchor-id="når-tabellen-må-leses-baklengs">Når tabellen må leses baklengs</h3>
+<p>For <span class="math inline">\(2u(t)\)</span> gir tabellen <span class="math inline">\(2\pi\delta(\omega)+2/(j\omega)\)</span>. Transformer dette uttrykket én gang til, nå som funksjon av <span class="math inline">\(t\)</span>. Første ledd gir <span class="math inline">\(2\pi\)</span>. Det andre gir <span class="math inline">\(-2\pi\operatorname{sgn}(\omega)\)</span> ved dualitet med fortegnsfunksjonen. Summen er <span class="math inline">\(4\pi u(-\omega)\)</span> i betydningen distribusjoner. Det passer med at to transformasjoner speiler signalet og ganger det med <span class="math inline">\(2\pi\)</span>.</p>
+<p>Prøv til slutt å dele opp <span class="math display">\[
+\begin{aligned}
+f(t)&amp;=\frac{2}{j(t-1)}\\
+&amp;\quad+4\pi[\delta(t+1)+\delta(t-1)].
+\end{aligned}
+\]</span> Den første brøken er en forskjøvet hovedverdi. Vi bruker resultatet over med forsinkelse 1. De to impulsene gir <span class="math inline">\(4\pi(e^{j\omega}+e^{-j\omega})\)</span>. Dermed er <span class="math display">\[
+\begin{aligned}
+F(\omega)&amp;=-2\pi e^{-j\omega}\operatorname{sgn}(\omega)\\
+&amp;\quad+8\pi\cos\omega.
+\end{aligned}
 \]</span></p>
-<p>Dermed er <span class="math inline">\(u(t-d)\longleftrightarrow e^{-sd}/s\)</span>. Legg merke til forskjellen mellom å dempe og å vente. Demping endrer argumentet i <span class="math inline">\(F\)</span>. Forsinkelse gir en faktor utenfor <span class="math inline">\(F\)</span>.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<div id="trekant" class="ctm-tab-target">
+<div id="overlapp" class="ctm-tab-target">
 
 </div>
-<section id="les-av-endringen-i-stigningstall" class="level3">
-<h3 class="anchored" data-anchor-id="les-av-endringen-i-stigningstall">Les av endringen i stigningstall</h3>
-<p>Nå kan vi beskrive spenningen fra starten av kapitlet. Fra <span class="math inline">\(t=0\)</span> til <span class="math inline">\(t=1\)</span> er stigningstallet 3. Ved <span class="math inline">\(t=1\)</span> skifter det fra 3 til <span class="math inline">\(-1\)</span>, en endring på <span class="math inline">\(-4\)</span>. Ved <span class="math inline">\(t=4\)</span> øker det med 1 og blir null.</p>
-<p><img src="../_includes/figures/triangle-pulse.svg" class="img-fluid" alt="Pulsen går fra (0, 0) til (1, 3), ned til (4, 0) og fortsetter langs tidsaksen." width="510"></p>
-<p>La <span class="math inline">\(r(t)=t\,u(t)\)</span> være en <strong>rampe</strong>, altså en rett linje som starter i null og øker med én per tidsenhet. Hver endring i stigningstall gir en ny rampe.</p>
+<section id="legg-sammen-bidragene" class="level3">
+<h3 class="anchored" data-anchor-id="legg-sammen-bidragene">Legg sammen bidragene</h3>
+<p>Et støt ved tiden <span class="math inline">\(\lambda\)</span> har virket i <span class="math inline">\(t-\lambda\)</span> sekunder når vi leser av måleren. La <span class="math inline">\(g\)</span> beskrive responsen på en enhetsimpuls. For en lineær måler som reagerer likt uansett starttid, kan vi legge sammen bidrag fra hele inngangssignalet <span class="math inline">\(f\)</span>. Dette gir <strong>konvolusjonen</strong></p>
 <p><span class="math display">\[
-\begin{aligned}
-f(t)&amp;=3r(t)-4r(t-1)+r(t-4),\\
-F(s)&amp;=\frac{3-4e^{-s}+e^{-4s}}{s^2}.
-\end{aligned}
+(f*g)(t)=\int_{-\infty}^\infty f(\lambda)g(t-\lambda)\,d\lambda.
 \]</span></p>
-<p>Sjekk midtstykket selv. Når <span class="math inline">\(1\leq t&lt;4\)</span> er bare de to første rampene i gang, og <span class="math inline">\(3t-4(t-1)=4-t\)</span>. Etter <span class="math inline">\(t=4\)</span> summerer alle tre seg til null. Formelen for <span class="math inline">\(F\)</span> ser ubestemt ut ved <span class="math inline">\(s=0\)</span>. Der gir integralet arealet av trekanten, <span class="math inline">\(4\cdot 3/2=6\)</span>.</p>
+<p>Her er <span class="math inline">\(t\)</span> avlesningstidspunktet. Vi integrerer over tidspunktene <span class="math inline">\(\lambda\)</span> da signalet virket. Ved å bytte variabel til <span class="math inline">\(s=t-\lambda\)</span> får vi også <span class="math inline">\((f*g)(t)=(g*f)(t)\)</span>.</p>
 </section>
-<section id="flytt-sluttpunktet" class="level3">
-<h3 class="anchored" data-anchor-id="flytt-sluttpunktet">Flytt sluttpunktet</h3>
-<p>Endre <code>slutt</code> fra 4 til 6 i koden. Hvilket stigningstall må den fallende linjen ha for fortsatt å treffe null?</p>
-<div id="qpyodide-insertion-location-2"></div>
+<section id="finn-området-der-begge-bidrar" class="level3">
+<h3 class="anchored" data-anchor-id="finn-området-der-begge-bidrar">Finn området der begge bidrar</h3>
+<p>Velg en puls med høyde 1 fra <span class="math inline">\(-1\)</span> til 1. La <span class="math inline">\(g(t)=u(t)e^{-t}\)</span>, der <span class="math inline">\(u\)</span> er <a href="../pages/spectrum.html#par">enhetsspranget</a>. I integralet må både <span class="math inline">\(-1\le\lambda\le1\)</span> og <span class="math inline">\(\lambda\le t\)</span> være oppfylt. Når du tegner <span class="math inline">\(g(t-\lambda)\)</span> mot <span class="math inline">\(\lambda\)</span>, er kurven speilet og flyttet.</p>
+<div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p>Vil du lese mer om bruken i elektriske kretser, finner du flere eksempler i <em>Engineering Circuit Analysis</em> av Irwin og Nelms, i kapitlene om laplacetransformasjon.</p>
+<p>Prøv <code>t = -2</code>, <code>0</code> og <code>2</code>. Det fargede arealet er avlesningen. Ved hvilken av de tre tidene er arealet størst?</p>
+</section>
+<section id="før-under-og-etter-pulsen" class="level3">
+<h3 class="anchored" data-anchor-id="før-under-og-etter-pulsen">Før, under og etter pulsen</h3>
+<p>Før <span class="math inline">\(t=-1\)</span> er arealet null. Under pulsen integrerer vi fra <span class="math inline">\(-1\)</span> til <span class="math inline">\(t\)</span>. Etterpå blir øvre grense 1. En antiderivert med hensyn på <span class="math inline">\(\lambda\)</span> er <span class="math inline">\(e^{\lambda-t}\)</span>. Sett <span class="math inline">\(A=1-e^{-2}\)</span>. Da kan vi skrive responsen <span class="math inline">\(h=f*g\)</span> som</p>
+<p><span class="math display">\[
+h(t)=\begin{cases}
+0 &amp; t&lt;-1,\\
+1-e^{-(t+1)} &amp; -1\le t\le1,\\
+A e^{-(t-1)} &amp; t&gt;1.
+\end{cases}
+\]</span></p>
+<p>Begge uttrykkene ved <span class="math inline">\(t=1\)</span> gir <span class="math inline">\(1-e^{-2}\)</span>. Mens pulsen er på, vokser avlesningen. Etterpå avtar den mot null. For hvert sekund som går, beholder den en andel <span class="math inline">\(e^{-1}\)</span> av forrige verdi.</p>
+</section>
+<section id="sammenlign-arealet-med-formelen" class="level3">
+<h3 class="anchored" data-anchor-id="sammenlign-arealet-med-formelen">Sammenlign arealet med formelen</h3>
+<p>Vi deler pulsen i korte intervaller og bruker verdien midt i hvert. Faktoren <code>bredde</code> gjør summen av høyder til en sum av arealer.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv med 10 og 200 intervaller. Mellom to midtpunkter avtar de gamle bidragene før neste kommer med. Det forklarer de små hakkene i den beregnede kurven.</p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="produkt" class="ctm-tab-target">
+
+</div>
+<section id="konvolusjonsteoremet" class="level3">
+<h3 class="anchored" data-anchor-id="konvolusjonsteoremet">Konvolusjonsteoremet</h3>
+<p>Når <span class="math inline">\(f\)</span> og <span class="math inline">\(g\)</span> er absolutt integrerbare, er <span class="math display">\[
+\mathcal F\{f*g\}(\omega)=F(\omega)G(\omega).
+\]</span></p>
+<p>For å se hvorfor, hold <span class="math inline">\(\lambda\)</span> fast i integralet fra fane 4.4. Transformen av <span class="math inline">\(g(t-\lambda)\)</span> er <span class="math inline">\(e^{-j\omega\lambda}G(\omega)\)</span>. Vi kan ta <span class="math inline">\(G(\omega)\)</span> utenfor integralet over <span class="math inline">\(\lambda\)</span>. Resten er nettopp <span class="math inline">\(F(\omega)\)</span>.</p>
+<p>For måleren får vi <span class="math display">\[
+H(\omega)=\frac{2\sin\omega}{\omega}
+\cdot\frac1{1+j\omega}.
+\]</span> Ved null er verdien 2. Dermed er det samlede arealet under responsen det samme som under pulsen.</p>
+</section>
+<section id="gå-motsatt-vei" class="level3">
+<h3 class="anchored" data-anchor-id="gå-motsatt-vei">Gå motsatt vei</h3>
+<p>Hva er inversen av produktet <span class="math display">\[
+\frac2{j\omega}\cdot\frac4{3+j\omega}\,?
+\]</span> Det første leddet er en <a href="../pages/spectrum.html#tabell">hovedverdi</a>. I dette eksemplet kan vi fortsatt bruke konvolusjonsteoremet. Den første faktoren svarer til <span class="math inline">\(\operatorname{sgn}(t)\)</span> og den andre til <span class="math inline">\(4u(t)e^{-3t}\)</span>. Dermed kan vi skrive svaret som konvolusjonen av de to. Integralet konvergerer fordi fortegnsfunksjonen er begrenset og eksponentialleddet er integrerbart.</p>
+<p>Som kontroll er svaret <span class="math inline">\(-4/3\)</span> før null. Fra og med null blir det <span class="math inline">\(4/3-(8/3)e^{-3t}\)</span>, siden bidraget skifter fortegn ved <span class="math inline">\(\lambda=t\)</span> når vi integrerer <span class="math inline">\(4e^{-3\lambda}\operatorname{sgn}(t-\lambda)\)</span> fra null til uendelig.</p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="derivert" class="ctm-tab-target">
+
+</div>
+<section id="en-faktor-for-hver-derivasjon" class="level3">
+<h3 class="anchored" data-anchor-id="en-faktor-for-hver-derivasjon">En faktor for hver derivasjon</h3>
+<p>Delvis integrasjon gir <span class="math display">\[
+\begin{aligned}
+\mathcal F\{f'\}(\omega)
+&amp;=[f(t)e^{-j\omega t}]_{-\infty}^{\infty}\\
+&amp;\quad+j\omega F(\omega).
+\end{aligned}
+\]</span></p>
+<p>Når <span class="math inline">\(f\)</span> går mot null i begge retninger, blir grenseleddet null. For en glatt funksjon der de nødvendige integralene finnes og de lavere deriverte går mot null, gir gjentatt bruk av regelen <span class="math display">\[
+\mathcal F\{f^{(n)}\}=(j\omega)^n F(\omega).
+\]</span></p>
+<p>I betydningen distribusjoner gjelder regelen også for toner. For eksempel gir den tredje tidsderiverte av <span class="math inline">\(\cos(2t)\)</span> transformen <span class="math display">\[
+-j\omega^3\pi[\delta(\omega-2)+\delta(\omega+2)].
+\]</span> Sjekk ved å derivere tre ganger først. Du skal få <span class="math inline">\(8\sin(2t)\)</span>.</p>
+</section>
+<section id="to-kurver-fra-samme-gausspuls" class="level3">
+<h3 class="anchored" data-anchor-id="to-kurver-fra-samme-gausspuls">To kurver fra samme gausspuls</h3>
+<p>Sett <span class="math inline">\(q(t)=e^{-t^2}\)</span>. Da er <span class="math inline">\(Q(\omega)=\sqrt{\pi}\,e^{-\omega^2/4}\)</span>. Fordi <span class="math inline">\(q'(t)=-2te^{-t^2}\)</span>, er transformen av denne odde funksjonen <span class="math inline">\(j\omega Q(\omega)\)</span>.</p>
+<p>For <span class="math inline">\(t^2e^{-t^2}\)</span> deriverer vi en gang til. Fra <span class="math inline">\(q''=(4t^2-2)q\)</span> får vi <span class="math inline">\(t^2q=(q''+2q)/4\)</span>. Dermed er transformen <span class="math display">\[
+\frac{2-\omega^2}{4}\sqrt{\pi}\,e^{-\omega^2/4}.
+\]</span> Ved null er svaret positivt, slik arealet under en positiv kurve må være.</p>
+<p>Når du møter en ny funksjon, del den først i ledd og se etter <a href="../pages/spectrum.html#par">kjente par</a>. Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens. Har du startverdier ved <span class="math inline">\(t=0\)</span>, er laplacetransformen ofte mer praktisk.</p>
+</section>
+</div>
+<div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
 <p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
-<section id="et-konstant-signal" class="level4">
-<h4 class="anchored" data-anchor-id="et-konstant-signal">1. Et konstant signal</h4>
-<p>Fullfør <code>konstant(k, s)</code>. For <span class="math inline">\(f(t)=k\)</span> skal funksjonen returnere <span class="math inline">\(F(s)\)</span> for <span class="math inline">\(s&gt;0\)</span>. Bruk tabellen over transformpar.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-konstant" data-ctm-runtime-id="ctm-block-3" data-ctm-source="9f842af2eef2fec1" data-ctm-save="true">
+<section id="flytt-en-puls" class="level4">
+<h4 class="anchored" data-anchor-id="flytt-en-puls">1. Flytt en puls</h4>
+<p>Fullfør <code>midt(start, slutt)</code>. Du får tidspunktene da en puls starter og slutter. Returner tidspunktet midt mellom dem. Det er forsinkelsen i forhold til en puls med midten ved null.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-midt" data-ctm-runtime-id="ctm-block-5" data-ctm-source="2cdff647affcd54a" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Et konstant signal","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Et konstant signal\nFullfør konstant(k, s). For \\(f(t)=k\\) skal funksjonen returnere \\(F(s)\\) for \\(s\u003e0\\). Bruk tabellen over transformpar."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-g-transform-konstant","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-konstant","name":""},"save":true,"showTestHints":true,"source":"9f842af2eef2fec1","starter":"def konstant(k, s):\n    pass","storeId":"laplace-g-transform-konstant","task":"\"Fullfør konstant(k, s). For $f(t)=k$ skal funksjonen returnere $F(s)$ for $s\u003e0$. Bruk tabellen over transformpar.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(konstant(3, 2)), \"Prøv først en konstant med verdi 1.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(konstant(0, 3)), \"Sjekk verdien av konstant(0, 3).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-4.0)) \u003c 1e-8)(konstant(-2, 0.5)), \"Sjekk verdien av konstant(-2, 0.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(konstant(1, 4)), \"Sjekk verdien av konstant(1, 4).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Flytt en puls","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Flytt en puls\nFullfør midt(start, slutt). Du får tidspunktene da en puls starter og slutter. Returner tidspunktet midt mellom dem. Det er forsinkelsen i forhold til en puls med midten ved null."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"fourier-convolution-midt","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-midt","name":""},"save":true,"showTestHints":true,"source":"2cdff647affcd54a","starter":"def midt(start, slutt):\n    pass","storeId":"fourier-convolution-midt","task":"\"Fullfør midt(start, slutt). Du får tidspunktene da en puls starter og slutter. Returner tidspunktet midt mellom dem. Det er forsinkelsen i forhold til en puls med midten ved null.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(midt(2, 4)), \"Hvor på tidsaksen ligger midten av intervallet fra 2 til 4?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(midt(-1, 1)), \"Sjekk verdien av midt(-1, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-1.5)) \u003c 1e-8)(midt(-4, 1)), \"Sjekk verdien av midt(-4, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(midt(0, 3)), \"Sjekk verdien av midt(0, 3).\""});
 </script>
 </section>
-<section id="en-avtakende-spenning" class="level4">
-<h4 class="anchored" data-anchor-id="en-avtakende-spenning">2. En avtakende spenning</h4>
-<p>Fullfør <code>dempet(a, s)</code>. Returner transformen av <span class="math inline">\(e^{-at}\)</span> ved <span class="math inline">\(s\)</span>. Både <span class="math inline">\(a\)</span> og <span class="math inline">\(s\)</span> er positive.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-dempet" data-ctm-runtime-id="ctm-block-4" data-ctm-source="747559eb83213ec9" data-ctm-save="true">
+<section id="fasen-ved-en-forsinkelse" class="level4">
+<h4 class="anchored" data-anchor-id="fasen-ved-en-forsinkelse">2. Fasen ved en forsinkelse</h4>
+<p>Fullfør <code>fase(w, d)</code>. Et signal er forsinket <code>d</code> sekunder. Returner faseendringen i radianer ved vinkelfrekvensen <code>w</code> uten å fjerne hele omdreininger. Bruk andre skiftteorem.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-fase" data-ctm-runtime-id="ctm-block-6" data-ctm-source="e3c31746b10172a7" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En avtakende spenning","feedbackContext":{"mode":"auto","refs":"auto","text":"2. En avtakende spenning\nFullfør dempet(a, s). Returner transformen av \\(e^{-at}\\) ved \\(s\\). Både \\(a\\) og \\(s\\) er positive."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-g-transform-dempet","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-dempet","name":""},"save":true,"showTestHints":true,"source":"747559eb83213ec9","starter":"def dempet(a, s):\n    pass","storeId":"laplace-g-transform-dempet","task":"\"Fullfør dempet(a, s). Returner transformen av $e^{-at}$ ved $s$. Både $a$ og $s$ er positive.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.3333333333333333)) \u003c 1e-8)(dempet(1, 2)), \"Hvilke to tall skal stå sammen i nevneren?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.2)) \u003c 1e-8)(dempet(3, 2)), \"Sjekk verdien av dempet(3, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(dempet(0.5, 1.5)), \"Sjekk verdien av dempet(0.5, 1.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.2)) \u003c 1e-8)(dempet(4, 1)), \"Sjekk verdien av dempet(4, 1).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fasen ved en forsinkelse","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Fasen ved en forsinkelse\nFullfør fase(w, d). Et signal er forsinket d sekunder. Returner faseendringen i radianer ved vinkelfrekvensen w uten å fjerne hele omdreininger. Bruk andre skiftteorem."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"fourier-convolution-fase","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-fase","name":""},"save":true,"showTestHints":true,"source":"e3c31746b10172a7","starter":"def fase(w, d):\n    pass","storeId":"fourier-convolution-fase","task":"\"Fullfør fase(w, d). Et signal er forsinket d sekunder. Returner faseendringen i radianer ved vinkelfrekvensen w uten å fjerne hele omdreininger. Bruk andre skiftteorem.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-6)) \u003c 1e-8)(fase(3, 2)), \"Sjekk fortegnet foran vinkelfrekvensen i eksponenten.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(fase(0, 1)), \"Sjekk verdien av fase(0, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(fase(-2, 1.5)), \"Sjekk verdien av fase(-2, 1.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(fase(1, 0)), \"Sjekk verdien av fase(1, 0).\""});
 </script>
 </section>
-<section id="en-rampe" class="level4">
-<h4 class="anchored" data-anchor-id="en-rampe">3. En rampe</h4>
-<p>Fullfør <code>rampe(t)</code>. Returner verdien av <span class="math inline">\(r(t)=t u(t)\)</span>. Før start er verdien null. Ved og etter start er verdien <span class="math inline">\(t\)</span>. Du kan bruke <code>max</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-rampe" data-ctm-runtime-id="ctm-block-5" data-ctm-source="b746dbb4529f7057" data-ctm-save="true">
+<section id="effekten-av-to-derivasjoner" class="level4">
+<h4 class="anchored" data-anchor-id="effekten-av-to-derivasjoner">3. Effekten av to derivasjoner</h4>
+<p>Fullfør <code>andre(w, F)</code>. Du får vinkelfrekvensen <code>w</code> og en reell transformverdi <code>F</code>. Returner transformverdien til den andrederiverte. Husk at den imaginære enheten i andre er <span class="math inline">\(-1\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-andre" data-ctm-runtime-id="ctm-block-7" data-ctm-source="f5dd18ded1b4568b" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En rampe","feedbackContext":{"mode":"auto","refs":"auto","text":"3. En rampe\nFullfør rampe(t). Returner verdien av \\(r(t)=t u(t)\\). Før start er verdien null. Ved og etter start er verdien \\(t\\). Du kan bruke max."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-g-transform-rampe","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-rampe","name":""},"save":true,"showTestHints":true,"source":"b746dbb4529f7057","starter":"def rampe(t):\n    pass","storeId":"laplace-g-transform-rampe","task":"\"Fullfør rampe(t). Returner verdien av $r(t)=t u(t)$. Før start er verdien null. Ved og etter start er verdien $t$. Du kan bruke max.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(rampe(-2)), \"Undersøk hva funksjonen gir før start.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(rampe(0)), \"Sjekk verdien av rampe(0).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(rampe(1)), \"Sjekk verdien av rampe(1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.3)) \u003c 1e-8)(rampe(2.3)), \"Sjekk verdien av rampe(2.3).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Effekten av to derivasjoner","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Effekten av to derivasjoner\nFullfør andre(w, F). Du får vinkelfrekvensen w og en reell transformverdi F. Returner transformverdien til den andrederiverte. Husk at den imaginære enheten i andre er \\(-1\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"fourier-convolution-andre","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-andre","name":""},"save":true,"showTestHints":true,"source":"f5dd18ded1b4568b","starter":"def andre(w, F):\n    pass","storeId":"fourier-convolution-andre","task":"\"Fullfør andre(w, F). Du får vinkelfrekvensen w og en reell transformverdi F. Returner transformverdien til den andrederiverte. Husk at den imaginære enheten i andre er $-1$.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-12)) \u003c 1e-8)(andre(2, 3)), \"Hva blir fortegnet når du ganger med den imaginære enheten to ganger?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(andre(0, 8)), \"Sjekk verdien av andre(0, 8).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (4)) \u003c 1e-8)(andre(-2, -1)), \"Sjekk verdien av andre(-2, -1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-0.5)) \u003c 1e-8)(andre(0.5, 2)), \"Sjekk verdien av andre(0.5, 2).\""});
 </script>
 </section>
-<section id="forsinket-sprang" class="level4">
-<h4 class="anchored" data-anchor-id="forsinket-sprang">4. Forsinket sprang</h4>
-<p>Rett <code>sprang(t, d)</code>. Koden slår på signalet for sent. Returner 1 fra og med <span class="math inline">\(t=d\)</span>, og 0 tidligere.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-sprang" data-ctm-runtime-id="ctm-block-6" data-ctm-source="894eb6e54c67e53a" data-ctm-save="true">
+<section id="to-kopier" class="level4">
+<h4 class="anchored" data-anchor-id="to-kopier">4. To kopier</h4>
+<p>Rett <code>modulering(venstre, hoyre)</code>. Ved modulasjon med cosinus får vi to forskjøvne kopier av spekteret. Du får de to reelle verdiene før vekting ved én frekvens. Rett koden slik at den tar med vekten til hver kopi.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-modulering" data-ctm-runtime-id="ctm-block-8" data-ctm-source="900ffb82323e292e" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Forsinket sprang","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Forsinket sprang\nRett sprang(t, d). Koden slår på signalet for sent. Returner 1 fra og med \\(t=d\\), og 0 tidligere."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-g-transform-sprang","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-sprang","name":""},"save":true,"showTestHints":true,"source":"894eb6e54c67e53a","starter":"def sprang(t, d):\n    return 1 if t \u003e d else 0","storeId":"laplace-g-transform-sprang","task":"\"Rett sprang(t, d). Koden slår på signalet for sent. Returner 1 fra og med $t=d$, og 0 tidligere.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(2, 2)), \"Undersøk tegnet i sammenligningen når tidene er like.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(sprang(1, 2)), \"Sjekk verdien av sprang(1, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(3, 2)), \"Sjekk verdien av sprang(3, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(0, 0)), \"Sjekk verdien av sprang(0, 0).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"To kopier","feedbackContext":{"mode":"auto","refs":"auto","text":"4. To kopier\nRett modulering(venstre, hoyre). Ved modulasjon med cosinus får vi to forskjøvne kopier av spekteret. Du får de to reelle verdiene før vekting ved én frekvens. Rett koden slik at den tar med vekten til hver kopi."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"fourier-convolution-modulering","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-modulering","name":""},"save":true,"showTestHints":true,"source":"900ffb82323e292e","starter":"def modulering(venstre, hoyre):\n    return venstre+hoyre","storeId":"fourier-convolution-modulering","task":"\"Rett modulering(venstre, hoyre). Ved modulasjon med cosinus får vi to forskjøvne kopier av spekteret. Du får de to reelle verdiene før vekting ved én frekvens. Rett koden slik at den tar med vekten til hver kopi.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(modulering(2, 2)), \"Hvilken faktor står foran hver eksponentialfunksjon i cosinus?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(modulering(0, 6)), \"Sjekk verdien av modulering(0, 6).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-0.25)) \u003c 1e-8)(modulering(-1, 0.5)), \"Sjekk verdien av modulering(-1, 0.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(modulering(3, -3)), \"Sjekk verdien av modulering(3, -3).\""});
 </script>
 </section>
-<section id="en-hel-trekant" class="level4">
-<h4 class="anchored" data-anchor-id="en-hel-trekant">5. En hel trekant</h4>
-<p>Rett <code>puls(t)</code>. Koden mangler den siste rampen. Rett den slik at pulsen går gjennom <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,3)\)</span> og <span class="math inline">\((4,0)\)</span> og er null utenfor intervallet.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-puls" data-ctm-runtime-id="ctm-block-7" data-ctm-source="ecc56d09a20dbf76" data-ctm-save="true">
+<section id="etter-pulsen" class="level4">
+<h4 class="anchored" data-anchor-id="etter-pulsen">5. Etter pulsen</h4>
+<p>Rett <code>hale(t)</code>. Måleren viser <span class="math inline">\(1-e^{-2}\)</span> når pulsen slutter ved <span class="math inline">\(t=1\)</span>. Koden lar avlesningen bli stående der. Rett den så målingen avtar som i fane 4.4. Du får bare tider <span class="math inline">\(t\ge1\)</span>. Bruk <code>math.exp</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-hale" data-ctm-runtime-id="ctm-block-9" data-ctm-source="3f221d75349dbce7" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"En hel trekant","feedbackContext":{"mode":"auto","refs":"auto","text":"5. En hel trekant\nRett puls(t). Koden mangler den siste rampen. Rett den slik at pulsen går gjennom \\((0,0)\\), \\((1,3)\\) og \\((4,0)\\) og er null utenfor intervallet."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-g-transform-puls","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-puls","name":""},"save":true,"showTestHints":true,"source":"ecc56d09a20dbf76","starter":"def puls(t):\n    return 3*max(t, 0) - 4*max(t-1, 0)","storeId":"laplace-g-transform-puls","task":"\"Rett puls(t). Koden mangler den siste rampen. Rett den slik at pulsen går gjennom $(0,0)$, $(1,3)$ og $(4,0)$ og er null utenfor intervallet.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(5)), \"Hvilken endring i stigningstallet trenger du ved tid 4?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(-1)), \"Sjekk verdien av puls(-1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(puls(1)), \"Sjekk verdien av puls(1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(puls(2.5)), \"Sjekk verdien av puls(2.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(4)), \"Sjekk verdien av puls(4).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(puls(0.5)), \"Sjekk verdien av puls(0.5).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Etter pulsen","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Etter pulsen\nRett hale(t). Måleren viser \\(1-e^{-2}\\) når pulsen slutter ved \\(t=1\\). Koden lar avlesningen bli stående der. Rett den så målingen avtar som i fane 4.4. Du får bare tider \\(t\\ge1\\). Bruk math.exp."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"fourier-convolution-hale","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-hale","name":""},"save":true,"showTestHints":true,"source":"3f221d75349dbce7","starter":"import math\n\ndef hale(t):\n    return 1-math.exp(-2)","storeId":"fourier-convolution-hale","task":"\"Rett hale(t). Måleren viser $1-e^{-2}$ når pulsen slutter ved $t=1$. Koden lar avlesningen bli stående der. Rett den så målingen avtar som i fane 4.4. Du får bare tider $t\\\\ge1$. Bruk math.exp.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.3180923728035784)) \u003c 1e-8)(hale(2)), \"Hvor lang tid har gått siden pulsen sluttet?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.8646647167633873)) \u003c 1e-8)(hale(1)), \"Sjekk verdien av hale(1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.5244456610887346)) \u003c 1e-8)(hale(1.5)), \"Sjekk verdien av hale(1.5).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.043049121368778476)) \u003c 1e-8)(hale(4)), \"Sjekk verdien av hale(4).\""});
 </script>
 </section>
 </div>
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/rules.html#skalering">Regneregler</a> · <a href="../pages/impulse.html#puls">Respons på en trekantpuls</a></p>
+<p><strong>Se også</strong> · <a href="../pages/spectrum.html#par">Transformpar</a> · <a href="../pages/fft.html#lyd">Filtrering av lyd</a></p>
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-transform-konstant","order":3,"quiz":"basic-python","runtimeId":"ctm-block-3","save":true,"source":"9f842af2eef2fec1"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-transform-dempet","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"747559eb83213ec9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-transform-rampe","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"b746dbb4529f7057"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-transform-sprang","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"894eb6e54c67e53a"},{"component":"pyodide-interaktiv","id":"laplace-vekter","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"618dcadba5455244"},{"component":"pyodide-interaktiv","id":"extra:laplace-vekter","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"033a7dd5752818e9"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"laplace-g-transform-puls","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"ecc56d09a20dbf76"},{"component":"pyodide-interaktiv","id":"laplace-trekant","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"35585a47469c510c"},{"component":"pyodide-interaktiv","id":"extra:laplace-trekant","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"05e3f4850e329fe0"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imaa2022","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-convolution-midt","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"2cdff647affcd54a"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-convolution-fase","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"e3c31746b10172a7"},{"component":"pyodide-interaktiv","id":"fourier-baere","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"860140d482912693"},{"component":"pyodide-interaktiv","id":"extra:fourier-baere","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"71a7d8edf24430da"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-convolution-andre","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"f5dd18ded1b4568b"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-convolution-modulering","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"900ffb82323e292e"},{"component":"pyodide-interaktiv","id":"fourier-forsinkelse","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"f02fb42015474d5d"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"fourier-convolution-hale","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"3f221d75349dbce7"},{"component":"pyodide-interaktiv","id":"extra:fourier-forsinkelse","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"61c04f5cfec8bfbd"},{"component":"pyodide-interaktiv","id":"fourier-overlapp","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"30afee10ce4992c8"},{"component":"pyodide-interaktiv","id":"extra:fourier-overlapp","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"451da2842faa7203"},{"component":"pyodide-interaktiv","id":"fourier-respons","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"17d45be5696806d1"},{"component":"pyodide-interaktiv","id":"extra:fourier-respons","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"5405befa2a47a51f"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.7 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1268,13 +1279,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/diffusion.html" class="pagination-link" aria-label="4 – Varmefordeling">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Varmefordeling</span>
+      <a href="../pages/spectrum.html" class="pagination-link" aria-label="3 – Fouriertransformen og pulser">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Fouriertransformen og pulser</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/rules.html" class="pagination-link" aria-label="2 – Regneregler og startverdier">
-        <span class="nav-page-text">2 – Regneregler og startverdier</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/fft.html" class="pagination-link" aria-label="5 – Diskret fouriertransform og lyd">
+        <span class="nav-page-text">5 – Diskret fouriertransform og lyd</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

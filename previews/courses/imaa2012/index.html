@@ -173,12 +173,47 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Fourieranalyse</span></a>
+ <span class="menu-text">Laplacetransformasjon</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/initial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Startverdi</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/decay.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Eksponentiell nedgang</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/step.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Sprang i et signal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Fra tid til transform</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/series.html" class="sidebar-item-text sidebar-link">
@@ -207,41 +242,6 @@ ul.task-list li input[type="checkbox"] {
   <div class="sidebar-item-container"> 
   <a href="./pages/fft.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Laplacetransformasjon</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/initial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Startverdi</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/decay.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Eksponentiell nedgang</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/step.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Sprang i et signal</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/transform.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Fra tid til transform</span></a>
   </div>
 </li>
       </ul>
@@ -279,7 +279,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p><a href="../" class="all-courses">← Alle emner</a></p>
-<p><a href="./pages/python.html">Python i nettleseren</a> · <a href="#fellesmodul">Fellesmodul</a> · <a href="#fourier">Fourieranalyse</a> · <a href="#laplace">Laplacetransformasjon</a></p>
+<p><a href="./pages/python.html">Python i nettleseren</a> · <a href="#fellesmodul">Fellesmodul</a> · <a href="#laplace">Laplacetransformasjon</a> · <a href="#fourier">Fourieranalyse</a></p>
 <p>Velg et kapittel i tabellene. I <strong>Basic python</strong> kan du prøve deg på oppgavene og få tilbakemelding. Modulene merket <em>Prøveinnhold</em> er under utvikling.</p>
 <div class="course-overview">
 <section id="fellesmodul" class="level2">
@@ -312,6 +312,41 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="./pages/taylor.html" aria-label="Fellesmodul 4 – Taylors teorem">4</a></td>
 <td style="text-align: left;"><strong>Hvor nær den virkelige verdien kommer vi når vi regner ut kvadratroten av 1,1 for hånd?</strong></td>
 <td style="text-align: left;">Taylors teorem gir et polynom som tilnærmer funksjonen nær et valgt punkt. Restleddet hjelper oss å anslå feilen. Vi utvider metoden til flere variabler.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="laplace" class="level2">
+<h2 class="anchored" data-anchor-id="laplace">Laplacetransformasjon</h2>
+<p><em>Prøveinnhold · Fire korte eksempler viser hvordan modulen kan bygges opp.</em></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nr.</th>
+<th style="text-align: left;">Hva undersøker vi?</th>
+<th style="text-align: left;">Matematisk innhold og anvendelser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/initial.html" aria-label="Laplacetransformasjon 1 – Startverdi">1</a></td>
+<td style="text-align: left;"><strong>Hva er verdien når målingen starter?</strong></td>
+<td style="text-align: left;">Startverdien er verdien ved tid null.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/decay.html" aria-label="Laplacetransformasjon 2 – Eksponentiell nedgang">2</a></td>
+<td style="text-align: left;"><strong>Hva er igjen etter én halveringstid?</strong></td>
+<td style="text-align: left;">Etter én halveringstid er halvparten av den opprinnelige mengden igjen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/step.html" aria-label="Laplacetransformasjon 3 – Sprang i et signal">3</a></td>
+<td style="text-align: left;"><strong>Hva skjer når vi slår på en bryter?</strong></td>
+<td style="text-align: left;">Et sprang beskriver en brå endring i signalet.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/transform.html" aria-label="Laplacetransformasjon 4 – Fra tid til transform">4</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi beskrive et konstant signal på en annen måte?</strong></td>
+<td style="text-align: left;">Laplacetransformasjonen gir oss en ny funksjon av variabelen s.</td>
 </tr>
 </tbody>
 </table>
@@ -351,41 +386,6 @@ ul.task-list li input[type="checkbox"] {
 <td style="text-align: left;"><a href="./pages/fft.html" aria-label="Fourieranalyse 5 – Diskret fouriertransform og lyd">5</a></td>
 <td style="text-align: left;"><strong>Hvordan kan vi skille en lys tone fra en mørk tone i samme opptak?</strong></td>
 <td style="text-align: left;">Vi beregner en diskret fouriertransform, kontrollerer energien og bruker to filtre på et lydsignal.</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="laplace" class="level2">
-<h2 class="anchored" data-anchor-id="laplace">Laplacetransformasjon</h2>
-<p><em>Prøveinnhold · Fire korte eksempler viser hvordan modulen kan bygges opp.</em></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Nr.</th>
-<th style="text-align: left;">Hva undersøker vi?</th>
-<th style="text-align: left;">Matematisk innhold og anvendelser</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><a href="./pages/initial.html" aria-label="Laplacetransformasjon 1 – Startverdi">1</a></td>
-<td style="text-align: left;"><strong>Hva er verdien når målingen starter?</strong></td>
-<td style="text-align: left;">Startverdien er verdien ved tid null.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./pages/decay.html" aria-label="Laplacetransformasjon 2 – Eksponentiell nedgang">2</a></td>
-<td style="text-align: left;"><strong>Hva er igjen etter én halveringstid?</strong></td>
-<td style="text-align: left;">Etter én halveringstid er halvparten av den opprinnelige mengden igjen.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./pages/step.html" aria-label="Laplacetransformasjon 3 – Sprang i et signal">3</a></td>
-<td style="text-align: left;"><strong>Hva skjer når vi slår på en bryter?</strong></td>
-<td style="text-align: left;">Et sprang beskriver en brå endring i signalet.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./pages/transform.html" aria-label="Laplacetransformasjon 4 – Fra tid til transform">4</a></td>
-<td style="text-align: left;"><strong>Hvordan kan vi beskrive et konstant signal på en annen måte?</strong></td>
-<td style="text-align: left;">Laplacetransformasjonen gir oss en ny funksjon av variabelen s.</td>
 </tr>
 </tbody>
 </table>

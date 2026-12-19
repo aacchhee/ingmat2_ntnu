@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5 – Transport i et rør – IMAG2024 · Gjøvik</title>
+<title>5 – Transportligningen og oppstrømsmetoden – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef f(x):\n    return np.maximum(0, 1-abs(x-2))\n\nc = 2\nt = 3\nx = np.linspace(0, 10, 201)\nfig, ax = plt.subplots()\nax.plot(x, f(x), \"--\", label=\"Start\")\nax.plot(x, f(x-c*t), label=\"Etter flytting\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8b88257a92547410","ctm-store-id":"flow-g-flytt","ctm-store-save":true,"ctm-store-source":"3fc9117efb372a8d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Tegn start og slutt\nVi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. np.maximum velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-flytt","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-flytt","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nsted = 8\nc = 2\nt = np.linspace(0, 5, 201)\nfarge = np.maximum(0, 1-abs(sted-c*t-2))\nfig, ax = plt.subplots()\nax.plot(t, farge)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Fargestyrke ved måleren\")\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"84234e88b85fa036","ctm-store-id":"flow-g-maaler","ctm-store-save":true,"ctm-store-source":"4b91b15a609d1463","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva ser et fast måleinstrument?\nEt instrument ved \\(x=8\\) m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-maaler","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-maaler","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = [i/2 for i in range(21)]\nu = [max(0, 1-abs(sted-2)) for sted in x]\ndt = 0.25\ninn = 0\nbilder = [u]\nfor steg in range(20):\n    u = [inn] + u[:-1]\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\", ylim=(-0.05, 1.1))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b7b69cda7d7ccf64","ctm-store-id":"flow-g-film","ctm-store-save":true,"ctm-store-source":"1271a64b566a1cc6","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se flekken passere utløpet\nI listen u ligger målingene fra venstre mot høyre. u[:-1] betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre inn fra 0 til 0,3. Bruk punktum i Python."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [0, 0, 0, 1, 0]\nprint(\"Start:\", u)\nfor n in range(4):\n    u = [0] + u[:-1]\n    print(\"Steg\", n+1, u)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c8bd8b3fd6972753","ctm-store-id":"debug-g24-flow","ctm-store-save":true,"ctm-store-source":"43e0c5702f3a2583","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Fargen går mot strømmen\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-flow","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-flow","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef f(x):\n    return np.maximum(0, 1-abs(x-2))\n\nc = 2\nt = 3\nx = np.linspace(0, 10, 201)\nfig, ax = plt.subplots()\nax.plot(x, f(x), \"--\", label=\"Start\")\nax.plot(x, f(x-c*t), label=\"Etter flytting\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8b88257a92547410","ctm-store-id":"flow-g-flytt","ctm-store-save":true,"ctm-store-source":"3fc9117efb372a8d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Tegn start og slutt\nVi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. np.maximum velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-flytt","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-flytt","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nsted = 8\nc = 2\nt = np.linspace(0, 5, 201)\nfarge = np.maximum(0, 1-abs(sted-c*t-2))\nfig, ax = plt.subplots()\nax.plot(t, farge)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Fargestyrke ved måleren\")\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"84234e88b85fa036","ctm-store-id":"flow-g-maaler","ctm-store-save":true,"ctm-store-source":"4b91b15a609d1463","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva ser et fast måleinstrument?\nEt instrument ved \\(x=8\\) m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-maaler","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-maaler","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = [i/2 for i in range(21)]\nu = [max(0, 1-abs(sted-2)) for sted in x]\ndt = 0.25\ninn = 0\nbilder = [u]\nfor steg in range(20):\n    u = [inn] + u[:-1]\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\", ylim=(-0.05, 1.1))\ntid = ax.set_title(\"\")\n\ndef vis(n):\n    linje.set_ydata(bilder[n])\n    tid.set_text(f\"Tid {n*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b7b69cda7d7ccf64","ctm-store-id":"flow-g-film","ctm-store-save":true,"ctm-store-source":"1271a64b566a1cc6","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se flekken passere utløpet\nI listen u ligger målingene fra venstre mot høyre. u[:-1] betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre inn fra 0 til 0,3. Bruk punktum i Python."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nm = 24\nT = 3\nc = 2\nx = np.linspace(0, 10, n+1)\nh = 10/n\ndt = T/m\nnu = c*dt/h\nprint(\"Couranttall:\", nu)\n\ndef f(x):\n    return np.maximum(0, 1-abs(x-2))\n\nu = f(x)\nfor steg in range(m):\n    ny = u.copy()\n    ny[0] = 0\n    for i in range(1, n+1):\n        ny[i] = (1-nu)*u[i] + nu*u[i-1]\n    u = ny\n\neksakt = f(x-c*T)\nprint(\"Høyeste verdi:\", max(u))\nprint(\"Største feil:\", max(abs(u-eksakt)))\nfig, ax = plt.subplots()\nax.plot(x, eksakt, \"--\", label=\"Nøyaktig\")\nax.plot(x, u, \"o-\", label=\"Oppstrømsmetoden\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9685880980ea5b31","ctm-store-id":"flow-g-oppstroms","ctm-store-save":true,"ctm-store-source":"6fabd6159062e695","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To beregninger av samme utslipp\nVi tar et 10 m langt rør, klart vann i innløpet og \\(c=2\\) m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-oppstroms","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-oppstroms","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nm = 24\nc = -1.5\nh = 10/n\ndt = 4/m\nnu = abs(c)*dt/h\nx = np.linspace(0, 10, n+1)\nu = np.maximum(0, 1-abs(x-8))\nmaaler = n//2\nverdier = [u[maaler]]\nfor steg in range(m):\n    ny = u.copy()\n    # Sett innløpsverdien og oppdater resten av punktene\n    u = ny\n    verdier.append(u[maaler])\n\nt = np.linspace(0, 4, m+1)\nprint(\"Couranttall:\", nu, \"Høyeste måling:\", max(verdier))\nfig, ax = plt.subplots()\nax.plot(t, verdier, \"o-\")\nax.axhline(0.7, color=\"red\", linestyle=\"--\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"Fargestyrke ved 5 m\")\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8655a318e6f8130f","ctm-store-id":"flow-g-oppgave","ctm-store-save":true,"ctm-store-source":"ae2f0d8e890f3949","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"Strømmen snur\nI et 10 m langt rør strømmer vannet nå mot venstre med \\(c=-1{,}5\\) m/s. Ved start ligger en trekantet fargeflekk med topp ved 8 m. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.\nBruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.\nVelg innløp og riktig nabo. På papir, skriv opp formelen for ett steg. Forklar hvorfor nu i koden er positiv selv om hastigheten er negativ.\nKoden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.\nSammenlign 24 og 12 steg. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. En trekant har topp ved 8 m. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [0, 0, 0, 1, 0]\nprint(\"Start:\", u)\nfor n in range(4):\n    u = [0] + u[:-1]\n    print(\"Steg\", n+1, u)","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c8bd8b3fd6972753","ctm-store-id":"debug-g24-flow","ctm-store-save":true,"ctm-store-source":"43e0c5702f3a2583","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Fargen går mot strømmen\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-flow","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-flow","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/flow.html">5 – Transport i et rør</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/flow.html">5 – Transportligningen og oppstrømsmetoden</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -326,37 +326,37 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/readings.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperatur i rom og tid</span></a>
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/rod.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varme i en stav</span></a>
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/flow.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">5 – Transport i et rør</span></a>
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/string.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Bølger på en streng</span></a>
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -419,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/flow.html">5 – Transport i et rør</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/flow.html">5 – Transportligningen og oppstrømsmetoden</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">5 – Transport i et rør</h1>
+<h1 class="title">5 – Transportligningen og oppstrømsmetoden</h1>
 </div>
 
 
@@ -442,9 +442,10 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
-<p>En kort flekk med farget vann følger strømmen gjennom et gjennomsiktig rør. Vi ser bort fra blanding og lar alt vannet bevege seg med samme fart. Hvor er flekken etter tre sekunder?</p>
+<p>Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? Hvis måleren viser en svakere topp enn vi ventet, er det da vannet som har blandet seg, eller kan selve beregningen ha jevnet ut toppen?</p>
+<p>Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 Følg en flekk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Transportligningen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Fra nabo til nabo</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 En profil i bevegelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Karakteristikker</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Innløp og utløp</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Oppstrømsmetoden</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">5.6 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div id="flekk" class="ctm-tab-target">
@@ -479,9 +480,22 @@ u_t+c u_x=0.
 \]</span></p>
 <p>Vi kan kontrollere en glatt profil <span class="math inline">\(u(x,t)=f(x-ct)\)</span> med kjerneregelen. Sett <span class="math inline">\(z=x-ct\)</span>. Da er</p>
 <p><span class="math display">\[
-u_t=-c f'(z),\qquad u_x=f'(z).
+u_t=-c f'(z),\quad u_x=f'(z).
 \]</span></p>
 <p>De to leddene i ligningen opphever hverandre. På hver rette del av trekanten kan vi sjekke dette på samme måte. Akkurat i knekkene finnes ingen vanlig derivert, men vi kan fortsatt følge hvert punkt med strømmen.</p>
+</section>
+<section id="hva-ser-vi-hvis-vi-følger-vannet" class="level3">
+<h3 class="anchored" data-anchor-id="hva-ser-vi-hvis-vi-følger-vannet">Hva ser vi hvis vi følger vannet?</h3>
+<p>Tenk deg at vi slipper en liten måler i vannet ved <span class="math inline">\(x_0\)</span>. Ved tiden <span class="math inline">\(t\)</span> er den ved <span class="math inline">\(x(t)=x_0+ct\)</span>. Nå endrer både stedet og tiden seg. Kjerneregelen gir</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{d}{dt}u(x(t),t)&amp;=u_x x'(t)+u_t\\
+&amp;=c u_x+u_t\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Langs denne banen er altså fargestyrken konstant. Tegner vi banen i et diagram med sted og tid som akser, får vi en rett linje. Den kalles en <strong>karakteristikk</strong>. For å finne fargen i punktet <span class="math inline">\((x,t)\)</span> følger vi linjen bakover til <span class="math inline">\(t=0\)</span> eller til vi treffer innløpet.</p>
+<p>La <span class="math inline">\(c=2\)</span> m/s og se på <span class="math inline">\(x=3\)</span> m etter 2 s. Regner vi oss helt tilbake til start, får vi <span class="math inline">\(3-2\cdot2=-1\)</span> m. Det ligger utenfor røret. Vannet har bare brukt <span class="math inline">\(3/2\)</span> s på å nå måleren. Vi trenger dermed fargestyrken ved innløpet ved tiden <span class="math inline">\(2-3/2=0{,}5\)</span> s.</p>
 </section>
 <section id="hva-ser-et-fast-måleinstrument" class="level3">
 <h3 class="anchored" data-anchor-id="hva-ser-et-fast-måleinstrument">Hva ser et fast måleinstrument?</h3>
@@ -510,6 +524,58 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="oppstroms" class="ctm-tab-target">
+
+</div>
+<section id="hva-hvis-vannet-bare-rekker-en-halv-rute" class="level3">
+<h3 class="anchored" data-anchor-id="hva-hvis-vannet-bare-rekker-en-halv-rute">Hva hvis vannet bare rekker en halv rute?</h3>
+<p>Røret har målepunkter med avstand <span class="math inline">\(h\)</span>. Vannet beveger seg mot høyre med hastighet <span class="math inline">\(c&gt;0\)</span>. I løpet av <span class="math inline">\(\Delta t\)</span> sekunder forflytter det seg <span class="math inline">\(c\Delta t\)</span> meter. Vi må altså se <span class="math inline">\(c\Delta t\)</span> meter <strong>til venstre</strong> for å finne fargen som snart kommer til punkt <span class="math inline">\(i\)</span>.</p>
+<p>Vi kaller <span class="math inline">\(\nu=c\Delta t/h\)</span> for <strong>couranttallet</strong>. Hvis <span class="math inline">\(0\leq\nu\leq1\)</span>, ligger stedet mellom punkt <span class="math inline">\(i-1\)</span> og punkt <span class="math inline">\(i\)</span>. Trekker vi en rett linje mellom de to gamle verdiene, får vi</p>
+<p><span class="math display">\[
+u_i^{n+1}=(1-\nu)u_i^n+\nu u_{i-1}^n.
+\]</span></p>
+<p>For eksempel vil <span class="math inline">\(\nu=0{,}5\)</span> gi gjennomsnittet av verdiene. Ved <span class="math inline">\(\nu=1\)</span> kopierer vi naboen, akkurat som i animasjonen. Dette kalles <strong>oppstrømsmetoden</strong> fordi vi bruker naboen vannet kommer fra.</p>
+<p>Vi får den samme formelen fra transportligningen. Bruk en foroverdifferanse i tid og en bakoverdifferanse i rom,</p>
+<p><span class="math display">\[
+\frac{u_i^{n+1}-u_i^n}{\Delta t}
+=-c\frac{u_i^n-u_{i-1}^n}{h}.
+\]</span></p>
+<p>Løs for <span class="math inline">\(u_i^{n+1}\)</span> og sammenlign. Når <span class="math inline">\(c&lt;0\)</span>, må vi i stedet bruke naboen til høyre og la <span class="math inline">\(\nu=|c|\Delta t/h\)</span>.</p>
+</section>
+<section id="to-beregninger-av-samme-utslipp" class="level3">
+<h3 class="anchored" data-anchor-id="to-beregninger-av-samme-utslipp">To beregninger av samme utslipp</h3>
+<p>Vi tar et 10 m langt rør, klart vann i innløpet og <span class="math inline">\(c=2\)</span> m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles <strong>numerisk diffusjon</strong>. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.</p>
+</section>
+<section id="hvor-stort-tidssteg-kan-vi-ta" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-stort-tidssteg-kan-vi-ta">Hvor stort tidssteg kan vi ta?</h3>
+<p>For <span class="math inline">\(\nu&gt;1\)</span> kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten <span class="math inline">\(1-\nu\)</span> blir negativ. Prøv å regne ut neste verdi for <span class="math inline">\(u_i^n=1\)</span>, <span class="math inline">\(u_{i-1}^n=0\)</span> og <span class="math inline">\(\nu=1{,}2\)</span>. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er</p>
+<p><span class="math display">\[
+\frac{|c|\Delta t}{h}\leq 1.
+\]</span></p>
+<p>Dette er et eksempel på et <strong>CFL-krav</strong>. Sammenlign med <a href="../pages/rod.html#stabilitet">varmeligningen</a>. Hvor mye må det største tillatte tidssteget reduseres i de to metodene når vi halverer <span class="math inline">\(h\)</span>?</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="strømmen-snur" class="level3">
+<h3 class="anchored" data-anchor-id="strømmen-snur">Strømmen snur</h3>
+<p>I et 10 m langt rør strømmer vannet nå mot venstre med <span class="math inline">\(c=-1{,}5\)</span> m/s. Ved start ligger en trekantet fargeflekk med topp ved 8 m. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.</p>
+<ol type="1">
+<li>Bruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.</li>
+<li>Velg innløp og riktig nabo. På papir, skriv opp formelen for ett steg. Forklar hvorfor <code>nu</code> i koden er positiv selv om hastigheten er negativ.</li>
+<li>Koden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.</li>
+<li>Sammenlign 24 og 12 steg. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.</li>
+</ol>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
@@ -517,7 +583,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <section id="flytting" class="level4">
 <h4 class="anchored" data-anchor-id="flytting">1. Flytting</h4>
 <p>Fullfør <code>flytting(c, t)</code>. Returner forflytningen med fortegn etter <span class="math inline">\(t\)</span> sekunder ved konstant hastighet <span class="math inline">\(c\)</span> i meter per sekund.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-flytting" data-ctm-runtime-id="ctm-block-4" data-ctm-source="af8b7643ed03a81c" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-flytting" data-ctm-runtime-id="ctm-block-6" data-ctm-source="af8b7643ed03a81c" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -529,7 +595,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <section id="toppens-plassering" class="level4">
 <h4 class="anchored" data-anchor-id="toppens-plassering">2. Toppens plassering</h4>
 <p>Fullfør <code>posisjon(start, c, t)</code>. Toppen starter i posisjonen <code>start</code> og beveger seg med konstant hastighet <span class="math inline">\(c\)</span>. Returner posisjonen etter <span class="math inline">\(t\)</span> sekunder.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-posisjon" data-ctm-runtime-id="ctm-block-5" data-ctm-source="9ab6b2a54ea95f9a" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-posisjon" data-ctm-runtime-id="ctm-block-7" data-ctm-source="9ab6b2a54ea95f9a" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -541,7 +607,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <section id="tid-til-måleren" class="level4">
 <h4 class="anchored" data-anchor-id="tid-til-måleren">3. Tid til måleren</h4>
 <p>Fullfør <code>tid(start, sted, c)</code>. Måleren ligger ved <code>sted</code> til høyre for toppen som starter ved <code>start</code>. Hastigheten <span class="math inline">\(c\)</span> er positiv. Returner antall sekunder før toppen når måleren.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-tid" data-ctm-runtime-id="ctm-block-6" data-ctm-source="4386bce607d8be42" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-tid" data-ctm-runtime-id="ctm-block-8" data-ctm-source="4386bce607d8be42" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -553,7 +619,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <section id="spor-vannet-bakover" class="level4">
 <h4 class="anchored" data-anchor-id="spor-vannet-bakover">4. Spor vannet bakover</h4>
 <p>Rett <code>opphav(x, c, t)</code>. Vi ser vannet ved <span class="math inline">\(x\)</span> etter <span class="math inline">\(t\)</span> sekunder med hastighet <span class="math inline">\(c\)</span>. Koden går feil vei i tid. Returner posisjonen vannet hadde ved start.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-opphav" data-ctm-runtime-id="ctm-block-7" data-ctm-source="258db986e2afde26" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-opphav" data-ctm-runtime-id="ctm-block-9" data-ctm-source="258db986e2afde26" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -565,7 +631,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <section id="velg-nabo" class="level4">
 <h4 class="anchored" data-anchor-id="velg-nabo">5. Velg nabo</h4>
 <p>Rett <code>nabo(V, H, c)</code>. I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet <span class="math inline">\(c\)</span> ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-nabo" data-ctm-runtime-id="ctm-block-8" data-ctm-source="0cdaa64ae1a5838c" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-nabo" data-ctm-runtime-id="ctm-block-10" data-ctm-source="0cdaa64ae1a5838c" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -578,7 +644,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 <h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – Fargen går mot strømmen</h3>
 <p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
 <p>Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null.</p>
-<div id="qpyodide-insertion-location-4"></div>
+<div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
@@ -589,7 +655,7 @@ u_t=-c f'(z),\qquad u_x=f'(z).
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-flytting","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"af8b7643ed03a81c"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-posisjon","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"9ab6b2a54ea95f9a"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-tid","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"4386bce607d8be42"},{"component":"pyodide-interaktiv","id":"flow-g-flytt","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"3fc9117efb372a8d"},{"component":"pyodide-interaktiv","id":"extra:flow-g-flytt","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"8b88257a92547410"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-opphav","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"258db986e2afde26"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-nabo","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"0cdaa64ae1a5838c"},{"component":"pyodide-interaktiv","id":"flow-g-maaler","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"4b91b15a609d1463"},{"component":"pyodide-interaktiv","id":"extra:flow-g-maaler","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"84234e88b85fa036"},{"component":"pyodide-interaktiv","id":"flow-g-film","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"1271a64b566a1cc6"},{"component":"pyodide-interaktiv","id":"extra:flow-g-film","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"b7b69cda7d7ccf64"},{"component":"pyodide-interaktiv","id":"debug-g24-flow","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"43e0c5702f3a2583"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-flow","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"c8bd8b3fd6972753"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-flytting","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"af8b7643ed03a81c"},{"component":"pyodide-interaktiv","id":"flow-g-flytt","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"3fc9117efb372a8d"},{"component":"pyodide-interaktiv","id":"extra:flow-g-flytt","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"8b88257a92547410"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-posisjon","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"9ab6b2a54ea95f9a"},{"component":"pyodide-interaktiv","id":"flow-g-maaler","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"4b91b15a609d1463"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-tid","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"4386bce607d8be42"},{"component":"pyodide-interaktiv","id":"extra:flow-g-maaler","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"84234e88b85fa036"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-opphav","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"258db986e2afde26"},{"component":"pyodide-interaktiv","id":"flow-g-film","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"1271a64b566a1cc6"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-flow-nabo","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"0cdaa64ae1a5838c"},{"component":"pyodide-interaktiv","id":"extra:flow-g-film","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"b7b69cda7d7ccf64"},{"component":"pyodide-interaktiv","id":"flow-g-oppstroms","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"6fabd6159062e695"},{"component":"pyodide-interaktiv","id":"extra:flow-g-oppstroms","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"9685880980ea5b31"},{"component":"pyodide-interaktiv","id":"flow-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"ae2f0d8e890f3949"},{"component":"pyodide-interaktiv","id":"extra:flow-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"8655a318e6f8130f"},{"component":"pyodide-interaktiv","id":"debug-g24-flow","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"43e0c5702f3a2583"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-flow","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"c8bd8b3fd6972753"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 
@@ -1146,13 +1212,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/rod.html" class="pagination-link" aria-label="4 – Varme i en stav">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Varme i en stav</span>
+      <a href="../pages/rod.html" class="pagination-link" aria-label="4 – Varmeligningen og Eulers metode">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Varmeligningen og Eulers metode</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/string.html" class="pagination-link" aria-label="6 – Bølger på en streng">
-        <span class="nav-page-text">6 – Bølger på en streng</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/string.html" class="pagination-link" aria-label="6 – Bølgeligningen og stående bølger">
+        <span class="nav-page-text">6 – Bølgeligningen og stående bølger</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

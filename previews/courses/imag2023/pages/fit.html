@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array([1, 2, 3, 4, 5])\nmaalt = np.array([1, 1, 3, 2, 3])\na, b = 0.5, 0\nmodell = a*t + b\navvik = modell - maalt\nprint(\"Avvik:\", avvik)\nprint(\"Sum av kvadrerte avvik:\", sum(avvik**2))\n\nfig, ax = plt.subplots()\nax.plot(t, modell, label=\"Modell\")\nax.vlines(t, maalt, modell, color=\"tab:red\", label=\"Avvik\")\nax.scatter(t, maalt, color=\"black\", label=\"Målinger\", zorder=3)\nax.set(xlabel=\"Tid (min)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9ee17294276adccf","ctm-store-id":"opti-g-fit-avvik","ctm-store-save":false,"ctm-store-source":"b9088e40d1d5b593","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt linjen i Python\nDe loddrette strekene viser avvikene. Prøv \\(b=0{,}5\\) og deretter \\(b=1\\) uten å endre \\(a\\). Hvilken linje ser best ut?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-avvik","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-avvik","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nA = [[1, 1], [1, 2], [0, 1]]\nb = [1, 2, 2]\nx, y = np.linalg.lstsq(A, b, rcond=None)[0]\nprint(\"x og y:\", x, y)\nprint(\"Avvik:\", x+y-b[0], x+2*y-b[1], y-b[2])","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c0c1ba007dac7662","ctm-store-id":"opti-g-fit-krav","ctm-store-save":true,"ctm-store-source":"d9b4f2524b705f3a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Les radene i Python\nVi skriver de tre opprinnelige ligningene som en tabell. Hver rad i A inneholder tallene foran \\(x\\) og \\(y\\). Den siste raden er [0, 1] fordi siste ligning bare inneholder \\(y\\). Listen b inneholder høyresidene i samme rekkefølge. lstsq er en forkortelse for least squares. Det første resultatet, nummer 0 i Python, inneholder de to ukjente."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-krav","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-krav","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array([1, 2, 3, 4, 5])\nmaalt = np.array([1, 1, 3, 2, 3])\nA = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]\na, b = np.linalg.lstsq(A, maalt, rcond=None)[0]\nprint(\"Stigningstall og starttemperatur:\", round(a, 2), round(b, 2))\nprint(\"Sum av kvadrerte avvik:\", round(sum((a*t+b-maalt)**2), 2))\nprint(\"Etter seks minutter:\", round(a*6+b, 2))\n\ntid = np.linspace(0, 6, 61)\nfig, ax = plt.subplots()\nax.scatter(t, maalt, color=\"black\", label=\"Målinger\", zorder=3)\nax.plot(tid, a*tid+b, label=\"Tilpasset linje\")\nax.set(xlabel=\"Tid (min)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"78c2cb751045284c","ctm-store-id":"opti-g-fit-linje","ctm-store-save":false,"ctm-store-source":"f725d30cbc6aeb45","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva om den siste målingen var 4?\nKjør eksempelet først slik det står. Endre så bare det siste tallet i maalt fra 3 til 4. Prøv å forutsi hvilken vei linjen vil vippe før du kjører igjen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-linje","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-linje","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\nt = np.array([1, 2, 3, 4, 5])\nmaalt = np.array([1, 1, 3, 2, 3])\nb = 0.5\navvik = 0.5*t + b - maalt\nprint(\"Avvik:\", avvik)\nprint(\"Kvadratsum:\", sum(avvik**2))","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2fc7b2ca475d93c5","ctm-store-id":"opti-g-fit-tall","ctm-store-save":true,"ctm-store-source":"2712480d4f9e4071","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt linjen opp en halv grad\nNår vi øker \\(b\\) med en halv grad, øker alle de fem avvikene med en halv grad. De blir nå \\(0\\), \\(0{,}5\\), \\(-1\\), \\(0{,}5\\) og \\(0\\). Kvadratsummen faller til \\(0{,}25+1+0{,}25=1{,}5\\). Hva skjer hvis vi flytter linjen like langt én gang til?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-tall","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-tall","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array([1, 2, 3, 4, 5])\nmaalt = np.array([1, 1, 3, 2, 3])\na, b = 0.5, 0\nmodell = a*t + b\navvik = modell - maalt\nprint(\"Avvik:\", avvik)\nprint(\"Sum av kvadrerte avvik:\", sum(avvik**2))\n\nfig, ax = plt.subplots()\nax.plot(t, modell, label=\"Modell\")\nax.vlines(t, maalt, modell, color=\"tab:red\", label=\"Avvik\")\nax.scatter(t, maalt, color=\"black\", label=\"Målinger\", zorder=3)\nax.set(xlabel=\"Tid (min)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"hide","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0871495aecacfc60","ctm-store-id":"opti-g-fit-avvik","ctm-store-save":false,"ctm-store-source":"916533d21b971e57","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt linjen opp en halv grad\nNår vi øker \\(b\\) med en halv grad, øker alle de fem avvikene med en halv grad. De blir nå \\(0\\), \\(0{,}5\\), \\(-1\\), \\(0{,}5\\) og \\(0\\). Kvadratsummen faller til \\(0{,}25+1+0{,}25=1{,}5\\). Hva skjer hvis vi flytter linjen like langt én gang til?\nVil du se hvordan de loddrette strekene endres? Åpne tegnekoden og velg b i linjen a, b = 0.5, 0."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-avvik","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-avvik","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nA = [[1, 1], [1, 2], [0, 1]]\nb = [1, 2, 2]\nx, y = np.linalg.lstsq(A, b, rcond=None)[0]\nprint(\"x og y:\", x, y)\nprint(\"Avvik:\", x+y-b[0], x+2*y-b[1], y-b[2])","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c0c1ba007dac7662","ctm-store-id":"opti-g-fit-krav","ctm-store-save":true,"ctm-store-source":"d9b4f2524b705f3a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Les radene i Python\nVi skriver de tre opprinnelige ligningene som en tabell. Hver rad i A inneholder tallene foran \\(x\\) og \\(y\\). Den siste raden er [0, 1] fordi siste ligning bare inneholder \\(y\\). Listen b inneholder høyresidene i samme rekkefølge. lstsq er en forkortelse for least squares. Det første resultatet, nummer 0 i Python, inneholder de to ukjente."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-krav","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-krav","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nmaalt = [1, 1, 3, 2, 3]\nA = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]\na, b = np.linalg.lstsq(A, maalt, rcond=None)[0]\nprint(\"a og b:\", round(a, 2), round(b, 2))\nprint(\"Etter seks minutter:\", round(6*a+b, 2))","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6928aaec9d88f5a0","ctm-store-id":"opti-g-fit-beregn","ctm-store-save":true,"ctm-store-source":"9217d12de036ee6b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva om den siste målingen var 4?\nHvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i maalt fra 3 til 4."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-beregn","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-beregn","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.array([1, 2, 3, 4, 5])\nmaalt = np.array([1, 1, 3, 2, 3])\nA = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]\na, b = np.linalg.lstsq(A, maalt, rcond=None)[0]\n\ntid = np.linspace(0, 6, 61)\nplt.plot(t, maalt, \"o\")\nplt.plot(tid, a*tid+b)\nplt.xlabel(\"Tid (min)\")\nplt.ylabel(\"Temperatur (°C)\")\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7fe9f97c453ffe26","ctm-store-id":"opti-g-fit-linje","ctm-store-save":false,"ctm-store-source":"7f877b59b9edb2fd","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva om den siste målingen var 4?\nHvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i maalt fra 3 til 4.\nVi tegner målingene som punkter og den tilpassede linjen som en strek. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"opti-g-fit-linje","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"opti-g-fit-linje","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -483,10 +483,67 @@ window.Quarto = {
 </table>
 <p>Vi prøver en modell <span class="math inline">\(T(t)=at+b\)</span>. Vi velger <strong>stigningstallet</strong> <span class="math inline">\(a\)</span> i grader per minutt og <strong>starttemperaturen</strong> <span class="math inline">\(b\)</span> i grader. Med <span class="math inline">\(a=0{,}5\)</span> og <span class="math inline">\(b=0\)</span> gir modellen <span class="math inline">\(T(3)=1{,}5\)</span>. Målingen var 3. Forskjellen mellom beregnet og målt verdi er <span class="math inline">\(1{,}5-3=-1{,}5\)</span>. Denne forskjellen kaller vi et <strong>avvik</strong> eller en <strong>residual</strong>.</p>
 </section>
-<section id="flytt-linjen-i-python" class="level3">
-<h3 class="anchored" data-anchor-id="flytt-linjen-i-python">Flytt linjen i Python</h3>
-<p>De loddrette strekene viser avvikene. Prøv <span class="math inline">\(b=0{,}5\)</span> og deretter <span class="math inline">\(b=1\)</span> uten å endre <span class="math inline">\(a\)</span>. Hvilken linje ser best ut?</p>
+<section id="regn-gjennom-alle-fem-målingene" class="level3">
+<h3 class="anchored" data-anchor-id="regn-gjennom-alle-fem-målingene">Regn gjennom alle fem målingene</h3>
+<p>Vi beholder <span class="math inline">\(a=0{,}5\)</span> og <span class="math inline">\(b=0\)</span>. I hver rad trekker vi målingen fra det modellen gir. Til slutt kvadrerer vi forskjellen.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Minutt</th>
+<th style="text-align: right;">Målt</th>
+<th style="text-align: right;">Modell</th>
+<th style="text-align: right;">Avvik</th>
+<th style="text-align: right;">Kvadrat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0,5</td>
+<td style="text-align: right;">−0,5</td>
+<td style="text-align: right;">0,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,5</td>
+<td style="text-align: right;">−1,5</td>
+<td style="text-align: right;">2,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2,5</td>
+<td style="text-align: right;">−0,5</td>
+<td style="text-align: right;">0,25</td>
+</tr>
+</tbody>
+</table>
+<p>Summen i siste kolonne er <span class="math inline">\(0{,}25+2{,}25+0{,}25=2{,}75\)</span>. Målingen etter tre minutter står alene for det meste av summen.</p>
+<p><img src="fit-avvik.webp" class="img-fluid" alt="Tre av fem målinger ligger over linjen. Det største avviket er 1,5 grader etter tre minutter." width="405"></p>
+</section>
+<section id="flytt-linjen-opp-en-halv-grad" class="level3">
+<h3 class="anchored" data-anchor-id="flytt-linjen-opp-en-halv-grad">Flytt linjen opp en halv grad</h3>
+<p>Når vi øker <span class="math inline">\(b\)</span> med en halv grad, øker alle de fem avvikene med en halv grad. De blir nå <span class="math inline">\(0\)</span>, <span class="math inline">\(0{,}5\)</span>, <span class="math inline">\(-1\)</span>, <span class="math inline">\(0{,}5\)</span> og <span class="math inline">\(0\)</span>. Kvadratsummen faller til <span class="math inline">\(0{,}25+1+0{,}25=1{,}5\)</span>. Hva skjer hvis vi flytter linjen like langt én gang til?</p>
 <div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vil du se hvordan de loddrette strekene endres? Åpne tegnekoden og velg <code>b</code> i linjen <code>a, b = 0.5, 0</code>.</p>
+<div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="hvorfor-kvadrerer-vi" class="level3">
@@ -503,25 +560,33 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="når-kravene-ikke-kan-oppfylles-samtidig">Når kravene ikke kan oppfylles samtidig</h3>
 <p>Vi tar et mindre eksempel for å se hvordan vi kan finne et best mulig svar med papir og blyant. Kan du finne <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> slik at alle tre ligningene stemmer?</p>
 <p><span class="math display">\[
-x+y=1,\qquad x+2y=2,\qquad y=2.
+\begin{gathered}
+x+y=1,\\
+x+2y=2,\\
+y=2.
+\end{gathered}
 \]</span></p>
 <p>Trekk den første ligningen fra den andre. Da må <span class="math inline">\(y=1\)</span>, mens den siste krever <span class="math inline">\(y=2\)</span>. Vi lar hvert krav telle like mye og skriver ned summen av kvadrerte avvik,</p>
 <p><span class="math display">\[
 \begin{aligned}
 S(x,y)={}&amp;(x+y-1)^2\\
-&amp;+(x+2y-2)^2+(y-2)^2.
+&amp;+(x+2y-2)^2\\
+&amp;+(y-2)^2.
 \end{aligned}
 \]</span></p>
 <p>I et bunnpunkt må begge de partiellderiverte være null. Deriver ett ledd om gangen. For eksempel gir <span class="math inline">\((x+2y-2)^2\)</span> bidraget <span class="math inline">\(4(x+2y-2)\)</span> når vi deriverer med hensyn på <span class="math inline">\(y\)</span>. Etter å ha delt begge ligningene på 2 og samlet ledd får vi</p>
 <p><span class="math display">\[
-2x+3y=3,\qquad 3x+6y=7.
+\begin{gathered}
+2x+3y=3,\\
+3x+6y=7.
+\end{gathered}
 \]</span></p>
 <p>Disse kalles <strong>normalligningene</strong>. Løs dem ved å trekke tre ganger den første fra to ganger den andre. Da får vi <span class="math inline">\(3y=5\)</span> og dermed <span class="math inline">\(y=5/3\)</span> og <span class="math inline">\(x=-1\)</span>. Grafen til <span class="math inline">\(S\)</span> er en skål. Vi har funnet bunnen.</p>
 </section>
 <section id="les-radene-i-python" class="level3">
 <h3 class="anchored" data-anchor-id="les-radene-i-python">Les radene i Python</h3>
 <p>Vi skriver de tre opprinnelige ligningene som en tabell. Hver rad i <code>A</code> inneholder tallene foran <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span>. Den siste raden er <code>[0, 1]</code> fordi siste ligning bare inneholder <span class="math inline">\(y\)</span>. Listen <code>b</code> inneholder høyresidene i samme rekkefølge. <code>lstsq</code> er en forkortelse for <em>least squares</em>. Det første resultatet, nummer 0 i Python, inneholder de to ukjente.</p>
-<div id="qpyodide-insertion-location-2"></div>
+<div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="hva-forteller-avvikene" class="level3">
@@ -540,16 +605,75 @@ S(x,y)={}&amp;(x+y-1)^2\\
 <p><span class="math display">\[
 S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 \]</span></p>
-<p>Når vi deriverer med hensyn på <span class="math inline">\(a\)</span>, får hvert avvik en faktor <span class="math inline">\(2t_i\)</span>. For <span class="math inline">\(b\)</span> får vi bare faktoren 2. Dermed blir normalligningene</p>
+<p>Når vi deriverer med hensyn på <span class="math inline">\(a\)</span>, får hvert avvik en faktor <span class="math inline">\(2t_i\)</span>. For <span class="math inline">\(b\)</span> får vi bare faktoren 2. Vi setter begge de deriverte lik null og deler på 2. I den første ligningen får vi ett ledd <span class="math inline">\(t_i(at_i+b-T_i)\)</span> per måling. For eksempel gir målingen ved tre minutter <span class="math inline">\(3(3a+b-3)=9a+3b-9\)</span>.</p>
+</section>
+<section id="hvor-kommer-tallene-fra" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-kommer-tallene-fra">Hvor kommer tallene fra?</h3>
+<p>Vi samler tallene foran <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> og flytter måleverdiene over på høyre side. For å slippe å holde alle summene i hodet lager vi en tabell.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(t_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(T_i\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t_i^2\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t_i T_i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+<td style="text-align: right;"><strong>55</strong></td>
+<td style="text-align: right;"><strong>35</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Nederste rad er summene. Første ligning bruker summene av <span class="math inline">\(t_i^2\)</span>, <span class="math inline">\(t_i\)</span> og <span class="math inline">\(t_iT_i\)</span>. I den andre tar vi hvert avvik én gang. Da får <span class="math inline">\(b\)</span> koeffisienten 5 fordi vi har fem målinger.</p>
 <p><span class="math display">\[
-55a+15b=35,\qquad 15a+5b=10.
+\begin{aligned}
+55a+15b&amp;=35,\\
+15a+5b&amp;=10.
+\end{aligned}
 \]</span></p>
-<p>Kontroller gjerne det første tallet ved å summere <span class="math inline">\(1^2+2^2+3^2+4^2+5^2\)</span>. Trekker vi tre ganger den andre ligningen fra den første, får vi <span class="math inline">\(10a=5\)</span>. Det gir <span class="math inline">\(a=0{,}5\)</span> og <span class="math inline">\(b=0{,}5\)</span>.</p>
+<p>Tre ganger den andre ligningen gir <span class="math inline">\(45a+15b=30\)</span>. Trekk dette fra den første. Da forsvinner <span class="math inline">\(b\)</span> og vi står igjen med <span class="math inline">\(10a=5\)</span>, altså <span class="math inline">\(a=0{,}5\)</span>. Sett inn i den andre ligningen. Vi får <span class="math inline">\(7{,}5+5b=10\)</span>, så <span class="math inline">\(b=0{,}5\)</span>.</p>
 </section>
 <section id="hva-om-den-siste-målingen-var-4" class="level3">
 <h3 class="anchored" data-anchor-id="hva-om-den-siste-målingen-var-4">Hva om den siste målingen var 4?</h3>
-<p>Kjør eksempelet først slik det står. Endre så bare det siste tallet i <code>maalt</code> fra 3 til 4. Prøv å forutsi hvilken vei linjen vil vippe før du kjører igjen.</p>
-<div id="qpyodide-insertion-location-3"></div>
+<p>Hvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i <code>maalt</code> fra 3 til 4.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vi tegner målingene som punkter og den tilpassede linjen som en strek. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?</p>
+<div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 <section id="måling-eller-anslag" class="level3">
@@ -566,7 +690,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <section id="temperatur-ved-tiden-t" class="level4">
 <h4 class="anchored" data-anchor-id="temperatur-ved-tiden-t">1. Temperatur ved tiden t</h4>
 <p>Fullfør <code>linje(a, b, t)</code>. Returner temperaturen ved tiden <span class="math inline">\(t\)</span> når stigningstallet er <span class="math inline">\(a\)</span> og starttemperaturen er <span class="math inline">\(b\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-linje" data-ctm-runtime-id="ctm-block-4" data-ctm-source="f80ecf0cc1d6c5e8" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-linje" data-ctm-runtime-id="ctm-block-6" data-ctm-source="f80ecf0cc1d6c5e8" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -578,7 +702,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <section id="ett-avvik" class="level4">
 <h4 class="anchored" data-anchor-id="ett-avvik">2. Ett avvik</h4>
 <p>Fullfør <code>avvik(modell, maalt)</code>. Returner modellverdien minus den målte verdien. Behold fortegnet.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-avvik" data-ctm-runtime-id="ctm-block-5" data-ctm-source="5f6d1f6b11bac2ff" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-avvik" data-ctm-runtime-id="ctm-block-7" data-ctm-source="5f6d1f6b11bac2ff" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -590,7 +714,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <section id="kvadratsum" class="level4">
 <h4 class="anchored" data-anchor-id="kvadratsum">3. Kvadratsum</h4>
 <p>Fullfør <code>kvadratsum(u, v)</code>. Du har to avvik <span class="math inline">\(u\)</span> og <span class="math inline">\(v\)</span>. Returner summen av kvadratene deres.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-kvadratsum" data-ctm-runtime-id="ctm-block-6" data-ctm-source="2fa8cbc4ae43ed20" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-kvadratsum" data-ctm-runtime-id="ctm-block-8" data-ctm-source="2fa8cbc4ae43ed20" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -602,7 +726,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <section id="første-ligning" class="level4">
 <h4 class="anchored" data-anchor-id="første-ligning">4. Første ligning</h4>
 <p>Rett <code>feil(x, y)</code>. Koden beregner avviket i ligningen <span class="math inline">\(x+2y=2\)</span>. Endre den til å returnere venstre side minus høyre side i <span class="math inline">\(x+y=1\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-feil" data-ctm-runtime-id="ctm-block-7" data-ctm-source="c86275de69bb13b8" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-feil" data-ctm-runtime-id="ctm-block-9" data-ctm-source="c86275de69bb13b8" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -614,7 +738,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <section id="endret-måling" class="level4">
 <h4 class="anchored" data-anchor-id="endret-måling">5. Endret måling</h4>
 <p>Rett <code>anslag(t)</code>. Koden bruker den første linjen i fane 3.3. Bytt til linjen med stigningstall 0,7 og starttemperatur 0,1. Returner modellens temperatur ved tiden <span class="math inline">\(t\)</span>.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-anslag" data-ctm-runtime-id="ctm-block-8" data-ctm-source="9c43913ce2e979c9" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="opti-g-fit-anslag" data-ctm-runtime-id="ctm-block-10" data-ctm-source="9c43913ce2e979c9" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -631,7 +755,7 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2023","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-linje","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":false,"source":"f80ecf0cc1d6c5e8"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-avvik","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":false,"source":"5f6d1f6b11bac2ff"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-kvadratsum","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"2fa8cbc4ae43ed20"},{"component":"pyodide-interaktiv","id":"opti-g-fit-avvik","order":6,"runtimeId":"ctm-runtime-6","save":false,"source":"b9088e40d1d5b593"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-avvik","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"9ee17294276adccf"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-feil","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"c86275de69bb13b8"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-anslag","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"9c43913ce2e979c9"},{"component":"pyodide-interaktiv","id":"opti-g-fit-krav","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"d9b4f2524b705f3a"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-krav","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"c0c1ba007dac7662"},{"component":"pyodide-interaktiv","id":"opti-g-fit-linje","order":10,"runtimeId":"ctm-runtime-10","save":false,"source":"f725d30cbc6aeb45"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-linje","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"78c2cb751045284c"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"3.4 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2023","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-linje","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":false,"source":"f80ecf0cc1d6c5e8"},{"component":"pyodide-interaktiv","id":"opti-g-fit-tall","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"2712480d4f9e4071"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-tall","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"2fc7b2ca475d93c5"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-avvik","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":false,"source":"5f6d1f6b11bac2ff"},{"component":"pyodide-interaktiv","id":"opti-g-fit-avvik","order":8,"runtimeId":"ctm-runtime-8","save":false,"source":"916533d21b971e57"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-kvadratsum","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"2fa8cbc4ae43ed20"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-feil","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"c86275de69bb13b8"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-avvik","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"0871495aecacfc60"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"opti-g-fit-anslag","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"9c43913ce2e979c9"},{"component":"pyodide-interaktiv","id":"opti-g-fit-krav","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"d9b4f2524b705f3a"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-krav","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"c0c1ba007dac7662"},{"component":"pyodide-interaktiv","id":"opti-g-fit-beregn","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"9217d12de036ee6b"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-beregn","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"6928aaec9d88f5a0"},{"component":"pyodide-interaktiv","id":"opti-g-fit-linje","order":14,"runtimeId":"ctm-runtime-14","save":false,"source":"7f877b59b9edb2fd"},{"component":"pyodide-interaktiv","id":"extra:opti-g-fit-linje","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"7fe9f97c453ffe26"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"3.4 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 

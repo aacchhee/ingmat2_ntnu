@@ -505,41 +505,81 @@ window.Quarto = {
 <section id="to-spørsmål-om-den-samme-fabrikken" class="level3">
 <h3 class="anchored" data-anchor-id="to-spørsmål-om-den-samme-fabrikken">To spørsmål om den samme fabrikken</h3>
 <p>I <strong>primalproblemet</strong> velger fabrikken mengder for å få høyest mulig inntekt. I <strong>dualproblemet</strong> velger vi ressurspriser for å finne den laveste øvre grensen av typen vi nettopp fant.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Primalproblem</th>
-<th style="text-align: left;">Dualproblem</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Maksimer <span class="math inline">\(25x+20y\)</span></td>
-<td style="text-align: left;">Minimer <span class="math inline">\(120u+1800v\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(x+y\le 120\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(u+20v\ge 25\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(20x+12y\le 1800\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(u+12v\ge 20\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(x,y\ge 0\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(u,v\ge 0\)</span></td>
-</tr>
-</tbody>
-</table>
+<p><strong>Produksjonsplan.</strong> Maksimer <span class="math inline">\(25x+20y\)</span> med <span class="math inline">\(x,y\ge 0\)</span> og kravene</p>
+<p><span class="math display">\[
+\begin{aligned}
+x+y&amp;\le 120,\\
+20x+12y&amp;\le 1800.
+\end{aligned}
+\]</span></p>
+<p><strong>Ressurspriser.</strong> Minimer <span class="math inline">\(120u+1800v\)</span> med <span class="math inline">\(u,v\ge 0\)</span> og kravene</p>
+<p><span class="math display">\[
+\begin{aligned}
+u+20v&amp;\ge 25,\\
+u+12v&amp;\ge 20.
+\end{aligned}
+\]</span></p>
 <p><strong>Slik lager du dualproblemet for denne formen.</strong> Hvert ressurskrav får én pris. Gang hver kapasitet med prisen og legg sammen for å få målet. Les deretter én produktkolonne om gangen. Den første kassetypen krever én plass og 20 kg plast, så det første priskravet blir <span class="math inline">\(u+20v\ge 25\)</span>. Den andre kolonnen gir det andre kravet.</p>
 </section>
 <section id="finn-prisene" class="level3">
 <h3 class="anchored" data-anchor-id="finn-prisene">Finn prisene</h3>
 <p>Den beste planen fra <a href="../pages/linear.html#opti-g-hjorner">kapittel 6</a> bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.</p>
 <p><span class="math display">\[
-u+20v=25,\qquad u+12v=20.
+\begin{gathered}
+u+20v=25,\\
+u+12v=20.
+\end{gathered}
 \]</span></p>
 <p>Trekk den andre ligningen fra den første. Vi får <span class="math inline">\(8v=5\)</span>, altså <span class="math inline">\(v=0{,}625\)</span> kr per kg. Dermed er <span class="math inline">\(u=20-12v=12{,}50\)</span> kr per plass.</p>
+</section>
+<section id="kontroller-hele-regnestykket" class="level3">
+<h3 class="anchored" data-anchor-id="kontroller-hele-regnestykket">Kontroller hele regnestykket</h3>
+<p>Vi har to måter å komme fram til samme beløp på. Fabrikken kan selge glassene eller selge ressursene. Vi setter inn mengdene fra planen og de to prisene vi nettopp fant.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Inntekt fra glass</th>
+<th style="text-align: right;">Kroner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ølglass, <span class="math inline">\(45\cdot25\)</span></td>
+<td style="text-align: right;">1125</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Champagneglass, <span class="math inline">\(75\cdot20\)</span></td>
+<td style="text-align: right;">1500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Til sammen</strong></td>
+<td style="text-align: right;"><strong>2625</strong></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Verdi av ressursene</th>
+<th style="text-align: right;">Kroner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Plasser, <span class="math inline">\(120\cdot12{,}50\)</span></td>
+<td style="text-align: right;">1500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plast, <span class="math inline">\(1800\cdot0{,}625\)</span></td>
+<td style="text-align: right;">1125</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Til sammen</strong></td>
+<td style="text-align: right;"><strong>2625</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Det er ikke nødvendig at enkeltradene stemmer overens. Den første tabellen deler inn etter produkt, den andre etter ressurs. Det viktige er at den tillatte planen oppnår hele den øvre grensen.</p>
 </section>
 <section id="sjekk-begge-sider-i-python" class="level3">
 <h3 class="anchored" data-anchor-id="sjekk-begge-sider-i-python">Sjekk begge sider i Python</h3>
@@ -603,9 +643,41 @@ u+20v=25,\qquad u+12v=20.
 <p>Legger vi heltallskravet til side, får vi flere planer å velge mellom. Dette kalles en <strong>relaksasjon</strong>. Den beste inntekten i relaksasjonen gir en øvre grense for heltallsproblemet.</p>
 <p>For å finne en grense kan vi prise ett minutt på A og B til 10 kr og ett minutt på C til 0 kr. Da er tiden for et parti av type 1 verdt <span class="math inline">\(10\cdot 10+10\cdot 30=400\)</span> kr. For type 2 får vi <span class="math inline">\(10\cdot 10+10\cdot 10=200\)</span> kr. Prisene dekker begge produktene, så inntekten kan høyst bli</p>
 <p><span class="math display">\[
-10\cdot30+10\cdot60+0\cdot150=900\text{ kr}.
+300+600+0=900\text{ kr}.
 \]</span></p>
 <p>Planen <span class="math inline">\((1{,}5,1{,}5)\)</span> bruker 30, 60 og 120 minutter og gir 900 kr. Den er best når partiene kan deles. Runder vi begge tall opp, krever <span class="math inline">\((2,2)\)</span> for mye tid på A og B. Runder vi begge ned, gir <span class="math inline">\((1,1)\)</span> bare 600 kr. Kan vi gjøre det bedre?</p>
+</section>
+<section id="fra-seksten-forsøk-til-tre-regnestykker" class="level3">
+<h3 class="anchored" data-anchor-id="fra-seksten-forsøk-til-tre-regnestykker">Fra seksten forsøk til tre regnestykker</h3>
+<p>Maskin B bruker 30 minutter per parti av type 1 og har bare 60 minutter. Da må <span class="math inline">\(x\)</span> være 0, 1 eller 2. Når <span class="math inline">\(x\)</span> er valgt, lønner det seg å ta så mange partier av type 2 som vi har tid til.</p>
+<p>La oss ta <span class="math inline">\(x=1\)</span>. Etter dette partiet er det igjen 20 minutter på A, 30 på B og 100 på C. Det gir plass til henholdsvis <span class="math inline">\(20/10=2\)</span>, <span class="math inline">\(30/10=3\)</span> og <span class="math inline">\(100/30\approx3{,}33\)</span> partier av type 2. Alle tre maskinene må rekke jobben. Vi kan derfor lage høyst to hele partier til.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: right;">Største hele <span class="math inline">\(y\)</span></th>
+<th style="text-align: right;">Inntekt i kr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">600</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">800</td>
+</tr>
+</tbody>
+</table>
+<p>Sjekk siste rad. Hvilken maskin hindrer oss i å lage et parti av type 2 når <span class="math inline">\(x=2\)</span>?</p>
 </section>
 <section id="prøv-alle-hele-partier" class="level3">
 <h3 class="anchored" data-anchor-id="prøv-alle-hele-partier">Prøv alle hele partier</h3>
