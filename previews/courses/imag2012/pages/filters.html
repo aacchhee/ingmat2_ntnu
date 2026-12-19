@@ -482,14 +482,7 @@ K=10^{K_{\mathrm{dB}}/20}.
 <section id="velg-hvor-vi-måler" class="level3">
 <h3 class="anchored" data-anchor-id="velg-hvor-vi-måler">Velg hvor vi måler</h3>
 <p>Et passivt filter kan bygges av motstander, spoler og kondensatorer. Her står en kondensator i serie med en parallellkobling av en motstand og en spole. Vi måler utgangsspenningen over parallellkoblingen og antar at måleutstyret ikke trekker strøm.</p>
-<svg viewbox="0 0 410 158" role="img" aria-label="Fra inngangen X går signalet gjennom kondensatoren C til utgangen Y. Motstanden R og spolen L står parallelt fra utgangen til felles retur." style="width:100%;max-width:32rem">
-  <g stroke="currentColor" stroke-width="2" fill="none">
-    <path d="M50 31H111M111 12V50M123 12V50M123 31H355M355 131H50M201 31V57M201 105V131M292 31V49q-29 8 0 16q-29 8 0 16q-29 8 0 16q-29 8 0 16V131"></path>
-    <rect x="192" y="57" width="18" height="48"></rect>
-    <circle cx="46" cy="31" r="4"></circle><circle cx="46" cy="131" r="4"></circle><circle cx="359" cy="31" r="4"></circle><circle cx="359" cy="131" r="4"></circle>
-  </g>
-  <g fill="currentColor" font-size="16"><text x="15" y="86">X(s)</text><text x="349" y="86">Y(s)</text><text x="111" y="73">C</text><text x="221" y="87">R</text><text x="303" y="87">L</text><text x="24" y="36">+</text><text x="24" y="136">−</text><text x="372" y="36">+</text><text x="372" y="136">−</text><circle cx="201" cy="31" r="4"></circle><circle cx="201" cy="131" r="4"></circle><circle cx="292" cy="31" r="4"></circle><circle cx="292" cy="131" r="4"></circle></g>
-</svg>
+<p><img src="../_includes/figures/filter.svg" class="img-fluid" alt="Fra inngangen X går signalet gjennom kondensatoren C til utgangen Y. Motstanden R og spolen L står parallelt fra utgangen til felles retur." width="544"></p>
 <p>La <span class="math inline">\(X\)</span> og <span class="math inline">\(Y\)</span> være transformene av inngangs- og utgangsspenningen. Med null startverdier er impedansene <span class="math inline">\(Z_1=1/(sC)\)</span> og <span class="math inline">\(Z_2=RsL/(R+sL)\)</span>. <a href="../pages/impulse.html#krets">Spenningsdeling</a> gir</p>
 <p><span class="math display">\[
 \begin{aligned}
