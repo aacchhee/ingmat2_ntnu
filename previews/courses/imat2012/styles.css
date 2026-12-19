@@ -290,3 +290,70 @@ main .lesson-bar .lesson-more {
     overflow-wrap: anywhere;
   }
 }
+
+/* The diagrams use the same two views with and without the Python runtime. */
+.lesson-figure {
+  margin: 1rem auto 1.3rem;
+  color: #19394b;
+}
+.lesson-figure .views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .65rem;
+}
+.lesson-figure .views > div {
+  padding-top: .5rem;
+  background: #f3f8f8;
+  text-align: center;
+  font-weight: 600;
+  border-radius: .4rem;
+}
+.lesson-figure canvas {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: auto;
+}
+.lesson-figure .spin { cursor: grab; touch-action: pan-y pinch-zoom; }
+.lesson-figure .spin:active { cursor: grabbing; }
+.lesson-figure .adjust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .65rem 0;
+}
+.lesson-figure label {
+  display: flex;
+  flex: 1 1 15rem;
+  align-items: center;
+  gap: .55rem;
+  min-width: 0;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-figure label span { white-space: nowrap; }
+.lesson-figure input {
+  flex: 1;
+  height: 2.5rem;
+  min-width: 5rem;
+  accent-color: #006560;
+}
+.lesson-figure button {
+  font-size: .9rem;
+  color: #164255;
+  background: white;
+  border: 1px solid #527383;
+  border-radius: .3rem;
+  min-height: 44px;
+  padding: .4rem .6rem;
+}
+.lesson-figure button:hover { background: #e6f3f1; }
+.lesson-figure :focus-visible { outline: 3px solid #933014; outline-offset: 2px; }
+.lesson-figure .readout {
+  font-variant-numeric: tabular-nums;
+  background: #fff5ee;
+  border-left: .22rem solid #ae320d;
+  padding: .5rem .75rem;
+}
