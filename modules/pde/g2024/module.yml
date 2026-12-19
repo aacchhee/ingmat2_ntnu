@@ -24,4 +24,4 @@ overview:
     summary: Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.
   string:
     question: Kan en streng være rett og likevel være i bevegelse?
-    summary: Vi beregner utslag fra startform og startfart, studerer refleksjon og finner knutepunkter i stående bølger.
+    summary: Vi beregner utslag fra startform og starthastighet, studerer refleksjon og finner knutepunkter i stående bølger.

@@ -10,7 +10,7 @@ En fabrikk lager to typer glass av plast. Ølglass gir størst inntekt per kasse
 
 ### Hva kan fabrikken velge?
 
-La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. En kasse kan fylles delvis. I [kapittel 7](dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
+La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. En kasse kan fylles delvis. En halv kasse bruker da en halv plass og halvparten så mye plast. I [kapittel 7](dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
 
 | Per kasse | Ølglass | Champagneglass | Tilgjengelig |
 |:---|---:|---:|---:|
@@ -68,15 +68,14 @@ Alle planer som gir samme inntekt $I$, ligger på linjen $y=(I-25x)/20$. Ved 240
 
 ![](linear-omrade.webp){width=430 fig-alt="Det tillatte området har fire hjørner. Inntektslinjen for 2400 kroner går gjennom området fra punktet (0, 120)."}
 
-Når inntekten øker til 2700 kr, blir de nye skjæringspunktene $(0,135)$ og $(108,0)$. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Åpne tegnekoden for å prøve en annen verdi av `inntekt`.
+Når inntekten øker til 2700 kr, blir de nye skjæringspunktene $(0,135)$ og $(108,0)$. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Endre bare `valgt_inntekt` fra 2400 til 2700. `np.minimum` velger den laveste grensen for hvert $x$. `ax.fill_between` farger området fra null til denne grensen der grensen er minst null.
 
 ```{pyodide-python}
 #| label: opti-g-linear-omrade
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
-inntekt = 2400
+valgt_inntekt = 2400
 x = np.linspace(0, 120, 241)
 plass = 120 - x
 plast = (1800 - 20*x) / 12
@@ -86,7 +85,7 @@ fig, ax = plt.subplots()
 ax.fill_between(x, 0, grense, where=grense >= 0, alpha=0.2)
 ax.plot(x, plass, label="Plass")
 ax.plot(x, plast, label="Plast")
-ax.plot(x, (inntekt - 25*x) / 20, "--", label="Samme inntekt")
+ax.plot(x, (valgt_inntekt - 25*x) / 20, "--", label="Samme inntekt")
 ax.set(xlim=(0, 120), ylim=(0, 155),
        xlabel="Kasser med ølglass", ylabel="Kasser med champagneglass")
 ax.legend()
@@ -116,7 +115,7 @@ På et linjestykke varierer inntekten lineært mellom verdiene i endepunktene. P
 | $(45,75)$ | 2625 |
 | $(0,120)$ | 2400 |
 
-Prøv `inntekt = 2625` i figuren. Planen med 45 kasser ølglass og 75 kasser champagneglass svarer til 15 bytter fra planen med 60 av hver.
+Prøv `valgt_inntekt = 2625` i figuren. Planen med 45 kasser ølglass og 75 kasser champagneglass svarer til 15 bytter fra planen med 60 av hver.
 
 ## 6.3 Løs modellen i Python {#opti-g-linprog}
 
@@ -198,10 +197,10 @@ def inntekt(x, y):
     pass
 
 ## TESTS ##
-assert inntekt(1, 0) == 25, "Den første kassetypen gir 25 kr per kasse."
-assert inntekt(0, 2) == 40, "Ta med inntekten fra begge kassene med champagneglass."
-assert inntekt(45, 75) == 2625, "Legg sammen inntektene fra de to typene."
-assert inntekt(0.5, 1) == 32.5, "Også deler av en kasse gir inntekt."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(inntekt(1, 0)), "Den første kassetypen gir 25 kr per kasse."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(inntekt(0, 2)), "Ta med inntekten fra begge kassene med champagneglass."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2625)) < 1e-8)(inntekt(45, 75)), "Legg sammen inntektene fra de to typene."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (32.5)) < 1e-8)(inntekt(0.5, 1)), "Også deler av en kasse gir inntekt."
 
 ## RIGHT ##
 def inntekt(x, y):
@@ -225,10 +224,11 @@ def plast_igjen(x, y, lager):
     pass
 
 ## TESTS ##
-assert plast_igjen(0, 0, 30) == 30, "Uten produksjon har du hele lageret igjen."
-assert plast_igjen(1, 2, 50) == 6, "Trekk fra plasten til begge typer glass."
-assert plast_igjen(45, 75, 1800) == 0, "Planen med 45 og 75 kasser bruker opp plasten."
-assert plast_igjen(60, 60, 1800) == -120, "Når du bruker for mye, skal slakken være negativ."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (30)) < 1e-8)(plast_igjen(0, 0, 30)), "Uten produksjon har du hele lageret igjen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5.5)) < 1e-8)(plast_igjen(1, 1, 37.5)), "Ikke rund av materialmengden som er igjen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(plast_igjen(1, 2, 50)), "Trekk fra plasten til begge typer glass."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(plast_igjen(45, 75, 1800)), "Planen med 45 og 75 kasser bruker opp plasten."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-120)) < 1e-8)(plast_igjen(60, 60, 1800)), "Når du bruker for mye, skal slakken være negativ."
 
 ## RIGHT ##
 def plast_igjen(x, y, lager):
@@ -252,12 +252,14 @@ def tillatt(x, y):
     pass
 
 ## TESTS ##
-assert tillatt(45, 75) is True, "Det er lov å bruke akkurat hele kapasiteten."
-assert tillatt(60, 60) is False, "Undersøk også plastforbruket."
-assert tillatt(0, 121) is False, "Det er plass til høyst 120 kasser."
-assert tillatt(-1, 5) is False, "Sjekk nedre grense for x."
-assert tillatt(2, -1) is False, "Sjekk nedre grense for y."
-assert tillatt(0, 0) is True, "Det er lov å la produksjonen stå."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(tillatt(45, 75)), "Det er lov å bruke akkurat hele kapasiteten."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(tillatt(60, 60)), "Undersøk også plastforbruket."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(tillatt(0, 121)), "Det er plass til høyst 120 kasser."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(tillatt(-1, 5)), "Sjekk nedre grense for x."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(tillatt(2, -1)), "Sjekk nedre grense for y."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(tillatt(0, 0)), "Det er lov å la produksjonen stå."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(tillatt(1, 1)), "En plan kan bruke mindre enn begge de tilgjengelige ressursene."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(tillatt(45.5, 74.5)), "Sjekk plastforbruket også når kassene er delvis fylt."
 
 ## RIGHT ##
 def tillatt(x, y):
@@ -270,21 +272,21 @@ def tillatt(x, y):
 
 #### 4. Fra maksimum til minimum
 
-Vi vil maksimere $ax+by$. Startkoden gir paret `(a, b)`. Endre `maal(a, b)` så den returnerer paret med koeffisientene som `linprog` trenger for å minimere det motsatte uttrykket.
+Vi vil maksimere $ax+by$. Startkoden gir paret `(a, b)`. Endre `maal(a, b)` så den returnerer koeffisientene som `linprog` trenger for å minimere det motsatte uttrykket. Gi dem i rekkefølgen $x,y$, som en liste eller en tuppel.
 
 ```{py-exercise}
 #| label: opti-g-linear-maal
 #| caption: Fra maksimum til minimum
-#| task: "Vi vil maksimere a*x + b*y. Startkoden gir paret (a, b). Endre maal(a, b) så den returnerer paret med koeffisientene som linprog trenger for å minimere det motsatte uttrykket."
+#| task: "Vi vil maksimere a*x + b*y. Startkoden gir paret (a, b). Endre maal(a, b) så den returnerer koeffisientene som linprog trenger for å minimere det motsatte uttrykket. Gi dem i rekkefølgen x, y, som en liste eller en tuppel."
 #| show-test-hints: true
 def maal(a, b):
     return (a, b)
 
 ## TESTS ##
-assert maal(25, 20) == (-25, -20), "Begge leddene skal skifte fortegn."
-assert maal(-1, -3) == (1, 3), "Hva skjer når du tar minus foran et negativt tall?"
-assert maal(2, -4) == (-2, 4), "Behold rekkefølgen x, y."
-assert maal(0, 5) == (0, -5), "En koeffisient på null forblir null."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (-25, -20))(maal(25, 20)), "Begge leddene skal skifte fortegn."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (1, 3))(maal(-1, -3)), "Hva skjer når du tar minus foran et negativt tall?"
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (-2, 4))(maal(2, -4)), "Behold rekkefølgen x, y."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (0, -5))(maal(0, 5)), "En koeffisient på null forblir null."
 
 ## RIGHT ##
 def maal(a, b):
@@ -308,10 +310,10 @@ def flest(x):
     return 120 - x
 
 ## TESTS ##
-assert flest(0) == 120, "Når det er nok plast, setter plassen grensen."
-assert flest(45) == 75, "Her møtes de to grensene."
-assert abs(flest(80) - 200/12) < 1e-8, "Ved 80 kasser ølglass er det 200 kg plast igjen. Deler av kasser er tillatt."
-assert flest(90) == 0, "Ved 90 kasser ølglass er all plasten brukt opp."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (120)) < 1e-8)(flest(0)), "Når det er nok plast, setter plassen grensen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (75)) < 1e-8)(flest(45)), "Her møtes de to grensene."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (200/12)) < 1e-8)(flest(80)), "Ved 80 kasser ølglass er det 200 kg plast igjen. Deler av kasser er tillatt."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(flest(90)), "Ved 90 kasser ølglass er all plasten brukt opp."
 
 ## RIGHT ##
 def flest(x):

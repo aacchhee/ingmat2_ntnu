@@ -19,10 +19,10 @@ def bunn(a, b):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, -3))))(bunn(2, 3)), "Finn punktet der begge parentesene er null."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.25, 0.5))))(bunn(0.25, -0.5)), "bunn(0.25, -0.5) skal gi (0.25, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bunn(-1, -4)), "Sjekk verdien av bunn(-1, -4)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -2))))(bunn(0, 2)), "Sjekk verdien av bunn(0, 2)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, -3))))(bunn(2, 3)), "Finn punktet der begge parentesene er null."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.25, 0.5))))(bunn(0.25, -0.5)), "bunn(0.25, -0.5) skal gi (0.25, 0.5)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bunn(-1, -4)), "Sjekk verdien av bunn(-1, -4)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -2))))(bunn(0, 2)), "Sjekk verdien av bunn(0, 2)."
 
 ## RIGHT ##
 def bunn(a, b):
@@ -46,11 +46,11 @@ def determinant(a, b, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (6)) < 1e-8)(determinant(2, 0, 3)), "Trekk fra produktet av de to like elementene utenfor diagonalen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(determinant(1, 2, 1)), "Sjekk verdien av determinant(1, 2, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(determinant(-2, -3, -4)), "Sjekk verdien av determinant(-2, -3, -4)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(determinant(4, 2, 1)), "Sjekk verdien av determinant(4, 2, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(determinant(.5,0,1)), "determinant(.5,0,1) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (6)) < 1e-8)(determinant(2, 0, 3)), "Trekk fra produktet av de to like elementene utenfor diagonalen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(determinant(1, 2, 1)), "Sjekk verdien av determinant(1, 2, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(determinant(-2, -3, -4)), "Sjekk verdien av determinant(-2, -3, -4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(determinant(4, 2, 1)), "Sjekk verdien av determinant(4, 2, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(determinant(.5,0,1)), "determinant(.5,0,1) skal gi 0.5."
 
 ## RIGHT ##
 def determinant(a, b, c):
@@ -74,14 +74,14 @@ def type_punkt(a, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat == 'min')(type_punkt(2, 3)), "Begge de andrederiverte er positive. Hvilken vei krummer flaten da?"
-assert (lambda resultat: resultat == 'maks')(type_punkt(-1, -2)), "Begge de andrederiverte er negative. Hvilken vei krummer flaten da?"
-assert (lambda resultat: resultat == 'sadel')(type_punkt(1, -2)), "Sjekk verdien av type_punkt(1, -2)."
-assert (lambda resultat: resultat == 'sadel')(type_punkt(-3, 2)), "Sjekk verdien av type_punkt(-3, 2)."
-assert (lambda resultat: resultat == 'min')(type_punkt(1, 1)), "type_punkt(1, 1) skal gi min."
-assert (lambda resultat: resultat == 'maks')(type_punkt(-3, -1)), "type_punkt(-3, -1) skal gi maks."
-assert (lambda resultat: resultat == 'min')(type_punkt(3, 1)), "type_punkt(3, 1) skal gi min."
-assert (lambda resultat: resultat == 'min')(type_punkt(0.2, 0.3)), "type_punkt(0.2, 0.3) skal gi min."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'min')(type_punkt(2, 3)), "Begge de andrederiverte er positive. Hvilken vei krummer flaten da?"
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'maks')(type_punkt(-1, -2)), "Begge de andrederiverte er negative. Hvilken vei krummer flaten da?"
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sadel')(type_punkt(1, -2)), "Sjekk verdien av type_punkt(1, -2)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sadel')(type_punkt(-3, 2)), "Sjekk verdien av type_punkt(-3, 2)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'min')(type_punkt(1, 1)), "type_punkt(1, 1) skal gi min."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'maks')(type_punkt(-3, -1)), "type_punkt(-3, -1) skal gi maks."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'min')(type_punkt(3, 1)), "type_punkt(3, 1) skal gi min."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'min')(type_punkt(0.2, 0.3)), "type_punkt(0.2, 0.3) skal gi min."
 
 ## RIGHT ##
 def type_punkt(a, c):
@@ -109,13 +109,13 @@ def minste(indre, venstre, hoyre):
     return min(venstre, hoyre)
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(minste(1, 4, 5)), "Alle tre funksjonsverdiene må være med i sammenligningen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(minste(2, -3, 1)), "Sjekk verdien av minste(2, -3, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(minste(5, 2, 0)), "Sjekk verdien av minste(5, 2, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(minste(1, 2, 0)), "minste(1, 2, 0) skal gi 0."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(minste(.5,1,2)), "minste(.5,1,2) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(minste(-2, 0, 4)), "minste(-2, 0, 4) skal gi -2."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(minste(1, 1, 2)), "minste(1, 1, 2) skal gi 1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(minste(1, 4, 5)), "Alle tre funksjonsverdiene må være med i sammenligningen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(minste(2, -3, 1)), "Sjekk verdien av minste(2, -3, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(minste(5, 2, 0)), "Sjekk verdien av minste(5, 2, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(minste(1, 2, 0)), "minste(1, 2, 0) skal gi 0."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(minste(.5,1,2)), "minste(.5,1,2) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(minste(-2, 0, 4)), "minste(-2, 0, 4) skal gi -2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(minste(1, 1, 2)), "minste(1, 1, 2) skal gi 1."
 
 ## RIGHT ##
 def minste(indre, venstre, hoyre):
@@ -139,10 +139,10 @@ def verdi(x, y, z):
     return x*x + y*y
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(verdi(0, 0, 2)), "Punktet (0, 0, 2) ligger to enheter fra origo. Husk å kvadrere avstanden."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (14)) < 1e-8)(verdi(1, 2, -3)), "Kvadrer alle tre koordinatene med **2, også den negative."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(verdi(-2, 3, 0)), "Sjekk verdien av verdi(-2, 3, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(verdi(.5,0,0)), "verdi(.5,0,0) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(verdi(0, 0, 2)), "Punktet (0, 0, 2) ligger to enheter fra origo. Husk å kvadrere avstanden."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (14)) < 1e-8)(verdi(1, 2, -3)), "Kvadrer alle tre koordinatene med **2, også den negative."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(verdi(-2, 3, 0)), "Sjekk verdien av verdi(-2, 3, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(verdi(.5,0,0)), "verdi(.5,0,0) skal gi 0.25."
 
 ## RIGHT ##
 def verdi(x, y, z):

@@ -19,10 +19,10 @@ def fluks(u):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(fluks(-2)), "Fluksen er halvparten av kvadratet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(fluks(0)), "Sjekk verdien av fluks(0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(fluks(3)), "Sjekk verdien av fluks(3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.125)) < 1e-8)(fluks(0.5)), "Sjekk verdien av fluks(0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(fluks(-2)), "Fluksen er halvparten av kvadratet."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(fluks(0)), "Sjekk verdien av fluks(0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(fluks(3)), "Sjekk verdien av fluks(3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.125)) < 1e-8)(fluks(0.5)), "Sjekk verdien av fluks(0.5)."
 
 ## RIGHT ##
 def fluks(u):
@@ -46,10 +46,10 @@ def endring(inn, ut, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(endring(3, 1, 2)), "Mengden øker når mer strømmer inn enn ut."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1.5)) < 1e-8)(endring(1, 4, 0.5)), "Sjekk verdien av endring(1, 4, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(endring(2, 2, 3)), "Sjekk verdien av endring(2, 2, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(endring(2, 0, 0)), "Sjekk verdien av endring(2, 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(endring(3, 1, 2)), "Mengden øker når mer strømmer inn enn ut."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1.5)) < 1e-8)(endring(1, 4, 0.5)), "Sjekk verdien av endring(1, 4, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(endring(2, 2, 3)), "Sjekk verdien av endring(2, 2, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(endring(2, 0, 0)), "Sjekk verdien av endring(2, 0, 0)."
 
 ## RIGHT ##
 def endring(inn, ut, dt):
@@ -73,11 +73,11 @@ def sprang(x, v, h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(sprang(-1, 2, -1)), "Når x er negativ, skal du velge verdien til venstre."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(sprang(1, 2, -1)), "Sjekk verdien av sprang(1, 2, -1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(sprang(0, 4, 5)), "Ved x = 0 bruker vi verdien til høyre."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(sprang(-0.5, -3, 7)), "Sjekk verdien av sprang(-0.5, -3, 7)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(sprang(-1,.5,0)), "sprang(-1,.5,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(sprang(-1, 2, -1)), "Når x er negativ, skal du velge verdien til venstre."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(sprang(1, 2, -1)), "Sjekk verdien av sprang(1, 2, -1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(sprang(0, 4, 5)), "Ved x = 0 bruker vi verdien til høyre."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(sprang(-0.5, -3, 7)), "Sjekk verdien av sprang(-0.5, -3, 7)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(sprang(-1,.5,0)), "sprang(-1,.5,0) skal gi 0.5."
 
 ## RIGHT ##
 def sprang(x, v, h):
@@ -105,14 +105,14 @@ def bolge(v, h):
     return "sprang"
 
 ## TESTS ##
-assert (lambda resultat: resultat == 'sjokk')(bolge(1, -1)), "Sammenlign verdiene på hver side av spranget, også når de er negative."
-assert (lambda resultat: resultat == 'fortynning')(bolge(-1, 1)), "Sjekk verdien av bolge(-1, 1)."
-assert (lambda resultat: resultat == 'konstant')(bolge(2, 2)), "Sjekk verdien av bolge(2, 2)."
-assert (lambda resultat: resultat == 'fortynning')(bolge(-2, -1)), "Sjekk verdien av bolge(-2, -1)."
-assert (lambda resultat: resultat == 'sjokk')(bolge(-1, -2)), "bolge(-1, -2) skal gi sjokk."
-assert (lambda resultat: resultat == 'fortynning')(bolge(1, 2)), "bolge(1, 2) skal gi fortynning."
-assert (lambda resultat: resultat == 'sjokk')(bolge(3, 1)), "bolge(3, 1) skal gi sjokk."
-assert (lambda resultat: resultat == 'sjokk')(bolge(0, -1)), "bolge(0, -1) skal gi sjokk."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sjokk')(bolge(1, -1)), "Sammenlign verdiene på hver side av spranget, også når de er negative."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'fortynning')(bolge(-1, 1)), "Sjekk verdien av bolge(-1, 1)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'konstant')(bolge(2, 2)), "Sjekk verdien av bolge(2, 2)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'fortynning')(bolge(-2, -1)), "Sjekk verdien av bolge(-2, -1)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sjokk')(bolge(-1, -2)), "bolge(-1, -2) skal gi sjokk."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'fortynning')(bolge(1, 2)), "bolge(1, 2) skal gi fortynning."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sjokk')(bolge(3, 1)), "bolge(3, 1) skal gi sjokk."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'sjokk')(bolge(0, -1)), "bolge(0, -1) skal gi sjokk."
 
 ## RIGHT ##
 def bolge(v, h):
@@ -142,13 +142,14 @@ def steg(v, h, r):
     return (v+h)/2 - r*(f(h)-f(v))/2
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(steg(-1, 1, 0.5)), "Bruk den nye fluksen på hver nabo før du tar differansen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(steg(0, 4, 0.25)), "Sjekk verdien av steg(0, 4, 0.25)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(steg(2, 2, 0.2)), "Sjekk verdien av steg(2, 2, 0.2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2.5)) < 1e-8)(steg(3, 1, 0.25)), "Sjekk verdien av steg(3, 1, 0.25)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 1)), "steg(0, 1, 1) skal gi 0.25."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1.3125)) < 1e-8)(steg(-2, -1, 0.25)), "steg(-2, -1, 0.25) skal gi -1.3125."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.5)) < 1e-8)(steg(0, 4, 0.125)), "Sjekk verdien av steg(0, 4, 0.125)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(steg(-1, 1, 0.5)), "Bruk den nye fluksen på hver nabo før du tar differansen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(steg(0, 4, 0.25)), "Sjekk verdien av steg(0, 4, 0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(steg(2, 2, 0.2)), "Sjekk verdien av steg(2, 2, 0.2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2.5)) < 1e-8)(steg(3, 1, 0.25)), "Sjekk verdien av steg(3, 1, 0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 1)), "steg(0, 1, 1) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1.3125)) < 1e-8)(steg(-2, -1, 0.25)), "steg(-2, -1, 0.25) skal gi -1.3125."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.5)) < 1e-8)(steg(0, 4, 0.125)), "Sjekk verdien av steg(0, 4, 0.125)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.1875)) < 1e-8)(steg(0, 0.5, 1)), "Naboverdien 0,5 gir fluksen 0,125. Behold desimalene i beregningen."
 
 ## RIGHT ##
 def steg(v, h, r):
@@ -168,6 +169,8 @@ def steg(v, h, r):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 I Burgers ligning $u_t+(u^2/2)_x=0$ går verdien fra 1 til 0 ved $x=0$. Sjokket skal ha hastighet $1/2$. Programmet bruker Lax–Friedrichs-metoden på $[-1,1]$ med faste verdier ved endene.
+
+Se på startprofilen `u` før du kjører koden. Ved $x=0$ er venstre nabo 1 og høyre nabo 0. Hvilke to tall skal fluksfunksjonen gi for disse naboene?
 
 Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. Finn feilen i modellen. Behold tidssteget. Kontroller også ved $t=0{,}2$. Et avvik på inntil to romsteg er greit.
 

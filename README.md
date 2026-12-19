@@ -74,6 +74,16 @@ kontrollere en eksisterende full bygging.
 Hvert emne har sin egen mappe, for eksempel `site/imag2024/`. Quarto bygger
 bare de valgte kapitlene i et midlertidig prosjekt. Hvert emne får egen
 søkefil, innholdsfortegnelse, oversikt og nøkkel for lagrede svar.
+
+Et kodevindu og en oppgave på samme side må ha ulike verdier for `#| label:`.
+Bruk samme etikett når et kapittel deles mellom emner. Emnekoden og siden
+skiller de lagrede svarene. Bygget stopper hvis en etikett brukes to ganger
+på samme side eller lagring blir slått av. Gi også funksjonene i oppgavene
+egne navn slik at eksemplene ikke overskriver dem i Jupyter.
+
+`python scripts/check-student-answers.py` prøver startkoden, fasitsvaret
+og et galt svar for hver oppgave. Legg til flere gyldige svar og typiske
+regnefeil når du endrer hva en oppgave skal godta.
 GitHub Actions lagrer hele `site/` som artefakten `courses`. En lokal
 webserver kan bruke denne mappen direkte.
 
@@ -146,8 +156,8 @@ undersøker ett eksempel for hånd, prøver det i et kodevindu og tolker
 resultatet. De fem oppgavene i **Basic python** trener på små deler av
 beregningen. Bygg med `python scripts/build_courses.py imag2023`.
 
-Regneeksemplene kan følges for hånd. Koden for å tegne en profil eller en
-tilpasset linje er synlig. Lengre tegneprogrammer kan åpnes ved behov. Referansefigurene ligger ved siden
+Regneeksemplene kan følges for hånd. Koden som tegner figurene med Matplotlib,
+er synlig fra starten. Referansefigurene ligger ved siden
 av kapitlene som WebP-filer. Tegneprogrammene kan kjøres uavhengig av
 de korte eksemplene.
 Etter endringer i tegnekoden lager du figurene på nytt med
@@ -174,7 +184,8 @@ plott og animasjoner som virker både på nettsiden og i Jupyter.
 Kjør kodevinduene ovenfra og ned i hver fane. Prøv også en endring
 uten å kjøre cellen. Velg **Last ned som Jupyter-notatbok (.ipynb)** og
 sjekk at den nye koden er med. Bruk Jupyter med NumPy og Matplotlib
-for å kjøre notatboken fra starten.
+for å kjøre notatboken fra starten. I de enkelte emnene kan du også trenge
+SciPy og SymPy. Se [veiledningen om eksport](pages/python.qmd).
 
 GitHub Actions bygger og kontrollerer endringsforslag. Bare en oppdatering
 av `main` publiserer det kontrollerte nettstedet på GitHub Pages.

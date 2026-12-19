@@ -115,12 +115,12 @@ v = 0.625
 plan_ok = x >= 0 and y >= 0 and x + y <= 120 and 20*x + 12*y <= 1800
 priser_ok = u >= 0 and v >= 0 and u + 20*v >= 25 and u + 12*v >= 20
 inntekt = 25*x + 20*y
-tilbud = 120*u + 1800*v
+tilbudssum = 120*u + 1800*v
 
 print("Tillatt plan", plan_ok)
 print("Tillatte priser", priser_ok)
-print("Inntekt og tilbud i kr", inntekt, tilbud)
-print("Forskjell i kr", tilbud - inntekt)
+print("Inntekt og tilbud i kr", inntekt, tilbudssum)
+print("Forskjell i kr", tilbudssum - inntekt)
 ```
 
 Med de opprinnelige prisene er begge kontrollene sanne. Fabrikken kan oppnå 2625 kr, og prisene beviser at den høyst kan oppnå 2625 kr. Dermed er både planen og prisene optimale. Ved den lavere plastprisen bryter vi priskravene, og beviset faller bort.
@@ -163,7 +163,7 @@ $$
 300+600+0=900\text{ kr}.
 $$
 
-Planen $(1{,}5,1{,}5)$ bruker 30, 60 og 120 minutter og gir 900 kr. Den er best når partiene kan deles. Runder vi begge tall opp, krever $(2,2)$ for mye tid på A og B. Runder vi begge ned, gir $(1,1)$ bare 600 kr. Kan vi gjøre det bedre?
+Planen med $x=1{,}5$ og $y=1{,}5$ bruker 30, 60 og 120 minutter og gir 900 kr. Den er best når partiene kan deles. Runder vi begge tall opp, krever $(2,2)$ for mye tid på A og B. Runder vi begge ned, gir $(1,1)$ bare 600 kr. Kan vi gjøre det bedre?
 
 ### Fra seksten forsøk til tre regnestykker
 
@@ -216,10 +216,10 @@ def tilbud(u, v):
     pass
 
 ## TESTS ##
-assert tilbud(1, 0) == 120, "Når plasten er gratis, betaler du bare for plassene."
-assert tilbud(0, 1) == 1800, "Gang kiloprisen med hele plastmengden."
-assert tilbud(15, 0.5) == 2700, "Legg sammen verdien av plass og plast."
-assert tilbud(12.5, 0.625) == 2625, "Behold alle desimalene i prisene."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (120)) < 1e-8)(tilbud(1, 0)), "Når plasten er gratis, betaler du bare for plassene."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1800)) < 1e-8)(tilbud(0, 1)), "Gang kiloprisen med hele plastmengden."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2700)) < 1e-8)(tilbud(15, 0.5)), "Legg sammen verdien av plass og plast."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2625)) < 1e-8)(tilbud(12.5, 0.625)), "Behold alle desimalene i prisene."
 
 ## RIGHT ##
 def tilbud(u, v):
@@ -243,10 +243,10 @@ def kasse(u, v, kg):
     pass
 
 ## TESTS ##
-assert kasse(12.5, 0.625, 20) == 25, "Ta med prisen på én plass og 20 kg plast."
-assert kasse(12.5, 0.625, 12) == 20, "Plastmengden endrer seg fra én kassetype til en annen."
-assert kasse(3, 2, 4) == 11, "Gang kiloprisen med antall kg."
-assert kasse(5, 0, 15) == 5, "Selv om plasten er gratis, koster plassen penger."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(kasse(12.5, 0.625, 20)), "Ta med prisen på én plass og 20 kg plast."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(kasse(12.5, 0.625, 12)), "Plastmengden endrer seg fra én kassetype til en annen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (11)) < 1e-8)(kasse(3, 2, 4)), "Gang kiloprisen med antall kg."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(kasse(5, 0, 15)), "Selv om plasten er gratis, koster plassen penger."
 
 ## RIGHT ##
 def kasse(u, v, kg):
@@ -270,12 +270,14 @@ def priser(u, v):
     pass
 
 ## TESTS ##
-assert priser(12.5, 0.625) is True, "Likhet er tillatt i begge priskravene."
-assert priser(15, 0.5) is True, "Ressursene kan være verdt mer enn glassene."
-assert priser(20, 0) is False, "Sjekk om tilbudet dekker ølglassene."
-assert priser(5, 1) is False, "Sjekk også kravet for champagneglassene."
-assert priser(-1, 2) is False, "Prisen per plass må være minst null."
-assert priser(50, -1) is False, "Kiloprisen må være minst null."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(priser(12.5, 0.625)), "Likhet er tillatt i begge priskravene."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(priser(15, 0.5)), "Ressursene kan være verdt mer enn glassene."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(priser(20, 0)), "Sjekk om tilbudet dekker ølglassene."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(priser(5, 1)), "Sjekk også kravet for champagneglassene."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(priser(-1, 2)), "Prisen per plass må være minst null."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(priser(50, -1)), "Kiloprisen må være minst null."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(priser(0, 2)), "Plassene kan være gratis når plastprisen er høy nok."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(priser(25, 0)), "En kilopris på null er tillatt når plassene dekker begge kravene."
 
 ## RIGHT ##
 def priser(u, v):
@@ -299,10 +301,10 @@ def ledig(x, y):
     return 30 - 10*x - 10*y
 
 ## TESTS ##
-assert ledig(0, 0) == 60, "Bytt til kapasiteten på B."
-assert ledig(2, 0) == 0, "To partier av type 1 bruker hele tiden på B."
-assert ledig(1, 2) == 10, "Ett parti av type 1 og to av type 2 tar 50 minutter."
-assert ledig(2, 2) == -20, "Trekk forbruket fra kapasiteten selv ved overforbruk."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(ledig(0, 0)), "Bytt til kapasiteten på B."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(ledig(2, 0)), "To partier av type 1 bruker hele tiden på B."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(ledig(1, 2)), "Ett parti av type 1 og to av type 2 tar 50 minutter."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-20)) < 1e-8)(ledig(2, 2)), "Trekk forbruket fra kapasiteten selv ved overforbruk."
 
 ## RIGHT ##
 def ledig(x, y):
@@ -327,10 +329,10 @@ def grense(tak):
     return antall
 
 ## TESTS ##
-assert grense(900) == 800, "Du har fire hele beløp. Hvor mange kroner er det?"
-assert grense(800) == 800, "En grense som allerede er et multiplum av 200, kan stå."
-assert grense(199) == 0, "Her er det ikke plass til ett helt beløp."
-assert grense(1199) == 1000, "Pass på at grensen ikke blir høyere enn taket."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (800)) < 1e-8)(grense(900)), "Du har fire hele beløp. Hvor mange kroner er det?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (800)) < 1e-8)(grense(800)), "En grense som allerede er et multiplum av 200, kan stå."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(grense(199)), "Her er det ikke plass til ett helt beløp."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1000)) < 1e-8)(grense(1199)), "Pass på at grensen ikke blir høyere enn taket."
 
 ## RIGHT ##
 def grense(tak):

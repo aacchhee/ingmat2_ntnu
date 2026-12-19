@@ -42,6 +42,8 @@ Vi bruker funksjoner som er stykkevis kontinuerlige og som etter hvert vokser h�
 
 Her er $a=1$. Arealet under hver fargede kurve er $F(s)$ for den valgte verdien av $s$. Prøv også $s=0$. Hva skjer med halen på kurven når $s$ nærmer seg $-1$ ovenfra?
 
+`plt.subplots()` gir oss figuren `fig` og tegneområdet `ax`. Løkken gjentar de innrykkede linjene først med `s = 0.5` og så med `s = 2`. `ax.plot` tegner kurven og `ax.fill_between` fargelegger området ned til tidsaksen.
+
 ```{pyodide-python}
 #| label: laplace-vekter
 import numpy as np
@@ -76,6 +78,7 @@ For reell $s>0$ kan vi lese av cosinus fra realdelen og sinus fra imaginærdelen
 
 Her er $a,b,k$ reelle konstanter og $n=0,1,2,\ldots$. Fakultetet $n!$ er produktet av heltallene fra 1 til $n$, med $0!=1$. For udempede signaler i tabellen er $\operatorname{Re}(s)>0$ tilstrekkelig. For ledd med $e^{-at}$ bruker vi $\operatorname{Re}(s)>-a$.
 
+::: {.table-responsive}
 | $f(t)$ | $F(s)$ |
 |:---|:---|
 | $k$ | $k/s$ |
@@ -90,6 +93,7 @@ Her er $a,b,k$ reelle konstanter og $n=0,1,2,\ldots$. Fakultetet $n!$ er produkt
 | $t\cos(bt)$ | $(s^2-b^2)/(s^2+b^2)^2$ |
 | $t\sin(bt)$ | $2bs/(s^2+b^2)^2$ |
 | $1-e^{-at}$ | $a/(s(s+a))$ |
+:::
 
 I siste rad må begge leddene konvergere. For eksempel gir $n=2$ og $a=3$ at $t^2e^{-3t}\longleftrightarrow 2/(s+3)^3$. Vi utleder radene med en faktor $t$ i [kapittel 2](rules.qmd#skalering). For å ta med demping erstatter vi deretter $s$ med $s+a$, slik vi gjør i neste fane.
 
@@ -103,7 +107,16 @@ $$
 
 Dette er samme regel som for en lineær avbildning $T$ av vektorer. Hvis $T(\mathbf u_i)=\mathbf v_i$ for $i=1,2$, er bildet av $c_1\mathbf u_1+c_2\mathbf u_2$ lik $c_1\mathbf v_1+c_2\mathbf v_2$, altså matrisen med kolonner $\mathbf v_1,\mathbf v_2$ ganget med kolonnen $(c_1,c_2)^\mathsf T$.
 
-Prøv signalet $f(t)=1-e^{-t}\cos(2t)+3e^{-t}\sin(2t)$. Med $D=(s+1)^2+4$ blir
+Prøv signalet
+
+$$
+\begin{aligned}
+f(t)&=1-e^{-t}\cos(2t)\\
+&\quad+3e^{-t}\sin(2t).
+\end{aligned}
+$$
+
+Med $D=(s+1)^2+4$ blir
 
 $$
 \begin{aligned}
@@ -194,10 +207,10 @@ t = np.linspace(-1, 8, 901)
 slutt = 4  # Velg en verdi større enn 1
 m = -3 / (slutt - 1)
 
-def rampe(x):
+def rampekurve(x):
     return np.maximum(x, 0)
 
-f = 3*rampe(t) + (m-3)*rampe(t-1) - m*rampe(t-slutt)
+f = 3*rampekurve(t) + (m-3)*rampekurve(t-1) - m*rampekurve(t-slutt)
 fig, ax = plt.subplots()
 ax.plot(t, f)
 ax.set(xlabel="Tid (s)", ylabel="Spenning (V)")
@@ -224,10 +237,10 @@ def konstant(k, s):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(konstant(3, 2)), "Prøv først en konstant med verdi 1."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(konstant(0, 3)), "Sjekk verdien av konstant(0, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-4.0)) < 1e-8)(konstant(-2, 0.5)), "Sjekk verdien av konstant(-2, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(konstant(1, 4)), "Sjekk verdien av konstant(1, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(konstant(3, 2)), "Prøv først en konstant med verdi 1."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(konstant(0, 3)), "Sjekk verdien av konstant(0, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-4.0)) < 1e-8)(konstant(-2, 0.5)), "Sjekk verdien av konstant(-2, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(konstant(1, 4)), "Sjekk verdien av konstant(1, 4)."
 
 ## RIGHT ##
 def konstant(k, s):
@@ -251,10 +264,10 @@ def dempet(a, s):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3333333333333333)) < 1e-8)(dempet(1, 2)), "Hvilke to tall skal stå sammen i nevneren?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(dempet(3, 2)), "Sjekk verdien av dempet(3, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(dempet(0.5, 1.5)), "Sjekk verdien av dempet(0.5, 1.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(dempet(4, 1)), "Sjekk verdien av dempet(4, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.3333333333333333)) < 1e-8)(dempet(1, 2)), "Hvilke to tall skal stå sammen i nevneren?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(dempet(3, 2)), "Sjekk verdien av dempet(3, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(dempet(0.5, 1.5)), "Sjekk verdien av dempet(0.5, 1.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(dempet(4, 1)), "Sjekk verdien av dempet(4, 1)."
 
 ## RIGHT ##
 def dempet(a, s):
@@ -278,10 +291,10 @@ def rampe(t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rampe(-2)), "Undersøk hva funksjonen gir før start."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rampe(0)), "Sjekk verdien av rampe(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(rampe(1)), "Sjekk verdien av rampe(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.3)) < 1e-8)(rampe(2.3)), "Sjekk verdien av rampe(2.3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rampe(-2)), "Undersøk hva funksjonen gir før start."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rampe(0)), "Sjekk verdien av rampe(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(rampe(1)), "Sjekk verdien av rampe(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.3)) < 1e-8)(rampe(2.3)), "Sjekk verdien av rampe(2.3)."
 
 ## RIGHT ##
 def rampe(t):
@@ -305,10 +318,10 @@ def sprang(t, d):
     return 1 if t > d else 0
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(2, 2)), "Undersøk tegnet i sammenligningen når tidene er like."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sprang(1, 2)), "Sjekk verdien av sprang(1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(3, 2)), "Sjekk verdien av sprang(3, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(0, 0)), "Sjekk verdien av sprang(0, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(2, 2)), "Undersøk tegnet i sammenligningen når tidene er like."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sprang(1, 2)), "Sjekk verdien av sprang(1, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(3, 2)), "Sjekk verdien av sprang(3, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sprang(0, 0)), "Sjekk verdien av sprang(0, 0)."
 
 ## RIGHT ##
 def sprang(t, d):
@@ -332,12 +345,12 @@ def puls(t):
     return 3*max(t, 0) - 4*max(t-1, 0)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(5)), "Hvilken endring i stigningstallet trenger du ved tid 4?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(-1)), "Sjekk verdien av puls(-1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(puls(1)), "Sjekk verdien av puls(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(puls(2.5)), "Sjekk verdien av puls(2.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(4)), "Sjekk verdien av puls(4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(puls(0.5)), "Sjekk verdien av puls(0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(5)), "Hvilken endring i stigningstallet trenger du ved tid 4?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(-1)), "Sjekk verdien av puls(-1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(puls(1)), "Sjekk verdien av puls(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(puls(2.5)), "Sjekk verdien av puls(2.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(puls(4)), "Sjekk verdien av puls(4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(puls(0.5)), "Sjekk verdien av puls(0.5)."
 
 ## RIGHT ##
 def puls(t):

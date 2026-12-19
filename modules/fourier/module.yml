@@ -10,7 +10,7 @@ overview:
     question: Hvordan kan glatte bølger gjengi et signal med skarpe kanter?
     summary: Vi finner periode, amplitude og fase, bygger en fourierrekke og beregner effekten i en motstand.
   modes:
-    question: Hvorfor fortsetter en gitarstreng å svinge mens en varm stav kjøles ned?
+    question: Hvorfor fortsetter en gitarstreng å svinge mens temperaturforskjellene i en stav jevnes ut?
     summary: Vi speiler kurver og bruker sinusrekker til å beskrive en streng, en stav og en plate i likevekt.
   spectrum:
     question: Hvilke frekvenser finnes i en puls som bare kommer én gang?

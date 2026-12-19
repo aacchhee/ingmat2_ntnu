@@ -1,5 +1,6 @@
 """Build one or more standalone courses. Each has its own Quarto project."""
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 import json
@@ -7,6 +8,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import symtable
 from tempfile import TemporaryDirectory
 
 import yaml
@@ -33,6 +35,7 @@ def plan(code):
 
 
 def homepage(code, modules):
+    note = " Modulene merket *Prøveinnhold* er under utvikling." if any(m.get("draft") for m in modules) else ""
     links = ["[Python i nettleseren](pages/python.qmd)"]
     links.extend(f'[{m["title"]}](#{anchor(m)})' for m in modules)
     return f"""---
@@ -45,14 +48,14 @@ subtitle: "{CAMPUS[code[3]]} · Forhåndsvisning"
 {' · '.join(links)}
 
 Velg et kapittel i tabellene. I **Basic python** kan du prøve deg på oppgavene
-og få tilbakemelding. Modulene merket *Prøveinnhold* er under utvikling.
+og få tilbakemelding.{note}
 
 {tables(modules)}
 ## Arbeid med Python
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
-egne endringer nederst på siden.
+egne endringer nederst på siden. Du finner også nedlastingen under **Eksporter svarene mine** i innstillingene.
 
 {{{{< include _includes/contributors.md >}}}}
 """
@@ -124,6 +127,36 @@ def render(code, work, modules, pages):
     print(f"Checked {code}: {len(pages)} lessons", flush=True)
 
 
+def check_storage(code, slug, manifest):
+    """Notebook and graded answers share one page within each course."""
+    page = f"{code}/{slug}"
+    if manifest["course"] != f"ingmat2-{code}":
+        raise ValueError(f"{page}: wrong course key {manifest['course']}")
+    entries = manifest["exercises"]
+    counts = Counter(item["id"] for item in entries)
+    duplicates = sorted(key for key, count in counts.items() if count > 1)
+    if duplicates:
+        raise ValueError(f"{page}: repeated labels {duplicates}")
+    disabled = [item["id"] for item in entries if item.get("save") is not True]
+    if disabled:
+        raise ValueError(f"{page}: saving disabled for {disabled}")
+
+
+def check_notebook_names(slug, cells, exercises):
+    """In Jupyter the examples and exercise functions share one Python namespace."""
+    functions = set()
+    for task in exercises:
+        name = re.search(r"^def (\w+)\(", task["starter"], re.M)[1]
+        if name in functions:
+            raise ValueError(f"{slug}: repeated exercise function {name}")
+        functions.add(name)
+    for cell in cells:
+        symbols = symtable.symtable(cell["code"], slug, "exec").get_symbols()
+        for symbol in symbols:
+            if symbol.get_name() in functions and (symbol.is_assigned() or symbol.is_imported()):
+                raise ValueError(f"{slug}: example overwrites exercise function {symbol.get_name()}")
+
+
 def check(output, code, modules, pages):
     if {p.stem for p in (output / "pages").glob("*.html")} != set(pages):
         raise ValueError(f"{code}: wrong lesson set")
@@ -150,8 +183,18 @@ def check(output, code, modules, pages):
             assert 'src="../figures/tones.js"' in text, code
             assert re.findall(r'data-tone="(\w+)"', text) == ["both", "low", "high", "half"], code
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
-        assert manifest["course"] == f"ingmat2-{code}", (slug, manifest["course"])
+        check_storage(code, slug, manifest)
+        marker = "globalThis.qpyodideCellDetails = "
+        cells = json.JSONDecoder().raw_decode(text.split(marker, 1)[1])[0] if marker in text else []
+        for cell in cells:
+            if "matplotlib" in cell["code"]:
+                assert cell["options"]["code-fold"] == "show", (code, slug, cell["options"]["label"])
+        if code == "imag2024" and slug == "grid":
+            assert any("−u″(x) = 12x²" in cell["options"]["task"] for cell in cells), slug
         graded = [e for e in manifest["exercises"] if e["component"] == "py-exercise"]
+        tasks = [json.loads(data) for data in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", text)]
+        assert len(tasks) == len(graded), (code, slug)
+        check_notebook_names(slug, cells, tasks)
         if slug == "python":
             assert "qpyodide-insertion-location-" in text
             continue

@@ -38,13 +38,12 @@ Flytter vi oss fra $x=1$ til $x=1{,}5$, må vi samtidig gå fra $y=1$ til $y=0{,
 |:---|---:|---:|
 | $(0,2)$ | 4 | 2,00 |
 | $(1,1)$ | 2 | 1,41 |
-| $(1{,}5,0{,}5)$ | 2,5 | 1,58 |
+| $x=1{,}5$, $y=0{,}5$ | 2,5 | 1,58 |
 
-Du kan også tegne kartet i Python. Åpne tegnekoden og velg `x = 1.5`. Sjekk radiusen mot tabellen.
+Velg `x = 1.5` og sjekk radiusen mot tabellen. De tre linjene med `ax.plot` tegner veien, sirkelen og linjestykket fra hytta til veien. `aspect="equal"` gir samme målestokk på begge aksene.
 
 ```{pyodide-python}
 #| label: opti-g-constraints-vei
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -71,7 +70,13 @@ Når radius er for stor, treffer sirkelen veien i to punkter. Ved den minste mul
 
 ### To gradienter som peker langs samme linje
 
-Skriv kravet som $g(x,y)=x+y-2=0$. Fra [fellesmodulen](partials.qmd) vet vi at gradienten står vinkelrett på en nivåkurve der gradienten er ulik null. I berøringspunktet har veien og sirkelen felles tangent. Da er begge gradientene vinkelrette på den samme linjen.
+Skriv kravet som $g(x,y)=x+y-2=0$. Øker vi $x$ med 1 km, må vi redusere $y$ med 1 km for å holde oss på veien. En tangentvektor er derfor $\vec v=(1,-1)^T$. Gradienten $\nabla g=(1,1)^T$ står vinkelrett på veien fordi $\nabla g\cdot\vec v=1-1=0$.
+
+I punktet $(1,1)$ er $\nabla f=(2,2)^T$. Også her får vi $\nabla f\cdot\vec v=2-2=0$. Veien og sirkelen har felles tangent, og begge gradientene står vinkelrett på denne tangenten.
+
+Hvorfor gjelder dette mer generelt? Langs en glatt nivåkurve er funksjonsverdien konstant. Endringsraten langs kurven er derfor null. I et punkt med tangentvektor $\vec v$ er denne raten [skalarproduktet](partials.qmd#tema-2-3-3) av gradienten og $\vec v$. Dermed står en gradient som er ulik null, vinkelrett på nivåkurven.
+
+I et ekstremalpunkt som ikke er et endepunkt på kurven, må også endringsraten til $f$ langs kurven være null. Når $\nabla g\ne 0$, må derfor $\nabla f$ være et multiplum av $\nabla g$, også når $\nabla f$ selv er null.
 
 **Lagranges metode** går ut på å finne et tall $\lambda$, kalt en **Lagrange-multiplikator**, slik at
 
@@ -85,7 +90,7 @@ Vi kan samle ligningene ved å lage **Lagrange-funksjonen** $\mathcal L(x,y,\lam
 
 ### Bruk veien som kontroll
 
-For veien er $\nabla f=(2x,2y)$ og $\nabla g=(1,1)$. Vi får
+For veien er $\nabla f=(2x,2y)^T$ og $\nabla g=(1,1)^T$. Vi får
 
 $$
 \begin{gathered}
@@ -122,7 +127,7 @@ g(x,y)&=x^2+y^2-1.
 \end{aligned}
 $$
 
-Sirkelen er lukket og begrenset. Siden $f$ er kontinuerlig, finnes både største og minste verdi. Gradienten $(2x,2y)$ til $g$ er aldri null på sirkelen. Lagranges metode gir etter divisjon med 2
+Sirkelen er lukket og begrenset. Siden $f$ er kontinuerlig, finnes både største og minste verdi. Gradienten $(2x,2y)^T$ til $g$ er aldri null på sirkelen. Lagranges metode gir etter divisjon med 2
 
 $$
 x-1=\lambda x,\qquad y-2=\lambda y.
@@ -174,7 +179,7 @@ Hva om vi i tillegg må holde oss til venstre for $y$-aksen og over $x$-aksen, m
 #| label: opti-g-constraints-skive
 from scipy.optimize import minimize, NonlinearConstraint
 
-def avstand2(p):
+def til_hytta2(p):
     x, y = p
     return (x-1)**2 + (y-2)**2
 
@@ -185,7 +190,7 @@ def radius2(p):
 skive = NonlinearConstraint(radius2, 0, 1)
 grenser = [(None, 0), (0, None)]
 start = [-0.5, 0.5]
-svar = minimize(avstand2, start, constraints=[skive], bounds=grenser)
+svar = minimize(til_hytta2, start, constraints=[skive], bounds=grenser)
 print("Beregningen lyktes:", svar.success)
 if svar.success:
     print("Punkt:", svar.x)
@@ -195,7 +200,7 @@ if svar.success:
 
 ### Sjekk svaret uten Python
 
-Det beste tillatte punktet er $(0,1)$. Siden $x\leq0$, er $(x-1)^2$ minst 1. Siden $y\leq1$, er også $(y-2)^2$ minst 1. Punktet vårt gir nøyaktig 2 til sammen. Små avvik i utskriften skyldes at Python finner en tilnærming.
+Det beste tillatte punktet er $(0,1)$. Siden $x\leq0$, er $(x-1)^2$ minst 1. Siden $y\leq1$, er også $(y-2)^2$ minst 1. Punktet vårt gir nøyaktig 2 til sammen. Løseren bruker en toleranse. Derfor kan utskriften vise en kvadrert radius ørlite over 1 selv når `svar.success` er sann. Punktet $(0,1)$ oppfyller kravet nøyaktig.
 
 Kravene $x\leq0$ og $x^2+y^2\leq1$ er oppfylt med likhet i dette punktet. Vi sier at de er **aktive**. Kravet $y\geq0$ er **inaktivt** fordi $y$ er strengt positiv. Prøv å bytte ut `grenser` med `[(None, None), (None, None)]`. Hvilket av punktene fra forrige fane finner du igjen?
 
@@ -208,7 +213,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Fullfør `vei(x)`. Punktet $(x,y)$ ligger på veien $x+y=2$. Returner den tilhørende verdien av $y$.
 
 ```{py-exercise}
-#| label: opti-g-constraints-vei
+#| label: opti-g-constraints-vei-oppgave
 #| caption: Et punkt på veien
 #| task: "Fullfør vei(x). Punktet $(x,y)$ ligger på veien $x+y=2$. Returner den tilhørende verdien av $y$."
 #| show-test-hints: true
@@ -216,10 +221,10 @@ def vei(x):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(vei(0)), "Sjekk at summen av koordinatene er 2."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(vei(1)), "Sjekk verdien av vei(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(vei(-2)), "Sjekk verdien av vei(-2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(vei(2.5)), "Sjekk verdien av vei(2.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(vei(0)), "Sjekk at summen av koordinatene er 2."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(vei(1)), "Sjekk verdien av vei(1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(vei(-2)), "Sjekk verdien av vei(-2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(vei(2.5)), "Sjekk verdien av vei(2.5)."
 
 ## RIGHT ##
 def vei(x):
@@ -243,10 +248,10 @@ def avstand2(x, y):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(avstand2(3, 4)), "Punktet (3, 4) ligger 5 enheter fra origo. Her blir du spurt om kvadratet."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(avstand2(0, 0)), "Sjekk verdien av avstand2(0, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(avstand2(-2, 2)), "Sjekk verdien av avstand2(-2, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.25)) < 1e-8)(avstand2(1.5, 0)), "Sjekk verdien av avstand2(1.5, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(avstand2(3, 4)), "Punktet (3, 4) ligger 5 enheter fra origo. Her blir du spurt om kvadratet."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(avstand2(0, 0)), "Sjekk verdien av avstand2(0, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(avstand2(-2, 2)), "Sjekk verdien av avstand2(-2, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.25)) < 1e-8)(avstand2(1.5, 0)), "Sjekk verdien av avstand2(1.5, 0)."
 
 ## RIGHT ##
 def avstand2(x, y):
@@ -270,10 +275,10 @@ def krav(x, y):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(krav(1, 0)), "Hva skal du få for et punkt som ligger akkurat på sirkelen?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(krav(0, 0)), "Sjekk verdien av krav(0, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12)) < 1e-8)(krav(-2, 3)), "Sjekk verdien av krav(-2, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(krav(0.6, 0.8)), "Sjekk verdien av krav(0.6, 0.8)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(krav(1, 0)), "Hva skal du få for et punkt som ligger akkurat på sirkelen?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(krav(0, 0)), "Sjekk verdien av krav(0, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (12)) < 1e-8)(krav(-2, 3)), "Sjekk verdien av krav(-2, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(krav(0.6, 0.8)), "Sjekk verdien av krav(0.6, 0.8)."
 
 ## RIGHT ##
 def krav(x, y):
@@ -297,10 +302,10 @@ def hytte(x, y):
     return x**2+y**2
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(hytte(1, 2)), "Hvilket punkt har nå avstand null til hytta?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(hytte(0, 0)), "Sjekk verdien av hytte(0, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(hytte(-1, 3)), "Sjekk verdien av hytte(-1, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.25)) < 1e-8)(hytte(2.5, 1)), "Sjekk verdien av hytte(2.5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(hytte(1, 2)), "Hvilket punkt har nå avstand null til hytta?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(hytte(0, 0)), "Sjekk verdien av hytte(0, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(hytte(-1, 3)), "Sjekk verdien av hytte(-1, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3.25)) < 1e-8)(hytte(2.5, 1)), "Sjekk verdien av hytte(2.5, 1)."
 
 ## RIGHT ##
 def hytte(x, y):
@@ -324,10 +329,10 @@ def slakk(x, y):
     return x**2+y**2-1
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(slakk(0, 0)), "I sentrum skal hele differansen opp til grensen være igjen."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(slakk(1, 0)), "Sjekk verdien av slakk(1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(slakk(0, 2)), "Sjekk verdien av slakk(0, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(slakk(-0.5, 0.5)), "Sjekk verdien av slakk(-0.5, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(slakk(0, 0)), "I sentrum skal hele differansen opp til grensen være igjen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(slakk(1, 0)), "Sjekk verdien av slakk(1, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(slakk(0, 2)), "Sjekk verdien av slakk(0, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(slakk(-0.5, 0.5)), "Sjekk verdien av slakk(-0.5, 0.5)."
 
 ## RIGHT ##
 def slakk(x, y):

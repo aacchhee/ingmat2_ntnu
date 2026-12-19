@@ -14,6 +14,35 @@ import build_courses as courses
 
 
 class Courses(unittest.TestCase):
+    def test_storage_labels_are_scoped_to_a_course_page(self):
+        cell = {"id": "shared", "component": "pyodide-interaktiv", "save": True}
+        task = dict(cell, component="py-exercise")
+        for code in ("imaa2012", "imat2012"):
+            manifest = {"course": f"ingmat2-{code}", "exercises": [cell]}
+            courses.check_storage(code, "python", manifest)
+            courses.check_storage(code, "fit", manifest)
+        manifest["exercises"] = [cell, task]
+        with self.assertRaisesRegex(ValueError, "imat2012/fit: repeated labels .*shared"):
+            courses.check_storage("imat2012", "fit", manifest)
+        manifest["exercises"] = [dict(task, save=False)]
+        with self.assertRaisesRegex(ValueError, "saving disabled"):
+            courses.check_storage("imat2012", "fit", manifest)
+        with self.assertRaisesRegex(ValueError, "wrong course key"):
+            courses.check_storage("imag2012", "fit", manifest)
+
+    def test_notebook_functions_survive_rerunning_examples(self):
+        exercises = [{"starter": "def ny(x):\n    pass"}]
+        courses.check_notebook_names("rod", [{"code": "def f():\n    ny = 1"}], exercises)
+        with self.assertRaisesRegex(ValueError, "overwrites exercise function ny"):
+            courses.check_notebook_names("rod", [{"code": "for i in range(3):\n    ny = i"}], exercises)
+        with self.assertRaisesRegex(ValueError, "repeated exercise function"):
+            courses.check_notebook_names("rod", [], exercises * 2)
+
+    def test_only_courses_with_drafts_explain_the_marker(self):
+        for code in ("imag2012", "imaa2022", "imat2022", "imag2023"):
+            modules, _ = courses.plan(code)
+            self.assertEqual("Prøveinnhold" in courses.homepage(code, modules), code == "imag2023")
+
     def test_lesson_sources_keep_figures_in_separate_files(self):
         # Leave comparisons in equations alone, e.g. 0<a<b.
         inline = re.compile(

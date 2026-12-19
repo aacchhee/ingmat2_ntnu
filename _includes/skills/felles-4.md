@@ -19,10 +19,10 @@ def lineaer(h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(lineaer(0)), "Gang endringen h med stigningstallet i utviklingspunktet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.05)) < 1e-8)(lineaer(0.1)), "Sjekk verdien av lineaer(0.1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.8)) < 1e-8)(lineaer(-0.4)), "Sjekk verdien av lineaer(-0.4)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.25)) < 1e-8)(lineaer(0.5)), "Sjekk verdien av lineaer(0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(lineaer(0)), "Gang endringen h med stigningstallet i utviklingspunktet."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.05)) < 1e-8)(lineaer(0.1)), "Sjekk verdien av lineaer(0.1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.8)) < 1e-8)(lineaer(-0.4)), "Sjekk verdien av lineaer(-0.4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.25)) < 1e-8)(lineaer(0.5)), "Sjekk verdien av lineaer(0.5)."
 
 ## RIGHT ##
 def lineaer(h):
@@ -46,10 +46,10 @@ def andre(h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(andre(0)), "Andregradsleddet har en fakultet i nevneren."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2.5)) < 1e-8)(andre(1)), "Sjekk verdien av andre(1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(andre(-1)), "Sjekk verdien av andre(-1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.22)) < 1e-8)(andre(0.2)), "Sjekk verdien av andre(0.2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(andre(0)), "Andregradsleddet har en fakultet i nevneren."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2.5)) < 1e-8)(andre(1)), "Sjekk verdien av andre(1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(andre(-1)), "Sjekk verdien av andre(-1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.22)) < 1e-8)(andre(0.2)), "Sjekk verdien av andre(0.2)."
 
 ## RIGHT ##
 def andre(h):
@@ -73,11 +73,11 @@ def feil(eksakt, anslag):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(feil(2, 3)), "Feilen skal være like stor enten anslaget er for høyt eller for lavt."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(feil(3, 2)), "Sjekk verdien av feil(3, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(feil(0, 0)), "Sjekk verdien av feil(0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.3)) < 1e-8)(feil(-1.5, -1.2)), "Sjekk verdien av feil(-1.5, -1.2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(feil(-1, 1)), "feil(-1, 1) skal gi 2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(feil(2, 3)), "Feilen skal være like stor enten anslaget er for høyt eller for lavt."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(feil(3, 2)), "Sjekk verdien av feil(3, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(feil(0, 0)), "Sjekk verdien av feil(0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.3)) < 1e-8)(feil(-1.5, -1.2)), "Sjekk verdien av feil(-1.5, -1.2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(feil(-1, 1)), "feil(-1, 1) skal gi 2."
 
 ## RIGHT ##
 def feil(eksakt, anslag):
@@ -104,11 +104,11 @@ def taylor(x):
     return a**2 + 2*a*(x-a)
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(taylor(2)), "I det nye utviklingspunktet skal linjen treffe grafen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(taylor(3)), "Bruk stigningstallet f'(2) = 4 for hele linjen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(taylor(0)), "Sjekk verdien av taylor(0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(taylor(1.5)), "Sjekk verdien av taylor(1.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-3.5)) < 1e-8)(taylor(.125)), "taylor(.125) skal gi -3.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(taylor(2)), "I det nye utviklingspunktet skal linjen treffe grafen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(taylor(3)), "Bruk stigningstallet f'(2) = 4 for hele linjen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(taylor(0)), "Sjekk verdien av taylor(0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(taylor(1.5)), "Sjekk verdien av taylor(1.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3.5)) < 1e-8)(taylor(.125)), "taylor(.125) skal gi -3.5."
 
 ## RIGHT ##
 def taylor(x):
@@ -123,24 +123,24 @@ def taylor(x):
 
 #### 5. Anslag med tangentplanet
 
-I startpunktet er funksjonsverdien 4 og gradienten $(2,-3)$. Vi flytter oss `dx` i $x$-retningen og `dy` i $y$-retningen. Startkoden tar bare med den første endringen. Endre `plan(dx, dy)` slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både `dx` og `dy` kan være negative.
+I startpunktet er funksjonsverdien 4 og gradienten $(2,-3)^T$. Vi flytter oss `dx` i $x$-retningen og `dy` i $y$-retningen. Startkoden tar bare med den første endringen. Endre `plan(dx, dy)` slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både `dx` og `dy` kan være negative.
 
 ```{py-exercise}
 #| label: felles-4-plan
 #| caption: Anslag med tangentplanet
-#| task: Bruk vanlig Python uten SymPy. I startpunktet er funksjonsverdien 4 og gradienten (2,-3). Vi flytter oss dx i x-retningen og dy i y-retningen. Startkoden tar bare med den første endringen. Endre plan(dx, dy) slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både dx og dy kan være negative.
+#| task: Bruk vanlig Python uten SymPy. I startpunktet er funksjonsverdien 4 og gradienten (2,-3)^T. Vi flytter oss dx i x-retningen og dy i y-retningen. Startkoden tar bare med den første endringen. Endre plan(dx, dy) slik at den returnerer anslaget fra tangentplanet i det nye punktet. Både dx og dy kan være negative.
 #| show-test-hints: true
 def plan(dx, dy):
     return 4 + 2*dx
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(plan(0, 1)), "Bruk andre komponent av gradienten sammen med dy."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(plan(2, -1)), "Sjekk verdien av plan(2, -1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(plan(0, 0)), "Sjekk verdien av plan(0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(plan(-1, 0)), "Sjekk verdien av plan(-1, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(plan(1, 0.5)), "plan(1, 0.5) skal gi 4.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(plan(.25,0)), "plan(.25,0) skal gi 4.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(plan(0, 2)), "plan(0, 2) skal gi -2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(plan(0, 1)), "Bruk andre komponent av gradienten sammen med dy."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(plan(2, -1)), "Sjekk verdien av plan(2, -1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(plan(0, 0)), "Sjekk verdien av plan(0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(plan(-1, 0)), "Sjekk verdien av plan(-1, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(plan(1, 0.5)), "plan(1, 0.5) skal gi 4.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(plan(.25,0)), "plan(.25,0) skal gi 4.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(plan(0, 2)), "plan(0, 2) skal gi -2."
 
 ## RIGHT ##
 def plan(dx, dy):

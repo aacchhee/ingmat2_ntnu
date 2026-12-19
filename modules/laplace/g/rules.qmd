@@ -233,11 +233,13 @@ def maaling(t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(4)), "Skal målingen akkurat ved tid 4 tas med?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(maaling(1)), "Sjekk verdien av maaling(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(0)), "Sjekk verdien av maaling(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(maaling(1.5)), "Sjekk verdien av maaling(1.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(5)), "Sjekk verdien av maaling(5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(4)), "Skal målingen akkurat ved tid 4 tas med?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(maaling(3.5)), "Ta med målingene helt fram til, men ikke med, t = 4."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(0.5)), "Er målingen startet etter et halvt sekund?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(maaling(1)), "Sjekk verdien av maaling(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(0)), "Sjekk verdien av maaling(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(maaling(1.5)), "Sjekk verdien av maaling(1.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(maaling(5)), "Sjekk verdien av maaling(5)."
 
 ## RIGHT ##
 def maaling(t):
@@ -261,10 +263,10 @@ def derivert(s, F, start):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(derivert(2, 4, 1)), "Kontroller fortegnet til startverdien."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(derivert(1, 3, 0)), "Sjekk verdien av derivert(1, 3, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(derivert(3, 0, -2)), "Sjekk verdien av derivert(3, 0, -2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-3.5)) < 1e-8)(derivert(0.5, 1, 4)), "Sjekk verdien av derivert(0.5, 1, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(derivert(2, 4, 1)), "Kontroller fortegnet til startverdien."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(derivert(1, 3, 0)), "Sjekk verdien av derivert(1, 3, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(derivert(3, 0, -2)), "Sjekk verdien av derivert(3, 0, -2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3.5)) < 1e-8)(derivert(0.5, 1, 4)), "Sjekk verdien av derivert(0.5, 1, 4)."
 
 ## RIGHT ##
 def derivert(s, F, start):
@@ -288,10 +290,10 @@ def strom(kilde, start, R):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(strom(5, 3, 2)), "Finn først spenningen over motstanden."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-3.0)) < 1e-8)(strom(2, 5, 1)), "Sjekk verdien av strom(2, 5, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(strom(10, 0, 4)), "Sjekk verdien av strom(10, 0, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(strom(5, 5, 2)), "Sjekk verdien av strom(5, 5, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(strom(5, 3, 2)), "Finn først spenningen over motstanden."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3.0)) < 1e-8)(strom(2, 5, 1)), "Sjekk verdien av strom(2, 5, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(strom(10, 0, 4)), "Sjekk verdien av strom(10, 0, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(strom(5, 5, 2)), "Sjekk verdien av strom(5, 5, 2)."
 
 ## RIGHT ##
 def strom(kilde, start, R):
@@ -315,10 +317,10 @@ def samlet(s, F, q0):
     return F / s
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(samlet(2, 3, 4)), "Hva er transformen av den konstante startmengden?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(samlet(0.5, 2, 0)), "Sjekk verdien av samlet(0.5, 2, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3333333333333333)) < 1e-8)(samlet(3, 0, 1)), "Sjekk verdien av samlet(3, 0, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(samlet(4, 2, 1)), "Sjekk verdien av samlet(4, 2, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(samlet(2, 3, 4)), "Hva er transformen av den konstante startmengden?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(samlet(0.5, 2, 0)), "Sjekk verdien av samlet(0.5, 2, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.3333333333333333)) < 1e-8)(samlet(3, 0, 1)), "Sjekk verdien av samlet(3, 0, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(samlet(4, 2, 1)), "Sjekk verdien av samlet(4, 2, 1)."
 
 ## RIGHT ##
 def samlet(s, F, q0):
@@ -342,10 +344,10 @@ def sinus(a, s):
     return 1 / (s**2+1)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(sinus(2, 1)), "Kontroller både teller og nevner i tabellen."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(sinus(1, 3)), "Sjekk verdien av sinus(1, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.11764705882352941)) < 1e-8)(sinus(0.5, 2)), "Sjekk verdien av sinus(0.5, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.12)) < 1e-8)(sinus(3, 4)), "Sjekk verdien av sinus(3, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(sinus(2, 1)), "Kontroller både teller og nevner i tabellen."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(sinus(1, 3)), "Sjekk verdien av sinus(1, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.11764705882352941)) < 1e-8)(sinus(0.5, 2)), "Sjekk verdien av sinus(0.5, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.12)) < 1e-8)(sinus(3, 4)), "Sjekk verdien av sinus(3, 4)."
 
 ## RIGHT ##
 def sinus(a, s):

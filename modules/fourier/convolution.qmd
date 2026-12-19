@@ -98,18 +98,18 @@ import matplotlib.pyplot as plt
 
 d = 2
 w = np.linspace(-6, 6, 601)
-F = 1/(1+1j*w)
-G = np.exp(-1j*w*d)*F
+F_verdier = 1/(1+1j*w)
+G_verdier = np.exp(-1j*w*d)*F_verdier
 fig, (topp, bunn) = plt.subplots(2, 1, figsize=(6, 4), sharex=True)
-topp.plot(w, abs(F), label="Før")
-topp.plot(w, abs(G), "--", label="Etter")
+topp.plot(w, abs(F_verdier), label="Før")
+topp.plot(w, abs(G_verdier), "--", label="Etter")
 topp.set_ylabel("Amplitude")
 topp.legend()
-bunn.plot(w, F.real)
-bunn.plot(w, G.real, "--")
+bunn.plot(w, F_verdier.real)
+bunn.plot(w, G_verdier.real, "--")
 bunn.set(xlabel="Vinkelfrekvens", ylabel="Realdel")
 plt.show()
-print("Største forskjell i amplitude:", max(abs(abs(G)-abs(F))))
+print("Største forskjell i amplitude:", max(abs(abs(G_verdier)-abs(F_verdier))))
 ```
 
 Øverst ligger kurvene oppå hverandre. Forskjeller rundt $10^{-16}$ skyldes avrunding. Nederst ser vi at realdelen har endret seg. Prøv `d = 0` som kontroll.
@@ -160,9 +160,15 @@ $$
 
 Her er $t$ avlesningstidspunktet. Vi integrerer over tidspunktene $\lambda$ da signalet virket. Ved å bytte variabel til $s=t-\lambda$ får vi også $(f*g)(t)=(g*f)(t)$.
 
+Her er $g$ impulsresponsen og $h=f*g$ målerens utslag. I laplacekapitlet om overføringsfunksjoner i IMAG2012 kalles de samme størrelsene henholdsvis $h$ og $y$.
+
+Hvis både $f$ og $g$ er null før tid null, må $\lambda\ge0$ og $t-\lambda\ge0$ for å få et bidrag. For $t\ge0$ holder det da å integrere fra 0 til $t$.
+
 ### Finn området der begge bidrar
 
 Velg en puls med høyde 1 fra $-1$ til 1. La $g(t)=u(t)e^{-t}$, der $u$ er [enhetsspranget](spectrum.qmd#par). I integralet må både $-1\le\lambda\le1$ og $\lambda\le t$ være oppfylt. Når du tegner $g(t-\lambda)$ mot $\lambda$, er kurven speilet og flyttet.
+
+I koden inneholder NumPy-tabellen `s` verdiene av $\lambda$. Funksjonen `np.where` velger i hvert punkt. Der `s <= t` er sann, får vi $e^{\lambda-t}$, ellers får vi 0.
 
 ```{pyodide-python}
 #| label: fourier-overlapp
@@ -201,7 +207,7 @@ Begge uttrykkene ved $t=1$ gir $1-e^{-2}$. Mens pulsen er på, vokser avlesninge
 
 ### Sammenlign arealet med formelen
 
-Vi deler pulsen i korte intervaller og bruker verdien midt i hvert. Faktoren `bredde` gjør summen av høyder til en sum av arealer.
+Vi deler pulsen i korte intervaller og bruker verdien midt i hvert. Nå inneholder `s` midtpunktene. Faktoren `bredde` gjør summen av høyder til en sum av arealer. For hver tid `t` legger `anslag.append` ett nytt areal sist i listen.
 
 ```{pyodide-python}
 #| label: fourier-respons
@@ -292,7 +298,9 @@ $$
 $$
 Ved null er svaret positivt, slik arealet under en positiv kurve må være.
 
-Når du møter en ny funksjon, del den først i ledd og se etter [kjente par](spectrum.qmd#par). Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens. Har du startverdier ved $t=0$, er laplacetransformen ofte mer praktisk.
+Når du møter en ny funksjon, del den først i ledd og se etter [kjente par](spectrum.qmd#par). Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens.
+
+**Valgfri sammenligning.** Har du startverdier ved $t=0$, er laplacetransformen ofte mer praktisk fordi startverdiene inngår direkte i derivasjonsregelen.
 
 ## 4.7 Basic python {#basicpython quiz=basic-python}
 
@@ -311,10 +319,10 @@ def midt(start, slutt):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(midt(2, 4)), "Hvor på tidsaksen ligger midten av intervallet fra 2 til 4?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midt(-1, 1)), "Sjekk verdien av midt(-1, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.5)) < 1e-8)(midt(-4, 1)), "Sjekk verdien av midt(-4, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(midt(0, 3)), "Sjekk verdien av midt(0, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(midt(2, 4)), "Hvor på tidsaksen ligger midten av intervallet fra 2 til 4?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midt(-1, 1)), "Sjekk verdien av midt(-1, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1.5)) < 1e-8)(midt(-4, 1)), "Sjekk verdien av midt(-4, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(midt(0, 3)), "Sjekk verdien av midt(0, 3)."
 
 ## RIGHT ##
 def midt(start, slutt):
@@ -338,10 +346,12 @@ def fase(w, d):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(fase(3, 2)), "Sjekk fortegnet foran vinkelfrekvensen i eksponenten."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fase(0, 1)), "Sjekk verdien av fase(0, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(fase(-2, 1.5)), "Sjekk verdien av fase(-2, 1.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fase(1, 0)), "Sjekk verdien av fase(1, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(fase(3, 2)), "Sjekk fortegnet foran vinkelfrekvensen i eksponenten."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(fase(0.5, 1)), "En fase kan også være en brøkdel av en radian."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-8)) < 1e-8)(fase(4, 2)), "Behold hele faseendringen selv om den er større enn én omdreining i absoluttverdi."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fase(0, 1)), "Sjekk verdien av fase(0, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(fase(-2, 1.5)), "Sjekk verdien av fase(-2, 1.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fase(1, 0)), "Sjekk verdien av fase(1, 0)."
 
 ## RIGHT ##
 def fase(w, d):
@@ -365,10 +375,10 @@ def andre(w, F):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-12)) < 1e-8)(andre(2, 3)), "Hva blir fortegnet når du ganger med den imaginære enheten to ganger?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(andre(0, 8)), "Sjekk verdien av andre(0, 8)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(andre(-2, -1)), "Sjekk verdien av andre(-2, -1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(andre(0.5, 2)), "Sjekk verdien av andre(0.5, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-12)) < 1e-8)(andre(2, 3)), "Hva blir fortegnet når du ganger med den imaginære enheten to ganger?"
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(andre(0, 8)), "Sjekk verdien av andre(0, 8)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(andre(-2, -1)), "Sjekk verdien av andre(-2, -1)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(andre(0.5, 2)), "Sjekk verdien av andre(0.5, 2)."
 
 ## RIGHT ##
 def andre(w, F):
@@ -392,10 +402,10 @@ def modulering(venstre, hoyre):
     return venstre+hoyre
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(modulering(2, 2)), "Hvilken faktor står foran hver eksponentialfunksjon i cosinus?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(modulering(0, 6)), "Sjekk verdien av modulering(0, 6)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(modulering(-1, 0.5)), "Sjekk verdien av modulering(-1, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(modulering(3, -3)), "Sjekk verdien av modulering(3, -3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(modulering(2, 2)), "Hvilken faktor står foran hver eksponentialfunksjon i cosinus?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(modulering(0, 6)), "Sjekk verdien av modulering(0, 6)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(modulering(-1, 0.5)), "Sjekk verdien av modulering(-1, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(modulering(3, -3)), "Sjekk verdien av modulering(3, -3)."
 
 ## RIGHT ##
 def modulering(venstre, hoyre):
@@ -421,10 +431,10 @@ def hale(t):
     return 1-math.exp(-2)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3180923728035784)) < 1e-8)(hale(2)), "Hvor lang tid har gått siden pulsen sluttet?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8646647167633873)) < 1e-8)(hale(1)), "Sjekk verdien av hale(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5244456610887346)) < 1e-8)(hale(1.5)), "Sjekk verdien av hale(1.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.043049121368778476)) < 1e-8)(hale(4)), "Sjekk verdien av hale(4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.3180923728035784)) < 1e-8)(hale(2)), "Hvor lang tid har gått siden pulsen sluttet?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.8646647167633873)) < 1e-8)(hale(1)), "Sjekk verdien av hale(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5244456610887346)) < 1e-8)(hale(1.5)), "Sjekk verdien av hale(1.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.043049121368778476)) < 1e-8)(hale(4)), "Sjekk verdien av hale(4)."
 
 ## RIGHT ##
 import math
@@ -442,5 +452,5 @@ def hale(t):
 :::
 
 ::: {.lesson-related}
-**Se også** · [Transformpar](spectrum.qmd#par) · [Filtrering av lyd](fft.qmd#lyd)
+**Se også** · [Transformpar](spectrum.qmd#par) · [Filtrering av lyd](fft.qmd#lyd) · [Overføringsfunksjon og respons](response.qmd#system)
 :::

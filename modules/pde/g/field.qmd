@@ -6,15 +6,15 @@ title: "1 – Temperaturfelt"
 
 ## 1.1 Innføring
 
-Hvordan varierer temperaturen langs en stav? En temperatur kan avhenge av både sted og tid.
+Hvordan varierer temperaturen langs en stav? I fellesmodulen studerte vi funksjoner av to variabler. Her lar vi $u(x,t)$ være temperaturen i grader celsius $x$ meter fra venstre ende ved tiden $t$.
 
 ## 1.2 Eksempel
 
-Ved start er temperaturen 10 grader i venstre ende og øker med 2 grader per meter.
+Staven er 8 meter lang. Ved start er temperaturen 10 °C i venstre ende og øker med 2 grader per meter. Vi holder tiden fast på $t=0$ og får startprofilen $u(x,0)=10+2x$. Ved høyre ende er temperaturen altså $10+2\cdot 8=26$ °C.
 
 ## 1.3 Tenk gjennom
 
-Hva er temperaturen 3 meter fra venstre ende?
+Hva er starttemperaturen 3 meter fra venstre ende? Hvis vi lar en føler bli stående der og følger temperaturen over tid, hvilken variabel holder vi da fast?
 
 ## 1.4 Basic python {#basicpython quiz=basic-python}
 
@@ -31,9 +31,9 @@ def temperatur(x):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 14) < 1e-8)(temperatur(2)), "Sjekk verdien av temperatur(2)."
-assert (lambda v: type(v) in (int, float) and abs(v - 20) < 1e-8)(temperatur(5)), "Sjekk verdien av temperatur(5)."
-assert (lambda v: type(v) in (int, float) and abs(v - 18) < 1e-8)(temperatur(4)), "Sjekk verdien av temperatur(4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 14) < 1e-8)(temperatur(2)), "Sjekk verdien av temperatur(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 20) < 1e-8)(temperatur(5)), "Sjekk verdien av temperatur(5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 18) < 1e-8)(temperatur(4)), "Sjekk verdien av temperatur(4)."
 
 ## RIGHT ##
 def temperatur(x):

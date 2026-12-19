@@ -12,17 +12,17 @@ Du står på en skråning. Du kjenner retningen som går brattest nedover der du
 
 Tenk deg et snitt gjennom en dal med høyde $f(x)=(x-2)^2+5$. Du står ved $x=3$. Her er $f(3)=6$ og stigningstallet $f'(3)=2$. Går du én enhet mot venstre, treffer du bunnen. Går du to, er du like høyt som du startet.
 
-I **gradientmetoden** går vi mot venstre når den deriverte er positiv, og mot høyre når den er negativ. Vi velger et positivt tall $\alpha$ som styrer hvor langt vi går. Den nye posisjonen er
+I **gradientmetoden** går vi mot venstre når den deriverte er positiv, og mot høyre når den er negativ. Den positive **skrittfaktoren** $\alpha$ svarer til $h$ i [fellesmodulen](partials.qmd#tema-2-3-5). Vi bruker minustegn for å gå nedover. Den nye posisjonen er
 
 $$
 x_{\text{ny}}=x-\alpha f'(x).
 $$
 
-Prøv først $\alpha=1$. Da får vi $x_{\text{ny}}=3-1\cdot 2=1$. På figuren ser du at starten og slutten av steget ligger like høyt på hver sin side av bunnen.
+Steget har lengde $\alpha|f'(x)|$. Prøv først $\alpha=1$. Da får vi $x_{\text{ny}}=3-1\cdot 2=1$. Vi flytter oss altså to enheter selv om skrittfaktoren er 1. På figuren ser du at starten og slutten av steget ligger like høyt på hver sin side av bunnen.
 
 ![](descent-snitt.webp){width=395 fig-alt="På parabelen ligger startpunktet (3, 6) og det nye punktet (1, 6) like høyt. Bunnen ligger i (2, 5)."}
 
-Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$? Prøv å endre bare `alfa`.
+Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$? Skriv `alfa = 0.5` og deretter `alfa = 1.25` i Python.
 
 ```{pyodide-python}
 #| label: opti-g-descent-tall
@@ -33,11 +33,10 @@ print("Nytt punkt:", ny)
 print("Høyde:", (ny-2)**2 + 5)
 ```
 
-For å tegne ditt eget steg kan du åpne tegnekoden og sette `alfa` til samme verdi.
+Sett `alfa` til samme verdi i vinduet under. `ax.plot` tegner parabelen, og de to linjene med `ax.scatter` markerer startpunktet og det nye punktet.
 
 ```{pyodide-python}
 #| label: opti-g-descent-snitt
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -72,10 +71,10 @@ $$
 Vi ser av kvadratene at bunnen er i $(2,-1)$, med høyde $5$. La oss bruke det til å kontrollere metoden. Fra fellesmodulen kjenner vi **gradienten**, paret av partiellderiverte,
 
 $$
-\nabla f(x,y)=(2x-4,\,2y+2).
+\nabla f(x,y)=\begin{pmatrix}2x-4\\2y+2\end{pmatrix}.
 $$
 
-Gradienten peker brattest oppover når den er ulik null. Den motsatte retningen peker brattest nedover. Vi trekker derfor $\alpha$ ganger gradienten fra punktet der vi står. I $(3,2)$ er gradienten $(2,6)$. Med $\alpha=1/4$ får vi
+Gradienten peker brattest oppover når den er ulik null. Den motsatte retningen peker brattest nedover. Vi trekker derfor $\alpha$ ganger gradienten fra punktet der vi står. Steget har lengde $\alpha\|\nabla f\|$. I $(3,2)$ er gradienten $(2,6)^T$. Med $\alpha=1/4$ får vi
 
 $$
 \begin{aligned}
@@ -84,7 +83,7 @@ y_{\text{ny}}&=2-\tfrac14\cdot6=0{,}5.
 \end{aligned}
 $$
 
-Regn ut neste punkt for hånd. Kjør så fire steg og sammenlign med svaret ditt. Prøv også `alfa = 1`.
+Regn ut neste punkt for hånd. I løkken gir `range(4)` tallene 0, 1, 2 og 3. Derfor skriver vi `k+1` for å nummerere stegene fra 1 til 4. Kjør alle fire stegene og sammenlign med svaret ditt. Prøv også `alfa = 1`.
 
 ```{pyodide-python}
 #| label: opti-g-descent-fire-steg
@@ -100,7 +99,7 @@ for k in range(4):
 
 Vi regner ut **begge** de deriverte i det gamle punktet før vi flytter på noen av koordinatene. Å gjenta en slik oppdatering kalles å **iterere**.
 
-Med $\alpha=1/4$ kommer vi til $(2{,}25,-0{,}25)$ etter to steg. Avstanden til bunnen halveres for hvert steg. Med $\alpha=1$ veksler vi mellom $(3,2)$ og $(1,-4)$. Høyden er 15 i begge punktene.
+Med $\alpha=1/4$ får vi $x=2{,}25$ og $y=-0{,}25$ etter to steg. Avstanden til bunnen halveres for hvert steg. Med $\alpha=1$ veksler vi mellom $(3,2)$ og $(1,-4)$. Høyden er 15 i begge punktene.
 
 ## 2.2 Når kan vi stoppe? {#opti-g-descent-stopp}
 
@@ -108,7 +107,7 @@ Med $\alpha=1/4$ kommer vi til $(2{,}25,-0{,}25)$ etter to steg. Avstanden til b
 
 Hvis avstanden halveres ved hvert steg, kan vi komme svært nær bunnen før vi treffer den nøyaktig. Vanligvis kjenner vi heller ikke bunnpunktet på forhånd. Hva kan vi måle i punktet der vi står?
 
-På skålen $f(x,y)=(x-2)^2+(y+1)^2+5$ blir bakken slakere mot bunnen. Vi måler lengden til gradienten med Pytagoras. Skriver vi gradienten som $(g_x,g_y)$, er lengden
+På skålen $f(x,y)=(x-2)^2+(y+1)^2+5$ blir bakken slakere mot bunnen. Vi måler lengden til gradienten med Pytagoras. Skriver vi gradienten som $(g_x,g_y)^T$, er lengden
 
 $$
 \|\nabla f\|=\sqrt{g_x^2+g_y^2}.
@@ -131,8 +130,8 @@ maks_steg = 30
 
 for k in range(maks_steg + 1):
     gx, gy = 2*x - 4, 2*y + 2
-    lengde = sqrt(gx**2 + gy**2)
-    if lengde < tol:
+    gradientlengde = sqrt(gx**2 + gy**2)
+    if gradientlengde < tol:
         print("Liten gradient etter", k, "steg")
         break
     if k == maks_steg:
@@ -141,7 +140,7 @@ for k in range(maks_steg + 1):
     x = x - alfa*gx
     y = y - alfa*gy
 
-print("Punkt", x, y, "  Gradientlengde", lengde)
+print("Punkt", x, y, "  Gradientlengde", gradientlengde)
 ```
 
 ### Hvor kommer de ti stegene fra?
@@ -167,7 +166,7 @@ $$
 f(x,y)=(x-2)^2+4(y+1)^2+5.
 $$
 
-Nå er gradienten $(2x-4,8(y+1))$. Fra $(3,2)$ er den $(2,24)$. Med $\alpha=1/2$ kommer vi til $(2,-10)$. Vi treffer riktig $x$ med én gang, men drar altfor langt i $y$-retningen. Høyden stiger fra 42 til 329.
+Nå er gradienten $(2x-4,8(y+1))^T$. I $(3,2)$ er den $(2,24)^T$. Med $\alpha=1/2$ kommer vi til $(2,-10)$. Vi treffer riktig $x$ med én gang, men drar altfor langt i $y$-retningen. Høyden stiger fra 42 til 329.
 
 ### Prøv fra samme start
 
@@ -184,14 +183,14 @@ alfa = 0.5
 for forsok in range(8):
     ny_x = x - alfa*gx
     ny_y = y - alfa*gy
-    print("Steglengde", alfa, "  Høyde", f(ny_x, ny_y))
+    print("Skrittfaktor", alfa, "  Høyde", f(ny_x, ny_y))
     if f(ny_x, ny_y) < f(x, y):
         print("Godtar punktet", ny_x, ny_y)
         break
     alfa = alfa / 2
 ```
 
-Med $\alpha=1/4$ blir punktet $(2{,}5,-4)$ og høyden $41{,}25$. Det er lavere enn 42, så vi godtar steget. Prøv å starte med `alfa = 0.125`. Da blir høyden bare $5{,}5625$. Testen finner et steg som gir nedgang. Den kan godta et steg selv om et kortere steg hadde gitt større nedgang.
+Med $\alpha=1/4$ får vi $x=2{,}5$, $y=-4$ og høyden $41{,}25$. Det er lavere enn 42, så vi godtar steget. Prøv å starte med `alfa = 0.125`. Da blir høyden bare $5{,}5625$. Testen finner et steg som gir nedgang. Den kan godta et steg selv om et kortere steg hadde gitt større nedgang.
 
 I en hel iterasjon sjekker vi først om gradienten er liten. Hvis ingen forsøk gir nedgang, bør vi stoppe og melde fra. Vi har da ingen grunn til å flytte til det siste prøvepunktet.
 
@@ -259,7 +258,13 @@ Begge forsøk gir $(2,-1)$ med verdi 5. I den smale dalen blir den andre ligning
 
 ### Når koordinatene påvirker hverandre
 
-Hvis funksjonen har et ledd som $xy$, vil helningen i én retning også avhenge av den andre koordinaten. Da må vi løse de to Newton-ligningene sammen.
+Hvis funksjonen har et ledd som $xy$, vil helningen i én retning også avhenge av den andre koordinaten. Vi bruker [lineær tilnærming](taylor.qmd#tema-4-3-1) på hver komponent av gradienten. Anta at $f$ har kontinuerlige andrederiverte. For den første komponenten får vi
+
+$$
+f_x(x+p_x,y+p_y)\approx f_x+f_{xx}p_x+f_{xy}p_y.
+$$
+
+Her er $f_{xy}$ den deriverte av $f_x$ med hensyn på $y$. Vi gjør det samme med $f_y$, setter begge tilnærmingene lik null og flytter konstantleddene over på høyre side. Da må vi løse de to Newton-ligningene sammen.
 
 $$
 \begin{aligned}
@@ -268,7 +273,7 @@ f_{yx}p_x+f_{yy}p_y&=-f_y.
 \end{aligned}
 $$
 
-Alle deriverte regnes ut i punktet der vi står. Tallene på venstre side er de fire andrederiverte i hessematrisen fra fellesmodulen. I de to skålene var $f_{xy}=f_{yx}=0$. Derfor kunne vi løse én ligning om gangen.
+Alle deriverte regnes ut i punktet der vi står. Tallene på venstre side er de fire andrederiverte i hessematrisen fra fellesmodulen. Vi får ett entydig steg når determinanten til matrisen er ulik null. I de to skålene var $f_{xy}=f_{yx}=0$. Derfor kunne vi løse én ligning om gangen.
 
 ### Et regnestykke med et blandet ledd
 
@@ -325,7 +330,7 @@ Vi starter i $(5,0)$. Blir veien ned kortest hvis vi hele tiden velger den retni
 
 ### Hvorfor går vi i sikksakk?
 
-Bruk $b=4$ og $\alpha=0{,}225$. Fra startpunktet $(5,0)$ er gradienten $(6,8)$. Vi får
+Bruk $b=4$ og $\alpha=0{,}225$. Fra startpunktet $(5,0)$ er gradienten $(6,8)^T$. Vi får
 
 $$
 \begin{aligned}
@@ -338,11 +343,12 @@ Vi er forbi $y=-1$. Nå har den andre komponenten skiftet fortegn, $8(-1{,}8+1)=
 
 ![](descent.webp){width=590 fig-alt="Gradientmetoden går i sikksakk fra (5, 0) mot bunnen i (2, −1). Newtons metode treffer bunnen i ett steg."}
 
-Følg den blå streken fra start. Hvor mange ganger krysser den linjen $y=-1$? Velg **Vis Python-koden** for å prøve med andre tall. Du trenger bare de fire linjene rett under importene.
+Følg den blå streken fra start. Hvor mange ganger krysser den linjen $y=-1$? Kjør først illustrasjonen som den står. Prøv deretter bare `b = 1`. Tror du vi fortsatt vil krysse linjen?
+
+**Slik leser du tegnekoden.** Løkken tar de samme stegene som i fane 2.1. `xs.append(x)` og `ys.append(y)` legger de nye koordinatene bakerst i hver sin liste. Følg dem ned til `kart.plot`, som tegner punktene med linjestykker mellom. Koden for å vise den samme banen i tre dimensjoner er ferdig og kan stå uendret.
 
 ```{pyodide-python}
 #| label: opti-g-descent-bowl
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -350,7 +356,7 @@ import matplotlib.pyplot as plt
 b = 4
 alfa = 0.225
 x, y = 5, 0
-steg = 8
+antall_steg = 8
 
 def f(x, y):
     return (x-2)**2 + b*(y+1)**2 + 5
@@ -361,19 +367,21 @@ ny = y - 2*b*(y+1)/(2*b)
 
 # Ta vare på punktene i gradientmetoden.
 xs, ys = [x], [y]
-for i in range(steg):
+for i in range(antall_steg):
     gx, gy = 2*(x-2), 2*b*(y+1)
     x = x - alfa*gx
     y = y - alfa*gy
     xs.append(x)
     ys.append(y)
 
-# Tegn skålen og et kart med samme målestokk på begge aksene.
+# Velg et rutenett som rommer hele banen.
 vidde = max(3.4, max(abs(np.array(xs)-2)) + 0.4)
 dybde = max(1.7, max(abs(np.array(ys)+1)) + 0.4)
 X, Y = np.meshgrid(np.linspace(2-vidde, 2+vidde, 90),
                    np.linspace(-1-dybde, -1+dybde, 90))
 Z = f(X, Y)
+
+# Øverst tegner vi skålen i tre dimensjoner.
 fig = plt.figure(figsize=(6, 8))
 flate = fig.add_subplot(2, 1, 1, projection="3d", computed_zorder=False)
 kart = fig.add_subplot(2, 1, 2)
@@ -382,6 +390,8 @@ flate.view_init(elev=39, azim=-132)
 flate.set_box_aspect((vidde, dybde, dybde), zoom=1.1)
 flate.scatter(2, -1, 5, marker="*", color="black", s=120, zorder=5)
 flate.set(xlabel="x", ylabel="y", zlabel="Høyde")
+
+# Nederst ser vi de samme høydene som nivåkurver.
 kart.axhline(-1, color="0.4", ls="--", lw=1)
 kart.contour(X, Y, Z, levels=[5.2, 6, 7, 9, 13, 18, 23],
              colors="0.65", linewidths=0.9)
@@ -398,6 +408,7 @@ for xx, yy, farge, navn in [([xs[0], nx], [ys[0], ny], "#bf5000", "Newton"),
                   color=farge, depthshade=False, zorder=4)
     kart.plot(xx, yy, "o-", color=farge, label=navn, lw=2, ms=5)
 
+# Marker bunnen og starten i kartet.
 kart.plot(2, -1, "*", color="black", ms=13, label="Bunn")
 kart.annotate("Start", (xs[0], ys[0]), xytext=(-14, 10), textcoords="offset points")
 kart.set(xlabel="x", ylabel="y", aspect="equal")
@@ -408,7 +419,7 @@ plt.show()
 
 ### Hva gjør skålen smal?
 
-Med $b=4$ er det brattere på tvers av dalen enn på langs. Se på første steg fra $(5,0)$. Gradienten er $(6,8)$, så med $\alpha=0{,}225$ havner vi i $(3{,}65,-1{,}8)$. Vi har krysset den stiplede linjen $y=-1$ allerede i første steg.
+Med $b=4$ er det brattere på tvers av dalen enn på langs. Se på første steg fra $(5,0)$. Gradienten er $(6,8)^T$, så med $\alpha=0{,}225$ får vi $x=3{,}65$ og $y=-1{,}8$. Vi har krysset den stiplede linjen $y=-1$ allerede i første steg.
 
 Se på avviket $y+1$. Det starter på $1$, blir $-0{,}8$ og så $0{,}64$. Hvert steg ganger avviket med $1-8\alpha=-0{,}8$. Vi krysser altså linjen i alle åtte steg og kommer likevel nærmere bunnen hver gang.
 
@@ -430,20 +441,20 @@ I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi s
 
 #### 1. Ett steg i én variabel
 
-Du står ved `x` og kjenner den deriverte `g`. Fullfør `steg(x, g, alfa)` slik at den returnerer den nye posisjonen etter ett steg med gradientmetoden.
+Du står ved `x` og kjenner den deriverte `g`. Fullfør `steg(x, g, alfa)` slik at den returnerer den nye posisjonen etter ett steg med gradientmetoden og skrittfaktoren `alfa`.
 
 ```{py-exercise}
 #| label: opti-g-descent-ett-steg
 #| caption: Ett steg i én variabel
-#| task: Fullfør steg(x, g, alfa). Den deriverte i x er g. Returner den nye posisjonen etter ett steg med gradientmetoden med steglengde alfa.
+#| task: Fullfør steg(x, g, alfa). Den deriverte i x er g. Returner den nye posisjonen etter ett steg med gradientmetoden og skrittfaktoren alfa.
 #| show-test-hints: true
 def steg(x, g, alfa):
     pass
 
 ## TESTS ##
-assert steg(5, 2, 0.5) == 4, "En positiv derivert betyr at vi skal mot venstre."
-assert steg(1, -6, 0.25) == 2.5, "Når den deriverte er negativ, øker x."
-assert steg(-3, 0, 1) == -3, "Uten helning beholder vi utgangspunktet."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(steg(5, 2, 0.5)), "En positiv derivert betyr at vi skal mot venstre."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(steg(1, -6, 0.25)), "Når den deriverte er negativ, øker x."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(steg(-3, 0, 1)), "Uten helning beholder vi utgangspunktet."
 
 ## RIGHT ##
 def steg(x, g, alfa):
@@ -467,10 +478,10 @@ def stopp(gx, gy, tol):
     pass
 
 ## TESTS ##
-assert stopp(3, 4, 6) is True, "Gradienten (3, 4) har lengde 5."
-assert stopp(3, 4, 5) is False, "Ved likhet har vi ennå ikke kommet under grensen."
-assert stopp(-4, -4, 5) is False, "To små komponenter kan til sammen gi en for stor lengde."
-assert stopp(0, 0, 0.01) is True, "Nullgradienten har lengde null."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(stopp(3, 4, 6)), "Gradienten (3, 4) har lengde 5."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(3, 4, 5)), "Ved likhet har vi ennå ikke kommet under grensen."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(-4, -4, 5)), "To små komponenter kan til sammen gi en for stor lengde."
+assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(stopp(0, 0, 0.01)), "Nullgradienten har lengde null."
 
 ## RIGHT ##
 def stopp(gx, gy, tol):
@@ -481,22 +492,22 @@ def stopp(gx, gy, tol):
     return gx < tol and gy < tol
 ```
 
-#### 3. Hvilken steglengde prøver vi nå?
+#### 3. Hvilken skrittfaktor prøver vi nå?
 
-Fullfør `lengde(alfa, gammel, ny)`. Behold `alfa` hvis den nye funksjonsverdien er lavere enn den gamle. Ellers skal du returnere halve steglengden.
+Fullfør `lengde(alfa, gammel, ny)`. Behold skrittfaktoren `alfa` hvis den nye funksjonsverdien er lavere enn den gamle. Ellers skal du returnere halvparten av `alfa`.
 
 ```{py-exercise}
 #| label: opti-g-descent-ny-lengde
-#| caption: Hvilken steglengde prøver vi nå?
-#| task: Fullfør lengde(alfa, gammel, ny). Returner alfa hvis ny er mindre enn gammel. Ellers skal du returnere halve alfa.
+#| caption: Hvilken skrittfaktor prøver vi nå?
+#| task: Fullfør lengde(alfa, gammel, ny). Returner skrittfaktoren alfa hvis ny er mindre enn gammel. Ellers skal du returnere halve alfa.
 #| show-test-hints: true
 def lengde(alfa, gammel, ny):
     pass
 
 ## TESTS ##
-assert lengde(0.5, 10, 12) == 0.25, "Når verdien stiger, må neste forsøk være kortere."
-assert lengde(0.25, 8, 7) == 0.25, "Når verdien synker, kan vi bruke hele steget."
-assert lengde(1, 4, 4) == 0.5, "Uendret verdi teller ikke som nedgang."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(lengde(0.5, 10, 12)), "Når verdien stiger, må neste forsøk være kortere."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(lengde(0.25, 8, 7)), "Når verdien synker, kan vi bruke hele steget."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(lengde(1, 4, 4)), "Uendret verdi teller ikke som nedgang."
 
 ## RIGHT ##
 def lengde(alfa, gammel, ny):
@@ -511,7 +522,7 @@ def lengde(alfa, gammel, ny):
 
 #### 4. Newton i én variabel
 
-Startkoden tar et gradientsteg med steglengde 1. Endre `newton(x, forste, andre)` til å ta ett Newton-steg. `forste` og `andre` er første- og andrederivert i `x`. Du kan anta at `andre` er ulik null.
+Startkoden tar et gradientsteg med skrittfaktor 1. Endre `newton(x, forste, andre)` til å ta ett Newton-steg. `forste` og `andre` er første- og andrederivert i `x`. Du kan anta at `andre` er ulik null.
 
 ```{py-exercise}
 #| label: opti-g-descent-newton-steg
@@ -522,9 +533,11 @@ def newton(x, forste, andre):
     return x - forste
 
 ## TESTS ##
-assert newton(4, 6, 3) == 2, "Krumningen bestemmer hvor stor flyttingen blir."
-assert newton(-2, -8, 2) == 2, "Trekk fra forholdet mellom de to deriverte."
-assert newton(3, 0, 4) == 3, "Når den førstederiverte er null, blir flyttingen null."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(newton(4, 6, 3)), "Krumningen bestemmer hvor stor flyttingen blir."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-4)) < 1e-8)(newton(-2, -6, -3)), "Behold fortegnet også når den andrederiverte er negativ."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(newton(-2, -8, 2)), "Trekk fra forholdet mellom de to deriverte."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(newton(3, 0, 4)), "Når den førstederiverte er null, blir flyttingen null."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4/7)) < 1e-8)(newton(1, 6, 14)), "Flyttingen kan være en brøkdel av en enhet."
 
 ## RIGHT ##
 def newton(x, forste, andre):
@@ -548,9 +561,9 @@ def gradient(x, y):
     return (2*(x-2), 2*(y+1))
 
 ## TESTS ##
-assert tuple(gradient(2, 0)) == (0, 6), "Husk faktoren 3 foran det andre kvadratet."
-assert tuple(gradient(3, -1)) == (2, 0), "Bare leddet med y har fått en ny vekt."
-assert tuple(gradient(-1, -3)) == (-6, -12), "Gang hele parentesen y + 1 med den nye faktoren."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (0, 6))(gradient(2, 0)), "Husk faktoren 3 foran det andre kvadratet."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (2, 0))(gradient(3, -1)), "Bare leddet med y har fått en ny vekt."
+assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and tuple(p) == (-6, -12))(gradient(-1, -3)), "Gang hele parentesen y + 1 med den nye faktoren."
 
 ## RIGHT ##
 def gradient(x, y):

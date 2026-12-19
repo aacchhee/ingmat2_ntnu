@@ -19,10 +19,10 @@ def start(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.25, 0.5)), "Punkter med samme y skal ha samme starttemperatur."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.75, 0.5)), "Sjekk verdien av start(0.75, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(start(0.75, 0.25)), "Sjekk verdien av start(0.75, 0.25)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(start(0.2, 0.75)), "Sjekk verdien av start(0.2, 0.75)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.25, 0.5)), "Punkter med samme y skal ha samme starttemperatur."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(start(0.75, 0.5)), "Sjekk verdien av start(0.75, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(start(0.75, 0.25)), "Sjekk verdien av start(0.75, 0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(start(0.2, 0.75)), "Sjekk verdien av start(0.2, 0.75)."
 
 ## RIGHT ##
 def start(x, y):
@@ -46,10 +46,11 @@ def ny(u, lu, f, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(ny(1, 4, 2, 0.5)), "Tidssteget skal gange hele endringsraten."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.625)) < 1e-8)(ny(0.5, -1, -2, 0.125)), "ny(0.5, -1, -2, 0.125) skal gi 0.625."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2.7)) < 1e-8)(ny(3, -2, 1, 0.1)), "Sjekk verdien av ny(3, -2, 1, 0.1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(ny(4, 2, 2, 0.25)), "Sjekk verdien av ny(4, 2, 2, 0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(ny(1, 4, 2, 0.5)), "Tidssteget skal gange hele endringsraten."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.625)) < 1e-8)(ny(0.5, -1, -2, 0.125)), "ny(0.5, -1, -2, 0.125) skal gi 0.625."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2.7)) < 1e-8)(ny(3, -2, 1, 0.1)), "Sjekk verdien av ny(3, -2, 1, 0.1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(ny(4, 2, 2, 0.25)), "Sjekk verdien av ny(4, 2, 2, 0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(ny(0, -2, 0, 0.5)), "Start på null og følg endringen med riktig fortegn."
 
 ## RIGHT ##
 def ny(u, lu, f, dt):
@@ -73,10 +74,10 @@ def bilde(k, hopp):
     pass
 
 ## TESTS ##
-assert (lambda resultat: type(resultat) is int and abs(resultat - (0)) < 1e-8)(bilde(0, 100)), "Tell hvor mange hopp som er gjort siden bilde 0."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (200)) < 1e-8)(bilde(2, 100)), "Sjekk verdien av bilde(2, 100)."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (12)) < 1e-8)(bilde(3, 4)), "Sjekk verdien av bilde(3, 4)."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (5)) < 1e-8)(bilde(5, 1)), "Sjekk verdien av bilde(5, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 0)(bilde(0, 100)), "Tell hvor mange hopp som er gjort siden bilde 0."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 200)(bilde(2, 100)), "Sjekk verdien av bilde(2, 100)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 12)(bilde(3, 4)), "Sjekk verdien av bilde(3, 4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 5)(bilde(5, 1)), "Sjekk verdien av bilde(5, 1)."
 
 ## RIGHT ##
 def bilde(k, hopp):
@@ -91,22 +92,23 @@ def bilde(k, hopp):
 
 #### 4. Velg tidspunkt
 
-Listen `u` har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon `p` ved start. Endre den til å bruke det valgte tidssteget `steg`. Indeksene starter på null. For eksempel skal `temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)` gi 5.
+Listen `u` har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon `p` ved start. Endre den til å returnere ett tall, temperaturen ved det valgte tidssteget `steg` i posisjon `p`. Indeksene starter på null. For eksempel skal `temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)` gi 5.
 
 ```{py-exercise}
 #| label: pde-8-temperatur
 #| caption: Velg tidspunkt
-#| task: Listen u har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon p ved start. Endre den til å bruke det valgte tidssteget steg. Indeksene starter på null. For eksempel skal temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) gi 5.
+#| task: Listen u har én rad med temperaturer for hvert lagret tidspunkt, med starttidspunktet først. Koden henter temperaturen i posisjon p ved start. Endre den til å returnere ett tall, temperaturen ved det valgte tidssteget steg i posisjon p. Indeksene starter på null. For eksempel skal temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) gi 5.
 #| show-test-hints: true
 def temperatur(u, steg, p):
     return u[0][p]
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(temperatur([[1, 2], [3, 4]], 1, 0)), "Den første indeksen velger tidspunktet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(temperatur([[3, 7], [9, 2]], 0, 1)), "Sjekk verdien av temperatur([[3, 7], [9, 2]], 0, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(temperatur([[1], [2], [4]], 2, 0)), "Sjekk verdien av temperatur([[1], [2], [4]], 2, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(temperatur([[.5]],0,0)), "temperatur([[.5]],0,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)), "temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) skal gi 5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(temperatur([[1, 2], [3, 4]], 1, 0)), "Den første indeksen velger tidspunktet."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(temperatur([[3, 7], [9, 2]], 0, 1)), "Sjekk verdien av temperatur([[3, 7], [9, 2]], 0, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(temperatur([[1], [2], [4]], 2, 0)), "Sjekk verdien av temperatur([[1], [2], [4]], 2, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(temperatur([[.5]],0,0)), "temperatur([[.5]],0,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(temperatur([[1, 2, 3], [4, 5, 6]], 1, 1)), "temperatur([[1, 2, 3], [4, 5, 6]], 1, 1) skal gi 5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1.5)) < 1e-8)(temperatur([[2, 3], [0, -1.5]], 1, 1)), "Temperaturen du henter fra listen, kan også være negativ."
 
 ## RIGHT ##
 def temperatur(u, steg, p):
@@ -130,10 +132,10 @@ def rammer(n, hopp):
     return list(range(n))
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(type(x) is int and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3, 6))))(rammer(7, 3)), "Sjekk både steglengden og den øvre grensen i range."
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 2 and all(type(x) is int and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3))))(rammer(6, 3)), "Sjekk verdien av rammer(6, 3)."
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 1 and all(type(x) is int and abs(x-y) < 1e-8 for x, y in zip(resultat, (0,))))(rammer(1, 5)), "Sjekk verdien av rammer(1, 5)."
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 4 and all(type(x) is int and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 2, 3))))(rammer(4, 1)), "Sjekk verdien av rammer(4, 1)."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Integral) and not isinstance(x, bool) and x == y for x, y in zip(resultat, (0, 3, 6))))(rammer(7, 3)), "Sjekk både steglengden og den øvre grensen i range."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Integral) and not isinstance(x, bool) and x == y for x, y in zip(resultat, (0, 3))))(rammer(6, 3)), "Sjekk verdien av rammer(6, 3)."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 1 and all(isinstance(x, __import__("numbers").Integral) and not isinstance(x, bool) and x == y for x, y in zip(resultat, (0,))))(rammer(1, 5)), "Sjekk verdien av rammer(1, 5)."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 4 and all(isinstance(x, __import__("numbers").Integral) and not isinstance(x, bool) and x == y for x, y in zip(resultat, (0, 1, 2, 3))))(rammer(4, 1)), "Sjekk verdien av rammer(4, 1)."
 
 ## RIGHT ##
 def rammer(n, hopp):
@@ -149,6 +151,8 @@ def rammer(n, hopp):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 En plate dekker enhetskvadratet. Temperaturen er $u(x,y,0)=xy$, og vi holder temperaturen fast langs hele kanten. Siden $u_{xx}+u_{yy}=0$, skal temperaturen ikke endre seg når vi løser $u_t=u_{xx}+u_{yy}$.
+
+Her går $x$ langs kolonnene igjen, som i [2.2](grid.qmd#pde-2-2). Raden med indeks 0 svarer til $y=0$ og den siste til $y=1$. Bruk $u=xy$ til å forutsi verdiene i `u[5, 5]` og `u[-1, 5]` etter ett steg før du kjører koden.
 
 Sammenlign tallene etter ett og etter 50 tidssteg. Hvor oppstår den første feilen? Rett koden slik at både temperaturen i midten og temperaturen midt på øvre kant holder seg på startverdiene. Største endring skal være under $10^{-10}$.
 

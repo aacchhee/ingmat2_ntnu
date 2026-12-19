@@ -10,11 +10,11 @@ Hvor langt er det mellom målepunktene? Vi deler en strekning i like lange inter
 
 ## 2.2 Eksempel
 
-En strekning på 8 meter delt i 4 intervaller gir 2 meter per intervall.
+Del den 8 meter lange staven i 4 intervaller. Hvert intervall har lengde $h=8/4=2$ meter. Start ved $x=0$ og gå fire slike steg. Skriv ned posisjonen etter hvert steg.
 
 ## 2.3 Tenk gjennom
 
-Hvor mange punkter må vi merke av hvis vi tar med begge endene?
+Hvor mange punkter må vi merke av hvis vi tar med begge endene? Regn ut starttemperaturen $10+2x$ i hvert punkt. Hvor mye stiger den på ett steg?
 
 ## 2.4 Basic python {#basicpython quiz=basic-python}
 
@@ -31,9 +31,9 @@ def steg(l):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 0.5) < 1e-8)(steg(2)), "Sjekk verdien av steg(2)."
-assert (lambda v: type(v) in (int, float) and abs(v - 1.25) < 1e-8)(steg(5)), "Sjekk verdien av steg(5)."
-assert (lambda v: type(v) in (int, float) and abs(v - 1.0) < 1e-8)(steg(4)), "Sjekk verdien av steg(4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(steg(2)), "Sjekk verdien av steg(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1.25) < 1e-8)(steg(5)), "Sjekk verdien av steg(5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1.0) < 1e-8)(steg(4)), "Sjekk verdien av steg(4)."
 
 ## RIGHT ##
 def steg(l):

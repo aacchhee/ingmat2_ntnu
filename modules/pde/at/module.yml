@@ -42,7 +42,7 @@ overview:
       matrisen for Poissonligningen med løkker og med Kroneckerproduktet og tegner feilen i hvert
       punkt.
   heat2d:
-    question: Hvordan fordeler varmen seg i en plate når vi varmer opp én kant og holder de tre andre
-      kalde?
+    question: Hvordan endrer temperaturen seg inne i platen når vi holder tre kanter på null grader
+      og lar temperaturen langs øvre kant følge en fast sinuskurve?
     summary: Vi kombinerer rutenettet fra kapittel 7 med tidsstegene fra kapittel 6. Et 3D-plott
       viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.

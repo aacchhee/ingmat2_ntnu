@@ -35,11 +35,11 @@ Regelen binder punktene sammen. Uten en kilde kan et indre punkt ikke være varm
 
 ```{pyodide-python}
 #| label: plate-g-midt
-venstre = 20
+venstre_kant = 20
 hoyre = 20
 over = 80
 under = 20
-midt = (venstre + hoyre + over + under)/4
+midt = (venstre_kant + hoyre + over + under)/4
 print("Temperatur i midten:", midt)
 ```
 
@@ -101,6 +101,8 @@ Når $q=0$, får vi tilbake Laplaces ligning. Med $h=1$ cm og $q=15$ ved $a$ øk
 
 ### Flytt varmekilden
 
+`imshow` gir hver temperatur en farge. Her tar vi med hele kanten. Rad 0 vises øverst, og kolonne 0 er lengst til venstre. Med `vmin=20` og `vmax=80` holder vi fargeskalaen fast fra 20 til 80 °C. Slik kan vi sammenligne kartene direkte når vi flytter varmekilden.
+
 ```{pyodide-python}
 #| label: plate-g-kilde
 import numpy as np
@@ -124,7 +126,7 @@ plt.show()
 
 Vi får $a=44$ og $b=41$. Den andre verdien har steget én grad selv om kilden ligger ved $a$. Sjekk at $4\cdot44-41=135$ og $4\cdot41-44=120$. Bytt om `q_a` og `q_b`. Hvilke to tall bør da bytte plass?
 
-Øk varmetilførselen ved $a$ til $q_a=180$ og sett $q_b=0$. Kan en temperatur nå komme over 80 grader? Sjekk tallene i utskriften. Fargeskalaen i figuren stopper ved 80. Hva må du endre for å se forskjell på 80 og 90 grader?
+Øk varmetilførselen ved $a$ til $q_a=180$ og sett $q_b=0$. Kan en temperatur nå komme over 80 grader? Sjekk tallene i utskriften. Fargeskalaen i figuren stopper ved 80. Hva må du endre for å se forskjell på 80 og 88 grader?
 
 ## 3.4 Temperaturkart {#temperaturkart}
 
@@ -142,6 +144,8 @@ En kvadratisk plate har side 3 cm. Vi bruker $h=1$ cm. Øvre kant holder 80 °C,
 Ved $u_0$ er to naboer kjente, og to er ukjente. Uten varmekilder får vi $4u_0=80+20+u_1+u_2$. Første rad i matrisen blir `[4, -1, -1, 0]`. Hvorfor står det null foran $u_3$?
 
 I hvert punkt gjør vi det samme. Skriv 4 på punktets egen plass i raden, $-1$ for hver ukjent nabo og 0 ellers. Summer de kjente naboverdiene på høyre side. Hvis vi har en varmekilde, legger vi til $q_i h^2$ der også.
+
+Denne gangen viser `imshow` bare de fire indre punktene. Rad 0 i kartet viser derfor $u_0$ og $u_1$, like under den varme kanten. Vi beholder samme fargeskala som før.
 
 ```{pyodide-python}
 #| label: plate-g-kart
@@ -166,7 +170,7 @@ ax.set(xticks=[0, 1], yticks=[0, 1], xlabel="Kolonne", ylabel="Rad")
 plt.show()
 ```
 
-`reshape(2, 2)` legger de fire tallene tilbake i to rader. Vi får 42,5 °C i øverste rad og 27,5 °C i nederste. Kartet viser bare de indre punktene.
+`reshape(2, 2)` legger de fire tallene tilbake i to rader. Vi får 42,5 °C i øverste rad og 27,5 °C i nederste. Hvilken av de to radene er nærmest den varme kanten?
 
 ### To ulike kontroller
 
@@ -192,11 +196,11 @@ En plate på 4 cm × 4 cm holdes på 20 °C langs alle fire kantene. Vi ønsker 
 3. Sammenlign plasseringene 0, 1 og 4. Hvilke oppfyller temperaturkravet? Hvorfor trenger du bare disse tre forsøkene for å vurdere alle ni plasseringer?
 4. Finn en verdi av $q$ som gir akkurat 30 °C i midten når elementet står i punkt 1. Prøv deg fram eller undersøk hva som skjer med **økningen over 20 grader** når du dobler $q$. Sjekk til slutt ligningen for punkt 4 for hånd.
 
-Listen `naboer` inneholder bare indre naboer. For hvert punkt er resten av de fire naboene på kanten. `len(rad)` teller hvor mange indre naboer punktet har.
+Listen `naboer` inneholder bare indre naboer. For hvert punkt er resten av de fire naboene på kanten. `len(rad)` teller hvor mange indre naboer punktet har. Når `i = 0`, er `rad = [1, 3]`. Den indre løkken setter da inn $-1$ i kolonne 1 og 3. Hvor stort bidrag gir de to naboene på kanten?
 
 ```{pyodide-python}
 #| label: plate-g-oppgave
-#| task: "En plate på 4 cm × 4 cm har 20 grader på alle kanter, h=1 og ni indre punkter. Sammenlign en varmekilde med q=30 i punkt 0, 1 eller 4. Hvilke gir minst 30 grader i midten? Finn q for 30 grader med kilden i punkt 1."
+#| task: "En plate på 4 cm × 4 cm har 20 °C på alle kanter, h=1 cm og ni indre punkter. Sammenlign en varmekilde med q=30 °C/cm² i punkt 0, 1 eller 4. Hvilke gir minst 30 grader i midten? Finn q for 30 grader med kilden i punkt 1."
 #| feedback-policy: basic-python
 import numpy as np
 
@@ -240,10 +244,11 @@ def sum_nabo(V, H, O, U):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (140)) < 1e-8)(sum_nabo(20, 20, 80, 20)), "Er naboen under punktet også tatt med?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sum_nabo(0, 0, 0, 4)), "Sjekk verdien av sum_nabo(0, 0, 0, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(sum_nabo(1, 2, 3, 4)), "Sjekk verdien av sum_nabo(1, 2, 3, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(sum_nabo(-2, 3, 5, 1)), "Sjekk verdien av sum_nabo(-2, 3, 5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (140)) < 1e-8)(sum_nabo(20, 20, 80, 20)), "Er naboen under punktet også tatt med?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sum_nabo(0, 0, 0, 4)), "Sjekk verdien av sum_nabo(0, 0, 0, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(sum_nabo(1, 2, 3, 4)), "Sjekk verdien av sum_nabo(1, 2, 3, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(sum_nabo(-2, 3, 5, 1)), "Sjekk verdien av sum_nabo(-2, 3, 5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1.5)) < 1e-8)(sum_nabo(-2, -1, 1, 0.5)), "Husk fortegnene når du legger sammen temperaturene."
 
 ## RIGHT ##
 def sum_nabo(V, H, O, U):
@@ -267,10 +272,11 @@ def likevekt(V, H, O, U):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (35.0)) < 1e-8)(likevekt(20, 20, 80, 20)), "Når alle temperaturer er like, skal midten ha samme temperatur."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(likevekt(4, 4, 4, 4)), "Sjekk verdien av likevekt(4, 4, 4, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(likevekt(0, 3, 1, 2)), "Sjekk verdien av likevekt(0, 3, 1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(likevekt(-2, 1, 3, 2)), "Sjekk verdien av likevekt(-2, 1, 3, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (35.0)) < 1e-8)(likevekt(20, 20, 80, 20)), "Legg sammen 20, 20, 80 og 20 før du deler på fire."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(likevekt(4, 4, 4, 4)), "Når alle temperaturene er like, skal midten ha samme temperatur."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(likevekt(0, 3, 1, 2)), "Sjekk verdien av likevekt(0, 3, 1, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(likevekt(-2, 1, 3, 2)), "Sjekk verdien av likevekt(-2, 1, 3, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(likevekt(-2, -1, -1, 0)), "Tre naboer er kaldere enn 0 °C og den fjerde holder 0 °C. Hvilket fortegn får gjennomsnittet?"
 
 ## RIGHT ##
 def likevekt(V, H, O, U):
@@ -294,10 +300,11 @@ def venstre(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (120)) < 1e-8)(venstre(40, 40)), "Pass på fortegnet foran b."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (135)) < 1e-8)(venstre(44, 41)), "Sjekk verdien av venstre(44, 41)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(venstre(0, 2)), "Sjekk verdien av venstre(0, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(venstre(10, 0)), "Sjekk verdien av venstre(10, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (120)) < 1e-8)(venstre(40, 40)), "Pass på fortegnet foran b."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (142.5)) < 1e-8)(venstre(42.5, 27.5)), "Behold desimalene i venstre(42.5, 27.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (135)) < 1e-8)(venstre(44, 41)), "Sjekk verdien av venstre(44, 41)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(venstre(0, 2)), "Sjekk verdien av venstre(0, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(venstre(10, 0)), "Sjekk verdien av venstre(10, 0)."
 
 ## RIGHT ##
 def venstre(a, b):
@@ -321,10 +328,11 @@ def hoyreside(sum_nabo, q):
     return sum_nabo
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (155)) < 1e-8)(hoyreside(140, 15)), "En positiv varmekilde skal øke høyre side."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (100)) < 1e-8)(hoyreside(100, 0)), "Sjekk verdien av hoyreside(100, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12)) < 1e-8)(hoyreside(0, 12)), "Sjekk verdien av hoyreside(0, 12)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (115)) < 1e-8)(hoyreside(120, -5)), "Sjekk verdien av hoyreside(120, -5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (155)) < 1e-8)(hoyreside(140, 15)), "En positiv varmekilde skal øke høyre side."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (100)) < 1e-8)(hoyreside(100, 0)), "Sjekk verdien av hoyreside(100, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (12)) < 1e-8)(hoyreside(0, 12)), "Sjekk verdien av hoyreside(0, 12)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (115)) < 1e-8)(hoyreside(120, -5)), "Sjekk verdien av hoyreside(120, -5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(hoyreside(1, -1.5)), "Et negativt kildebidrag kan være større i absoluttverdi enn nabosummen."
 
 ## RIGHT ##
 def hoyreside(sum_nabo, q):
@@ -348,10 +356,11 @@ def kilde(q, h):
     return q*h
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(kilde(15, 2)), "Hvilken potens av avstanden inngår i bidraget?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(kilde(0, 3)), "Sjekk verdien av kilde(0, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(kilde(3, 0.5)), "Sjekk verdien av kilde(3, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(kilde(2, 1)), "Sjekk verdien av kilde(2, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(kilde(15, 2)), "Hvilken potens av avstanden inngår i bidraget?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(kilde(0, 3)), "Sjekk verdien av kilde(0, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(kilde(3, 0.5)), "Sjekk verdien av kilde(3, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(kilde(2, 1)), "Sjekk verdien av kilde(2, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(kilde(-2, 0.5)), "Et negativt kildebidrag beskriver avkjøling."
 
 ## RIGHT ##
 def kilde(q, h):
@@ -378,8 +387,8 @@ import numpy as np
 varme = 15
 A = [[4, -1], [-1, 4]]
 side = [120, 120+varme]
-venstre, hoyre = np.linalg.solve(A, side)
-print("Fra venstre mot høyre:", venstre, hoyre)
+a, b = np.linalg.solve(A, side)
+print("Fra venstre mot høyre:", a, b)
 ```
 
 :::

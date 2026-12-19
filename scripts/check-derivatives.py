@@ -36,7 +36,8 @@ def check_maps():
         assert np.all(np.abs(points) < 2)  # No circle hits the window edge.
 
     contours = example("m1-2-8")
-    assert len(contours["kurver"].levels) == 7
+    np.testing.assert_allclose(contours["kurver"].levels, [-0.6, -0.3, 0, 0.3, 0.6, 0.9])
+    np.testing.assert_allclose(np.diff(contours["kurver"].levels), 0.3)
     for paths in contours["kurver"].allsegs:
         assert any(np.ptp(path, axis=0).max() > 0 for path in paths if path.size)
     data = example("m1-2-9")
@@ -60,9 +61,9 @@ def check_directions():
     np.testing.assert_allclose(section["z2"], z, atol=1e-14)
     assert 0 in t
     slope = np.gradient(z, t)[t == 0].item()
-    np.testing.assert_allclose(section["stigning"], slope, atol=0.0002)
+    np.testing.assert_allclose(section["stigningstall"], slope, atol=0.0002)
     tangent = section["ax"].lines[1].get_ydata()
-    np.testing.assert_allclose(tangent, np.sin(-2) + section["stigning"]*t)
+    np.testing.assert_allclose(tangent, np.sin(-2) + section["stigningstall"]*t)
 
     field = example("m2-3-2")
     arrows = field["piler"]

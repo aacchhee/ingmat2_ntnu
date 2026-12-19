@@ -6,7 +6,7 @@ title: "3 – Veier i en graf"
 
 ## 3.1 Innføring
 
-Hvor lang er en rute med to etapper? En graf kan vise hvilke steder som er forbundet med veier.
+Hvor lang er en rute med to etapper? I en graf kan vi tegne steder som punkter, kalt **noder**. En linje mellom to noder kalles en **kant** og kan vise en vei mellom stedene.
 
 ## 3.2 Eksempel
 
@@ -31,9 +31,10 @@ def lengde(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 5) < 1e-8)(lengde(2, 3)), "Sjekk verdien av lengde(2, 3)."
-assert (lambda v: type(v) in (int, float) and abs(v - 6) < 1e-8)(lengde(5, 1)), "Sjekk verdien av lengde(5, 1)."
-assert (lambda v: type(v) in (int, float) and abs(v - 8) < 1e-8)(lengde(4, 4)), "Sjekk verdien av lengde(4, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 5) < 1e-8)(lengde(2, 3)), "Sjekk verdien av lengde(2, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 6) < 1e-8)(lengde(5, 1)), "Sjekk verdien av lengde(5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 8) < 1e-8)(lengde(4, 4)), "Sjekk verdien av lengde(4, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 3.5) < 1e-8)(lengde(1.5, 2)), "Ta med den halve kilometeren i summen."
 
 ## RIGHT ##
 def lengde(a, b):

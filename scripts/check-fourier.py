@@ -12,6 +12,17 @@ from numpy.testing import assert_allclose
 from overview import module
 
 
+def run_example(code, label):
+    scope = {}
+    with redirect_stdout(StringIO()):
+        exec(compile(code, label, "exec"), scope)
+    if "plt" in scope:
+        assert len(plt.get_fignums()) == 1
+        plt.gcf().canvas.draw()
+        plt.close("all")
+    return scope
+
+
 def examples():
     data = {}
     for week, path in enumerate(module("fourier")["paths"].values(), 1):
@@ -22,21 +33,24 @@ def examples():
         for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
             label = re.search(r"^#\| label: fourier-(.+)$", code, re.M)[1]
             assert label not in data, label
-            scope = {}
-            with redirect_stdout(StringIO()):
-                exec(compile(code, label, "exec"), scope)
-            if "plt" in scope:
-                assert len(plt.get_fignums()) == 1
-                plt.gcf().canvas.draw()
-                plt.close("all")
-            data[label] = scope
+            data[label] = run_example(code, label)
+            if label == "effekt":
+                edited = code.replace("konstant = 0", "konstant = 2")
+                changed = run_example(edited, label)
+                assert_allclose([changed["maalt_effekt"], changed["fra_rekken"]], 4 + 49/72)
+            if label == "toner":
+                edited = code.replace("440*t", "440.5*t").replace("(-1600, 1600)", "(435, 446)")
+                changed = run_example(edited, label)
+                assert_allclose(changed["spekter"].get_xlim(), [435, 446])
+                amplitude = abs(changed["F"])/len(changed["lyd"])
+                assert_allclose(amplitude[440:442], [0.31848, 0.31814], atol=1e-5)
     return data
 
 
 def series(d):
     saw = d["sagtann"]
     assert_allclose(saw["s"][::600], 1, atol=1e-12)
-    assert_allclose(d["effekt"]["effekt"], 49/72)
+    assert_allclose([d["effekt"]["maalt_effekt"], d["effekt"]["fra_rekken"]], 49/72)
     square = d["firkant"]
     assert_allclose(square["s"], -square["s"][::-1], atol=1e-12)
     triangle = d["trekant"]
@@ -75,7 +89,7 @@ def transforms(d):
     assert_allclose(integral*w, 2*np.sin(w), atol=1e-12)
     assert_allclose(d["stot"]["snitt"], -1, atol=5e-6)
     delayed = d["forsinkelse"]
-    assert_allclose(abs(delayed["F"]), abs(delayed["G"]))
+    assert_allclose(abs(delayed["F_verdier"]), abs(delayed["G_verdier"]))
     tone = d["baere"]
     assert_allclose(tone["flyttet"], tone["flyttet"][::-1])
     response = d["respons"]

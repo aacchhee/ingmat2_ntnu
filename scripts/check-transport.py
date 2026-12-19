@@ -39,7 +39,12 @@ def check_transport(cells):
         assert low < u.min() <= u.max() < high
         result["animate"](-1)
         np.testing.assert_allclose(result["line"].get_ydata(), u[-1])
-        run(code, cells["m8-1-3"])
+        contour = run(code, cells["m8-1-3"])
+        line, = contour["ax"].lines
+        x0 = line.get_xdata()[0]
+        xmin, xmax = contour["ax"].get_xlim()
+        assert xmin < x0 < xmax and line.get_ydata()[0] == 0
+        np.testing.assert_allclose(line.get_xdata(), x0 + contour["a"] * contour["t"])
 
     boundary = run(cells["m8-1-4"])
     values = boundary["randlosning"](0.5, np.array([0.25, 0.5, 0.75]))
@@ -50,6 +55,11 @@ def check_transport(cells):
     # At CFL = 1 every time step translates the profile by exactly one mesh interval.
     solver = run(cells["m8-1-5"], cells["m8-1-6"].replace("n = 201", "n = 161"))
     assert solver["k"] == solver["h"]
+    # Running both parts of the downloaded lesson must leave the boundary function callable.
+    notebook = run(cells["m8-1-4"], cells["m8-1-5"], cells["m8-1-6"])
+    np.testing.assert_allclose(notebook["randlosning"](0.5, 0.75), 2 + np.sin(0.25))
+    np.testing.assert_allclose(notebook["u"][100, -1], 0.99314, atol=1e-5)
+    np.testing.assert_allclose(solver["u"][80, -1], 1)
     np.testing.assert_allclose(solver["u"][1:, 1:], solver["u"][:-1, :-1], atol=1e-14)
     step = solver["laxfrid"]
     args = (1, solver["fa"], solver["u"][0], solver["h"])
@@ -74,6 +84,16 @@ def check_burgers(cells):
         assert result["tid"].get_text() == "t = 1.000"
         if label == "m9-1-3":
             np.testing.assert_allclose(result["position"].get_xdata(), [-0.5, -0.5])
+
+    # The shorter runs in the two experiments must end at the chosen time.
+    for label in ("m9-1-3", "m9-1-4"):
+        result = run(cells[label].replace("T = 1.6", "T = 0.8"))
+        result["animate"](-1)
+        assert result["t_grid"][-1] == 0.8
+        if label == "m9-1-3":
+            np.testing.assert_allclose(result["position"].get_xdata(), [-0.4, -0.4])
+        else:
+            assert abs(np.interp(-0.4, result["x_grid"], result["u"][-1]) + 0.5) < 0.03
 
 
 if __name__ == "__main__":

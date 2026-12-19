@@ -10,7 +10,7 @@ title: "3 – Fouriertransformen og pulser"
 
 ### To tall i én pil
 
-Et komplekst tall $z=a+jb$ har realdel $a$ og imaginærdel $b$. Her er $j^2=-1$. Det samme tallet skrives ofte med $i$ i matematikk. I Python skrives den imaginære enheten `1j`.
+Et komplekst tall $z=a+jb$ har realdel $a$ og imaginærdel $b$. Den imaginære enheten $j$ oppfyller $j^2=-1$. Den skrives ofte $i$ i matematikk og `1j` i Python.
 
 Tegn pilen fra origo til $(a,b)$. Lengden er $r=|z|=\sqrt{a^2+b^2}$. Vinkelen $\theta$ måles fra positiv reell akse mot klokken. For $z\ne0$ finner `atan2(b, a)` riktig kvadrant, også når $a=0$. Med **Eulers formel** får vi
 
@@ -171,7 +171,11 @@ F(t)\longleftrightarrow 2\pi f(-\omega).
 $$
 Bruk dette på pulsen. Transformen av $2\sin(t)/t$ er $2\pi$ for $|\omega|<1$, null for $|\omega|>1$ og $\pi$ ved kantene med symmetrisk grense.
 
-Den ensidige laplacetransformen bruker $e^{-st}$ fra tiden 0. For et signal som er null før start og absolutt integrerbart, gir $s=j\omega$ den samme transformen som her. For et signal som også finnes før start, må vi ta med den negative delen av tidsaksen i fouriertransformen.
+### Valgfritt om laplacetransformen
+
+Den ensidige laplacetransformen er $\int_0^\infty f(t)e^{-st}\,dt$, der $s$ kan være kompleks. Når signalet er null før start og $\int_0^\infty |f(t)|\,dt<\infty$, kan vi sette $s=j\omega$ og få fouriertransformen. For et signal som også finnes før start, må vi ta med den negative delen av tidsaksen i fouriertransformen.
+
+For et signal som er 1 fra tid null og 0 før det, er laplacetransformen $1/s$ for $\operatorname{Re}(s)>0$. Setter vi $s=j\omega$, forsvinner dempingen og det vanlige integralet konvergerer ikke. I fane 3.6 ser vi hvordan vi likevel kan beskrive frekvensene i dette signalet.
 
 ## 3.5 Transformpar {#par}
 
@@ -315,10 +319,10 @@ def lengde(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(lengde(3, -4)), "Bruk Pytagoras på de to koordinatene."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(lengde(0, -3)), "Sjekk verdien av lengde(0, -3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(lengde(0, 0)), "Sjekk verdien av lengde(0, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.23606797749979)) < 1e-8)(lengde(-2, 1)), "Sjekk verdien av lengde(-2, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(lengde(3, -4)), "Bruk Pytagoras på de to koordinatene."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(lengde(0, -3)), "Sjekk verdien av lengde(0, -3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(lengde(0, 0)), "Sjekk verdien av lengde(0, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.23606797749979)) < 1e-8)(lengde(-2, 1)), "Sjekk verdien av lengde(-2, 1)."
 
 ## RIGHT ##
 import math
@@ -348,10 +352,10 @@ def realdel(r, v):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(realdel(3, 0)), "Hvilken akse peker pilen langs ved vinkel null?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.123233995736766e-17)) < 1e-8)(realdel(1, 1.5707963267948966)), "Sjekk verdien av realdel(1, 1.5707963267948966)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.0)) < 1e-8)(realdel(2, 3.141592653589793)), "Sjekk verdien av realdel(2, 3.141592653589793)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.3934134186943308)) < 1e-8)(realdel(2, 0.8)), "Sjekk verdien av realdel(2, 0.8)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(realdel(3, 0)), "Hvilken akse peker pilen langs ved vinkel null?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (6.123233995736766e-17)) < 1e-8)(realdel(1, 1.5707963267948966)), "Sjekk verdien av realdel(1, 1.5707963267948966)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-2.0)) < 1e-8)(realdel(2, 3.141592653589793)), "Sjekk verdien av realdel(2, 3.141592653589793)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.3934134186943308)) < 1e-8)(realdel(2, 0.8)), "Sjekk verdien av realdel(2, 0.8)."
 
 ## RIGHT ##
 import math
@@ -381,10 +385,10 @@ def avstand(L):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(avstand(1)), "Du får spørsmål om vinkelfrekvens, målt i radianer per sekund."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(avstand(2)), "Sjekk verdien av avstand(2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5707963267948966)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(avstand(0.5)), "Sjekk verdien av avstand(0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(avstand(1)), "Du får spørsmål om vinkelfrekvens, målt i radianer per sekund."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(avstand(2)), "Sjekk verdien av avstand(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5707963267948966)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(avstand(0.5)), "Sjekk verdien av avstand(0.5)."
 
 ## RIGHT ##
 import math
@@ -412,10 +416,10 @@ def imaginaer(b):
     return b/2
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(imaginaer(2)), "Hvilken vei peker den imaginære delen ved positiv b?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(imaginaer(-3)), "Sjekk verdien av imaginaer(-3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(imaginaer(0)), "Sjekk verdien av imaginaer(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(imaginaer(0.5)), "Sjekk verdien av imaginaer(0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(imaginaer(2)), "Hvilken vei peker den imaginære delen ved positiv b?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(imaginaer(-3)), "Sjekk verdien av imaginaer(-3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(imaginaer(0)), "Sjekk verdien av imaginaer(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(imaginaer(0.5)), "Sjekk verdien av imaginaer(0.5)."
 
 ## RIGHT ##
 def imaginaer(b):
@@ -441,10 +445,12 @@ def puls(w):
     return 0 if w == 0 else 2*math.sin(w)/w
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(puls(0)), "Hva er arealet under hele pulsen?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(1)), "Sjekk verdien av puls(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(-1)), "Sjekk verdien av puls(-1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (7.796343665038751e-17)) < 1e-8)(puls(3.141592653589793)), "Sjekk verdien av puls(3.141592653589793)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(puls(0)), "Hva er arealet under hele pulsen?"
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(1)), "Sjekk verdien av puls(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1.682941969615793)) < 1e-8)(puls(-1)), "Sjekk verdien av puls(-1)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (0.9092974268256817)) < 1e-8)(puls(2)), "Hvordan endrer nevneren seg når vinkelfrekvensen dobles?"
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.3784012476539641)) < 1e-8)(puls(4)), "Se på fortegnet til sinus mellom π og 2π. Vi vil ha selve transformverdien."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (7.796343665038751e-17)) < 1e-8)(puls(3.141592653589793)), "Sjekk verdien av puls(3.141592653589793)."
 
 ## RIGHT ##
 import math

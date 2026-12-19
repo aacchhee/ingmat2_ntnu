@@ -19,9 +19,9 @@ def antall(m, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(antall(2, 4)), "Hver rad bidrar med like mange ukjente."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(antall(3, 3)), "Sjekk verdien av antall(3, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(antall(1, 5)), "Sjekk verdien av antall(1, 5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(antall(2, 4)), "Hver rad bidrar med like mange ukjente."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(antall(3, 3)), "Sjekk verdien av antall(3, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(antall(1, 5)), "Sjekk verdien av antall(1, 5)."
 
 ## RIGHT ##
 def antall(m, n):
@@ -45,10 +45,10 @@ def indeks(i, j, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: type(resultat) is int and abs(resultat - (0)) < 1e-8)(indeks(0, 0, 4)), "Tell først alle verdiene i radene før rad i."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (3)) < 1e-8)(indeks(0, 3, 4)), "Sjekk verdien av indeks(0, 3, 4)."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (6)) < 1e-8)(indeks(1, 2, 4)), "Sjekk verdien av indeks(1, 2, 4)."
-assert (lambda resultat: type(resultat) is int and abs(resultat - (7)) < 1e-8)(indeks(3, 1, 2)), "Sjekk verdien av indeks(3, 1, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 0)(indeks(0, 0, 4)), "Tell først alle verdiene i radene før rad i."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 3)(indeks(0, 3, 4)), "Sjekk verdien av indeks(0, 3, 4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 6)(indeks(1, 2, 4)), "Sjekk verdien av indeks(1, 2, 4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 7)(indeks(3, 1, 2)), "Sjekk verdien av indeks(3, 1, 2)."
 
 ## RIGHT ##
 def indeks(i, j, n):
@@ -72,12 +72,12 @@ def naboer(v, h, opp, ned):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(naboer(1, 2, 3, 4)), "Ta med én verdi fra hver retning uten å dele på fire."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(naboer(1, -1, 4, -2)), "Sjekk verdien av naboer(1, -1, 4, -2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(naboer(0, 0, 0, 0)), "Sjekk verdien av naboer(0, 0, 0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(naboer(2, 2, 2, 2)), "Sjekk verdien av naboer(2, 2, 2, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(naboer(.5,0,0,0)), "naboer(.5,0,0,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(naboer(-2, -1, 0, 1)), "naboer(-2, -1, 0, 1) skal gi -2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(naboer(1, 2, 3, 4)), "Ta med én verdi fra hver retning uten å dele på fire."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(naboer(1, -1, 4, -2)), "Sjekk verdien av naboer(1, -1, 4, -2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(naboer(0, 0, 0, 0)), "Sjekk verdien av naboer(0, 0, 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(naboer(2, 2, 2, 2)), "Sjekk verdien av naboer(2, 2, 2, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(naboer(.5,0,0,0)), "naboer(.5,0,0,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(naboer(-2, -1, 0, 1)), "naboer(-2, -1, 0, 1) skal gi -2."
 
 ## RIGHT ##
 def naboer(v, h, opp, ned):
@@ -103,11 +103,11 @@ def laplace(v, m, h, opp, ned):
     return v-2*m+h
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(laplace(1, 2, 3, 4, 5)), "Midtpunktet bidrar i begge retningene."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(laplace(0, 1, 0, 0, 0)), "Sjekk verdien av laplace(0, 1, 0, 0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(laplace(2, 2, 2, 2, 2)), "Sjekk verdien av laplace(2, 2, 2, 2, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(laplace(.5,0,0,0,0)), "laplace(.5,0,0,0,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(laplace(0, 2, 1, 3, 5)), "laplace(0, 2, 1, 3, 5) skal gi 1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(laplace(1, 2, 3, 4, 5)), "Midtpunktet bidrar i begge retningene."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(laplace(0, 1, 0, 0, 0)), "Sjekk verdien av laplace(0, 1, 0, 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(laplace(2, 2, 2, 2, 2)), "Sjekk verdien av laplace(2, 2, 2, 2, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(laplace(.5,0,0,0,0)), "laplace(.5,0,0,0,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(laplace(0, 2, 1, 3, 5)), "laplace(0, 2, 1, 3, 5) skal gi 1."
 
 ## RIGHT ##
 def laplace(v, m, h, opp, ned):
@@ -132,12 +132,12 @@ def punktfeil(u, fasit, i, j):
     return d
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 0, 1)), "En feilflate for absolutt feil skal aldri ligge under null."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)), "Sjekk verdien av punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(punktfeil([[1]], [[1]], 0, 0)), "Sjekk verdien av punktfeil([[1]], [[1]], 0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.0)) < 1e-8)(punktfeil([[-0.75]], [[0.25]], 0, 0)), "punktfeil([[-0.75]], [[0.25]], 0, 0) skal gi 1.0."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(punktfeil([[.5]],[[0]],0,0)), "punktfeil([[.5]],[[0]],0,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1)), "punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1) skal gi 2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 0, 1)), "En feilflate for absolutt feil skal aldri ligge under null."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)), "Sjekk verdien av punktfeil([[1, 2], [3, 4]], [[1, 5], [1, 3]], 1, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(punktfeil([[1]], [[1]], 0, 0)), "Sjekk verdien av punktfeil([[1]], [[1]], 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.0)) < 1e-8)(punktfeil([[-0.75]], [[0.25]], 0, 0)), "punktfeil([[-0.75]], [[0.25]], 0, 0) skal gi 1.0."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(punktfeil([[.5]],[[0]],0,0)), "punktfeil([[.5]],[[0]],0,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1)), "punktfeil([[1, 4], [0, 3]], [[5, 9], [3, 1]], 1, 1) skal gi 2."
 
 ## RIGHT ##
 def punktfeil(u, fasit, i, j):
@@ -155,6 +155,8 @@ def punktfeil(u, fasit, i, j):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 Vi løser $u_{xx}+u_{yy}=0$ på enhetskvadratet. Langs alle kantene bruker vi verdiene fra $u(x,y)=x^2-y^2$. Denne funksjonen løser også ligningen inne i kvadratet.
+
+Her går $x$ langs kolonnene igjen, som i [2.2](grid.qmd#pde-2-2). Finn naboen over `u[1, 1]` i $xy$-planet før du kjører koden. Hvilken indeks øker? Når vi bruker 10 intervaller langs $x$ og 5 langs $y$, hvilken nabo ligger nærmest, den over eller den til høyre?
 
 Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange ganger. Kjør først med 10 intervaller i begge retninger. Bytt så til 10 i $x$-retningen og 5 i $y$-retningen. Finn hvorfor feilen blir større, og rett vektene i gjennomsnittet. Etter 500 runder skal feilen være under $10^{-8}$ i begge tilfeller.
 

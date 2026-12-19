@@ -14,7 +14,7 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 
 Vi bruker [varmeligningen](readings.qmd#sjekk) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **eksplisitt Euler** fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.
 
-La $u_i^n$ være temperaturanslaget ved $x_i=ih$ og $t_n=n\Delta t$. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for $V=u_{i-1}^n$, $M=u_i^n$ og $H=u_{i+1}^n$. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi
+La $u_i^j$ være temperaturanslaget ved $x_i=ih$ og $t_j=j\Delta t$. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for $V=u_{i-1}^j$, $M=u_i^j$ og $H=u_{i+1}^j$. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi
 
 $$
 \frac{M_{\text{ny}}-M}{\Delta t}
@@ -42,13 +42,13 @@ gammel = [60, 20, 20, 20, 20]
 r = 0.25
 print("Start:", gammel)
 for steg in [1, 2]:
-    ny = gammel.copy()
+    ny_rad = gammel.copy()
     for i in range(1, 4):
         V = gammel[i-1]
         M = gammel[i]
         H = gammel[i+1]
-        ny[i] = M + r*(V-2*M+H)
-    gammel = ny
+        ny_rad[i] = M + r*(V-2*M+H)
+    gammel = ny_rad
     print("Etter", steg, "sekund:", gammel)
 ```
 
@@ -73,21 +73,21 @@ r = 0.25
 dt = 1
 bilder = [u]
 for steg in range(40):
-    ny = u.copy()
+    ny_rad = u.copy()
     for i in range(1, 10):
-        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
-    u = ny
+        ny_rad[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
+    u = ny_rad
     bilder.append(u)
 
 # Tegn kurvene på samme akser gjennom hele forsøket
 fig, ax = plt.subplots(figsize=(6, 3))
 linje, = ax.plot(x, bilder[0])
 ax.set(xlabel="Sted (cm)", ylabel="Temperatur (°C)", ylim=(15, 85))
-tid = ax.set_title("")
+tittel = ax.set_title("")
 
-def vis(n):
-    linje.set_ydata(bilder[n])
-    tid.set_text(f"Tid {n*dt:.2f} s")
+def vis(j):
+    linje.set_ydata(bilder[j])
+    tittel.set_text(f"Tid {j*dt:.2f} s")
 
 ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
 if "inline" in plt.get_backend().lower():
@@ -152,7 +152,7 @@ $$
 
 Ved $t=0$ kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.
 
-Vi velger $n$ intervaller og $m$ tidssteg. Da er $h=4/n$ og $\Delta t=T/m$. Legg merke til at `range(1, n)` hopper over begge endene. De ligger fast på 20 °C.
+Vi velger $n$ intervaller langs staven og $m$ tidssteg fram til tiden $T$. Da er $h=4/n$ og $\Delta t=T/m$. Legg merke til at `range(1, n)` hopper over begge endene. De ligger fast på 20 °C.
 
 ```{pyodide-python}
 #| label: rod-g-feil
@@ -173,10 +173,10 @@ k = np.pi/4
 u = 20 + 40*np.sin(k*x)
 u[0] = u[-1] = 20
 for steg in range(m):
-    ny = u.copy()
+    ny_rad = u.copy()
     for i in range(1, n):
-        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
-    u = ny
+        ny_rad[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
+    u = ny_rad
 
 eksakt = 20 + 40*np.exp(-kappa*k**2*T)*np.sin(k*x)
 feil = abs(u-eksakt)
@@ -201,7 +201,7 @@ For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av st
 
 ### Hvilket materiale kjøles raskt nok?
 
-Tre staver har samme lengde og starttemperatur. Materialene har $\kappa$ lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er $20+40\sin(\pi x/4)$ på intervallet $0\le x\le 4$.
+Vi har tre 4 cm lange staver med samme temperaturprofil ved start. Materialene har $\kappa$ lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er $20+40\sin(\pi x/4)$ på intervallet $0\le x\le 4$.
 
 1. Bruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for **alle tre** materialene. Velg deretter et passende antall steg.
 2. Startkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.
@@ -210,7 +210,7 @@ Tre staver har samme lengde og starttemperatur. Materialene har $\kappa$ lik 0,1
 
 ```{pyodide-python}
 #| label: rod-g-oppgave
-#| task: "Sammenlign tre staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s."
+#| task: "Sammenlign tre 4 cm lange staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s."
 #| feedback-policy: basic-python
 import numpy as np
 
@@ -226,10 +226,10 @@ x = np.linspace(0, 4, n+1)
 u = 20 + 40*np.sin(np.pi*x/4)
 u[0] = u[-1] = 20
 for steg in range(m):
-    ny = u.copy()
+    ny_rad = u.copy()
     for i in range(1, n):
-        ny[i] = u[i]  # Legg til endringen i temperatur
-    u = ny
+        ny_rad[i] = u[i]  # Legg til endringen i temperatur
+    u = ny_rad
 
 print("Høyeste temperatur:", max(u))
 ```
@@ -251,10 +251,11 @@ def forskjell(V, M, H):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-120)) < 1e-8)(forskjell(20, 80, 20)), "Ved jevn temperatur skal uttrykket bli null."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(forskjell(20, 20, 20)), "Sjekk verdien av forskjell(20, 20, 20)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(forskjell(60, 20, 20)), "Sjekk verdien av forskjell(60, 20, 20)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(forskjell(5, 1, 3)), "Sjekk verdien av forskjell(5, 1, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-120)) < 1e-8)(forskjell(20, 80, 20)), "Med 80 °C i midten og 20 °C på hver side skal uttrykket bli negativt."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10.5)) < 1e-8)(forskjell(35, 22.5, 20.5)), "Behold desimalene i forskjell(35, 22.5, 20.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(forskjell(20, 20, 20)), "Ved jevn temperatur skal uttrykket bli null."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(forskjell(60, 20, 20)), "Sjekk verdien av forskjell(60, 20, 20)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(forskjell(5, 1, 3)), "Sjekk verdien av forskjell(5, 1, 3)."
 
 ## RIGHT ##
 def forskjell(V, M, H):
@@ -267,29 +268,29 @@ def forskjell(V, M, H):
 
 #### 2. Vekten til en nabo
 
-Fullfør `vekt(k, dt, h)`. Returner $r=k$ ganger tidssteget `dt` delt på kvadratet av avstanden $h>0$. Her er $k$ verdien av varmeledningstallet i ligningen.
+Fullfør `vekt(kappa, dt, h)`. Returner nabovekten $r=\kappa\Delta t/h^2$. Her er `kappa` temperaturledningstallet i cm²/s, `dt` tidssteget i sekunder og $h>0$ avstanden i cm.
 
 ```{py-exercise}
 #| label: pde-g24-rod-vekt
 #| caption: Vekten til en nabo
-#| task: "Fullfør vekt(k, dt, h). Returner $r=k$ ganger tidssteget dt delt på kvadratet av avstanden $h>0$. Her er $k$ verdien av varmeledningstallet i ligningen."
+#| task: "Fullfør vekt(kappa, dt, h). Returner nabovekten r=κΔt/h². Her er kappa temperaturledningstallet i cm²/s, dt tidssteget i sekunder og $h>0$ avstanden i cm."
 #| show-test-hints: true
-def vekt(k, dt, h):
+def vekt(kappa, dt, h):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(1, 1, 2)), "Avstanden står i andre potens i nevneren."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(0.25, 1, 1)), "Sjekk verdien av vekt(0.25, 1, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(vekt(2, 0.1, 0.5)), "Sjekk verdien av vekt(2, 0.1, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0125)) < 1e-8)(vekt(1, 0.2, 4)), "Sjekk verdien av vekt(1, 0.2, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(1, 1, 2)), "Avstanden står i andre potens i nevneren."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(0.25, 1, 1)), "Sjekk verdien av vekt(0.25, 1, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(vekt(2, 0.1, 0.5)), "Sjekk verdien av vekt(2, 0.1, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0125)) < 1e-8)(vekt(1, 0.2, 4)), "Sjekk verdien av vekt(1, 0.2, 4)."
 
 ## RIGHT ##
-def vekt(k, dt, h):
-    return k*dt/h**2
+def vekt(kappa, dt, h):
+    return kappa*dt/h**2
 
 ## WRONG ##
-def vekt(k, dt, h):
-    return k*dt/h
+def vekt(kappa, dt, h):
+    return kappa*dt/h
 ```
 
 #### 3. En ny temperatur
@@ -305,10 +306,12 @@ def ny(M, r, endring):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (30.0)) < 1e-8)(ny(20, 0.25, 40)), "Start med temperaturen ved begynnelsen av steget."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (50.0)) < 1e-8)(ny(80, 0.25, -120)), "Sjekk verdien av ny(80, 0.25, -120)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10.0)) < 1e-8)(ny(10, 0.2, 0)), "Sjekk verdien av ny(10, 0.2, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(ny(0, 0.5, 10)), "Sjekk verdien av ny(0, 0.5, 10)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (30.0)) < 1e-8)(ny(20, 0.25, 40)), "Start med temperaturen ved begynnelsen av steget."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (50.0)) < 1e-8)(ny(80, 0.25, -120)), "Sjekk verdien av ny(80, 0.25, -120)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10.0)) < 1e-8)(ny(10, 0.2, 0)), "Sjekk verdien av ny(10, 0.2, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(ny(0, 0.5, 10)), "Sjekk verdien av ny(0, 0.5, 10)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (22.5)) < 1e-8)(ny(20, 0.25, 10)), "Sammenlign med midten av staven etter to sekunder i tabellen fra uke 1."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1.5)) < 1e-8)(ny(-2, 0.25, 2)), "En temperatur under null kan fortsatt være negativ etter en liten økning."
 
 ## RIGHT ##
 def ny(M, r, endring):
@@ -332,10 +335,11 @@ def midtvekt(r):
     return 1-r
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(midtvekt(0.25)), "Det er to naboer med hver sin vekt."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midtvekt(0.5)), "Sjekk verdien av midtvekt(0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(midtvekt(0.1)), "Sjekk verdien av midtvekt(0.1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(midtvekt(0)), "Sjekk verdien av midtvekt(0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(midtvekt(0.25)), "Det er to naboer med hver sin vekt."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midtvekt(0.5)), "Sjekk verdien av midtvekt(0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(midtvekt(0.1)), "Sjekk verdien av midtvekt(0.1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(midtvekt(0)), "Sjekk verdien av midtvekt(0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(midtvekt(0.75)), "Når nabovekten overstiger 0,5, må midtvekten bli negativ."
 
 ## RIGHT ##
 def midtvekt(r):
@@ -348,29 +352,29 @@ def midtvekt(r):
 
 #### 5. Trygt tidssteg
 
-Rett `grense(h, k)`. Programmet mangler en faktor. Returner det største tidssteget som gir en nabovekt på høyst 0,5 når avstanden er $h$ og $k$ er positiv.
+Rett `grense(h, kappa)`. Programmet mangler en faktor. Returner det største tidssteget i sekunder som gir en nabovekt på høyst 0,5. Avstanden $h$ måles i cm og temperaturledningstallet $\kappa>0$ i cm²/s.
 
 ```{py-exercise}
 #| label: pde-g24-rod-grense
 #| caption: Trygt tidssteg
-#| task: "Rett grense(h, k). Programmet mangler en faktor. Returner det største tidssteget som gir en nabovekt på høyst 0,5 når avstanden er $h$ og $k$ er positiv."
+#| task: "Rett grense(h, kappa). Programmet mangler en faktor. Returner det største tidssteget i sekunder som gir en nabovekt på høyst 0,5. Avstanden $h$ måles i cm og temperaturledningstallet κ>0 i cm²/s."
 #| show-test-hints: true
-def grense(h, k):
-    return h**2/k
+def grense(h, kappa):
+    return h**2/kappa
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(1, 0.25)), "Ved grensen skal nabovekten bli en halv."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(2, 1)), "Sjekk verdien av grense(2, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(grense(0.5, 0.5)), "Sjekk verdien av grense(0.5, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.25)) < 1e-8)(grense(3, 2)), "Sjekk verdien av grense(3, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(1, 0.25)), "Ved grensen skal nabovekten bli en halv."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(2, 1)), "Sjekk verdien av grense(2, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(grense(0.5, 0.5)), "Sjekk verdien av grense(0.5, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.25)) < 1e-8)(grense(3, 2)), "Sjekk verdien av grense(3, 2)."
 
 ## RIGHT ##
-def grense(h, k):
-    return h**2/(2*k)
+def grense(h, kappa):
+    return h**2/(2*kappa)
 
 ## WRONG ##
-def grense(h, k):
-    return h**2/k
+def grense(h, kappa):
+    return h**2/kappa
 ```
 
 ### 6. Feilsøking – En skjev temperaturprofil {#feilsoking}
@@ -385,10 +389,10 @@ Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nab
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
 u = [20, 20, 80, 20, 20]
-ny = u.copy()
+neste = u.copy()
 for i in range(1, 4):
-    ny[i] = u[i] + 0.25*(ny[i-1]-2*u[i]+u[i+1])
-print(ny)
+    neste[i] = u[i] + 0.25*(neste[i-1]-2*u[i]+u[i+1])
+print(neste)
 ```
 
 :::

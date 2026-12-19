@@ -19,9 +19,10 @@ def tid(t0, n, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(tid(2, 0, 0.1)), "Ta med starttidspunktet også når n er null."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(tid(0, 4, 0.25)), "Fire steg på 0,25 sekunder tar til sammen ett sekund."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(tid(-1, 3, 0.5)), "Legg tre halve sekunder til starttiden −1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(tid(2, 0, 0.1)), "Ta med starttidspunktet også når n er null."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(tid(0, 4, 0.25)), "Fire steg på 0,25 sekunder tar til sammen ett sekund."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(tid(-1, 3, 0.5)), "Legg tre halve sekunder til starttiden −1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.75)) < 1e-8)(tid(-1, 1, 0.25)), "Ett steg fra −1 mot null kan fortsatt gi et negativt tidspunkt."
 
 ## RIGHT ##
 def tid(t0, n, dt):
@@ -34,28 +35,31 @@ def tid(t0, n, dt):
 
 #### 2. Ett Euler-steg
 
-Fullfør `euler(u, rate, dt)` som returnerer temperaturen etter ett steg med Eulers metode forover. `u` er temperaturen nå, `rate` er temperaturendringen per sekund og `dt` er antall sekunder i steget. For eksempel skal `euler(20, -1, 0.5)` gi 19,5.
+I nettleseren vurderes hver oppgave for seg. I en Jupyter-notatbok deler cellene navn. Vi kaller derfor ett steg `euler_steg`, slik at du fortsatt kan bruke `euler` fra [6.3](#pde-9-3) til å beregne en hel tidsserie. Hvis du har et lagret svar med det gamle navnet `euler`, bytter du bare navnet i `def`-linjen.
+
+Fullfør `euler_steg(u, rate, dt)` som returnerer temperaturen etter ett steg med Eulers metode forover. `u` er temperaturen nå, `rate` er temperaturendringen per sekund og `dt` er antall sekunder i steget. For eksempel skal `euler_steg(20, -1, 0.5)` gi 19,5.
 
 ```{py-exercise}
 #| label: pde-6-euler
 #| caption: Ett Euler-steg
-#| task: Fullfør euler(u, rate, dt) som returnerer temperaturen etter ett steg med Eulers metode forover. u er temperaturen nå, rate er temperaturendringen per sekund og dt er antall sekunder i steget. For eksempel skal euler(20, -1, 0.5) gi 19,5.
+#| task: Fullfør euler_steg(u, rate, dt) som returnerer temperaturen etter ett steg med Eulers metode forover. u er temperaturen nå, rate er temperaturendringen per sekund og dt er antall sekunder i steget. For eksempel skal euler_steg(20, -1, 0.5) gi 19,5.
 #| show-test-hints: true
-def euler(u, rate, dt):
+def euler_steg(u, rate, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (19)) < 1e-8)(euler(20, -2, 0.5)), "Gang endringen per sekund med antall sekunder."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(euler(4, 3, 2)), "Sjekk verdien av euler(4, 3, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(euler(5, 0, 0.1)), "Sjekk verdien av euler(5, 0, 0.1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (19.75)) < 1e-8)(euler(20,-1,.25)), "euler(20,-1,.25) skal gi 19.75."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (19)) < 1e-8)(euler_steg(20, -2, 0.5)), "Gang endringen per sekund med antall sekunder."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(euler_steg(4, 3, 2)), "Sjekk verdien av euler_steg(4, 3, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(euler_steg(5, 0, 0.1)), "Sjekk verdien av euler_steg(5, 0, 0.1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (19.75)) < 1e-8)(euler_steg(20,-1,.25)), "euler_steg(20,-1,.25) skal gi 19.75."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(euler_steg(0, -2, 0.5)), "Fra null grader kan temperaturen synke under null."
 
 ## RIGHT ##
-def euler(u, rate, dt):
+def euler_steg(u, rate, dt):
     return u + dt*rate
 
 ## WRONG ##
-def euler(u, rate, dt):
+def euler_steg(u, rate, dt):
     return u + rate
 ```
 
@@ -72,11 +76,11 @@ def rate(au, f):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(rate(5, 2)), "Sjekk fortegnet til F i ligningen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(rate(-1, -3)), "Sjekk verdien av rate(-1, -3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(rate(4, 4)), "Sjekk verdien av rate(4, 4)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(rate(.5,0)), "rate(.5,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(rate(1, 3)), "rate(1, 3) skal gi -2."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(rate(5, 2)), "Sjekk fortegnet til F i ligningen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(rate(-1, -3)), "Sjekk verdien av rate(-1, -3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(rate(4, 4)), "Sjekk verdien av rate(4, 4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(rate(.5,0)), "rate(.5,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(rate(1, 3)), "rate(1, 3) skal gi -2."
 
 ## RIGHT ##
 def rate(au, f):
@@ -102,11 +106,12 @@ def oppdater(v, m, h, r):
     return m + 0.25*(v-2*m+h)
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(oppdater(0, 10, 0, 0.1)), "Med to kalde naboer og r = 0,1 skal temperaturen i midten synke fra 10 til 8."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(oppdater(5, 1, 3, 0.5)), "Når r = 0,5, blir svaret gjennomsnittet av naboverdiene."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(oppdater(2, 2, 2, 0.3)), "Tre like temperaturer skal gi uendret temperatur."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(oppdater(1, 3, 0, 0)), "Sjekk verdien av oppdater(1, 3, 0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(oppdater(0,1,0,.25)), "oppdater(0,1,0,.25) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(oppdater(0, 10, 0, 0.1)), "Med to kalde naboer og r = 0,1 skal temperaturen i midten synke fra 10 til 8."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(oppdater(5, 1, 3, 0.5)), "Når r = 0,5, blir svaret gjennomsnittet av naboverdiene."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(oppdater(2, 2, 2, 0.3)), "Tre like temperaturer skal gi uendret temperatur."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(oppdater(1, 3, 0, 0)), "Sjekk verdien av oppdater(1, 3, 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(oppdater(0,1,0,.25)), "oppdater(0,1,0,.25) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(oppdater(-2, 0, -2, 0.25)), "Naboene har begge temperatur under null. Hvilket fortegn får den nye temperaturen?"
 
 ## RIGHT ##
 def oppdater(v, m, h, r):
@@ -130,9 +135,9 @@ def faktor(dt, dx):
     return dt
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.1)) < 1e-8)(faktor(0.1, 1)), "Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.4)) < 1e-8)(faktor(0.1, 0.5)), "Sjekk verdien av faktor(0.1, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(faktor(1, 2)), "Sjekk verdien av faktor(1, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.1)) < 1e-8)(faktor(0.1, 1)), "Når dx er 1, er faktoren lik tidssteget."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.4)) < 1e-8)(faktor(0.1, 0.5)), "Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(faktor(1, 2)), "Sjekk verdien av faktor(1, 2)."
 
 ## RIGHT ##
 def faktor(dt, dx):
@@ -148,6 +153,8 @@ def faktor(dt, dx):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 En stav har starttemperatur $u(x,0)=\sin(\pi x)$ for $0\le x\le 1$. Endene holdes på null. Løsningen av $u_t=u_{xx}$ er $u(x,t)=e^{-\pi^2t}\sin(\pi x)$.
+
+Se på `u[10]` før du kjører med 20 delintervaller. Verdien er 1, og begge naboene er omtrent 0,988. Anslå `u[10]` etter ett steg med $r=0{,}4$.
 
 Kjør koden. Ved $t=0{,}1$ skal temperaturen i midten være omtrent 0,373. Programmet gir et annet svar selv om tidssteget er lite. Finn faktoren som er feil i Euler-steget. Kontroller at feilen er under 0,002 med både 20 og 40 delintervaller.
 

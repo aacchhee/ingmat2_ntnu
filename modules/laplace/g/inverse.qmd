@@ -233,7 +233,13 @@ Realdelen $-2$ bestemmer hvor raskt svingningen avtar. Tallet 3 gir vinkelfrekve
 
 ### To andre veier til samme kurve
 
-Vi kan også foreslå formen på svaret direkte fra polene. Sett $f(t)=a+e^{-2t}(b\cos(3t)+c\sin(3t))$. Da er
+Vi kan også foreslå formen på svaret direkte fra polene. Vi setter
+
+$$
+f(t)=a+e^{-2t}\bigl(b\cos(3t)+c\sin(3t)\bigr).
+$$
+
+Da er
 
 $$
 F(s)=\frac as+\frac{b(s+2)+3c}{D}.
@@ -252,6 +258,8 @@ $$
 
 Hvordan fikk vi $B_1$? Gang med $s-z$ og sett $s=z$ etter forkorting. Da får vi $B_1=(-z+4)/(z-\bar z)$. I $f(t)$ er de to siste leddene konjugerte for reell tid $t$. Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som `1j`.
 
+`t[::20]` velger hvert tjuende tidspunkt fra det første. Vi velger de samme plassene i `par.real` for å tegne punktene oppå kurven.
+
 ```{pyodide-python}
 #| label: laplace-komplekse
 import numpy as np
@@ -260,8 +268,8 @@ import matplotlib.pyplot as plt
 t = np.linspace(0, 4, 401)
 z = -2 + 3j
 B = -0.5 - 1j
-ledd = B*np.exp(z*t)
-par = 2 + ledd + np.conj(ledd)
+komplekst_ledd = B*np.exp(z*t)
+par = 2 + komplekst_ledd + np.conj(komplekst_ledd)
 reell = 2 + np.exp(-2*t)*(-np.cos(3*t)+2*np.sin(3*t))
 print("Største avvik:", np.max(np.abs(par-reell)))
 fig, ax = plt.subplots()
@@ -291,10 +299,10 @@ def ledd(A, p, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4060058497098381)) < 1e-8)(ledd(3, 2, 1)), "Hva er fortegnet til polen?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(ledd(2, 1, 0)), "Sjekk verdien av ledd(2, 1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.36787944117144233)) < 1e-8)(ledd(-1, 0.5, 2)), "Sjekk verdien av ledd(-1, 0.5, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.1152031322856195)) < 1e-8)(ledd(4, 1, 0.25)), "Sjekk verdien av ledd(4, 1, 0.25)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.4060058497098381)) < 1e-8)(ledd(3, 2, 1)), "Hva er fortegnet til polen?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(ledd(2, 1, 0)), "Sjekk verdien av ledd(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.36787944117144233)) < 1e-8)(ledd(-1, 0.5, 2)), "Sjekk verdien av ledd(-1, 0.5, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.1152031322856195)) < 1e-8)(ledd(4, 1, 0.25)), "Sjekk verdien av ledd(4, 1, 0.25)."
 
 ## RIGHT ##
 import math
@@ -322,10 +330,11 @@ def start(A, B, C):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(start(3, -2, 1)), "Hva er eksponentialfunksjonen lik når eksponenten er null?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(start(2, 1, 0)), "Sjekk verdien av start(2, 1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(start(0, 0, 3)), "Sjekk verdien av start(0, 0, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(start(-1, 0.5, 1)), "Sjekk verdien av start(-1, 0.5, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(start(3, -2, 1)), "Hva er eksponentialfunksjonen lik når eksponenten er null?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(start(-1, 0.5, 0)), "Startverdien kan også være negativ."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(start(2, 1, 0)), "Sjekk verdien av start(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(start(0, 0, 3)), "Sjekk verdien av start(0, 0, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(start(-1, 0.5, 1)), "Sjekk verdien av start(-1, 0.5, 1)."
 
 ## RIGHT ##
 def start(A, B, C):
@@ -349,10 +358,11 @@ def stigning(A, B, C):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(stigning(3, -2, 1)), "Husk kjerneregelen for det siste leddet."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(stigning(2, 0, -1)), "Sjekk verdien av stigning(2, 0, -1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(stigning(0, 3, 0)), "Sjekk verdien av stigning(0, 3, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(stigning(1, 0, 0)), "Sjekk verdien av stigning(1, 0, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(stigning(3, -2, 1)), "Husk kjerneregelen for det siste leddet."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-2.5)) < 1e-8)(stigning(0, 1, 0.5)), "Ta med hele bidraget fra leddet med C = 0.5."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(stigning(2, 0, -1)), "Sjekk verdien av stigning(2, 0, -1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(stigning(0, 3, 0)), "Sjekk verdien av stigning(0, 3, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(stigning(1, 0, 0)), "Sjekk verdien av stigning(1, 0, 0)."
 
 ## RIGHT ##
 def stigning(A, B, C):
@@ -378,10 +388,10 @@ def dobbel(t):
     return math.exp(-t)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(dobbel(0)), "Se på raden med en faktor t i transformtabellen."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3032653298563167)) < 1e-8)(dobbel(0.5)), "Sjekk verdien av dobbel(0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.36787944117144233)) < 1e-8)(dobbel(1)), "Sjekk verdien av dobbel(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.2706705664732254)) < 1e-8)(dobbel(2)), "Sjekk verdien av dobbel(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(dobbel(0)), "Se på raden med en faktor t i transformtabellen."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.3032653298563167)) < 1e-8)(dobbel(0.5)), "Sjekk verdien av dobbel(0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.36787944117144233)) < 1e-8)(dobbel(1)), "Sjekk verdien av dobbel(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2706705664732254)) < 1e-8)(dobbel(2)), "Sjekk verdien av dobbel(2)."
 
 ## RIGHT ##
 import math
@@ -411,10 +421,10 @@ def trippel(t):
     return t**2*math.exp(-t)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.18393972058572117)) < 1e-8)(trippel(1)), "Hvilket fakultet hører til andre potens av t?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.2706705664732254)) < 1e-8)(trippel(2)), "Sjekk verdien av trippel(2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(trippel(0)), "Sjekk verdien av trippel(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.024337524470981402)) < 1e-8)(trippel(0.25)), "Sjekk verdien av trippel(0.25)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.18393972058572117)) < 1e-8)(trippel(1)), "Hvilket fakultet hører til andre potens av t?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2706705664732254)) < 1e-8)(trippel(2)), "Sjekk verdien av trippel(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(trippel(0)), "Sjekk verdien av trippel(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.024337524470981402)) < 1e-8)(trippel(0.25)), "Sjekk verdien av trippel(0.25)."
 
 ## RIGHT ##
 import math

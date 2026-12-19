@@ -6,7 +6,7 @@ title: "3 – Kapasitet"
 
 ## 3.1 Innføring
 
-Hvor mye plass er det igjen? En øvre grense forteller hvor mye vi kan bruke.
+Før vi velger mellom to leveranser, må vi vite hvilke av dem det er plass til i bilen. Kapasiteten setter en øvre grense for antall kasser vi kan ta med på én tur.
 
 ## 3.2 Eksempel
 
@@ -14,7 +14,7 @@ En bil med plass til 10 kasser har allerede 6. Det er plass til 4 til.
 
 ## 3.3 Tenk gjennom
 
-Hvor mange kasser er det plass til når bilen er full?
+Hvor mange ledige plasser har vi når bilen er tom? Hva med når bilen er full?
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
 
@@ -31,9 +31,11 @@ def ledig(n):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 8) < 1e-8)(ledig(2)), "Sjekk verdien av ledig(2)."
-assert (lambda v: type(v) in (int, float) and abs(v - 5) < 1e-8)(ledig(5)), "Sjekk verdien av ledig(5)."
-assert (lambda v: type(v) in (int, float) and abs(v - 6) < 1e-8)(ledig(4)), "Sjekk verdien av ledig(4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(ledig(0)), "En tom bil har alle plassene ledige."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(ledig(10)), "Hvor mange plasser er ledige når bilen er full?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 8) < 1e-8)(ledig(2)), "Sjekk verdien av ledig(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 5) < 1e-8)(ledig(5)), "Sjekk verdien av ledig(5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 6) < 1e-8)(ledig(4)), "Sjekk verdien av ledig(4)."
 
 ## RIGHT ##
 def ledig(n):

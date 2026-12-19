@@ -57,7 +57,7 @@ def check_taylor():
     # This detects a missing factor of 1/2 in the Hessian term.
     gap = (3 - env["Z1"])**2 / 6
     np.testing.assert_allclose(env["Z3"] - env["Z1"], gap, atol=1e-14)
-    np.testing.assert_allclose(env["feil"], gap, atol=1e-14)
+    np.testing.assert_allclose(env["absolutt_feil"], gap, atol=1e-14)
     np.testing.assert_allclose(gap.max(), 8/3 - np.sqrt(7))
 
 

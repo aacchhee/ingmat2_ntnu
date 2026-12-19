@@ -36,8 +36,8 @@ def examples(name, figures=False):
             data[label] = env
             if name == "optimisation/g" and "matplotlib" in code:
                 stem = label.removeprefix("opti-g-")
-                short_plot = stem in ("search-profil", "fit-linje")
-                assert ("#| code-fold: true" in code) == (not short_plot), label
+                assert "#| code-fold: true" not in code, label
+                assert "plt.show()" in code, label
                 large = stem in ("descent-bowl", "search-baner")
                 image = path.with_suffix(".webp") if large else path.with_name(stem + ".webp")
                 if f"]({image.name})" in text:
@@ -56,10 +56,17 @@ def optimisation(data):
     assert changed["i"] == 0
     for short, plot in [("gittertall", "rutenett"), ("tilfeldige", "trekk")]:
         assert_allclose(data["opti-g-search-"+short]["best"], data["opti-g-search-"+plot]["best"])
+    for name in ("gittertall", "rutenett"):
+        grid = data["opti-g-search-" + name]
+        assert_allclose(grid["best"], 2/9)
+        assert run(grid["source"].replace("n = 4", "n = 5"), name)["best"] == 0
+    assert data["opti-g-descent-toleranse"]["k"] == 10
     assert_allclose(data["opti-g-descent-tall"]["ny"], data["opti-g-descent-snitt"]["ny"])
-    assert_allclose(data["opti-g-fit-tall"]["avvik"], [0, 0.5, -1, 0.5, 0])
-    assert_allclose(data["opti-g-fit-avvik"]["avvik"]**2, [0.25, 0, 2.25, 0, 0.25])
-    assert_allclose(data["opti-g-models-rate"]["avvik"], data["opti-g-models-kopp"]["avvik"])
+    assert_allclose(data["opti-g-fit-tall"]["avvikene"], [0, 0.5, -1, 0.5, 0])
+    assert_allclose(data["opti-g-fit-avvik"]["avvikene"]**2, [0.25, 0, 2.25, 0, 0.25])
+    shifted = run(data["opti-g-fit-avvik"]["source"].replace("b = 0", "b = 0.5"), "intercept")
+    assert_allclose(shifted["avvikene"], data["opti-g-fit-tall"]["avvikene"])
+    assert_allclose(data["opti-g-models-rate"]["avvikene"], data["opti-g-models-kopp"]["avvikene"])
     assert_allclose([data["opti-g-fit-beregn"][k] for k in ("a", "b")], [0.5, 0.5])
     chart = data["opti-g-search-baner"]
     ends = [(line.get_xdata()[-1], line.get_ydata()[-1])
@@ -86,9 +93,17 @@ def optimisation(data):
         result = data["opti-g-" + label]["svar"]
         assert result.success, label
         assert_allclose(result.x, point, atol=1e-5)
+    cooling = data["opti-g-models-tilpasning"]
+    residuals = cooling["svar"].fun
+    assert_allclose(residuals, cooling["avvik"](cooling["svar"].x))
+    assert_allclose(sum(residuals**2), 2*cooling["svar"].cost)
+    together = run(cooling["source"] + "\n" + data["opti-g-models-parabel"]["source"], "models")
+    assert_allclose(together["avvik"]([0.1]), cooling["avvik"]([0.1]))
+    rerun = run(cooling["source"].replace("[0.05]", "[0.15]"), "second start")
+    assert_allclose(rerun["svar"].x, cooling["svar"].x)
     dual = data["opti-g-dual-kontroll"]
     assert dual["plan_ok"] and dual["priser_ok"]
-    assert dual["tilbud"] == dual["inntekt"] == 2625 == -data["opti-g-linear-linprog"]["svar"].fun
+    assert dual["tilbudssum"] == dual["inntekt"] == 2625 == -data["opti-g-linear-linprog"]["svar"].fun
     plans = data["opti-g-dual-skruer"]["printed"].splitlines()[1:]
     assert sorted(row for row in plans if row.endswith(" 800")) == ["1 2 800", "2 0 800"]
     assert max(int(row.split()[-1]) for row in plans) == 800
@@ -111,6 +126,9 @@ def weekly_problems(data):
         # Both profiles fit the same initial data, only one solves the PDE.
         assert bool(np.isclose(e["b"], 0.25*(np.pi/8)**2)) == (denominator == 256)
 
+    assert_allclose(data["rod-g-gitter"]["x"], np.arange(5))
+    fine = trial("rod-g-gitter", {"antall_punkter = 5": "antall_punkter = 9"})
+    assert_allclose(fine["x"], np.arange(9)/2)
     assert_allclose(data["grid-g-poisson"]["u"], [24, 26, 26])
     for n in (2, 4, 8, 16):
         e = trial("grid-g-oppgave", {"n = 2": f"n = {n}", "b[j] = 0": "b[j] = h**2*12*x**2"})
@@ -119,9 +137,14 @@ def weekly_problems(data):
         assert_allclose(e["u"] - (20+x-x**4), -x*(1-x)/n**2, atol=1e-12)
 
     chart = data["plate-g-kart"]
+    for label, shape in [("plate-g-kilde", (3, 4)), ("plate-g-kart", (2, 2))]:
+        image = data[label]["bilde"]
+        assert image.origin == "upper" and image.get_clim() == (20, 80)
+        assert image.get_array().shape == shape
     assert_allclose(chart["kart"], [[42.5, 42.5], [27.5, 27.5]])
     assert_allclose(chart["A"] @ chart["u"], chart["b"])
     assert_allclose(data["plate-g-oppgave"]["u"], 20)
+    assert sorted(data["plate-g-oppgave"]["naboer"][4]) == [1, 3, 5, 7]
     for i, q, centre in [(0, 30, 21.875), (1, 30, 23.75), (4, 30, 31.25), (1, 80, 30)]:
         e = trial("plate-g-oppgave", {"plass = 0": f"plass = {i}", "q = 30": f"q = {q}",
                                      "# Legg til bidraget fra varmeelementet her": "b[plass] += q*h**2"})
@@ -138,7 +161,7 @@ def weekly_problems(data):
         for n, m in [(8, 32), (16, 128)]:
             e = trial("rod-g-oppgave", {"kappa = 0.10": f"kappa = {kappa}",
                                         "n = 8": f"n = {n}", "m = 32": f"m = {m}",
-                                        "ny[i] = u[i]": "ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])"})
+                                        "ny_rad[i] = u[i]": "ny_rad[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])"})
             target = 20 + 40*np.exp(-kappa*8*(np.pi/4)**2)
             assert e["r"] <= 0.5 and (max(e["u"]) <= 32) == (target <= 32)
             assert_allclose(max(e["u"]), target, atol=0.3)
@@ -165,11 +188,13 @@ def weekly_problems(data):
     for speed in (0, 1):
         errors = []
         for n in (20, 40):
-            e = trial("string-g-oppgave", {"n = 20": f"n = {n}", "fart = 0": f"fart = {speed}",
+            e = trial("string-g-oppgave", {"n = 20": f"n = {n}", "v_midt = 0": f"v_midt = {speed}",
                                            "dt*v[i]": "dt*v[i] + nu**2*D/2",
                                            "2*u[i] - forrige[i]": "2*u[i] - forrige[i] + nu**2*D"})
             k = np.pi/10
             exact = 2*np.cos(k*e["tid"]) + speed*np.sin(k*e["tid"])/k
+            assert e["nu"] == 0.5
+            assert_allclose(e["midt"][round(5/e["dt"])], speed/k, atol=0.01)
             assert_allclose(e["u"][[0, -1]], 0)
             errors.append(max(abs(e["midt"]-exact)))
         assert errors[0] < 0.025 and errors[1] < 0.26*errors[0]
@@ -207,7 +232,7 @@ def pde(data):
         "readings": ("[sted][tid]", "[tid][sted]", "0 20\n1 30\n2 35"),
         "grid": ("hoyre)/h", "hoyre)/h**2", "1 2.0\n0.5 2.0\n0.25 2.0"),
         "plate": ("[120, 120+varme]", "[120+varme, 120]", "44.0 41.0"),
-        "rod": ("ny[i-1]", "u[i-1]", "[20, 35.0, 50.0, 35.0, 20]"),
+        "rod": ("neste[i-1]", "u[i-1]", "[20, 35.0, 50.0, 35.0, 20]"),
         "flow": ("[0] + u[:-1]", "u[1:] + [0]", "Steg 3 [1, 0, 0, 0, 0]\nSteg 4 [0, 0, 0, 0, 0]"),
         "string": ("+ forrige[i]", "- forrige[i]", "Steg 4 [0, 0, -2, 0, 0]"),
     }

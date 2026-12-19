@@ -31,9 +31,10 @@ def endring(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 1) < 1e-8)(endring(2, 3)), "Sjekk verdien av endring(2, 3)."
-assert (lambda v: type(v) in (int, float) and abs(v - -4) < 1e-8)(endring(5, 1)), "Sjekk verdien av endring(5, 1)."
-assert (lambda v: type(v) in (int, float) and abs(v - 0) < 1e-8)(endring(4, 4)), "Sjekk verdien av endring(4, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(endring(2, 3)), "Sjekk verdien av endring(2, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(endring(2, 1.5)), "Spenningen kan falle med mindre enn én volt."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-4)) < 1e-8)(endring(5, 1)), "Sjekk verdien av endring(5, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(endring(4, 4)), "Sjekk verdien av endring(4, 4)."
 
 ## RIGHT ##
 def endring(a, b):

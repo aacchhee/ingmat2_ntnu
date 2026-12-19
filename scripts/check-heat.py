@@ -84,6 +84,12 @@ def check_plate(cells):
         np.testing.assert_allclose(image.get_array(), u[j].reshape(m, n).T)
         assert f"{t[j]:.3f}" in plate["ax"].get_title()
 
+    # Changing how often we draw a frame must leave the time grid unchanged.
+    fewer = run(cells["m13-1-4"].replace("stride = 100", "stride = 200"))
+    assert fewer["frame_idx"] == plate["frame_idx"][::2]
+    np.testing.assert_array_equal(fewer["t"], t)
+    np.testing.assert_allclose(fewer["u"][-1], u[-1])
+
 
 if __name__ == "__main__":
     check_rod(examples("heat1d"))

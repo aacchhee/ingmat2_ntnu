@@ -19,11 +19,11 @@ def flate(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(0, 3)), "Hvilken koordinat kan du endre uten at høyden endrer seg?"
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(4, 3)), "Sjekk verdien av flate(4, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(flate(-2, -1)), "Sjekk verdien av flate(-2, -1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(flate(1, 0)), "Sjekk verdien av flate(1, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(flate(0,.5)), "flate(0,.5) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(0, 3)), "Hvilken koordinat kan du endre uten at høyden endrer seg?"
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(flate(4, 3)), "Sjekk verdien av flate(4, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(flate(-2, -1)), "Sjekk verdien av flate(-2, -1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(flate(1, 0)), "Sjekk verdien av flate(1, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(flate(0,.5)), "flate(0,.5) skal gi 0.25."
 
 ## RIGHT ##
 def flate(x, y):
@@ -47,10 +47,10 @@ def sumflate(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(sumflate(1, 2)), "Legg sammen før du kvadrerer."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sumflate(-2, 2)), "Sjekk verdien av sumflate(-2, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sumflate(-3, 1)), "Sjekk verdien av sumflate(-3, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(sumflate(0, 0.5)), "Sjekk verdien av sumflate(0, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(sumflate(1, 2)), "Legg sammen før du kvadrerer."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sumflate(-2, 2)), "Sjekk verdien av sumflate(-2, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sumflate(-3, 1)), "Sjekk verdien av sumflate(-3, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(sumflate(0, 0.5)), "Sjekk verdien av sumflate(0, 0.5)."
 
 ## RIGHT ##
 def sumflate(x, y):
@@ -74,11 +74,11 @@ def startpunkt(x, t, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(startpunkt(3, 0, 2)), "I dette kapitlet står c på høyre side av ligningen. Kontroller fortegnet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(startpunkt(1, 2, 3)), "Sjekk verdien av startpunkt(1, 2, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(startpunkt(-1, 0.5, -2)), "Sjekk verdien av startpunkt(-1, 0.5, -2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(startpunkt(4, 2, 0)), "Sjekk verdien av startpunkt(4, 2, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(startpunkt(0,.5,1)), "startpunkt(0,.5,1) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(startpunkt(3, 0, 2)), "Når t er null, er signalet fremdeles i startposisjonen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(startpunkt(1, 2, 3)), "I 1.2 står c på høyre side av ligningen. Hvor var signalet før det flyttet seg mot venstre?"
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(startpunkt(-1, 0.5, -2)), "Sjekk verdien av startpunkt(-1, 0.5, -2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(startpunkt(4, 2, 0)), "Sjekk verdien av startpunkt(4, 2, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(startpunkt(0,.5,1)), "startpunkt(0,.5,1) skal gi 0.5."
 
 ## RIGHT ##
 def startpunkt(x, t, c):
@@ -105,10 +105,10 @@ def signal(x, t):
     return s
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(signal(-2, 0)), "Bruk den nye profilen på hele det forskjøvne argumentet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(signal(1, 2)), "Sjekk verdien av signal(1, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(signal(-1, 1)), "Sjekk verdien av signal(-1, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(signal(0, 0.5)), "Sjekk verdien av signal(0, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(signal(-2, 0)), "Bruk den nye profilen på hele det forskjøvne argumentet."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(signal(1, 2)), "Sjekk verdien av signal(1, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(signal(-1, 1)), "Sjekk verdien av signal(-1, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(signal(0, 0.5)), "Sjekk verdien av signal(0, 0.5)."
 
 ## RIGHT ##
 def signal(x, t):
@@ -134,11 +134,11 @@ def operator(ux, uy):
     return ux**2 + uy
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(operator(3, 2)), "En faktor på to og en eksponent på to har ulik virkning."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(operator(-1, 1)), "Sjekk verdien av operator(-1, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(operator(0, 4)), "Sjekk verdien av operator(0, 4)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(operator(1, -2)), "Sjekk verdien av operator(1, -2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(operator(.25,0)), "operator(.25,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(operator(3, 2)), "En faktor på to og en eksponent på to har ulik virkning."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(operator(-1, 1)), "Sjekk verdien av operator(-1, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(operator(0, 4)), "Sjekk verdien av operator(0, 4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(operator(1, -2)), "Sjekk verdien av operator(1, -2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(operator(.25,0)), "operator(.25,0) skal gi 0.5."
 
 ## RIGHT ##
 def operator(ux, uy):
@@ -155,7 +155,9 @@ def operator(ux, uy):
 
 En sensor følger en bølgetopp. Ved $t=0$ er høyden $u(x,0)=e^{-x^2}$. Vi skal løse $u_t=2u_x$ på hele tallinjen. Koden gir riktig startprofil, men beveger toppen seg riktig vei?
 
-Kjør koden. Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
+Se på `x` og `start` før du kjører programmet. Hvilken $x$-verdi gir størst høyde ved start? Ved $t=0{,}5$ skal toppen ha flyttet seg. Skal den ligge til venstre eller til høyre for startposisjonen?
+
+Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
 
 ```{pyodide-python}
 #| label: debug-pde-1

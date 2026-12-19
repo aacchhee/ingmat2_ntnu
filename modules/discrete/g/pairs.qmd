@@ -6,7 +6,9 @@ title: "1 – Par og oddetall"
 
 ## 1.1 Innføring
 
-Blir det en person til overs når vi lager par? Når vi deler et heltall på 2, er resten enten 0 eller 1.
+Husker du de ni indre punktene i [platen fra uke 3](plate.qmd#ukesoppgave)? Hvis vi setter ni målepunkter sammen to og to, hvor mange blir til overs?
+
+Vi kan stille det samme spørsmålet om personer som danner par. Når vi deler et heltall på 2, er resten enten 0 eller 1.
 
 ## 1.2 Eksempel
 
@@ -20,7 +22,7 @@ Hvor mange blir til overs med 12 personer?
 
 #### 1. Par og oddetall
 
-Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren %. Bytt ut `pass` med en linje som begynner med `return`.
+Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren `%`. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
 #| label: discrete-g-pairs
@@ -31,9 +33,10 @@ def til_overs(n):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 0) < 1e-8)(til_overs(2)), "Sjekk verdien av til_overs(2)."
-assert (lambda v: type(v) in (int, float) and abs(v - 1) < 1e-8)(til_overs(5)), "Sjekk verdien av til_overs(5)."
-assert (lambda v: type(v) in (int, float) and abs(v - 0) < 1e-8)(til_overs(4)), "Sjekk verdien av til_overs(4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(2)), "Sjekk verdien av til_overs(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(5)), "Sjekk verdien av til_overs(5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(4)), "Sjekk verdien av til_overs(4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(9)), "Lag par av de ni målepunktene. Hvor mange mangler en partner?"
 
 ## RIGHT ##
 def til_overs(n):

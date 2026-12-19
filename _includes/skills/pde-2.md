@@ -19,9 +19,10 @@ def steg(a, b, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 4)), "Her teller n mellomrommene, ikke punktene."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(steg(-2, 4, 3)), "Sjekk verdien av steg(-2, 4, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(steg(2, 7, 1)), "Sjekk verdien av steg(2, 7, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 4)), "Her teller n mellomrommene, ikke punktene."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(steg(-2, 4, 3)), "Sjekk verdien av steg(-2, 4, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(steg(2, 7, 1)), "Sjekk verdien av steg(2, 7, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) < 1e-8)(steg(0, 1, 3)), "Unngå å runde av svaret når du deler strekningen i tre."
 
 ## RIGHT ##
 def steg(a, b, n):
@@ -45,10 +46,10 @@ def frem(f0, f1, h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(frem(1, 3, 0.5)), "Hele verdiendringen skal deles på avstanden."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(frem(3, 1, 2)), "Sjekk verdien av frem(3, 1, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(frem(2, 2, 0.1)), "Sjekk verdien av frem(2, 2, 0.1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(frem(0,1,2)), "frem(0,1,2) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(frem(1, 3, 0.5)), "Hele verdiendringen skal deles på avstanden."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(frem(3, 1, 2)), "Sjekk verdien av frem(3, 1, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(frem(2, 2, 0.1)), "Sjekk verdien av frem(2, 2, 0.1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(frem(0,1,2)), "frem(0,1,2) skal gi 0.5."
 
 ## RIGHT ##
 def frem(f0, f1, h):
@@ -72,12 +73,13 @@ def verdi(z, i, j):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(verdi([[1, 2], [3, 4]], 0, 1)), "Velg først raden og deretter kolonnen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(verdi([[1, 2], [3, 4]], 1, 0)), "Sjekk verdien av verdi([[1, 2], [3, 4]], 1, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(verdi([[0, 1, 3], [4, 2, 7]], 1, 1)), "Sjekk verdien av verdi([[0, 1, 3], [4, 2, 7]], 1, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(verdi([[9, 5], [2, 1]], 0, 0)), "Sjekk verdien av verdi([[9, 5], [2, 1]], 0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(verdi([[.5]],0,0)), "verdi([[.5]],0,0) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (6)) < 1e-8)(verdi([[1, 2, 3], [4, 5, 6]], 1, 2)), "verdi([[1, 2, 3], [4, 5, 6]], 1, 2) skal gi 6."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(verdi([[1, 2], [3, 4]], 0, 1)), "Velg først raden og deretter kolonnen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(verdi([[1, 2], [3, 4]], 1, 0)), "Sjekk verdien av verdi([[1, 2], [3, 4]], 1, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(verdi([[0, 1, 3], [4, 2, 7]], 1, 1)), "Sjekk verdien av verdi([[0, 1, 3], [4, 2, 7]], 1, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(verdi([[9, 5], [2, 1]], 0, 0)), "Sjekk verdien av verdi([[9, 5], [2, 1]], 0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(verdi([[.5]],0,0)), "verdi([[.5]],0,0) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (6)) < 1e-8)(verdi([[1, 2, 3], [4, 5, 6]], 1, 2)), "verdi([[1, 2, 3], [4, 5, 6]], 1, 2) skal gi 6."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2.5)) < 1e-8)(verdi([[4, -2.5], [0, 1]], 0, 1)), "Ta med fortegnet på verdien i rutenettet."
 
 ## RIGHT ##
 def verdi(z, i, j):
@@ -103,11 +105,11 @@ def sentral(venstre, midt, hoyre, h):
     return (hoyre-midt)/h
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sentral(1, 4, 9, 1)), "Avstanden fra venstre til høyre er to steg."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(sentral(4, 2, 1, 0.5)), "Sjekk verdien av sentral(4, 2, 1, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sentral(2, 5, 2, 2)), "Sjekk verdien av sentral(2, 5, 2, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(sentral(0,0,1,1)), "sentral(0,0,1,1) skal gi 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.25)) < 1e-8)(sentral(1, 4, 6, 2)), "sentral(1, 4, 6, 2) skal gi 1.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(sentral(1, 4, 9, 1)), "Avstanden fra venstre til høyre er to steg."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(sentral(4, 2, 1, 0.5)), "Sjekk verdien av sentral(4, 2, 1, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(sentral(2, 5, 2, 2)), "Sjekk verdien av sentral(2, 5, 2, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(sentral(0,0,1,1)), "sentral(0,0,1,1) skal gi 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.25)) < 1e-8)(sentral(1, 4, 6, 2)), "sentral(1, 4, 6, 2) skal gi 1.25."
 
 ## RIGHT ##
 def sentral(venstre, midt, hoyre, h):
@@ -131,11 +133,11 @@ def partiell(f, x, y, h):
     return (f(x+h, y) - f(x, y))/h
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(partiell(lambda x,y: x+3*y, 1, 2, 0.5)), "Flytt punktet langs y-aksen og behold x."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(partiell(lambda x,y: x*y, -2, 1, 0.25)), "For f(x, y) = x*y blir stigningstallet i y lik x."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(partiell(lambda x,y: y*y, 1, 2, 1)), "For f(x, y) = y**2 og y = 2 skal et steg på 1 gi 5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(partiell(lambda x,y: y/2,0,0,1)), "For f(x, y) = y/2 er stigningstallet 0.5."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(partiell(lambda x,y: y*y, 1, 2, 0.5)), "For f(x, y) = y**2 og y = 2 skal et steg på 0.5 gi 4.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(partiell(lambda x,y: x+3*y, 1, 2, 0.5)), "Flytt punktet langs y-aksen og behold x."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(partiell(lambda x,y: x*y, -2, 1, 0.25)), "For f(x, y) = x*y blir stigningstallet i y lik x."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(partiell(lambda x,y: y*y, 1, 2, 1)), "For f(x, y) = y**2 og y = 2 skal et steg på 1 gi 5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(partiell(lambda x,y: y/2,0,0,1)), "For f(x, y) = y/2 er stigningstallet 0.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(partiell(lambda x,y: y*y, 1, 2, 0.5)), "For f(x, y) = y**2 og y = 2 skal et steg på 0.5 gi 4.5."
 
 ## RIGHT ##
 def partiell(f, x, y, h):
@@ -151,6 +153,8 @@ def partiell(f, x, y, h):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 Flaten $u(x,y)=(x+y)^2$ løser $u_x=u_y$. Koden sammenligner de to deriverte i hvert indre punkt. På et kvadratisk rutenett ser alt riktig ut.
+
+Se på `u[1:-1, 2:]` før du kjører koden. Hvilken nabo til `u[1, 1]` kommer først i dette utsnittet? Når du går fra 21 til 41 punkter langs $y$, hva skjer med avstanden til naboen over?
 
 Kjør med 21 punkter i hver retning. Endre deretter bare antallet i $y$-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under $10^{-10}$.
 

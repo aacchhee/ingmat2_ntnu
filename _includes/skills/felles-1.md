@@ -19,10 +19,10 @@ def hoyde(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(hoyde(2, 3)), "Kvadrer x og ta med hele bidraget fra y."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(hoyde(-3, 1)), "Sjekk verdien av hoyde(-3, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(hoyde(0, -2)), "Sjekk verdien av hoyde(0, -2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(hoyde(0.5, 0)), "Sjekk verdien av hoyde(0.5, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(hoyde(2, 3)), "Kvadrer x og ta med hele bidraget fra y."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (11)) < 1e-8)(hoyde(-3, 1)), "Sjekk verdien av hoyde(-3, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-4)) < 1e-8)(hoyde(0, -2)), "Sjekk verdien av hoyde(0, -2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(hoyde(0.5, 0)), "Sjekk verdien av hoyde(0.5, 0)."
 
 ## RIGHT ##
 def hoyde(x, y):
@@ -46,10 +46,10 @@ def punkt(t):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -1))))(punkt(0)), "Den første koordinaten er parameteren selv."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-2, 3))))(punkt(-2)), "Sjekk verdien av punkt(-2)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (1, 0))))(punkt(1)), "Sjekk verdien av punkt(1)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -0.75))))(punkt(0.5)), "Sjekk verdien av punkt(0.5)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -1))))(punkt(0)), "Den første koordinaten er parameteren selv."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-2, 3))))(punkt(-2)), "Sjekk verdien av punkt(-2)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (1, 0))))(punkt(1)), "Sjekk verdien av punkt(1)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -0.75))))(punkt(0.5)), "Sjekk verdien av punkt(0.5)."
 
 ## RIGHT ##
 def punkt(t):
@@ -73,10 +73,10 @@ def nivaa(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (25)) < 1e-8)(nivaa(3, 4)), "Kvadrer koordinatene hver for seg før du legger sammen."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(nivaa(-1, 1)), "Sjekk verdien av nivaa(-1, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(nivaa(0, 0)), "Sjekk verdien av nivaa(0, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4.25)) < 1e-8)(nivaa(2, -0.5)), "Sjekk verdien av nivaa(2, -0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (25)) < 1e-8)(nivaa(3, 4)), "Kvadrer koordinatene hver for seg før du legger sammen."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(nivaa(-1, 1)), "Sjekk verdien av nivaa(-1, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(nivaa(0, 0)), "Sjekk verdien av nivaa(0, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.25)) < 1e-8)(nivaa(2, -0.5)), "Sjekk verdien av nivaa(2, -0.5)."
 
 ## RIGHT ##
 def nivaa(x, y):
@@ -102,10 +102,10 @@ def bane(t):
     return (t, t**2)
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 7))))(bane(2)), "bane(2) skal gi (2, 7)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3))))(bane(0)), "bane(0) skal gi (0, 3)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bane(-1)), "bane(-1) skal gi (-1, 4)."
-assert (lambda resultat: hasattr(resultat, "__len__") and len(resultat) == 2 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, 3.25))))(bane(0.5)), "bane(0.5) skal gi (0.5, 3.25)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 7))))(bane(2)), "bane(2) skal gi (2, 7)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 3))))(bane(0)), "bane(0) skal gi (0, 3)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(bane(-1)), "bane(-1) skal gi (-1, 4)."
+assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, 3.25))))(bane(0.5)), "bane(0.5) skal gi (0.5, 3.25)."
 
 ## RIGHT ##
 def bane(t):
@@ -130,10 +130,10 @@ def snitt(x):
     return x**2 + y**2
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(snitt(0)), "Hold y fast på den nye verdien mens x varierer."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(snitt(2)), "Sjekk verdien av snitt(2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (18)) < 1e-8)(snitt(-3)), "Sjekk verdien av snitt(-3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9.25)) < 1e-8)(snitt(0.5)), "Sjekk verdien av snitt(0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(snitt(0)), "Hold y fast på den nye verdien mens x varierer."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (13)) < 1e-8)(snitt(2)), "Sjekk verdien av snitt(2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (18)) < 1e-8)(snitt(-3)), "Sjekk verdien av snitt(-3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9.25)) < 1e-8)(snitt(0.5)), "Sjekk verdien av snitt(0.5)."
 
 ## RIGHT ##
 def snitt(x):

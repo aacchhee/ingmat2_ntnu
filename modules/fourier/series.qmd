@@ -4,6 +4,8 @@ title: "1 – Svingninger og fourierrekker"
 
 **Uke 1 av 5** · En gitar og en fløyte kan spille samme tone og likevel låte helt forskjellig. Vi skal lete etter de enkelte svingningene i et sammensatt signal. Til slutt bruker vi dem til å regne ut effekten i en motstand.
 
+Har du sett på varmeledning i en plate? Der kunne temperaturen langs en kant følge en sinuskurve. Nå spør vi hvordan vi kan bygge opp en mer sammensatt kurve ved å legge sammen enkle svingninger.
+
 ::: {.panel-tabset}
 
 ## 1.1 Periode og fase {#periode}
@@ -37,6 +39,8 @@ I $3\sin(3x+2)$ er amplituden 3 og perioden $2\pi/3$. Kurven er flyttet $2/3$ mo
 ### Se én endring om gangen
 
 Start med `A = 1`, `w = 1` og `fase = 0`. Prøv så å endre ett av tallene til verdien i eksemplet over. Den grå kurven er til sammenligning.
+
+`plt.subplots()` gir oss hele figuren `fig` og tegneområdet `ax`. Med `ax.plot` tegner vi en kurve i dette området.
 
 ```{pyodide-python}
 #| label: fourier-svingning
@@ -100,6 +104,8 @@ Når du deriverer en sinus eller cosinus med vinkel $kx+\varphi$, må du gange m
 Vi kjenner bare $f(x)=x^2$ for $0\le x<1$. Vi kan lage en **periodisk utvidelse** ved å gjenta dette stykket med periode 1. Da gir $1{,}5$ samme verdi som $0{,}5$, altså $0{,}25$. For $-0{,}2$ går vi én periode fram til $0{,}8$.
 
 I Python gir `x % 1` den delen som ligger i intervallet $[0,1)$. Prøv også med et negativt tall.
+
+Løkken gjentar de tre innrykkede linjene for hver verdi av `start`. Først tegner vi kurven og endepunktene fra $-1$ til 0, så fra 0 til 1 og til slutt fra 1 til 2.
 
 ```{pyodide-python}
 #| label: fourier-gjenta
@@ -179,7 +185,16 @@ $$
 
 ### Hvor godt passer ti bølger?
 
-Prøv `N = 1`, `10` og `60`. Legg spesielt merke til hva som skjer ved $x=2$. Start med gjennomsnittet og legg til én bølge om gangen.
+Start med gjennomsnittet 1 og legg til én bølge om gangen. Ved $x=1/4$ gir de to første rundene
+
+$$
+\begin{aligned}
+S_1&=1-\frac{2\sin(\pi/4)}{\pi}=1-\frac{\sqrt{2}}{\pi},\\
+S_2&=S_1-\frac{2\sin(\pi/2)}{2\pi}=S_1-\frac{1}{\pi}.
+\end{aligned}
+$$
+
+`np.ones_like(x)` gir oss én ener for hvert punkt i `x`. `range(1, N+1)` gir heltallene fra 1 til og med `N`. Hver runde oppdaterer `s` i alle punktene samtidig. Prøv `N = 1`, `2`, `10` og `60`. Hva skjer ved $x=2$?
 
 ```{pyodide-python}
 #| label: fourier-sagtann
@@ -192,12 +207,12 @@ s = np.ones_like(x)
 for n in range(1, N+1):
     s = s - 2*np.sin(n*np.pi*x)/(n*np.pi)
 
-fig, ax = plt.subplots(figsize=(6, 3))
+fig, ax = plt.subplots(figsize=(6, 3), layout="constrained")
 ax.plot([0, 2], [0, 2], "--", color="0.4", label="Sagtann")
 ax.plot([2, 4], [0, 2], "--", color="0.4")
 ax.plot(x, s, label=f"{N} ledd etter konstanten")
 ax.set(xlabel="x", ylabel="Verdi")
-ax.legend()
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncols=2)
 plt.show()
 ```
 
@@ -271,13 +286,15 @@ Gjennomsnittseffekten i watt er $\tfrac12(1+1/9+1/4)=49/72$. Kontroller med jevn
 import numpy as np
 
 t = np.linspace(0, 2*np.pi, 1000, endpoint=False)
-v = np.cos(t) - np.sin(2*t)/3 + np.cos(3*t)/2
-effekt = np.mean(v**2)
-print("Fra målingene:", effekt, "W")
-print("Fra bølgene:", (1 + 1/9 + 1/4)/2, "W")
+konstant = 0
+v = konstant + np.cos(t) - np.sin(2*t)/3 + np.cos(3*t)/2
+maalt_effekt = np.mean(v**2)
+fra_rekken = konstant**2 + (1 + 1/9 + 1/4)/2
+print("Fra målingene:", maalt_effekt, "W")
+print("Fra bølgene:", fra_rekken, "W")
 ```
 
-Prøv å legge 2 volt til hele signalet. Før du kjører, bruk konstantleddet til å anslå hvor mye effekten øker.
+Sett `konstant = 2` for å legge 2 volt til hele signalet. Konstantleddet er $a_0/2$. Hvor mye øker effekten når vi legger til kvadratet av dette leddet? Regn først og sammenlign så de to utskriftene.
 
 ## 1.7 Basic python {#basicpython quiz=basic-python}
 
@@ -296,10 +313,10 @@ def hertz(T):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(hertz(0.2)), "Hvor mange perioder på 0,2 s får du plass til i ett sekund?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(hertz(1)), "Sjekk verdien av hertz(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(hertz(2)), "Sjekk verdien av hertz(2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (200.0)) < 1e-8)(hertz(0.005)), "Sjekk verdien av hertz(0.005)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(hertz(0.2)), "Hvor mange perioder på 0,2 s får du plass til i ett sekund?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(hertz(1)), "Sjekk verdien av hertz(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(hertz(2)), "Sjekk verdien av hertz(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (200.0)) < 1e-8)(hertz(0.005)), "Sjekk verdien av hertz(0.005)."
 
 ## RIGHT ##
 def hertz(T):
@@ -325,10 +342,10 @@ def vinkel(hz):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(vinkel(1)), "Hvor mange radianer er én hel runde?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(vinkel(2)), "Sjekk verdien av vinkel(2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(vinkel(0)), "Sjekk verdien av vinkel(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (15.707963267948966)) < 1e-8)(vinkel(2.5)), "Sjekk verdien av vinkel(2.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(vinkel(1)), "Hvor mange radianer er én hel runde?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (12.566370614359172)) < 1e-8)(vinkel(2)), "Sjekk verdien av vinkel(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(vinkel(0)), "Sjekk verdien av vinkel(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (15.707963267948966)) < 1e-8)(vinkel(2.5)), "Sjekk verdien av vinkel(2.5)."
 
 ## RIGHT ##
 import math
@@ -356,10 +373,10 @@ def sprang(venstre, hoyre):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(sprang(2, 0)), "Hvor ligger midten mellom 2 og 0?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(sprang(-1, 1)), "Sjekk verdien av sprang(-1, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.5)) < 1e-8)(sprang(-3, -2)), "Sjekk verdien av sprang(-3, -2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(sprang(2, 5)), "Sjekk verdien av sprang(2, 5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(sprang(2, 0)), "Hvor ligger midten mellom 2 og 0?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(sprang(-1, 1)), "Sjekk verdien av sprang(-1, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-2.5)) < 1e-8)(sprang(-3, -2)), "Sjekk verdien av sprang(-3, -2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(sprang(2, 5)), "Sjekk verdien av sprang(2, 5)."
 
 ## RIGHT ##
 def sprang(venstre, hoyre):
@@ -385,10 +402,10 @@ def sagtann(n):
     return -2/math.pi
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.3183098861837907)) < 1e-8)(sagtann(2)), "Sammenlign første og andre koeffisient."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.6366197723675814)) < 1e-8)(sagtann(1)), "Sjekk verdien av sagtann(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.2122065907891938)) < 1e-8)(sagtann(3)), "Sjekk verdien av sagtann(3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.1061032953945969)) < 1e-8)(sagtann(6)), "Sjekk verdien av sagtann(6)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.3183098861837907)) < 1e-8)(sagtann(2)), "Sammenlign første og andre koeffisient."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.6366197723675814)) < 1e-8)(sagtann(1)), "Sjekk verdien av sagtann(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.2122065907891938)) < 1e-8)(sagtann(3)), "Sjekk verdien av sagtann(3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.1061032953945969)) < 1e-8)(sagtann(6)), "Sjekk verdien av sagtann(6)."
 
 ## RIGHT ##
 import math
@@ -416,10 +433,10 @@ def effekt(a, b):
     return a**2/2
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(effekt(0, 2)), "Prøv først en ren sinustone."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(effekt(1, 0)), "Sjekk verdien av effekt(1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.5)) < 1e-8)(effekt(-2, 3)), "Sjekk verdien av effekt(-2, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.625)) < 1e-8)(effekt(0.5, -1)), "Sjekk verdien av effekt(0.5, -1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(effekt(0, 2)), "Prøv først en ren sinustone."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(effekt(1, 0)), "Sjekk verdien av effekt(1, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (6.5)) < 1e-8)(effekt(-2, 3)), "Sjekk verdien av effekt(-2, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.625)) < 1e-8)(effekt(0.5, -1)), "Sjekk verdien av effekt(0.5, -1)."
 
 ## RIGHT ##
 def effekt(a, b):

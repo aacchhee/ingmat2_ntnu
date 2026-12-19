@@ -17,6 +17,8 @@ Kall lengden av måleintervallet $a$. Vi vil lage en periode med lengde $L=2a$. 
 
 Så gjentar vi hele stykket. Prøv med $a=1$ og $f(x)=x^2$. Tenk gjennom hvilken av kurvene som skal ha negativ verdi ved $x=-0{,}5$.
 
+I Python fordeler `tegn, navn = (1, "Jevn")` et par på to navn. Da blir `tegn` lik 1 og `navn` lik `"Jevn"`. Løkken under fordeler tre verdier på samme måte. Først tegner vi i øverste felt `akser[0]` med fortegn 1. Så tegner vi i nederste felt `akser[1]` med fortegn −1.
+
 ```{pyodide-python}
 #| label: fourier-speiling
 import numpy as np
@@ -205,7 +207,9 @@ Prøv derimot å derivere en sagtann med et sprang i skjøten. Mellom sprangene 
 
 ### Sjekk ligningen først
 
-En **partiell differensialligning** inneholder partiellderiverte av en ukjent funksjon. I $u_t+u_x=0$ er $u=e^{x-t}$ en løsning fordi de to deriverte er motsatte. Det gjelder også $A+B e^{x-t}$ for konstanter $A,B$. Prøv $e^{x+t}$ og $e^{2x+t}$ på samme måte.
+En **partiell differensialligning** inneholder partiellderiverte av en ukjent funksjon. For $u(x,t)$ er $u_t$ endringen per tidsenhet på et fast sted, mens $u_x$ er stigningstallet langs $x$ ved fast tid.
+
+For $u=e^{x-t}$ får vi $u_t=-e^{x-t}$ og $u_x=e^{x-t}$. Dermed er $u_t+u_x=0$. Det gjelder også $A+B e^{x-t}$ for konstanter $A,B$. Prøv $e^{x+t}$ og $e^{2x+t}$ på samme måte.
 
 I en lineær ligning med null på høyre side kan vi legge sammen løsninger og gange dem med faste tall. Dette er **superposisjon**. Startverdier og verdier på kanten må kombineres med de samme vektene.
 
@@ -248,9 +252,13 @@ Ved $t=0{,}5$ er bare den korte bølgen synlig. Ved $t=2$ er hele startformen ti
 
 ### Samme start, en annen tidsfaktor
 
-Vi holder begge ender ved null og bruker **varmeligningen** $u_t=u_{xx}$, med varmeledningstall skalert til 1. Nå inngår bare den første tidsderiverte. Vi trenger starttemperaturen, og ingen egen startfart.
+Bruk samme startprofil $g$ som for strengen. Hvilken bølge jevnes ut først i en stav, den korte eller den lange? Har du allerede gjort en forutsigelse om dette, kan du nå sjekke den mot kurvene nedenfor.
 
-La $u_n(x,t)=\sin(n\pi x)T(t)$. Da må $T'=-(n\pi)^2T$. Med $T(0)=1$ får vi $T(t)=e^{-(n\pi)^2t}$. Bruk samme start som for strengen. Hvilken del av kurven forsvinner først?
+Vi holder endene ved samme temperatur $T_{\mathrm{ref}}$ og måler forskjellen $u=T-T_{\mathrm{ref}}$. En negativ verdi betyr at målepunktet er kaldere enn endene. For en ensartet stav uten varmekilder er **varmeligningen** $u_t=\kappa u_{xx}$. Den termiske diffusiviteten $\kappa$ er varmeledningstallet delt på varmekapasiteten per volumenhet. Har du sett varmeligningen skrevet med $c^2$ foran $u_{xx}$, er $\kappa=c^2$. Vi velger enheter slik at $\kappa=1$.
+
+I likevekt er $u_t=0$, så $u_{xx}=0$ og temperaturprofilen er en rett linje. Her er $u=0$ i begge ender, så i likevekt er $u=0$ overalt. På vei mot likevekt trenger vi bare én startbetingelse, $u(x,0)=g(x)$, fordi ligningen bare har én tidsderivert. For strengen med $u_{tt}$ måtte vi oppgi både utslag og fart ved start.
+
+Vi skiller sted og tid ved å prøve $u_n(x,t)=\sin(n\pi x)T_n(t)$. Tidsfaktoren må oppfylle $T_n'=-(n\pi)^2T_n$. Med $T_n(0)=1$ får vi $T_n(t)=e^{-(n\pi)^2t}$.
 
 ```{pyodide-python}
 #| label: fourier-stav
@@ -268,7 +276,7 @@ ax.legend()
 plt.show()
 ```
 
-I eksponenten står $n^2$. Det fjerde leddet dempes derfor til en bestemt andel på en sekstendedel av tiden det første bruker.
+Den korte bølgen dempes raskest. I eksponenten står $n^2$. Det fjerde leddet dempes derfor til en bestemt andel på en sekstendedel av tiden det første bruker. I midten er $u(1/2,t)=-3e^{-\pi^2t}$. Her stiger temperaturforskjellen fra $-3$ mot null.
 
 ### Fra to ledd til mange
 
@@ -288,7 +296,7 @@ For $g(x)=x/2$ i det åpne intervallet gir delvis integrasjon $b_n=(-1)^{n+1}/(n
 
 ## 2.6 Plate {#plate}
 
-### Tre kalde kanter og én med kjent temperatur
+### Tre kanter ved referansetemperaturen
 
 Vi venter til temperaturen står stille i en kvadratisk plate uten indre varmekilder. Nå er både $x$ og $y$ posisjoner mellom 0 og 1. **Laplaces ligning** er
 
@@ -296,7 +304,7 @@ $$
 u_{xx}+u_{yy}=0.
 $$
 
-Vi holder temperaturen null langs $x=0$, $y=0$ og $y=1$. På høyre kant gir vi temperaturen $u(1,y)=g(y)$. Dette er en verdi på kanten av platen. Her er det ingen tid i ligningen. Den samme ligningen beskriver også elektrisk potensial i et område uten ladning.
+Som for staven er $u$ forskjellen fra referansetemperaturen. Vi holder $u=0$ langs $x=0$, $y=0$ og $y=1$. Denne gangen legger vi den varierende profilen på høyre kant, $u(1,y)=g(y)$. Har du regnet på en plate med en sinuskurve langs øvre kant, kan du sammenligne retningen inn i platen i de to forsøkene. Her er det ingen tid i ligningen. Den samme ligningen beskriver også elektrisk potensial i et område uten ladning.
 
 ### Gå fra kanten og innover
 
@@ -328,7 +336,7 @@ ax.set(xlabel="x", ylabel="y")
 plt.show()
 ```
 
-Se langs høyre kant før du flytter blikket mot midten. Den korte bølgen merkes mest nær kanten. Prøv å tegne bare `ledd(4)` og deretter bare `ledd(1)`. Sjekk at alle tre kalde kanter fortsatt er null.
+Se langs høyre kant før du flytter blikket mot midten. Den korte bølgen merkes mest nær kanten. Prøv å tegne bare `ledd(4)` og deretter bare `ledd(1)`. Sjekk at temperaturforskjellen fortsatt er null på de tre andre kantene.
 
 ## 2.7 Basic python {#basicpython quiz=basic-python}
 
@@ -347,10 +355,10 @@ def odde(x):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(odde(-0.5)), "Sammenlign verdiene ved motsatte argumenter."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(odde(0.5)), "Sjekk verdien av odde(0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(odde(0)), "Sjekk verdien av odde(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.5625)) < 1e-8)(odde(-0.75)), "Sjekk verdien av odde(-0.75)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(odde(-0.5)), "Sammenlign verdiene ved motsatte argumenter."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(odde(0.5)), "Sjekk verdien av odde(0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(odde(0)), "Sjekk verdien av odde(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5625)) < 1e-8)(odde(-0.75)), "Sjekk verdien av odde(-0.75)."
 
 ## RIGHT ##
 def odde(x):
@@ -376,10 +384,10 @@ def bolgetall(n, a):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(bolgetall(1, 1)), "Hele den speilede perioden er dobbelt så lang som intervallet."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0943951023931953)) < 1e-8)(bolgetall(2, 3)), "Sjekk verdien av bolgetall(2, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (25.132741228718345)) < 1e-8)(bolgetall(4, 0.5)), "Sjekk verdien av bolgetall(4, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.71238898038469)) < 1e-8)(bolgetall(3, 2)), "Sjekk verdien av bolgetall(3, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.141592653589793)) < 1e-8)(bolgetall(1, 1)), "Hele den speilede perioden er dobbelt så lang som intervallet."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0943951023931953)) < 1e-8)(bolgetall(2, 3)), "Sjekk verdien av bolgetall(2, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (25.132741228718345)) < 1e-8)(bolgetall(4, 0.5)), "Sjekk verdien av bolgetall(4, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4.71238898038469)) < 1e-8)(bolgetall(3, 2)), "Sjekk verdien av bolgetall(3, 2)."
 
 ## RIGHT ##
 import math
@@ -409,10 +417,10 @@ def svingning(n, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(svingning(1, 0)), "Ved start skal formen være uendret."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(2, 0.5)), "Sjekk verdien av svingning(2, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(3, 1)), "Sjekk verdien av svingning(3, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.7071067811865476)) < 1e-8)(svingning(1, 0.25)), "Sjekk verdien av svingning(1, 0.25)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(svingning(1, 0)), "Ved start skal formen være uendret."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(2, 0.5)), "Sjekk verdien av svingning(2, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1.0)) < 1e-8)(svingning(3, 1)), "Sjekk verdien av svingning(3, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.7071067811865476)) < 1e-8)(svingning(1, 0.25)), "Sjekk verdien av svingning(1, 0.25)."
 
 ## RIGHT ##
 import math
@@ -442,10 +450,10 @@ def firkant(n):
     return 4/(math.pi*n)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(2)), "Hva skjer med telleren når n er et partall?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.2732395447351628)) < 1e-8)(firkant(1)), "Sjekk verdien av firkant(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4244131815783876)) < 1e-8)(firkant(3)), "Sjekk verdien av firkant(3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(4)), "Sjekk verdien av firkant(4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(2)), "Hva skjer med telleren når n er et partall?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.2732395447351628)) < 1e-8)(firkant(1)), "Sjekk verdien av firkant(1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.4244131815783876)) < 1e-8)(firkant(3)), "Sjekk verdien av firkant(3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(firkant(4)), "Sjekk verdien av firkant(4)."
 
 ## RIGHT ##
 import math
@@ -475,10 +483,10 @@ def demping(n, t):
     return math.exp(-math.pi**2*t)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6738254512314336)) < 1e-8)(demping(2, 0.01)), "Sammenlign tidsfaktorene for første og andre ledd."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.37270783885343794)) < 1e-8)(demping(1, 0.1)), "Sjekk verdien av demping(1, 0.1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(demping(3, 0)), "Sjekk verdien av demping(3, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.04249905628536254)) < 1e-8)(demping(4, 0.02)), "Sjekk verdien av demping(4, 0.02)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.6738254512314336)) < 1e-8)(demping(2, 0.01)), "Sammenlign tidsfaktorene for første og andre ledd."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.37270783885343794)) < 1e-8)(demping(1, 0.1)), "Sjekk verdien av demping(1, 0.1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(demping(3, 0)), "Sjekk verdien av demping(3, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.04249905628536254)) < 1e-8)(demping(4, 0.02)), "Sjekk verdien av demping(4, 0.02)."
 
 ## RIGHT ##
 import math

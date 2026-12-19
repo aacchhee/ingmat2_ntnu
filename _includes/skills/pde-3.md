@@ -19,10 +19,10 @@ def fot(x, t, a):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(3, 2, 1)), "Trekk forflytningen a*t fra sluttposisjonen. Husk fortegnet."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(-2, 1, -3)), "Sjekk verdien av fot(-2, 1, -3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(fot(4, 0, 3)), "Sjekk verdien av fot(4, 0, 3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(fot(1, 0.5, 3)), "Sjekk verdien av fot(1, 0.5, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(3, 2, 1)), "Trekk forflytningen a*t fra sluttposisjonen. Husk fortegnet."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(-2, 1, -3)), "Sjekk verdien av fot(-2, 1, -3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(fot(4, 0, 3)), "Sjekk verdien av fot(4, 0, 3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(fot(1, 0.5, 3)), "Sjekk verdien av fot(1, 0.5, 3)."
 
 ## RIGHT ##
 def fot(x, t, a):
@@ -46,11 +46,11 @@ def profil(x, t):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(profil(1, 0)), "Finn startposisjonen før du beregner funksjonsverdien."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(profil(2, 1)), "Sjekk verdien av profil(2, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(profil(-1, 1)), "Sjekk verdien av profil(-1, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(profil(3, 0.5)), "Sjekk verdien av profil(3, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(profil(.5,0)), "profil(.5,0) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(profil(1, 0)), "Finn startposisjonen før du beregner funksjonsverdien."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(profil(2, 1)), "Sjekk verdien av profil(2, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) < 1e-8)(profil(-1, 1)), "Sjekk verdien av profil(-1, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(profil(3, 0.5)), "Sjekk verdien av profil(3, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(profil(.5,0)), "profil(.5,0) skal gi 0.25."
 
 ## RIGHT ##
 def profil(x, t):
@@ -74,10 +74,10 @@ def innstrom(a):
     pass
 
 ## TESTS ##
-assert (lambda resultat: resultat == 'venstre')(innstrom(2)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
-assert (lambda resultat: resultat == 'høyre')(innstrom(-3)), "Når signalet går mot venstre, hvilken side kommer det inn fra?"
-assert (lambda resultat: resultat == 'høyre')(innstrom(-0.1)), "Sjekk verdien av innstrom(-0.1)."
-assert (lambda resultat: resultat == 'venstre')(innstrom(0.5)), "Sjekk verdien av innstrom(0.5)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'venstre')(innstrom(2)), "Når signalet beveger seg mot høyre, hvor kommer det da fra?"
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'høyre')(innstrom(-3)), "Når signalet går mot venstre, hvilken side kommer det inn fra?"
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'høyre')(innstrom(-0.1)), "Sjekk verdien av innstrom(-0.1)."
+assert (lambda resultat: isinstance(resultat, str) and resultat == 'venstre')(innstrom(0.5)), "Sjekk verdien av innstrom(0.5)."
 
 ## RIGHT ##
 def innstrom(a):
@@ -105,9 +105,9 @@ def rand(u, t):
     return v
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 4, 5))))(rand([1, 4, 5], 1)), "Den venstre randen har indeks 0."
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 4 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -2, 4, 8))))(rand([3, -2, 4, 8], 0.25)), "Sjekk verdien av rand([3, -2, 4, 8], 0.25)."
-assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(hasattr(x, "__float__") and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 3))))(rand([2, 1, 3], 0)), "Sjekk verdien av rand([2, 1, 3], 0)."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 4, 5))))(rand([1, 4, 5], 1)), "Den venstre randen har indeks 0."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 4 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, -2, 4, 8))))(rand([3, -2, 4, 8], 0.25)), "Sjekk verdien av rand([3, -2, 4, 8], 0.25)."
+assert (lambda resultat: isinstance(resultat, list) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, 1, 3))))(rand([2, 1, 3], 0)), "Sjekk verdien av rand([2, 1, 3], 0)."
 
 ## RIGHT ##
 def rand(u, t):
@@ -136,12 +136,12 @@ def lax(v, h, r):
     return snitt
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(2, 6, 1)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(1, 3, 0)), "Sjekk verdien av lax(1, 3, 0)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(lax(5, 1, 0.5)), "Sjekk verdien av lax(5, 1, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(-1, 3, -0.5)), "Sjekk verdien av lax(-1, 3, -0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(lax(0,1,.5)), "lax(0,1,.5) skal gi 0.25."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1.5)) < 1e-8)(lax(-3, 1, 0.25)), "lax(-3, 1, 0.25) skal gi -1.5."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(2, 6, 1)), "Trekk fra korreksjonen. Når r er 1, skal resultatet bli venstre verdi."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(1, 3, 0)), "Sjekk verdien av lax(1, 3, 0)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(lax(5, 1, 0.5)), "Sjekk verdien av lax(5, 1, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(lax(-1, 3, -0.5)), "Sjekk verdien av lax(-1, 3, -0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(lax(0,1,.5)), "lax(0,1,.5) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1.5)) < 1e-8)(lax(-3, 1, 0.25)), "lax(-3, 1, 0.25) skal gi -1.5."
 
 ## RIGHT ##
 def lax(v, h, r):
@@ -159,6 +159,8 @@ def lax(v, h, r):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 Vi løser $u_t+a u_x=0$ for $0<x<1$ med $a=-1$. Ved start er $u=0$ overalt. Fra tiden $t=0$ sender vi inn signalet $u=t$ fra den siden der signalet kommer inn i intervallet.
+
+Se på endene `ny[0]` og `ny[-1]` før du kjører koden. Hvilken av dem skal ha verdien $0{,}01$ etter første steg når $a=-1$?
 
 Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av randverdien. Etter 60 steg skal signalet ha nådd midtpunktet, der verdien skal være 0,1. Behold tidssteget og formelen for de indre punktene.
 

@@ -4,6 +4,8 @@ title: "4 – Rette linjer og krumme modeller"
 
 En kopp kaffe blir stående på bordet. Temperaturen faller raskest i starten. Etter hvert som kaffen nærmer seg romtemperaturen, går avkjølingen saktere. Hvor godt kan en rett linje beskrive dette?
 
+I [staven](diffusion.qmd) kunne temperaturen variere med både sted og tid. Her antar vi at kaffen er godt blandet. Da kan vi beskrive hele koppen med én temperatur $T(t)$ ved hvert tidspunkt.
+
 ::: {.panel-tabset}
 
 ## 4.1 Linje eller parabel {#parabel}
@@ -20,31 +22,34 @@ De første fem minuttene faller temperaturen 23 grader. De siste fem faller den 
 
 ### Prøv to modeller
 
-I [forrige kapittel](fit.qmd#linje) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se for eksempel på målingen ved 5 minutter. Setter vi inn $t=5$ i $pt^2+qt+r=57$, får vi $25p+5q+r=57$. Da blir raden $[25,5,1]$. Hva blir raden når $t=0$?
+I [forrige kapittel](fit.qmd#linje) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se for eksempel på målingen ved 5 minutter. Setter vi inn $t=5$ i $at^2+bt+c=57$, får vi $25a+5b+c=57$. Da blir raden $[25,5,1]$. Hva blir raden når $t=0$?
 
-Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. Du kan åpne tegnekoden for å undersøke en annen måleserie.
+Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. I koden bruker vi `a_linje` og `b_linje` for å holde koeffisientene til linjen adskilt fra `a`, `b` og `c` i parabelen. Se etter de to linjene med `ax.plot`. Hva tror du skjer om du endrer siste måling fra 28 til 30 i `maalt`?
 
 ![](models-parabel.webp){width=430 fig-alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden."}
 
 ```{pyodide-python}
 #| label: opti-g-models-parabel
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
-t = [0, 5, 10, 15, 20]
-maalt = [80, 57, 42, 33, 28]
+t = np.array([0, 5, 10, 15, 20])
+maalt = np.array([80, 57, 42, 33, 28])
+
+# Én rad per måling i hver modell.
 linjer = [[0, 1], [5, 1], [10, 1], [15, 1], [20, 1]]
 parabler = [[0, 0, 1], [25, 5, 1], [100, 10, 1],
             [225, 15, 1], [400, 20, 1]]
-a, b = np.linalg.lstsq(linjer, maalt, rcond=None)[0]
-p, q, r = np.linalg.lstsq(parabler, maalt, rcond=None)[0]
+
+# Finn koeffisientene for hver modell.
+a_linje, b_linje = np.linalg.lstsq(linjer, maalt, rcond=None)[0]
+a, b, c = np.linalg.lstsq(parabler, maalt, rcond=None)[0]
 
 tid = np.linspace(0, 35, 141)
 fig, ax = plt.subplots()
 ax.scatter(t, maalt, color="black", label="Målinger", zorder=3)
-ax.plot(tid, a*tid+b, label="Linje")
-ax.plot(tid, p*tid**2+q*tid+r, label="Parabel")
+ax.plot(tid, a_linje*tid+b_linje, label="Linje")
+ax.plot(tid, a*tid**2+b*tid+c, label="Parabel")
 ax.axhline(20, color="grey", linestyle="--", label="Romtemperatur")
 ax.set(xlabel="Tid (min)", ylabel="Temperatur (°C)")
 ax.legend()
@@ -83,7 +88,7 @@ $$
 
 Vi får $k=-\ln(22/60)/10\approx0{,}1003$. Ved fem minutter ville det samme regnestykket gitt $-\ln(37/60)/5\approx0{,}0967$. Målingene gir litt forskjellige svar.
 
-La oss prøve $k=0{,}10$ på målingen etter fem minutter. Modellen gir $20+60e^{-0{,}5}\approx56{,}39$. Avviket er omtrent $-0{,}61$ grader. Bidraget til kvadratsummen er dermed omtrent $0{,}61^2=0{,}37$. Gjør det samme ved ti minutter. Hva bidrar den første målingen med, uansett hvilken rate du velger?
+La oss prøve $k=0{,}10$ på målingen etter fem minutter. Modellen gir $20+60e^{-0{,}5}\approx56{,}39$. Avviket er omtrent $-0{,}61$ grader. Bidraget til kvadratsummen er dermed omtrent $0{,}61^2\approx0{,}37$. Gjør det samme ved ti minutter. Hva bidrar den første målingen med, uansett hvilken rate du velger?
 
 ### Finn en kurve som passer
 
@@ -96,29 +101,29 @@ import numpy as np
 t = np.array([0, 5, 10, 15, 20])
 maalt = np.array([80, 57, 42, 33, 28])
 k = 0.05
-avvik = 20 + 60*np.exp(-k*t) - maalt
-print("Avvik:", avvik.round(2))
-print("Kvadratsum:", round(sum(avvik**2), 2))
+avvikene = 20 + 60*np.exp(-k*t) - maalt
+print("Avvik:", avvikene.round(2))
+print("Kvadratsum:", round(sum(avvikene**2), 2))
 ```
 
-Figuren viser det første forsøket, med $k=0{,}05$. Hvorfor ligger kurven for høyt? Prøv din egen verdi av `k` i tegnekoden under figuren.
+Figuren viser det første forsøket, med $k=0{,}05$. Hvorfor ligger kurven for høyt? Prøv `k = 0.10` i tegnekoden under figuren. `ax.axhline` markerer romtemperaturen med en vannrett linje.
 
 ![](models-kopp.webp){width=400 fig-alt="Med k lik 0,05 ligger modellens temperatur over alle målingene etter start."}
 
 ```{pyodide-python}
 #| label: opti-g-models-kopp
-#| code-fold: true
 import numpy as np
 import matplotlib.pyplot as plt
 
 t = np.array([0, 5, 10, 15, 20])
 maalt = np.array([80, 57, 42, 33, 28])
 k = 0.05
+
 def temperatur(t, k):
     return 20 + 60*np.exp(-k*t)
 
-avvik = temperatur(t, k) - maalt
-print("Sum av kvadrerte avvik:", round(sum(avvik**2), 2))
+avvikene = temperatur(t, k) - maalt
+print("Sum av kvadrerte avvik:", round(sum(avvikene**2), 2))
 tid = np.linspace(0, 35, 141)
 fig, ax = plt.subplots()
 ax.scatter(t, maalt, color="black", label="Målinger", zorder=3)
@@ -143,6 +148,8 @@ Forsøkene tyder på at $k$ ligger nær $0{,}10$. Vi kan undersøke mange verdie
 
 Funksjonen `avvik` skal returnere **ett tall per måling**. SciPy kvadrerer og summerer selv. Den sender inn en listeformet verdi selv når vi bare leter etter ett tall. Derfor henter vi $k$ med `forslag[0]`.
 
+I `minimize` var `svar.fun` verdien av målfunksjonen. I `least_squares` inneholder `svar.fun` derimot ett avvik per måling. Derfor bruker vi `sum(svar.fun**2)` for å få kvadratsummen.
+
 ```{pyodide-python}
 #| label: opti-g-models-tilpasning
 import numpy as np
@@ -154,12 +161,14 @@ def avvik(forslag):
     k = forslag[0]
     return 20 + 60*np.exp(-k*t) - maalt
 
+# Sammenlign 20 rater på gitteret.
 beste = 0.01
 for k in np.linspace(0.01, 0.20, 20):
     if sum(avvik([k])**2) < sum(avvik([beste])**2):
         beste = k
 print("Best på gitteret:", round(beste, 5))
 
+# La SciPy lete også mellom gitterpunktene.
 svar = least_squares(avvik, [0.05], bounds=(0, np.inf))
 print("Beregningen lyktes:", svar.success)
 if svar.success:
@@ -169,9 +178,9 @@ if svar.success:
 
 ### Hvor mye kan vi stole på svaret?
 
-Gittersøket prøver bare multipler av $0{,}01$. SciPy kan også prøve verdier mellom dem. Endre startforslaget `[0.05]` til `[0.15]` og sammenlign. Her finner vi omtrent samme rate fra begge startpunktene. For andre modeller kan ulike startpunkter gi ulike lokale minima.
+Gittersøket prøver bare multipler av $0{,}01$. SciPy kan også prøve verdier mellom dem. Endre startforslaget `[0.05]` til `[0.15]` og sammenlign. Begge startpunktene gir $k\approx 0{,}10002$ per minutt. For andre modeller kan ulike startpunkter gi ulike lokale minima.
 
-Grensen `(0, np.inf)` lar oss prøve alle ikke-negative rater, også grensetilfellet $k=0$ uten avkjøling. Med $k\approx 0{,}10$ har vi etter ti minutter omtrent $60e^{-1}\approx 22$ grader igjen av forskjellen til rommet. Sammenlign med målingen ved ti minutter. Å sjekke modellen mot det vi har målt er like viktig som å få en beskjed om at beregningen lyktes.
+Grensen `(0, np.inf)` lar oss prøve alle ikke-negative rater, også grensetilfellet $k=0$ uten avkjøling. Med $k\approx 0{,}10$ har vi etter ti minutter omtrent $60e^{-1}\approx 22$ grader igjen av forskjellen til rommet. Sammenlign med målingen ved ti minutter. Sjekk både avvikene og om raten er tillatt. I neste kapittel undersøker vi hvordan slike krav begrenser hvilke løsninger vi kan velge.
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
 
@@ -179,21 +188,22 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 #### 1. Fall i temperatur
 
-Fullfør `fall(start, slutt)`. Returner temperaturen ved starten av en periode minus temperaturen ved slutten.
+Fullfør `fall(start, slutt)`. Returner temperaturen ved starten av en periode minus temperaturen ved slutten. Et negativt fall betyr at kaffen ble varmere.
 
 ```{py-exercise}
 #| label: opti-g-models-fall
 #| caption: Fall i temperatur
-#| task: "Fullfør fall(start, slutt). Returner temperaturen ved starten av en periode minus temperaturen ved slutten."
+#| task: "Fullfør fall(start, slutt). Returner temperaturen ved starten av en periode minus temperaturen ved slutten. Et negativt fall betyr at kaffen ble varmere."
 #| show-test-hints: true
 def fall(start, slutt):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (23)) < 1e-8)(fall(80, 57)), "Når temperaturen synker, skal du få et positivt tall."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(fall(33, 28)), "Sjekk verdien av fall(33, 28)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fall(20, 20)), "Sjekk verdien av fall(20, 20)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(fall(16.5, 15)), "Sjekk verdien av fall(16.5, 15)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (23)) < 1e-8)(fall(80, 57)), "Når temperaturen synker, skal du få et positivt tall."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(fall(33, 28)), "Sjekk verdien av fall(33, 28)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(fall(20, 20)), "Sjekk verdien av fall(20, 20)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(fall(16.5, 15)), "Sjekk verdien av fall(16.5, 15)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(fall(20, 23)), "Når temperaturen stiger, er fallet negativt."
 
 ## RIGHT ##
 def fall(start, slutt):
@@ -209,7 +219,7 @@ def fall(start, slutt):
 Fullfør `parabel(a, b, c, t)`. Returner temperaturen fra modellen $at^2+bt+c$ ved tiden $t$. Bruk `**` for potens.
 
 ```{py-exercise}
-#| label: opti-g-models-parabel
+#| label: opti-g-models-parabel-oppgave
 #| caption: En parabel
 #| task: "Fullfør parabel(a, b, c, t). Returner temperaturen fra modellen $at^2+bt+c$ ved tiden $t$. Bruk ** for potens."
 #| show-test-hints: true
@@ -217,10 +227,10 @@ def parabel(a, b, c, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (13)) < 1e-8)(parabel(2, 1, 3, 2)), "Hvilket ledd inneholder tiden i andre potens?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(parabel(1, 2, 3, 0)), "Sjekk verdien av parabel(1, 2, 3, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-13)) < 1e-8)(parabel(-1, 0, 3, 4)), "Sjekk verdien av parabel(-1, 0, 3, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(parabel(0, 2, 1, 0.5)), "Sjekk verdien av parabel(0, 2, 1, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (13)) < 1e-8)(parabel(2, 1, 3, 2)), "Hvilket ledd inneholder tiden i andre potens?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(parabel(1, 2, 3, 0)), "Sjekk verdien av parabel(1, 2, 3, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-13)) < 1e-8)(parabel(-1, 0, 3, 4)), "Sjekk verdien av parabel(-1, 0, 3, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(parabel(0, 2, 1, 0.5)), "Sjekk verdien av parabel(0, 2, 1, 0.5)."
 
 ## RIGHT ##
 def parabel(a, b, c, t):
@@ -246,10 +256,10 @@ def forskjell(t, k):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (60.0)) < 1e-8)(forskjell(0, 0.1)), "Hvor mange grader over romtemperaturen er kaffen ved start?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22.07276647028654)) < 1e-8)(forskjell(10, 0.1)), "Sjekk verdien av forskjell(10, 0.1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22.07276647028654)) < 1e-8)(forskjell(5, 0.2)), "Sjekk verdien av forskjell(5, 0.2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (28.34199316446088)) < 1e-8)(forskjell(15, 0.05)), "Sjekk verdien av forskjell(15, 0.05)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (60.0)) < 1e-8)(forskjell(0, 0.1)), "Hvor mange grader over romtemperaturen er kaffen ved start?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (22.07276647028654)) < 1e-8)(forskjell(10, 0.1)), "Sjekk verdien av forskjell(10, 0.1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (22.07276647028654)) < 1e-8)(forskjell(5, 0.2)), "Sjekk verdien av forskjell(5, 0.2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (28.34199316446088)) < 1e-8)(forskjell(15, 0.05)), "Sjekk verdien av forskjell(15, 0.05)."
 
 ## RIGHT ##
 import math
@@ -279,10 +289,10 @@ def kaffe(t, k):
     return 20+60*math.exp(-k*t)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (90.0)) < 1e-8)(kaffe(0, 0.1)), "Hva er forskjellen mellom ny starttemperatur og romtemperaturen?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (45.75156088200096)) < 1e-8)(kaffe(10, 0.1)), "Sjekk verdien av kaffe(10, 0.1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20.0)) < 1e-8)(kaffe(100, 1)), "Sjekk verdien av kaffe(100, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (66.92240322249475)) < 1e-8)(kaffe(2, 0.2)), "Sjekk verdien av kaffe(2, 0.2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (90.0)) < 1e-8)(kaffe(0, 0.1)), "Hva er forskjellen mellom ny starttemperatur og romtemperaturen?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (45.75156088200096)) < 1e-8)(kaffe(10, 0.1)), "Sjekk verdien av kaffe(10, 0.1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (20.0)) < 1e-8)(kaffe(100, 1)), "Sjekk verdien av kaffe(100, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (66.92240322249475)) < 1e-8)(kaffe(2, 0.2)), "Sjekk verdien av kaffe(2, 0.2)."
 
 ## RIGHT ##
 import math
@@ -312,10 +322,10 @@ def bidrag(t, k, maalt):
     return 20+60*math.exp(-k*t)-maalt
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(bidrag(0, 0.1, 82)), "Også et negativt avvik skal gi et positivt bidrag."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(bidrag(0, 0.1, 80)), "Sjekk verdien av bidrag(0, 0.1, 80)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3698590930999601)) < 1e-8)(bidrag(5, 0.1, 57)), "Sjekk verdien av bidrag(5, 0.1, 57)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (119.43644359569774)) < 1e-8)(bidrag(3, 0.2, 42)), "Sjekk verdien av bidrag(3, 0.2, 42)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(bidrag(0, 0.1, 82)), "Også et negativt avvik skal gi et positivt bidrag."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(bidrag(0, 0.1, 80)), "Sjekk verdien av bidrag(0, 0.1, 80)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.3698590930999601)) < 1e-8)(bidrag(5, 0.1, 57)), "Sjekk verdien av bidrag(5, 0.1, 57)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (119.43644359569774)) < 1e-8)(bidrag(3, 0.2, 42)), "Sjekk verdien av bidrag(3, 0.2, 42)."
 
 ## RIGHT ##
 import math

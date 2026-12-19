@@ -34,6 +34,8 @@ def check():
             assert label not in cells, label
             cells[label] = code
             env = run(code, label)
+            if label == "m1-2-2":
+                np.testing.assert_allclose(env["t"][[462, 504, 546]], [-1, 0, 1], atol=1e-12)
             if label == "m2-1-stigning":
                 g = env["g"]
                 np.testing.assert_allclose((g(0.001)-g(-0.001))/0.002, -3*np.cos(2)/np.sqrt(2), atol=1e-5)
@@ -50,6 +52,7 @@ def check():
     code = cells["m1-2-4"].replace("x = t", "x = np.cos(t)").replace("y = t", "y = np.sin(t)")
     x, y = run(code, "semicircle")["axes"].lines[0].get_data()
     np.testing.assert_allclose(x**2 + y**2, 1)
+    np.testing.assert_allclose([x[len(x)//2], y[len(y)//2]], [0, 1], atol=1e-12)
     assert y.min() >= 0 and np.isclose(x[0], 1) and np.isclose(x[-1], -1)
     print(f"Checked {len(cells)} standalone Fellesmodul cells including {count} visible plots.")
 

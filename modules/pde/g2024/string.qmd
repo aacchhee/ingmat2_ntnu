@@ -4,13 +4,13 @@ title: "6 – Bølgeligningen og stående bølger"
 
 Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?
 
-Denne uken skal vi bruke både startformen og startfarten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
+Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
 
 ::: {.panel-tabset}
 
-## 6.1 Utslag og fart {#streng}
+## 6.1 Utslag og hastighet {#streng}
 
-### En bølge har både posisjon og fart
+### Hvilken vei beveger punktet seg?
 
 La $u(x,t)$ være utslaget i centimeter fra hvilestillingen. Positive tall betyr at strengen ligger over hvilestillingen. Vi måler posisjonen $x$ langs strengen i meter og tiden $t$ i sekunder.
 
@@ -20,12 +20,12 @@ $$
 u_{tt}=c^2u_{xx}.
 $$
 
-Her er $c$ bølgefarten langs strengen. Den andrederiverte $u_{tt}$ er akselerasjonen opp eller ned. Punktet kan ha fart selv når akselerasjonen er null. Det er derfor det kan fortsette forbi hvilestillingen.
+Bølgefarten $c>0$ måles i m/s **langs** strengen. Hastigheten $u_t$ **på tvers** av strengen måles i cm/s. Den er positiv oppover og negativ nedover. Farten til punktet er $|u_t|$. Den andrederiverte $u_{tt}$ er akselerasjonen i cm/s². Punktet kan ha fart selv når akselerasjonen er null. Det er derfor det kan fortsette forbi hvilestillingen.
 
 Vi trenger tre opplysninger i tillegg til ligningen.
 
 - Hvordan ser strengen ut ved start? Vi oppgir $u(x,0)$.
-- Hvor raskt beveger hvert punkt seg ved start? Vi oppgir $u_t(x,0)$. Når vi slipper uten å dytte, er denne null.
+- Hvor raskt og i hvilken retning beveger hvert punkt seg ved start? Vi oppgir $u_t(x,0)$. Når vi slipper uten å dytte, er denne null.
 - Hva skjer ved endene? For en streng med lengde $L$ og faste ender er $u(0,t)=u(L,t)=0$.
 
 ### Fra krefter til bølgefart
@@ -42,7 +42,7 @@ Del på $h$ og la $h$ gå mot null. Vi får $\mu u_{tt}=S u_{xx}$, altså $c=\sq
 
 Vi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er $h=1$ m. Vi velger $c=1$ m/s og $\Delta t=1$ s, slik at bølgen beveger seg ett mellomrom per steg.
 
-Med null startfart blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten.
+Med null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten.
 
 ```{pyodide-python}
 #| label: string-g-start
@@ -83,13 +83,13 @@ $$
 
 ### Det første steget er annerledes
 
-Ved start mangler vi $F$. I stedet kjenner vi startfarten $v$ i punktet. Bruk en sentral differanse i tid, $(N-F)/(2\Delta t)=v$. Da er $F=N-2\Delta t\,v$. Sett dette inn i den generelle formelen over og samle de to leddene med $N$. Første steg blir
+Ved start mangler vi $F$. I stedet kjenner vi starthastigheten $v=u_t(x,0)$ i punktet. Bruk en sentral differanse i tid, $(N-F)/(2\Delta t)=v$. Da er $F=N-2\Delta t\,v$. Sett dette inn i den generelle formelen over og samle de to leddene med $N$. Første steg blir
 
 $$
 N=M+\Delta t\,v+\frac{\nu^2}{2}D.
 $$
 
-Med null startfart og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et punkt med $V=H=0$, $M=2$ cm og startfart 1 cm/s. Sett $h=1$ m, $c=1$ m/s og $\Delta t=0{,}5$ s. Regn ut de tre bidragene før du kjører.
+Med null starthastighet og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et punkt med $V=H=0$, $M=2$ cm og starthastighet 1 cm/s. Sett $h=1$ m, $c=1$ m/s og $\Delta t=0{,}5$ s. Regn ut de tre bidragene før du kjører.
 
 ```{pyodide-python}
 #| label: string-g-fart
@@ -103,19 +103,19 @@ N = M + dt*v + nu**2/2*(V-2*M+H)
 print("Første utslag i cm:", N)
 ```
 
-Fartsleddet gir $+0{,}5$ cm og krumningen gir $-0{,}5$ cm. Punktet har samme utslag ved de to tidene. Betyr det at det har stått stille?
+Leddet med starthastigheten gir $+0{,}5$ cm og krumningen gir $-0{,}5$ cm. Punktet har samme utslag ved de to tidene. Betyr det at det har stått stille?
 
 ### Samme utslag, ulik bevegelse
 
-Tenk deg at begge naboene og midten er i null nå. Prøv `forrige` lik 2 og deretter $-2$.
+Vi går tilbake til $\nu=1$. Tenk deg at begge naboene og midten har utslag null nå. Prøv `forrige` lik 2 og deretter $-2$.
 
 ```{pyodide-python}
 #| label: string-g-minne
 venstre = 0
 hoyre = 0
 forrige = 2
-neste = venstre + hoyre - forrige
-print("Neste utslag i cm:", neste)
+ny_hoyde = venstre + hoyre - forrige
+print("Neste utslag i cm:", ny_hoyde)
 ```
 
 Med forrige utslag 2 blir neste utslag $-2$. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.
@@ -158,11 +158,11 @@ for steg in range(47):
 fig, ax = plt.subplots(figsize=(6, 3))
 linje, = ax.plot(x, bilder[0])
 ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)", ylim=(-2.3, 2.3))
-tid = ax.set_title("")
+tittel = ax.set_title("")
 
-def vis(n):
-    linje.set_ydata(bilder[n])
-    tid.set_text(f"Tid {n*dt:.2f} s")
+def vis(j):
+    linje.set_ydata(bilder[j])
+    tittel.set_text(f"Tid {j*dt:.2f} s")
 
 ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
 if "inline" in plt.get_backend().lower():
@@ -181,7 +181,7 @@ else:
 |:---|:---|:---|
 | [Varmeledning](rod.qmd#varme) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
 | [Transport](flow.qmd#innlop) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
-| Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og fart. |
+| Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og hastighet på tvers. |
 
 I tillegg må vi vite hva som skjer ved grensene. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](plate.qmd#naboer) trengte vi ingen starttid i det hele tatt.
 
@@ -207,7 +207,7 @@ Tallet $p$ teller halve bølgelengder langs strengen. Perioden er tiden for én 
 
 ### Samme streng, flere svingemønstre
 
-Vi velger $L=10$ m, $c=1$ m/s og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?
+Vi velger $L=10$ m, $c=1$ m/s, $A=2$ cm og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?
 
 ```{pyodide-python}
 #| label: string-g-staaende
@@ -230,28 +230,30 @@ plt.show()
 print("Periode i sekunder:", T)
 ```
 
-Ved $t=T/4$ er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på $t$ og undersøk farten ved $x=2{,}5$ m og $x=5$ m. Prøv så $p=3$. Er midten fremdeles et knutepunkt?
+Ved $t=T/4$ er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på $t$ og finn hastigheten ved $x=2{,}5$ m og $x=5$ m.
+
+Kontroller fortegnet ved $x=2{,}5$ m. Der er $\sin(kx)=1$, og ved $t=T/4$ er $\sin(\omega t)=1$. Da er $u_t=-2\omega=-2\pi/5$ cm/s. Punktet beveger seg altså nedover. Ved $x=5$ m er hastigheten null. Prøv så $p=3$. Er midten fremdeles et knutepunkt?
 
 ## 6.5 Ukesoppgave {#ukesoppgave}
 
 ### Kan vi se forskjell på to måter å starte på?
 
-Strengen er 10 m lang, begge endene står fast og $c=1$ m/s. I begge forsøk starter vi med $u(x,0)=2\sin(\pi x/10)$ cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi den startfart $v(x)=\sin(\pi x/10)$ cm/s.
+Strengen er 10 m lang, begge endene står fast og $c=1$ m/s. I begge forsøk starter vi med $u(x,0)=2\sin(\pi x/10)$ cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi strengen starthastigheten $v(x)=\sin(\pi x/10)$ cm/s.
 
 1. Finn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?
-2. Programmet nedenfor bruker et halvt gittersteg per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.
-3. Kjør først med `fart = 0` og deretter med `fart = 1`. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?
+2. Her er $\nu=1/2$, så bølgen går et halvt mellomrom per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.
+3. `v_midt` er starthastigheten i midten i cm/s. Kjør først med `v_midt = 0` og deretter med `v_midt = 1`. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?
 4. Sett $k=\pi/10$. Prøv en løsning $u(x,t)=A(t)\sin(kx)$ der
 
    $$
    A(t)=2\cos(ckt)+B\sin(ckt).
    $$
 
-   Bestem $B$ fra startfarten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både $h$ og $\Delta t$ og gjenta.
+   Bestem $B$ fra starthastigheten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både $h$ og $\Delta t$ og gjenta.
 
 ```{pyodide-python}
 #| label: string-g-oppgave
-#| task: "En 10 m streng med faste ender, c=1, starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og startfart sin(pi x/10). Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s."
+#| task: "En 10 m lang streng med faste ender og c=1 m/s starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og starthastighet sin(pi x/10) cm/s. Bruk ν=1/2. Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s."
 #| feedback-policy: basic-python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -261,11 +263,11 @@ h = 10/n
 dt = h/2
 c = 1
 nu = c*dt/h
-fart = 0
+v_midt = 0
 x = np.linspace(0, 10, n+1)
 start = 2*np.sin(np.pi*x/10)
 start[0] = start[-1] = 0
-v = fart*np.sin(np.pi*x/10)
+v = v_midt*np.sin(np.pi*x/10)
 
 u = start.copy()
 for i in range(1, n):
@@ -300,21 +302,23 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 #### 1. Slipp fra ro
 
-Fullfør `forste(V, H)`. Tidssteget er valgt slik at bølgen flytter seg én plass. Returner første utslag i midten når startfarten er null og naboverdiene ved start er $V$ og $H$.
+Fullfør `forste(V, H)`. Her er $\nu=1$, så bølgen går ett mellomrom per tidssteg. Returner første utslag i midten når starthastigheten er null og naboverdiene ved start er $V$ og $H$.
 
 ```{py-exercise}
 #| label: pde-g24-string-forste
 #| caption: Slipp fra ro
-#| task: "Fullfør forste(V, H). Tidssteget er valgt slik at bølgen flytter seg én plass. Returner første utslag i midten når startfarten er null og naboverdiene ved start er $V$ og $H$."
+#| task: "Fullfør forste(V, H). Her er ν=1, så bølgen går ett mellomrom per tidssteg. Returner første utslag i midten når starthastigheten er null og naboverdiene ved start er $V$ og $H$."
 #| show-test-hints: true
 def forste(V, H):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(2, 0)), "Midtverdien i første steg er gjennomsnittet av naboene."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(1, 1)), "Sjekk verdien av forste(1, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(-2, 4)), "Sjekk verdien av forste(-2, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(forste(0, 0)), "Sjekk verdien av forste(0, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(2, 0)), "Midtverdien i første steg er gjennomsnittet av naboene."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(1, 1)), "Sjekk verdien av forste(1, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(-2, 4)), "Sjekk verdien av forste(-2, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(forste(0, 0)), "Sjekk verdien av forste(0, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(forste(1, 0)), "Et gjennomsnitt kan ligge mellom to heltall. Bruk vanlig divisjon."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(forste(-1, 0)), "Når den ene naboen ligger under null og den andre på null, skal utslaget være negativt."
 
 ## RIGHT ##
 def forste(V, H):
@@ -327,21 +331,22 @@ def forste(V, H):
 
 #### 2. Neste utslag
 
-Fullfør `neste(V, H, F)`. Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt.
+Fullfør `neste(V, H, F)`. Bruk fortsatt $\nu=1$. Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt.
 
 ```{py-exercise}
 #| label: pde-g24-string-neste
 #| caption: Neste utslag
-#| task: "Fullfør neste(V, H, F). Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt."
+#| task: "Fullfør neste(V, H, F). Bruk fortsatt ν=1. Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt."
 #| show-test-hints: true
 def neste(V, H, F):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(neste(0, 0, 2)), "Når begge naboene er null, skal svaret være motsatt av forrige utslag."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(neste(1, 2, 1)), "Sjekk verdien av neste(1, 2, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(neste(-1, 0, -2)), "Sjekk verdien av neste(-1, 0, -2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(neste(2, 1, 0)), "Sjekk verdien av neste(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(neste(0, 0, 2)), "Når begge naboene er null, skal svaret være motsatt av forrige utslag."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(neste(1, 2, 1)), "Sjekk verdien av neste(1, 2, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(neste(-1, 0, -2)), "Sjekk verdien av neste(-1, 0, -2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(neste(2, 1, 0)), "Sjekk verdien av neste(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(neste(0.5, 1, 2)), "Husk å ta med hele utslaget, også delene av en centimeter."
 
 ## RIGHT ##
 def neste(V, H, F):
@@ -354,21 +359,21 @@ def neste(V, H, F):
 
 #### 3. Til enden
 
-Fullfør `reisetid(x, L, c)`. En bølge går fra punktet $x$ mot høyre ende ved $L$. Farten $c$ er positiv. Returner tiden det tar å nå enden.
+Fullfør `reisetid(x, L, c)`. En bølge går fra punktet $x$ mot høyre ende ved $L$. Vi måler $x$ og $L$ i meter og bølgefarten $c>0$ i m/s. Returner tiden i sekunder til bølgen når enden.
 
 ```{py-exercise}
 #| label: pde-g24-string-reisetid
 #| caption: Til enden
-#| task: "Fullfør reisetid(x, L, c). En bølge går fra punktet $x$ mot høyre ende ved $L$. Farten $c$ er positiv. Returner tiden det tar å nå enden."
+#| task: "Fullfør reisetid(x, L, c). En bølge går fra punktet $x$ mot høyre ende ved $L$. Vi måler $x$ og $L$ i meter og bølgefarten $c>0$ i m/s. Returner tiden i sekunder til bølgen når enden."
 #| show-test-hints: true
 def reisetid(x, L, c):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(5, 10, 1)), "Finn først hvor mange meter bølgen har igjen."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(reisetid(3, 10, 2)), "Sjekk verdien av reisetid(3, 10, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(0, 10, 2)), "Sjekk verdien av reisetid(0, 10, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(reisetid(1.5, 3, 1)), "Sjekk verdien av reisetid(1.5, 3, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(5, 10, 1)), "Finn først hvor mange meter bølgen har igjen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(reisetid(3, 10, 2)), "Sjekk verdien av reisetid(3, 10, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(0, 10, 2)), "Sjekk verdien av reisetid(0, 10, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(reisetid(1.5, 3, 1)), "Sjekk verdien av reisetid(1.5, 3, 1)."
 
 ## RIGHT ##
 def reisetid(x, L, c):
@@ -392,10 +397,10 @@ def tidssteg(h, c):
     return h*c
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(1, 2)), "Høyere fart betyr at det tar kortere tid å nå naboen."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(tidssteg(0.25, 1)), "Sjekk verdien av tidssteg(0.25, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(2, 4)), "Sjekk verdien av tidssteg(2, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tidssteg(3, 0.5)), "Sjekk verdien av tidssteg(3, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(1, 2)), "Høyere fart betyr at det tar kortere tid å nå naboen."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(tidssteg(0.25, 1)), "Sjekk verdien av tidssteg(0.25, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(2, 4)), "Sjekk verdien av tidssteg(2, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tidssteg(3, 0.5)), "Sjekk verdien av tidssteg(3, 0.5)."
 
 ## RIGHT ##
 def tidssteg(h, c):
@@ -419,10 +424,10 @@ def tilbake(utslag):
     return utslag
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(tilbake(2)), "Hva skjer med en topp som kommer tilbake fra en fast ende?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(tilbake(-1)), "Sjekk verdien av tilbake(-1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(tilbake(0)), "Sjekk verdien av tilbake(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(tilbake(0.25)), "Sjekk verdien av tilbake(0.25)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(tilbake(2)), "Hva skjer med en topp som kommer tilbake fra en fast ende?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(tilbake(-1)), "Sjekk verdien av tilbake(-1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(tilbake(0)), "Sjekk verdien av tilbake(0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(tilbake(0.25)), "Sjekk verdien av tilbake(0.25)."
 
 ## RIGHT ##
 def tilbake(utslag):
@@ -437,26 +442,26 @@ def tilbake(utslag):
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
-Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro.
+Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er $\nu=1$, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro.
 
 ```{pyodide-python}
 #| label: debug-g24-string
-#| task: "Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| task: "Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er ν=1, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
 forrige = [0, 0, 2, 0, 0]
 u = [0, 1, 0, 1, 0]
-for n in [2, 3, 4]:
+for j in [2, 3, 4]:
     ny = [0, 0, 0, 0, 0]
     for i in range(1, 4):
         ny[i] = u[i-1] + u[i+1] + forrige[i]
     forrige = u
     u = ny
-    print("Steg", n, u)
+    print("Steg", j, u)
 ```
 
 :::
 
 ::: {.lesson-related}
-**Se også** · [Likevekt](plate.qmd#naboer) · [Varmeledning](rod.qmd#varme) · [Transport](flow.qmd#innlop)
+**Se også** · [Likevekt](plate.qmd#naboer) · [Varmeledning](rod.qmd#varme) · [Transport](flow.qmd#innlop) · [Fra rutenett til par](pairs.qmd)
 :::

@@ -67,12 +67,11 @@ De to leddene i ligningen opphever hverandre. På hver rette del av trekanten ka
 
 ### Hva ser vi hvis vi følger vannet?
 
-Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. Nå endrer både stedet og tiden seg. Kjerneregelen gir
+Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. I løpet av $\Delta t$ sekunder flytter vi oss $c\Delta t$ meter. I $(x,t)$-planet blir forflytningen $\Delta t\,(c,1)$. Der $u$ er deriverbar, gir [formelen for den retningsderiverte i 2.3](partials.qmd#tema-2-3-2) følgende endring i fargestyrke per sekund langs banen
 
 $$
 \begin{aligned}
-\frac{d}{dt}u(x(t),t)&=u_x x'(t)+u_t\\
-&=c u_x+u_t\\
+\frac{d}{dt}u(x(t),t)&=c u_x+u_t\\
 &=0.
 \end{aligned}
 $$
@@ -112,7 +111,7 @@ Vi regner først med $c=2$ m/s, avstand $h=0{,}5$ m og tidssteg $\Delta t=0{,}25
 
 ### Se flekken passere utløpet
 
-I listen `u` ligger målingene fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre `inn` fra 0 til 0,3. Bruk punktum i Python.
+`[i/2 for i in range(21)]` lager en liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen `u` gir én fargestyrke for hver posisjon, fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre `inn = 0` til `inn = 0.3`.
 
 ```{pyodide-python}
 #| label: flow-g-film
@@ -132,11 +131,11 @@ for steg in range(20):
 fig, ax = plt.subplots(figsize=(6, 3))
 linje, = ax.plot(x, bilder[0])
 ax.set(xlabel="Sted (m)", ylabel="Fargestyrke", ylim=(-0.05, 1.1))
-tid = ax.set_title("")
+tittel = ax.set_title("")
 
-def vis(n):
-    linje.set_ydata(bilder[n])
-    tid.set_text(f"Tid {n*dt:.2f} s")
+def vis(j):
+    linje.set_ydata(bilder[j])
+    tittel.set_text(f"Tid {j*dt:.2f} s")
 
 ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
 if "inline" in plt.get_backend().lower():
@@ -157,10 +156,10 @@ Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargesty
 
 Røret har målepunkter med avstand $h$. Vannet beveger seg mot høyre med hastighet $c>0$. I løpet av $\Delta t$ sekunder forflytter det seg $c\Delta t$ meter. Vi må altså se $c\Delta t$ meter **til venstre** for å finne fargen som snart kommer til punkt $i$.
 
-Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
+Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Som i [uke 4](rod.qmd#oppdater) teller $i$ punkter og $j$ tidssteg i $u_i^j$. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
 
 $$
-u_i^{n+1}=(1-\nu)u_i^n+\nu u_{i-1}^n.
+u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 $$
 
 For eksempel vil $\nu=0{,}5$ gi gjennomsnittet av verdiene. Ved $\nu=1$ kopierer vi naboen, akkurat som i animasjonen. Dette kalles **oppstrømsmetoden** fordi vi bruker naboen vannet kommer fra.
@@ -168,11 +167,11 @@ For eksempel vil $\nu=0{,}5$ gi gjennomsnittet av verdiene. Ved $\nu=1$ kopierer
 Vi får den samme formelen fra transportligningen. Bruk en foroverdifferanse i tid og en bakoverdifferanse i rom,
 
 $$
-\frac{u_i^{n+1}-u_i^n}{\Delta t}
-=-c\frac{u_i^n-u_{i-1}^n}{h}.
+\frac{u_i^{j+1}-u_i^j}{\Delta t}
+=-c\frac{u_i^j-u_{i-1}^j}{h}.
 $$
 
-Løs for $u_i^{n+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til høyre og la $\nu=|c|\Delta t/h$.
+Løs for $u_i^{j+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til høyre og la $\nu=|c|\Delta t/h$.
 
 ### To beregninger av samme utslipp
 
@@ -219,7 +218,7 @@ Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir laver
 
 ### Hvor stort tidssteg kan vi ta?
 
-For $\nu>1$ kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten $1-\nu$ blir negativ. Prøv å regne ut neste verdi for $u_i^n=1$, $u_{i-1}^n=0$ og $\nu=1{,}2$. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er
+For $\nu>1$ kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten $1-\nu$ blir negativ. Prøv å regne ut neste verdi for $u_i^j=1$, $u_{i-1}^j=0$ og $\nu=1{,}2$. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er
 
 $$
 \frac{|c|\Delta t}{h}\leq 1.
@@ -231,16 +230,18 @@ Dette er et eksempel på et **CFL-krav**. Sammenlign med [varmeligningen](rod.qm
 
 ### Strømmen snur
 
-I et 10 m langt rør strømmer vannet nå mot venstre med $c=-1{,}5$ m/s. Ved start ligger en trekantet fargeflekk med topp ved 8 m. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.
+I et 10 m langt rør strømmer vannet nå mot venstre med $c=-1{,}5$ m/s. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.
 
 1. Bruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.
-2. Velg innløp og riktig nabo. På papir, skriv opp formelen for ett steg. Forklar hvorfor `nu` i koden er positiv selv om hastigheten er negativ.
+2. Velg innløp og riktig nabo. Skriv opp formelen for ett steg på papir. Forklar hvorfor `nu` i koden er positiv selv om hastigheten er negativ.
 3. Koden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.
-4. Sammenlign 24 og 12 steg. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.
+4. Bruk 20 intervaller langs røret og sammenlign 24 og 12 tidssteg over 4 s. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.
+
+I `u` er begge endepunktene med. Når antall intervaller `n` er et partall, ligger måleren i midten, på plass `n//2`.
 
 ```{pyodide-python}
 #| label: flow-g-oppgave
-#| task: "Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. En trekant har topp ved 8 m. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker."
+#| task: "Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker."
 #| feedback-policy: basic-python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -287,10 +288,10 @@ def flytting(c, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(flytting(-2, 3)), "En negativ hastighet skal gi flytting mot venstre."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(flytting(2, 3)), "Sjekk verdien av flytting(2, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(flytting(0, 1)), "Sjekk verdien av flytting(0, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(flytting(0.5, 1.5)), "Sjekk verdien av flytting(0.5, 1.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(flytting(-2, 3)), "En negativ hastighet skal gi flytting mot venstre."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(flytting(2, 3)), "Sjekk verdien av flytting(2, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(flytting(0, 1)), "Sjekk verdien av flytting(0, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(flytting(0.5, 1.5)), "Sjekk verdien av flytting(0.5, 1.5)."
 
 ## RIGHT ##
 def flytting(c, t):
@@ -314,10 +315,11 @@ def posisjon(start, c, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(posisjon(2, 2, 3)), "Husk hvor toppen var ved start."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(4, -1, 2)), "Sjekk verdien av posisjon(4, -1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(2, 1, 0)), "Sjekk verdien av posisjon(2, 1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(posisjon(0, 2, 0.5)), "Sjekk verdien av posisjon(0, 2, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(posisjon(2, 2, 3)), "Husk hvor toppen var ved start."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(4, -1, 2)), "Sjekk verdien av posisjon(4, -1, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(2, 1, 0)), "Sjekk verdien av posisjon(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(posisjon(0, 2, 0.5)), "Sjekk verdien av posisjon(0, 2, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(posisjon(4, -1.5, 1)), "En bevegelse mot venstre på 1,5 m gir en posisjon mellom to hele meter."
 
 ## RIGHT ##
 def posisjon(start, c, t):
@@ -341,10 +343,10 @@ def tid(start, sted, c):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(tid(2, 8, 2)), "Hvor langt må toppen flytte seg?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(tid(1, 5, 1)), "Sjekk verdien av tid(1, 5, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(tid(0, 3, 2)), "Sjekk verdien av tid(0, 3, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tid(2, 5, 0.5)), "Sjekk verdien av tid(2, 5, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(tid(2, 8, 2)), "Hvor langt må toppen flytte seg?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(tid(1, 5, 1)), "Sjekk verdien av tid(1, 5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(tid(0, 3, 2)), "Sjekk verdien av tid(0, 3, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tid(2, 5, 0.5)), "Sjekk verdien av tid(2, 5, 0.5)."
 
 ## RIGHT ##
 def tid(start, sted, c):
@@ -368,10 +370,12 @@ def opphav(x, c, t):
     return x+c*t
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(8, 2, 3)), "Vannet som har beveget seg mot høyre, var tidligere lenger til venstre."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(opphav(3, -1, 2)), "Sjekk verdien av opphav(3, -1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(2, 1, 0)), "Sjekk verdien av opphav(2, 1, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(opphav(2, 0.5, 2)), "Sjekk verdien av opphav(2, 0.5, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(8, 2, 3)), "Vannet som har beveget seg mot høyre, var tidligere lenger til venstre."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6.5)) < 1e-8)(opphav(5, -1.5, 1)), "Behold desimalene i opphav(5, -1.5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(opphav(3, -1, 2)), "Sjekk verdien av opphav(3, -1, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(2, 1, 0)), "Sjekk verdien av opphav(2, 1, 0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(opphav(2, 0.5, 2)), "Sjekk verdien av opphav(2, 0.5, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(opphav(3, 2, 2)), "En startposisjon til venstre for innløpet har negativ koordinat."
 
 ## RIGHT ##
 def opphav(x, c, t):
@@ -395,10 +399,11 @@ def nabo(V, H, c):
     return V
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(nabo(3, 8, -1)), "Hvilken side kommer vannet fra ved negativ hastighet?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(nabo(2, 7, 1)), "Sjekk verdien av nabo(2, 7, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(nabo(1, 0, -2)), "Sjekk verdien av nabo(1, 0, -2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(nabo(4, 6, 2)), "Sjekk verdien av nabo(4, 6, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(nabo(0.3, 0.8, -1)), "Hvilken side kommer vannet fra ved negativ hastighet?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(nabo(0.2, 0.7, 1)), "Sjekk verdien av nabo(0.2, 0.7, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(nabo(1, 0, -2)), "Sjekk verdien av nabo(1, 0, -2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(nabo(0.4, 0.6, 2)), "Sjekk verdien av nabo(0.4, 0.6, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(nabo(0.5, 1, 1)), "Fargestyrken hos naboen kan ligge mellom 0 og 1."
 
 ## RIGHT ##
 def nabo(V, H, c):
@@ -422,9 +427,9 @@ Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer kla
 # Feilsøking. Startkoden har én feil.
 u = [0, 0, 0, 1, 0]
 print("Start:", u)
-for n in range(4):
+for j in range(4):
     u = [0] + u[:-1]
-    print("Steg", n+1, u)
+    print("Steg", j+1, u)
 ```
 
 :::

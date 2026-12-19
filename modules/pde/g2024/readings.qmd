@@ -102,7 +102,7 @@ $$
 u_t=\kappa u_{xx}.
 $$
 
-Her er $\kappa=K/C$ fra energibalansen. Det positive tallet $\kappa$ beskriver hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
+Fra energibalansen får vi **temperaturledningstallet** $\kappa=K/C$. Det er positivt og beskriver hvor raskt temperaturforskjeller jevnes ut. Vi måler $\kappa$ i cm²/s og skriver `kappa` i Python. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
 
 ### Prøv en annen stav
 
@@ -142,7 +142,7 @@ Legg en 4 cm lang stav med en varm midte mellom to kjøleblokker. Begge endene h
 
 Ved start er temperaturen i midten 60 °C. Hvorfor passer en sinuskurve så godt her? Den er null i begge ender og får samme form tilbake når vi deriverer to ganger, med en faktor foran. Vi prøver derfor å la bare høyden over 20 grader avta med tiden.
 
-Sett $k=\pi/4$ og prøv $u(x,t)=20+A(t)\sin(kx)$. Da er
+For en stav av lengde $L$ har denne sinuskurven **bølgetall** $k=\pi/L$. Her er $k=\pi/4$ cm⁻¹. Vi prøver $u(x,t)=20+A(t)\sin(kx)$. Da er
 
 $$
 \begin{aligned}
@@ -160,6 +160,8 @@ $$
 ### Hvor lenge er midten varm?
 
 Se på temperaturforskjellen mellom midten og endene. Hva er temperaturen i midten når **denne forskjellen** er halvert?
+
+I `for`-løkken får `t` verdiene 0, 4 og 8 etter tur. De innrykkede linjene kjøres én gang for hver verdi. Første gang er `t = 0`, så `A` blir 40 og vi tegner starttemperaturen. `f"{t} s"` setter inn tiden i teksten ved kurven.
 
 ```{pyodide-python}
 #| label: readings-g-avkjoling
@@ -203,7 +205,7 @@ Her er $k=\pi/8$. Den ene foreslår $b=\pi^2/64$, den andre $b=\pi^2/256$. Talle
 
 ```{pyodide-python}
 #| label: readings-g-oppgave
-#| task: "En 8 cm lang stav har kappa=0,25 og ender på 20 grader. Sammenlign b=pi²/64 og pi²/256 i u=20+40 exp(-bt) sin(pi x/8). Bruk ligning, start- og randdata og foreslå en måling som skiller modellene."
+#| task: "En 8 cm lang stav har κ = 0,25 cm²/s og begge ender på 20 °C. Sammenlign b=pi²/64 og pi²/256 i u=20+40 exp(-bt) sin(pi x/8). Bruk ligning, start- og randdata og foreslå en måling som skiller modellene."
 #| feedback-policy: basic-python
 import numpy as np
 import matplotlib.pyplot as plt
@@ -236,10 +238,10 @@ def temperatur(x, t):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(temperatur(2, 0)), "Hvilken av variablene skal stå i andre potens?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22)) < 1e-8)(temperatur(0, 1)), "Sjekk verdien av temperatur(0, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(temperatur(1, 2)), "Sjekk verdien av temperatur(1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (26.25)) < 1e-8)(temperatur(0.5, 3)), "Sjekk verdien av temperatur(0.5, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(temperatur(2, 0)), "Hvilken av variablene skal stå i andre potens?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (22)) < 1e-8)(temperatur(0, 1)), "Sjekk verdien av temperatur(0, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(temperatur(1, 2)), "Sjekk verdien av temperatur(1, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (26.25)) < 1e-8)(temperatur(0.5, 3)), "Sjekk verdien av temperatur(0.5, 3)."
 
 ## RIGHT ##
 def temperatur(x, t):
@@ -263,10 +265,10 @@ def endring(forste, siste):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(endring(30, 35)), "En økning skal gi et positivt tall."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(endring(22, 20)), "Sjekk verdien av endring(22, 20)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(endring(20, 20)), "Sjekk verdien av endring(20, 20)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(endring(20, 22.5)), "Sjekk verdien av endring(20, 22.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(endring(30, 35)), "En økning skal gi et positivt tall."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(endring(22, 20)), "Sjekk verdien av endring(22, 20)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(endring(20, 20)), "Sjekk verdien av endring(20, 20)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(endring(20, 22.5)), "Sjekk verdien av endring(20, 22.5)."
 
 ## RIGHT ##
 def endring(forste, siste):
@@ -290,10 +292,10 @@ def start(x):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(start(2)), "Starttemperaturen ved 2 cm er fire grader over 20."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(start(0)), "Sjekk verdien av start(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (21)) < 1e-8)(start(1)), "Sjekk verdien av start(1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (32.25)) < 1e-8)(start(3.5)), "Sjekk verdien av start(3.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(start(2)), "Starttemperaturen ved 2 cm er fire grader over 20."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(start(0)), "Sjekk verdien av start(0)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (21)) < 1e-8)(start(1)), "Sjekk verdien av start(1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (32.25)) < 1e-8)(start(3.5)), "Sjekk verdien av start(3.5)."
 
 ## RIGHT ##
 def start(x):
@@ -318,10 +320,10 @@ def les(x, t):
     return maaling[x][t]
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (35)) < 1e-8)(les(1, 2)), "Den første indeksen i listen velger en hel rad."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(les(2, 1)), "Sjekk verdien av les(2, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(les(0, 1)), "Sjekk verdien av les(0, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22.5)) < 1e-8)(les(2, 2)), "Sjekk verdien av les(2, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (35)) < 1e-8)(les(1, 2)), "Den første indeksen i listen velger en hel rad."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(les(2, 1)), "Sjekk verdien av les(2, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(les(0, 1)), "Sjekk verdien av les(0, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (22.5)) < 1e-8)(les(2, 2)), "Sjekk verdien av les(2, 2)."
 
 ## RIGHT ##
 def les(x, t):
@@ -336,29 +338,30 @@ def les(x, t):
 
 #### 5. Sjekk varmeligningen
 
-Rett `rest(ut, uxx, k)`. Du får verdiene av $u_t$, $u_{xx}$ og varmeledningstallet $k$. Returner venstre side minus høyre side i $u_t=k u_{xx}$. Koden har feil fortegn.
+Rett `rest(ut, uxx, kappa)`. Du får verdiene av $u_t$, $u_{xx}$ og temperaturledningstallet $\kappa$ i cm²/s. Returner venstre side minus høyre side i $u_t=\kappa u_{xx}$. Koden har feil fortegn.
 
 ```{py-exercise}
 #| label: pde-g24-readings-rest
 #| caption: Sjekk varmeligningen
-#| task: "Rett rest(ut, uxx, k). Du får verdiene av $u_t$, $u_{xx}$ og varmeledningstallet $k$. Returner venstre side minus høyre side i $u_t=k u_{xx}$. Koden har feil fortegn."
+#| task: "Rett rest(ut, uxx, kappa). Du får verdiene av $u_t$, $u_{xx}$ og temperaturledningstallet κ i cm²/s. Returner venstre side minus høyre side i uₜ=κ uₓₓ. Koden har feil fortegn."
 #| show-test-hints: true
-def rest(ut, uxx, k):
-    return ut+k*uxx
+def rest(ut, uxx, kappa):
+    return ut+kappa*uxx
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(2, 2, 1)), "Hva blir avviket når de to sidene er like?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(rest(1, 2, 0.5)), "Sjekk verdien av rest(1, 2, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-5)) < 1e-8)(rest(-1, 2, 2)), "Sjekk verdien av rest(-1, 2, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(0, 0, 1)), "Sjekk verdien av rest(0, 0, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(2, 2, 1)), "Hva blir avviket når de to sidene er like?"
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(rest(1, 2, 0.5)), "Sjekk verdien av rest(1, 2, 0.5)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-5)) < 1e-8)(rest(-1, 2, 2)), "Sjekk verdien av rest(-1, 2, 2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(0, 0, 1)), "Sjekk verdien av rest(0, 0, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(rest(1, 2, 0.25)), "Når venstre side er størst, skal avviket være positivt."
 
 ## RIGHT ##
-def rest(ut, uxx, k):
-    return ut-k*uxx
+def rest(ut, uxx, kappa):
+    return ut-kappa*uxx
 
 ## WRONG ##
-def rest(ut, uxx, k):
-    return ut+k*uxx
+def rest(ut, uxx, kappa):
+    return ut+kappa*uxx
 ```
 
 ### 6. Feilsøking – Et termometer som flytter seg {#feilsoking}
@@ -372,12 +375,12 @@ Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20,
 #| task: "Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
-temperatur = [[60, 20, 20, 20, 20],
-              [60, 30, 20, 20, 20],
-              [60, 35, 22.5, 20, 20]]
+maaling = [[60, 20, 20, 20, 20],
+           [60, 30, 20, 20, 20],
+           [60, 35, 22.5, 20, 20]]
 sted = 1
 for tid in [0, 1, 2]:
-    print(tid, temperatur[sted][tid])
+    print(tid, maaling[sted][tid])
 ```
 
 :::

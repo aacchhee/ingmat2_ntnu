@@ -19,11 +19,12 @@ def avstand(m):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(avstand(1)), "Tegn ett indre punkt. Hvor mange mellomrom får du?"
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(avstand(3)), "Sjekk verdien av avstand(3)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.2)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.1)) < 1e-8)(avstand(9)), "Sjekk verdien av avstand(9)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(avstand(0)), "avstand(0) skal gi 1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(avstand(1)), "Tegn ett indre punkt. Hvor mange mellomrom får du?"
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(avstand(3)), "Sjekk verdien av avstand(3)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.2)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.1)) < 1e-8)(avstand(9)), "Sjekk verdien av avstand(9)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(avstand(0)), "avstand(0) skal gi 1."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) < 1e-8)(avstand(2)), "To indre punkter gir tre mellomrom. Unngå å runde av svaret."
 
 ## RIGHT ##
 def avstand(m):
@@ -47,11 +48,11 @@ def krumning(v, m, h, dx):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(krumning(1, 4, 9, 1)), "Nevneren skal være kvadratet av steglengden."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(krumning(0, 1, 0, 0.5)), "Sjekk verdien av krumning(0, 1, 0, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(krumning(3, 3, 3, 2)), "Sjekk verdien av krumning(3, 3, 3, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(krumning(-1, 0, 5, 2)), "Sjekk verdien av krumning(-1, 0, 5, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(krumning(0,0,1,2)), "krumning(0,0,1,2) skal gi 0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(krumning(1, 4, 9, 1)), "Nevneren skal være kvadratet av steglengden."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(krumning(0, 1, 0, 0.5)), "Sjekk verdien av krumning(0, 1, 0, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(krumning(3, 3, 3, 2)), "Sjekk verdien av krumning(3, 3, 3, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(krumning(-1, 0, 5, 2)), "Sjekk verdien av krumning(-1, 0, 5, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(krumning(0,0,1,2)), "krumning(0,0,1,2) skal gi 0.25."
 
 ## RIGHT ##
 def krumning(v, m, h, dx):
@@ -75,10 +76,10 @@ def diagonal(dx):
     pass
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(diagonal(1)), "Se på fortegnet til midtleddet i den andrederiverte."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(diagonal(0.5)), "Sjekk verdien av diagonal(0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(diagonal(2)), "Sjekk verdien av diagonal(2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-32)) < 1e-8)(diagonal(0.25)), "Sjekk verdien av diagonal(0.25)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(diagonal(1)), "Se på fortegnet til midtleddet i den andrederiverte."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(diagonal(0.5)), "Sjekk verdien av diagonal(0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(diagonal(2)), "Sjekk verdien av diagonal(2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-32)) < 1e-8)(diagonal(0.25)), "Sjekk verdien av diagonal(0.25)."
 
 ## RIGHT ##
 def diagonal(dx):
@@ -104,10 +105,10 @@ def forste(f, a, dx):
     return f
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(forste(3, 1, 0.5)), "Leddet skifter fortegn når det flyttes til den andre siden."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(forste(1, 0, 2)), "Sjekk verdien av forste(1, 0, 2)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(forste(-2, -3, 1)), "Sjekk verdien av forste(-2, -3, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (-0.25)) < 1e-8)(forste(0,1,2)), "forste(0,1,2) skal gi -0.25."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(forste(3, 1, 0.5)), "Leddet skifter fortegn når det flyttes til den andre siden."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(forste(1, 0, 2)), "Sjekk verdien av forste(1, 0, 2)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(forste(-2, -3, 1)), "Sjekk verdien av forste(-2, -3, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.25)) < 1e-8)(forste(0,1,2)), "forste(0,1,2) skal gi -0.25."
 
 ## RIGHT ##
 def forste(f, a, dx):
@@ -131,10 +132,11 @@ def midt(a, b, f, dx):
     return (a+b)/2
 
 ## TESTS ##
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(midt(0, 2, 0, 0.5)), "Isoler u. Når f er null, skal du få det gamle svaret."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (1.5)) < 1e-8)(midt(1, 3, 4, 0.5)), "Sjekk verdien av midt(1, 3, 4, 0.5)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(midt(2, 4, -2, 1)), "Sjekk verdien av midt(2, 4, -2, 1)."
-assert (lambda resultat: hasattr(resultat, "__float__") and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(midt(3, -1, 2, 0.5)), "midt(3, -1, 2, 0.5) skal gi 0.75."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(midt(0, 2, 0, 0.5)), "Isoler u. Når f er null, skal du få det gamle svaret."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.5)) < 1e-8)(midt(1, 3, 4, 0.5)), "Sjekk verdien av midt(1, 3, 4, 0.5)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(midt(2, 4, -2, 1)), "Sjekk verdien av midt(2, 4, -2, 1)."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.75)) < 1e-8)(midt(3, -1, 2, 0.5)), "midt(3, -1, 2, 0.5) skal gi 0.75."
+assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(midt(0, 0, 2, 1)), "Når begge randverdiene er null og f er positiv, ligger midtpunktet under null."
 
 ## RIGHT ##
 def midt(a, b, f, dx):
@@ -150,6 +152,8 @@ def midt(a, b, f, dx):
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
 Vi skal løse $u''(x)=2$ med $u(0)=1$ og $u(1)=2$. En løsning er $u(x)=1+x^2$. Programmet setter de riktige verdiene i endene, men verdiene like innenfor passer ikke med kurven.
+
+Regn ut $1+x^2$ for $x=0$, $0{,}1$ og $0{,}2$ før du kjører med ni indre punkter. Hvilke tre tall venter du å se i `u[:3]`?
 
 Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under $10^{-10}$.
 

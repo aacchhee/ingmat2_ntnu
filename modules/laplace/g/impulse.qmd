@@ -46,7 +46,7 @@ $$
 
 ### Når er responsen størst?
 
-Tegn kurvene sammen. Legg merke til tidspunktet for hver topp og hva som skjer med $y$ etter fire sekunder.
+Tegn kurvene sammen. I `trekant(rampe, t)` gir vi Python selve funksjonen `rampe` og tidspunktene `t`. Bytter vi ut `rampe` med `g`, får vi responsen. Legg merke til tidspunktet for hver topp og hva som skjer med $y$ etter fire sekunder.
 
 ```{pyodide-python}
 #| label: laplace-rampesvar
@@ -61,10 +61,11 @@ def g(x):
     z = np.maximum(x, 0)
     return -3/4 + z/2 + np.exp(-z) - np.exp(-2*z)/4
 
-def trekant(svar):
-    return 3*svar(t) - 4*svar(t-1) + svar(t-4)
+def trekant(svar, tid):
+    return 3*svar(tid) - 4*svar(tid-1) + svar(tid-4)
 
-f, y = trekant(rampe), trekant(g)
+f = trekant(rampe, t)
+y = trekant(g, t)
 fig, ax = plt.subplots()
 ax.plot(t, f, label="Pådrag")
 ax.plot(t, y, label="Respons")
@@ -78,7 +79,7 @@ Pådraget har topp ved $t=1$ s. I figuren når responsen sin største verdi, omt
 
 I `g` setter vi negative argumenter til null fordi $g(0)=0$. For en funksjon med annen startverdi måtte vi slått den av eksplisitt før start.
 
-### Kontroller med symbolsk regning
+### Valgfri kontroll med SymPy
 
 SymPy kan regne med selve uttrykkene. Her kontrollerer vi transformen av pulsen og ber om invers transform av $R_y$. Forenkle svaret for $t>0$ og sammenlign med $g$ ovenfor. Den første kjøringen kan ta litt tid.
 
@@ -94,8 +95,8 @@ f = 3*r(t) - 4*r(t-1) + r(t-4)
 F = sp.laplace_transform(f, t, s, noconds=True)
 print("F(s) =", sp.expand(F))
 Ry = 1/(s**2*(s+1)*(s+2))
-g = sp.inverse_laplace_transform(Ry, s, t)
-print("g(t) =", sp.expand(g))
+g_symbolsk = sp.inverse_laplace_transform(Ry, s, t)
+print("g(t) =", sp.expand(g_symbolsk))
 ```
 
 ## 4.2 Enhetsimpulsen {#dirac}
@@ -182,6 +183,8 @@ $$
 
 Les av hoppene og arealene til pilene i hver sin figur. Den skrå linjen i den øverste figuren gir i tillegg det konstante bidraget 2 til den deriverte på intervallet $(2,4)$.
 
+I den første løkken får `x` og `y` hver sin liste med koordinater. I den neste får `tid` og `pilvekt` ett tall hver. Det første paret `(0, 1)` gir en pil med vekt 1 ved tid 0.
+
 ```{pyodide-python}
 #| label: laplace-hopp
 import numpy as np
@@ -195,10 +198,10 @@ signal.scatter([0, 2, 4], [1, 4, 0], color="tab:blue", zorder=3)
 signal.scatter([0, 2, 4], [0, 1, 8], facecolor="white", edgecolor="tab:blue", zorder=3)
 signal.set_ylabel("Signal")
 hopp.axhline(0, color="grey")
-for tid, vekt in [(0, 1), (2, 3), (4, -8)]:
-    hopp.annotate("", (tid, vekt), (tid, 0),
+for tid, pilvekt in [(0, 1), (2, 3), (4, -8)]:
+    hopp.annotate("", (tid, pilvekt), (tid, 0),
                   arrowprops=dict(arrowstyle="->", color="tab:red"))
-    hopp.text(tid+0.1, vekt, str(vekt))
+    hopp.text(tid+0.1, pilvekt, str(pilvekt))
 hopp.set(xlabel="Tid (s)", ylabel="Impulsvekt", ylim=(-10, 5))
 plt.show()
 ```
@@ -259,7 +262,30 @@ $$
 
 Spenningen har sin første topp når strømmen skifter fortegn ved $t=\pi$. Strømmen selv har topp når $\cos t-\sin t$ først blir null, ved $t=\pi/4$. Senere topper er mindre på grunn av faktoren $e^{-t}$. Toppverdiene er omtrent $5{,}22$ V og $3{,}22$ A.
 
-Koden sammenligner uttrykkene med en beregning i SciPy. `signal.step` ganger selv med transformen $1/s$ av et enhetssprang. Vi gir derfor SciPy $sV_C=10/(s^2+2s+2)$ og $sI_C=10s/(s^2+2s+2)$. Slik blir kildens faktor 10 med én gang, og telleren $10s+0$ skrives `[10, 0]`. Listene gir koeffisientene fra høyeste potens til konstantledd. Prøv med færre tidspunkter. Hvorfor blir tidene for toppene litt annerledes?
+Tegn først de to formlene mot tid. Finn punktet der strømmen går fra positiv til negativ. Hvor på spenningskurven er du da?
+
+```{pyodide-python}
+#| label: laplace-kretskurver
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 8, 801)
+v = 5 - 5*np.exp(-t)*(np.cos(t)+np.sin(t))
+i = 10*np.exp(-t)*np.sin(t)
+fig, ax = plt.subplots()
+ax.plot(t, v, label="Spenning (V)")
+ax.plot(t, i, label="Strøm (A)")
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+### Valgfri kontroll med SciPy
+
+`signal.step` ganger selv med transformen $1/s$ av et enhetssprang. Vi gir derfor SciPy $sV_C=10/(s^2+2s+2)$ og $sI_C=10s/(s^2+2s+2)$. Slik blir kildens faktor 10 med én gang, og telleren $10s+0$ skrives `[10, 0]`. Listene gir koeffisientene fra høyeste potens til konstantledd.
+
+Kjør hele vinduet som det står. `tid, svar` tar imot tidspunktene og de beregnede verdiene. `[::40]` velger hvert førtiende punkt fra det første. Prøv så med 81 tidspunkter i stedet for 801. Hvorfor blir tidene for toppene litt annerledes?
 
 ```{pyodide-python}
 #| label: laplace-kondensator
@@ -304,10 +330,11 @@ def vekt(forverdi, etterverdi):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-8)) < 1e-8)(vekt(8, 0)), "Et hopp nedover har negativ vekt."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(1, 4)), "Sjekk verdien av vekt(1, 4)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(vekt(0, 0)), "Sjekk verdien av vekt(0, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(-2, 1)), "Sjekk verdien av vekt(-2, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-8)) < 1e-8)(vekt(8, 0)), "Et hopp nedover har negativ vekt."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(vekt(2, 1.5)), "Behold både fortegn og desimaler i spranget."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(1, 4)), "Sjekk verdien av vekt(1, 4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(vekt(0, 0)), "Sjekk verdien av vekt(0, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(-2, 1)), "Sjekk verdien av vekt(-2, 1)."
 
 ## RIGHT ##
 def vekt(forverdi, etterverdi):
@@ -333,10 +360,10 @@ def impuls(d, s):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(impuls(0, 2)), "Sammenlign impuls og sprang når forsinkelsen er null."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(1, 0.5)), "Sjekk verdien av impuls(1, 0.5)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0024787521766663585)) < 1e-8)(impuls(2, 3)), "Sjekk verdien av impuls(2, 3)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(0.5, 1)), "Sjekk verdien av impuls(0.5, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(impuls(0, 2)), "Sammenlign impuls og sprang når forsinkelsen er null."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(1, 0.5)), "Sjekk verdien av impuls(1, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0024787521766663585)) < 1e-8)(impuls(2, 3)), "Sjekk verdien av impuls(2, 3)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(0.5, 1)), "Sjekk verdien av impuls(0.5, 1)."
 
 ## RIGHT ##
 import math
@@ -364,10 +391,10 @@ def parallell(R, C, s):
     pass
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(parallell(1, 1, 1)), "Du har fått den omvendte impedansen. Hvilken størrelse skal returneres?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(parallell(4, 0.5, 2)), "Sjekk verdien av parallell(4, 0.5, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(parallell(2, 2, 1)), "Sjekk verdien av parallell(2, 2, 1)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.125)) < 1e-8)(parallell(0.5, 3, 2)), "Sjekk verdien av parallell(0.5, 3, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(parallell(1, 1, 1)), "Du har fått den omvendte impedansen. Hvilken størrelse skal returneres?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(parallell(4, 0.5, 2)), "Sjekk verdien av parallell(4, 0.5, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(parallell(2, 2, 1)), "Sjekk verdien av parallell(2, 2, 1)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.125)) < 1e-8)(parallell(0.5, 3, 2)), "Sjekk verdien av parallell(0.5, 3, 2)."
 
 ## RIGHT ##
 def parallell(R, C, s):
@@ -391,11 +418,12 @@ def sen(t, d):
     return t if t >= d else 0
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(2, 2)), "Hvor lenge har rampen vært i gang ved start?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(1, 2)), "Sjekk verdien av sen(1, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sen(3, 2)), "Sjekk verdien av sen(3, 2)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sen(4, 0)), "Sjekk verdien av sen(4, 0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(sen(2.5, 0.5)), "Sjekk verdien av sen(2.5, 0.5)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(2, 2)), "Hvor lenge har rampen vært i gang ved start?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(sen(1.5, 1)), "Hvor lenge har rampen steget når t er 1,5 og d er 1?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(1, 2)), "Sjekk verdien av sen(1, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sen(3, 2)), "Sjekk verdien av sen(3, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sen(4, 0)), "Sjekk verdien av sen(4, 0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(sen(2.5, 0.5)), "Sjekk verdien av sen(2.5, 0.5)."
 
 ## RIGHT ##
 def sen(t, d):
@@ -421,10 +449,10 @@ def kondensator(t):
     return 10*math.sin(t)
 
 ## TESTS ##
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.095598756531122)) < 1e-8)(kondensator(1)), "Hvilken faktor gjør utslagene mindre etter hvert?"
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(kondensator(0)), "Sjekk verdien av kondensator(0)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.9267839720238842)) < 1e-8)(kondensator(0.25)), "Sjekk verdien av kondensator(0.25)."
-assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.13861321214152955)) < 1e-8)(kondensator(4)), "Sjekk verdien av kondensator(4)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.095598756531122)) < 1e-8)(kondensator(1)), "Hvilken faktor gjør utslagene mindre etter hvert?"
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(kondensator(0)), "Sjekk verdien av kondensator(0)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.9267839720238842)) < 1e-8)(kondensator(0.25)), "Sjekk verdien av kondensator(0.25)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.13861321214152955)) < 1e-8)(kondensator(4)), "Sjekk verdien av kondensator(4)."
 
 ## RIGHT ##
 import math

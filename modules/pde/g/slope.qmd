@@ -10,11 +10,17 @@ Hvor raskt endrer temperaturen seg fra sted til sted? Vi deler temperaturforskje
 
 ## 3.2 Eksempel
 
-En økning på 6 grader over 2 meter gir 3 grader per meter i gjennomsnitt.
+De fire intervallene på staven gir fem målepunkter. Ved start har vi
+
+| Posisjon i meter | 0 | 2 | 4 | 6 | 8 |
+|:---|---:|---:|---:|---:|---:|
+| Temperatur i °C | 10 | 14 | 18 | 22 | 26 |
+
+Mellom 2 og 4 meter er stigningen $(18-14)/2=2$ grader per meter. Tegn punktene med posisjon langs den vannrette aksen. Hvorfor er stigningen den samme mellom alle naboparene?
 
 ## 3.3 Tenk gjennom
 
-Hva får vi hvis temperaturen synker?
+Hva blir fortegnet på stigningen hvis temperaturen synker fra 18 til 14 °C når vi går 2 meter mot høyre?
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
 
@@ -31,9 +37,9 @@ def stigning(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: type(v) in (int, float) and abs(v - 0.5) < 1e-8)(stigning(2, 3)), "Sjekk verdien av stigning(2, 3)."
-assert (lambda v: type(v) in (int, float) and abs(v - -2.0) < 1e-8)(stigning(5, 1)), "Sjekk verdien av stigning(5, 1)."
-assert (lambda v: type(v) in (int, float) and abs(v - 0.0) < 1e-8)(stigning(4, 4)), "Sjekk verdien av stigning(4, 4)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(stigning(2, 3)), "Sjekk verdien av stigning(2, 3)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - -2.0) < 1e-8)(stigning(5, 1)), "Sjekk verdien av stigning(5, 1)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.0) < 1e-8)(stigning(4, 4)), "Sjekk verdien av stigning(4, 4)."
 
 ## RIGHT ##
 def stigning(a, b):
