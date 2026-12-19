@@ -40,7 +40,7 @@ title: "{code.upper()} · Matematikk 2"
 subtitle: "{CAMPUS[code[3]]} · Forhåndsvisning"
 ---
 
-<a href="../" class="all-courses">← Alle emner</a>
+[← Alle emner](../){{.all-courses}}
 
 {' · '.join(links)}
 
@@ -138,7 +138,7 @@ def check(output, code, modules, pages):
     assert all(anchor(m) in links.ids for m in modules), code
     figures = {"surfaces": "level", "partials": "slope", "extrema": "saddle", "taylor": "plane"}
     figures.update(constraints="road", rules="clock", impulse="circuit")
-    for filename in ("charts.js", "geometry.js", "signals.js"):
+    for filename in ("charts.js", "geometry.js", "signals.js", "tones.js"):
         assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
     for slug in pages:
         text = (output / "pages" / f"{slug}.html").read_text()
@@ -147,6 +147,9 @@ def check(output, code, modules, pages):
         if expected:
             script = "signals" if expected[0] in ("clock", "circuit") else "geometry"
             assert f'src="../figures/{script}.js"' in text, (code, slug)
+        if slug == "fft":
+            assert 'src="../figures/tones.js"' in text, code
+            assert re.findall(r'data-tone="(\w+)"', text) == ["both", "low", "high", "half"], code
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
         assert manifest["course"] == f"ingmat2-{code}", (slug, manifest["course"])
         graded = [e for e in manifest["exercises"] if e["component"] == "py-exercise"]

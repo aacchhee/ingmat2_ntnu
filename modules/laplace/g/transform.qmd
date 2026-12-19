@@ -168,14 +168,7 @@ Dermed er $u(t-d)\longleftrightarrow e^{-sd}/s$. Legg merke til forskjellen mell
 
 Nå kan vi beskrive spenningen fra starten av kapitlet. Fra $t=0$ til $t=1$ er stigningstallet 3. Ved $t=1$ skifter det fra 3 til $-1$, en endring på $-4$. Ved $t=4$ øker det med 1 og blir null.
 
-```{=html}
-<svg viewBox="0 0 420 166" role="img" aria-label="Pulsen går fra (0, 0) til (1, 3), ned til (4, 0) og fortsetter langs tidsaksen." style="max-width:30rem;width:100%">
-  <path d="M14 132H406M50 148V10" stroke="currentColor" fill="none"/>
-  <path d="M50 27H124V132" stroke="currentColor" stroke-dasharray="4 4" fill="none"/>
-  <path d="M15 132H50L124 27L346 132H399" fill="none" stroke="#007a80" stroke-width="3"/>
-  <g fill="currentColor" font-size="14"><text x="35" y="150">0</text><text x="120" y="150">1</text><text x="342" y="150">4</text><text x="32" y="32">3</text><text x="372" y="152">t (s)</text><text x="60" y="17">f (V)</text><text x="60" y="75">+3</text><text x="235" y="69">−1</text></g>
-</svg>
-```
+![](/_includes/figures/triangle-pulse.svg){fig-alt="Pulsen går fra (0, 0) til (1, 3), ned til (4, 0) og fortsetter langs tidsaksen." width=510}
 
 La $r(t)=t\,u(t)$ være en **rampe**, altså en rett linje som starter i null og øker med én per tidsenhet. Hver endring i stigningstall gir en ny rampe.
 

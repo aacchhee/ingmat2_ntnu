@@ -19,10 +19,7 @@ $$
 
 [**Når starter klokken?**]{#to-klokker} Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden $a$. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når $a=1$?
 
-```{=html}
-<div class="lesson-figure" data-explore="clock"></div>
-<script type="module" src="../figures/signals.js"></script>
-```
+{{< include /_includes/figures/clock.html >}}
 
 Ved $t=1$ viser måleren allerede 1. Hvis vi bare forskyver en rampe, starter den på 0. Trikset er å skrive $t=(t-d)+d$ ved hvert skifte. Med $r(t)=tu(t)$ får vi
 

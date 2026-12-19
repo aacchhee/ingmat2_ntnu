@@ -1,5 +1,6 @@
 """Fast checks of course selection, navigation and module overrides."""
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -13,6 +14,21 @@ import build_courses as courses
 
 
 class Courses(unittest.TestCase):
+    def test_lesson_sources_keep_figures_in_separate_files(self):
+        # Leave comparisons in equations alone, e.g. 0<a<b.
+        inline = re.compile(
+            r"\{=html\}|^\s*(?:`{3,}|~{3,})\s*\{?(?:jsxgraph|javascript|js|ojs)\b"
+            r"|</?[a-z][\w-]*(?:\s+[^<>]*)?/?>|<!--|\bJXG\.",
+            re.IGNORECASE | re.MULTILINE,
+        )
+        root = courses.ROOT
+        sources = [*root.glob("*.qmd"), *root.glob("pages/*.qmd"),
+                   *root.glob("modules/**/*.qmd"), *root.glob("_includes/**/*.md")]
+        for path in sources:
+            with self.subTest(path=path.relative_to(root)):
+                self.assertNotRegex(path.read_text(), inline)
+        self.assertNotRegex(courses.homepage("imag2023", courses.plan("imag2023")[0]), inline)
+
     @unittest.skipUnless(shutil.which("node"), "The diagram checks use Node.js")
     def test_figure_models(self):
         version = subprocess.check_output(["node", "-p", "process.versions.node"], text=True)

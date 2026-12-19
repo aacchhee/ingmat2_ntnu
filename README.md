@@ -21,6 +21,18 @@ Listen vises på forsiden av hvert emne.
 
 ## Interaktive figurer
 
+Hold kapitlene i Quarto og Markdown. Legg hver interaktive figur i en egen
+fil i `_includes/figures/` og JavaScript-koden i `figures/`. Dette gjelder
+også eventuelle JSXGraph-figurer. I kapitlet trenger du bare én linje,
+for eksempel
+
+```markdown
+{{< include /_includes/figures/road.html >}}
+```
+
+Bruk vanlige bildelenker med alternativ tekst for SVG-tegninger.
+Stien starter i prosjektroten, så den fungerer også i de enkelte emnebyggene.
+
 Figurene i `figures/` kjøres lokalt i nettleseren uten ekstra pakker.
 Skyveknappene kan styres med piltastene. Romfigurene kan dreies ved å dra
 i dem eller bruke knappene. Avlesningen i tekst oppdateres samtidig.

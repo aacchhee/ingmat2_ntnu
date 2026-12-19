@@ -209,15 +209,7 @@ plt.show()
 
 En kilde på 10 V kobles inn ved $t=0$. Før innkoblingen er strømmen i spolen og spenningen over kondensatoren null. Motstandene har $R_1=R_2=1\,\Omega$, induktansen er $L=1$ H og kapasitansen $C=1$ F.
 
-```{=html}
-<svg viewBox="0 0 400 166" role="img" aria-label="Kilde på 10 volt i serie med R1 og L, deretter R2 og C i parallell. Spenningen måles fra toppen av C til returledningen." style="max-width:31rem;width:100%">
-  <g stroke="currentColor" stroke-width="2" fill="none">
-    <path d="M42 68V38H81M137 38H161q8-30 16 0q8-30 16 0q8-30 16 0q8-30 16 0H332V80M332 92V142H42V112M251 38V65M251 113V142M310 80H354M310 92H354"/>
-    <circle cx="42" cy="90" r="22"/><rect x="81" y="29" width="56" height="18"/><rect x="242" y="65" width="18" height="48"/>
-  </g>
-  <g fill="currentColor" font-size="15"><text x="35" y="84">+</text><text x="35" y="106">−</text><text x="67" y="94">10 V</text><text x="100" y="21">R₁</text><text x="189" y="18">L</text><text x="267" y="95">R₂</text><text x="364" y="91">C</text><text x="346" y="64">+</text><text x="346" y="118">−</text><circle cx="251" cy="38" r="4"/><circle cx="251" cy="142" r="4"/></g>
-</svg>
-```
+![](/_includes/figures/rlc-circuit.svg){fig-alt="Kilde på 10 volt i serie med R1 og L, deretter R2 og C i parallell. Spenningen måles fra toppen av C til returledningen." width=527}
 
 Kildespenningen har transform $V(s)=10/s$. I serie legger vi sammen impedansene. For parallellkoblingen legger vi sammen de omvendte impedansene.
 
@@ -263,10 +255,7 @@ $$
 
 [**Når slutter spenningen å stige?**]{#strom-og-spenning} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
 
-```{=html}
-<div class="lesson-figure" data-explore="circuit"></div>
-<script type="module" src="../figures/signals.js"></script>
-```
+{{< include /_includes/figures/circuit.html >}}
 
 Spenningen har sin første topp når strømmen skifter fortegn ved $t=\pi$. Strømmen selv har topp når $\cos t-\sin t$ først blir null, ved $t=\pi/4$. Senere topper er mindre på grunn av faktoren $e^{-t}$. Toppverdiene er omtrent $5{,}22$ V og $3{,}22$ A.
 
