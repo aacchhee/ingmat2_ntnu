@@ -464,7 +464,7 @@ window.Quarto = {
 x_{\text{ny}}=x-\alpha f'(x).
 \]</span></p>
 <p>Steget har lengde <span class="math inline">\(\alpha|f'(x)|\)</span>. Prøv først <span class="math inline">\(\alpha=1\)</span>. Da får vi <span class="math inline">\(x_{\text{ny}}=3-1\cdot 2=1\)</span>. Vi flytter oss altså to enheter selv om skrittfaktoren er 1. På figuren ser du at starten og slutten av steget ligger like høyt på hver sin side av bunnen.</p>
-<p><img src="descent-snitt.webp" class="img-fluid" alt="På parabelen ligger startpunktet (3, 6) og det nye punktet (1, 6) like høyt. Bunnen ligger i (2, 5)." width="395"></p>
+<p><img src="../_includes/optimisation/g/descent/snitt.webp" class="img-fluid" alt="På parabelen ligger startpunktet (3, 6) og det nye punktet (1, 6) like høyt. Bunnen ligger i (2, 5)." width="395"></p>
 <p>Hva skjer hvis vi bruker <span class="math inline">\(\alpha=0{,}5\)</span> eller <span class="math inline">\(\alpha=1{,}25\)</span>? Skriv <code>alfa = 0.5</code> og deretter <code>alfa = 1.25</code> i Python.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
@@ -665,7 +665,7 @@ y_1 &amp;= 0-0{,}225\cdot8=-1{,}8.
 \end{aligned}
 \]</span></p>
 <p>Vi er forbi <span class="math inline">\(y=-1\)</span>. Nå har den andre komponenten skiftet fortegn, <span class="math inline">\(8(-1{,}8+1)=-6{,}4\)</span>. Dermed blir <span class="math inline">\(y_2=-1{,}8+0{,}225\cdot6{,}4=-0{,}36\)</span>. Vi krysser linjen én gang til. Finn de to stegene i kartet under skålen. De blå prikkene viser hvor vi lander etter hvert steg med gradientmetoden. Den oransje streken viser ett Newton-steg. Under skålen ser du samme vei ovenfra. Hver grå kurve binder sammen punkter med lik høyde.</p>
-<p><img src="descent.webp" class="img-fluid" alt="Gradientmetoden går i sikksakk fra (5, 0) mot bunnen i (2, −1). Newtons metode treffer bunnen i ett steg." width="590"></p>
+<p><img src="../_includes/optimisation/g/descent/bowl.webp" class="img-fluid" alt="Gradientmetoden går i sikksakk fra (5, 0) mot bunnen i (2, −1). Newtons metode treffer bunnen i ett steg." width="590"></p>
 <p>Følg den blå streken fra start. Hvor mange ganger krysser den linjen <span class="math inline">\(y=-1\)</span>? Kjør først illustrasjonen som den står. Prøv deretter bare <code>b = 1</code>. Tror du vi fortsatt vil krysse linjen?</p>
 <p><strong>Slik leser du tegnekoden.</strong> Løkken tar de samme stegene som i fane 2.1. <code>xs.append(x)</code> og <code>ys.append(y)</code> legger de nye koordinatene bakerst i hver sin liste. Følg dem ned til <code>kart.plot</code>, som tegner punktene med linjestykker mellom. Koden for å vise den samme banen i tre dimensjoner er ferdig og kan stå uendret.</p>
 <div id="qpyodide-insertion-location-9"></div>

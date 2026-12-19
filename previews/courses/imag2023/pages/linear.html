@@ -526,7 +526,7 @@ y\le \frac{1800-20x}{12}.
 <section id="flytt-inntektslinjen" class="level3">
 <h3 class="anchored" data-anchor-id="flytt-inntektslinjen">Flytt inntektslinjen</h3>
 <p>Alle planer som gir samme inntekt <span class="math inline">\(I\)</span>, ligger på linjen <span class="math inline">\(y=(I-25x)/20\)</span>. Ved 2400 kr får vi to punkter uten å løse et ligningssystem. Setter vi <span class="math inline">\(x=0\)</span>, blir <span class="math inline">\(y=2400/20=120\)</span>. Setter vi <span class="math inline">\(y=0\)</span>, blir <span class="math inline">\(x=2400/25=96\)</span>. Tegn en rett linje mellom punktene. Hvilket av dem er tillatt?</p>
-<p><img src="linear-omrade.webp" class="img-fluid" alt="Det tillatte området har fire hjørner. Inntektslinjen for 2400 kroner går gjennom området fra punktet (0, 120)." width="430"></p>
+<p><img src="../_includes/optimisation/g/linear/omrade.webp" class="img-fluid" alt="Det tillatte området har fire hjørner. Inntektslinjen for 2400 kroner går gjennom området fra punktet (0, 120)." width="430"></p>
 <p>Når inntekten øker til 2700 kr, blir de nye skjæringspunktene <span class="math inline">\((0,135)\)</span> og <span class="math inline">\((108,0)\)</span>. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Endre bare <code>valgt_inntekt</code> fra 2400 til 2700. <code>np.minimum</code> velger den laveste grensen for hvert <span class="math inline">\(x\)</span>. <code>ax.fill_between</code> farger området fra null til denne grensen der grensen er minst null.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>

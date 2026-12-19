@@ -459,7 +459,7 @@ window.Quarto = {
 <section id="to-spenn-over-elva" class="level3">
 <h3 class="anchored" data-anchor-id="to-spenn-over-elva">To spenn over elva</h3>
 <p>Elva er 30 meter bred. Setter vi pilaren 10 meter fra venstre bredd, blir det ene spennet 10 meter og det andre 20 meter. Flytter vi pilaren én meter mot høyre, blir det første spennet lengre og det andre kortere.</p>
-<p><img src="../_includes/figures/bridge.svg" class="img-fluid" alt="Bru med en pilar ti meter fra venstre bredd. Spennene er ti og tjue meter." width="544"></p>
+<p><img src="../_includes/optimisation/g/search/bridge.svg" class="img-fluid" alt="Bru med en pilar ti meter fra venstre bredd. Spennene er ti og tjue meter." width="544"></p>
 <p>Lange spenn kan bli dyre. Vi prøver en enkel modell der kostnaden for hvert spenn er proporsjonal med kvadratet av lengden. I valgte kostnadsenheter får vi</p>
 <p><span class="math display">\[
 K(x)=x^2+(30-x)^2.
@@ -609,7 +609,7 @@ f(x,y)={}&amp;(x^2+y-11)^2\\
 \]</span></p>
 <p>Prøv <span class="math inline">\((3,2)\)</span> for hånd. Begge parentesene blir null. Siden en sum av kvadrater aldri er negativ, har vi funnet et globalt minimumspunkt. Kan det finnes flere?</p>
 <p>Kartet viser nivåkurver. De innerste kurvene omgir områder med små funksjonsverdier. Finn én dal i hver av de fire delene av kartet.</p>
-<p><img src="search-kart.webp" class="img-fluid" alt="Nivåkurvene danner fire grupper rundt lave verdier, én i hver kvadrant." width="410"></p>
+<p><img src="../_includes/optimisation/g/search/kart.webp" class="img-fluid" alt="Nivåkurvene danner fire grupper rundt lave verdier, én i hver kvadrant." width="410"></p>
 <p>Her lager <code>plt.subplots()</code> en figur (<code>fig</code>) med et tegneområde (<code>ax</code>). <code>ax.contour</code> tegner kurvene i dette området. Tallene i <code>levels</code> er høydene vi har valgt. Siden høydeforskjellene varierer, kan vi ikke lese av hvor bratt det er bare ved å se på avstanden mellom kurvene. Prøv å tegne bare de to laveste nivåene ved å sette <code>levels=[1, 10]</code> i <code>ax.contour</code> og <code>levels=[10]</code> i <code>ax.clabel</code>.</p>
 <div id="qpyodide-insertion-location-7"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
@@ -653,7 +653,7 @@ f(x,y)={}&amp;(x^2+y-11)^2\\
 <section id="opti-g-baner" class="level3">
 <h3 class="anchored" data-anchor-id="opti-g-baner">Følg søket på kartet</h3>
 <p>De fire startpunktene er markert med firkanter. De små prikkene viser punktene som løseren valgte underveis. Følg én farge om gangen fra firkanten til stjernen.</p>
-<p><img src="search.webp" class="img-fluid" alt="Fire søk starter i hvert sitt hjørne av kartet og ender i fire forskjellige bunner." width="530"></p>
+<p><img src="../_includes/optimisation/g/search/baner.webp" class="img-fluid" alt="Fire søk starter i hvert sitt hjørne av kartet og ender i fire forskjellige bunner." width="530"></p>
 <p>Hva skjer hvis det første søket starter i <span class="math inline">\((0,0)\)</span>? Velg en dal før du prøver. Kjør først det korte søket i forrige vindu med <code>start = [0, 0]</code>. I illustrasjonen under kan du gjøre samme forsøk ved å bytte ut bare det første punktet i <code>starter</code>. Resten av koden er klar til bruk. Den tegner kartet og legger én bane oppå kartet for hvert startpunkt.</p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>

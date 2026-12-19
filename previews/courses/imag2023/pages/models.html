@@ -488,7 +488,7 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="prøv-to-modeller">Prøv to modeller</h3>
 <p>I <a href="../pages/fit.html#linje">forrige kapittel</a> brukte vi raden <span class="math inline">\([t,1]\)</span> for en linje. For en parabel trenger vi <span class="math inline">\([t^2,t,1]\)</span>. Se for eksempel på målingen ved 5 minutter. Setter vi inn <span class="math inline">\(t=5\)</span> i <span class="math inline">\(at^2+bt+c=57\)</span>, får vi <span class="math inline">\(25a+5b+c=57\)</span>. Da blir raden <span class="math inline">\([25,5,1]\)</span>. Hva blir raden når <span class="math inline">\(t=0\)</span>?</p>
 <p>Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. I koden bruker vi <code>a_linje</code> og <code>b_linje</code> for å holde koeffisientene til linjen adskilt fra <code>a</code>, <code>b</code> og <code>c</code> i parabelen. Se etter de to linjene med <code>ax.plot</code>. Hva tror du skjer om du endrer siste måling fra 28 til 30 i <code>maalt</code>?</p>
-<p><img src="models-parabel.webp" class="img-fluid" alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden." width="430"></p>
+<p><img src="../_includes/optimisation/g/models/parabel.webp" class="img-fluid" alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden." width="430"></p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
@@ -529,7 +529,7 @@ T(t)=20+60e^{-kt},\qquad k&gt;0.
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Figuren viser det første forsøket, med <span class="math inline">\(k=0{,}05\)</span>. Hvorfor ligger kurven for høyt? Prøv <code>k = 0.10</code> i tegnekoden under figuren. <code>ax.axhline</code> markerer romtemperaturen med en vannrett linje.</p>
-<p><img src="models-kopp.webp" class="img-fluid" alt="Med k lik 0,05 ligger modellens temperatur over alle målingene etter start." width="400"></p>
+<p><img src="../_includes/optimisation/g/models/kopp.webp" class="img-fluid" alt="Med k lik 0,05 ligger modellens temperatur over alle målingene etter start." width="400"></p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
