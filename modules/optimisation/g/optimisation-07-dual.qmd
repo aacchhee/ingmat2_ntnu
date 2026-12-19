@@ -7,16 +7,16 @@ Glassfabrikken kan få en inntekt på 2625 kr. Hvordan kan vi bevise at ingen an
 ::: {.panel-tabset}
 
 ## 7.1 Hva er ressursene verdt? {#opti-g-priser}
-{{< include /_includes/optimisation/g/07-dual/prices.md >}}
+{{< include /_includes/optimisation/g/07-dual/01-prices.md >}}
 
 ## 7.2 Fra produksjon til dualproblem {#opti-g-dual}
-{{< include /_includes/optimisation/g/07-dual/dual-problem.md >}}
+{{< include /_includes/optimisation/g/07-dual/02-dual-problem.md >}}
 
 ## 7.3 Hele partier {#opti-g-heltall}
-{{< include /_includes/optimisation/g/07-dual/integer-batches.md >}}
+{{< include /_includes/optimisation/g/07-dual/03-integer-batches.md >}}
 
 ## 7.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/07-dual/basic-python.md >}}
+{{< include /_includes/optimisation/g/07-dual/04-basic-python.md >}}
 
 :::
 

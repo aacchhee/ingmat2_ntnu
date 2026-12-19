@@ -5,15 +5,15 @@ title: "3 – Sprang i et signal"
 ::: {.panel-tabset}
 
 ## 3.1 Innføring
-{{< include /_includes/laplace/at/03-step/intro.md >}}
+{{< include /_includes/laplace/at/03-step/01-intro.md >}}
 
 ## 3.2 Eksempel
-{{< include /_includes/laplace/at/03-step/example.md >}}
+{{< include /_includes/laplace/at/03-step/02-example.md >}}
 
 ## 3.3 Tenk gjennom
-{{< include /_includes/laplace/at/03-step/reflection.md >}}
+{{< include /_includes/laplace/at/03-step/03-reflection.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/at/03-step/basic-python.md >}}
+{{< include /_includes/laplace/at/03-step/04-basic-python.md >}}
 
 :::

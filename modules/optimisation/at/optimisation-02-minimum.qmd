@@ -5,15 +5,15 @@ title: "2 – Minste verdi"
 ::: {.panel-tabset}
 
 ## 2.1 Innføring
-{{< include /_includes/optimisation/at/02-minimum/intro.md >}}
+{{< include /_includes/optimisation/at/02-minimum/01-intro.md >}}
 
 ## 2.2 Eksempel
-{{< include /_includes/optimisation/at/02-minimum/example.md >}}
+{{< include /_includes/optimisation/at/02-minimum/02-example.md >}}
 
 ## 2.3 Tenk gjennom
-{{< include /_includes/optimisation/at/02-minimum/reflection.md >}}
+{{< include /_includes/optimisation/at/02-minimum/03-reflection.md >}}
 
 ## 2.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/at/02-minimum/basic-python.md >}}
+{{< include /_includes/optimisation/at/02-minimum/04-basic-python.md >}}
 
 :::

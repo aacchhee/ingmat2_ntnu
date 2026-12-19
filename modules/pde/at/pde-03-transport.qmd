@@ -7,16 +7,16 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 ::: {.panel-tabset}
 
 ## 3.1 Startbetingelser {#pde-3-1}
-{{< include /_includes/pde/at/03-transport/initial-data.md >}}
+{{< include /_includes/pde/at/03-transport/01-initial-data.md >}}
 
 ## 3.2 Randbetingelser {#pde-3-2}
-{{< include /_includes/pde/at/03-transport/boundaries.md >}}
+{{< include /_includes/pde/at/03-transport/02-boundaries.md >}}
 
 ## 3.3 Numerisk transport {#pde-3-3}
-{{< include /_includes/pde/at/03-transport/numerical-transport.md >}}
+{{< include /_includes/pde/at/03-transport/03-numerical-transport.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/at/03-transport/basic-python.md >}}
+{{< include /_includes/pde/at/03-transport/04-basic-python.md >}}
 
 :::
 

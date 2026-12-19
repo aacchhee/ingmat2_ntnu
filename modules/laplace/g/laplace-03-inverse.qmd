@@ -7,19 +7,19 @@ Når vi har transformert en ligning, kan vi ofte løse den ved å flytte ledd og
 ::: {.panel-tabset}
 
 ## 3.1 Fra ligning til brøk {#ligning}
-{{< include /_includes/laplace/g/03-inverse/fractions.md >}}
+{{< include /_includes/laplace/g/03-inverse/01-fractions.md >}}
 
 ## 3.2 Ulike poler {#poler}
-{{< include /_includes/laplace/g/03-inverse/distinct-poles.md >}}
+{{< include /_includes/laplace/g/03-inverse/02-distinct-poles.md >}}
 
 ## 3.3 Gjentatte poler {#gjentatte}
-{{< include /_includes/laplace/g/03-inverse/repeated-poles.md >}}
+{{< include /_includes/laplace/g/03-inverse/03-repeated-poles.md >}}
 
 ## 3.4 Komplekse poler {#komplekse}
-{{< include /_includes/laplace/g/03-inverse/complex-poles.md >}}
+{{< include /_includes/laplace/g/03-inverse/04-complex-poles.md >}}
 
 ## 3.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/g/03-inverse/basic-python.md >}}
+{{< include /_includes/laplace/g/03-inverse/05-basic-python.md >}}
 
 :::
 

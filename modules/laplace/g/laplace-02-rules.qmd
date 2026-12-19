@@ -7,19 +7,19 @@ En kondensator kan være ladet før vi slår på en bryter. Hvordan tar vi vare 
 ::: {.panel-tabset}
 
 ## 2.1 Et tidsvindu {#vindu}
-{{< include /_includes/laplace/g/02-rules/time-window.md >}}
+{{< include /_includes/laplace/g/02-rules/01-time-window.md >}}
 
 ## 2.2 Skalering og faktoren $t$ {#skalering}
-{{< include /_includes/laplace/g/02-rules/scaling.md >}}
+{{< include /_includes/laplace/g/02-rules/02-scaling.md >}}
 
 ## 2.3 Derivasjon i tid {#derivasjon}
-{{< include /_includes/laplace/g/02-rules/differentiation.md >}}
+{{< include /_includes/laplace/g/02-rules/03-differentiation.md >}}
 
 ## 2.4 Integrasjon i tid {#integrasjon}
-{{< include /_includes/laplace/g/02-rules/integration.md >}}
+{{< include /_includes/laplace/g/02-rules/04-integration.md >}}
 
 ## 2.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/g/02-rules/basic-python.md >}}
+{{< include /_includes/laplace/g/02-rules/05-basic-python.md >}}
 
 :::
 

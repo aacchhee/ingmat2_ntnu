@@ -7,19 +7,19 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 ::: {.panel-tabset}
 
 ## 7.1 Rutenett {#pde-10-1}
-{{< include /_includes/pde/at/07-poisson2d/mesh.md >}}
+{{< include /_includes/pde/at/07-poisson2d/01-mesh.md >}}
 
 ## 7.2 Matrisen rad for rad {#pde-10-2}
-{{< include /_includes/pde/at/07-poisson2d/matrix.md >}}
+{{< include /_includes/pde/at/07-poisson2d/02-matrix.md >}}
 
 ## 7.3 Matrise og randverdier {#pde-10-3}
-{{< include /_includes/pde/at/07-poisson2d/boundary-values.md >}}
+{{< include /_includes/pde/at/07-poisson2d/03-boundary-values.md >}}
 
 ## 7.4 Løsning og feil {#pde-10-5}
-{{< include /_includes/pde/at/07-poisson2d/solution-error.md >}}
+{{< include /_includes/pde/at/07-poisson2d/04-solution-error.md >}}
 
 ## 7.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/at/07-poisson2d/basic-python.md >}}
+{{< include /_includes/pde/at/07-poisson2d/05-basic-python.md >}}
 
 :::
 

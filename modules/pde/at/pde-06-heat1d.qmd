@@ -7,19 +7,19 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 ::: {.panel-tabset}
 
 ## 6.1 Randbetingelser {#pde-9-1}
-{{< include /_includes/pde/at/06-heat1d/boundaries.md >}}
+{{< include /_includes/pde/at/06-heat1d/01-boundaries.md >}}
 
 ## 6.2 Fra rom til tid {#pde-9-2}
-{{< include /_includes/pde/at/06-heat1d/time-stepping.md >}}
+{{< include /_includes/pde/at/06-heat1d/02-time-stepping.md >}}
 
 ## 6.3 Eulers metode {#pde-9-3}
-{{< include /_includes/pde/at/06-heat1d/euler.md >}}
+{{< include /_includes/pde/at/06-heat1d/03-euler.md >}}
 
 ## 6.4 Avkjøling over tid {#pde-9-4}
-{{< include /_includes/pde/at/06-heat1d/cooling.md >}}
+{{< include /_includes/pde/at/06-heat1d/04-cooling.md >}}
 
 ## 6.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/at/06-heat1d/basic-python.md >}}
+{{< include /_includes/pde/at/06-heat1d/05-basic-python.md >}}
 
 :::
 

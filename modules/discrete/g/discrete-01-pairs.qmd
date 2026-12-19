@@ -5,15 +5,15 @@ title: "1 – Par og oddetall"
 ::: {.panel-tabset}
 
 ## 1.1 Innføring
-{{< include /_includes/discrete/g/01-pairs/intro.md >}}
+{{< include /_includes/discrete/g/01-pairs/01-intro.md >}}
 
 ## 1.2 Eksempel
-{{< include /_includes/discrete/g/01-pairs/example.md >}}
+{{< include /_includes/discrete/g/01-pairs/02-example.md >}}
 
 ## 1.3 Tenk gjennom
-{{< include /_includes/discrete/g/01-pairs/reflection.md >}}
+{{< include /_includes/discrete/g/01-pairs/03-reflection.md >}}
 
 ## 1.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g/01-pairs/basic-python.md >}}
+{{< include /_includes/discrete/g/01-pairs/04-basic-python.md >}}
 
 :::

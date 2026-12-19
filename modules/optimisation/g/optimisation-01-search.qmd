@@ -7,19 +7,19 @@ Da vi undersøkte temperaturen i en stav, valgte vi noen få [målepunkter](pde-
 ::: {.panel-tabset}
 
 ## 1.1 Hvor skal pilaren stå? {#opti-g-search-bru}
-{{< include /_includes/optimisation/g/01-search/bridge.md >}}
+{{< include /_includes/optimisation/g/01-search/01-bridge.md >}}
 
 ## 1.2 Punkt eller verdi? {#opti-g-search-min}
-{{< include /_includes/optimisation/g/01-search/minimiser.md >}}
+{{< include /_includes/optimisation/g/01-search/02-minimiser.md >}}
 
 ## 1.3 Gitter eller tilfeldige punkt? {#opti-g-search-gitter}
-{{< include /_includes/optimisation/g/01-search/grid-search.md >}}
+{{< include /_includes/optimisation/g/01-search/03-grid-search.md >}}
 
 ## 1.4 Fire like gode løsninger? {#opti-g-search-start}
-{{< include /_includes/optimisation/g/01-search/minima.md >}}
+{{< include /_includes/optimisation/g/01-search/04-minima.md >}}
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/01-search/basic-python.md >}}
+{{< include /_includes/optimisation/g/01-search/05-basic-python.md >}}
 
 :::
 

@@ -5,19 +5,19 @@ title: "1 – Løsninger av partielle differensialligninger"
 ::: {.panel-tabset}
 
 ## 1.1 Funksjoner som løser ligninger {#pde-1-1}
-{{< include /_includes/pde/at/01-solutions/solutions.md >}}
+{{< include /_includes/pde/at/01-solutions/01-solutions.md >}}
 
 ## 1.2 Transport av en profil {#pde-1-2}
-{{< include /_includes/pde/at/01-solutions/transport.md >}}
+{{< include /_includes/pde/at/01-solutions/02-transport.md >}}
 
 ## 1.3 Linearitet {#pde-1-3}
-{{< include /_includes/pde/at/01-solutions/linearity.md >}}
+{{< include /_includes/pde/at/01-solutions/03-linearity.md >}}
 
 ## 1.4 Modeller fra fysikken {#pde-1-4}
-{{< include /_includes/pde/at/01-solutions/models.md >}}
+{{< include /_includes/pde/at/01-solutions/04-models.md >}}
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/at/01-solutions/basic-python.md >}}
+{{< include /_includes/pde/at/01-solutions/05-basic-python.md >}}
 
 :::
 

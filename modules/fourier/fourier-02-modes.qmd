@@ -7,25 +7,25 @@ title: "2 – Sinusrekker, bølger og varme"
 ::: {.panel-tabset}
 
 ## 2.1 Speiling {#speiling}
-{{< include /_includes/fourier/all/02-modes/reflection.md >}}
+{{< include /_includes/fourier/all/02-modes/01-reflection.md >}}
 
 ## 2.2 Firkantbølge {#firkant}
-{{< include /_includes/fourier/all/02-modes/square-wave.md >}}
+{{< include /_includes/fourier/all/02-modes/02-square-wave.md >}}
 
 ## 2.3 Trekant {#trekant}
-{{< include /_includes/fourier/all/02-modes/triangle.md >}}
+{{< include /_includes/fourier/all/02-modes/03-triangle.md >}}
 
 ## 2.4 Streng {#streng}
-{{< include /_includes/fourier/all/02-modes/string.md >}}
+{{< include /_includes/fourier/all/02-modes/04-string.md >}}
 
 ## 2.5 Stav {#stav}
-{{< include /_includes/fourier/all/02-modes/rod.md >}}
+{{< include /_includes/fourier/all/02-modes/05-rod.md >}}
 
 ## 2.6 Plate {#plate}
-{{< include /_includes/fourier/all/02-modes/plate.md >}}
+{{< include /_includes/fourier/all/02-modes/06-plate.md >}}
 
 ## 2.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/02-modes/basic-python.md >}}
+{{< include /_includes/fourier/all/02-modes/07-basic-python.md >}}
 
 :::
 

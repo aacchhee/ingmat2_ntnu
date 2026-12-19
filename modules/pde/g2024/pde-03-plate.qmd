@@ -9,22 +9,22 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 ::: {.panel-tabset}
 
 ## 3.1 Laplaces ligning {#naboer}
-{{< include /_includes/pde/g2024/03-plate/laplace.md >}}
+{{< include /_includes/pde/g2024/03-plate/01-laplace.md >}}
 
 ## 3.2 To ukjente {#system}
-{{< include /_includes/pde/g2024/03-plate/two-unknowns.md >}}
+{{< include /_includes/pde/g2024/03-plate/02-two-unknowns.md >}}
 
 ## 3.3 Poissons ligning {#kilde}
-{{< include /_includes/pde/g2024/03-plate/poisson.md >}}
+{{< include /_includes/pde/g2024/03-plate/03-poisson.md >}}
 
 ## 3.4 Temperaturkart {#temperaturkart}
-{{< include /_includes/pde/g2024/03-plate/heatmap.md >}}
+{{< include /_includes/pde/g2024/03-plate/04-heatmap.md >}}
 
 ## 3.5 Ukesoppgave {#ukesoppgave}
-{{< include /_includes/pde/g2024/03-plate/weekly-problem.md >}}
+{{< include /_includes/pde/g2024/03-plate/05-weekly-problem.md >}}
 
 ## 3.6 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/g2024/03-plate/basic-python.md >}}
+{{< include /_includes/pde/g2024/03-plate/06-basic-python.md >}}
 
 :::
 

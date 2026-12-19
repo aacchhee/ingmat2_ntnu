@@ -7,19 +7,19 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 ::: {.panel-tabset}
 
 ## 5.1 Randverdier {#pde-8-1}
-{{< include /_includes/pde/at/05-poisson1d/boundary-data.md >}}
+{{< include /_includes/pde/at/05-poisson1d/01-boundary-data.md >}}
 
 ## 5.2 Fra punkter til matrise {#pde-8-2}
-{{< include /_includes/pde/at/05-poisson1d/matrix.md >}}
+{{< include /_includes/pde/at/05-poisson1d/02-matrix.md >}}
 
 ## 5.3 Faste randverdier {#pde-8-4}
-{{< include /_includes/pde/at/05-poisson1d/fixed-boundaries.md >}}
+{{< include /_includes/pde/at/05-poisson1d/03-fixed-boundaries.md >}}
 
 ## 5.4 Kontroll mot kjent løsning {#pde-8-5}
-{{< include /_includes/pde/at/05-poisson1d/exact-solution.md >}}
+{{< include /_includes/pde/at/05-poisson1d/04-exact-solution.md >}}
 
 ## 5.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/at/05-poisson1d/basic-python.md >}}
+{{< include /_includes/pde/at/05-poisson1d/05-basic-python.md >}}
 
 :::
 

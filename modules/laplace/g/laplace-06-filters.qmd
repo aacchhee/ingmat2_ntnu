@@ -7,19 +7,19 @@ Et høypassfilter skal slippe gjennom raske svingninger og dempe langsomme. Vi s
 ::: {.panel-tabset}
 
 ## 6.1 Forsterkning i desibel {#desibel}
-{{< include /_includes/laplace/g/06-filters/decibels.md >}}
+{{< include /_includes/laplace/g/06-filters/01-decibels.md >}}
 
 ## 6.2 Fra krets til filter {#filter}
-{{< include /_includes/laplace/g/06-filters/circuit.md >}}
+{{< include /_includes/laplace/g/06-filters/02-circuit.md >}}
 
 ## 6.3 Valg av komponenter {#knekk}
-{{< include /_includes/laplace/g/06-filters/components.md >}}
+{{< include /_includes/laplace/g/06-filters/03-components.md >}}
 
 ## 6.4 Resonans {#resonans}
-{{< include /_includes/laplace/g/06-filters/resonance.md >}}
+{{< include /_includes/laplace/g/06-filters/04-resonance.md >}}
 
 ## 6.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/g/06-filters/basic-python.md >}}
+{{< include /_includes/laplace/g/06-filters/05-basic-python.md >}}
 
 :::
 

@@ -30,25 +30,26 @@ lenkene til andre kapitler. Under hver fanetittel peker én `include` på
 filen du redigerer. Du kan følge stien direkte i GitHub.
 
 ```text
-_includes/<modul>/<studiested>/<nn>-<kapittel>/<fane>.md
+_includes/<modul>/<studiested>/<nn>-<kapittel>/<nn>-<fane>.md
 ```
 
 Hver modul begynner på `01`. Kapittel 4 i Laplace på Gjøvik har
 kildefilen [laplace-04-impulse.qmd](modules/laplace/g/laplace-04-impulse.qmd)
 og nettadressen `pages/laplace-04-impulse.html` i emnet.
 Du finner fanen «Fra hopp til impulser» i
-[`04-impulse/jumps.md`](_includes/laplace/g/04-impulse/jumps.md).
-Fanefilene har navn uten nummer, slik at du kan flytte fanene i kapitlet.
+[`04-impulse/03-jumps.md`](_includes/laplace/g/04-impulse/03-jumps.md).
+Nummeret `03` betyr at dette er fane 4.3. Rekkefølgen i GitHub
+følger dermed rekkefølgen i kapitlet.
 
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
-| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/01-surfaces/plotting.md) |
-| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/03-transport/numerical-transport.md) |
-| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/06-filters/resonance.md) |
-| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/weekly-problem.md) |
+| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/01-surfaces/02-plotting.md) |
+| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/03-transport/03-numerical-transport.md) |
+| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
+| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
 For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
-Endre oppgavene i [basic-python.md](_includes/optimisation/g/03-fit/basic-python.md).
+Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
 En endring i en delt fil gjelder alle emnene som bruker den.
 
 [Python-veiledningen](pages/guide-00-python.qmd) bruker `_includes/site/all/00-python/`.
@@ -161,8 +162,10 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
    Flytter du et kapittel, må du også oppdatere filnavn, mapper, titler og lenker.
 2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
    kapitlene viser hvordan du legger én `include` under hver fanetittel.
-   Kapittelnummeret i tittelen begynner på 1 i hver modul. Bruk beskrivende
-   filnavn som `sampling.md` slik at du kan endre rekkefølgen uten å flytte filer.
+   Gi fanene nummer fra `01` i hvert kapittel, også i prøvekapitler og
+   Python-veiledningen. Flytter du en fane, oppdaterer du filnavn, `include` og
+   nummeret i fanetittelen. Behold lenkemålet, for eksempel `#hopp`.
+   `python scripts/test_courses.py` sjekker at numrene følger rekkefølgen.
 3. Skriv et spørsmål og et sammendrag under den samme nøkkelen i `overview`.
    Alle kursoversiktene henter teksten herfra. Byggingen stopper hvis
    beskrivelsen mangler.
@@ -271,7 +274,8 @@ for check in scripts/check-*.py; do python "$check" || exit 1; done
 ### Basic python
 
 Hvert kapittel avsluttes med fanen **Basic python** (`#basicpython`).
-Oppgavene ligger i `basic-python.md` i kapittelmappen. De bruker
+Filnavnet følger plasseringen i kapitlet. Er dette den femte fanen,
+heter filen `05-basic-python.md`. Oppgavene bruker
 `py-exercise` og deler ingen variabler med kodeeksemplene. I et ferdig
 kapittel er det fem oppgaver. Alle fem har et ferdig funksjonshode. I de tre første
 erstatter studenten `pass` med sin egen kode. I fellesmodulen sperrer

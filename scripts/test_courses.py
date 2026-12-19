@@ -53,27 +53,32 @@ class Courses(unittest.TestCase):
                 folder = chapter_folder(source)
                 self.assertEqual(folder.name, source.stem.split("-", 1)[1])
                 panel = source.read_text().split("::: {.panel-tabset}", 1)[1].split("\n:::", 1)[0]
-                before, *tabs = re.split(r"^## .+\n", panel, flags=re.M)
+                before, *parts = re.split(r"^## (.+)\n", panel, flags=re.M)
                 self.assertFalse(before.strip())
-                self.assertTrue(tabs)
-                for tab in tabs:
+                self.assertTrue(parts)
+                titles, tabs = parts[::2], parts[1::2]
+                chapter = int(folder.name.split("-", 1)[0])
+                for number, (title, tab) in enumerate(zip(titles, tabs), 1):
+                    if source != GUIDE:
+                        self.assertTrue(title.startswith(f"{chapter}.{number} "), title)
                     ref = re.fullmatch(r"\{\{< include /(_includes/[\w/-]+\.md) >\}\}", tab.strip())
                     self.assertIsNotNone(ref, tab[:120])
                     path = root / ref[1]
-                    self.assertNotRegex(path.name, r"^\d")
+                    self.assertRegex(path.name, rf"^{number:02d}-[a-z][a-z0-9-]*\.md$")
                     self.assertEqual(path.parent, folder)
                     self.assertNotIn(path, seen)
                     content = path.read_text()
                     self.assertTrue(content.strip(), path)
-                    if "```{py-exercise}" in content:
-                        self.assertEqual(path.name, "basic-python.md")
+                    if source != GUIDE and number == len(tabs):
+                        self.assertEqual(path.name, f"{number:02d}-basic-python.md")
+                        self.assertIn("```{py-exercise}", content)
+                    else:
+                        self.assertNotIn("```{py-exercise}", content)
                     seen.add(path)
                     for asset in re.findall(r"/(_includes/[\w/-]+\.(?:svg|html|webp))\b", content):
                         self.assertEqual((root / asset).parent, folder)
                         self.assertTrue((root / asset).is_file(), asset)
                         seen.add(root / asset)
-                if source != GUIDE:
-                    self.assertEqual(path.name, "basic-python.md")
         includes = root / "_includes"
         site_files = {includes / "site" / name for name in
                       ("contributors.md", "overview.md", "navigation.html", "toolbar.html", "notebook.html")}

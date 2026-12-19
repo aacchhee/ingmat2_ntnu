@@ -7,19 +7,19 @@ En fabrikk lager to typer glass av plast. Ølglass gir størst inntekt per kasse
 ::: {.panel-tabset}
 
 ## 6.1 Fra tabell til modell {#opti-g-produksjon}
-{{< include /_includes/optimisation/g/06-linear/formulation.md >}}
+{{< include /_includes/optimisation/g/06-linear/01-formulation.md >}}
 
 ## 6.2 Finn beste hjørne {#opti-g-hjorner}
-{{< include /_includes/optimisation/g/06-linear/vertices.md >}}
+{{< include /_includes/optimisation/g/06-linear/02-vertices.md >}}
 
 ## 6.3 Løs modellen i Python {#opti-g-linprog}
-{{< include /_includes/optimisation/g/06-linear/solver.md >}}
+{{< include /_includes/optimisation/g/06-linear/03-solver.md >}}
 
 ## 6.4 Når en variabel kan være negativ {#opti-g-grenser}
-{{< include /_includes/optimisation/g/06-linear/negative-variables.md >}}
+{{< include /_includes/optimisation/g/06-linear/04-negative-variables.md >}}
 
 ## 6.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/06-linear/basic-python.md >}}
+{{< include /_includes/optimisation/g/06-linear/05-basic-python.md >}}
 
 :::
 

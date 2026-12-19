@@ -5,15 +5,15 @@ title: "2 – Eksponentiell nedgang"
 ::: {.panel-tabset}
 
 ## 2.1 Innføring
-{{< include /_includes/laplace/at/02-decay/intro.md >}}
+{{< include /_includes/laplace/at/02-decay/01-intro.md >}}
 
 ## 2.2 Eksempel
-{{< include /_includes/laplace/at/02-decay/example.md >}}
+{{< include /_includes/laplace/at/02-decay/02-example.md >}}
 
 ## 2.3 Tenk gjennom
-{{< include /_includes/laplace/at/02-decay/reflection.md >}}
+{{< include /_includes/laplace/at/02-decay/03-reflection.md >}}
 
 ## 2.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/at/02-decay/basic-python.md >}}
+{{< include /_includes/laplace/at/02-decay/04-basic-python.md >}}
 
 :::

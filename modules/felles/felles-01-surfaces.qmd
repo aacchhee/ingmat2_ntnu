@@ -7,16 +7,16 @@ py-exercise:
 ::: {.panel-tabset}
 
 ## 1.1 Definisjoner
-{{< include /_includes/felles/all/01-surfaces/definitions.md >}}
+{{< include /_includes/felles/all/01-surfaces/01-definitions.md >}}
 
 ## 1.2 Visualisering
-{{< include /_includes/felles/all/01-surfaces/plotting.md >}}
+{{< include /_includes/felles/all/01-surfaces/02-plotting.md >}}
 
 ## 1.3 Anvendelser i ingeniørfag {#eksempler}
-{{< include /_includes/felles/all/01-surfaces/applications.md >}}
+{{< include /_includes/felles/all/01-surfaces/03-applications.md >}}
 
 ## 1.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/felles/all/01-surfaces/basic-python.md >}}
+{{< include /_includes/felles/all/01-surfaces/04-basic-python.md >}}
 
 :::
 

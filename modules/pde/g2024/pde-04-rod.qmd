@@ -9,22 +9,22 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 ::: {.panel-tabset}
 
 ## 4.1 Eulers metode {#oppdater}
-{{< include /_includes/pde/g2024/04-rod/euler.md >}}
+{{< include /_includes/pde/g2024/04-rod/01-euler.md >}}
 
 ## 4.2 En varm flekk {#varme}
-{{< include /_includes/pde/g2024/04-rod/hot-spot.md >}}
+{{< include /_includes/pde/g2024/04-rod/02-hot-spot.md >}}
 
 ## 4.3 Stabilitet {#stabilitet}
-{{< include /_includes/pde/g2024/04-rod/stability.md >}}
+{{< include /_includes/pde/g2024/04-rod/03-stability.md >}}
 
 ## 4.4 Måling av feil {#sammenligning}
-{{< include /_includes/pde/g2024/04-rod/error.md >}}
+{{< include /_includes/pde/g2024/04-rod/04-error.md >}}
 
 ## 4.5 Ukesoppgave {#ukesoppgave}
-{{< include /_includes/pde/g2024/04-rod/weekly-problem.md >}}
+{{< include /_includes/pde/g2024/04-rod/05-weekly-problem.md >}}
 
 ## 4.6 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/g2024/04-rod/basic-python.md >}}
+{{< include /_includes/pde/g2024/04-rod/06-basic-python.md >}}
 
 :::
 

@@ -7,16 +7,16 @@ I forrige kapittel lette vi etter bunnen av en skål. Nå skal vi velge to tall 
 ::: {.panel-tabset}
 
 ## 3.1 Avvik fra en linje {#avvik}
-{{< include /_includes/optimisation/g/03-fit/residuals.md >}}
+{{< include /_includes/optimisation/g/03-fit/01-residuals.md >}}
 
 ## 3.2 Tre krav og to ukjente {#krav}
-{{< include /_includes/optimisation/g/03-fit/equations.md >}}
+{{< include /_includes/optimisation/g/03-fit/02-equations.md >}}
 
 ## 3.3 Beste tilpasning {#linje}
-{{< include /_includes/optimisation/g/03-fit/line-fit.md >}}
+{{< include /_includes/optimisation/g/03-fit/03-line-fit.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/03-fit/basic-python.md >}}
+{{< include /_includes/optimisation/g/03-fit/04-basic-python.md >}}
 
 :::
 

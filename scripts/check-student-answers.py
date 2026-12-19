@@ -49,7 +49,7 @@ def passes(answer, tests):
 
 
 def check():
-    paths = (ROOT / "_includes").rglob("basic-python.md")
+    paths = (ROOT / "_includes").rglob("[0-9][0-9]-basic-python.md")
     checked = set()
     count = 0
     for path in sorted(paths):

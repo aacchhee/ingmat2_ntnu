@@ -5,15 +5,15 @@ title: "2 – Valgmuligheter"
 ::: {.panel-tabset}
 
 ## 2.1 Innføring
-{{< include /_includes/discrete/g/02-choices/intro.md >}}
+{{< include /_includes/discrete/g/02-choices/01-intro.md >}}
 
 ## 2.2 Eksempel
-{{< include /_includes/discrete/g/02-choices/example.md >}}
+{{< include /_includes/discrete/g/02-choices/02-example.md >}}
 
 ## 2.3 Tenk gjennom
-{{< include /_includes/discrete/g/02-choices/reflection.md >}}
+{{< include /_includes/discrete/g/02-choices/03-reflection.md >}}
 
 ## 2.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g/02-choices/basic-python.md >}}
+{{< include /_includes/discrete/g/02-choices/04-basic-python.md >}}
 
 :::

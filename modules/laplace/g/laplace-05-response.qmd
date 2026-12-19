@@ -7,19 +7,19 @@ Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differens
 ::: {.panel-tabset}
 
 ## 5.1 Overføringsfunksjonen {#system}
-{{< include /_includes/laplace/g/05-response/transfer-function.md >}}
+{{< include /_includes/laplace/g/05-response/01-transfer-function.md >}}
 
 ## 5.2 Impuls og sprang {#standard}
-{{< include /_includes/laplace/g/05-response/step-response.md >}}
+{{< include /_includes/laplace/g/05-response/02-step-response.md >}}
 
 ## 5.3 Fra puls til sinus {#sinus}
-{{< include /_includes/laplace/g/05-response/sinusoidal-input.md >}}
+{{< include /_includes/laplace/g/05-response/03-sinusoidal-input.md >}}
 
 ## 5.4 Forsterkning og fase {#fase}
-{{< include /_includes/laplace/g/05-response/gain-phase.md >}}
+{{< include /_includes/laplace/g/05-response/04-gain-phase.md >}}
 
 ## 5.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/laplace/g/05-response/basic-python.md >}}
+{{< include /_includes/laplace/g/05-response/05-basic-python.md >}}
 
 :::
 

@@ -5,16 +5,16 @@ title: "4 – Varmefordeling"
 ::: {.panel-tabset}
 
 ## 4.1 Innføring
-{{< include /_includes/pde/g/04-diffusion/intro.md >}}
+{{< include /_includes/pde/g/04-diffusion/01-intro.md >}}
 
 ## 4.2 Eksempel
-{{< include /_includes/pde/g/04-diffusion/example.md >}}
+{{< include /_includes/pde/g/04-diffusion/02-example.md >}}
 
 ## 4.3 Tenk gjennom
-{{< include /_includes/pde/g/04-diffusion/reflection.md >}}
+{{< include /_includes/pde/g/04-diffusion/03-reflection.md >}}
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/g/04-diffusion/basic-python.md >}}
+{{< include /_includes/pde/g/04-diffusion/04-basic-python.md >}}
 
 :::
 

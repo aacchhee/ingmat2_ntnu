@@ -9,16 +9,16 @@ I [staven](pde-04-diffusion.qmd) kunne temperaturen variere med både sted og ti
 ::: {.panel-tabset}
 
 ## 4.1 Linje eller parabel {#parabel}
-{{< include /_includes/optimisation/g/04-models/parabola.md >}}
+{{< include /_includes/optimisation/g/04-models/01-parabola.md >}}
 
 ## 4.2 Én ukjent avkjølingsrate {#avkjoling}
-{{< include /_includes/optimisation/g/04-models/cooling-rate.md >}}
+{{< include /_includes/optimisation/g/04-models/02-cooling-rate.md >}}
 
 ## 4.3 Fra forsøk til beregning {#tilpasning}
-{{< include /_includes/optimisation/g/04-models/least-squares.md >}}
+{{< include /_includes/optimisation/g/04-models/03-least-squares.md >}}
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/04-models/basic-python.md >}}
+{{< include /_includes/optimisation/g/04-models/04-basic-python.md >}}
 
 :::
 

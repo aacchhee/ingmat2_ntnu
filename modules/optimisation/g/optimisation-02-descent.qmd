@@ -7,22 +7,22 @@ Du står på en skråning. Du kjenner retningen som går brattest nedover der du
 ::: {.panel-tabset}
 
 ## 2.1 Det første steget {#opti-g-descent-steg}
-{{< include /_includes/optimisation/g/02-descent/first-step.md >}}
+{{< include /_includes/optimisation/g/02-descent/01-first-step.md >}}
 
 ## 2.2 Når kan vi stoppe? {#opti-g-descent-stopp}
-{{< include /_includes/optimisation/g/02-descent/stopping.md >}}
+{{< include /_includes/optimisation/g/02-descent/02-stopping.md >}}
 
 ## 2.3 Kortere steg {#opti-g-descent-halvering}
-{{< include /_includes/optimisation/g/02-descent/step-size.md >}}
+{{< include /_includes/optimisation/g/02-descent/03-step-size.md >}}
 
 ## 2.4 Newtons metode {#opti-g-descent-newton}
-{{< include /_includes/optimisation/g/02-descent/newton.md >}}
+{{< include /_includes/optimisation/g/02-descent/04-newton.md >}}
 
 ## 2.5 Veien ned i skålen {#opti-g-skaal}
-{{< include /_includes/optimisation/g/02-descent/descent-path.md >}}
+{{< include /_includes/optimisation/g/02-descent/05-descent-path.md >}}
 
 ## 2.6 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/optimisation/g/02-descent/basic-python.md >}}
+{{< include /_includes/optimisation/g/02-descent/06-basic-python.md >}}
 
 :::
 

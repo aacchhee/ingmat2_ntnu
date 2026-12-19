@@ -9,22 +9,22 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 ::: {.panel-tabset}
 
 ## 6.1 Utslag og hastighet {#streng}
-{{< include /_includes/pde/g2024/06-string/displacement.md >}}
+{{< include /_includes/pde/g2024/06-string/01-displacement.md >}}
 
 ## 6.2 Tidssteg {#tidssteg}
-{{< include /_includes/pde/g2024/06-string/time-stepping.md >}}
+{{< include /_includes/pde/g2024/06-string/02-time-stepping.md >}}
 
 ## 6.3 Refleksjon {#refleksjon}
-{{< include /_includes/pde/g2024/06-string/reflection.md >}}
+{{< include /_includes/pde/g2024/06-string/03-reflection.md >}}
 
 ## 6.4 Stående bølger {#staaende}
-{{< include /_includes/pde/g2024/06-string/standing-waves.md >}}
+{{< include /_includes/pde/g2024/06-string/04-standing-waves.md >}}
 
 ## 6.5 Ukesoppgave {#ukesoppgave}
-{{< include /_includes/pde/g2024/06-string/weekly-problem.md >}}
+{{< include /_includes/pde/g2024/06-string/05-weekly-problem.md >}}
 
 ## 6.6 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/pde/g2024/06-string/basic-python.md >}}
+{{< include /_includes/pde/g2024/06-string/06-basic-python.md >}}
 
 :::
 

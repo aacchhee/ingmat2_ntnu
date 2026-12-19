@@ -9,25 +9,25 @@ Har du sett p√• varmeledning i en plate? Der kunne temperaturen langs en kant f√
 ::: {.panel-tabset}
 
 ## 1.1 Periode og fase {#periode}
-{{< include /_includes/fourier/all/01-series/period-phase.md >}}
+{{< include /_includes/fourier/all/01-series/01-period-phase.md >}}
 
 ## 1.2 Symmetri og gjentakelse {#symmetri}
-{{< include /_includes/fourier/all/01-series/symmetry.md >}}
+{{< include /_includes/fourier/all/01-series/02-symmetry.md >}}
 
 ## 1.3 Fourierkoeffisienter {#koeffisienter}
-{{< include /_includes/fourier/all/01-series/coefficients.md >}}
+{{< include /_includes/fourier/all/01-series/03-coefficients.md >}}
 
 ## 1.4 Sagtann {#sagtann}
-{{< include /_includes/fourier/all/01-series/sawtooth.md >}}
+{{< include /_includes/fourier/all/01-series/04-sawtooth.md >}}
 
 ## 1.5 Summen ved et sprang {#grense}
-{{< include /_includes/fourier/all/01-series/jumps.md >}}
+{{< include /_includes/fourier/all/01-series/05-jumps.md >}}
 
 ## 1.6 Effekt {#effekt}
-{{< include /_includes/fourier/all/01-series/power.md >}}
+{{< include /_includes/fourier/all/01-series/06-power.md >}}
 
 ## 1.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/01-series/basic-python.md >}}
+{{< include /_includes/fourier/all/01-series/07-basic-python.md >}}
 
 :::
 
