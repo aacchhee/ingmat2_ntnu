@@ -35,6 +35,8 @@ class Links(HTMLParser):
 
 def verify(site, codes):
     docs = {site / "index.html": Links(site / "index.html")}
+    if not {f"{code}/" for code in codes} <= docs[site / "index.html"].urls:
+        raise ValueError("A course is missing from the catalogue")
     for code in codes:
         root = site / code
         for path in [root / "index.html", *(root / "pages").glob("*.html")]:

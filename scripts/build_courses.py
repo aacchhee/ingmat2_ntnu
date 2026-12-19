@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from html import escape
 import json
 from pathlib import Path
@@ -19,6 +20,11 @@ from overview import ROOT, anchor, module, read_yaml, tables
 COURSES = ROOT / "courses"
 SITE = ROOT / "site"
 CAMPUS = {"a": "Ålesund", "t": "Trondheim", "g": "Gjøvik"}
+NOINDEX = '<meta name="robots" content="noindex">'
+
+
+def storage_key(code, preview):
+    return f"ingmat2-preview-{code}" if preview else f"ingmat2-{code}"
 
 
 def plan(code):
@@ -39,7 +45,7 @@ def homepage(code, modules):
     links.extend(f'[{m["title"]}](#{anchor(m)})' for m in modules)
     return f"""---
 title: "{code.upper()} · Matematikk 2"
-subtitle: "{CAMPUS[code[3]]} · Forhåndsvisning"
+subtitle: "{CAMPUS[code[3]]}"
 ---
 
 [← Alle emner](../){{.all-courses}}
@@ -60,7 +66,7 @@ egne endringer nederst på siden. Du finner også nedlastingen under **Eksporter
 """
 
 
-def prepare(code, work, modules, pages):
+def prepare(code, work, modules, pages, preview=False):
     # Keep only selected sources in the render tree, including for Quarto search.
     (work / "pages").mkdir(parents=True)
     for folder in ("_includes/site", "_extensions", "feedback", "figures"):
@@ -70,13 +76,16 @@ def prepare(code, work, modules, pages):
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
     config["project"].pop("pre-render", None)
-    config.setdefault("ctm-assessment", {})["storage-key"] = f"ingmat2-{code}"
+    config.setdefault("ctm-assessment", {})["storage-key"] = storage_key(code, preview)
     contents = [{"text": "Oversikt", "file": "index.qmd"}, f"pages/{GUIDE.name}"]
     for m in modules:
         chapters = [f"pages/{p.name}" for p in m["paths"].values()]
         contents.append({"section": m["title"], "contents": chapters})
     config["website"]["sidebar"]["contents"] = contents
     config["website"]["title"] = f"{code.upper()} · {CAMPUS[code[3]]}"
+    if preview:
+        config["website"]["title"] += " · Forhåndsvisning"
+        config["format"]["html"]["include-in-header"] = [{"text": NOINDEX}]
     (work / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
     (work / "index.qmd").write_text(homepage(code, modules))
     drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
@@ -104,16 +113,16 @@ def prepare(code, work, modules, pages):
         (work / "pages" / source.name).write_text(text)
 
 
-def build(code):
+def build(code, preview=False):
     modules, pages = plan(code)
     # Outside the source tree so a simultaneous quarto preview cannot scan
     # transient notebook files or another course's intermediate HTML.
     with TemporaryDirectory(prefix=f"{code}-") as temp:
-        render(code, Path(temp), modules, pages)
+        render(code, Path(temp), modules, pages, preview)
 
 
-def render(code, work, modules, pages):
-    prepare(code, work, modules, pages)
+def render(code, work, modules, pages, preview):
+    prepare(code, work, modules, pages, preview)
     print(f"Rendering {code}", flush=True)
     log = work / "render.log"
     with log.open("w") as out:
@@ -121,7 +130,7 @@ def render(code, work, modules, pages):
     if result.returncode:
         raise RuntimeError(f"{code}: {log.read_text()[-3000:]}")
     output = work / "_site"
-    check(output, code, modules, pages)
+    check(output, code, modules, pages, preview)
     destination = SITE / code
     if destination.exists():
         shutil.rmtree(destination)
@@ -129,10 +138,10 @@ def render(code, work, modules, pages):
     print(f"Checked {code}: {len(pages)} lessons", flush=True)
 
 
-def check_storage(code, slug, manifest):
+def check_storage(code, slug, manifest, preview=False):
     """Notebook and graded answers share one page within each course."""
     page = f"{code}/{slug}"
-    if manifest["course"] != f"ingmat2-{code}":
+    if manifest["course"] != storage_key(code, preview):
         raise ValueError(f"{page}: wrong course key {manifest['course']}")
     entries = manifest["exercises"]
     counts = Counter(item["id"] for item in entries)
@@ -159,7 +168,14 @@ def check_notebook_names(slug, cells, exercises):
                 raise ValueError(f"{slug}: example overwrites exercise function {symbol.get_name()}")
 
 
-def check(output, code, modules, pages):
+def check_publication(path, preview):
+    html = path.read_text(encoding="utf8")
+    if ("Forhåndsvisning" in html) != preview or (NOINDEX in html) != preview:
+        raise ValueError(f"Wrong publication settings in {path}")
+    return html
+
+
+def check(output, code, modules, pages, preview=False):
     lessons = [f"pages/{p.stem}.html" for p in pages]
     if {p.relative_to(output).as_posix() for p in (output / "pages").glob("*.html")} != set(lessons):
         raise ValueError(f"{code}: wrong lesson set")
@@ -168,7 +184,9 @@ def check(output, code, modules, pages):
         raise ValueError(f"{code}: search index does not match the course pages")
     drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
     home = output / "index.html"
+    check_publication(home, preview)
     links = Links(home)
+    assert "../" in links.urls, f"{code}: missing link to the catalogue"
     assert "bidragsytere" in links.ids, code
     assert "https://creativecommons.org/licenses/by-sa/4.0/deed.en" in links.urls, code
     assert links.sidebar == ["./index.html", *["./" + url for url in lessons]], code
@@ -180,7 +198,7 @@ def check(output, code, modules, pages):
         assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
     for source in pages:
         slug = source.stem.split("-", 2)[2]
-        text = (output / "pages" / f"{source.stem}.html").read_text()
+        text = check_publication(output / "pages" / f"{source.stem}.html", preview)
         expected = [figures[slug]] if slug in figures and source not in drafts else []
         assert re.findall(r'data-explore="([^"]+)"', text) == expected, (code, slug)
         if expected:
@@ -190,7 +208,7 @@ def check(output, code, modules, pages):
             assert 'src="../figures/tones.js"' in text, code
             assert re.findall(r'data-tone="(\w+)"', text) == ["both", "low", "high", "half"], code
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
-        check_storage(code, slug, manifest)
+        check_storage(code, slug, manifest, preview)
         marker = "globalThis.qpyodideCellDetails = "
         cells = json.JSONDecoder().raw_decode(text.split(marker, 1)[1])[0] if marker in text else []
         for cell in cells:
@@ -213,7 +231,7 @@ def check(output, code, modules, pages):
             assert text.count('role="tabpanel"') == 4, slug
 
 
-def catalogue(codes):
+def catalogue(codes, preview=False):
     groups = []
     for campus, name in CAMPUS.items():
         items = []
@@ -226,6 +244,8 @@ def catalogue(codes):
         if items:
             groups.append(f"<section><h2>{name}</h2><ul>{''.join(items)}</ul></section>")
     template = (ROOT / "scripts/catalogue.html").read_text()
+    template = template.replace("<!--ROBOTS-->", NOINDEX if preview else "")
+    template = template.replace("<!--BADGE-->", "Forhåndsvisning · " if preview else "")
     (SITE / "index.html").write_text(template.replace("<!--COURSES-->", "\n".join(groups)))
 
 
@@ -233,6 +253,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("codes", nargs="*")
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--preview", action="store_true", help="Label the development site and separate saved work")
     parser.add_argument("--check", action="store_true", help="Check an existing build without rendering")
     args = parser.parse_args()
     codes = args.codes or sorted(p.stem for p in COURSES.glob("*.yml"))
@@ -241,12 +262,12 @@ def main():
     SITE.mkdir(exist_ok=True)
     if args.check:
         for code in codes:
-            check(SITE / code, code, *plan(code))
+            check(SITE / code, code, *plan(code), preview=args.preview)
     else:
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            list(pool.map(build, codes))
-    if not args.check:
-        catalogue(codes)
+            list(pool.map(partial(build, preview=args.preview), codes))
+        catalogue(codes, args.preview)
+    check_publication(SITE / "index.html", args.preview)
     verify(SITE, codes)
 
 
