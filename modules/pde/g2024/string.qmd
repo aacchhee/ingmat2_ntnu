@@ -1,0 +1,307 @@
+---
+title: "6 – Bølger på en streng"
+---
+
+Trekk midten av en stram streng opp og slipp den uten å gi den et dytt. Begge endene er festet. Hvorfor beveger midten seg ned igjen? Og hvorfor fortsetter den forbi hvilestillingen?
+
+::: {.panel-tabset}
+
+## 6.1 Fra form til bevegelse {#streng}
+
+### En bølge har både posisjon og fart
+
+La $u(x,t)$ være utslaget i centimeter fra hvilestillingen. Positive tall betyr at strengen ligger over hvilestillingen. Vi måler posisjonen $x$ langs strengen i meter og tiden $t$ i sekunder.
+
+Når et punkt ligger høyere enn begge naboene, trekker de to delene av strengen det nedover. For små utslag på en ensartet streng uten demping bruker vi **bølgeligningen**
+
+$$
+u_{tt}=c^2u_{xx}.
+$$
+
+Her er $c$ bølgefarten langs strengen. Den andrederiverte $u_{tt}$ er akselerasjonen opp eller ned. Punktet kan ha fart selv når akselerasjonen er null. Det er derfor det kan fortsette forbi hvilestillingen.
+
+Vi trenger tre opplysninger i tillegg til ligningen.
+
+- Hvordan ser strengen ut ved start? Vi oppgir $u(x,0)$.
+- Hvor raskt beveger hvert punkt seg ved start? Vi oppgir $u_t(x,0)$. Når vi slipper uten å dytte, er denne null.
+- Hva skjer ved endene? For en streng med lengde $L$ og faste ender er $u(0,t)=u(L,t)=0$.
+
+### Se på første bevegelse
+
+Vi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er $h=1$ m. Vi velger $c=1$ m/s og $\Delta t=1$ s, slik at bølgen beveger seg ett mellomrom per steg.
+
+Med null startfart blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten.
+
+```{pyodide-python}
+#| label: string-g-start
+start = [0, 0, 2, 0, 0]
+for i in [1, 2, 3]:
+    ny = (start[i-1] + start[i+1])/2
+    print("Plass i listen:", i, "Nytt utslag i cm:", ny)
+```
+
+Midten går fra 2 til 0. Punktet på hver side går fra 0 til 1. I stedet for én topp på vei i én retning får vi nå to mindre topper som går hver sin vei.
+
+## 6.2 To tider i minnet {#tidssteg}
+
+### Hvor var punktet sist?
+
+Vi har brukt nabopunkter til å beregne $u_{xx}$. Vi kan gjøre akkurat det samme i tid. La $M$ være utslaget nå, $F$ utslaget ved forrige tidspunkt og $N$ utslaget ved neste. $V$ og $H$ er naboene nå.
+
+$$
+\begin{aligned}
+u_{tt}&\approx (N-2M+F)/(\Delta t)^2,\\
+u_{xx}&\approx (V-2M+H)/h^2.
+\end{aligned}
+$$
+
+I vårt eksempel er $c\Delta t=h$. Setter vi anslagene inn i bølgeligningen, får vi $N-2M+F=V-2M+H$. De to leddene med $M$ faller bort. Dermed er
+
+$$
+N=V+H-F.
+$$
+
+Ved start mangler vi $F$. Null startfart betyr at vi kan bruke det symmetriske anslaget $(N-F)/(2\Delta t)=0$. Da er $N=F$ og første steg blir $N=(V+H)/2$.
+
+### Samme utslag, ulik bevegelse
+
+Tenk deg at begge naboene og midten er i null nå. Prøv `forrige` lik 2 og deretter $-2$.
+
+```{pyodide-python}
+#| label: string-g-minne
+venstre = 0
+hoyre = 0
+forrige = 2
+neste = venstre + hoyre - forrige
+print("Neste utslag i cm:", neste)
+```
+
+Med forrige utslag 2 blir neste utslag $-2$. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.
+
+## 6.3 Når bølgen treffer enden {#refleksjon}
+
+### Følg toppene i animasjonen
+
+For å se bevegelsen bedre bruker vi nå $h=0{,}25$ m og $\Delta t=0{,}25$ s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.
+
+Se på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med `topp = 3` for å flytte starttoppen til venstre.
+
+```{pyodide-python}
+#| label: string-g-film
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+topp = 5
+dt = 0.25
+x = [i/4 for i in range(41)]
+start = [2*max(0, 1-abs(sted-topp)) for sted in x]
+u = [0]*41
+for i in range(1, 40):
+    u[i] = (start[i-1] + start[i+1])/2
+
+bilder = [start, u]
+for steg in range(47):
+    forrige = bilder[-2]
+    ny = [0]*41
+    for i in range(1, 40):
+        ny[i] = u[i-1] + u[i+1] - forrige[i]
+    u = ny
+    bilder.append(u)
+
+# Tegn kurvene på samme akser gjennom hele forsøket
+fig, ax = plt.subplots(figsize=(6, 3))
+linje, = ax.plot(x, bilder[0])
+ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)", ylim=(-2.3, 2.3))
+tid = ax.set_title("")
+
+def vis(n):
+    linje.set_ydata(bilder[n])
+    tid.set_text(f"Tid {n*dt:.2f} s")
+
+ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
+if "inline" in plt.get_backend().lower():
+    plt.close(fig)
+    with plt.rc_context({"animation.html": "jshtml"}):
+        display(ani)
+else:
+    plt.show()
+```
+
+`bilder[-2]` er det nest siste bildet i listen. Når `topp = 5`, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på $-2$ cm.
+
+### Tre forsøk med en topp
+
+| Modell | Hva ser vi? | Hva trenger vi ved start? |
+|:---|:---|:---|
+| [Varmeledning](rod.qmd#varme) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
+| [Transport](flow.qmd#innlop) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
+| Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og fart. |
+
+I tillegg må vi vite hva som skjer ved grensene. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](plate.qmd#naboer) trengte vi ingen starttid i det hele tatt.
+
+## 6.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Slipp fra ro
+
+Fullfør `forste(V, H)`. Tidssteget er valgt slik at bølgen flytter seg én plass. Returner første utslag i midten når startfarten er null og naboverdiene ved start er $V$ og $H$.
+
+```{py-exercise}
+#| label: pde-g24-string-forste
+#| caption: Slipp fra ro
+#| task: "Fullfør forste(V, H). Tidssteget er valgt slik at bølgen flytter seg én plass. Returner første utslag i midten når startfarten er null og naboverdiene ved start er $V$ og $H$."
+#| show-test-hints: true
+def forste(V, H):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(2, 0)), "Midtverdien i første steg er gjennomsnittet av naboene."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(1, 1)), "Sjekk verdien av forste(1, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forste(-2, 4)), "Sjekk verdien av forste(-2, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(forste(0, 0)), "Sjekk verdien av forste(0, 0)."
+
+## RIGHT ##
+def forste(V, H):
+    return (V+H)/2
+
+## WRONG ##
+def forste(V, H):
+    return V+H
+```
+
+#### 2. Neste utslag
+
+Fullfør `neste(V, H, F)`. Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt.
+
+```{py-exercise}
+#| label: pde-g24-string-neste
+#| caption: Neste utslag
+#| task: "Fullfør neste(V, H, F). Returner neste utslag med formelen $N=V+H-F$. Her er $V$ og $H$ naboene nå og $F$ utslaget i midten ved forrige tidspunkt."
+#| show-test-hints: true
+def neste(V, H, F):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(neste(0, 0, 2)), "Når begge naboene er null, skal svaret være motsatt av forrige utslag."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(neste(1, 2, 1)), "Sjekk verdien av neste(1, 2, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(neste(-1, 0, -2)), "Sjekk verdien av neste(-1, 0, -2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(neste(2, 1, 0)), "Sjekk verdien av neste(2, 1, 0)."
+
+## RIGHT ##
+def neste(V, H, F):
+    return V+H-F
+
+## WRONG ##
+def neste(V, H, F):
+    return V+H+F
+```
+
+#### 3. Til enden
+
+Fullfør `reisetid(x, L, c)`. En bølge går fra punktet $x$ mot høyre ende ved $L$. Farten $c$ er positiv. Returner tiden det tar å nå enden.
+
+```{py-exercise}
+#| label: pde-g24-string-reisetid
+#| caption: Til enden
+#| task: "Fullfør reisetid(x, L, c). En bølge går fra punktet $x$ mot høyre ende ved $L$. Farten $c$ er positiv. Returner tiden det tar å nå enden."
+#| show-test-hints: true
+def reisetid(x, L, c):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(5, 10, 1)), "Finn først hvor mange meter bølgen har igjen."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(reisetid(3, 10, 2)), "Sjekk verdien av reisetid(3, 10, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(reisetid(0, 10, 2)), "Sjekk verdien av reisetid(0, 10, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(reisetid(1.5, 3, 1)), "Sjekk verdien av reisetid(1.5, 3, 1)."
+
+## RIGHT ##
+def reisetid(x, L, c):
+    return (L-x)/c
+
+## WRONG ##
+def reisetid(x, L, c):
+    return L/c
+```
+
+#### 4. Tilpass tiden
+
+Rett `tidssteg(h, c)`. Koden gir feil tidssteg. Endre den slik at bølgen flytter seg akkurat én avstand $h$ på ett steg ved positiv bølgefart $c$.
+
+```{py-exercise}
+#| label: pde-g24-string-tidssteg
+#| caption: Tilpass tiden
+#| task: "Rett tidssteg(h, c). Koden gir feil tidssteg. Endre den slik at bølgen flytter seg akkurat én avstand $h$ på ett steg ved positiv bølgefart $c$."
+#| show-test-hints: true
+def tidssteg(h, c):
+    return h*c
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(1, 2)), "Høyere fart betyr at det tar kortere tid å nå naboen."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(tidssteg(0.25, 1)), "Sjekk verdien av tidssteg(0.25, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(tidssteg(2, 4)), "Sjekk verdien av tidssteg(2, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tidssteg(3, 0.5)), "Sjekk verdien av tidssteg(3, 0.5)."
+
+## RIGHT ##
+def tidssteg(h, c):
+    return h/c
+
+## WRONG ##
+def tidssteg(h, c):
+    return h*c
+```
+
+#### 5. Refleksjon
+
+Rett `tilbake(utslag)`. Koden beholder fortegnet. Returner utslaget til den reflekterte bølgen ved en fast ende når vi ser bort fra demping. Selve endepunktet står alltid i ro.
+
+```{py-exercise}
+#| label: pde-g24-string-tilbake
+#| caption: Refleksjon
+#| task: "Rett tilbake(utslag). Koden beholder fortegnet. Returner utslaget til den reflekterte bølgen ved en fast ende når vi ser bort fra demping. Selve endepunktet står alltid i ro."
+#| show-test-hints: true
+def tilbake(utslag):
+    return utslag
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(tilbake(2)), "Hva skjer med en topp som kommer tilbake fra en fast ende?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(tilbake(-1)), "Sjekk verdien av tilbake(-1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(tilbake(0)), "Sjekk verdien av tilbake(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.25)) < 1e-8)(tilbake(0.25)), "Sjekk verdien av tilbake(0.25)."
+
+## RIGHT ##
+def tilbake(utslag):
+    return -utslag
+
+## WRONG ##
+def tilbake(utslag):
+    return utslag
+```
+
+### 6. Feilsøking – En streng som ikke svinger tilbake {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro.
+
+```{pyodide-python}
+#| label: debug-g24-string
+#| task: "Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten startfart. De to første bildene er gitt. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Sjekk også at begge endene står i ro. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+forrige = [0, 0, 2, 0, 0]
+u = [0, 1, 0, 1, 0]
+for n in [2, 3, 4]:
+    ny = [0, 0, 0, 0, 0]
+    for i in range(1, 4):
+        ny[i] = u[i-1] + u[i+1] + forrige[i]
+    forrige = u
+    u = ny
+    print("Steg", n, u)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Likevekt](plate.qmd#naboer) · [Varmeledning](rod.qmd#varme) · [Transport](flow.qmd#innlop)
+:::

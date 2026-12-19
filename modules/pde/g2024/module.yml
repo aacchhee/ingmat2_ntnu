@@ -1,2 +1,27 @@
-# Share the existing lessons until G2024 has its own material.
-extends: pde/at
+title: Partielle differensialligninger
+chapters:
+- readings
+- grid
+- plate
+- rod
+- flow
+- string
+overview:
+  readings:
+    question: Hvorfor kan to termometre på samme stav vise forskjellig temperatur?
+    summary: Vi leser av temperatur ved et bestemt sted og tidspunkt og sjekker en foreslått løsning.
+  grid:
+    question: Hva kan tre målepunkter fortelle om kurven mellom dem?
+    summary: Vi beregner stigning og krumning fra naboverdier og prøver med kortere avstander.
+  plate:
+    question: Hvilken temperatur får vi midt i en plate med én varm kant?
+    summary: Vi finner likevekt med og uten varmekilde ved å løse små ligningssystemer for Laplace- og Poissonligningen.
+  rod:
+    question: Hva skjer med det varmeste punktet på en stav når tiden går?
+    summary: Vi beregner ett tidssteg, følger avkjølingen og ser hva som går galt med for store steg.
+  flow:
+    question: Når kommer en fargeflekk fram til enden av et rør?
+    summary: Vi følger transport med vannstrømmen og undersøker hvilken ende vi må kjenne fargen i.
+  string:
+    question: Hva skjer når vi slipper en stram streng?
+    summary: Vi ser bølgen dele seg og bli reflektert og sammenligner med transport og varmeledning.

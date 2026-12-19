@@ -22,9 +22,9 @@ Fabrikken vil **maksimere** inntekten $I(x,y)=25x+20y$. Hver rad med en begrense
 
 $$
 \begin{aligned}
-x+y &\le 120 &&\text{plass til kasser}\\
-20x+12y &\le 1800 &&\text{kg plast}\\
-x,y &\ge 0 &&\text{ingen negative mengder.}
+x+y &\le 120,\\
+20x+12y &\le 1800,\\
+x,y &\ge 0.
 \end{aligned}
 $$
 
@@ -90,9 +90,11 @@ Ved 2400 kr går linjen gjennom det tillatte området. Ved 2700 kr ligger hele o
 Når vi bruker opp begge ressursene, er $x+y=120$ og $20x+12y=1800$. Sett $y=120-x$ inn i den andre ligningen.
 
 $$
-20x+12(120-x)=1800
-\quad\Longrightarrow\quad 8x=360
-\quad\Longrightarrow\quad x=45,\quad y=75.
+\begin{aligned}
+20x+12(120-x)&=1800,\\
+8x&=360,\\
+x&=45,\quad y=75.
+\end{aligned}
 $$
 
 På et linjestykke varierer inntekten lineært mellom verdiene i endepunktene. På en lukket, avgrenset mangekant kan vi derfor finne en beste plan ved å sammenligne hjørnene. Hvis en hel kant gir høyest inntekt, er begge endepunktene best.

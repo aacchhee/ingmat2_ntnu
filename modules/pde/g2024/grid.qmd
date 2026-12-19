@@ -1,0 +1,272 @@
+---
+title: "2 – Fra naboverdier til deriverte"
+---
+
+Et termometer viser 30 grader. Er dette et varmt eller kaldt punkt sammenlignet med resten av staven? Vi kan lære mye av ett termometer på hver side.
+
+::: {.panel-tabset}
+
+## 2.1 Målepunktene {#pde-2-2}
+
+### Tell mellomrommene
+
+Vi deler en stav på 4 cm i fire like lange biter. Vi måler ved begge ender og i hvert delepunkt.
+
+```{=html}
+<svg viewBox="0 0 375 96" role="img" aria-label="Fem målepunkter fra 0 til 4 cm med fire mellomrom på én cm." style="width:100%;max-width:30rem">
+ <path d="M30 42H342" stroke="#586e86" stroke-width="5"/>
+ <g fill="#00757d"><circle cx="30" cy="42" r="7"/><circle cx="108" cy="42" r="7"/><circle cx="186" cy="42" r="7"/><circle cx="264" cy="42" r="7"/><circle cx="342" cy="42" r="7"/></g>
+ <g font-size="15" text-anchor="middle" fill="currentColor"><text x="30" y="72">0</text><text x="108" y="72">1</text><text x="186" y="72">2</text><text x="264" y="72">3</text><text x="342" y="72">4 cm</text><text x="69" y="25">1 cm</text></g>
+</svg>
+```
+
+Fem målepunkter gir fire mellomrom. Med lengde $L$ og $n$ punkter er avstanden $h=L/(n-1)$. Hele samlingen av punkter kaller vi et **gitter**.
+
+### Legg til målepunkter
+
+`np.linspace` fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni.
+
+```{pyodide-python}
+#| label: rod-g-gitter
+import numpy as np
+
+L = 4
+n = 5
+x = np.linspace(0, L, n)
+print("Posisjoner i cm:", x)
+print("Avstand i cm:", x[1] - x[0])
+```
+
+Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet i listen.
+
+## 2.2 Stigningen {#pde-2-4}
+
+### Se til venstre og høyre
+
+Vi holder tiden fast og måler tre temperaturer.
+
+| Sted | 0 cm | 1 cm | 2 cm |
+|:---|---:|---:|---:|
+| Temperatur | 60 | 30 | 20 |
+
+Mellom de to ytterste termometrene synker temperaturen 40 grader over 2 cm. Vi kan bruke stigningen på linjen mellom dem til å anslå $u_x$ i midten. Kall de tre verdiene $V$, $M$ og $H$ fra venstre mot høyre. Avstanden fra venstre til høyre er $2h$.
+
+$$
+u_x\approx\frac{H-V}{2h}.
+$$
+
+### Sammenlign tre stigningstall
+
+```{pyodide-python}
+#| label: rod-g-stigning
+V, M, H = 60, 30, 20
+h = 1
+print("Til venstre:", (M-V)/h)
+print("Til høyre:", (H-M)/h)
+print("Over begge intervallene:", (H-V)/(2*h))
+```
+
+De to korte linjene har stigning $-30$ og $-10$ °C/cm. Den lange har stigning $-20$ °C/cm. Prøv å endre `M` til 40. Hvorfor endres bare de to første svarene?
+
+## 2.3 Endring i stigning {#pde-2-3}
+
+### To forskjeller etter hverandre
+
+Når vi går fra venstre til høyre, endres stigningen fra $-30$ til $-10$. Det er en økning på 20. Midtpunktene i de to intervallene ligger $h$ fra hverandre. Vi deler derfor forskjellen mellom stigningstallene på $h$.
+
+$$
+\begin{aligned}
+u_{xx}&\approx\frac{(H-M)/h-(M-V)/h}{h}\\
+&=\frac{V-2M+H}{h^2}.
+\end{aligned}
+$$
+
+Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.
+
+### Prøv en kurve vi kjenner
+
+La $u(x)=x^4$. Vi vet at $u''(x)=12x^2$, så den nøyaktige verdien ved $x=1$ er 12. Hvilket av de tre anslagene kommer nærmest?
+
+```{pyodide-python}
+#| label: rod-g-kontroll
+def u(x):
+    return x**4
+
+x = 1
+for h in [1, 0.5, 0.25]:
+    V = u(x-h)
+    M = u(x)
+    H = u(x+h)
+    anslag = (V-2*M+H)/h**2
+    print("Avstand", h, "Anslag", anslag, "Feil", abs(anslag-12))
+```
+
+Når $h$ halveres, går feilen fra 2 til 0,5 og så til 0,125. Tettere punkter hjelper her. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Mellomrom
+
+Fullfør `mellomrom(n)`. Vi har $n$ målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene.
+
+```{py-exercise}
+#| label: pde-g24-grid-mellomrom
+#| caption: Mellomrom
+#| task: "Fullfør mellomrom(n). Vi har $n$ målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene."
+#| show-test-hints: true
+def mellomrom(n):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(mellomrom(5)), "Tegn to punkter og tell mellomrommene."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(mellomrom(2)), "Sjekk verdien av mellomrom(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(mellomrom(9)), "Sjekk verdien av mellomrom(9)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(mellomrom(11)), "Sjekk verdien av mellomrom(11)."
+
+## RIGHT ##
+def mellomrom(n):
+    return n-1
+
+## WRONG ##
+def mellomrom(n):
+    return n
+```
+
+#### 2. Avstand
+
+Fullfør `avstand(L, n)`. Vi fordeler $n$ punkter jevnt på en stav med lengde $L$. Begge ender er med og $n$ er minst 2. Returner avstanden mellom naboer.
+
+```{py-exercise}
+#| label: pde-g24-grid-avstand
+#| caption: Avstand
+#| task: "Fullfør avstand(L, n). Vi fordeler $n$ punkter jevnt på en stav med lengde $L$. Begge ender er med og $n$ er minst 2. Returner avstanden mellom naboer."
+#| show-test-hints: true
+def avstand(L, n):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(avstand(4, 5)), "Hvor mange like lange biter deler fem punkter staven i?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(avstand(1, 2)), "Sjekk verdien av avstand(1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(avstand(4, 9)), "Sjekk verdien av avstand(4, 9)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(avstand(10, 3)), "Sjekk verdien av avstand(10, 3)."
+
+## RIGHT ##
+def avstand(L, n):
+    return L/(n-1)
+
+## WRONG ##
+def avstand(L, n):
+    return L/n
+```
+
+#### 3. Stigning på ett intervall
+
+Fullfør `stigning(V, H, h)`. Temperaturen er $V$ til venstre og $H$ til høyre. Avstanden mellom punktene er $h>0$. Returner endringen fra venstre mot høyre per lengdeenhet.
+
+```{py-exercise}
+#| label: pde-g24-grid-stigning
+#| caption: Stigning på ett intervall
+#| task: "Fullfør stigning(V, H, h). Temperaturen er $V$ til venstre og $H$ til høyre. Avstanden mellom punktene er $h>0$. Returner endringen fra venstre mot høyre per lengdeenhet."
+#| show-test-hints: true
+def stigning(V, H, h):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-30.0)) < 1e-8)(stigning(60, 30, 1)), "Fallende temperatur gir negativ stigning."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(stigning(2, 8, 3)), "Sjekk verdien av stigning(2, 8, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(stigning(5, 5, 2)), "Sjekk verdien av stigning(5, 5, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(stigning(1, 2, 0.5)), "Sjekk verdien av stigning(1, 2, 0.5)."
+
+## RIGHT ##
+def stigning(V, H, h):
+    return (H-V)/h
+
+## WRONG ##
+def stigning(V, H, h):
+    return (V-H)/h
+```
+
+#### 4. To mellomrom
+
+Rett `midt(V, H, h)`. Nå er det ett punkt midt mellom temperaturene $V$ og $H$. Avstanden fra midten til hver nabo er $h>0$. Rett nevneren i anslaget for stigningen i midten.
+
+```{py-exercise}
+#| label: pde-g24-grid-midt
+#| caption: To mellomrom
+#| task: "Rett midt(V, H, h). Nå er det ett punkt midt mellom temperaturene $V$ og $H$. Avstanden fra midten til hver nabo er $h>0$. Rett nevneren i anslaget for stigningen i midten."
+#| show-test-hints: true
+def midt(V, H, h):
+    return (H-V)/h
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-20.0)) < 1e-8)(midt(60, 20, 1)), "Bruk hele avstanden fra den ene naboen til den andre."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(midt(2, 10, 2)), "Sjekk verdien av midt(2, 10, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midt(4, 4, 1)), "Sjekk verdien av midt(4, 4, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(midt(3, 6, 0.5)), "Sjekk verdien av midt(3, 6, 0.5)."
+
+## RIGHT ##
+def midt(V, H, h):
+    return (H-V)/(2*h)
+
+## WRONG ##
+def midt(V, H, h):
+    return (H-V)/h
+```
+
+#### 5. Andrederivert
+
+Rett `andre(V, M, H, h)`. Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand $h$. Verdiene er gitt fra venstre til høyre.
+
+```{py-exercise}
+#| label: pde-g24-grid-andre
+#| caption: Andrederivert
+#| task: "Rett andre(V, M, H, h). Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand $h$. Verdiene er gitt fra venstre til høyre."
+#| show-test-hints: true
+def andre(V, M, H, h):
+    return (V-2*M+H)/h
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-16.0)) < 1e-8)(andre(1, 3, 1, 0.5)), "Hvor mange ganger deler vi på h når vi finner endring i stigning?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.25)) < 1e-8)(andre(3, 1, 4, 2)), "Sjekk verdien av andre(3, 1, 4, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(andre(1, 2, 3, 1)), "Sjekk verdien av andre(1, 2, 3, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.3333333333333333)) < 1e-8)(andre(1, 0, 2, 3)), "Sjekk verdien av andre(1, 0, 2, 3)."
+
+## RIGHT ##
+def andre(V, M, H, h):
+    return (V-2*M+H)/h**2
+
+## WRONG ##
+def andre(V, M, H, h):
+    return (V-2*M+H)/h
+```
+
+### 6. Feilsøking – Samme kurve på to gitter {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$.
+
+```{pyodide-python}
+#| label: debug-g24-grid
+#| task: "Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+def u(x):
+    return x**2
+
+x = 1
+for h in [1, 0.5, 0.25]:
+    venstre = u(x-h)
+    midt = u(x)
+    hoyre = u(x+h)
+    verdi = (venstre - 2*midt + hoyre)/h
+    print(h, verdi)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Endring i rom og tid](readings.qmd#endring) · [Naboer i en plate](plate.qmd#naboer)
+:::

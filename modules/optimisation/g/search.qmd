@@ -177,7 +177,10 @@ Med 7 får vi omtrent $0{,}0665$. Det er lavere enn $2/9$, men vi vet at det fin
 Se på Himmelblaus funksjon
 
 $$
-f(x,y)=(x^2+y-11)^2+(x+y^2-7)^2.
+\begin{aligned}
+f(x,y)={}&(x^2+y-11)^2\\
+         &+(x+y^2-7)^2.
+\end{aligned}
 $$
 
 Prøv $(3,2)$ for hånd. Begge parentesene blir null. Siden en sum av kvadrater aldri er negativ, har vi funnet et globalt minimumspunkt. Kan det finnes flere?
@@ -227,6 +230,47 @@ print("Verdi", svar.fun)
 Tabellen viser avrundede koordinater. Funksjonsverdiene før vi runder av, er svært nær null. Her finner vi fire ulike bunner med samme minste verdi.
 
 `svar.x` er punktet løseren foreslår, og `svar.fun` er verdien der. `svar.success` forteller om løseren nådde sitt eget stoppmål. Det er summen av kvadrater som forklarer hvorfor ingen kan komme under null. Når vi ikke kjenner en slik grense, er det særlig nyttig å prøve flere startpunkt og sammenligne svarene.
+
+### Følg søket på kartet {#opti-g-baner}
+
+De fire startpunktene er markert med firkanter. De små prikkene viser punktene som løseren valgte underveis. Følg én farge om gangen fra firkanten til stjernen.
+
+![](search.webp){width=530 fig-alt="Fire søk starter i hvert sitt hjørne av kartet og ender i fire forskjellige bunner."}
+
+Hva skjer hvis det første søket starter i $(0,0)$? Velg en dal før du prøver. Åpne **Vis Python-koden**, bytt ut det første punktet i listen `starter` og kjør koden. Sammenlign med kartet over.
+
+```{pyodide-python}
+#| label: opti-g-search-baner
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.optimize import minimize
+
+starter = [(4, 4), (-4, 4), (-4, -4), (4, -4)]
+
+def f(punkt):
+    x, y = punkt
+    return (x**2 + y - 11)**2 + (x + y**2 - 7)**2
+
+akse = np.linspace(-5.5, 5.5, 201)
+X, Y = np.meshgrid(akse, akse)
+fig, ax = plt.subplots(figsize=(6, 6))
+ax.contour(X, Y, f((X, Y)), levels=[1, 5, 20, 50, 100, 150, 200, 300],
+           colors="0.72", linewidths=0.9)
+for start in starter:
+    bane = [start]
+    # SciPy legger hvert nytt punkt i listen.
+    svar = minimize(f, start, callback=bane.append)
+    x, y = np.array(bane).T
+    linje, = ax.plot(x, y, ".-", lw=2)
+    ax.plot(x[0], y[0], "s", color=linje.get_color())
+    ax.plot(x[-1], y[-1], "*", color=linje.get_color(), ms=15)
+ax.set(xlabel="x", ylabel="y", aspect="equal",
+       title="Fra startpunkt (■) til bunn (★)")
+plt.show()
+```
+
+Hver stjerne viser hvor et søk sluttet. Et søk kan finne en god løsning uten å besøke de andre dalene. Det er en grunn til å se på kartet før vi velger startpunkt.
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
 

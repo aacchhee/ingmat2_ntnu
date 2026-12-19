@@ -62,8 +62,10 @@ $$
 Gradienten peker brattest oppover når den er ulik null. Den motsatte retningen peker brattest nedover. Vi trekker derfor $\alpha$ ganger gradienten fra punktet der vi står. I $(3,2)$ er gradienten $(2,6)$. Med $\alpha=1/4$ får vi
 
 $$
-x_{\text{ny}}=3-\tfrac14\cdot2=2{,}5,\qquad
-y_{\text{ny}}=2-\tfrac14\cdot6=0{,}5.
+\begin{aligned}
+x_{\text{ny}}&=3-\tfrac14\cdot2=2{,}5,\\
+y_{\text{ny}}&=2-\tfrac14\cdot6=0{,}5.
+\end{aligned}
 $$
 
 Regn ut neste punkt for hånd. Kjør så fire steg og sammenlign med svaret ditt. Prøv også `alfa = 1`.
@@ -208,8 +210,8 @@ Vi går tilbake til skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Vi vil flytte oss fra $(
 
 $$
 \begin{aligned}
-2(3+p_x)-4&=0 &&\Longrightarrow& 2p_x&=-2,\\
-2(2+p_y)+2&=0 &&\Longrightarrow& 2p_y&=-6.
+2(3+p_x)-4&=0 \;\Rightarrow\; 2p_x=-2,\\
+2(2+p_y)+2&=0 \;\Rightarrow\; 2p_y=-6.
 \end{aligned}
 $$
 
@@ -260,7 +262,109 @@ for t in [-0.1, 0, 0.1]:
 
 Langs den første linjen er $f(t,t)=-t^2$. Langs den andre er $f(t,-t)=5t^2$. Vilkårlig nær origo finner vi både lavere og høyere verdier. Vi traff et **sadelpunkt**. Når du bruker Newton til å finne et stasjonært punkt, må du også avgjøre om det er et minimum.
 
-## 2.5 Basic python {#basicpython quiz=basic-python}
+## 2.5 Veien ned i skålen {#opti-g-skaal}
+
+### Samme skål fra to vinkler
+
+Vi kan gjøre skålen fra fane 2.3 smalere ved å øke det positive tallet $b$ i
+
+$$
+f(x,y)=(x-2)^2+b(y+1)^2+5.
+$$
+
+Vi starter i $(5,0)$. Blir veien ned kortest hvis vi hele tiden velger den retningen som er brattest akkurat der vi står?
+
+Se først på skålen med $b=4$ og steglengde $\alpha=0{,}225$. De blå prikkene viser hvor vi lander etter hvert steg med gradientmetoden. Den oransje streken viser ett Newton-steg. Under skålen ser du samme vei ovenfra. Hver grå kurve binder sammen punkter med lik høyde.
+
+![](descent.webp){width=590 fig-alt="Gradientmetoden går i sikksakk fra (5, 0) mot bunnen i (2, −1). Newtons metode treffer bunnen i ett steg."}
+
+Følg den blå streken fra start. Hvor mange ganger krysser den linjen $y=-1$? Velg **Vis Python-koden** for å prøve med andre tall. Du trenger bare de fire linjene rett under importene.
+
+```{pyodide-python}
+#| label: opti-g-descent-bowl
+#| code-fold: true
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Prøv å endre ett av disse tallene om gangen.
+b = 4
+alfa = 0.225
+x, y = 5, 0
+steg = 8
+
+def f(x, y):
+    return (x-2)**2 + b*(y+1)**2 + 5
+
+# Ett Newton-steg fra starten
+nx = x - 2*(x-2)/2
+ny = y - 2*b*(y+1)/(2*b)
+
+# Ta vare på punktene i gradientmetoden.
+xs, ys = [x], [y]
+for i in range(steg):
+    gx, gy = 2*(x-2), 2*b*(y+1)
+    x = x - alfa*gx
+    y = y - alfa*gy
+    xs.append(x)
+    ys.append(y)
+
+# Tegn skålen og et kart med samme målestokk på begge aksene.
+vidde = max(3.4, max(abs(np.array(xs)-2)) + 0.4)
+dybde = max(1.7, max(abs(np.array(ys)+1)) + 0.4)
+X, Y = np.meshgrid(np.linspace(2-vidde, 2+vidde, 90),
+                   np.linspace(-1-dybde, -1+dybde, 90))
+Z = f(X, Y)
+fig = plt.figure(figsize=(6, 8))
+flate = fig.add_subplot(2, 1, 1, projection="3d", computed_zorder=False)
+kart = fig.add_subplot(2, 1, 2)
+flate.plot_surface(X, Y, Z, cmap="YlGnBu", alpha=0.52, zorder=1)
+flate.view_init(elev=39, azim=-132)
+flate.set_box_aspect((vidde, dybde, dybde), zoom=1.1)
+flate.scatter(2, -1, 5, marker="*", color="black", s=120, zorder=5)
+flate.set(xlabel="x", ylabel="y", zlabel="Høyde")
+kart.axhline(-1, color="0.4", ls="--", lw=1)
+kart.contour(X, Y, Z, levels=[5.2, 6, 7, 9, 13, 18, 23],
+             colors="0.65", linewidths=0.9)
+
+# Legg banene på flaten og i kartet.
+for xx, yy, farge, navn in [([xs[0], nx], [ys[0], ny], "#bf5000", "Newton"),
+                             (xs, ys, "#1355ad", "Gradient")]:
+    # Følg flaten også mellom de beregnede punktene.
+    mellom = np.linspace(0, len(xx)-1, 201)
+    u = np.interp(mellom, range(len(xx)), xx)
+    v = np.interp(mellom, range(len(yy)), yy)
+    flate.plot(u, v, f(u, v), color=farge, lw=2.5, zorder=3)
+    flate.scatter(xx, yy, f(np.array(xx), np.array(yy)),
+                  color=farge, depthshade=False, zorder=4)
+    kart.plot(xx, yy, "o-", color=farge, label=navn, lw=2, ms=5)
+
+kart.plot(2, -1, "*", color="black", ms=13, label="Bunn")
+kart.annotate("Start", (xs[0], ys[0]), xytext=(-14, 10), textcoords="offset points")
+kart.set(xlabel="x", ylabel="y", aspect="equal")
+kart.legend(loc="upper center", bbox_to_anchor=(0.5, -0.23), ncol=3)
+fig.subplots_adjust(top=0.98, bottom=0.13, hspace=0.04)
+plt.show()
+```
+
+### Hva gjør skålen smal?
+
+Med $b=4$ er det brattere på tvers av dalen enn på langs. Se på første steg fra $(5,0)$. Gradienten er $(6,8)$, så med $\alpha=0{,}225$ havner vi i $(3{,}65,-1{,}8)$. Vi har krysset den stiplede linjen $y=-1$ allerede i første steg.
+
+Se på avviket $y+1$. Det starter på $1$, blir $-0{,}8$ og så $0{,}64$. Hvert steg ganger avviket med $1-8\alpha=-0{,}8$. Vi krysser altså linjen i alle åtte steg og kommer likevel nærmere bunnen hver gang.
+
+Prøv én endring om gangen og sammenlign med figuren over kodevinduet.
+
+| Endring | Hva skal du se etter? |
+|:---|:---|
+| Sett `b = 1`. | Nivåkurvene blir sirkler. Hvorfor følger de to metodene samme vei nå? |
+| Sett `b = 4` og `alfa = 0.125`. | Hvor mange steg trenger vi for å treffe linjen $y=-1$? |
+| Behold `b = 4` og sett `alfa = 0.25`. | Blir avstanden til linjen $y=-1$ mindre? |
+
+Når $b=1$, peker den negative gradienten rett mot bunnen. Den blå og den oransje streken ligger da oppå hverandre. For $b=4$ og $\alpha=0{,}125$ forsvinner hele feilen i $y$ på ett steg. Med $\alpha=0{,}25$ skifter feilen fortegn uten å avta.
+
+Newton bruker krumningen i hver retning og treffer bunnen i ett steg i alle tre forsøkene. Det skyldes at funksjonen her er en kvadratisk skål.
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
 
 I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi svaret tilbake. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
 

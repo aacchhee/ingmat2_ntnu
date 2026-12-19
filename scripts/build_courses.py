@@ -87,6 +87,10 @@ def prepare(code, work, modules, pages):
         return " · ".join([parts[0], *keep]) if keep else ""
 
     for slug, source in pages.items():
+        # A chapter may have a reference plot next to the interactive example.
+        figure = source.with_suffix(".webp")
+        if figure.is_file():
+            shutil.copy2(figure, work / "pages")
         text = source.read_text()
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if slug in drafts:

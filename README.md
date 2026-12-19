@@ -52,12 +52,11 @@ modules:
 | 2023 | Partielle differensialligninger og optimering |
 | 2024 | Partielle differensialligninger og diskret matematikk |
 
-Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. For IMAG2024 arver
-`modules/pde/g2024/module.yml` foreløpig kapitlene fra `pde/at`. For å
-endre ett kapittel bare i IMAG2024 legger du en fil med samme navn, for
-eksempel `heat2d.qmd`, i `modules/pde/g2024/` og gir kapittelet en egen
-beskrivelse under `overview` i den lokale modulfilen. Du kan også erstatte
-hele modulfilen med en selvstendig definisjon.
+Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. IMAG2024 har en
+egen PDE-modul i `modules/pde/g2024/`. Den har seks kapitler med korte
+regneeksempler, fem vurderte Python-oppgaver og én feilsøkingsoppgave
+per kapittel. Endringer her påvirker bare IMAG2024. Bygg den med
+`python scripts/build_courses.py imag2024`.
 
 ### Endre innhold og oversikt
 
@@ -92,6 +91,13 @@ IMAG2023 henter sju kapitler fra `modules/optimisation/g/`. Studentene
 undersøker ett eksempel for hånd, prøver det i et kodevindu og tolker
 resultatet. De fem oppgavene i **Basic python** trener på små deler av
 beregningen. Bygg med `python scripts/build_courses.py imag2023`.
+
+I kapittel 1 og 2 kan studentene se søkebanene før de åpner Python.
+Figurene ligger ved siden av kapitlene som `search.webp` og `descent.webp`.
+Etter endringer i tegnekoden lager du figurene på nytt med
+`python scripts/check-gjovik.py --figures`. Uten `--figures` kontrollerer
+skriptet regneeksemplene i optimering og PDE for IMAG2024 uten å skrive
+filer. Begge deler krever NumPy, Matplotlib og SciPy.
 
 ### Felles referansebygg
 

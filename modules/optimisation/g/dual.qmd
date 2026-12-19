@@ -112,7 +112,11 @@ En skruefabrikk får 400 kr per parti av type 1 og 200 kr per parti av type 2. H
 Vi vil maksimere $400x+200y$ under kravene
 
 $$
-10x+10y\le30,\quad 30x+10y\le60,\quad 50x+30y\le150.
+\begin{aligned}
+10x+10y&\le30,\\
+30x+10y&\le60,\\
+50x+30y&\le150.
+\end{aligned}
 $$
 
 I tillegg skal $x$ og $y$ være ikke-negative **heltall**. Dette er et eksempel på **heltallsprogrammering**.

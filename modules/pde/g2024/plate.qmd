@@ -1,0 +1,294 @@
+---
+title: "3 – Temperatur i en plate i likevekt"
+---
+
+En metallplate har én varm kant. De andre kantene holdes kjølige. Vi venter til temperaturen ikke lenger endrer seg. Da er platen i **likevekt**. Kan vi anslå temperaturen inne i platen bare ved å regne med naboene?
+
+::: {.panel-tabset}
+
+## 3.1 Fire naboer {#naboer}
+
+### Et punkt midt i platen
+
+Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
+
+$$
+u_{xx}+u_{yy}=0.
+$$
+
+Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](grid.qmd#pde-2-3) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
+
+$$
+\frac{V-2M+H}{h^2}+\frac{U-2M+O}{h^2}=0.
+$$
+
+Ganger vi med $h^2$ og samler de to leddene med $M$, får vi $4M=V+H+O+U$. **I rutenettet er midtverdien gjennomsnittet av de fire naboene.** Dette er en tilnærming til løsningen i den virkelige platen.
+
+### Endre den varme kanten
+
+```{pyodide-python}
+#| label: plate-g-midt
+venstre = 20
+hoyre = 20
+over = 80
+under = 20
+midt = (venstre + hoyre + over + under)/4
+print("Temperatur i midten:", midt)
+```
+
+Vi får 35 grader. Hvis temperaturen over punktet økes med 4 grader og resten er uendret, stiger midtverdien med én grad. Hva ville skjedd hvis alle fire temperaturene økte med 4 grader?
+
+## 3.2 To ukjente {#system}
+
+### Når naboen også er ukjent
+
+Vi lager en litt bredere plate. Tallene på kanten er gitt i °C. Vi skal finne verdiene $a$ og $b$ i de to indre punktene. Avstanden mellom nabopunkter er 1 cm.
+
+```{=html}
+<svg viewBox="0 0 330 183" role="img" aria-label="To nabopunkter a og b i midten. Over begge står 80, under begge 20. Venstre og høyre side holder 20 grader." style="width:100%;max-width:23rem">
+ <path d="M45 23H285V159H45ZM45 91H285M125 23V159M205 23V159" stroke="#86959b" fill="none" stroke-width="2"/>
+ <g font-size="16" text-anchor="middle" stroke="white" stroke-width="20" stroke-linejoin="round" paint-order="stroke" fill="#263747">
+  <text x="45" y="29">20</text><text x="285" y="29">20</text><text x="45" y="97">20</text><text x="285" y="97">20</text>
+  <text x="45" y="165">20</text><text x="125" y="165">20</text><text x="205" y="165">20</text><text x="285" y="165">20</text>
+  <text fill="#ab371e" x="125" y="29">80</text><text fill="#ab371e" x="205" y="29">80</text><text x="125" y="97">a</text><text x="205" y="97">b</text>
+ </g>
+</svg>
+```
+
+Punktet $a$ har tre kjente naboer med sum $20+80+20=120$. Den fjerde naboen er $b$. Derfor er $4a=120+b$. Skriv opp samme regel for $b$ og flytt begge ukjente til venstre.
+
+$$
+\begin{aligned}
+4a-b&=120,\\
+-a+4b&=120.
+\end{aligned}
+$$
+
+Før du regner videre, se på symmetrien i figuren. Kan den ene ukjente verdien være høyere enn den andre?
+
+### Én rad per ligning
+
+Dette er et **lineært ligningssystem**. I `A` setter vi tallene foran $a$ og $b$ i hver ligning. Raden `[4, -1]` betyr $4a-b$. Python finner tallene som oppfyller begge ligningene samtidig.
+
+```{pyodide-python}
+#| label: plate-g-to
+import numpy as np
+
+A = [[4, -1],
+     [-1, 4]]
+a, b = np.linalg.solve(A, [120, 120])
+print("Indre temperaturer:", a, b)
+print("Kontroll av venstre side:", 4*a-b, -a+4*b)
+```
+
+Begge temperaturene blir 40 grader. For punktet $a$ kan vi sjekke direkte at $(20+80+20+40)/4=40$. Prøv å senke temperaturen over $b$ fra 80 til 50. Da endrer du det **andre** tallet i listen `[120, 120]` til 90. Hvorfor endres også $a$?
+
+## 3.3 En varmekilde {#kilde}
+
+### Hva om platen også varmes innenfra?
+
+En liten varmeovn tilfører varme ved $a$. Da må det strømme mer varme ut fra punktet enn inn fra naboene, selv når temperaturen er blitt konstant. Vi bruker **Poissons ligning** med fortegnet valgt slik at positiv $q$ beskriver oppvarming,
+
+$$
+-(u_{xx}+u_{yy})=q.
+$$
+
+Her er $q$ varmetilførselen skalert med materialets varmeledningsevne. Med våre enheter måles $q$ i °C/cm². Ganger vi differanseligningen med $h^2$, får vi
+
+$$
+4M=V+H+O+U+q h^2.
+$$
+
+Når $q=0$, får vi tilbake Laplaces ligning. Med $h=1$ cm og $q=15$ ved $a$ øker første høyreside fra 120 til 135. Ved $b$ er det ingen ovn.
+
+### Flytt varmekilden
+
+```{pyodide-python}
+#| label: plate-g-kilde
+import numpy as np
+import matplotlib.pyplot as plt
+
+q_a = 15
+q_b = 0
+A = [[4, -1], [-1, 4]]
+a, b = np.linalg.solve(A, [120+q_a, 120+q_b])
+print("Indre temperaturer:", a, b)
+
+plate = [[20, 80, 80, 20],
+         [20, a, b, 20],
+         [20, 20, 20, 20]]
+fig, ax = plt.subplots()
+bilde = ax.imshow(plate, vmin=20, vmax=80, cmap="inferno")
+fig.colorbar(bilde, ax=ax, label="Temperatur (°C)")
+ax.set(xlabel="Kolonne", ylabel="Rad", xticks=[0, 1, 2, 3], yticks=[0, 1, 2])
+plt.show()
+```
+
+Vi får $a=44$ og $b=41$. Den andre verdien har steget én grad selv om kilden ligger ved $a$. Sjekk at $4\cdot44-41=135$ og $4\cdot41-44=120$. Bytt om `q_a` og `q_b`. Hvilke to tall bør da bytte plass?
+
+Vi har funnet temperaturen etter lang ventetid. [Neste kapittel](rod.qmd#oppdater) handler om det som skjer underveis.
+
+## 3.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Nabosum
+
+Fullfør `sum_nabo(V, H, O, U)`. Du får temperaturen til venstre, til høyre, over og under et punkt. Returner summen av de fire tallene.
+
+```{py-exercise}
+#| label: pde-g24-plate-sum_nabo
+#| caption: Nabosum
+#| task: "Fullfør sum_nabo(V, H, O, U). Du får temperaturen til venstre, til høyre, over og under et punkt. Returner summen av de fire tallene."
+#| show-test-hints: true
+def sum_nabo(V, H, O, U):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (140)) < 1e-8)(sum_nabo(20, 20, 80, 20)), "Er naboen under punktet også tatt med?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sum_nabo(0, 0, 0, 4)), "Sjekk verdien av sum_nabo(0, 0, 0, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(sum_nabo(1, 2, 3, 4)), "Sjekk verdien av sum_nabo(1, 2, 3, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(sum_nabo(-2, 3, 5, 1)), "Sjekk verdien av sum_nabo(-2, 3, 5, 1)."
+
+## RIGHT ##
+def sum_nabo(V, H, O, U):
+    return V+H+O+U
+
+## WRONG ##
+def sum_nabo(V, H, O, U):
+    return V+H+O
+```
+
+#### 2. Likevekt
+
+Fullfør `likevekt(V, H, O, U)`. Det er ingen varmekilde. Returner gjennomsnittet av de fire nabotemperaturene på et kvadratisk gitter.
+
+```{py-exercise}
+#| label: pde-g24-plate-likevekt
+#| caption: Likevekt
+#| task: "Fullfør likevekt(V, H, O, U). Det er ingen varmekilde. Returner gjennomsnittet av de fire nabotemperaturene på et kvadratisk gitter."
+#| show-test-hints: true
+def likevekt(V, H, O, U):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (35.0)) < 1e-8)(likevekt(20, 20, 80, 20)), "Når alle temperaturer er like, skal midten ha samme temperatur."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(likevekt(4, 4, 4, 4)), "Sjekk verdien av likevekt(4, 4, 4, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(likevekt(0, 3, 1, 2)), "Sjekk verdien av likevekt(0, 3, 1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(likevekt(-2, 1, 3, 2)), "Sjekk verdien av likevekt(-2, 1, 3, 2)."
+
+## RIGHT ##
+def likevekt(V, H, O, U):
+    return (V+H+O+U)/4
+
+## WRONG ##
+def likevekt(V, H, O, U):
+    return V+H+O+U/4
+```
+
+#### 3. Første ligning
+
+Fullfør `venstre(a, b)`. Returner venstre side av ligningen $4a-b=120$ for de to indre temperaturene $a$ og $b$.
+
+```{py-exercise}
+#| label: pde-g24-plate-venstre
+#| caption: Første ligning
+#| task: "Fullfør venstre(a, b). Returner venstre side av ligningen $4a-b=120$ for de to indre temperaturene $a$ og $b$."
+#| show-test-hints: true
+def venstre(a, b):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (120)) < 1e-8)(venstre(40, 40)), "Pass på fortegnet foran b."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (135)) < 1e-8)(venstre(44, 41)), "Sjekk verdien av venstre(44, 41)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(venstre(0, 2)), "Sjekk verdien av venstre(0, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(venstre(10, 0)), "Sjekk verdien av venstre(10, 0)."
+
+## RIGHT ##
+def venstre(a, b):
+    return 4*a-b
+
+## WRONG ##
+def venstre(a, b):
+    return 4*a+b
+```
+
+#### 4. Slå på ovnen
+
+Rett `hoyreside(sum_nabo, q)`. Koden gjelder en plate uten varmekilde. Avstanden er 1 cm. Ta med kilden $q$ og returner høyre side av ligningen for fire ganger midtverdien.
+
+```{py-exercise}
+#| label: pde-g24-plate-hoyreside
+#| caption: Slå på ovnen
+#| task: "Rett hoyreside(sum_nabo, q). Koden gjelder en plate uten varmekilde. Avstanden er 1 cm. Ta med kilden $q$ og returner høyre side av ligningen for fire ganger midtverdien."
+#| show-test-hints: true
+def hoyreside(sum_nabo, q):
+    return sum_nabo
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (155)) < 1e-8)(hoyreside(140, 15)), "En positiv varmekilde skal øke høyre side."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (100)) < 1e-8)(hoyreside(100, 0)), "Sjekk verdien av hoyreside(100, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (12)) < 1e-8)(hoyreside(0, 12)), "Sjekk verdien av hoyreside(0, 12)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (115)) < 1e-8)(hoyreside(120, -5)), "Sjekk verdien av hoyreside(120, -5)."
+
+## RIGHT ##
+def hoyreside(sum_nabo, q):
+    return sum_nabo+q
+
+## WRONG ##
+def hoyreside(sum_nabo, q):
+    return sum_nabo
+```
+
+#### 5. Endret rutenett
+
+Rett `kilde(q, h)`. Koden gir bidraget fra varmekilden når avstanden er 1 cm. Returner bidraget $q h^2$ for vilkårlig positiv avstand $h$.
+
+```{py-exercise}
+#| label: pde-g24-plate-kilde
+#| caption: Endret rutenett
+#| task: "Rett kilde(q, h). Koden gir bidraget fra varmekilden når avstanden er 1 cm. Returner bidraget $q h^2$ for vilkårlig positiv avstand $h$."
+#| show-test-hints: true
+def kilde(q, h):
+    return q*h
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(kilde(15, 2)), "Hvilken potens av avstanden inngår i bidraget?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(kilde(0, 3)), "Sjekk verdien av kilde(0, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(kilde(3, 0.5)), "Sjekk verdien av kilde(3, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(kilde(2, 1)), "Sjekk verdien av kilde(2, 1)."
+
+## RIGHT ##
+def kilde(q, h):
+    return q*h**2
+
+## WRONG ##
+def kilde(q, h):
+    return q*h
+```
+
+### 6. Feilsøking – En ovn på feil sted {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader.
+
+```{pyodide-python}
+#| label: debug-g24-plate
+#| task: "Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+varme = 15
+A = [[4, -1], [-1, 4]]
+side = [120, 120+varme]
+venstre, hoyre = np.linalg.solve(A, side)
+print("Fra venstre mot høyre:", venstre, hoyre)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Endring i stigning](grid.qmd#pde-2-3) · [Varme i en stav](rod.qmd#oppdater)
+:::

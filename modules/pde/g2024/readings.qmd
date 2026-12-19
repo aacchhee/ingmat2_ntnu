@@ -1,0 +1,278 @@
+---
+title: "1 – Temperatur i rom og tid"
+---
+
+Du holder den ene enden av en metallstav i varmt vann. Et termometer nær vannet og et termometer i den andre enden vil ikke nødvendigvis vise samme temperatur. Hva må vi skrive ned for å kunne sammenligne målingene?
+
+::: {.panel-tabset}
+
+## 1.1 Sted og tid {#maaling}
+
+### To måter å lese samme tabell på
+
+Vi måler langs en 4 cm lang stav. Tabellen viser et tenkt forsøk med temperaturer i °C.
+
+| Tid | 0 cm | 1 cm | 2 cm | 3 cm | 4 cm |
+|:---|---:|---:|---:|---:|---:|
+| 0 s | 60 | 20 | 20 | 20 | 20 |
+| 1 s | 60 | 30 | 20 | 20 | 20 |
+| 2 s | 60 | 35 | 22,5 | 20 | 20 |
+
+Les bortover den nederste raden. Da ser du hele staven ved ett tidspunkt. Les så nedover i kolonnen for 1 cm. Da følger du ett termometer over tid.
+
+Vi skriver $u(x,t)$ for temperaturen ved posisjonen $x$ cm og tiden $t$ sekunder. Rekkefølgen har betydning. Hva blir $u(1,2)$ og $u(2,1)$?
+
+### Finn igjen målingene i Python
+
+Hver liste inne i `maaling` er én rad. Python teller fra null. Vi velger først raden med tiden og deretter kolonnen med stedet. I akkurat denne tabellen er numrene også lik antall sekunder og centimeter.
+
+```{pyodide-python}
+#| label: rod-g-data
+maaling = [
+    [60, 20, 20, 20, 20],
+    [60, 30, 20, 20, 20],
+    [60, 35, 22.5, 20, 20]
+]
+x = 1
+t = 2
+print("Temperatur i grader:", maaling[t][x])
+print("Hele staven:", maaling[t])
+```
+
+Det første tallet er 35. Bytt om verdiene av `x` og `t`. Nå får du 20. Du leser både et annet termometer og et annet tidspunkt.
+
+## 1.2 To typer endring {#endring}
+
+### Endring per sekund eller per centimeter?
+
+Ved $x=1$ cm steg temperaturen fra 30 til 35 grader i løpet av det siste sekundet. Gjennomsnittlig endring var $5$ °C/s. Ser vi i stedet fra 1 til 2 cm ved $t=2$ s, falt temperaturen fra 35 til 22,5 grader. Gjennomsnittlig endring var $-12{,}5$ °C/cm.
+
+Zoomer vi inn mot et enkelt punkt, får vi de [partiellderiverte](partials.qmd).
+
+- $u_t$ er endring per tidsenhet når vi holder stedet fast.
+- $u_x$ er endring per lengdeenhet når vi holder tiden fast.
+- $u_{xx}$ forteller hvor raskt stigningen $u_x$ endrer seg langs staven.
+
+### Sammenlign to øyeblikk
+
+Koden tegner to rader fra tabellen. Pek på stedet der endringen fra første til andre kurve er størst.
+
+```{pyodide-python}
+#| label: rod-g-les
+import matplotlib.pyplot as plt
+
+x = [0, 1, 2, 3, 4]
+fig, ax = plt.subplots()
+ax.plot(x, [60, 20, 20, 20, 20], "o--", label="Start")
+ax.plot(x, [60, 35, 22.5, 20, 20], "o-", label="Etter 2 s")
+ax.set(xlabel="Sted (cm)", ylabel="Temperatur (°C)")
+ax.legend()
+plt.show()
+```
+
+Den største endringen blant målepunktene er 15 grader ved 1 cm. Den varmeste enden har derimot samme temperatur hele tiden. Et høyt tall og en rask endring er to forskjellige opplysninger.
+
+## 1.3 Sjekk en løsning {#sjekk}
+
+### Hva sier ligningen?
+
+En **partiell differensialligning**, ofte forkortet PDE, er en ligning med partiellderiverte av en ukjent funksjon. I en ensartet stav uten indre varmekilder kan vi bruke **varmeligningen**
+
+$$
+u_t=\kappa u_{xx}.
+$$
+
+Her beskriver det positive tallet $\kappa$ hvor raskt temperaturforskjeller jevnes ut. Med våre enheter måles det i cm²/s. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger.
+
+### Prøv en annen stav
+
+I et eget eksempel er $\kappa=1$ og vi får forslaget $u(x,t)=20+x^2+2t$. Vi deriverer og finner
+
+$$
+u_t=2,\qquad u_x=2x,\qquad u_{xx}=2.
+$$
+
+Begge sider i varmeligningen er 2 for alle $x$ og $t$. Dette er en løsning. Hva skjer hvis vi erstatter $2t$ med $3t$? Prøv å endre `a`.
+
+```{pyodide-python}
+#| label: rod-g-rest
+# Forslaget er u(x,t) = 20 + x**2 + a*t
+a = 2
+kappa = 1
+ut = a
+uxx = 2
+print("Venstre side minus høyre side:", ut - kappa*uxx)
+```
+
+Med `a = 3` blir forskjellen 1. Da oppfyller forslaget ikke ligningen. I dette eksempelet er begge sider konstante. I andre eksempler kan en prøve i ett punkt avsløre en feil, men den beviser ikke at en formel gjelder overalt.
+
+### Hvilken stav beskriver løsningen?
+
+Ved start gir forslaget $20+x^2$. Ved venstre ende gir det $20+2t$. Dette stemmer ikke med tabellen i første fane. For å velge riktig løsning trenger vi også **startverdier** langs staven og **randverdier** ved endene. I [kapittel 4](rod.qmd#oppdater) gjenskaper vi tabellen med disse opplysningene.
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Temperatur på et sted
+
+Fullfør `temperatur(x, t)`. Returner temperaturen fra modellen $u(x,t)=20+x^2+2t$ ved stedet $x$ og tiden $t$. Bruk `**` for potens.
+
+```{py-exercise}
+#| label: pde-g24-readings-temperatur
+#| caption: Temperatur på et sted
+#| task: "Fullfør temperatur(x, t). Returner temperaturen fra modellen $u(x,t)=20+x^2+2t$ ved stedet $x$ og tiden $t$. Bruk ** for potens."
+#| show-test-hints: true
+def temperatur(x, t):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(temperatur(2, 0)), "Hvilken av variablene skal stå i andre potens?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22)) < 1e-8)(temperatur(0, 1)), "Sjekk verdien av temperatur(0, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (25)) < 1e-8)(temperatur(1, 2)), "Sjekk verdien av temperatur(1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (26.25)) < 1e-8)(temperatur(0.5, 3)), "Sjekk verdien av temperatur(0.5, 3)."
+
+## RIGHT ##
+def temperatur(x, t):
+    return 20+x**2+2*t
+
+## WRONG ##
+def temperatur(x, t):
+    return 20+x+2*t
+```
+
+#### 2. Endring på ett sekund
+
+Fullfør `endring(forste, siste)`. Du leser av samme termometer to ganger med ett sekunds mellomrom. Returner siste temperatur minus første temperatur.
+
+```{py-exercise}
+#| label: pde-g24-readings-endring
+#| caption: Endring på ett sekund
+#| task: "Fullfør endring(forste, siste). Du leser av samme termometer to ganger med ett sekunds mellomrom. Returner siste temperatur minus første temperatur."
+#| show-test-hints: true
+def endring(forste, siste):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(endring(30, 35)), "En økning skal gi et positivt tall."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2)) < 1e-8)(endring(22, 20)), "Sjekk verdien av endring(22, 20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(endring(20, 20)), "Sjekk verdien av endring(20, 20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(endring(20, 22.5)), "Sjekk verdien av endring(20, 22.5)."
+
+## RIGHT ##
+def endring(forste, siste):
+    return siste-forste
+
+## WRONG ##
+def endring(forste, siste):
+    return forste-siste
+```
+
+#### 3. Starttemperaturen
+
+Fullfør `start(x)`. Ved tiden $t=0$ er temperaturen $20+x^2$. Returner starttemperaturen ved stedet $x$.
+
+```{py-exercise}
+#| label: pde-g24-readings-start
+#| caption: Starttemperaturen
+#| task: "Fullfør start(x). Ved tiden $t=0$ er temperaturen $20+x^2$. Returner starttemperaturen ved stedet $x$."
+#| show-test-hints: true
+def start(x):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (24)) < 1e-8)(start(2)), "Starttemperaturen ved 2 cm er fire grader over 20."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(start(0)), "Sjekk verdien av start(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (21)) < 1e-8)(start(1)), "Sjekk verdien av start(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (32.25)) < 1e-8)(start(3.5)), "Sjekk verdien av start(3.5)."
+
+## RIGHT ##
+def start(x):
+    return 20+x**2
+
+## WRONG ##
+def start(x):
+    return 20+x
+```
+
+#### 4. Riktig termometer
+
+Rett `les(x, t)`. Listen har en rad per sekund og en kolonne per centimeter. Begge starter ved 0. Koden blander rad og kolonne. Returner temperaturen ved stedet $x$ og tiden $t$, begge heltall fra 0 til 2.
+
+```{py-exercise}
+#| label: pde-g24-readings-les
+#| caption: Riktig termometer
+#| task: "Rett les(x, t). Listen har en rad per sekund og en kolonne per centimeter. Begge starter ved 0. Koden blander rad og kolonne. Returner temperaturen ved stedet $x$ og tiden $t$, begge heltall fra 0 til 2."
+#| show-test-hints: true
+def les(x, t):
+    maaling = [[60, 20, 20], [60, 30, 20], [60, 35, 22.5]]
+    return maaling[x][t]
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (35)) < 1e-8)(les(1, 2)), "Den første indeksen i listen velger en hel rad."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20)) < 1e-8)(les(2, 1)), "Sjekk verdien av les(2, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (60)) < 1e-8)(les(0, 1)), "Sjekk verdien av les(0, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (22.5)) < 1e-8)(les(2, 2)), "Sjekk verdien av les(2, 2)."
+
+## RIGHT ##
+def les(x, t):
+    maaling = [[60, 20, 20], [60, 30, 20], [60, 35, 22.5]]
+    return maaling[t][x]
+
+## WRONG ##
+def les(x, t):
+    maaling = [[60, 20, 20], [60, 30, 20], [60, 35, 22.5]]
+    return maaling[x][t]
+```
+
+#### 5. Sjekk varmeligningen
+
+Rett `rest(ut, uxx, k)`. Du får verdiene av $u_t$, $u_{xx}$ og varmeledningstallet $k$. Returner venstre side minus høyre side i $u_t=k u_{xx}$. Koden har feil fortegn.
+
+```{py-exercise}
+#| label: pde-g24-readings-rest
+#| caption: Sjekk varmeligningen
+#| task: "Rett rest(ut, uxx, k). Du får verdiene av $u_t$, $u_{xx}$ og varmeledningstallet $k$. Returner venstre side minus høyre side i $u_t=k u_{xx}$. Koden har feil fortegn."
+#| show-test-hints: true
+def rest(ut, uxx, k):
+    return ut+k*uxx
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(2, 2, 1)), "Hva blir avviket når de to sidene er like?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(rest(1, 2, 0.5)), "Sjekk verdien av rest(1, 2, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-5)) < 1e-8)(rest(-1, 2, 2)), "Sjekk verdien av rest(-1, 2, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(rest(0, 0, 1)), "Sjekk verdien av rest(0, 0, 1)."
+
+## RIGHT ##
+def rest(ut, uxx, k):
+    return ut-k*uxx
+
+## WRONG ##
+def rest(ut, uxx, k):
+    return ut+k*uxx
+```
+
+### 6. Feilsøking – Et termometer som flytter seg {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling.
+
+```{pyodide-python}
+#| label: debug-g24-readings
+#| task: "Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+temperatur = [[60, 20, 20, 20, 20],
+              [60, 30, 20, 20, 20],
+              [60, 35, 22.5, 20, 20]]
+sted = 1
+for tid in [0, 1, 2]:
+    print(tid, temperatur[sted][tid])
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](partials.qmd) · [Avstand mellom målepunkter](grid.qmd#pde-2-2)
+:::

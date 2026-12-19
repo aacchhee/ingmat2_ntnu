@@ -1,0 +1,284 @@
+---
+title: "4 – Varme i en stav"
+---
+
+En varm flekk på en stav blir kjøligere mens områdene ved siden av blir varmere. Hvor mye endres temperaturen på ett sekund? Vi skal regne på ett punkt først. Deretter får Python gjenta samme beregning langs hele staven.
+
+::: {.panel-tabset}
+
+## 4.1 Ett sekund om gangen {#oppdater}
+
+### Fra tre temperaturer til én ny
+
+Vi bruker [varmeligningen](readings.qmd#sjekk) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **Eulers metode**.
+
+Med naboene $V$ og $H$ i avstand $h$ har vi [et anslag for den andrederiverte](grid.qmd#pde-2-3). Sett det inn i varmeligningen. Samle først tallene som er like for alle punktene i én vekt $r$.
+
+$$
+\begin{aligned}
+r&=\frac{\kappa\Delta t}{h^2},\\
+M_{\text{ny}}&=M+r(V-2M+H).
+\end{aligned}
+$$
+
+Vi velger $\kappa=0{,}25$ cm²/s, $h=1$ cm og $\Delta t=1$ s. Dermed er $r=0{,}25$. Med 60 grader til venstre, 20 i midten og 20 til høyre blir den nye temperaturen $20+0{,}25\cdot40=30$ grader.
+
+### Gjenskap tabellen fra kapittel 1
+
+Vi holder endene på 60 og 20 grader. `gammel.copy()` lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. `range(1, 4)` gir plassene 1, 2 og 3.
+
+```{pyodide-python}
+#| label: rod-g-tabell
+gammel = [60, 20, 20, 20, 20]
+r = 0.25
+print("Start:", gammel)
+for steg in [1, 2]:
+    ny = gammel.copy()
+    for i in range(1, 4):
+        V = gammel[i-1]
+        M = gammel[i]
+        H = gammel[i+1]
+        ny[i] = M + r*(V-2*M+H)
+    gammel = ny
+    print("Etter", steg, "sekund:", gammel)
+```
+
+Etter to sekunder skal du få samme rad som i [kapittel 1](readings.qmd). Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får $20+0{,}25\cdot10=22{,}5$ grader. Hadde vi brukt den nye verdien 35, ville vi blandet målinger fra to ulike tider.
+
+## 4.2 En varm flekk {#varme}
+
+### Hvor forsvinner toppen?
+
+Vi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80 °C ved start. Vi har nå 11 målepunkter. Hvilke to punkter blir først varmere?
+
+Kjør animasjonen. Det er nok å følge de første linjene ned til `bilder.append`. Resten av koden viser temperaturene som en film. Prøv også `r = 0.1`. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere.
+
+```{pyodide-python}
+#| label: rod-g-film
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+x = list(range(11))
+u = [20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20]
+r = 0.25
+dt = 1
+bilder = [u]
+for steg in range(40):
+    ny = u.copy()
+    for i in range(1, 10):
+        ny[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])
+    u = ny
+    bilder.append(u)
+
+# Tegn kurvene på samme akser gjennom hele forsøket
+fig, ax = plt.subplots(figsize=(6, 3))
+linje, = ax.plot(x, bilder[0])
+ax.set(xlabel="Sted (cm)", ylabel="Temperatur (°C)", ylim=(15, 85))
+tid = ax.set_title("")
+
+def vis(n):
+    linje.set_ydata(bilder[n])
+    tid.set_text(f"Tid {n*dt:.2f} s")
+
+ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
+if "inline" in plt.get_backend().lower():
+    plt.close(fig)
+    with plt.rc_context({"animation.html": "jshtml"}):
+        display(ani)
+else:
+    plt.show()
+```
+
+Ved første steg synker midtverdien fra 80 til 50. Begge naboene stiger fra 20 til 35. Senere blir kurven stadig flatere. Etter lang tid nærmer hele staven seg 20 grader, siden begge endene holdes der og vi ikke tilfører mer varme.
+
+## 4.3 Når steget blir for stort {#stabilitet}
+
+### Kan en stav bli kaldere enn begge endene?
+
+Vi skriver samme oppdatering på en annen måte,
+
+$$
+M_{\text{ny}}=rV+(1-2r)M+rH.
+$$
+
+De tre vektene summerer seg til 1. Når $0\leq r\leq 1/2$, er alle vektene ikke-negative. Da ligger den nye verdien alltid mellom den laveste og den høyeste av de tre gamle. Dette er en trygg regel for tidssteget med vår metode i én romretning.
+
+### Test grensen
+
+Bruk $h=1$ cm og $\kappa=0{,}25$ cm²/s. Prøv `dt` lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten.
+
+```{pyodide-python}
+#| label: rod-g-steg
+dt = 1
+r = 0.25*dt
+V, M, H = 20, 80, 20
+print("Vekter:", r, 1-2*r, r)
+print("Ny temperatur:", r*V + (1-2*r)*M + r*H)
+```
+
+Med tre sekunder blir vekten i midten negativ. Vi får $-10$ grader ved første steg. Det er en feil i den numeriske beregningen. Det finnes ingen kjølekilde som kan forklare denne temperaturen.
+
+For å holde $r\leq 1/2$ må $\Delta t\leq h^2/(2\kappa)$. Hvis vi halverer avstanden mellom punktene, blir det største trygge tidssteget en firedel så stort. Derfor kan et finere gitter også bety mange flere steg i tid.
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Temperaturene rundt midten
+
+Fullfør `forskjell(V, M, H)`. Du får tre naboverdier fra venstre mot høyre. Returner uttrykket $V-2M+H$ som brukes i varmesteget.
+
+```{py-exercise}
+#| label: pde-g24-rod-forskjell
+#| caption: Temperaturene rundt midten
+#| task: "Fullfør forskjell(V, M, H). Du får tre naboverdier fra venstre mot høyre. Returner uttrykket $V-2M+H$ som brukes i varmesteget."
+#| show-test-hints: true
+def forskjell(V, M, H):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-120)) < 1e-8)(forskjell(20, 80, 20)), "Ved jevn temperatur skal uttrykket bli null."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(forskjell(20, 20, 20)), "Sjekk verdien av forskjell(20, 20, 20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(forskjell(60, 20, 20)), "Sjekk verdien av forskjell(60, 20, 20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(forskjell(5, 1, 3)), "Sjekk verdien av forskjell(5, 1, 3)."
+
+## RIGHT ##
+def forskjell(V, M, H):
+    return V-2*M+H
+
+## WRONG ##
+def forskjell(V, M, H):
+    return V-M+H
+```
+
+#### 2. Vekten til en nabo
+
+Fullfør `vekt(k, dt, h)`. Returner $r=k$ ganger tidssteget `dt` delt på kvadratet av avstanden $h>0$. Her er $k$ verdien av varmeledningstallet i ligningen.
+
+```{py-exercise}
+#| label: pde-g24-rod-vekt
+#| caption: Vekten til en nabo
+#| task: "Fullfør vekt(k, dt, h). Returner $r=k$ ganger tidssteget dt delt på kvadratet av avstanden $h>0$. Her er $k$ verdien av varmeledningstallet i ligningen."
+#| show-test-hints: true
+def vekt(k, dt, h):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(1, 1, 2)), "Avstanden står i andre potens i nevneren."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(vekt(0.25, 1, 1)), "Sjekk verdien av vekt(0.25, 1, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(vekt(2, 0.1, 0.5)), "Sjekk verdien av vekt(2, 0.1, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0125)) < 1e-8)(vekt(1, 0.2, 4)), "Sjekk verdien av vekt(1, 0.2, 4)."
+
+## RIGHT ##
+def vekt(k, dt, h):
+    return k*dt/h**2
+
+## WRONG ##
+def vekt(k, dt, h):
+    return k*dt/h
+```
+
+#### 3. En ny temperatur
+
+Fullfør `ny(M, r, endring)`. Her er `endring` allerede beregnet som $V-2M+H$. Returner temperaturen ett steg senere når midtverdien er $M$ og nabovekten er $r$.
+
+```{py-exercise}
+#| label: pde-g24-rod-ny
+#| caption: En ny temperatur
+#| task: "Fullfør ny(M, r, endring). Her er endring allerede beregnet som $V-2M+H$. Returner temperaturen ett steg senere når midtverdien er $M$ og nabovekten er $r$."
+#| show-test-hints: true
+def ny(M, r, endring):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (30.0)) < 1e-8)(ny(20, 0.25, 40)), "Start med temperaturen ved begynnelsen av steget."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (50.0)) < 1e-8)(ny(80, 0.25, -120)), "Sjekk verdien av ny(80, 0.25, -120)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10.0)) < 1e-8)(ny(10, 0.2, 0)), "Sjekk verdien av ny(10, 0.2, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(ny(0, 0.5, 10)), "Sjekk verdien av ny(0, 0.5, 10)."
+
+## RIGHT ##
+def ny(M, r, endring):
+    return M+r*endring
+
+## WRONG ##
+def ny(M, r, endring):
+    return r*endring
+```
+
+#### 4. Midtvekten
+
+Rett `midtvekt(r)`. Begge naboer har vekt $r$. Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1.
+
+```{py-exercise}
+#| label: pde-g24-rod-midtvekt
+#| caption: Midtvekten
+#| task: "Rett midtvekt(r). Begge naboer har vekt $r$. Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1."
+#| show-test-hints: true
+def midtvekt(r):
+    return 1-r
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(midtvekt(0.25)), "Det er to naboer med hver sin vekt."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(midtvekt(0.5)), "Sjekk verdien av midtvekt(0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(midtvekt(0.1)), "Sjekk verdien av midtvekt(0.1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(midtvekt(0)), "Sjekk verdien av midtvekt(0)."
+
+## RIGHT ##
+def midtvekt(r):
+    return 1-2*r
+
+## WRONG ##
+def midtvekt(r):
+    return 1-r
+```
+
+#### 5. Trygt tidssteg
+
+Rett `grense(h, k)`. Programmet mangler en faktor. Returner det største tidssteget som gir en nabovekt på høyst 0,5 når avstanden er $h$ og $k$ er positiv.
+
+```{py-exercise}
+#| label: pde-g24-rod-grense
+#| caption: Trygt tidssteg
+#| task: "Rett grense(h, k). Programmet mangler en faktor. Returner det største tidssteget som gir en nabovekt på høyst 0,5 når avstanden er $h$ og $k$ er positiv."
+#| show-test-hints: true
+def grense(h, k):
+    return h**2/k
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(1, 0.25)), "Ved grensen skal nabovekten bli en halv."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(grense(2, 1)), "Sjekk verdien av grense(2, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(grense(0.5, 0.5)), "Sjekk verdien av grense(0.5, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.25)) < 1e-8)(grense(3, 2)), "Sjekk verdien av grense(3, 2)."
+
+## RIGHT ##
+def grense(h, k):
+    return h**2/(2*k)
+
+## WRONG ##
+def grense(h, k):
+    return h**2/k
+```
+
+### 6. Feilsøking – En skjev temperaturprofil {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten.
+
+```{pyodide-python}
+#| label: debug-g24-rod
+#| task: "Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+u = [20, 20, 80, 20, 20]
+ny = u.copy()
+for i in range(1, 4):
+    ny[i] = u[i] + 0.25*(ny[i-1]-2*u[i]+u[i+1])
+print(ny)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Målinger](readings.qmd#maaling) · [Transport i et rør](flow.qmd#flekk)
+:::

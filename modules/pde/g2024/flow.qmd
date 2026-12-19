@@ -1,0 +1,297 @@
+---
+title: "5 – Transport i et rør"
+---
+
+En kort flekk med farget vann følger strømmen gjennom et gjennomsiktig rør. Vi ser bort fra blanding og lar alt vannet bevege seg med samme fart. Hvor er flekken etter tre sekunder?
+
+::: {.panel-tabset}
+
+## 5.1 Følg en flekk {#flekk}
+
+### Samme form på et nytt sted
+
+Røret er 10 m langt. Posisjonen $x$ måles fra venstre ende. Fargen er sterkest ved $x=2$ m når vi starter. Vannet beveger seg mot høyre med hastighet $c=2$ m/s. Etter tre sekunder har toppen flyttet seg $2\cdot 3=6$ m og er ved $x=8$ m.
+
+La $u(x,t)$ være fargestyrken. Skalaen går fra 0 for klart vann til 1 for den sterkeste fargen. Vi kaller fargestyrken ved start $f(x)$. For å finne fargen ved $x$ nå må vi spore vannet **bakover** til stedet det var ved start,
+
+$$
+u(x,t)=f(x-ct).
+$$
+
+For vann som kommer inn etter start, antar vi her at fargen er null. Vi setter derfor $f$ lik null også utenfor røret.
+
+### Tegn start og slutt
+
+Vi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. `np.maximum` velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten.
+
+```{pyodide-python}
+#| label: flow-g-flytt
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x):
+    return np.maximum(0, 1-abs(x-2))
+
+c = 2
+t = 3
+x = np.linspace(0, 10, 201)
+fig, ax = plt.subplots()
+ax.plot(x, f(x), "--", label="Start")
+ax.plot(x, f(x-c*t), label="Etter flytting")
+ax.set(xlabel="Sted (m)", ylabel="Fargestyrke")
+ax.legend()
+plt.show()
+```
+
+Prøv `t = 4`. Toppen er nå ved høyre ende. Et halvt sekund senere er hele flekken ute. Vi skal la fargen passere utløpet. Setter vi fargen der til null hele tiden, mister vi blant annet toppen ved fire sekunder.
+
+## 5.2 Transportligningen {#adveksjon}
+
+### Hvorfor er fortegnet viktig?
+
+Når et signal følger en strøm, kaller vi det **adveksjon**. Ved konstant hastighet $c$ er transportligningen
+
+$$
+u_t+c u_x=0.
+$$
+
+Vi kan kontrollere en glatt profil $u(x,t)=f(x-ct)$ med kjerneregelen. Sett $z=x-ct$. Da er
+
+$$
+u_t=-c f'(z),\qquad u_x=f'(z).
+$$
+
+De to leddene i ligningen opphever hverandre. På hver rette del av trekanten kan vi sjekke dette på samme måte. Akkurat i knekkene finnes ingen vanlig derivert, men vi kan fortsatt følge hvert punkt med strømmen.
+
+### Hva ser et fast måleinstrument?
+
+Et instrument ved $x=8$ m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m.
+
+```{pyodide-python}
+#| label: flow-g-maaler
+import numpy as np
+import matplotlib.pyplot as plt
+
+sted = 8
+c = 2
+t = np.linspace(0, 5, 201)
+farge = np.maximum(0, 1-abs(sted-c*t-2))
+fig, ax = plt.subplots()
+ax.plot(t, farge)
+ax.set(xlabel="Tid (s)", ylabel="Fargestyrke ved måleren")
+plt.show()
+```
+
+Ved 8 m kommer den fremste kanten etter $2{,}5$ s, toppen etter 3 s og den bakerste kanten etter $3{,}5$ s. Nå er det **tid** langs vannrett akse. I første fane var det **sted**.
+
+## 5.3 Fra nabo til nabo {#innlop}
+
+### Velg riktig ende
+
+For $c>0$ strømmer vannet inn fra venstre. Vi må vite hvilken farge vannet har der. Ved $c<0$ er det høyre ende som er innløp. I begge tilfeller kommer informasjonen til et punkt fra siden vannet kommer fra.
+
+Vi regner først med $c=2$ m/s, avstand $h=0{,}5$ m og tidssteg $\Delta t=0{,}25$ s. Vannet flytter seg akkurat ett målepunkt per steg fordi $c\Delta t=h$. Da kan vi beregne neste rad med verdier ved å kopiere fra venstre nabo. Ingen blanding er nødvendig.
+
+### Se flekken passere utløpet
+
+I listen `u` ligger målingene fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre `inn` fra 0 til 0,3. Bruk punktum i Python.
+
+```{pyodide-python}
+#| label: flow-g-film
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+x = [i/2 for i in range(21)]
+u = [max(0, 1-abs(sted-2)) for sted in x]
+dt = 0.25
+inn = 0
+bilder = [u]
+for steg in range(20):
+    u = [inn] + u[:-1]
+    bilder.append(u)
+
+# Tegn kurvene på samme akser gjennom hele forsøket
+fig, ax = plt.subplots(figsize=(6, 3))
+linje, = ax.plot(x, bilder[0])
+ax.set(xlabel="Sted (m)", ylabel="Fargestyrke", ylim=(-0.05, 1.1))
+tid = ax.set_title("")
+
+def vis(n):
+    linje.set_ydata(bilder[n])
+    tid.set_text(f"Tid {n*dt:.2f} s")
+
+ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
+if "inline" in plt.get_backend().lower():
+    plt.close(fig)
+    with plt.rc_context({"animation.html": "jshtml"}):
+        display(ani)
+else:
+    plt.show()
+```
+
+Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargestyrke 0,3 i innløpet kommer det farget vann etter den første flekken. Akkurat ved fem sekunder er den siste opprinnelige målingen fra $x=0$ ved utløpet.
+
+**Kontroll.** Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.
+
+## 5.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Flytting
+
+Fullfør `flytting(c, t)`. Returner forflytningen med fortegn etter $t$ sekunder ved konstant hastighet $c$ i meter per sekund.
+
+```{py-exercise}
+#| label: pde-g24-flow-flytting
+#| caption: Flytting
+#| task: "Fullfør flytting(c, t). Returner forflytningen med fortegn etter $t$ sekunder ved konstant hastighet $c$ i meter per sekund."
+#| show-test-hints: true
+def flytting(c, t):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(flytting(-2, 3)), "En negativ hastighet skal gi flytting mot venstre."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6)) < 1e-8)(flytting(2, 3)), "Sjekk verdien av flytting(2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(flytting(0, 1)), "Sjekk verdien av flytting(0, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(flytting(0.5, 1.5)), "Sjekk verdien av flytting(0.5, 1.5)."
+
+## RIGHT ##
+def flytting(c, t):
+    return c*t
+
+## WRONG ##
+def flytting(c, t):
+    return abs(c*t)
+```
+
+#### 2. Toppens plassering
+
+Fullfør `posisjon(start, c, t)`. Toppen starter i posisjonen `start` og beveger seg med konstant hastighet $c$. Returner posisjonen etter $t$ sekunder.
+
+```{py-exercise}
+#| label: pde-g24-flow-posisjon
+#| caption: Toppens plassering
+#| task: "Fullfør posisjon(start, c, t). Toppen starter i posisjonen start og beveger seg med konstant hastighet $c$. Returner posisjonen etter $t$ sekunder."
+#| show-test-hints: true
+def posisjon(start, c, t):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(posisjon(2, 2, 3)), "Husk hvor toppen var ved start."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(4, -1, 2)), "Sjekk verdien av posisjon(4, -1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(posisjon(2, 1, 0)), "Sjekk verdien av posisjon(2, 1, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(posisjon(0, 2, 0.5)), "Sjekk verdien av posisjon(0, 2, 0.5)."
+
+## RIGHT ##
+def posisjon(start, c, t):
+    return start+c*t
+
+## WRONG ##
+def posisjon(start, c, t):
+    return c*t
+```
+
+#### 3. Tid til måleren
+
+Fullfør `tid(start, sted, c)`. Måleren ligger ved `sted` til høyre for toppen som starter ved `start`. Hastigheten $c$ er positiv. Returner antall sekunder før toppen når måleren.
+
+```{py-exercise}
+#| label: pde-g24-flow-tid
+#| caption: Tid til måleren
+#| task: "Fullfør tid(start, sted, c). Måleren ligger ved sted til høyre for toppen som starter ved start. Hastigheten $c$ er positiv. Returner antall sekunder før toppen når måleren."
+#| show-test-hints: true
+def tid(start, sted, c):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(tid(2, 8, 2)), "Hvor langt må toppen flytte seg?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(tid(1, 5, 1)), "Sjekk verdien av tid(1, 5, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(tid(0, 3, 2)), "Sjekk verdien av tid(0, 3, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.0)) < 1e-8)(tid(2, 5, 0.5)), "Sjekk verdien av tid(2, 5, 0.5)."
+
+## RIGHT ##
+def tid(start, sted, c):
+    return (sted-start)/c
+
+## WRONG ##
+def tid(start, sted, c):
+    return sted/c
+```
+
+#### 4. Spor vannet bakover
+
+Rett `opphav(x, c, t)`. Vi ser vannet ved $x$ etter $t$ sekunder med hastighet $c$. Koden går feil vei i tid. Returner posisjonen vannet hadde ved start.
+
+```{py-exercise}
+#| label: pde-g24-flow-opphav
+#| caption: Spor vannet bakover
+#| task: "Rett opphav(x, c, t). Vi ser vannet ved $x$ etter $t$ sekunder med hastighet $c$. Koden går feil vei i tid. Returner posisjonen vannet hadde ved start."
+#| show-test-hints: true
+def opphav(x, c, t):
+    return x+c*t
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(8, 2, 3)), "Vannet som har beveget seg mot høyre, var tidligere lenger til venstre."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(opphav(3, -1, 2)), "Sjekk verdien av opphav(3, -1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(opphav(2, 1, 0)), "Sjekk verdien av opphav(2, 1, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(opphav(2, 0.5, 2)), "Sjekk verdien av opphav(2, 0.5, 2)."
+
+## RIGHT ##
+def opphav(x, c, t):
+    return x-c*t
+
+## WRONG ##
+def opphav(x, c, t):
+    return x+c*t
+```
+
+#### 5. Velg nabo
+
+Rett `nabo(V, H, c)`. I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet $c$ ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side.
+
+```{py-exercise}
+#| label: pde-g24-flow-nabo
+#| caption: Velg nabo
+#| task: "Rett nabo(V, H, c). I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet $c$ ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side."
+#| show-test-hints: true
+def nabo(V, H, c):
+    return V
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (8)) < 1e-8)(nabo(3, 8, -1)), "Hvilken side kommer vannet fra ved negativ hastighet?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(nabo(2, 7, 1)), "Sjekk verdien av nabo(2, 7, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(nabo(1, 0, -2)), "Sjekk verdien av nabo(1, 0, -2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(nabo(4, 6, 2)), "Sjekk verdien av nabo(4, 6, 2)."
+
+## RIGHT ##
+def nabo(V, H, c):
+    return V if c > 0 else H
+
+## WRONG ##
+def nabo(V, H, c):
+    return V
+```
+
+### 6. Feilsøking – Fargen går mot strømmen {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null.
+
+```{pyodide-python}
+#| label: debug-g24-flow
+#| task: "Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+u = [0, 0, 0, 1, 0]
+print("Start:", u)
+for n in range(4):
+    u = [0] + u[:-1]
+    print("Steg", n+1, u)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Varmeledning](rod.qmd#varme) · [Bølger på en streng](string.qmd#streng)
+:::
