@@ -1,0 +1,19 @@
+---
+title: "3 – Veier i en graf"
+---
+
+::: {.panel-tabset}
+
+## 3.1 Innføring
+{{< include /_includes/discrete/g/03-paths/01-intro.md >}}
+
+## 3.2 Eksempel
+{{< include /_includes/discrete/g/03-paths/02-example.md >}}
+
+## 3.3 Tenk gjennom
+{{< include /_includes/discrete/g/03-paths/03-reflection.md >}}
+
+## 3.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g/03-paths/04-basic-python.md >}}
+
+:::

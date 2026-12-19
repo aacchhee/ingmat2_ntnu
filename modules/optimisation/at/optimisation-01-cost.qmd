@@ -1,0 +1,19 @@
+---
+title: "1 – Kostnad"
+---
+
+::: {.panel-tabset}
+
+## 1.1 Innføring
+{{< include /_includes/optimisation/at/01-cost/01-intro.md >}}
+
+## 1.2 Eksempel
+{{< include /_includes/optimisation/at/01-cost/02-example.md >}}
+
+## 1.3 Tenk gjennom
+{{< include /_includes/optimisation/at/01-cost/03-reflection.md >}}
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/at/01-cost/04-basic-python.md >}}
+
+:::

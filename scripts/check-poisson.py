@@ -2,16 +2,17 @@
 import contextlib
 import io
 import json
-from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chapters import PDE, ROOT
+
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    path = ROOT / "_site" / "pages" / PDE[page].with_suffix(".html").name
     data = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(data)
     return {c["options"]["label"]: c["code"] for c in cells}
@@ -32,7 +33,7 @@ def check_1d(cells):
     # The nonresonant problem has a unique exact solution.
     errors = []
     for m in (9, 19, 39):
-        env = run(cells["m10-1-4"], [("m = 100", f"m = {m}")])
+        env = run(cells["pde-at-poisson1d-exact-solution"], [("m = 100", f"m = {m}")])
         x = np.linspace(0, 1, m + 2)
         exact = np.sin(np.pi*x) + 2*x - 1
         np.testing.assert_allclose(env["U_exact"], exact[1:-1])
@@ -43,9 +44,9 @@ def check_1d(cells):
 
 
 def check_2d(cells):
-    loop = run(cells["m12-1-2"])
+    loop = run(cells["pde-at-poisson2d-matrix-loop"])
     grid = [("m = 20", "m = 2"), ("n = 20", "n = 3")]
-    np.testing.assert_allclose(loop["L_for"], run(cells["m12-1-3"], grid)["L"])
+    np.testing.assert_allclose(loop["L_for"], run(cells["pde-at-poisson2d-kronecker"], grid)["L"])
 
     # Central differences reproduce this quadratic, including all four edges.
     data = [
@@ -57,13 +58,13 @@ def check_2d(cells):
     ]
     for m, n in [(4, 7), (1, 1)]:
         grid = [("m = 20", f"m = {m}"), ("n = 20", f"n = {n}")]
-        env = run(cells["m12-1-6"], grid + data)
+        env = run(cells["pde-at-poisson2d-numerical"], grid + data)
         x = np.linspace(0, 1, m + 2)[:, None]
         y = np.linspace(0, 1, n + 2)[None, :]
         np.testing.assert_allclose(env["U_full"], x**2 + x*y + 2*y**2, atol=1e-12)
 
 
 if __name__ == "__main__":
-    check_1d(examples(10))
-    check_2d(examples(12))
+    check_1d(examples("poisson1d"))
+    check_2d(examples("poisson2d"))
     print("Poisson examples passed the mesh refinement and boundary checks")

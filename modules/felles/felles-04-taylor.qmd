@@ -1,0 +1,25 @@
+---
+title: "4 – Taylors teorem"
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.panel-tabset}
+
+## 4.1 Taylorpolynomer {#taylors-teorem}
+{{< include /_includes/felles/all/04-taylor/01-polynomials.md >}}
+
+## 4.2 Restledd og feilgrenser {#restledd}
+{{< include /_includes/felles/all/04-taylor/02-remainder.md >}}
+
+## 4.3 Flere variabler {#taylors-teorem-flere-variabler}
+{{< include /_includes/felles/all/04-taylor/03-several-variables.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/all/04-taylor/04-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gradient](felles-02-partials.qmd#gradient-og-retningsderiverte) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk derivasjon](pde-02-grid.qmd#pde-2-3)
+:::

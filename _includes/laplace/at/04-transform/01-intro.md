@@ -1,0 +1,1 @@
+Hvordan kan vi beskrive et konstant signal på en annen måte? Vi ganger signalet $f(t)$ med en avtakende vekt $e^{-st}$ og finner arealet med fortegn fra tid null. For hvert positivt tall $s$ får vi én verdi av laplacetransformen $F(s)$ når integralet finnes.

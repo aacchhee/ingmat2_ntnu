@@ -1,0 +1,34 @@
+---
+title: "4 – Forskyvning og konvolusjon"
+---
+
+**Uke 4 av 5** · To mikrofoner tar opp det samme klappet. Lyden kommer litt senere fram til den ene. Hvordan kan vi se det i målingene? Og hva skjer hvis mikrofonen fortsetter å gi utslag etter at lyden er borte?
+
+::: {.panel-tabset}
+
+## 4.1 Modulasjon {#modulasjon}
+{{< include /_includes/fourier/all/04-convolution/01-modulation.md >}}
+
+## 4.2 Forsinkelse {#forsinkelse}
+{{< include /_includes/fourier/all/04-convolution/02-delay.md >}}
+
+## 4.3 Fase og dualitet {#kombinere}
+{{< include /_includes/fourier/all/04-convolution/03-phase-duality.md >}}
+
+## 4.4 Konvolusjon {#overlapp}
+{{< include /_includes/fourier/all/04-convolution/04-convolution.md >}}
+
+## 4.5 Konvolusjonsteoremet {#produkt}
+{{< include /_includes/fourier/all/04-convolution/05-theorem.md >}}
+
+## 4.6 Derivasjon {#derivert}
+{{< include /_includes/fourier/all/04-convolution/06-differentiation.md >}}
+
+## 4.7 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/fourier/all/04-convolution/07-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Transformpar](fourier-03-spectrum.qmd#par) · [Filtrering av lyd](fourier-05-fft.qmd#lyd) · [Overføringsfunksjon og respons](laplace-05-response.qmd#system)
+:::

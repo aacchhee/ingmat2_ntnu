@@ -1,0 +1,48 @@
+title: Partielle differensialligninger
+chapters:
+- solutions
+- grid
+- transport
+- waves
+- poisson1d
+- heat1d
+- poisson2d
+- heat2d
+overview:
+  solutions:
+    question: Hvordan kan vi beskrive en bølge som flytter seg med konstant fart uten å endre form?
+    summary: Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon
+      av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.
+  grid:
+    question: Hvordan kan vi anslå hvor bratt terrenget er ut fra høydemålinger i et rutenett?
+    summary: Vi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme
+      de partiellderiverte.
+  transport:
+    question: Når merker vi en endring i et signal midt på en strekning hvis endringen starter i
+      venstre ende?
+    summary: Vi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må
+      kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python.
+  waves:
+    question: Hva skjer med en bølge når toppen beveger seg raskere enn delen foran?
+    summary: Fluks beskriver hvor mye som passerer en grense per tidsenhet. Med Burgers ligning ser
+      vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge.
+  poisson1d:
+    question: Hvordan kan vi tegne en kurve når vi kjenner endepunktene og vet hvordan stigningen
+      endrer seg?
+    summary: Vi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene
+      inngår i et lineært ligningssystem for de indre punktene.
+  heat1d:
+    question: Hvordan kjøles en varm stav ned når vi holder begge endene på null grader?
+    summary: Vi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi
+      undersøker hva som skjer når tidssteget blir for stort.
+  poisson2d:
+    question: Hvordan fyller vi ut et rutenett der hvert indre tall skal være gjennomsnittet av de
+      fire nærmeste naboene?
+    summary: Vi kjenner tallene langs kanten og finner alle tallene innenfor samtidig. Vi bygger
+      matrisen for Poissonligningen med løkker og med Kroneckerproduktet og tegner feilen i hvert
+      punkt.
+  heat2d:
+    question: Hvordan endrer temperaturen seg inne i platen når vi holder tre kanter på null grader
+      og lar temperaturen langs øvre kant følge en fast sinuskurve?
+    summary: Vi kombinerer rutenettet fra kapittel 7 med tidsstegene fra kapittel 6. Et 3D-plott
+      viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.

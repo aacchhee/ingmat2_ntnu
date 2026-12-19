@@ -1,0 +1,19 @@
+---
+title: "3 – Endring langs en stav"
+---
+
+::: {.panel-tabset}
+
+## 3.1 Innføring
+{{< include /_includes/pde/g/03-slope/01-intro.md >}}
+
+## 3.2 Eksempel
+{{< include /_includes/pde/g/03-slope/02-example.md >}}
+
+## 3.3 Tenk gjennom
+{{< include /_includes/pde/g/03-slope/03-reflection.md >}}
+
+## 3.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/03-slope/04-basic-python.md >}}
+
+:::

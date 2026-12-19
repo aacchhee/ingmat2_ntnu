@@ -1,0 +1,20 @@
+title: Diskret matematikk
+draft: true
+chapters:
+- pairs
+- choices
+- paths
+- sequence
+overview:
+  pairs:
+    question: Blir det en person til overs når vi lager par?
+    summary: Når vi deler et heltall på 2, er resten enten 0 eller 1.
+  choices:
+    question: Hvor mange kombinasjoner kan vi lage?
+    summary: Hvert valg i den første gruppen kan kombineres med alle valg i den andre.
+  paths:
+    question: Hvor lang er en rute med to etapper?
+    summary: En graf kan vise hvilke steder som er forbundet med veier.
+  sequence:
+    question: Hvilket tall kommer etter det forrige?
+    summary: En regel kan beskrive hvordan vi går fra ett tall til det neste.

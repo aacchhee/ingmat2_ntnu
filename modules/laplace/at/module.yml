@@ -1,0 +1,20 @@
+title: Laplacetransformasjon
+draft: true
+chapters:
+- initial
+- decay
+- step
+- transform
+overview:
+  initial:
+    question: Hva er verdien når målingen starter?
+    summary: Startverdien er verdien ved tid null.
+  decay:
+    question: Hva er igjen etter én halveringstid?
+    summary: Etter én halveringstid er halvparten av den opprinnelige mengden igjen.
+  step:
+    question: Hva skjer når vi slår på en bryter?
+    summary: Et sprang beskriver en brå endring i signalet.
+  transform:
+    question: Hvordan kan vi beskrive et konstant signal på en annen måte?
+    summary: Laplacetransformasjonen gir oss en ny funksjon av variabelen s.

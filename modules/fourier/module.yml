@@ -1,0 +1,23 @@
+title: Fourieranalyse
+chapters:
+- series
+- modes
+- spectrum
+- convolution
+- fft
+overview:
+  series:
+    question: Hvordan kan glatte bølger gjengi et signal med skarpe kanter?
+    summary: Vi finner periode, amplitude og fase, bygger en fourierrekke og beregner effekten i en motstand.
+  modes:
+    question: Hvorfor fortsetter en gitarstreng å svinge mens temperaturforskjellene i en stav jevnes ut?
+    summary: Vi speiler kurver og bruker sinusrekker til å beskrive en streng, en stav og en plate i likevekt.
+  spectrum:
+    question: Hvilke frekvenser finnes i en puls som bare kommer én gang?
+    summary: Vi går fra komplekse fourierrekker til fouriertransformen og finner sammenhengen mellom pulser, sprang og impulser.
+  convolution:
+    question: Hvorfor viser måleren fortsatt utslag etter at en puls er over?
+    summary: Vi undersøker forsinkelse, modulasjon og konvolusjon og ser hvordan derivasjon påvirker frekvensene.
+  fft:
+    question: Hvordan kan vi skille en lys tone fra en mørk tone i samme opptak?
+    summary: Vi beregner en diskret fouriertransform, kontrollerer energien og bruker to filtre på et lydsignal.

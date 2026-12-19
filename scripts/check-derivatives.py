@@ -1,57 +1,57 @@
 """Check the geometry in the first two chapters directly from the lesson cells."""
-import re
-from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chapters import common_examples
+
+examples = {label: code for chapter in ("surfaces", "partials")
+            for label, code in common_examples(chapter)}
+
 
 def example(label):
-    chapter, section, _ = label.split("-")
-    source = Path(__file__).resolve().parents[1] / "_includes"
-    lesson = source / f"module{chapter[1:]}" / f"{chapter}_{section}.md"
-    text = lesson.read_text(encoding="utf8")
-    block = re.search(rf"^```\{{pyodide-python\}}\n#\| label: {label}\n(.*?)^```", text, re.M | re.S)
-    assert block, label
+    code = examples[label]
     env = {}
     try:
-        exec(compile(block[1], label, "exec"), env)
-        env["fig"].canvas.draw()
+        exec(compile(code, label, "exec"), env)
+        plt.gcf().canvas.draw()
+        env["ax"] = plt.gca()
     finally:
         plt.close("all")
     return env
 
 
 def check_maps():
-    circles = example("m1-2-7")
+    circles = example("felles-all-surfaces-circles")
     assert circles["ax"].get_aspect() == 1
     # Linear interpolation across a grid cell gives a squared-radius error of order h².
-    h = circles["x"][0, 1] - circles["x"][0, 0]
+    h = circles["X"][0, 1] - circles["X"][0, 0]
     for level, paths in zip(circles["kurver"].levels, circles["kurver"].allsegs):
         points = np.concatenate(paths)
         np.testing.assert_allclose(np.sum(points**2, axis=1), level, atol=h**2)
         assert np.all(np.abs(points) < 2)  # No circle hits the window edge.
 
-    contours = example("m1-2-8")
-    assert len(contours["kurver"].levels) == 7
+    contours = example("felles-all-surfaces-contours")
+    np.testing.assert_allclose(contours["kurver"].levels, [-0.6, -0.3, 0, 0.3, 0.6, 0.9])
+    np.testing.assert_allclose(np.diff(contours["kurver"].levels), 0.3)
     for paths in contours["kurver"].allsegs:
         assert any(np.ptp(path, axis=0).max() > 0 for path in paths if path.size)
-    data = example("m1-2-9")
+    data = example("felles-all-surfaces-heatmap")
     z = contours["z"]
     j, i = np.unravel_index(z.argmax(), z.shape)
-    np.testing.assert_allclose([data["x"][j, i], data["y"][j, i]], [-0.22, 0], atol=0.02)
+    np.testing.assert_allclose([data["X"][j, i], data["Y"][j, i]], [-0.22, 0], atol=0.02)
     np.testing.assert_allclose(z.max(), 1.05706, atol=0.001)
-    np.testing.assert_allclose(data["pos"].get_array().reshape(z.shape), z)
+    np.testing.assert_allclose(data["ax"].collections[0].get_array().reshape(z.shape), z)
     for plot in (contours, data):
-        ax = plot["ax1"]
+        ax = plot["ax"]
         assert ax.get_aspect() == 1
         np.testing.assert_allclose(ax.axis(), [-3, 3, -4, 4])
 
 
 def check_directions():
-    surface, section = example("m2-1-1"), example("m2-1-2")
+    surface, section = example("felles-all-partials-surface"), example("felles-all-partials-section")
     x, y, z = surface["ax"].lines[0].get_data_3d()
     t = section["t"]
     np.testing.assert_allclose([x, y], [2 + t/np.sqrt(2), -1 - t/np.sqrt(2)])
@@ -59,11 +59,11 @@ def check_directions():
     np.testing.assert_allclose(section["z2"], z, atol=1e-14)
     assert 0 in t
     slope = np.gradient(z, t)[t == 0].item()
-    np.testing.assert_allclose(section["stigning"], slope, atol=0.0002)
+    np.testing.assert_allclose(section["stigningstall"], slope, atol=0.0002)
     tangent = section["ax"].lines[1].get_ydata()
-    np.testing.assert_allclose(tangent, np.sin(-2) + section["stigning"]*t)
+    np.testing.assert_allclose(tangent, np.sin(-2) + section["stigningstall"]*t)
 
-    field = example("m2-3-2")
+    field = example("felles-all-partials-gradient-field")
     arrows = field["piler"]
     assert arrows.angles == "xy" and field["ax"].get_aspect() == 1
     radius = np.hypot(arrows.X, arrows.Y)

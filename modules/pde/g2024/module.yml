@@ -1,0 +1,27 @@
+title: Partielle differensialligninger
+chapters:
+- readings
+- grid
+- plate
+- rod
+- flow
+- string
+overview:
+  readings:
+    question: Hvorfor kan den ene enden av en stav være kald når den andre er varm?
+    summary: Vi utleder varmeligningen og sjekker en foreslått løsning mot ligningen, starttemperaturen og verdiene ved endene.
+  grid:
+    question: Hvordan kan vi finne temperaturen mellom to målepunkter?
+    summary: Vi undersøker feilen i endelige differanser og løser Poissons ligning for en stav med ujevn oppvarming.
+  plate:
+    question: Hvor bør vi plassere et varmeelement for å varme opp midten av en plate?
+    summary: Vi setter opp og løser ligningssystemer for Laplaces og Poissons ligninger og kontrollerer temperaturkartet.
+  rod:
+    question: Hvor raskt kjøles ulike materialer ned?
+    summary: Vi velger stabile tidssteg for Eulers metode og sammenligner med en analytisk løsning av varmeligningen.
+  flow:
+    question: Vil en måler i et rør varsle når et utslipp passerer?
+    summary: Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.
+  string:
+    question: Kan en streng være rett og likevel være i bevegelse?
+    summary: Vi beregner utslag fra startform og starthastighet, studerer refleksjon og finner knutepunkter i stående bølger.

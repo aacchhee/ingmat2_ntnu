@@ -1,0 +1,1 @@
+Vi trenger 3 deler. Fra forrige kapittel vet vi at det koster 16 kroner å lage dem. En leverandør tilbyr alle tre for 15 kroner. Den minste kostnaden er 15 kroner, og valget som gir denne kostnaden, er å kjøpe delene.

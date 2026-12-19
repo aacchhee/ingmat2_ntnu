@@ -1,0 +1,28 @@
+---
+title: "4 – Pulser, impulser og elektriske kretser"
+---
+
+En bryter kan endre spenningen nesten momentant. Strømmen og spenningen andre steder i kretsen kan likevel fortsette å endre seg lenge etterpå. Vi begynner med en puls med kjent varighet. Så ser vi hva en svært kort puls kan fortelle oss.
+
+::: {.panel-tabset}
+
+## 4.1 Respons på en trekantpuls {#puls}
+{{< include /_includes/laplace/g/04-impulse/01-pulse-response.md >}}
+
+## 4.2 Enhetsimpulsen {#dirac}
+{{< include /_includes/laplace/g/04-impulse/02-unit-impulse.md >}}
+
+## 4.3 Fra hopp til impulser {#hopp}
+{{< include /_includes/laplace/g/04-impulse/03-jumps.md >}}
+
+## 4.4 En krets med spole og kondensator {#krets}
+{{< include /_includes/laplace/g/04-impulse/04-rlc-circuit.md >}}
+
+## 4.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/laplace/g/04-impulse/05-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gjentatte poler](laplace-03-inverse.qmd#gjentatte) · [Impuls og sprang](laplace-05-response.qmd#standard)
+:::

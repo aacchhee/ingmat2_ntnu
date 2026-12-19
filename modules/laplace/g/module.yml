@@ -1,0 +1,27 @@
+title: Laplacetransformasjon
+chapters:
+- transform
+- rules
+- inverse
+- impulse
+- response
+- filters
+overview:
+  transform:
+    question: Hvordan kan vi beskrive et signal som slås på, vokser og forsvinner igjen?
+    summary: Vi regner ut en laplacetransform og bygger en trekantpuls av tre rette linjer.
+  rules:
+    question: Hva betyr det at en kondensator allerede er ladet når vi slår på strømmen?
+    summary: Regnereglene for integrasjon og derivasjon viser hvordan startverdiene kommer med.
+  inverse:
+    question: Hvordan finner vi tilbake til en kurve vi kan tegne mot tiden?
+    summary: Vi løser differensialligninger og deler brøker i enklere ledd for å finne løsningen.
+  impulse:
+    question: Hva skjer med strømmen og spenningen når vi kobler til et batteri?
+    summary: Vi beskriver brå endringer med sprang og impulser og finner toppverdiene i en krets.
+  response:
+    question: Hvorfor fortsetter et system å bevege seg etter at påvirkningen har tatt slutt?
+    summary: Vi beregner responsen på en puls og undersøker hvilke svingninger som blir igjen.
+  filters:
+    question: Hvordan kan en krets dempe dype toner og slippe gjennom lyse toner?
+    summary: Vi velger komponenter til et høypassfilter og ser hvordan dempingen påvirker resonans.

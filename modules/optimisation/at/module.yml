@@ -1,0 +1,20 @@
+title: Optimering
+draft: true
+chapters:
+- cost
+- minimum
+- capacity
+- profit
+overview:
+  cost:
+    question: Hva koster det å lage flere enheter?
+    summary: En fast kostnad kommer i tillegg til prisen per enhet.
+  minimum:
+    question: Hvilket tilbud er billigst?
+    summary: Vi kan sammenligne kostnadene ved to valg.
+  capacity:
+    question: Hvor mye plass er det igjen?
+    summary: En øvre grense forteller hvor mye vi kan bruke.
+  profit:
+    question: Hva sitter vi igjen med etter utgiftene?
+    summary: Fortjeneste er inntekt minus kostnad.

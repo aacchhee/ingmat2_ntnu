@@ -1,0 +1,19 @@
+---
+title: "4 – Fortjeneste"
+---
+
+::: {.panel-tabset}
+
+## 4.1 Innføring
+{{< include /_includes/optimisation/at/04-profit/01-intro.md >}}
+
+## 4.2 Eksempel
+{{< include /_includes/optimisation/at/04-profit/02-example.md >}}
+
+## 4.3 Tenk gjennom
+{{< include /_includes/optimisation/at/04-profit/03-reflection.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/at/04-profit/04-basic-python.md >}}
+
+:::

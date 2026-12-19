@@ -2,7 +2,7 @@ name: Build and publish
 
 on:
   push:
-    branches: [main]
+    branches: [main, feature/course-modules]
   pull_request:
 
 permissions:
@@ -36,8 +36,22 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: "1"
         run: |
-          python -m pip install numpy matplotlib
+          python -m pip install numpy matplotlib scipy
           for check in scripts/check-*.py; do python "$check" || exit 1; done
+      - name: Build and check all configured courses
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          python scripts/test_courses.py
+          python scripts/build_courses.py --jobs 2
+      - name: Point the shared preview address to the course catalogue
+        run: install -D -m 644 scripts/shared-preview.html _site/previews/ctm-assessment/index.html
+      - name: Save course catalogue and standalone sites
+        uses: actions/upload-artifact@v7
+        with:
+          name: courses
+          path: site/
+          if-no-files-found: error
       - name: Save rendered website
         uses: actions/upload-artifact@v7
         with:
@@ -59,13 +73,15 @@ jobs:
         with:
           name: site
           path: _site
-      - name: Keep shared preview links working after publication
+      - uses: actions/download-artifact@v7
+        with:
+          name: courses
+          path: _site/previews/courses
+      - name: Check the main site, shared address and course catalogue
         run: |
-          test -f _site/index.html
-          test ! -e _site/previews
-          cp -a _site "$RUNNER_TEMP/ctm-assessment"
-          mkdir _site/previews
-          mv "$RUNNER_TEMP/ctm-assessment" _site/previews/
+          test -s _site/index.html
+          test -s _site/previews/ctm-assessment/index.html
+          test -s _site/previews/courses/index.html
       - name: Publish to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:

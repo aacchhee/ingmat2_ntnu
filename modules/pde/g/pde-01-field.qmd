@@ -1,0 +1,19 @@
+---
+title: "1 – Temperaturfelt"
+---
+
+::: {.panel-tabset}
+
+## 1.1 Innføring
+{{< include /_includes/pde/g/01-field/01-intro.md >}}
+
+## 1.2 Eksempel
+{{< include /_includes/pde/g/01-field/02-example.md >}}
+
+## 1.3 Tenk gjennom
+{{< include /_includes/pde/g/01-field/03-reflection.md >}}
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/01-field/04-basic-python.md >}}
+
+:::

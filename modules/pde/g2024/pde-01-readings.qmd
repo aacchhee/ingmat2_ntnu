@@ -1,0 +1,33 @@
+---
+title: "1 – Partielle differensialligninger og løsninger"
+---
+
+Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.
+
+Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.
+
+::: {.panel-tabset}
+
+## 1.1 Sted og tid {#maaling}
+{{< include /_includes/pde/g2024/01-readings/01-space-time.md >}}
+
+## 1.2 Varmeflyt {#endring}
+{{< include /_includes/pde/g2024/01-readings/02-heat-flow.md >}}
+
+## 1.3 Løsningsprøve {#sjekk}
+{{< include /_includes/pde/g2024/01-readings/03-verification.md >}}
+
+## 1.4 Start og rand {#start-rand}
+{{< include /_includes/pde/g2024/01-readings/04-initial-boundary-data.md >}}
+
+## 1.5 Ukesoppgave {#ukesoppgave}
+{{< include /_includes/pde/g2024/01-readings/05-weekly-problem.md >}}
+
+## 1.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g2024/01-readings/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](felles-02-partials.qmd) · [Avstand mellom målepunkter](pde-02-grid.qmd#pde-2-2)
+:::

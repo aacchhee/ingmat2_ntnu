@@ -2,16 +2,17 @@
 import contextlib
 import io
 import json
-from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chapters import PDE, ROOT
+
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"page{page}.html"
+    path = ROOT / "_site" / "pages" / PDE[page].with_suffix(".html").name
     payload = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(payload)
     return {cell["options"]["label"]: cell["code"] for cell in cells}
@@ -27,9 +28,9 @@ def run(code):
 
 
 def check_rod(cells):
-    constant = run(cells["m11-1-1"].replace("return 0.0 * x", "return 1"))
+    constant = run(cells["pde-at-heat1d-matrix"].replace("return 0.0 * x", "return 1"))
     np.testing.assert_allclose(constant["F"][1:-1], 1)
-    rod = run(cells["m11-1-2"])
+    rod = run(cells["pde-at-heat1d-euler"])
     x, t, u = rod["x"], rod["t"], rod["u"]
     exact = np.exp(-np.pi**2 * t[:, None]) * np.sin(np.pi * x[1:-1])
     np.testing.assert_allclose(u, exact, atol=0.0012)
@@ -38,7 +39,7 @@ def check_rod(cells):
     assert unstable.get_ydata()[-1] > unstable.get_ydata()[0]
 
     # Nonzero boundary data, nonconstant forcing and c != 1 expose sign and index errors.
-    edited = cells["m11-1-3"].replace("a = 0.0", "a = 1.0").replace("b = 0.0", "b = 2.0")
+    edited = cells["pde-at-heat1d-cooling"].replace("a = 0.0", "a = 1.0").replace("b = 0.0", "b = 2.0")
     edited = edited.replace("c = 1.0", "c = 0.5").replace("return 0.0 * x", "return x")
     for m in (20, 1):
         env = run(edited.replace("m = 20", f"m = {m}"))
@@ -54,10 +55,10 @@ def check_rod(cells):
 
 
 def check_plate(cells):
-    constant = run(cells["m13-1-1"].replace("return np.sin(np.pi * x)", "return 1"))
+    constant = run(cells["pde-at-heat2d-matrix"].replace("return np.sin(np.pi * x)", "return 1"))
     np.testing.assert_allclose(constant["F"].reshape(constant["m"], constant["n"])[:, -1],
                                -1 / constant["dy"]**2)
-    plate = run(cells["m13-1-4"])
+    plate = run(cells["pde-at-heat2d-animation"])
     x, y, t, u = plate["x"], plate["y"], plate["t"], plate["u"]
     m, n = len(x) - 2, len(y) - 2
     dx, dy, dt = x[1] - x[0], y[1] - y[0], t[1] - t[0]
@@ -84,8 +85,14 @@ def check_plate(cells):
         np.testing.assert_allclose(image.get_array(), u[j].reshape(m, n).T)
         assert f"{t[j]:.3f}" in plate["ax"].get_title()
 
+    # Changing how often we draw a frame must leave the time grid unchanged.
+    fewer = run(cells["pde-at-heat2d-animation"].replace("stride = 100", "stride = 200"))
+    assert fewer["frame_idx"] == plate["frame_idx"][::2]
+    np.testing.assert_array_equal(fewer["t"], t)
+    np.testing.assert_allclose(fewer["u"][-1], u[-1])
+
 
 if __name__ == "__main__":
-    check_rod(examples(11))
-    check_plate(examples(13))
+    check_rod(examples("heat1d"))
+    check_plate(examples("heat2d"))
     print("Heat equation, boundary data, stability and animation checks passed")

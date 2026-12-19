@@ -1,0 +1,25 @@
+---
+title: "7 – Dualitet og heltallsprogrammering"
+---
+
+Glassfabrikken kan få en inntekt på 2625 kr. Hvordan kan vi bevise at ingen annen plan gir mer, uten å undersøke alle hjørnene? Vi setter en pris på hver ressurs. Etterpå skal vi bruke en øvre grense til å finne de beste planene for en skruefabrikk som må produsere hele partier.
+
+::: {.panel-tabset}
+
+## 7.1 Hva er ressursene verdt? {#opti-g-priser}
+{{< include /_includes/optimisation/g/07-dual/01-prices.md >}}
+
+## 7.2 Fra produksjon til dualproblem {#opti-g-dual}
+{{< include /_includes/optimisation/g/07-dual/02-dual-problem.md >}}
+
+## 7.3 Hele partier {#opti-g-heltall}
+{{< include /_includes/optimisation/g/07-dual/03-integer-batches.md >}}
+
+## 7.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/g/07-dual/04-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Produksjonsmodellen](optimisation-06-linear.qmd#opti-g-produksjon) · [Løs modellen i Python](optimisation-06-linear.qmd#opti-g-linprog)
+:::

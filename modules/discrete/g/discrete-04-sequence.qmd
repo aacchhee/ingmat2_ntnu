@@ -1,0 +1,19 @@
+---
+title: "4 – Tallfølger"
+---
+
+::: {.panel-tabset}
+
+## 4.1 Innføring
+{{< include /_includes/discrete/g/04-sequence/01-intro.md >}}
+
+## 4.2 Eksempel
+{{< include /_includes/discrete/g/04-sequence/02-example.md >}}
+
+## 4.3 Tenk gjennom
+{{< include /_includes/discrete/g/04-sequence/03-reflection.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g/04-sequence/04-basic-python.md >}}
+
+:::
