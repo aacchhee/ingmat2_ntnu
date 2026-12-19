@@ -1,0 +1,28 @@
+---
+title: "7 – Poissonligningen i to dimensjoner"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+## 7.1 Rutenett {#pde-10-1}
+{{< include /_includes/pde/at/07-poisson2d/mesh.md >}}
+
+## 7.2 Matrisen rad for rad {#pde-10-2}
+{{< include /_includes/pde/at/07-poisson2d/matrix.md >}}
+
+## 7.3 Matrise og randverdier {#pde-10-3}
+{{< include /_includes/pde/at/07-poisson2d/boundary-values.md >}}
+
+## 7.4 Løsning og feil {#pde-10-5}
+{{< include /_includes/pde/at/07-poisson2d/solution-error.md >}}
+
+## 7.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/07-poisson2d/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Poisson i 1D](pde-05-poisson1d.qmd#pde-8-2) · [Varmeligningen i 2D](pde-08-heat2d.qmd#pde-11-1)
+:::

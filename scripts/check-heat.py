@@ -2,16 +2,17 @@
 import contextlib
 import io
 import json
-from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from chapters import PDE, ROOT
+
 
 def examples(page):
-    path = Path(__file__).resolve().parents[1] / "_site" / "pages" / f"{page}.html"
+    path = ROOT / "_site" / "pages" / PDE[page].with_suffix(".html").name
     payload = path.read_text(encoding="utf8").split("globalThis.qpyodideCellDetails = ", 1)[1]
     cells, _ = json.JSONDecoder().raw_decode(payload)
     return {cell["options"]["label"]: cell["code"] for cell in cells}

@@ -29,5 +29,5 @@ Bruk `fig, (a, b) = plt.subplots(1, 2)` til sammenligninger. For
 Behold en referanse til `animation.FuncAnimation` i en variabel som
 `ani`. Nettleseren lager en spiller når du kaller `plt.show()`.
 I Jupyter med innebygd bildevisning må selve animasjonen vises.
-Se eksempelet i [fanen om transport](_includes/pde/at/pde/transport.md). Prøv både avspilling
+Se eksempelet i [fanen om transport](_includes/pde/at/01-solutions/transport.md). Prøv både avspilling
 og nedlasting til Jupyter etter endringer.

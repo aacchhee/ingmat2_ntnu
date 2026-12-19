@@ -37,25 +37,25 @@ website:
       - text: "Oversikt"
         file: index.qmd
       - text: "Python i nettleseren"
-        file: pages/python.qmd
+        file: pages/guide-00-python.qmd
 
       - section: "Fellesmodul"
         contents:
-          - pages/surfaces.qmd
-          - pages/partials.qmd
-          - pages/extrema.qmd
-          - pages/taylor.qmd
+          - pages/felles-01-surfaces.qmd
+          - pages/felles-02-partials.qmd
+          - pages/felles-03-extrema.qmd
+          - pages/felles-04-taylor.qmd
 
       - section: "Partielle differensialligninger"
         contents:
-          - pages/pde.qmd
-          - pages/grid.qmd
-          - pages/transport.qmd
-          - pages/waves.qmd
-          - pages/poisson1d.qmd
-          - pages/heat1d.qmd
-          - pages/poisson2d.qmd
-          - pages/heat2d.qmd
+          - pages/pde-01-solutions.qmd
+          - pages/pde-02-grid.qmd
+          - pages/pde-03-transport.qmd
+          - pages/pde-04-waves.qmd
+          - pages/pde-05-poisson1d.qmd
+          - pages/pde-06-heat1d.qmd
+          - pages/pde-07-poisson2d.qmd
+          - pages/pde-08-heat2d.qmd
 
 format:
   html:

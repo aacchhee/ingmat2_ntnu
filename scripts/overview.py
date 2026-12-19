@@ -25,20 +25,23 @@ def module(name, seen=()):
     if not ids or len(set(ids)) != len(ids) or set(ids) != set(config["overview"]):
         raise ValueError(f"{name}: each chapter needs exactly one overview entry")
     paths = {}
-    for chapter in ids:
+    subject = name.split("/")[0]
+    for number, chapter in enumerate(ids, 1):
         if not re.fullmatch("[a-z][a-z0-9-]*", chapter):
             raise ValueError(f"Invalid chapter: {chapter}")
         description = config["overview"][chapter]
         for field in ("question", "summary"):
             if not str(description.get(field) or "").strip():
                 raise ValueError(f"{name}/{chapter}: missing {field}")
-        source = directory / f"{chapter}.qmd"
+        source = directory / f"{subject}-{number:02d}-{chapter}.qmd"
         if not source.exists() and parent:
-            source = base["paths"].get(chapter, source)
+            inherited = base["paths"].get(chapter)
+            if inherited and inherited.name == source.name:
+                source = inherited
         if not source.is_file():
             raise FileNotFoundError(source)
         paths[chapter] = source
-    return {**config, "key": name.split("/")[0], "name": name, "paths": paths}
+    return {**config, "key": subject, "name": name, "paths": paths}
 
 
 def anchor(m):
@@ -59,7 +62,7 @@ def tables(modules):
                 raise ValueError(f"Check chapter order in {source}")
             label = m["title"] + " " + meta["title"]
             info = m["overview"][slug]
-            lines.append(f'| [{i}](pages/{slug}.qmd){{aria-label="{label}"}} | '
+            lines.append(f'| [{i}](pages/{source.name}){{aria-label="{label}"}} | '
                          f'**{info["question"]}** | {info["summary"]} |')
         lines.append("")
     return "\n".join(lines + [":::", ""])

@@ -1,0 +1,27 @@
+---
+title: "4 – Rette linjer og krumme modeller"
+---
+
+En kopp kaffe blir stående på bordet. Temperaturen faller raskest i starten. Etter hvert som kaffen nærmer seg romtemperaturen, går avkjølingen saktere. Hvor godt kan en rett linje beskrive dette?
+
+I [staven](pde-04-diffusion.qmd) kunne temperaturen variere med både sted og tid. Her antar vi at kaffen er godt blandet. Da kan vi beskrive hele koppen med én temperatur $T(t)$ ved hvert tidspunkt.
+
+::: {.panel-tabset}
+
+## 4.1 Linje eller parabel {#parabel}
+{{< include /_includes/optimisation/g/04-models/parabola.md >}}
+
+## 4.2 Én ukjent avkjølingsrate {#avkjoling}
+{{< include /_includes/optimisation/g/04-models/cooling-rate.md >}}
+
+## 4.3 Fra forsøk til beregning {#tilpasning}
+{{< include /_includes/optimisation/g/04-models/least-squares.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/g/04-models/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Beste tilpasning](optimisation-03-fit.qmd#linje) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#veien)
+:::

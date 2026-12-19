@@ -1,0 +1,31 @@
+---
+title: "2 – Gradientmetoden og Newtons metode"
+---
+
+Du står på en skråning. Du kjenner retningen som går brattest nedover der du står. Hvor langt kan du gå i den retningen før bakken begynner å stige igjen?
+
+::: {.panel-tabset}
+
+## 2.1 Det første steget {#opti-g-descent-steg}
+{{< include /_includes/optimisation/g/02-descent/first-step.md >}}
+
+## 2.2 Når kan vi stoppe? {#opti-g-descent-stopp}
+{{< include /_includes/optimisation/g/02-descent/stopping.md >}}
+
+## 2.3 Kortere steg {#opti-g-descent-halvering}
+{{< include /_includes/optimisation/g/02-descent/step-size.md >}}
+
+## 2.4 Newtons metode {#opti-g-descent-newton}
+{{< include /_includes/optimisation/g/02-descent/newton.md >}}
+
+## 2.5 Veien ned i skålen {#opti-g-skaal}
+{{< include /_includes/optimisation/g/02-descent/descent-path.md >}}
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/g/02-descent/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Ulike startpunkt](optimisation-01-search.qmd#opti-g-search-start) · [Andrederivertstesten](felles-03-extrema.qmd#kritiske-punkt-fortsettelse) · [Minste kvadraters metode](optimisation-03-fit.qmd)
+:::

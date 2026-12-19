@@ -1,7 +1,7 @@
 """Check source cells against the rendered CTM pages after quarto render."""
 from html.parser import HTMLParser
 from pathlib import Path
-from chapters import PDE, COMMON, lesson_text
+from chapters import GUIDE, PDE_PAGES, COMMON_PAGES, lesson_text
 import ast
 import json
 import re
@@ -54,8 +54,8 @@ for page in pages:
     assert "lesson-related" in html and "lesson-steps" in html, page
     assert parser.cells == len(cells) > 0, (page, parser.cells, len(cells))
     assert "ctm-export.js" in html and "Last ned som Jupyter-notatbok (.ipynb)" in html, page
-    if page.stem != "python":
-        part = (PDE if page.stem in PDE else COMMON).index(page.stem) + 1
+    if page != GUIDE:
+        part = (PDE_PAGES if page.stem in PDE_PAGES else COMMON_PAGES).index(page.stem) + 1
         assert "debug-hint" not in html, page
         assert "Forklaring og kontroll" not in html, page
         assert f'title: "{part} – ' in source, page
@@ -81,7 +81,7 @@ for page in pages:
             if options.get("feedback-policy"):
                 assert options["feedback-policy"] == "basic-python" and cell == notebooks[-1], page
                 assert options["task"] and "Feilsøking" in options["feedbackContext"]["text"], page
-        assert bool(notebooks[-1]["options"].get("feedback-policy")) == (page.stem in PDE), page
+        assert bool(notebooks[-1]["options"].get("feedback-policy")) == (page.stem in PDE_PAGES), page
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', html)[1])
         assert [q["id"] for q in manifest["quizzes"]] == ["basic-python"], page
         graded = [entry["id"] for entry in manifest["exercises"]

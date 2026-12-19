@@ -1,6 +1,6 @@
 title: Partielle differensialligninger
 chapters:
-- pde
+- solutions
 - grid
 - transport
 - waves
@@ -9,7 +9,7 @@ chapters:
 - poisson2d
 - heat2d
 overview:
-  pde:
+  solutions:
     question: Hvordan kan vi beskrive en bølge som flytter seg med konstant fart uten å endre form?
     summary: Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon
       av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.

@@ -27,7 +27,7 @@ def run(code, label):
 
 def examples(name, figures=False):
     data = {}
-    for path in module(name)["paths"].values():
+    for slug, path in module(name)["paths"].items():
         text = lesson_text(path)
         for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
             label = re.search(r"^#\| label: (.+)$", code, re.M)[1]
@@ -36,7 +36,7 @@ def examples(name, figures=False):
             env["source"] = code
             data[label] = env
             if name == "optimisation/g" and "matplotlib" in code:
-                stem = label.removeprefix(f"opti-g-{path.stem}-")
+                stem = label.removeprefix(f"opti-g-{slug}-")
                 assert "#| code-fold: true" not in code, label
                 assert "plt.show()" in code, label
                 large = stem in ("bowl", "baner")

@@ -1,0 +1,19 @@
+---
+title: "4 – Fra tid til transform"
+---
+
+::: {.panel-tabset}
+
+## 4.1 Innføring
+{{< include /_includes/laplace/at/04-transform/intro.md >}}
+
+## 4.2 Eksempel
+{{< include /_includes/laplace/at/04-transform/example.md >}}
+
+## 4.3 Tenk gjennom
+{{< include /_includes/laplace/at/04-transform/reflection.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/laplace/at/04-transform/basic-python.md >}}
+
+:::

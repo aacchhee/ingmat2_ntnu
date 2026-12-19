@@ -1,0 +1,19 @@
+---
+title: "1 – Startverdi"
+---
+
+::: {.panel-tabset}
+
+## 1.1 Innføring
+{{< include /_includes/laplace/at/01-initial/intro.md >}}
+
+## 1.2 Eksempel
+{{< include /_includes/laplace/at/01-initial/example.md >}}
+
+## 1.3 Tenk gjennom
+{{< include /_includes/laplace/at/01-initial/reflection.md >}}
+
+## 1.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/laplace/at/01-initial/basic-python.md >}}
+
+:::

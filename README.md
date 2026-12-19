@@ -30,21 +30,28 @@ lenkene til andre kapitler. Under hver fanetittel peker én `include` på
 filen du redigerer. Du kan følge stien direkte i GitHub.
 
 ```text
-_includes/<modul>/<studiested>/<kapittel>/<fane>.md
+_includes/<modul>/<studiested>/<nn>-<kapittel>/<fane>.md
 ```
+
+Hver modul begynner på `01`. Kapittel 4 i Laplace på Gjøvik har
+kildefilen [laplace-04-impulse.qmd](modules/laplace/g/laplace-04-impulse.qmd)
+og nettadressen `pages/laplace-04-impulse.html` i emnet.
+Du finner fanen «Fra hopp til impulser» i
+[`04-impulse/jumps.md`](_includes/laplace/g/04-impulse/jumps.md).
+Fanefilene har navn uten nummer, slik at du kan flytte fanene i kapitlet.
 
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
-| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/surfaces/plotting.md) |
-| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/transport/numerical-transport.md) |
-| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/filters/resonance.md) |
-| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/string/weekly-problem.md) |
+| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/01-surfaces/plotting.md) |
+| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/03-transport/numerical-transport.md) |
+| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/06-filters/resonance.md) |
+| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/weekly-problem.md) |
 
-For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/fit.qmd).
-Endre oppgavene i [basic-python.md](_includes/optimisation/g/fit/basic-python.md).
+For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
+Endre oppgavene i [basic-python.md](_includes/optimisation/g/03-fit/basic-python.md).
 En endring i en delt fil gjelder alle emnene som bruker den.
 
-[Python-veiledningen](pages/python.qmd) bruker `_includes/site/all/python/`.
+[Python-veiledningen](pages/guide-00-python.qmd) bruker `_includes/site/all/00-python/`.
 Felles navigasjon, verktøylinje, nedlasting og bidragsytere ligger i
 `_includes/site/`. Skriptet `scripts/overview.py` lager oversikten for
 referansebygget fra modulbeskrivelsene.
@@ -57,7 +64,7 @@ også eventuelle JSXGraph-figurer. I kapitlet trenger du bare én linje,
 for eksempel
 
 ```markdown
-{{< include /_includes/optimisation/g/constraints/road.html >}}
+{{< include /_includes/optimisation/g/05-constraints/road.html >}}
 ```
 
 Bruk vanlige bildelenker med alternativ tekst for SVG-tegninger.
@@ -149,7 +156,9 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
 ### Endre innhold og oversikt
 
 1. Finn modulens `module.yml`. Listen `chapters` gir rekkefølgen.
-   Bruk korte filnavn som `grid.qmd` og behold dem når du endrer tittelen.
+   Bruk korte navn som `grid` i listen. Står `grid` på andre plass i PDE,
+   heter kapitlet `pde-02-grid.qmd` og mappen med fanene `02-grid/`.
+   Flytter du et kapittel, må du også oppdatere filnavn, mapper, titler og lenker.
 2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
    kapitlene viser hvordan du legger én `include` under hver fanetittel.
    Kapittelnummeret i tittelen begynner på 1 i hver modul. Bruk beskrivende
@@ -211,8 +220,8 @@ når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
 
 Referansesidene i `pages/` henter kapitlene fra `modules/felles/` og
-`modules/pde/at/`. Slik har hvert kapittel én kilde og samme nettadresse
-som før. Unntaket er Python-veiledningen, som brukes i alle emner.
+`modules/pde/at/`. De bruker samme filnavn som kapitlene i emnebyggene.
+Python-veiledningen har nummer `00` og brukes i alle emner.
 [Figurveiledningen](MATPLOTLIB_STYLE_GUIDE.md) viser hvordan du lager
 plott og animasjoner som virker både på nettsiden og i Jupyter.
 
@@ -220,7 +229,7 @@ Kjør kodevinduene ovenfra og ned i hver fane. Prøv også en endring
 uten å kjøre cellen. Velg **Last ned som Jupyter-notatbok (.ipynb)** og
 sjekk at den nye koden er med. Bruk Jupyter med NumPy og Matplotlib
 for å kjøre notatboken fra starten. I de enkelte emnene kan du også trenge
-SciPy og SymPy. Se [veiledningen om eksport](pages/python.qmd).
+SciPy og SymPy. Se [veiledningen om eksport](pages/guide-00-python.qmd).
 
 GitHub Actions bygger og kontrollerer endringsforslag. Bare en oppdatering
 av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
@@ -234,7 +243,7 @@ Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
 og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
 fane hentes fra overskriftene. Legg lenker til beslektede temaer i
 `.lesson-related` etter fanene, for eksempel
-`[Kroneckerprodukt](poisson2d.qmd#pde-10-3)`.
+`[Kroneckerprodukt](pde-07-poisson2d.qmd#pde-10-3)`.
 
 Du kan starte i hvilken som helst fane. Kodevinduene på en side bruker
 samme Python-miljø. Ved fanebytte eller omstart kjører du vinduene i den

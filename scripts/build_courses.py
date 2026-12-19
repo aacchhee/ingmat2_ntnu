@@ -27,17 +27,15 @@ def plan(code):
     modules = [module(name) for name in read_yaml(COURSES / f"{code}.yml")["modules"]]
     if len(modules) < 2 or modules[0]["name"] != "felles" or len({m["key"] for m in modules}) != len(modules):
         raise ValueError(f"{code}: start with felles and select one variant per subject")
-    pages = {"python": GUIDE}
+    pages = [GUIDE]
     for m in modules:
-        if pages.keys() & m["paths"].keys():
-            raise ValueError(f"{code}: duplicate chapter names in {m['name']}")
-        pages.update(m["paths"])
+        pages.extend(m["paths"].values())
     return modules, pages
 
 
 def homepage(code, modules):
     note = " Modulene merket *Prøveinnhold* er under utvikling." if any(m.get("draft") for m in modules) else ""
-    links = ["[Python i nettleseren](pages/python.qmd)"]
+    links = [f"[Python i nettleseren](pages/{GUIDE.name})"]
     links.extend(f'[{m["title"]}](#{anchor(m)})' for m in modules)
     return f"""---
 title: "{code.upper()} · Matematikk 2"
@@ -73,14 +71,17 @@ def prepare(code, work, modules, pages):
     config = read_yaml(ROOT / "_quarto.yml")
     config["project"].pop("pre-render", None)
     config.setdefault("ctm-assessment", {})["storage-key"] = f"ingmat2-{code}"
-    contents = [{"text": "Oversikt", "file": "index.qmd"}, "pages/python.qmd"]
+    contents = [{"text": "Oversikt", "file": "index.qmd"}, f"pages/{GUIDE.name}"]
     for m in modules:
-        contents.append({"section": m["title"], "contents": [f"pages/{s}.qmd" for s in m["paths"]]})
+        chapters = [f"pages/{p.name}" for p in m["paths"].values()]
+        contents.append({"section": m["title"], "contents": chapters})
     config["website"]["sidebar"]["contents"] = contents
     config["website"]["title"] = f"{code.upper()} · {CAMPUS[code[3]]}"
     (work / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
     (work / "index.qmd").write_text(homepage(code, modules))
-    drafts = {slug for m in modules if m.get("draft") for slug in m["paths"]}
+    drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
+
+    selected = {p.stem for p in pages}
 
     def related(match):
         # Omit optional sister links to chapters excluded from the course.
@@ -88,17 +89,17 @@ def prepare(code, work, modules, pages):
         keep = []
         for part in parts[1:]:
             target = re.search(r"\(([^()]+)\.qmd", part)
-            if not target or target[1] in pages:
+            if not target or target[1] in selected:
                 keep.append(part)
         return " · ".join([parts[0], *keep]) if keep else ""
 
-    for slug, source in pages.items():
+    for source in pages:
         text = source.read_text()
         if source != GUIDE:  # The guide is part of the shared site files.
             folder = chapter_folder(source)
             shutil.copytree(folder, work / folder.relative_to(ROOT))
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
-        if slug in drafts:
+        if source in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)
         (work / "pages" / source.name).write_text(text)
 
@@ -159,23 +160,28 @@ def check_notebook_names(slug, cells, exercises):
 
 
 def check(output, code, modules, pages):
-    if {p.stem for p in (output / "pages").glob("*.html")} != set(pages):
+    lessons = [f"pages/{p.stem}.html" for p in pages]
+    if {p.relative_to(output).as_posix() for p in (output / "pages").glob("*.html")} != set(lessons):
         raise ValueError(f"{code}: wrong lesson set")
-    drafts = {slug for m in modules if m.get("draft") for slug in m["paths"]}
+    search = json.loads((output / "search.json").read_text())
+    if {entry["href"].split("#", 1)[0] for entry in search} != {"index.html", *lessons}:
+        raise ValueError(f"{code}: search index does not match the course pages")
+    drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
     home = output / "index.html"
     links = Links(home)
     assert "bidragsytere" in links.ids, code
     assert "https://creativecommons.org/licenses/by-sa/4.0/deed.en" in links.urls, code
-    assert links.sidebar == ["./index.html", *[f"./pages/{s}.html" for s in pages]], code
-    assert links.overview == [f"./pages/{s}.html" for s in pages if s != "python"], code
+    assert links.sidebar == ["./index.html", *["./" + url for url in lessons]], code
+    assert links.overview == ["./" + url for url in lessons[1:]], code
     assert all(anchor(m) in links.ids for m in modules), code
     figures = {"surfaces": "level", "partials": "slope", "extrema": "saddle", "taylor": "plane"}
     figures.update(constraints="road", rules="clock", impulse="circuit")
     for filename in ("charts.js", "geometry.js", "signals.js", "tones.js"):
         assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
-    for slug in pages:
-        text = (output / "pages" / f"{slug}.html").read_text()
-        expected = [figures[slug]] if slug in figures and slug not in drafts else []
+    for source in pages:
+        slug = source.stem.split("-", 2)[2]
+        text = (output / "pages" / f"{source.stem}.html").read_text()
+        expected = [figures[slug]] if slug in figures and source not in drafts else []
         assert re.findall(r'data-explore="([^"]+)"', text) == expected, (code, slug)
         if expected:
             script = "signals" if expected[0] in ("clock", "circuit") else "geometry"
@@ -196,13 +202,13 @@ def check(output, code, modules, pages):
         tasks = [json.loads(data) for data in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", text)]
         assert len(tasks) == len(graded), (code, slug)
         check_notebook_names(slug, cells, tasks)
-        if slug == "python":
+        if source == GUIDE:
             assert "qpyodide-insertion-location-" in text
             continue
-        assert len(graded) == (1 if slug in drafts else 5), slug
+        assert len(graded) == (1 if source in drafts else 5), slug
         assert all(e.get("quiz") == "basic-python" for e in graded)
         assert 'id="basicpython"' in text and "py-exercise-feedback.js" in text, slug
-        if slug in drafts:
+        if source in drafts:
             assert "Prøveinnhold" in text and "## RIGHT ##" not in text, slug
             assert text.count('role="tabpanel"') == 4, slug
 

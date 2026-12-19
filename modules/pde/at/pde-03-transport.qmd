@@ -1,0 +1,25 @@
+---
+title: "3 – Transport med konstant hastighet"
+---
+
+Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i **Basic python** er uavhengige av hverandre.
+
+::: {.panel-tabset}
+
+## 3.1 Startbetingelser {#pde-3-1}
+{{< include /_includes/pde/at/03-transport/initial-data.md >}}
+
+## 3.2 Randbetingelser {#pde-3-2}
+{{< include /_includes/pde/at/03-transport/boundaries.md >}}
+
+## 3.3 Numerisk transport {#pde-3-3}
+{{< include /_includes/pde/at/03-transport/numerical-transport.md >}}
+
+## 3.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/at/03-transport/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Transport](pde-01-solutions.qmd#pde-1-2) · [Lax–Friedrichs for bevaringslover](pde-04-waves.qmd#pde-6-2)
+:::

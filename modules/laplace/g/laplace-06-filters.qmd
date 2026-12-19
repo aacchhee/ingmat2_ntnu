@@ -1,0 +1,28 @@
+---
+title: "6 – Høypassfilter og resonans"
+---
+
+Et høypassfilter skal slippe gjennom raske svingninger og dempe langsomme. Vi skal velge komponenter til et slikt filter og undersøke hvor godt det virker. Til slutt ser vi hva som skjer hvis vi fjerner dempingen helt.
+
+::: {.panel-tabset}
+
+## 6.1 Forsterkning i desibel {#desibel}
+{{< include /_includes/laplace/g/06-filters/decibels.md >}}
+
+## 6.2 Fra krets til filter {#filter}
+{{< include /_includes/laplace/g/06-filters/circuit.md >}}
+
+## 6.3 Valg av komponenter {#knekk}
+{{< include /_includes/laplace/g/06-filters/components.md >}}
+
+## 6.4 Resonans {#resonans}
+{{< include /_includes/laplace/g/06-filters/resonance.md >}}
+
+## 6.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/laplace/g/06-filters/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Elektriske kretser](laplace-04-impulse.qmd#krets) · [Forsterkning og fase](laplace-05-response.qmd#fase) · [Svingninger og fourierrekker](fourier-01-series.qmd#periode)
+:::

@@ -1,0 +1,23 @@
+---
+title: "4 – Varmefordeling"
+---
+
+::: {.panel-tabset}
+
+## 4.1 Innføring
+{{< include /_includes/pde/g/04-diffusion/intro.md >}}
+
+## 4.2 Eksempel
+{{< include /_includes/pde/g/04-diffusion/example.md >}}
+
+## 4.3 Tenk gjennom
+{{< include /_includes/pde/g/04-diffusion/reflection.md >}}
+
+## 4.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/04-diffusion/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Temperaturforskjeller i en stav](fourier-02-modes.qmd#stav) · [Avkjøling i en kaffekopp](optimisation-04-models.qmd#avkjoling)
+:::

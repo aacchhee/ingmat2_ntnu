@@ -1,0 +1,62 @@
+### Hvorfor snur fortegnet?
+
+Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved $x=0$, kan vi skrive en bølge som går mot venstre som $f(x+ct)$. Den reflekterte bølgen $-f(ct-x)$ går mot høyre. Ved $x=0$ får vi $f(ct)-f(ct)=0$. En topp kommer derfor tilbake som en bølgedal.
+
+### Følg toppene i animasjonen
+
+For å se bevegelsen bedre bruker vi nå $h=0{,}25$ m og $\Delta t=0{,}25$ s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.
+
+Se på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med `topp = 3` for å flytte starttoppen til venstre.
+
+```{pyodide-python}
+#| label: string-g-film
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+topp = 5
+dt = 0.25
+x = [i/4 for i in range(41)]
+start = [2*max(0, 1-abs(sted-topp)) for sted in x]
+u = [0]*41
+for i in range(1, 40):
+    u[i] = (start[i-1] + start[i+1])/2
+
+bilder = [start, u]
+for steg in range(47):
+    forrige = bilder[-2]
+    ny = [0]*41
+    for i in range(1, 40):
+        ny[i] = u[i-1] + u[i+1] - forrige[i]
+    u = ny
+    bilder.append(u)
+
+# Tegn kurvene på samme akser gjennom hele forsøket
+fig, ax = plt.subplots(figsize=(6, 3))
+linje, = ax.plot(x, bilder[0])
+ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)", ylim=(-2.3, 2.3))
+tittel = ax.set_title("")
+
+def vis(j):
+    linje.set_ydata(bilder[j])
+    tittel.set_text(f"Tid {j*dt:.2f} s")
+
+ani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)
+if "inline" in plt.get_backend().lower():
+    plt.close(fig)
+    with plt.rc_context({"animation.html": "jshtml"}):
+        display(ani)
+else:
+    plt.show()
+```
+
+`bilder[-2]` er det nest siste bildet i listen. Når `topp = 5`, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på $-2$ cm.
+
+### Tre forsøk med en topp
+
+| Modell | Hva ser vi? | Hva trenger vi ved start? |
+|:---|:---|:---|
+| [Varmeledning](pde-04-rod.qmd#varme) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
+| [Transport](pde-05-flow.qmd#innlop) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
+| Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og hastighet på tvers. |
+
+I tillegg må vi vite hva som skjer ved grensene. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](pde-03-plate.qmd#naboer) trengte vi ingen starttid i det hele tatt.

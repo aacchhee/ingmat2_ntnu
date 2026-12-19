@@ -1,0 +1,28 @@
+---
+title: "5 – Optimering med bibetingelser"
+---
+
+En hytte ligger på en holme. En rett vei går forbi på land. Hvor på veien er avstanden til hytta minst? Vi får et annet spørsmål enn når vi står fritt til å velge et punkt hvor som helst i planet.
+
+::: {.panel-tabset}
+
+## 5.1 Nærmeste punkt på veien {#veien}
+{{< include /_includes/optimisation/g/05-constraints/nearest-point.md >}}
+
+## 5.2 Lagranges metode {#lagrange}
+{{< include /_includes/optimisation/g/05-constraints/lagrange.md >}}
+
+## 5.3 På en sirkel {#sirkel}
+{{< include /_includes/optimisation/g/05-constraints/circle.md >}}
+
+## 5.4 Inne i et område {#skive}
+{{< include /_includes/optimisation/g/05-constraints/region.md >}}
+
+## 5.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/optimisation/g/05-constraints/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Ekstremalpunkter](felles-03-extrema.qmd) · [Lineær programmering](optimisation-06-linear.qmd#opti-g-produksjon)
+:::

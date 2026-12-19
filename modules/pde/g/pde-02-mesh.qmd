@@ -1,0 +1,19 @@
+---
+title: "2 – Avstand mellom målepunkter"
+---
+
+::: {.panel-tabset}
+
+## 2.1 Innføring
+{{< include /_includes/pde/g/02-mesh/intro.md >}}
+
+## 2.2 Eksempel
+{{< include /_includes/pde/g/02-mesh/example.md >}}
+
+## 2.3 Tenk gjennom
+{{< include /_includes/pde/g/02-mesh/reflection.md >}}
+
+## 2.4 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/02-mesh/basic-python.md >}}
+
+:::

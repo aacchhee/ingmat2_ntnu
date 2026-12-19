@@ -1,0 +1,28 @@
+---
+title: "5 – Overføringsfunksjon og respons"
+---
+
+Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differensialligningen på nytt hvis vi bytter pulsen med en sinuskurve? Vi kan skille det som hører til systemet, fra det som kommer inn i det.
+
+::: {.panel-tabset}
+
+## 5.1 Overføringsfunksjonen {#system}
+{{< include /_includes/laplace/g/05-response/transfer-function.md >}}
+
+## 5.2 Impuls og sprang {#standard}
+{{< include /_includes/laplace/g/05-response/step-response.md >}}
+
+## 5.3 Fra puls til sinus {#sinus}
+{{< include /_includes/laplace/g/05-response/sinusoidal-input.md >}}
+
+## 5.4 Forsterkning og fase {#fase}
+{{< include /_includes/laplace/g/05-response/gain-phase.md >}}
+
+## 5.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/laplace/g/05-response/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Trekantpulsen](laplace-04-impulse.qmd#puls) · [Høypassfilter](laplace-06-filters.qmd#filter)
+:::

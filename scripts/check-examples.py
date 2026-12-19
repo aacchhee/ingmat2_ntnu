@@ -1,5 +1,5 @@
 """Run rendered examples with fresh globals per tab and check numerical landmarks."""
-from chapters import PDE
+from chapters import PDE_PAGES
 import contextlib
 import io
 import json
@@ -53,7 +53,7 @@ def run(path):
             assert "# reuse:" not in code and "# begin:" not in code, label
             if label.startswith("debug-pde-"):
                 number = int(label.split("-")[-1])
-                assert path.stem == PDE[number - 1]
+                assert path.stem == PDE_PAGES[number - 1]
                 check_debugging(number, code)
                 continue
             with contextlib.redirect_stdout(io.StringIO()):
@@ -70,7 +70,7 @@ def run(path):
                         exec(edited, env)
                         np.testing.assert_allclose(env["F"], env["F_rand"] + 1)
                 plt.close("all")
-    chapter = PDE.index(path.stem) + 1 if path.stem in PDE else None
+    chapter = PDE_PAGES.index(path.stem) + 1 if path.stem in PDE_PAGES else None
     expected = [f"debug-pde-{chapter}"] if chapter in CASES else []
     assert [label for label in seen if label.startswith("debug-pde-")] == expected
     assert len(seen) == len(cells), path

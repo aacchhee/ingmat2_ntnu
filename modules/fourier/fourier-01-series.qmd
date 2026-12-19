@@ -1,0 +1,36 @@
+---
+title: "1 – Svingninger og fourierrekker"
+---
+
+**Uke 1 av 5** · En gitar og en fløyte kan spille samme tone og likevel låte helt forskjellig. Vi skal lete etter de enkelte svingningene i et sammensatt signal. Til slutt bruker vi dem til å regne ut effekten i en motstand.
+
+Har du sett på varmeledning i en plate? Der kunne temperaturen langs en kant følge en sinuskurve. Nå spør vi hvordan vi kan bygge opp en mer sammensatt kurve ved å legge sammen enkle svingninger.
+
+::: {.panel-tabset}
+
+## 1.1 Periode og fase {#periode}
+{{< include /_includes/fourier/all/01-series/period-phase.md >}}
+
+## 1.2 Symmetri og gjentakelse {#symmetri}
+{{< include /_includes/fourier/all/01-series/symmetry.md >}}
+
+## 1.3 Fourierkoeffisienter {#koeffisienter}
+{{< include /_includes/fourier/all/01-series/coefficients.md >}}
+
+## 1.4 Sagtann {#sagtann}
+{{< include /_includes/fourier/all/01-series/sawtooth.md >}}
+
+## 1.5 Summen ved et sprang {#grense}
+{{< include /_includes/fourier/all/01-series/jumps.md >}}
+
+## 1.6 Effekt {#effekt}
+{{< include /_includes/fourier/all/01-series/power.md >}}
+
+## 1.7 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/fourier/all/01-series/basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Speiling av en kurve](fourier-02-modes.qmd#speiling) · [Energi i målinger](fourier-05-fft.qmd#syklisk)
+:::

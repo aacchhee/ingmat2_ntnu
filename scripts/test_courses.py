@@ -51,6 +51,7 @@ class Courses(unittest.TestCase):
         for source in [GUIDE, *overview.MODULES.rglob("*.qmd")]:
             with self.subTest(chapter=source.relative_to(root)):
                 folder = chapter_folder(source)
+                self.assertEqual(folder.name, source.stem.split("-", 1)[1])
                 panel = source.read_text().split("::: {.panel-tabset}", 1)[1].split("\n:::", 1)[0]
                 before, *tabs = re.split(r"^## .+\n", panel, flags=re.M)
                 self.assertFalse(before.strip())
@@ -59,6 +60,7 @@ class Courses(unittest.TestCase):
                     ref = re.fullmatch(r"\{\{< include /(_includes/[\w/-]+\.md) >\}\}", tab.strip())
                     self.assertIsNotNone(ref, tab[:120])
                     path = root / ref[1]
+                    self.assertNotRegex(path.name, r"^\d")
                     self.assertEqual(path.parent, folder)
                     self.assertNotIn(path, seen)
                     content = path.read_text()
@@ -130,7 +132,7 @@ class Courses(unittest.TestCase):
                                 self.assertEqual(path.parent, overview.MODULES / "fourier")
                         else:
                             self.assertEqual(m["name"], f'{m["key"]}/{variant}')
-                    self.assertEqual(pages["python"], courses.ROOT / "pages/python.qmd")
+                    self.assertEqual(pages[0], courses.ROOT / "pages/guide-00-python.qmd")
                     counts = {"fourier": 5, "pde/at": 8, "pde/g2024": 6, "laplace/g": 6, "optimisation/g": 7}
                     self.assertEqual(len(pages), 1 + sum(counts.get(m["name"], 4) for m in mods))
                     if campus == "g" and "laplace" in pair:
@@ -146,8 +148,11 @@ class Courses(unittest.TestCase):
                             "readings", "grid", "plate", "rod", "flow", "string"])
                         for path in mods[1]["paths"].values():
                             self.assertEqual(path.parent, overview.MODULES / "pde/g2024")
-                    for slug in ("surfaces", "partials", "extrema", "taylor"):
-                        self.assertEqual(pages[slug], overview.MODULES / "felles" / f"{slug}.qmd")
+                    self.assertEqual(mods[0]["chapters"], ["surfaces", "partials", "extrema", "taylor"])
+                    expected = [f"{m['key']}-{i:02d}-{slug}.qmd"
+                                for m in mods for i, slug in enumerate(m["chapters"], 1)]
+                    self.assertEqual([p.name for p in pages[1:]], expected)
+                    self.assertEqual(re.findall(r"\(pages/([\w-]+\.qmd)\)", tables(mods)), expected)
                     self.assertEqual(tables(mods).count("| Nr."), 3)
 
     def test_overview_uses_local_description(self):
