@@ -1,0 +1,1220 @@
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // Utilities
+  // ---------------------------------------------------------------------------
+
+  // Each checked program owns an unpublished worker. Notebook cells retain
+  // their page-wide interpreter; neither kind of activity changes the other.
+  function loadScript(src) { return globalThis.MathExerciseRuntime.loadScript(src); }
+  function runtimeUnavailable(error) {
+    return error && (error.code === 'pyodide-timeout' || error.code === 'python-worker-missing' ||
+      error.code === 'python-runtime-unavailable' || /^Failed to load: https?:/.test(String(error.message || '')));
+  }
+
+  var unusedWorker = null;
+  var queue = Promise.resolve();
+  var queued = 0;
+  function exercisePackages(id) {
+    try {
+      var entry = document.getElementById('ctm-python-preload');
+      var groups = entry && JSON.parse(entry.textContent).groups || {};
+      var names = groups['py-exercise-' + id];
+      return Array.isArray(names) ? names : [];
+    } catch (error) { return []; }
+  }
+  function startPython(packages) {
+    var runtime = globalThis.MathExerciseRuntime;
+    return Promise.resolve().then(function () {
+      if (!globalThis.CTMWorker || typeof globalThis.CTMWorker.start !== 'function') {
+        var error = new Error('The Python worker dependency is missing. Reinstall CTM Assessment.');
+        error.code = 'python-worker-missing';
+        throw error;
+      }
+      // The shared loader can reuse verified package files, not Python objects.
+      // Do not publish this worker or pick up the notebook's page packages.
+      return globalThis.CTMWorker.start({
+        indexURL: runtime.indexURL, publish: false, page: false,
+        background: {optional: packages || []}, loadTimeout: runtime.loadTimeout
+      });
+    });
+  }
+  function preloadPython(id) {
+    if (unusedWorker || queued) return;
+    var started = unusedWorker = startPython(exercisePackages(id));
+    started.catch(function (error) {
+      if (unusedWorker === started) unusedWorker = null;
+      console.warn('py-exercise: Python preload failed (the next Check retries):', error);
+    });
+    // A readiness promise for this unused worker's background packages.
+    // Exposes no interpreter and does not make the editors wait.
+    globalThis.CTMPyExercisePreloaded = started.then(function (py) { return py.whenSetup; }).then(function () {});
+    // The first Check can consume the worker before optional preloading ends.
+    globalThis.CTMPyExercisePreloaded.catch(function () {});
+  }
+  function releaseAttempt(attempt, reason) {
+    var py = attempt.py;
+    attempt.py = null;
+    if (py) py.terminate(reason);
+  }
+  function stopAttempt(attempt) {
+    attempt.stopped = true;
+    if (attempt.cancel) attempt.cancel(new Error('Python operation was cancelled.'));
+    releaseAttempt(attempt, 'Stopped by the learner');
+  }
+  function pythonTransaction(run, handlers, attempt) {
+    attempt = attempt || {};
+    // Limit the page to one active exercise worker rather than starting many
+    // copies of Pyodide at once. A queued check can be cancelled independently.
+    var cancelled = new Promise(function (_, reject) { attempt.cancel = reject; });
+    queued++;
+    var current = queue.then(async function () {
+      if (attempt.stopped) throw new Error('Python operation was cancelled.');
+      attempt.onDequeue?.();
+      var started = unusedWorker || startPython(attempt.packages);
+      unusedWorker = null;  // the preloaded worker is consumed at most once
+      var py;
+      try {
+        py = await started;
+        attempt.py = py;
+        if (attempt.stopped) throw new Error('Python operation was cancelled.');
+        return await globalThis.MathExerciseRuntime.transaction(py, function () { return run(py); }, handlers);
+      } finally {
+        releaseAttempt(attempt, 'Python exercise finished');
+      }
+    });
+    current = current.finally(function () { queued--; });
+    queue = current.catch(function () {});
+    return Promise.race([current, cancelled]).finally(function () { attempt.cancel = null; });
+  }
+
+  // Monaco is normally already loaded by the pyodide extension. If not (standalone
+  // use), the shared resolver supplies the same pinned package in both modes.
+  async function ensureMonaco() {
+    var assetBase = CTMAssets.url('monaco-editor', 'min/vs');
+    if (typeof require === 'undefined') {
+      await loadScript(assetBase + '/loader.js');
+    }
+    require.config({ paths: { vs: assetBase } });
+    await new Promise(function (resolve, reject) {
+      require(['vs/editor/editor.main'], function () { resolve(); }, reject);
+    });
+  }
+
+  // A script tag that already failed never fires again; do not wait forever.
+  function withTimeout(promise, ms, message) {
+    return Promise.race([promise, new Promise(function (_, reject) {
+      setTimeout(function () { reject(new Error(message)); }, ms);
+    })]);
+  }
+
+  // Monaco has ONE theme for all editors on the page: every create({theme})
+  // switches every editor, including those of pyodide-interaktiv. So the theme
+  // must follow Quarto's dark mode (body.quarto-dark/-light), not be fixed.
+  function monacoTheme() {
+    var cls = document.body.classList;
+    if (cls.contains('quarto-dark')) return 'vs-dark';
+    if (cls.contains('quarto-light')) return 'vs';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'vs-dark' : 'vs';
+  }
+
+  // Follow theme toggles live (also needed standalone, without pyodide-interaktiv)
+  var themeObserverStarted = false;
+  function watchMonacoTheme() {
+    if (themeObserverStarted) return;
+    themeObserverStarted = true;
+    new MutationObserver(function () {
+      if (window.monaco) monaco.editor.setTheme(monacoTheme());
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Submission state + locale
+  // ---------------------------------------------------------------------------
+
+  var submissionConfig = window.__pyExerciseConfig || { submission: false, submissionKey: 'py-exercise', lang: 'en' };
+  // Interface texts: ctm-libs' message catalogue (locales/py-exercise.js),
+  // compiled for the page's language (an unknown language gives English).
+  var L = CTMLocales.table('py-exercise', submissionConfig.lang);
+  var StoreText = CTMLocales.table('ui', submissionConfig.lang);
+
+  function assetMessage(name) {
+    return L[name + (globalThis.CTM_ASSETS && globalThis.CTM_ASSETS.mode === 'local' ? 'Local' : '')];
+  }
+
+  // Map of exercise label → { label, passed, total, tests: [bool, ...] }
+  var exerciseResults = {};
+
+  // Map of exercise label → Monaco editor instance
+  var exerciseEditors = {};
+
+  // ---------------------------------------------------------------------------
+  // Python: the checker, runner and encoder live in a private module.
+  // A check runs once in a fresh interpreter and a fresh names dictionary;
+  // the student program and its tests use that dictionary together. Its
+  // worker is discarded after the check, even on error or Stop. The guard
+  // still restores the local runner's state during cleanup, but independence
+  // of checks does not rely on a list of library settings to restore.
+  // A browser-side self-check is for practice, not evidence of achievement.
+  // ---------------------------------------------------------------------------
+  var PY_MODULE = '_ctm_py_exercise';
+  var MODULE_PY = [
+    "import ast as _ast, io as _io, json as _json, base64 as _b64, sys as _sys, traceback as _traceback",
+    "try:",
+    "    import _ctm_guard",
+    "except ImportError:  # native test runners",
+    "    _ctm_guard = None",
+    "",
+    "_KW_NODES = {",
+    "    \"for\": _ast.For, \"while\": _ast.While, \"with\": _ast.With, \"lambda\": _ast.Lambda,",
+    "    \"class\": _ast.ClassDef, \"global\": _ast.Global, \"nonlocal\": _ast.Nonlocal, \"try\": _ast.Try,",
+    "    \"raise\": _ast.Raise, \"del\": _ast.Delete, \"assert\": _ast.Assert, \"yield\": _ast.Yield,",
+    "}",
+    "",
+    "def violations(code, forbidden_imports, forbidden_keywords, messages):",
+    "    found = []",
+    "    def add(message):",
+    "        if message not in found:",
+    "            found.append(message)",
+    "    try:",
+    "        tree = _ast.parse(code)",
+    "    except SyntaxError:",
+    "        return found",
+    "    for node in _ast.walk(tree):",
+    "        if isinstance(node, _ast.Import):",
+    "            for alias in node.names:",
+    "                top = alias.name.split(\".\")[0]",
+    "                if top in forbidden_imports:",
+    "                    add(messages[\"forbidden_import\"].format(top))",
+    "        elif isinstance(node, _ast.ImportFrom):",
+    "            if node.module:",
+    "                top = node.module.split(\".\")[0]",
+    "                if top in forbidden_imports:",
+    "                    add(messages[\"forbidden_import\"].format(top))",
+    "        elif isinstance(node, _ast.Call):",
+    "            if isinstance(node.func, _ast.Name) and node.func.id in forbidden_keywords:",
+    "                add(messages[\"forbidden_function\"].format(node.func.id))",
+    "            elif isinstance(node.func, _ast.Attribute) and node.func.attr in forbidden_keywords:",
+    "                add(messages[\"forbidden_method\"].format(node.func.attr))",
+    "        else:",
+    "            for keyword, node_type in _KW_NODES.items():",
+    "                if keyword in forbidden_keywords and isinstance(node, node_type):",
+    "                    add(messages[\"forbidden_keyword\"].format(keyword))",
+    "    return found",
+    "",
+    "try:",
+    "    import js as _worker_js",
+    "except ImportError:",
+    "    _worker_js = None",
+    "_phase_callback = getattr(_worker_js, \"_ctm_set_execution_phase\", None)",
+    "_stream_callback = getattr(_worker_js, \"_ctm_emit_learner\", None)",
+    "",
+    "def _worker_phase(phase):",
+    "    if _phase_callback is not None:",
+    "        _phase_callback(phase)",
+    "",
+    "def _learner_stream(text):",
+    "    if _stream_callback is not None:",
+    "        _stream_callback(text)",
+    "",
+    "class _CTMOutputLimit(BaseException):",
+    "    pass",
+    "",
+    "class _BoundedOutput(_io.StringIO):",
+    "    def __init__(self):",
+    "        super().__init__()",
+    "        self._size = 0",
+    "        self.streaming = True",
+    "    def write(self, text, _len=len):",
+    "        size = _len(text.encode(\"utf-8\"))",
+    "        if self._size + size > 262144:",
+    "            raise _CTMOutputLimit(\"Python output exceeded its capture budget; no result was graded.\")",
+    "        self._size += size",
+    "        if self.streaming:",
+    "            _learner_stream(text)",
+    "        return super().write(text)",
+    "",
+    "class _BoundedPNG(_io.BytesIO):",
+    "    def write(self, data):",
+    "        if self.tell() + len(data) > 8388608:",
+    "            raise _CTMOutputLimit(\"Plot exceeds its encoding budget; no result was graded.\")",
+    "        return super().write(data)",
+    "",
+    "def _plots_begin(images, code):",
+    "    plt = _sys.modules.get(\"matplotlib.pyplot\")",
+    "    if plt is None:",
+    "        try:",
+    "            imports = [node for node in _ast.walk(_ast.parse(code)) if isinstance(node, (_ast.Import, _ast.ImportFrom))]",
+    "        except SyntaxError:",
+    "            return lambda: None",
+    "        uses_plots = any((isinstance(node, _ast.ImportFrom) and (node.module or \"\").startswith(\"matplotlib\")) or",
+    "                         (isinstance(node, _ast.Import) and any(alias.name.startswith(\"matplotlib\") for alias in node.names)) for node in imports)",
+    "        if not uses_plots:",
+    "            return lambda: None",
+    "        from matplotlib import pyplot as plt",
+    "    plt.switch_backend(\"agg\")",
+    "    from matplotlib.figure import Figure",
+    "    old_show, old_figure_show = plt.show, Figure.show",
+    "    def show_figure(fig):",
+    "        if not capture.streaming:",
+    "            return  # private test plots must not change the verdict",
+    "        if len(images) >= 16:",
+    "            raise _CTMOutputLimit(\"Too many plots; no result was graded.\")",
+    "        sink = _BoundedPNG()",
+    "        fig.savefig(sink, format=\"png\", bbox_inches=\"tight\")",
+    "        encoded = _b64.b64encode(sink.getvalue()).decode(\"ascii\")",
+    "        if sum(map(len, images)) + len(encoded) > 16777216:",
+    "            raise _CTMOutputLimit(\"Plot output exceeds its budget; no result was graded.\")",
+    "        images.append(encoded)",
+    "        plt.close(fig)",
+    "    capture = None",
+    "    def begin(buffer):",
+    "        nonlocal capture",
+    "        capture = buffer",
+    "    def show(*args, **kwargs):",
+    "        for num in list(plt.get_fignums()):",
+    "            show_figure(plt.figure(num))",
+    "    plt.show = show",
+    "    Figure.show = lambda fig, *args, **kwargs: show_figure(fig)",
+    "    def restore():",
+    "        plt.close(\"all\")",
+    "        plt.show, Figure.show = old_show, old_figure_show",
+    "    restore.begin = begin",
+    "    return restore",
+    "",
+    "def run(code, tests, messages):",
+    "    namespace = {}  # as before 0.3: __name__ is not \"__main__\", so main() blocks do not run",
+    "    results = {\"student_error\": None, \"stdout\": \"\", \"tests\": []}",
+    "    state = None",
+    "    if _ctm_guard:",
+    "        # A run of learner code: the guard restores more (a ctm-libs without that form has no flag)",
+    "        state = _ctm_guard.snapshot(True) if getattr(_ctm_guard, \"LEARNER_SNAPSHOT\", False) else _ctm_guard.snapshot()",
+    "    buffer = _BoundedOutput()",
+    "    stdout = _sys.stdout",
+    "    images = []",
+    "    restore_plots = lambda: None",
+    "    try:",
+    "        restore_plots = _plots_begin(images, code)",
+    "        if hasattr(restore_plots, \"begin\"):",
+    "            restore_plots.begin(buffer)",
+    "        _worker_phase(\"learner\")",
+    "        _sys.stdout = buffer",
+    "        try:",
+    "            exec(compile(code, \"<student>\", \"exec\"), namespace)",
+    "        except (Exception, SystemExit):",
+    "            results[\"student_error\"] = _traceback.format_exc()",
+    "        results[\"stdout\"] = buffer.getvalue()",
+    "        buffer.streaming = False",
+    "        _worker_phase(\"private\")",
+    "        if results[\"student_error\"] is None:",
+    "            try:",
+    "                tree = _ast.parse(tests)",
+    "            except SyntaxError as error:",
+    "                results[\"student_error\"] = messages[\"syntax_error\"].format(error)",
+    "                tree = None",
+    "            for statement in (tree.body if tree else []):",
+    "                single = compile(_ast.Module(body=[statement], type_ignores=[]), \"<test>\", \"exec\")",
+    "                try:",
+    "                    exec(single, namespace)",
+    "                    results[\"tests\"].append({\"passed\": True})",
+    "                except AssertionError as error:",
+    "                    results[\"tests\"].append({\"passed\": False, \"message\": str(error) if str(error) else messages[\"assertion_failed\"]})",
+    "                except (Exception, SystemExit) as error:",
+    "                    results[\"tests\"].append({\"passed\": False, \"message\": messages[\"test_error\"].format(error)})",
+    "    finally:",
+    "        _worker_phase(\"private\")",
+    "        try:",
+    "            restore_plots()",
+    "        finally:",
+    "            _sys.stdout = stdout",
+    "            if state is not None:",
+    "                _ctm_guard.restore(state)",
+    "    if images:",
+    "        results[\"images\"] = images",
+    "    return results",
+    "",
+    "def encode(payload, key):",
+    "    key = key.encode(\"utf-8\")",
+    "    raw = _json.dumps(payload, ensure_ascii=False).encode(\"utf-8\")",
+    "    return _b64.b64encode(bytes(b ^ key[i % len(key)] for i, b in enumerate(raw))).decode(\"ascii\")",
+    "",
+    "def call(caller):",
+    "    # The request arrives as one JSON string in the shared namespace; take it out.",
+    "    request = _json.loads(caller.pop(\"_ctm_py_request\"))",
+    "    function = {\"violations\": violations, \"run\": run, \"encode\": encode}[request[\"function\"]]",
+    "    return _json.dumps(function(*request[\"args\"]))",
+  ].join('\n');
+  var CALL_PY = '__import__("' + PY_MODULE + '").call(globals())';
+
+  // Calls a function of the exercise worker's private module, installing it first.
+  async function pythonCall(py, name, args) {
+    var runtime = globalThis.MathExerciseRuntime;
+    await runtime.ensureGuard(py);
+    await runtime.installModule(py, PY_MODULE, MODULE_PY);
+    await py.globals.set('_ctm_py_request', JSON.stringify({ function: name, args: args }));
+    return JSON.parse(await py.runPythonAsync(CALL_PY));
+  }
+  function messages() {
+    return {
+      forbidden_import: L.msgForbiddenImport, forbidden_function: L.msgForbiddenFunction,
+      forbidden_method: L.msgForbiddenMethod, forbidden_keyword: L.msgForbiddenKeyword,
+      assertion_failed: L.msgAssertionFailed, test_error: L.msgTestError, syntax_error: L.msgSyntaxError,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Result rendering
+  // ---------------------------------------------------------------------------
+
+  function renderViolations(area, violations) {
+    var items = violations.map(function (v) {
+      return '<li>' + escapeHtml(v) + '</li>';
+    }).join('');
+    area.innerHTML =
+      '<div class="py-exercise-violations">' +
+      '<strong>' + L.violationsHeader + '</strong>' +
+      '<ul class="py-exercise-violation-list">' + items + '</ul>' +
+      '</div>';
+  }
+
+  // What a screen reader says: the text without its leading symbol (a check
+  // mark or a cross), tags and entities, on one line, and without a colon at the end.
+  function spokenText(text) {
+    var holder = document.createElement('div');
+    holder.innerHTML = String(text || '');
+    return holder.textContent.replace(/\s+/g, ' ').replace(/^[^\p{L}\p{N}]+/u, '').replace(/\s*[:：]\s*$/, '').trim();
+  }
+  // The short result of a check: "All 3 tests passed", "1 of 3 tests passed",
+  // or the error header when the learner's code raised an error.
+  function resultSummary(data) {
+    if (data.student_error) return L.errorHeader;
+    var tests = data.tests || [];
+    var passed = tests.filter(function (t) { return t.passed; }).length;
+    // No tests: the same line as on the screen (renderResult shows "0 of 0 tests passed").
+    return tests.length && passed === tests.length ? L.allPassed(tests.length) : L.someFailed(passed, tests.length);
+  }
+
+  function renderResult(area, data, label, showHints) {
+    var html = '';
+
+    if (data.student_error) {
+      area.innerHTML =
+        '<div class="py-exercise-error">' +
+        '<strong>' + L.errorHeader + '</strong>' +
+        '<pre>' + escapeHtml(data.student_error) + '</pre>' +
+        '</div>';
+      return;
+    }
+
+    if (data.stdout && data.stdout.trim()) {
+      html +=
+        '<div class="py-exercise-stdout">' +
+        '<span class="py-exercise-stdout-label">' + L.stdoutLabel + '</span>' +
+        '<pre>' + escapeHtml(data.stdout) + '</pre>' +
+        '</div>';
+    }
+
+    var tests   = data.tests || [];
+    var passed  = tests.filter(function (t) { return t.passed; }).length;
+    var total   = tests.length;
+    var allPass = total > 0 && passed === total;
+
+    // Store result for submission export
+    if (label && total > 0) {
+      exerciseResults[label] = {
+        label:  label,
+        passed: passed,
+        total:  total,
+        tests:  tests.map(function (t) { return t.passed; }),
+      };
+    }
+
+    html += '<div class="py-exercise-summary">';
+    if (allPass) {
+      html += '<div class="py-exercise-all-passed">' + L.allPassed(total) + '</div>';
+    } else {
+      html += '<div class="py-exercise-some-failed">' + L.someFailed(passed, total) + '</div>';
+    }
+
+    if (total > 1) {
+      html += '<ul class="py-exercise-test-list">';
+      tests.forEach(function (t, i) {
+        if (t.passed) {
+          html += '<li class="py-test-pass">✓ Test ' + (i + 1) + '</li>';
+        } else {
+          html +=
+            '<li class="py-test-fail">✗ Test ' + (i + 1) +
+            (showHints !== false && t.message ? ': ' + escapeHtml(t.message) : '') +
+            '</li>';
+        }
+      });
+      html += '</ul>';
+    } else if (!allPass && showHints !== false && tests[0] && tests[0].message) {
+      html += '<div class="py-exercise-hint">' + escapeHtml(tests[0].message) + '</div>';
+    }
+
+    html += '</div>';
+    area.innerHTML = html;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Exercise cell setup
+  // ---------------------------------------------------------------------------
+
+  // The per-test results saved with a check are used only when they are a list of true/false values
+  // that agree with the saved score (a record from an older page has none). A record that someone edits by hand
+  // can still pass this: the page cannot know the number of tests without running Python, and the submission
+  // key is in the page anyway, so an export is a self-check, not evidence (see "What learner code can change").
+  function validSavedChecks(saved, last) {
+    if (!Array.isArray(saved) || saved.length === 0 || !saved.every(function (t) { return typeof t === 'boolean'; })) return false;
+    var passed = saved.filter(Boolean).length;
+    return typeof last.score === 'number' && Math.abs(passed / saved.length - last.score) < 1e-9 &&
+      last.status === (passed === saved.length ? 'correct' : passed ? 'partial' : 'wrong');
+  }
+
+  // py-exercise alone knows its old key format. The shared store decides
+  // whether migration is enabled and commits the new record before removal.
+  function legacyCode(label, starterCode) {
+    function paths() {
+      var current = window.location.pathname, alternatives = [current];
+      function add(value) { if (alternatives.indexOf(value) < 0) alternatives.push(value); }
+      var base = current.replace(/\.html$/, '');
+      if (/\/$/.test(base)) base += 'index';
+      if (/\/index$/.test(base)) {
+        add(base + '.html'); add(base); add(base.slice(0, -5));
+      } else {
+        add(base + '.html'); add(base);
+      }
+      return alternatives;
+    }
+    return {
+      read: function () {
+        var candidates = paths().map(function (page) { return 'pyex|' + page + '|' + label; });
+        var code = null, found = [];
+        candidates.forEach(function (key) {
+          var value = window.localStorage.getItem(key);
+          if (value !== null) { found.push(key); if (code === null) code = value; }
+        });
+        return code === null ? null : {inputs: code === starterCode ? null : {code: code}, keys: found};
+      },
+      remove: function (candidate) {
+        candidate.keys.forEach(function (key) { window.localStorage.removeItem(key); });
+      }
+    };
+  }
+
+  function setupExercise(exerciseData) {
+    var container = document.getElementById('py-exercise-' + exerciseData.id);
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    var starterCode       = exerciseData.starter           || '';
+    var testsCode         = exerciseData.tests             || '';
+    var forbiddenImports  = exerciseData.forbiddenImports  || [];
+    var forbiddenKeywords = exerciseData.forbiddenKeywords || [];
+    var label             = exerciseData.label;
+    var showHints         = exerciseData.showTestHints !== false;
+    // caption is metadata only (used in downloadAll JSON), not rendered visually
+
+
+    // Monaco editor container
+    var editorContainer = document.createElement('div');
+    editorContainer.className = 'py-exercise-editor';
+    container.appendChild(editorContainer);
+
+    // Button bar
+    var buttonBar = document.createElement('div');
+    buttonBar.className = 'py-exercise-buttons';
+
+    var checkBtn = document.createElement('button');
+    checkBtn.className = 'btn btn-primary py-exercise-check';
+    checkBtn.innerHTML = L.btnCheck;
+    checkBtn.type = 'button';
+    checkBtn.title = L.btnCheckTitle;
+
+    var resetBtn = document.createElement('button');
+    resetBtn.className = 'btn btn-light py-exercise-reset';
+    resetBtn.innerHTML = L.btnReset;
+    resetBtn.type = 'button';
+    resetBtn.title = L.btnResetTitle;
+
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'btn btn-light py-exercise-copy';
+    copyBtn.type = 'button';
+    copyBtn.textContent = StoreText.copyAnswer;
+    copyBtn.setAttribute('aria-label', StoreText.copyAnswerLabel(label));
+    copyBtn.disabled = true;
+    copyBtn.onclick = async function () {
+      if (!editor) return;
+      await CTMCopy.text(editor.getValue(), {label: StoreText.copyAnswerLabel(label)});
+    };
+
+    buttonBar.appendChild(checkBtn);
+    buttonBar.appendChild(resetBtn);
+    buttonBar.appendChild(copyBtn);
+    container.appendChild(buttonBar);
+
+    // The short result of a check ("All 3 tests passed") goes to a polite live
+    // region, once per check. The detailed result below is not a live region:
+    // it is rewritten while the check runs (and streams the program's output).
+    var statusArea = document.createElement('div');
+    statusArea.className = 'py-exercise-status';
+    statusArea.setAttribute('role', 'status');
+    statusArea.setAttribute('aria-live', 'polite');
+    statusArea.setAttribute('aria-atomic', 'true');
+    container.appendChild(statusArea);
+    function announce(text) { statusArea.textContent = spokenText(text); }
+
+    var resultArea = document.createElement('div');
+    resultArea.className = 'py-exercise-result';
+    container.appendChild(resultArea);
+
+    var editor;
+    var storeHandle = null;
+    var savedOffer = null;
+    var writingEditor = false;
+    var editRevision = 0;
+    var activeAttempt = null;
+    var assessment = null;
+    var feedbackAdapter = null;
+    function clearFeedback() {
+      assessment = null;
+      if (feedbackAdapter) feedbackAdapter.invalidate();
+    }
+    var editorReadyResolve, editorReadyReject;
+    var editorReady = new Promise(function (resolve, reject) { editorReadyResolve = resolve; editorReadyReject = reject; });
+    function editorFailed(error) {
+      var message = document.createElement('div');
+      message.className = 'py-exercise-error';
+      message.textContent = assetMessage('editorUnavailable');
+      editorContainer.replaceChildren(message);
+      checkBtn.disabled = true;
+      resetBtn.disabled = true;
+      copyBtn.disabled = true;
+      editorReadyReject(error);
+    }
+    require(['vs/editor/editor.main'], function () {
+      try {
+      globalThis.MathExerciseRuntime.prepareMonacoClipboard();
+      editor = monaco.editor.create(editorContainer, {
+        value: starterCode,
+        ariaLabel: L.inputLabel + ' (' + label + ')',
+        language: 'python',
+        theme: monacoTheme(),
+        automaticLayout: false,
+        scrollBeyondLastLine: false,
+        minimap: { enabled: false },
+        fontSize: 14,
+        renderLineHighlight: 'none',
+        hideCursorInOverviewRuler: true,
+      });
+
+      watchMonacoTheme();
+
+      // Store reference so downloadAll() can read the current code later
+      exerciseEditors[label] = editor;
+      copyBtn.disabled = false;
+
+      if (submissionConfig.feedback) {
+        feedbackAdapter = window.PyExerciseFeedback.attach({
+          container: container, buttonBar: buttonBar, label: label,
+          uiLanguage: submissionConfig.lang || 'en',
+          feedbackLanguage: exerciseData.feedbackLanguage || submissionConfig.lang || 'en',
+          learnerLevel: exerciseData.learnerLevel || '', task: exerciseData.task, feedbackContext: exerciseData.feedbackContext, policySelection: exerciseData.policySelection,
+          forbiddenImports: forbiddenImports, forbiddenKeywords: forbiddenKeywords,
+          getCode: function () { return editor.getValue(); },
+          getAssessment: function () { return assessment; }
+        });
+      }
+
+      window.CTMLayout.fitEditor(editor, editorContainer, {minHeight: 80});
+
+      // Monaco fires a change for setValue too. Restore and reset must not
+      // create a fresh save or make an in-flight check current again.
+      function setCode(code) {
+        // A page or course reset can replace the editor while its check
+        // owns the Python queue, even when this cell's Reset is disabled.
+        if (activeAttempt) stopAttempt(activeAttempt);
+        writingEditor = true;
+        try { editor.setValue(code); } finally { writingEditor = false; }
+        editRevision++;
+      }
+      function forgetSaved() {
+        if (savedOffer) { savedOffer.remove(); savedOffer = null; }
+        container.querySelectorAll('.py-exercise-saved-result').forEach(function (node) { node.remove(); });
+      }
+      function clearCode() {
+        forgetSaved();
+        clearFeedback();
+        feedbackAdapter?.reset();
+        setCode(starterCode);
+        delete exerciseResults[label];
+        resultArea.innerHTML = ''; announce('');
+      }
+      if (globalThis.CTMStore) {
+        storeHandle = CTMStore.register({
+          component: 'py-exercise', id: exerciseData.storeId || label,
+          element: container, source: exerciseData.source || '', save: exerciseData.save !== false,
+          // The per-test result of the last check is saved with the code it was made for; an edit drops
+          // it from exerciseResults (and from the next save), so a saved result always matches its code.
+          read: function () {
+            var code = editor.getValue();
+            var checked = exerciseResults[label];
+            // A learner can check the starter as written. The source revision
+            // identifies that code, so only its test results need saving.
+            if (code === starterCode) return checked ? {starter: true, checked: checked.tests.slice()} : null;
+            return checked ? {code: code, checked: checked.tests.slice()} : {code: code};
+          },
+          write: function (inputs, meta) {
+            if (inputs && typeof inputs.code === 'string') setCode(inputs.code);
+            clearFeedback();
+            delete exerciseResults[label];
+            resultArea.innerHTML = ''; announce('');
+          },
+          forget: forgetSaved,
+          clear: clearCode,
+          legacy: [legacyCode(exerciseData.storeId || label, starterCode)],
+          exportItem: function () {
+            var code = editor.getValue();
+            var parts = [{kind: 'code', label: label, text: code}];
+            if (assessment && assessment.code === code && assessment.result.stdout) {
+              parts.push({kind: 'output', label: label, text: assessment.result.stdout});
+            }
+            return {title: exerciseData.caption || label, parts: parts};
+          }
+        });
+        var restored = storeHandle.restore();
+        if (restored && restored.record) {
+          if ((restored.state === 'changed' || restored.state === 'withdrawn') && typeof restored.record.inputs.code === 'string') {
+            savedOffer = document.createElement('details');
+            savedOffer.className = 'py-exercise-saved-outdated';
+            var summary = document.createElement('summary');
+            summary.textContent = StoreText.sourceChanged + ' ' + StoreText.showSaved;
+            var oldCode = document.createElement('pre');
+            oldCode.textContent = restored.record.inputs && restored.record.inputs.code || '';
+            savedOffer.appendChild(summary); savedOffer.appendChild(oldCode);
+            container.appendChild(savedOffer);
+          }
+          var last = restored.record.result;
+          // Export and download count the saved check while the saved code is the code that was checked
+          // (state 'restored': the exercise and its rules are unchanged; the editor was just filled with that code).
+          var saved = restored.record.inputs && restored.record.inputs.checked;
+          if (last && !restored.outdated && restored.state === 'restored' && validSavedChecks(saved, last)) {
+            exerciseResults[label] = {
+              label:  label,
+              passed: saved.filter(Boolean).length,
+              total:  saved.length,
+              tests:  saved.slice(),
+            };
+          }
+          if (last) {
+            var previousResult = document.createElement('div');
+            previousResult.className = 'py-exercise-saved-result';
+            previousResult.style.opacity = '0.65';
+            var statusText = {correct: StoreText.statusCorrect, partial: StoreText.statusPartial,
+              wrong: StoreText.statusWrong, invalid: StoreText.statusInvalid}[last.status] || last.status;
+            var date = last.at ? new Date(last.at).toLocaleDateString(submissionConfig.lang || 'en') : '';
+            previousResult.textContent = StoreText.lastChecked(date, statusText,
+              typeof last.score === 'number' ? Math.round(last.score * 100) : 0) +
+              (restored.outdated ? ' — ' + StoreText.outdated : '');
+            resultArea.appendChild(previousResult);
+          }
+        }
+      }
+      editor.onDidChangeModelContent(function () {
+        if (writingEditor) return;
+        editRevision++;
+        // An edited submission is no longer current. End its worker rather
+        // than leaving it running without its Stop control.
+        if (activeAttempt) stopAttempt(activeAttempt);
+        // While the learner edits, prepare an unused worker for this exercise.
+        preloadPython(exerciseData.id);
+        clearFeedback();
+        delete exerciseResults[label];
+        resultArea.innerHTML = ''; announce('');
+        if (storeHandle) storeHandle.changed();
+      });
+
+      // addCommand registers a global keybinding (the last registration wins),
+      // so bind Shift+Enter to this exercise whenever its editor gains focus.
+      // The context key keeps it out of other Monaco editors on the page.
+      var keyContext = typeof editor.createContextKey === 'function'
+        ? (editor.createContextKey('pyExerciseEditor', true), 'pyExerciseEditor') : undefined;
+      var bindCheckKey = function () {
+        // Shift+Enter, and Ctrl+Enter or Cmd+Enter as in the other components:
+        // bindings of the same function, one press runs one check.
+        editor.addCommand(monaco.KeyMod.Shift | monaco.KeyCode.Enter, runCheck, keyContext);
+        // CtrlCmd is Ctrl on Windows and Linux and Cmd on a Mac; WinCtrl is the
+        // other one (Meta on Windows and Linux, Ctrl on a Mac). Both, so Ctrl and
+        // Cmd work on every platform, as aria-keyshortcuts says.
+        editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, runCheck, keyContext);
+        if (monaco.KeyMod.WinCtrl) editor.addCommand(monaco.KeyMod.WinCtrl | monaco.KeyCode.Enter, runCheck, keyContext);
+      };
+      try {
+        var typing = editor.getDomNode && editor.getDomNode() && editor.getDomNode().querySelector('textarea');
+        if (typing) typing.setAttribute('aria-keyshortcuts', 'Shift+Enter Control+Enter Meta+Enter');
+      } catch (e) { /* the label is a help only */ }
+      editor.onDidFocusEditorText(bindCheckKey);
+      bindCheckKey();
+      editorReadyResolve();
+      } catch (error) { editorFailed(error); }
+    }, editorFailed);
+
+    var running = false;
+    async function runCheck() {
+      // Shift+Enter bypasses the disabled button; never queue duplicates.
+      if (!editor || running) return;
+      running = true;
+      feedbackAdapter?.reset('run');
+      clearFeedback();
+
+      announce('');
+      resultArea.innerHTML = '<div class="py-exercise-running">' + L.running + '</div>';
+      // Stop belongs to this check only; it never restarts a notebook.
+      // `py-exercise: stop-after:` / `ctm-assessment: stop-after:` (default 20 s).
+      var runtime = globalThis.MathExerciseRuntime;
+      var attempt = activeAttempt = {stopped: false, py: null, packages: exercisePackages(exerciseData.id)}, cancelSlow = function () {};
+      checkBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      var studentCode = editor.getValue();
+      var checkedRevision = editRevision;
+      var restoreFocus = false;
+
+      try {
+        // The clock starts once Python and the packages are loaded: on a slow
+        // network the first load alone can take longer than stop-after.
+        var startSlow = function (ms, waiting) {
+          cancelSlow();
+          var timer = setTimeout(function () {
+            var note = resultArea.querySelector('.py-exercise-running');
+            if (!note) return;
+            if (!waiting) note.textContent = (ms ? L.slowLoad || L.slowCheck : L.slowCheck) + ' ';   // ms: the load limit
+            var stopBtn = document.createElement('button');
+            stopBtn.type = 'button';
+            stopBtn.className = 'btn btn-sm btn-outline-danger py-exercise-stop';
+            stopBtn.textContent = L.stop;
+            stopBtn.addEventListener('click', function () {
+              restoreFocus = document.activeElement === stopBtn;
+              stopBtn.disabled = true;
+              stopAttempt(attempt);
+            });
+            note.appendChild(stopBtn);
+          }, waiting ? 0 : Math.min(ms || window.__pyExerciseSlowCheckMs ||
+            (Number(submissionConfig.stopAfter) > 0 ? Number(submissionConfig.stopAfter) * 1000 : 20000), 2147483647));
+          cancelSlow = function () { clearTimeout(timer); };
+        };
+        var used = null;
+        var stream = null;
+        var handlers = {
+          onStream: function (text) {
+            if (checkedRevision !== editRevision) return;
+            if (!stream) { stream = document.createElement('pre'); stream.className = 'py-exercise-stream'; resultArea.appendChild(stream); }
+            stream.appendChild(document.createTextNode(text));
+          },
+          onInputRequired: function (prompt) {
+            var form = document.createElement('form'), input = document.createElement('input');
+            var label = document.createElement('label'), submit = document.createElement('button');
+            label.textContent = prompt; label.appendChild(input);
+            input.setAttribute('aria-label', prompt || L.inputLabel);
+            submit.type = 'submit'; submit.textContent = L.submitInput;
+            form.append(label, submit); resultArea.appendChild(form); input.focus();
+            form.onsubmit = function (event) {
+              event.preventDefault();
+              try { used.provideInput(input.value); form.remove(); }
+              catch (error) { input.setCustomValidity(L.inputTooLong); input.reportValidity(); }
+            };
+            input.oninput = function () { input.setCustomValidity(''); };
+          }
+        };
+        // A queued attempt owns no worker. Let the learner withdraw it
+        // without waiting for the preceding exercise or the load timeout.
+        if (queued) {
+          startSlow(null, true);
+          attempt.onDequeue = function () {
+            resultArea.querySelector('.py-exercise-stop')?.remove();
+            startSlow(runtime.loadTimeout);
+          };
+        } else startSlow(runtime.loadTimeout);
+        var outcome = await pythonTransaction(async function (py) {
+          used = py;
+          if (forbiddenImports.length > 0 || forbiddenKeywords.length > 0) {
+            var violations = await pythonCall(py, 'violations', [studentCode, forbiddenImports, forbiddenKeywords, messages()]);
+            if (violations.length > 0) return { violations: violations };
+          }
+          // The build scans quoted dynamic imports too, while Pyodide's
+          // import scan only sees import statements. Force this exercise's
+          // declared imports before code runs, even on a cold worker.
+          if (attempt.packages.length) await py.loadPackage(attempt.packages);
+          await py.loadPackagesFromImports(studentCode);
+          await py.loadPackagesFromImports(testsCode);
+          startSlow();
+          return { data: await pythonCall(py, 'run', [studentCode, testsCode, messages()]) };
+        }, handlers, attempt);
+        if (attempt.stopped) throw new Error('Python operation was cancelled.');
+        if (outcome.violations) {
+          if (checkedRevision !== editRevision) return;
+          renderViolations(resultArea, outcome.violations);
+          announce(L.violationsHeader);
+          if (storeHandle) storeHandle.result({status: 'invalid', score: 0});
+          if (editor.getValue() === studentCode) assessment = {code: studentCode, result: {status: 'blocked by assignment restrictions'}};
+          return;
+        }
+        var data = outcome.data;
+        if (checkedRevision !== editRevision) return;
+        renderResult(resultArea, data, label, showHints);
+        announce(resultSummary(data));
+        (data.images || []).forEach(function (image) {
+          var img = document.createElement('img'); img.src = 'data:image/png;base64,' + image;
+          img.alt = L.plotLabel; img.style.maxWidth = '100%'; resultArea.appendChild(img);
+        });
+        if (storeHandle) {
+          var total = (data.tests || []).length;
+          var passed = (data.tests || []).filter(function (test) { return test.passed; }).length;
+          storeHandle.result({status: data.student_error || !total ? 'invalid' :
+            passed === total ? 'correct' : passed ? 'partial' : 'wrong',
+            score: total ? passed / total : 0});
+        }
+        if (editor.getValue() === studentCode) assessment = {code: studentCode, result: {
+          status: data.student_error ? 'learner code raised an error' : 'checked',
+          passed: (data.tests || []).filter(function (t) { return t.passed; }).length,
+          total: (data.tests || []).length,
+          stdout: data.stdout || ''
+        }};
+
+      } catch (err) {
+        if (checkedRevision !== editRevision) return;
+        resultArea.innerHTML = attempt.stopped
+          ? '<div class="py-exercise-error">' + escapeHtml(L.stopped) + '</div>'
+          : err && err.code === 'input-unavailable'
+          ? '<div class="py-exercise-error">' + escapeHtml(L.inputUnavailable) + '</div>'
+          : runtimeUnavailable(err)
+          ? '<div class="py-exercise-error">' + escapeHtml(assetMessage('pythonUnavailable')) + '</div>'
+          : '<div class="py-exercise-error">' +
+            '<strong>' + L.unexpectedError + '</strong>' +
+            '<pre>' + escapeHtml(String(err)) + '</pre>' +
+            '</div>';
+        var failure = resultArea.querySelector('.py-exercise-error');
+        announce(failure && failure.firstElementChild && failure.firstElementChild.tagName === 'STRONG'
+          ? failure.firstElementChild.textContent : failure ? failure.textContent : '');
+      } finally {
+        cancelSlow();
+        activeAttempt = null;
+        running = false;
+        checkBtn.disabled = false;
+        if (restoreFocus && document.activeElement === document.body) checkBtn.focus();
+        resetBtn.disabled = false;
+      }
+    }
+
+    checkBtn.onclick = runCheck;
+    resetBtn.onclick = function () {
+      if (storeHandle) storeHandle.clear();
+      else {
+        clearFeedback();
+        feedbackAdapter?.reset();
+        if (editor) {
+          writingEditor = true;
+          try { editor.setValue(starterCode); } finally { writingEditor = false; }
+          editRevision++;
+        }
+        delete exerciseResults[label];
+        resultArea.innerHTML = ''; announce('');
+      }
+    };
+    return editorReady;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Submission UI
+  // ---------------------------------------------------------------------------
+
+  function buildSubmissionHeader() {
+    var wrap = document.createElement('div');
+    wrap.className = 'py-submission-header';
+    wrap.innerHTML =
+      '<div class="py-submission-header-inner">' +
+        '<h5 class="py-submission-title">' + L.submissionTitle + '</h5>' +
+        '<div class="py-submission-fields">' +
+          '<div class="py-submission-field">' +
+            '<label for="py-submission-student-id">' + L.studentIdLabel + '</label>' +
+            '<input type="text" id="py-submission-student-id" ' +
+                   'placeholder="' + escapeHtml(L.studentIdPlaceholder) + '" autocomplete="off">' +
+          '</div>' +
+          '<div class="py-submission-field">' +
+            '<label for="py-submission-quiz-id">' + L.quizIdLabel + '</label>' +
+            '<input type="text" id="py-submission-quiz-id" ' +
+                   'placeholder="' + escapeHtml(L.quizIdPlaceholder) + '" autocomplete="off">' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    return wrap;
+  }
+
+  function buildSubmissionFooter() {
+    var wrap = document.createElement('div');
+    wrap.className = 'py-submission-footer';
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-success py-submission-export-btn';
+    btn.innerHTML = L.exportBtn;
+    btn.type = 'button';
+    btn.onclick = exportResults;
+
+    var msg = document.createElement('div');
+    msg.className = 'py-submission-msg';
+    msg.id = 'py-submission-msg';
+
+    var outWrap = document.createElement('div');
+    outWrap.className = 'py-submission-output-wrap';
+    outWrap.id = 'py-submission-output-wrap';
+    outWrap.style.display = 'none';
+
+    var outLabelRow = document.createElement('div');
+    outLabelRow.className = 'py-submission-output-labelrow';
+
+    var outLabel = document.createElement('span');
+    outLabel.className = 'py-submission-output-label';
+    outLabel.textContent = L.outputLabel;
+
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'btn btn-light btn-sm py-submission-copy-btn';
+    copyBtn.id = 'py-submission-copy-btn';
+    copyBtn.type = 'button';
+    copyBtn.innerHTML = L.copyBtn;
+    copyBtn.onclick = function () {
+      var text = (document.getElementById('py-submission-output') || {}).value || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(function () {
+        copyBtn.innerHTML = L.copyOk;
+        copyBtn.classList.add('py-submission-copy-ok');
+        setTimeout(function () {
+          copyBtn.innerHTML = L.copyBtn;
+          copyBtn.classList.remove('py-submission-copy-ok');
+        }, 2000);
+      });
+    };
+
+    outLabelRow.appendChild(outLabel);
+    outLabelRow.appendChild(copyBtn);
+
+    var textarea = document.createElement('textarea');
+    textarea.className = 'py-submission-output';
+    textarea.id = 'py-submission-output';
+    textarea.readOnly = true;
+    textarea.rows = 4;
+    textarea.onclick = function () { this.select(); };
+
+    outWrap.appendChild(outLabelRow);
+    outWrap.appendChild(textarea);
+
+    wrap.appendChild(btn);
+    wrap.appendChild(msg);
+    wrap.appendChild(outWrap);
+    return wrap;
+  }
+
+  async function exportResults() {
+    var studentId = (document.getElementById('py-submission-student-id') || {}).value;
+    var quizId    = (document.getElementById('py-submission-quiz-id')    || {}).value;
+
+    studentId = (studentId || '').trim();
+    quizId    = (quizId    || '').trim();
+
+    var msgEl     = document.getElementById('py-submission-msg');
+    var outWrap   = document.getElementById('py-submission-output-wrap');
+    var outArea   = document.getElementById('py-submission-output');
+
+    if (!studentId || !quizId) {
+      if (msgEl) {
+        msgEl.innerHTML =
+          '<div class="py-submission-error">' + escapeHtml(L.validationError) + '</div>';
+      }
+      if (outWrap) outWrap.style.display = 'none';
+      return;
+    }
+    if (msgEl) msgEl.innerHTML = '';
+
+    // Collect results for every registered exercise (unattempted → 0/total)
+    var allResults = (window.__pyExercises || []).map(function (ex) {
+      return exerciseResults[ex.label] || {
+        label:  ex.label,
+        passed: 0,
+        total:  0,        // 0 = not attempted
+        tests:  [],
+      };
+    });
+
+    var payload = {
+      v:       1,
+      sid:     studentId,
+      qid:     quizId,
+      ts:      new Date().toISOString(),
+      results: allResults,
+    };
+
+    try {
+      var encoded = await pythonTransaction(async function (py) {
+        return pythonCall(py, 'encode', [payload, submissionConfig.submissionKey || 'py-exercise']);
+      });
+
+      if (outArea)  outArea.value = encoded;
+      if (outWrap)  outWrap.style.display = '';
+      if (msgEl)    msgEl.innerHTML = '';
+
+    } catch (err) {
+      if (msgEl) {
+        msgEl.innerHTML =
+          '<div class="py-submission-error">' +
+          (runtimeUnavailable(err) ? escapeHtml(assetMessage('pythonUnavailable')) : escapeHtml(L.encodingError) + escapeHtml(String(err))) +
+          '</div>';
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Download (personal documentation)
+  // ---------------------------------------------------------------------------
+
+  function downloadAll() {
+    var exercises = (window.__pyExercises || []).map(function (ex) {
+      var editor = exerciseEditors[ex.label];
+      var result = exerciseResults[ex.label] || null;
+      return {
+        label:   ex.label,
+        caption: ex.caption || null,
+        code:    editor ? editor.getValue() : ex.starter,
+        result:  result,
+      };
+    });
+
+    var data = {
+      exported_at: new Date().toISOString(),
+      exercises:   exercises,
+    };
+
+    var json = JSON.stringify(data, null, 2);
+    var blob = new Blob([json], { type: 'application/json' });
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    a.href     = url;
+    a.download = L.downloadFilename + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function buildDownloadSection() {
+    var wrap = document.createElement('div');
+    wrap.className = 'py-download-section';
+
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-outline-secondary py-download-btn';
+    btn.innerHTML = L.downloadBtn;
+    btn.type = 'button';
+    btn.title = L.downloadBtnTitle;
+    btn.onclick = downloadAll;
+
+    var hint = document.createElement('span');
+    hint.className = 'py-download-hint';
+    hint.textContent = L.downloadHint;
+
+    wrap.appendChild(btn);
+    wrap.appendChild(hint);
+    return wrap;
+  }
+
+  function initDownload() {
+    var cells = document.querySelectorAll('.py-exercise-cell');
+    if (cells.length === 0) return;
+
+    // If a submission footer exists, append the download section to it (with separator).
+    // Otherwise create a standalone footer after the last exercise cell.
+    var subFooter = document.querySelector('.py-submission-footer');
+    if (subFooter) {
+      var sep = document.createElement('hr');
+      sep.className = 'py-footer-sep';
+      subFooter.appendChild(sep);
+      subFooter.appendChild(buildDownloadSection());
+    } else {
+      var footer = document.createElement('div');
+      footer.className = 'py-download-footer';
+      footer.appendChild(buildDownloadSection());
+      var lastCell = cells[cells.length - 1];
+      lastCell.parentNode.insertBefore(footer, lastCell.nextSibling);
+    }
+  }
+
+  function initSubmission() {
+    if (!submissionConfig.submission) return;
+
+    var cells = document.querySelectorAll('.py-exercise-cell');
+    if (cells.length === 0) return;
+
+    // Header before the first exercise cell
+    var header = buildSubmissionHeader();
+    cells[0].parentNode.insertBefore(header, cells[0]);
+
+    // Footer after the last exercise cell
+    var lastCell = cells[cells.length - 1];
+    var footer = buildSubmissionFooter();
+    lastCell.parentNode.insertBefore(footer, lastCell.nextSibling);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Init
+  // ---------------------------------------------------------------------------
+  var initialUI = new Promise(function (resolve) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', resolve, {once: true});
+    else resolve();
+  }).then(async function () {
+    // Editors appear as soon as Monaco is ready; Python loads in the
+    // background and the first Check waits for it (and reports a failure).
+    // Later exercises can require large packages that this learner
+    // may never use. Check always loads the selected exercise's imports.
+    var first = (window.__pyExercises || [])[0];
+    if (first) preloadPython(first.id);
+    var monaco = ensureMonaco();
+    var ready = null;
+    function setUpExercises() {
+      if (ready) return ready;
+      ready = Promise.all((window.__pyExercises || []).map(setupExercise));
+      initSubmission();
+      initDownload();
+      return ready;
+    }
+    try {
+      await withTimeout(monaco, 60000, 'Timed out loading the Monaco editor');
+    } catch (error) {
+      console.warn('py-exercise: the code editor could not be loaded:', error);
+      (window.__pyExercises || []).forEach(function (exercise) {
+        var container = document.getElementById('py-exercise-' + exercise.id);
+        if (!container) return;
+        var message = document.createElement('div');
+        message.className = 'py-exercise-error';
+        message.textContent = assetMessage('editorUnavailable');
+        container.replaceChildren(message);
+      });
+      // On a slow connection the editor may still arrive; it then replaces the messages.
+      monaco.then(setUpExercises, function () {}).catch(function (lateError) {
+        console.error('py-exercise: late editor initialization failed:', lateError);
+      });
+      throw error;
+    }
+    await setUpExercises();
+  });
+  globalThis.MathExerciseRuntime.trackInitialUI(initialUI);
+
+})();
