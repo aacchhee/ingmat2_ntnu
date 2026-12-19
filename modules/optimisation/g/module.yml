@@ -1,20 +1,31 @@
 title: Optimering
-draft: true
 chapters:
-- cost
-- minimum
-- capacity
-- profit
+- search
+- descent
+- fit
+- models
+- constraints
+- linear
+- dual
 overview:
-  cost:
-    question: Hva koster det å lage flere enheter?
-    summary: En fast kostnad kommer i tillegg til prisen per enhet.
-  minimum:
-    question: Hvilket tilbud er billigst?
-    summary: Vi kan sammenligne kostnadene ved to valg.
-  capacity:
-    question: Hvor mye plass er det igjen?
-    summary: En øvre grense forteller hvor mye vi kan bruke.
-  profit:
-    question: Hva sitter vi igjen med etter utgiftene?
-    summary: Fortjeneste er inntekt minus kostnad.
+  search:
+    question: Hvordan finner vi det beste alternativet når det er for mange muligheter til å prøve alle?
+    summary: Vi velger hva vi vil måle, og sammenligner søk på et rutenett med tilfeldige forsøk.
+  descent:
+    question: Hvor langt bør vi gå i hvert steg på vei mot et bunnpunkt?
+    summary: Vi prøver gradientmetoden og Newtons metode og undersøker hvorfor noen steg fører oss for langt.
+  fit:
+    question: Hvilken rett linje passer best når målingene spriker?
+    summary: Vi bruker minste kvadraters metode og ser hvor mye én måling kan endre svaret.
+  models:
+    question: Hvor raskt avkjøles en varm kopp?
+    summary: Vi sammenligner rette og krumme modeller og finner en ukjent avkjølingsrate fra målinger.
+  constraints:
+    question: Hva er det nærmeste punktet vi får lov til å velge?
+    summary: Vi undersøker en sirkel og en sirkelskive med Lagranges metode og Python.
+  linear:
+    question: Hvor mye bør en fabrikk produsere av hver vare?
+    summary: Vi bruker lineær programmering til å planlegge produksjonen med begrenset kapasitet og materiale.
+  dual:
+    question: Hvor mye er ekstra kapasitet verdt for fabrikken?
+    summary: Vi bruker ressurspriser til å kontrollere en produksjonsplan og undersøker hva som skjer når vi bare kan lage hele partier.

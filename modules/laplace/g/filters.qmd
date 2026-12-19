@@ -1,0 +1,371 @@
+---
+title: "6 – Høypassfilter og resonans"
+---
+
+Et høypassfilter skal slippe gjennom raske svingninger og dempe langsomme. Vi skal velge komponenter til et slikt filter og undersøke hvor godt det virker. Til slutt ser vi hva som skjer hvis vi fjerner dempingen helt.
+
+::: {.panel-tabset}
+
+## 6.1 Forsterkning i desibel {#desibel}
+
+### Fra et forholdstall til en skala
+
+Ved vinkelfrekvens $\omega$ er forholdet mellom utgangs- og inngangsamplituden $K=|H(j\omega)|$. Vinkelfrekvensen i rad/s er $2\pi$ ganger frekvensen i hertz. I [forrige kapittel](response.qmd#fase) fikk vi for $H(s)=1/(s^2+3s+2)$ og $\omega=2$ at
+
+$$
+K=\frac1{2\sqrt{10}}\approx 0{,}158,\qquad
+\varphi\approx -108{,}4^\circ.
+$$
+
+En inngang med amplitude 20 gir dermed en utgang med amplitude $\sqrt{10}$ når transienten har dødd ut. Vil vi bruke fasen i Python, må vi regne om gradtallet til radianer ved å gange med $\pi/180$.
+
+Det er ofte enklere å tegne både små og store amplitudeforhold på en **desibelskala**. For $K>0$ bruker vi titallslogaritmen,
+
+$$
+K_{\mathrm{dB}}=20\log_{10}K,\qquad
+K=10^{K_{\mathrm{dB}}/20}.
+$$
+
+Forsterkningen i eksempelet blir omtrent $-16$ dB. Ved $0$ dB er amplitudene like. Ved $-20$ dB er utgangsamplituden en tidel av inngangsamplituden. Når $K$ nærmer seg null, går desibeltallet mot minus uendelig.
+
+### Hvorfor bruke logaritmer?
+
+Kobler vi to trinn med amplitudeforhold $K_1$ og $K_2$ etter hverandre uten at de påvirker hverandre, blir det samlede forholdet $K_1 K_2$. I desibel kan vi ganske enkelt legge sammen de to tallene. Vi bruker også at $\log_{10}(a/b)=\log_{10}a-\log_{10}b$ og $\log_{10}(a^n)=n\log_{10}a$ for positive $a,b$.
+
+## 6.2 Fra krets til filter {#filter}
+
+### Velg hvor vi måler
+
+Et passivt filter kan bygges av motstander, spoler og kondensatorer. Her står en kondensator i serie med en parallellkobling av en motstand og en spole. Vi måler utgangsspenningen over parallellkoblingen og antar at måleutstyret ikke trekker strøm.
+
+```{=html}
+<svg viewBox="0 0 410 158" role="img" aria-label="Fra inngangen X går signalet gjennom kondensatoren C til utgangen Y. Motstanden R og spolen L står parallelt fra utgangen til felles retur." style="width:100%;max-width:32rem">
+  <g stroke="currentColor" stroke-width="2" fill="none">
+    <path d="M50 31H111M111 12V50M123 12V50M123 31H355M355 131H50M201 31V57M201 105V131M292 31V49q-29 8 0 16q-29 8 0 16q-29 8 0 16q-29 8 0 16V131"/>
+    <rect x="192" y="57" width="18" height="48"/>
+    <circle cx="46" cy="31" r="4"/><circle cx="46" cy="131" r="4"/><circle cx="359" cy="31" r="4"/><circle cx="359" cy="131" r="4"/>
+  </g>
+  <g fill="currentColor" font-size="16"><text x="15" y="86">X(s)</text><text x="349" y="86">Y(s)</text><text x="111" y="73">C</text><text x="221" y="87">R</text><text x="303" y="87">L</text><text x="24" y="36">+</text><text x="24" y="136">−</text><text x="372" y="36">+</text><text x="372" y="136">−</text><circle cx="201" cy="31" r="4"/><circle cx="201" cy="131" r="4"/><circle cx="292" cy="31" r="4"/><circle cx="292" cy="131" r="4"/></g>
+</svg>
+```
+
+La $X$ og $Y$ være transformene av inngangs- og utgangsspenningen. Med null startverdier er impedansene $Z_1=1/(sC)$ og $Z_2=RsL/(R+sL)$. [Spenningsdeling](impulse.qmd#krets) gir
+
+$$
+\begin{aligned}
+H(s)=\frac{Y(s)}{X(s)}&=\frac{Z_2}{Z_1+Z_2}\\
+&=\frac{RLCs^2}{RLCs^2+Ls+R}\\
+&=\frac{s^2}{s^2+s/(RC)+1/(LC)}.
+\end{aligned}
+$$
+
+Setter vi $s=j\omega$, ser vi at $H(0)=0$. For store $\omega$ dominerer andregradsleddet i både teller og nevner, og $H(j\omega)$ nærmer seg 1. Dette er nettopp egenskapene vi ventet av et høypassfilter.
+
+### Hvordan bestemmer vi dempingen?
+
+Standardformen for dette filteret er
+
+$$
+H(s)=\frac{s^2}{s^2+2\zeta\omega_0s+\omega_0^2}.
+$$
+
+Ved å sammenligne koeffisientene finner vi den udempede egenvinkelfrekvensen $\omega_0$ og den relative dempingen $\zeta$,
+
+$$
+\omega_0=\frac{1}{\sqrt{LC}},\qquad
+\zeta=\frac{1}{2\omega_0RC}.
+$$
+
+For positive komponentverdier er $\zeta>0$. Røttene i nevneren er $-\zeta\omega_0\pm\omega_0\sqrt{\zeta^2-1}$.
+
+- Med $0<\zeta<1$ er systemet underdempet. De to komplekse polene gir avtakende svingninger.
+- Med $\zeta=1$ er systemet kritisk dempet. Polene faller sammen.
+- Med $\zeta>1$ er systemet overdempet. De to reelle polene gir hver sin tidskonstant.
+
+## 6.3 Valg av komponenter {#knekk}
+
+### To like knekkfrekvenser
+
+Tenk først på $H(s)=s^2/((s+a)(s+b))$ med $0<a<b$. Polene er $-a$ og $-b$. I en grov skisse bytter vi ut $|j\omega+a|=\sqrt{\omega^2+a^2}$ med den største av $\omega$ og $a$, og tilsvarende for $b$. Da endrer skissen retning ved **knekkfrekvensene** $a$ og $b$.
+
+På en graf med logaritmisk frekvensakse og forsterkning i desibel stiger kurven først med omtrent 40 dB per tidobling av frekvensen, deretter med 20 dB og til slutt med 0 dB. Hver faktor i nevneren tar bort 20 dB per tidobling når frekvensen passerer knekken.
+
+Vi vil ha begge knekkene ved $1000$ rad/s. Da må
+
+$$
+H(s)=\frac{s^2}{(s+1000)^2}
+=\frac{s^2}{s^2+2000s+10^6}.
+$$
+
+Dette gir $\zeta=1$. Velg $R=4\,\Omega$. Da får vi
+
+$$
+C=\frac{1}{2000R}=125\,\mu\mathrm F,\qquad
+L=\frac{1}{10^6 C}=8\,\mathrm{mH}.
+$$
+
+### Hvor langt unna er skissen?
+
+Et ideelt høypassfilter ville stengt ute alt under en grense og sluppet gjennom alt over den. Det virkelige filteret har en jevn overgang. For $\omega>0$ er
+
+$$
+\begin{aligned}
+K&=\left|\frac{(j\omega)^2}{(1000+j\omega)^2}\right|
+=\frac{\omega^2}{1000^2+\omega^2},\\
+K_{\mathrm{dB}}&=40\log_{10}\frac{\omega}{\sqrt{1000^2+\omega^2}}.
+\end{aligned}
+$$
+
+Ved lave frekvenser er den rette linjen $40\log_{10}(\omega/1000)$, altså $40\log_{10}\omega-120$ når $\omega$ oppgis i rad/s. Den gir $-80$ dB ved 10 og $-40$ dB ved 100 rad/s. Ved høye frekvenser er tilnærmingen 0 dB.
+
+Akkurat i knekken møtes de to rette linjene ved 0 dB. Den virkelige forsterkningen er $1/2$, altså omtrent $-6{,}02$ dB. Her er knekkfrekvensen derfor forskjellig fra frekvensen der forsterkningen er $1/\sqrt 2$. Denne siste verdien tilsvarer omtrent $-3{,}01$ dB og brukes ofte til å angi grensefrekvensen. Setter vi $K=1/\sqrt2$ i formelen, får vi $\omega=1000\sqrt{1+\sqrt2}\approx1554$ rad/s.
+
+```{pyodide-python}
+#| label: laplace-hoypass
+import numpy as np
+import matplotlib.pyplot as plt
+
+w0 = 1000
+w = np.logspace(1, 5, 501)
+K = w**2 / (w0**2 + w**2)
+skisse = np.minimum(40*np.log10(w/w0), 0)
+fig, (a, b) = plt.subplots(2, 1, sharex=True, layout="constrained")
+a.semilogx(w, K, label="Virkelig filter")
+a.step([w[0], w0, w[-1]], [0, 1, 1], where="post", label="Ideelt filter")
+a.set_ylabel("Amplitude ut / inn")
+a.legend()
+b.semilogx(w, 20*np.log10(K), label="Beregnet")
+b.semilogx(w, skisse, "--", label="Rette linjer")
+b.set(xlabel="Vinkelfrekvens (rad/s)", ylabel="Forsterkning (dB)")
+b.legend()
+for ax in (a, b):
+    ax.grid()
+plt.show()
+```
+
+## 6.4 Resonans {#resonans}
+
+### Når vi treffer egenfrekvensen
+
+For $\zeta>0$ kan vi sette $s=j\omega_0$ i standardformen. De to reelle leddene i nevneren opphever hverandre. Da blir $H(j\omega_0)=j/(2\zeta)$. Liten demping kan altså gi stor amplitude ved denne frekvensen.
+
+Hva om vi setter $\zeta=0$ helt nøyaktig? I kretsen svarer det til å fjerne grenen med motstanden, altså la $R$ gå mot uendelig med $L$ og $C$ faste. Med $R=0$ ville vi kortsluttet utgangen. Uten motstandsgrenen ligger polene ved $\pm j\omega_0$. Systemet oppfyller ikke lenger stabilitetskravet for snarveien i [kapittel 5](response.qmd#fase). Vi må finne hele responsen.
+
+La inngangen være $x(t)=A\sin(\omega_0t)$ fra $t=0$ og la systemet starte i ro. Det betyr null strøm i spolen og null spenning over kondensatoren ved $0^-$. Utgangsspenningen kan likevel begynne å endre seg umiddelbart. Da blir
+
+$$
+\begin{aligned}
+H(s)&=\frac{s^2}{s^2+\omega_0^2},\\
+X(s)&=\frac{A\omega_0}{s^2+\omega_0^2},\\
+Y(s)&=\frac{A\omega_0s^2}{(s^2+\omega_0^2)^2}.
+\end{aligned}
+$$
+
+### Hvorfor vokser utslaget?
+
+Husk at $1/(s+a)^2$ gir $te^{-at}$. Her har vi to gjentatte komplekse poler. For å lese av tabellen skriver vi $2s^2=(s^2+\omega_0^2)+(s^2-\omega_0^2)$. Da får vi
+
+$$
+Y(s)=\frac A2\left(
+\frac{\omega_0}{s^2+\omega_0^2}
++\omega_0\frac{s^2-\omega_0^2}{(s^2+\omega_0^2)^2}
+\right).
+$$
+
+Den siste brøken inneholder transformen av $t\cos(\omega_0t)$. Dermed er
+
+$$
+y(t)=\frac A2\bigl(\sin(\omega_0t)+\omega_0t\cos(\omega_0t)\bigr).
+$$
+
+Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perioder $t=2\pi n/\omega_0$ er inngangen null, mens utgangen er $A\pi n$. Denne veksten er et eksempel på **resonans**. Med liten, positiv demping avtar transienten etter hvert, og amplituden holder seg begrenset.
+
+### Sammenlign med og uten demping
+
+Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene nesten like ut?
+
+```{pyodide-python}
+#| label: laplace-resonans
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+A, w0 = 1, 2
+demping, perioder = 0.1, 6
+t = np.linspace(0, perioder*2*np.pi/w0, 400*perioder+1)
+x = A*np.sin(w0*t)
+uten = A/2*(np.sin(w0*t) + w0*t*np.cos(w0*t))
+system = signal.lti([1, 0, 0], [1, 2*demping*w0, w0**2])
+tid, y, _ = signal.lsim(system, U=x, T=t)
+fig, ax = plt.subplots()
+ax.plot(t, uten, label="Uten demping")
+ax.plot(tid, y, label=f"Relativ demping {demping}")
+ax.plot(t[::400], uten[::400], "o", label="Hele perioder uten demping")
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+## 6.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Til desibel
+
+Fullfør `desibel(K)`. Returner forsterkningen i desibel for et positivt amplitudeforhold $K$. Bruk `math.log10`.
+
+```{py-exercise}
+#| label: laplace-g-filters-desibel
+#| caption: Til desibel
+#| task: "Fullfør desibel(K). Returner forsterkningen i desibel for et positivt amplitudeforhold $K$. Bruk math.log10."
+#| show-test-hints: true
+import math
+
+def desibel(K):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (20.0)) < 1e-8)(desibel(10)), "Bruk regelen for et forhold mellom amplituder."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(desibel(1)), "Sjekk verdien av desibel(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-20.0)) < 1e-8)(desibel(0.1)), "Sjekk verdien av desibel(0.1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-6.020599913279624)) < 1e-8)(desibel(0.5)), "Sjekk verdien av desibel(0.5)."
+
+## RIGHT ##
+import math
+
+def desibel(K):
+    return 20*math.log10(K)
+
+## WRONG ##
+import math
+
+def desibel(K):
+    return 10*math.log10(K)
+```
+
+#### 2. Fra desibel
+
+Fullfør `forhold(db)`. Returner amplitudeforholdet som svarer til `db` desibel. Bruk `**` for potens.
+
+```{py-exercise}
+#| label: laplace-g-filters-forhold
+#| caption: Fra desibel
+#| task: "Fullfør forhold(db). Returner amplitudeforholdet som svarer til db desibel. Bruk ** for potens."
+#| show-test-hints: true
+def forhold(db):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(forhold(0)), "Hva betyr null desibel for de to amplitudene?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (10.0)) < 1e-8)(forhold(20)), "Sjekk verdien av forhold(20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(forhold(-20)), "Sjekk verdien av forhold(-20)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.9952623149688795)) < 1e-8)(forhold(6)), "Sjekk verdien av forhold(6)."
+
+## RIGHT ##
+def forhold(db):
+    return 10**(db/20)
+
+## WRONG ##
+def forhold(db):
+    return 10**db / 20
+```
+
+#### 3. Egenvinkelfrekvens
+
+Fullfør `egen(L, C)`. Du får induktans i henry og kapasitans i farad, begge positive. Returner egenvinkelfrekvensen i rad/s. Bruk `math.sqrt`.
+
+```{py-exercise}
+#| label: laplace-g-filters-egen
+#| caption: Egenvinkelfrekvens
+#| task: "Fullfør egen(L, C). Du får induktans i henry og kapasitans i farad, begge positive. Returner egenvinkelfrekvensen i rad/s. Bruk math.sqrt."
+#| show-test-hints: true
+import math
+
+def egen(L, C):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1000.0)) < 1e-8)(egen(0.008, 0.000125)), "Sjekk om kvadratroten skal være i teller eller nevner."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(egen(1, 1)), "Sjekk verdien av egen(1, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(egen(4, 1)), "Sjekk verdien av egen(4, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.414213562373095)) < 1e-8)(egen(2, 0.25)), "Sjekk verdien av egen(2, 0.25)."
+
+## RIGHT ##
+import math
+
+def egen(L, C):
+    return 1 / math.sqrt(L*C)
+
+## WRONG ##
+import math
+
+def egen(L, C):
+    return math.sqrt(L*C)
+```
+
+#### 4. Den virkelige knekken
+
+Rett `filterverdi(w, w0)`. Koden er en grov skisse. Endre den slik at den gir det faktiske amplitudeforholdet for $H(s)=s^2/(s+\omega_0)^2$. Her er `w` vinkelfrekvensen og `w0` den positive knekkfrekvensen.
+
+```{py-exercise}
+#| label: laplace-g-filters-filterverdi
+#| caption: Den virkelige knekken
+#| task: "Rett filterverdi(w, w0). Koden er en grov skisse. Endre den slik at den gir det faktiske amplitudeforholdet for $H(s)=s^2/(s+\\omega_0)^2$. Her er w vinkelfrekvensen og w0 den positive knekkfrekvensen."
+#| show-test-hints: true
+def filterverdi(w, w0):
+    return min((w/w0)**2, 1)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(filterverdi(1000, 1000)), "Sammenlign skissen og den virkelige kurven akkurat i knekken."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(filterverdi(0, 5)), "Sjekk verdien av filterverdi(0, 5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(filterverdi(2, 4)), "Sjekk verdien av filterverdi(2, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(filterverdi(4, 2)), "Sjekk verdien av filterverdi(4, 2)."
+
+## RIGHT ##
+def filterverdi(w, w0):
+    return w**2 / (w0**2+w**2)
+
+## WRONG ##
+def filterverdi(w, w0):
+    return min((w/w0)**2, 1)
+```
+
+#### 5. Etter hele perioder
+
+Rett `resonans(A, n)`. Koden tar bare med én periode. Endre den til å returnere utslaget etter $n$ hele perioder i det udempede resonanseksempelet med inngangsamplitude $A$. Bruk `math.pi`.
+
+```{py-exercise}
+#| label: laplace-g-filters-resonans
+#| caption: Etter hele perioder
+#| task: "Rett resonans(A, n). Koden tar bare med én periode. Endre den til å returnere utslaget etter $n$ hele perioder i det udempede resonanseksempelet med inngangsamplitude $A$. Bruk math.pi."
+#| show-test-hints: true
+import math
+
+def resonans(A, n):
+    return A*math.pi
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (6.283185307179586)) < 1e-8)(resonans(1, 2)), "Hvor mange perioder har gått ved start?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(resonans(1, 0)), "Sjekk verdien av resonans(1, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (18.84955592153876)) < 1e-8)(resonans(2, 3)), "Sjekk verdien av resonans(2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.5707963267948966)) < 1e-8)(resonans(0.5, 1)), "Sjekk verdien av resonans(0.5, 1)."
+
+## RIGHT ##
+import math
+
+def resonans(A, n):
+    return A*math.pi*n
+
+## WRONG ##
+import math
+
+def resonans(A, n):
+    return A*math.pi
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Elektriske kretser](impulse.qmd#krets) · [Forsterkning og fase](response.qmd#fase)
+:::

@@ -1,0 +1,317 @@
+---
+title: "6 – Lineær programmering"
+---
+
+En fabrikk lager to typer glass av plast. Ølglass gir størst inntekt per kasse, mens champagneglass krever mindre plast. Hvilken blanding gir størst inntekt når både produksjonsplassen og plastmengden er begrenset?
+
+::: {.panel-tabset}
+
+## 6.1 Fra tabell til modell {#opti-g-produksjon}
+
+### Hva kan fabrikken velge?
+
+La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. En kasse kan fylles delvis. I [kapittel 7](dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
+
+| Per kasse | Ølglass | Champagneglass | Tilgjengelig |
+|:---|---:|---:|---:|
+| Plass til kasser | 1 | 1 | 120 |
+| Plast i kg | 20 | 12 | 1800 |
+| Inntekt i kr | 25 | 20 | |
+
+Fabrikken vil **maksimere** inntekten $I(x,y)=25x+20y$. Hver rad med en begrenset ressurs gir en **bibetingelse**. Vi leser tabellen rad for rad og får
+
+$$
+\begin{aligned}
+x+y &\le 120 &&\text{plass til kasser}\\
+20x+12y &\le 1800 &&\text{kg plast}\\
+x,y &\ge 0 &&\text{ingen negative mengder.}
+\end{aligned}
+$$
+
+Dette er **lineær programmering**. Både målfunksjonen og uttrykkene i kravene er lineære i variablene. Ordet programmering viser her til planlegging.
+
+### Er det plass til 60 kasser av hver type?
+
+Vi får akkurat plass til 120 kasser. Holder plasten også? **Slakk** er det vi har tilgjengelig minus det vi bruker. Regn ut slakken for plasten før du kjører koden.
+
+```{pyodide-python}
+#| label: opti-g-linear-plan
+x = 60
+y = 60
+print("Inntekt i kr", 25*x + 20*y)
+print("Ledige plasser", 120 - (x + y))
+print("Plast igjen i kg", 1800 - (20*x + 12*y))
+```
+
+Plastslakken blir $-120$. Vi mangler 120 kg, så vi kan ikke oppnå inntekten på 2700 kr med denne planen. Prøv å bytte én kasse ølglass mot én kasse champagneglass. Hvert bytte sparer 8 kg plast. Hvor mange bytter trenger vi for å spare 120 kg?
+
+## 6.2 Finn beste hjørne {#opti-g-hjorner}
+
+### Hvilke planer er tillatt?
+
+Se for deg at vi setter ett punkt på et kart for hver plan $(x,y)$. Punktet må ligge i første kvadrant, medregnet aksene. Begge ressurskravene gir en øvre grense for $y$.
+
+$$
+y\le 120-x,\qquad y\le \frac{1800-20x}{12}.
+$$
+
+Den laveste av de to grensene bestemmer hvor høyt vi kan gå. Hva begrenser produksjonen når $x=0$? Hva med $x=80$?
+
+### Flytt inntektslinjen
+
+Alle planer som gir samme inntekt $I$, ligger på linjen $y=(I-25x)/20$. Kjør koden med 2400 kr. Endre så `inntekt` til 2700. Hvor må den stiplede linjen ligge for å treffe det fargede området så vidt?
+
+```{pyodide-python}
+#| label: opti-g-linear-omrade
+import numpy as np
+import matplotlib.pyplot as plt
+
+inntekt = 2400
+x = np.linspace(0, 120, 241)
+plass = 120 - x
+plast = (1800 - 20*x) / 12
+grense = np.minimum(plass, plast)
+
+fig, ax = plt.subplots()
+ax.fill_between(x, 0, grense, where=grense >= 0, alpha=0.2)
+ax.plot(x, plass, label="Plass")
+ax.plot(x, plast, label="Plast")
+ax.plot(x, (inntekt - 25*x) / 20, "--", label="Samme inntekt")
+ax.set(xlim=(0, 120), ylim=(0, 155),
+       xlabel="Kasser med ølglass", ylabel="Kasser med champagneglass")
+ax.legend()
+plt.show()
+```
+
+Ved 2400 kr går linjen gjennom det tillatte området. Ved 2700 kr ligger hele området nedenfor linjen. Den siste kontakten skjer der grensene for plass og plast møtes.
+
+### Regn ut skjæringspunktet
+
+Når vi bruker opp begge ressursene, er $x+y=120$ og $20x+12y=1800$. Sett $y=120-x$ inn i den andre ligningen.
+
+$$
+20x+12(120-x)=1800
+\quad\Longrightarrow\quad 8x=360
+\quad\Longrightarrow\quad x=45,\quad y=75.
+$$
+
+På et linjestykke varierer inntekten lineært mellom verdiene i endepunktene. På en lukket, avgrenset mangekant kan vi derfor finne en beste plan ved å sammenligne hjørnene. Hvis en hel kant gir høyest inntekt, er begge endepunktene best.
+
+| Hjørne $(x,y)$ | Inntekt i kr |
+|:---|---:|
+| $(0,0)$ | 0 |
+| $(90,0)$ | 2250 |
+| $(45,75)$ | 2625 |
+| $(0,120)$ | 2400 |
+
+Prøv `inntekt = 2625` i figuren. Planen med 45 kasser ølglass og 75 kasser champagneglass svarer til 15 bytter fra planen med 60 av hver.
+
+## 6.3 Løs modellen i Python {#opti-g-linprog}
+
+### Fra to ulikheter til to lister
+
+Når vi får flere produkter, blir det vanskelig å tegne alle planene. Funksjonen `linprog` i SciPy kan løse modellen direkte. Vi beholder rekkefølgen $x,y$ overalt.
+
+- `A_ub` har én rad per ulikhet av typen $\le$. Raden `[20, 12]` betyr $20x+12y$.
+- `b_ub` inneholder grensene i samme rekkefølge som radene.
+- `bounds=(0, None)` setter nedre grense 0 og ingen egen øvre grense for hver variabel.
+
+`linprog` **minimerer**. For å få størst mulig $25x+20y$ ber vi om minst mulig $-25x-20y$. Hvilket fortegn venter du da på verdien i `svar.fun`?
+
+```{pyodide-python}
+#| label: opti-g-linear-linprog
+from scipy.optimize import linprog
+
+plast = 1800
+svar = linprog([-25, -20],
+               A_ub=[[1, 1], [20, 12]],
+               b_ub=[120, plast],
+               bounds=(0, None), method="highs-ipm")
+
+if svar.success:
+    x, y = svar.x
+    print("Kasser med ølglass og champagneglass", x, y)
+    print("Minste verdi i linprog", svar.fun)
+    print("Største inntekt i kr", -svar.fun)
+    print("Ledige plasser", 120 - (x + y))
+    print("Plast igjen i kg", plast - (20*x + 12*y))
+else:
+    print(svar.message)
+```
+
+### Kontroller svaret i den opprinnelige modellen
+
+Når `svar.success` er sann, ligger mengdene i `svar.x`. Vi får $(45,75)$, begge mengdene er positive, og begge slakkene er null. Slike grenser kalles **aktive**. Kontroller inntekten direkte med $25\cdot45+20\cdot75=2625$. Dermed kan vi også sjekke at vi har snudd fortegnet riktig. Ved beregninger med desimaltall kan en slakk som skulle vært null, bli et svært lite tall.
+
+**Prøv mer plast.** Endre `plast` til 1808. Nå kan vi bytte ut én kasse champagneglass med én kasse ølglass. Inntekten øker med 5 kr. Prøv deretter 2500 kg. Med 120 kasser ølglass bruker vi bare 2400 kg. Hvorfor hjelper det ikke med enda mer plast?
+
+## 6.4 Når en variabel kan være negativ {#opti-g-grenser}
+
+### Et krav som er lett å overse
+
+Maksimer $-x-3y$ når $x+y=2$ og $y\ge 6$. Her kan $x$ være negativ. Ved å sette inn $x=2-y$ ser vi at målet blir $-2-2y$. Det avtar med $y$, så vi velger den minste tillatte verdien $y=6$. Da blir $x=-4$ og målverdien $-14$.
+
+En likhet skrives med `A_eq` og `b_eq`. Hver variabel får nå sitt eget par med nedre og øvre grense. Kjør først koden slik den står. Bytt deretter det første paret til `(0, None)`. Hva sier løseren?
+
+```{pyodide-python}
+#| label: opti-g-linear-grenser
+from scipy.optimize import linprog
+
+grenser = [(None, None), (6, None)]
+svar = linprog([1, 3], A_eq=[[1, 1]], b_eq=[2],
+               bounds=grenser, method="highs-ipm")
+if svar.success:
+    print("Punkt", svar.x)
+    print("Største verdi", -svar.fun)
+else:
+    print(svar.message)
+```
+
+Med $x\ge 0$ og $y\ge 6$ blir summen minst 6. Da er det umulig å oppfylle likheten. Standardgrensen i `linprog` er 0 nedentil for alle variabler. Vi må derfor skrive `(None, None)` for en variabel som er helt fri.
+
+## 6.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+
+#### 1. Inntekt fra glass
+
+Fullfør `inntekt(x, y)`. Returner inntekten i kroner fra $x$ kasser ølglass til 25 kr per kasse og $y$ kasser champagneglass til 20 kr per kasse.
+
+```{py-exercise}
+#| label: opti-g-linear-inntekt
+#| caption: Inntekt fra glass
+#| task: "Fullfør inntekt(x, y). Returner inntekten i kroner fra x kasser ølglass til 25 kr per kasse og y kasser champagneglass til 20 kr per kasse."
+#| show-test-hints: true
+def inntekt(x, y):
+    pass
+
+## TESTS ##
+assert inntekt(1, 0) == 25, "Den første kassetypen gir 25 kr per kasse."
+assert inntekt(0, 2) == 40, "Ta med inntekten fra begge kassene med champagneglass."
+assert inntekt(45, 75) == 2625, "Legg sammen inntektene fra de to typene."
+assert inntekt(0.5, 1) == 32.5, "Også deler av en kasse gir inntekt."
+
+## RIGHT ##
+def inntekt(x, y):
+    return 25*x + 20*y
+
+## WRONG ##
+def inntekt(x, y):
+    return 20*x + 25*y
+```
+
+#### 2. Plast igjen
+
+Fullfør `plast_igjen(x, y, lager)`. En kasse ølglass krever 20 kg og en kasse champagneglass 12 kg. Returner antall kg igjen av `lager` etter $x$ og $y$ kasser. Bruk et negativt tall hvis det mangler plast.
+
+```{py-exercise}
+#| label: opti-g-linear-plast
+#| caption: Plast igjen
+#| task: "Fullfør plast_igjen(x, y, lager). En kasse ølglass krever 20 kg og en kasse champagneglass 12 kg. Returner antall kg igjen av lager etter x og y kasser. Bruk et negativt tall hvis det mangler plast."
+#| show-test-hints: true
+def plast_igjen(x, y, lager):
+    pass
+
+## TESTS ##
+assert plast_igjen(0, 0, 30) == 30, "Uten produksjon har du hele lageret igjen."
+assert plast_igjen(1, 2, 50) == 6, "Trekk fra plasten til begge typer glass."
+assert plast_igjen(45, 75, 1800) == 0, "Planen med 45 og 75 kasser bruker opp plasten."
+assert plast_igjen(60, 60, 1800) == -120, "Når du bruker for mye, skal slakken være negativ."
+
+## RIGHT ##
+def plast_igjen(x, y, lager):
+    return lager - 20*x - 12*y
+
+## WRONG ##
+def plast_igjen(x, y, lager):
+    return lager - 20*x + 12*y
+```
+
+#### 3. Er planen tillatt?
+
+Fullfør `tillatt(x, y)`. Returner `True` hvis begge mengdene er minst null, summen er høyst 120 og $20x+12y\le 1800$. Returner ellers `False`. Du kan koble krav med `and`.
+
+```{py-exercise}
+#| label: opti-g-linear-tillatt
+#| caption: Er planen tillatt?
+#| task: "Fullfør tillatt(x, y). Returner True hvis x og y er minst null, summen er høyst 120 og 20*x + 12*y er høyst 1800. Returner ellers False. Du kan koble krav med and."
+#| show-test-hints: true
+def tillatt(x, y):
+    pass
+
+## TESTS ##
+assert tillatt(45, 75) is True, "Det er lov å bruke akkurat hele kapasiteten."
+assert tillatt(60, 60) is False, "Undersøk også plastforbruket."
+assert tillatt(0, 121) is False, "Det er plass til høyst 120 kasser."
+assert tillatt(-1, 5) is False, "Sjekk nedre grense for x."
+assert tillatt(2, -1) is False, "Sjekk nedre grense for y."
+assert tillatt(0, 0) is True, "Det er lov å la produksjonen stå."
+
+## RIGHT ##
+def tillatt(x, y):
+    return x >= 0 and y >= 0 and x + y <= 120 and 20*x + 12*y <= 1800
+
+## WRONG ##
+def tillatt(x, y):
+    return x >= 0 and y >= 0 and x + y <= 120
+```
+
+#### 4. Fra maksimum til minimum
+
+Vi vil maksimere $ax+by$. Startkoden gir paret `(a, b)`. Endre `maal(a, b)` så den returnerer paret med koeffisientene som `linprog` trenger for å minimere det motsatte uttrykket.
+
+```{py-exercise}
+#| label: opti-g-linear-maal
+#| caption: Fra maksimum til minimum
+#| task: "Vi vil maksimere a*x + b*y. Startkoden gir paret (a, b). Endre maal(a, b) så den returnerer paret med koeffisientene som linprog trenger for å minimere det motsatte uttrykket."
+#| show-test-hints: true
+def maal(a, b):
+    return (a, b)
+
+## TESTS ##
+assert maal(25, 20) == (-25, -20), "Begge leddene skal skifte fortegn."
+assert maal(-1, -3) == (1, 3), "Hva skjer når du tar minus foran et negativt tall?"
+assert maal(2, -4) == (-2, 4), "Behold rekkefølgen x, y."
+assert maal(0, 5) == (0, -5), "En koeffisient på null forblir null."
+
+## RIGHT ##
+def maal(a, b):
+    return (-a, -b)
+
+## WRONG ##
+def maal(a, b):
+    return (-a, b)
+```
+
+#### 5. To grenser for samme produkt
+
+Fabrikken har 120 plasser og 1800 kg plast. Startkoden gir antall ledige plasser etter $x$ kasser ølglass. Endre `flest(x)` så den returnerer størst mulig antall kasser champagneglass. Husk at hver kasse ølglass bruker 20 kg plast og hver kasse champagneglass 12 kg. Anta $0\le x\le 90$. Deler av kasser er tillatt. Bruk gjerne `min`.
+
+```{py-exercise}
+#| label: opti-g-linear-flest
+#| caption: To grenser for samme produkt
+#| task: "Fabrikken har 120 plasser og 1800 kg plast. Endre flest(x) fra å gi ledige plasser til å gi størst mulig antall kasser champagneglass etter x kasser ølglass. Hver kasse ølglass bruker 20 kg og hver kasse champagneglass 12 kg. Anta 0 <= x <= 90. Deler av kasser er tillatt. Bruk gjerne min."
+#| show-test-hints: true
+def flest(x):
+    return 120 - x
+
+## TESTS ##
+assert flest(0) == 120, "Når det er nok plast, setter plassen grensen."
+assert flest(45) == 75, "Her møtes de to grensene."
+assert abs(flest(80) - 200/12) < 1e-8, "Ved 80 kasser ølglass er det 200 kg plast igjen. Deler av kasser er tillatt."
+assert flest(90) == 0, "Ved 90 kasser ølglass er all plasten brukt opp."
+
+## RIGHT ##
+def flest(x):
+    return min(120 - x, (1800 - 20*x)/12)
+
+## WRONG ##
+def flest(x):
+    return 120 - x
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Optimering med bibetingelser](constraints.qmd) · [Dualproblemet](dual.qmd#opti-g-priser)
+:::

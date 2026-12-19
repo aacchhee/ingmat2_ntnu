@@ -1,0 +1,404 @@
+---
+title: "5 – Overføringsfunksjon og respons"
+---
+
+Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differensialligningen på nytt hvis vi bytter pulsen med en sinuskurve? Vi kan skille det som hører til systemet, fra det som kommer inn i det.
+
+::: {.panel-tabset}
+
+## 5.1 Overføringsfunksjonen {#system}
+
+### Fra differensialligning til blokk
+
+Vi bruker igjen $y''+3y'+2y=f$. Systemet er **lineært** fordi responser kan summeres og skaleres når startverdiene er null. Det er **tidsinvariant** fordi en forsinkelse av hele pådraget gir den samme forsinkelsen av responsen når systemet starter i ro.
+
+Skriv $y''=f-3y'-2y$. Integrerer vi én gang, får vi $y'$, og integrerer vi én gang til, får vi $y$. Det er dette pilene viser. De to nederste pilene fører verdier tilbake til summen.
+
+```{=html}
+<svg viewBox="0 0 432 194" role="img" aria-label="Fra f trekkes 3 ganger y-derivert og 2 ganger y. Resultatet y-dobbeltderivert integreres to ganger til y." style="width:100%;max-width:35rem">
+  <defs><marker id="spiss" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker></defs>
+  <g stroke="currentColor" stroke-width="1.6" fill="none">
+    <circle cx="86" cy="42" r="19"/><rect x="157" y="20" width="55" height="44"/><rect x="293" y="20" width="55" height="44"/>
+    <rect x="159" y="94" width="48" height="28"/><rect x="159" y="148" width="48" height="28"/>
+    <g marker-end="url(#spiss)">
+      <path d="M24 42H66"/><path d="M105 42H156"/><path d="M212 42H292"/><path d="M348 42H405"/>
+      <path d="M249 42V108H207"/><path d="M159 108H96V60"/>
+      <path d="M378 42V162H207"/><path d="M159 162H76V60"/>
+    </g>
+  </g>
+  <g fill="currentColor" font-size="17"><text x="8" y="47">f</text><text x="79" y="48">Σ</text><text x="119" y="30">y″</text><text x="178" y="49">∫</text><text x="242" y="29">y′</text><text x="313" y="49">∫</text><text x="410" y="47">y</text><text x="170" y="114">−3</text><text x="170" y="168">−2</text><circle cx="249" cy="42" r="3"/><circle cx="378" cy="42" r="3"/></g>
+</svg>
+```
+
+I $s$-planet erstattes hver integrasjon fra null med en faktor $1/s$. Med **null startverdier** går vi fra $s^2Y$ via $sY$ til $Y$. Hele skjemaet kan erstattes med én blokk, **overføringsfunksjonen** $H$.
+
+$$
+\begin{aligned}
+H(s)&=\frac{Y(s)}{F(s)}=\frac{1}{s^2+3s+2},\\
+Y(s)&=H(s)F(s).
+\end{aligned}
+$$
+
+For andre startverdier kommer det et ekstra bidrag til $Y$, slik vi så i [kapittel 3](inverse.qmd#poler). Det bidraget må regnes ut for seg.
+
+### Hva betyr produktet i tid?
+
+La $h=\mathcal L^{-1}\{H\}$. For vanlige signaler som er null før start, svarer produktet $HF$ til **konvolusjon** i tid,
+
+$$
+y(t)=(h*f)(t)=\int_0^t h(t-v)f(v)\,dv.
+$$
+
+Hvert tidligere pådrag ved tiden $v$ får vekten $h(t-v)$. Det er derfor en puls som er over, fremdeles kan påvirke svaret. For å se hvorfor transformen blir et produkt, sett $\tau=t-v$ etter å ha byttet integrasjonsrekkefølge. Området $0\le v\le t$ blir $v,\tau\ge0$, og $e^{-st}=e^{-sv}e^{-s\tau}$. De to integralene gir da $F(s)$ og $H(s)$.
+
+## 5.2 Impuls og sprang {#standard}
+
+### Et kort støt
+
+Ved et pådrag $f(t)=\delta(t)$ er $F(s)=1$. Responsen blir derfor selve $h(t)$, kalt **impulsresponsen**. Vi får for $t\geq 0$
+
+$$
+\begin{aligned}
+H(s)&=\frac{1}{(s+1)(s+2)}\\
+&=\frac1{s+1}-\frac1{s+2},\\
+h(t)&=e^{-t}-e^{-2t}.
+\end{aligned}
+$$
+
+Rett før støtet er $h(0^-)=h'(0^-)=0$. Integrerer vi $h''+3h'+2h=\delta$ over et stadig kortere tidsrom rundt null, gir impulsen 1. Selve $h$ er kontinuerlig, så bare hoppet i $h'$ blir igjen på venstre side. Dermed er $h'(0^+)=1$, som også stemmer med formelen.
+
+### En bryter som blir stående på
+
+Ved et enhetssprang er $F(s)=1/s$. **Sprangresponsen** får vi fra delbrøkene
+
+$$
+\frac{H(s)}s=\frac{1}{2s}-\frac1{s+1}+\frac{1}{2(s+2)}.
+$$
+
+Vi kan også lese faktoren $1/s$ som integrasjon og få samme resultat direkte.
+
+$$
+\begin{aligned}
+y_{\text{sprang}}(t)&=\int_0^t h(v)\,dv\\
+&=\frac12-e^{-t}+\frac12e^{-2t}.
+\end{aligned}
+$$
+
+Sprangresponsen nærmer seg $1/2$. Hva blir igjen av differensialligningen hvis vi setter begge de deriverte lik null og lar pådraget være 1?
+
+### To kontroller i SciPy
+
+For en overføringsfunksjon $(a_1s+a_0)/(b_2s^2+b_1s+b_0)$ skriver vi `signal.lti([a1, a0], [b2, b1, b0])`. Ta med nuller for potenser som mangler mellom ledd eller på slutten av en liste. Kurvene viser de håndregnede svarene og punktene er beregnet med SciPy.
+
+```{pyodide-python}
+#| label: laplace-standard
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+system = signal.lti([1], [1, 3, 2])
+t = np.linspace(0, 7, 351)
+h = np.exp(-t) - np.exp(-2*t)
+sprang = 0.5 - np.exp(-t) + 0.5*np.exp(-2*t)
+fig, ax = plt.subplots()
+for metode, formel, navn in [(signal.impulse, h, "Impulsrespons"),
+                              (signal.step, sprang, "Sprangrespons")]:
+    tid, svar = metode(system, T=t)
+    linje, = ax.plot(t, formel, label=navn)
+    ax.plot(tid[::15], svar[::15], "o", color=linje.get_color())
+    print(navn, "største avvik:", np.max(np.abs(svar-formel)))
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+## 5.3 Fra puls til sinus {#sinus}
+
+### Et pådrag vi velger selv
+
+`signal.lsim` beregner responsen fra verdier av et pådrag på et jevnt tidsnett som starter ved eller etter null. Mellom målepunktene bruker funksjonen som standard rette linjer. Vi tar med knekkene ved 1 og 4 sekunder i tidsnettet.
+
+```{pyodide-python}
+#| label: laplace-lsim
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+t = np.linspace(0, 7, 701)
+f = np.interp(t, [0, 1, 4, 7], [0, 3, 0, 0])
+system = signal.lti([1], [1, 3, 2])
+tid, y, _ = signal.lsim(system, U=f, T=t)
+fig, ax = plt.subplots()
+ax.plot(t, f, label="Pådrag")
+ax.plot(tid, y, label="Respons")
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+Sammenlign med [rampesvaret](impulse.qmd#puls). Bytt så ut linjen med `f = np.interp(...)` med `f = 20*np.sin(2*t)`. Hva ser du etter fem sekunder?
+
+### Hva blir igjen etter lang tid?
+
+For $f(t)=20\sin(2t)$ er $F(s)=40/(s^2+4)$. Vi beholder systemet fra forrige fane. Del opp produktet $HF$ med ett ledd per reell pol og en lineær teller over $s^2+4$.
+
+$$
+\begin{aligned}
+Y(s)&=\frac{40}{(s+1)(s+2)(s^2+4)}\\
+&=\frac8{s+1}-\frac5{s+2}-\frac{3s+2}{s^2+4}.
+\end{aligned}
+$$
+
+Den fulle responsen er
+
+$$
+y(t)=8e^{-t}-5e^{-2t}-3\cos(2t)-\sin(2t).
+$$
+
+De to første leddene avtar. Vi kaller denne delen **transienten**. Et ledd $e^{-at}=e^{-t/\tau}$ med $a>0$ har **tidskonstant** $\tau=1/a$. Etter én tidskonstant står omtrent $37\,\%$ igjen. Her er tidskonstantene 1 og $1/2$ sekund.
+
+Den **stasjonære responsen** er den delen som står igjen når transienten har dødd ut. Her svinger den fortsatt,
+
+$$
+y_{\mathrm{ss}}(t)=-3\cos(2t)-\sin(2t).
+$$
+
+Det er differansen $y-y_{\mathrm{ss}}$ som går mot null. Ved fem sekunder er den omtrent $0{,}054$. Hvor lenge vi bør vente, avhenger av hvor stort avvik vi godtar.
+
+## 5.4 Forsterkning og fase {#fase}
+
+### En snarvei til den varige svingningen
+
+Vi ser på stabile systemer med reelle koeffisienter der alle polene til den forkortede, rasjonale overføringsfunksjonen ligger i venstre halvplan, $\operatorname{Re}(s)<0$. Da avtar bidragene fra disse polene. For en sinus med vinkelfrekvens $\omega$ finner vi den varige svingningen ved å sette $s=j\omega$ i $H$.
+
+Det komplekse tallet $H(j\omega)$ har lengde $K=|H(j\omega)|$, **forsterkningen**, og vinkel $\varphi=\arg H(j\omega)$, **faseforskyvningen**. For et sinusformet pådrag med amplitude $A$ får vi
+
+$$
+\begin{aligned}
+f(t)&=A\sin(\omega t),\\
+y_{\mathrm{ss}}(t)&=AK\sin(\omega t+\varphi).
+\end{aligned}
+$$
+
+Samme regel gjelder for cosinus. Vi kan forstå den ved å skrive sinusen som imaginærdelen av $Ae^{j\omega t}$. Faktoren $H(j\omega)=Ke^{j\varphi}$ endrer lengden og legger til en vinkel. Hvis $K=0$, forsvinner denne frekvensen og vi trenger ingen fase.
+
+### Samme svar som med delbrøker
+
+I eksempelet med $20\sin(2t)$ er $\omega=2$ rad/s. Vi får
+
+$$
+H(2j)=\frac1{-2+6j}=\frac{-1-3j}{20}.
+$$
+
+Dermed er $K=1/(2\sqrt{10})$ og $\varphi\approx-108{,}4^\circ$. Begge komponentene er negative. Bruk `atan2` med imaginærdelen først for å få riktig kvadrant. Svaret kommer i radianer. I Python gir `math.degrees(math.atan2(-3, -1))` vinkelen i grader når du har importert `math`. Amplituden blir $20K=\sqrt{10}$.
+
+Siden $\cos\varphi=-1/\sqrt{10}$ og $\sin\varphi=-3/\sqrt{10}$, gir addisjonsformelen for sinus
+
+$$
+\begin{aligned}
+\sqrt{10}\sin(2t+\varphi)
+&=\sqrt{10}(\sin(2t)\cos\varphi\\
+&\qquad+\cos(2t)\sin\varphi)\\
+&=-\sin(2t)-3\cos(2t).
+\end{aligned}
+$$
+
+### Flere frekvenser samtidig
+
+Prøv nå et annet system, $H(s)=10/(s^2+4s+4)$, med pådrag $2+\sin t-4\cos(2t)$. Konstanten har frekvens null. Regn for hver frekvens for seg og legg sammen.
+
+| $\omega$ | $H(j\omega)$ | $K$ | $\varphi$ |
+|:---|:---|:---|:---|
+| $0$ | $10/4$ | $5/2$ | $0^\circ$ |
+| $1$ | $10/(3+4j)$ | $2$ | $-53{,}13^\circ$ |
+| $2$ | $10/(8j)$ | $5/4$ | $-90^\circ$ |
+
+Setter vi $\theta=\arctan(4/3)$, får vi
+
+$$
+\begin{aligned}
+y_{\mathrm{ss}}(t)&=5+2\sin(t-\theta)-5\cos(2t-\pi/2)\\
+&=5+1{,}2\sin t-1{,}6\cos t-5\sin(2t).
+\end{aligned}
+$$
+
+Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?
+
+```{pyodide-python}
+#| label: laplace-frekvenser
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+t = np.linspace(0, 10, 1001)
+f = 2 + np.sin(t) - 4*np.cos(2*t)
+system = signal.lti([10], [1, 4, 4])
+tid, y, _ = signal.lsim(system, U=f, T=t)
+varig = 5 + 1.2*np.sin(t) - 1.6*np.cos(t) - 5*np.sin(2*t)
+fig, ax = plt.subplots()
+ax.plot(tid, y, label="Full respons")
+ax.plot(t, varig, "--", label="Stasjonær respons")
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+## 5.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Fra pådrag til respons
+
+Fullfør `utgang(H, F)`. Du får reelle verdier av overføringsfunksjonen og det transformerte pådraget ved samme $s$. Returner $Y(s)$ for null startverdier.
+
+```{py-exercise}
+#| label: laplace-g-response-utgang
+#| caption: Fra pådrag til respons
+#| task: "Fullfør utgang(H, F). Du får reelle verdier av overføringsfunksjonen og det transformerte pådraget ved samme $s$. Returner $Y(s)$ for null startverdier."
+#| show-test-hints: true
+def utgang(H, F):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.0)) < 1e-8)(utgang(0.5, 6)), "Se på sammenhengen mellom Y, H og F."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(utgang(1, 0)), "Sjekk verdien av utgang(1, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(utgang(-2, 3)), "Sjekk verdien av utgang(-2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.08000000000000002)) < 1e-8)(utgang(0.2, 0.4)), "Sjekk verdien av utgang(0.2, 0.4)."
+
+## RIGHT ##
+def utgang(H, F):
+    return H*F
+
+## WRONG ##
+def utgang(H, F):
+    return H+F
+```
+
+#### 2. To reelle poler
+
+Fullfør `system(s)`. Returner verdien av $H(s)=1/((s+1)(s+2))$ for $s\geq 0$.
+
+```{py-exercise}
+#| label: laplace-g-response-system
+#| caption: To reelle poler
+#| task: "Fullfør system(s). Returner verdien av $H(s)=1/((s+1)(s+2))$ for $s\\geq 0$."
+#| show-test-hints: true
+def system(s):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(system(0)), "Pass på hva som havner i nevneren."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.16666666666666666)) < 1e-8)(system(1)), "Sjekk verdien av system(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.08333333333333333)) < 1e-8)(system(2)), "Sjekk verdien av system(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.26666666666666666)) < 1e-8)(system(0.5)), "Sjekk verdien av system(0.5)."
+
+## RIGHT ##
+def system(s):
+    return 1 / ((s+1)*(s+2))
+
+## WRONG ##
+def system(s):
+    return 1 / (s+1) * (s+2)
+```
+
+#### 3. Amplitude etter lang tid
+
+Fullfør `amplitude(A, K)`. Pådraget har amplitude $A$ og systemet har forsterkning $K$ ved den aktuelle frekvensen. Returner amplituden til den varige svingningen. Begge tall er positive.
+
+```{py-exercise}
+#| label: laplace-g-response-amplitude
+#| caption: Amplitude etter lang tid
+#| task: "Fullfør amplitude(A, K). Pådraget har amplitude $A$ og systemet har forsterkning $K$ ved den aktuelle frekvensen. Returner amplituden til den varige svingningen. Begge tall er positive."
+#| show-test-hints: true
+def amplitude(A, K):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (5.0)) < 1e-8)(amplitude(20, 0.25)), "Vil en forsterkning under én øke eller dempe utslaget?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(amplitude(1, 2)), "Sjekk verdien av amplitude(1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(amplitude(3, 1)), "Sjekk verdien av amplitude(3, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(amplitude(0.5, 0.2)), "Sjekk verdien av amplitude(0.5, 0.2)."
+
+## RIGHT ##
+def amplitude(A, K):
+    return A*K
+
+## WRONG ##
+def amplitude(A, K):
+    return A/K
+```
+
+#### 4. Impulsrespons
+
+Rett `stot(t)`. Et fortegn er feil. Rett koden slik at den gir impulsresponsen til $H(s)=1/((s+1)(s+2))$ for $t\geq 0$.
+
+```{py-exercise}
+#| label: laplace-g-response-stot
+#| caption: Impulsrespons
+#| task: "Rett stot(t). Et fortegn er feil. Rett koden slik at den gir impulsresponsen til $H(s)=1/((s+1)(s+2))$ for $t\\geq 0$."
+#| show-test-hints: true
+import math
+
+def stot(t):
+    return math.exp(-t)+math.exp(-2*t)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(stot(0)), "Start med å undersøke responsen ved tid null."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.23254415793482963)) < 1e-8)(stot(1)), "Sjekk verdien av stot(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.11701964434787852)) < 1e-8)(stot(2)), "Sjekk verdien av stot(2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.1920065845876915)) < 1e-8)(stot(0.3)), "Sjekk verdien av stot(0.3)."
+
+## RIGHT ##
+import math
+
+def stot(t):
+    return math.exp(-t)-math.exp(-2*t)
+
+## WRONG ##
+import math
+
+def stot(t):
+    return math.exp(-t)+math.exp(-2*t)
+```
+
+#### 5. Varig svingning
+
+Rett `varig(t)`. Koden gir hele responsen på $20\sin(2t)$ i fane 5.3. Endre den slik at den bare returnerer den stasjonære delen ved $t\geq 0$.
+
+```{py-exercise}
+#| label: laplace-g-response-varig
+#| caption: Varig svingning
+#| task: "Rett varig(t). Koden gir hele responsen på $20\\sin(2t)$ i fane 5.3. Endre den slik at den bare returnerer den stasjonære delen ved $t\\geq 0$."
+#| show-test-hints: true
+import math
+
+def varig(t):
+    return 8*math.exp(-t)-5*math.exp(-2*t)-3*math.cos(2*t)-math.sin(2*t)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-3.0)) < 1e-8)(varig(0)), "Hvilke ledd går mot null når tiden øker?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.33914308281574557)) < 1e-8)(varig(1)), "Sjekk verdien av varig(1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.4623779024123156)) < 1e-8)(varig(0.5)), "Sjekk verdien av varig(0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-2.601095361752172)) < 1e-8)(varig(3)), "Sjekk verdien av varig(3)."
+
+## RIGHT ##
+import math
+
+def varig(t):
+    return -3*math.cos(2*t)-math.sin(2*t)
+
+## WRONG ##
+import math
+
+def varig(t):
+    return 8*math.exp(-t)-5*math.exp(-2*t)-3*math.cos(2*t)-math.sin(2*t)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Trekantpulsen](impulse.qmd#puls) · [Høypassfilter](filters.qmd#filter)
+:::

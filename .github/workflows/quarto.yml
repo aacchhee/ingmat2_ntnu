@@ -36,7 +36,7 @@ jobs:
         env:
           OPENBLAS_NUM_THREADS: "1"
         run: |
-          python -m pip install numpy matplotlib
+          python -m pip install numpy matplotlib scipy
           for check in scripts/check-*.py; do python "$check" || exit 1; done
       - name: Build and check all configured courses
         env:

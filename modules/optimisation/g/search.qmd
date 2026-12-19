@@ -1,0 +1,373 @@
+---
+title: "1 – Hvordan finner vi det beste valget?"
+---
+
+Hvor skal vi plassere en pilar under ei bru? Vi kan prøve noen plasseringer og velge den billigste. Hvordan vet vi om det finnes en bedre plassering mellom dem?
+
+::: {.panel-tabset}
+
+## 1.1 Hvor skal pilaren stå? {#opti-g-search-bru}
+
+### To spenn over elva
+
+Elva er 30 meter bred. Setter vi pilaren 10 meter fra venstre bredd, blir det ene spennet 10 meter og det andre 20 meter. Flytter vi pilaren én meter mot høyre, blir det første spennet lengre og det andre kortere.
+
+```{=html}
+<svg viewBox="0 0 450 143" role="img" aria-label="Bru med en pilar ti meter fra venstre bredd. Spennene er ti og tjue meter." style="max-width:32rem;width:100%">
+  <path d="M28 86H422V119H28Z" fill="#62b5d4" fill-opacity=".35"/>
+  <path d="M28 120V52H422V120M159 52V120" fill="none" stroke="#637989" stroke-width="8"/>
+  <path d="M28 42V25M159 42V25M422 42V25M28 34H159H422" stroke="currentColor" fill="none"/>
+  <g text-anchor="middle" font-size="15" fill="currentColor">
+    <text x="94" y="21">10 m</text><text x="290" y="21">20 m</text>
+    <text x="94" y="76">x</text><text x="290" y="76">30 − x</text><text x="159" y="138">Pilar</text>
+  </g>
+</svg>
+```
+
+Lange spenn kan bli dyre. Vi prøver en enkel modell der kostnaden for hvert spenn er proporsjonal med kvadratet av lengden. I valgte kostnadsenheter får vi
+
+$$
+K(x)=x^2+(30-x)^2.
+$$
+
+Ved $x=10$ blir kostnaden $10^2+20^2=500$. Hva tror du skjer om vi flytter pilaren fem meter mot høyre?
+
+```{pyodide-python}
+#| label: opti-g-search-spenn
+def kostnad(x):
+    return x**2 + (30-x)**2
+
+for x in [10, 15, 20]:
+    print("Plassering i meter", x, "  Kostnad", kostnad(x))
+```
+
+Når spennene er like lange, får vi 450. Begge de andre plasseringene gir 500. Vi kan kontrollere alle plasseringene på én gang. Skriver vi om uttrykket, får vi
+
+$$
+K(x)=2(x-15)^2+450.
+$$
+
+Kvadratet er aldri negativt og blir null akkurat når $x=15$. Dermed er 450 den laveste kostnaden i modellen.
+
+### Hvilke valg er tillatt?
+
+- **Variabelen** $x$ er plasseringen vi kan velge.
+- **Parameteren** 30 er bredden på elva. Den er gitt når vi skal finne plasseringen.
+- **Målfunksjonen** $K$ gir kostnaden vi vil gjøre minst mulig.
+- **Bibetingelsene** er krav valget må oppfylle. Hvis begge spenn må være minst 8 meter, får vi $x\ge 8$ og $30-x\ge 8$.
+
+Begge krav må holde samtidig. Det **tillatte området** er snittet av de to områdene, altså intervallet $[8,22]$. Hakeparentesene betyr at begge endepunktene er med.
+
+Anta nå at båtene trenger minst 18 meter fri bredde til høyre for pilaren. Da krever vi også $30-x\ge 18$. Hvilke plasseringer er igjen? Prøv dem ved å endre listen i koden.
+
+Vi får $8\le x\le12$. Plasseringen nærmest 15 er nå $x=12$, så den beste tillatte plasseringen ligger på randen. Kravet øker kostnaden til $12^2+18^2=468$. For ei virkelig bru ville vi også trengt opplysninger om blant annet grunnforhold, laster og materialer.
+
+## 1.2 Punkt eller verdi? {#opti-g-search-min}
+
+### To bunner
+
+Tenk deg en profil som består av rette linjestykker mellom målepunktene i tabellen. Hvor ligger den laveste bunnen, og hvor lavt ligger den?
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 |
+|:--|--:|--:|--:|--:|--:|--:|
+| $f(x)$ | 2 | 0 | 1 | 0 | $-1$ | 0 |
+
+Koden tegner profilen. `np.argmin` finner plassen til den minste verdien i listen. Python teller fra null. Prøv å endre den første høyden fra 2 til $-2$.
+
+```{pyodide-python}
+#| label: opti-g-search-profil
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = [0, 1, 2, 3, 4, 5]
+hoyde = [2, 0, 1, 0, -1, 0]
+i = np.argmin(hoyde)
+print("Lavest ved x =", x[i], "  Høyde =", hoyde[i])
+
+fig, ax = plt.subplots()
+ax.plot(x, hoyde, "o-")
+ax.scatter(x[i], hoyde[i], s=100, color="crimson", zorder=3)
+ax.set(xlabel="Posisjon x", ylabel="Høyde f(x)")
+ax.grid(alpha=0.3)
+plt.show()
+```
+
+I den opprinnelige profilen går det oppover på begge sider av $x=1$. Det er et **lokalt minimumspunkt**. Ved $x=4$ er høyden lavest på hele intervallet. Dette er et **globalt minimumspunkt**. På hvert rett linjestykke ligger høydene mellom høydene i endepunktene, så her var det nok å undersøke punktene i tabellen.
+
+| Spørsmål | Skrivemåte | Svar |
+|:--|:--|:--|
+| Hvor ligger bunnen? | $\displaystyle\arg\min_{0\le x\le5} f(x)$ | $4$ |
+| Hva er den minste verdien? | $\displaystyle\min_{0\le x\le5} f(x)$ | $-1$ |
+
+Tilsvarende finner vi maksimumspunktet ved $x=0$ og maksimalverdien $2$. Husk endepunktene. Flere punkter kan dele samme minste verdi. Da gir `np.argmin` den første av plassene som deler den.
+
+## 1.3 Gitter eller tilfeldige punkt? {#opti-g-search-gitter}
+
+### Kan vi bomme på midten?
+
+Vi leter etter bunnen av skålen $f(x,y)=x^2+y^2$ i kvadratet $[-1,1]\times[-1,1]$. Vi kjenner svaret på forhånd. Bare i $(0,0)$ blir begge kvadratene null. Det gjør skålen nyttig når vi skal teste en søkemetode.
+
+I et **gittersøk** velger vi noen faste verdier for hver koordinat og prøver alle kombinasjonene. Med fire jevnt fordelte verdier fra $-1$ til $1$ får vi
+
+$$
+-1,\quad -\tfrac13,\quad \tfrac13,\quad 1.
+$$
+
+Hvor mange av de 16 punktene ligger like nær origo? Kjør koden med `n = 4` og deretter med `n = 5`. Den indre løkken går gjennom alle $y$ for hver $x$.
+
+```{pyodide-python}
+#| label: opti-g-search-rutenett
+import numpy as np
+import matplotlib.pyplot as plt
+
+n = 4
+akse = np.linspace(-1, 1, n)
+best = 2  # verdien i det første hjørnet (-1, -1)
+for x in akse:
+    for y in akse:
+        verdi = x**2 + y**2
+        best = min(best, verdi)
+
+print("Antall punkt", n*n, "  Minste verdi på gitteret", best)
+X, Y = np.meshgrid(akse, akse)
+fig, ax = plt.subplots(layout="constrained")
+ax.scatter(X, Y, label="Gitterpunkt")
+ax.scatter(0, 0, marker="x", color="crimson", s=100, label="Bunnen")
+ax.set(xlabel="x", ylabel="y", aspect="equal")
+ax.legend(loc="upper left", bbox_to_anchor=(1, 1))
+plt.show()
+```
+
+`np.linspace` tar med begge endepunktene. Med fire verdier på hver akse ligger de fire nærmeste punktene i $(\pm 1/3,\pm 1/3)$. Alle gir $2/9$. Med fem verdier kommer null med på begge aksene. Da treffer vi bunnen.
+
+På dette symmetriske intervallet vil et partall punkter per akse alltid gi en liten åpning rundt null. Også 100 punkter per akse bommer på origo. Dobler vi antallet per akse, må vi regne ut fire ganger så mange funksjonsverdier.
+
+### Samme antall forsøk
+
+Hva om vi bruker de 16 forsøkene på tilfeldige punkt i det samme kvadratet? Nå kan et punkt havne tett ved bunnen, mens andre deler av kvadratet kan stå tomme.
+
+`uniform(-1, 1)` trekker et tall jevnt fordelt mellom $-1$ og $1$. Tallet i `seed` gjør at vi kan gjenta forsøket. Bytt 7 med 8 og sammenlign med gittersøket.
+
+```{pyodide-python}
+#| label: opti-g-search-trekk
+import random
+import matplotlib.pyplot as plt
+
+random.seed(7)
+best = 2
+fig, ax = plt.subplots()
+for i in range(16):
+    x = random.uniform(-1, 1)
+    y = random.uniform(-1, 1)
+    best = min(best, x**2 + y**2)
+    ax.plot(x, y, "o", color="tab:blue")
+
+print("Minste verdi blant de 16 punktene", best)
+ax.scatter(0, 0, marker="x", color="crimson", s=100)
+ax.set(xlabel="x", ylabel="y", xlim=(-1, 1), ylim=(-1, 1), aspect="equal")
+plt.show()
+```
+
+Med 7 får vi omtrent $0{,}0665$. Det er lavere enn $2/9$, men vi vet at det finnes en enda lavere verdi. Både gitteret og det tilfeldige søket forteller oss hva som er best **blant punktene vi har prøvd**. En garanti for hele området krever et eget argument.
+
+## 1.4 Fire like gode løsninger {#opti-g-search-start}
+
+### Hvilken dal havner vi i?
+
+Se på Himmelblaus funksjon
+
+$$
+f(x,y)=(x^2+y-11)^2+(x+y^2-7)^2.
+$$
+
+Prøv $(3,2)$ for hånd. Begge parentesene blir null. Siden en sum av kvadrater aldri er negativ, har vi funnet et globalt minimumspunkt. Kan det finnes flere?
+
+Kartet viser nivåkurver. De innerste kurvene omgir områder med små funksjonsverdier. Finn én dal i hver av de fire delene av kartet.
+
+```{pyodide-python}
+#| label: opti-g-search-kart
+import numpy as np
+import matplotlib.pyplot as plt
+
+akse = np.linspace(-6, 6, 241)
+x, y = np.meshgrid(akse, akse)
+f = (x**2 + y - 11)**2 + (x + y**2 - 7)**2
+
+fig, ax = plt.subplots()
+kurver = ax.contour(x, y, f, levels=[1, 10, 40, 100, 200, 400])
+ax.clabel(kurver, levels=[10, 40, 100, 200])
+ax.set(xlabel="x", ylabel="y", aspect="equal")
+plt.show()
+```
+
+Vi bruker `minimize` fra SciPy til et **lokalt søk**. Vi gir den et startpunkt og en funksjon som tar imot koordinatene som et par. Før du kjører koden, velg hvilken dal du tror søket finner fra $(4,4)$. Prøv så $(-4,4)$, $(-4,-4)$ og $(4,-4)$.
+
+```{pyodide-python}
+#| label: opti-g-search-himmelblau
+from scipy.optimize import minimize
+
+def f(punkt):
+    x, y = punkt
+    return (x**2 + y - 11)**2 + (x + y**2 - 7)**2
+
+start = [4, 4]
+svar = minimize(f, start)
+print("Lyktes søket?", svar.success)
+print("Punkt", svar.x)
+print("Verdi", svar.fun)
+```
+
+| Startpunkt | $x$ ved slutten av søket | $y$ ved slutten av søket |
+|:--|--:|--:|
+| $(4,4)$ | $3$ | $2$ |
+| $(-4,4)$ | $-2{,}805$ | $3{,}131$ |
+| $(-4,-4)$ | $-3{,}779$ | $-3{,}283$ |
+| $(4,-4)$ | $3{,}584$ | $-1{,}848$ |
+
+Tabellen viser avrundede koordinater. Funksjonsverdiene før vi runder av, er svært nær null. Her finner vi fire ulike bunner med samme minste verdi.
+
+`svar.x` er punktet løseren foreslår, og `svar.fun` er verdien der. `svar.success` forteller om løseren nådde sitt eget stoppmål. Det er summen av kvadrater som forklarer hvorfor ingen kan komme under null. Når vi ikke kjenner en slik grense, er det særlig nyttig å prøve flere startpunkt og sammenligne svarene.
+
+## 1.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi svaret tilbake. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+
+#### 1. Lengden på høyre spenn
+
+Ei bru er `bredde` meter lang. Pilaren står `x` meter fra venstre ende. Fullfør `hoyre(bredde, x)` slik at du får lengden i meter fra pilaren til høyre ende.
+
+```{py-exercise}
+#| label: opti-g-search-hoyre
+#| caption: Lengden på høyre spenn
+#| task: Fullfør hoyre(bredde, x). Brua er bredde meter lang. Pilaren står x meter fra venstre ende. Returner avstanden fra pilaren til høyre ende.
+#| show-test-hints: true
+def hoyre(bredde, x):
+    pass
+
+## TESTS ##
+assert hoyre(30, 12) == 18, "De to spennene skal til sammen måle 30 meter."
+assert hoyre(42, 12) == 30, "Bruk bredden som kommer inn i funksjonen."
+assert hoyre(20, 15.5) == 4.5, "Lengden kan inneholde en halv meter."
+
+## RIGHT ##
+def hoyre(bredde, x):
+    return bredde - x
+
+## WRONG ##
+def hoyre(bredde, x):
+    return x
+```
+
+#### 2. Antall forsøk
+
+Et rektangulært gitter har `nx` ulike $x$-verdier og `ny` ulike $y$-verdier. Fullfør `antall(nx, ny)` slik at den returnerer antall punkt vi undersøker.
+
+```{py-exercise}
+#| label: opti-g-search-antall
+#| caption: Antall forsøk
+#| task: Fullfør antall(nx, ny). Vi prøver alle kombinasjoner av nx ulike x-verdier og ny ulike y-verdier. Returner antall punkt.
+#| show-test-hints: true
+def antall(nx, ny):
+    pass
+
+## TESTS ##
+assert antall(4, 4) == 16, "Fire rader har fire punkt hver."
+assert antall(3, 5) == 15, "Et gitter kan ha ulikt antall punkt langs aksene."
+assert antall(1, 7) == 7, "Én x-verdi gir én hel kolonne."
+
+## RIGHT ##
+def antall(nx, ny):
+    return nx * ny
+
+## WRONG ##
+def antall(nx, ny):
+    return nx + ny
+```
+
+#### 3. Et nytt punkt i skålen
+
+Den laveste verdien vi har sett, er `best`. Vi prøver nå $(x,y)$ i skålen $f(x,y)=x^2+y^2$. Fullfør `oppdater(best, x, y)` slik at den returnerer den laveste verdien vi har sett etter forsøket.
+
+```{py-exercise}
+#| label: opti-g-search-oppdater
+#| caption: Et nytt punkt i skålen
+#| task: Fullfør oppdater(best, x, y). Sammenlign best med x**2 + y**2. Returner den minste av de to verdiene.
+#| show-test-hints: true
+def oppdater(best, x, y):
+    pass
+
+## TESTS ##
+assert oppdater(8, -2, 1) == 5, "Kvadrer begge koordinatene før du legger sammen."
+assert oppdater(3, 2, 2) == 3, "Behold den gamle verdien når det nye punktet ligger høyere."
+assert oppdater(2, 0.5, 0.5) == 0.5, "Legg sammen kvadratene uten å ta kvadratroten."
+
+## RIGHT ##
+def oppdater(best, x, y):
+    return min(best, x**2 + y**2)
+
+## WRONG ##
+def oppdater(best, x, y):
+    return x**2 + y**2
+```
+
+#### 4. Finn plasseringen
+
+Vi har to mulige plasseringer `x1` og `x2` med kostnader `k1` og `k2`. Rett `velg` slik at du får **plasseringen** med lavest kostnad. Velg den første hvis kostnadene er like.
+
+```{py-exercise}
+#| label: opti-g-search-velg
+#| caption: Finn plasseringen
+#| task: Rett velg(x1, k1, x2, k2). Returner plasseringen med lavest kostnad. Velg den første ved lik kostnad.
+#| show-test-hints: true
+def velg(x1, k1, x2, k2):
+    if k1 <= k2:
+        return k1
+    return k2
+
+## TESTS ##
+assert velg(8, 150, 9, 180) == 8, "Når første tilbud er billigst, skal du gi tilbake x1."
+assert velg(8, 180, 12, 145) == 12, "Hvilken plassering hører sammen med k2?"
+assert velg(14, 160, 16, 160) == 14, "Behold det første punktet ved lik kostnad."
+
+## RIGHT ##
+def velg(x1, k1, x2, k2):
+    if k1 <= k2:
+        return x1
+    return x2
+
+## WRONG ##
+def velg(x1, k1, x2, k2):
+    return min(k1, k2)
+```
+
+#### 5. Flytt bunnen
+
+Startkoden har bunnen i $(0,0)$. Endre `skal(x, y)` slik at funksjonen blir $f(x,y)=(x-1)^2+(y-2)^2+4$.
+
+```{py-exercise}
+#| label: opti-g-search-skal
+#| caption: Flytt bunnen
+#| task: Endre skal(x, y) slik at den returnerer (x-1)**2 + (y-2)**2 + 4.
+#| show-test-hints: true
+def skal(x, y):
+    return x**2 + y**2
+
+## TESTS ##
+assert skal(1, 2) == 4, "I bunnen er begge kvadratene null. Husk høyden 4."
+assert skal(-1, 2) == 8, "Hele forskjellen mellom x og 1 skal kvadreres."
+assert skal(1, 5) == 13, "Ved x lik 1 er det bare høyden og y-leddet som bidrar."
+
+## RIGHT ##
+def skal(x, y):
+    return (x-1)**2 + (y-2)**2 + 4
+
+## WRONG ##
+def skal(x, y):
+    return (x-1)**2 + (y-2)**2
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Optimering på et område](extrema.qmd#optimering) · [Gradientmetoden](descent.qmd#opti-g-descent-steg)
+:::

@@ -1,0 +1,404 @@
+---
+title: "2 – Gradientmetoden og Newtons metode"
+---
+
+Du står på en skråning. Du kjenner retningen som går brattest nedover der du står. Hvor langt kan du gå i den retningen før bakken begynner å stige igjen?
+
+::: {.panel-tabset}
+
+## 2.1 Det første steget {#opti-g-descent-steg}
+
+### Forbi bunnen
+
+Tenk deg et snitt gjennom en dal med høyde $f(x)=(x-2)^2+5$. Du står ved $x=3$. Her er $f(3)=6$ og stigningstallet $f'(3)=2$. Går du én enhet mot venstre, treffer du bunnen. Går du to, er du like høyt som du startet.
+
+I **gradientmetoden** går vi mot venstre når den deriverte er positiv, og mot høyre når den er negativ. Vi velger et positivt tall $\alpha$ som styrer hvor langt vi går. Den nye posisjonen er
+
+$$
+x_{\text{ny}}=x-\alpha f'(x).
+$$
+
+Prøv først $\alpha=1$. Da får vi $x_{\text{ny}}=3-1\cdot 2=1$. Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$?
+
+```{pyodide-python}
+#| label: opti-g-descent-snitt
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x):
+    return (x-2)**2 + 5
+
+x = 3
+alfa = 1
+ny = x - alfa * (2*x - 4)
+print("Nytt punkt", ny, "  Høyde", f(ny))
+
+t = np.linspace(0, 4, 101)
+fig, ax = plt.subplots()
+ax.plot(t, f(t))
+ax.scatter(x, f(x), label="Start", zorder=3)
+ax.scatter(ny, f(ny), label="Etter ett steg", zorder=3)
+ax.set(xlabel="Posisjon x", ylabel="Høyde f(x)")
+ax.legend()
+plt.show()
+```
+
+Med $\alpha=0{,}5$ kommer vi til $x=2$. Med $\alpha=1{,}25$ havner vi ved $x=0{,}5$, der høyden er $7{,}25$. Selv når vi starter i riktig retning, kan et langt steg bringe oss høyere opp.
+
+### To koordinater
+
+Vi skal nå minimere en funksjon uten bibetingelser. På kartet kan vi bevege oss både østover og nordover. Høyden er
+
+$$
+f(x,y)=(x-2)^2+(y+1)^2+5.
+$$
+
+Vi ser av kvadratene at bunnen er i $(2,-1)$, med høyde $5$. La oss bruke det til å kontrollere metoden. Fra fellesmodulen kjenner vi **gradienten**, paret av partiellderiverte,
+
+$$
+\nabla f(x,y)=(2x-4,\,2y+2).
+$$
+
+Gradienten peker brattest oppover når den er ulik null. Den motsatte retningen peker brattest nedover. Vi trekker derfor $\alpha$ ganger gradienten fra punktet der vi står. I $(3,2)$ er gradienten $(2,6)$. Med $\alpha=1/4$ får vi
+
+$$
+x_{\text{ny}}=3-\tfrac14\cdot2=2{,}5,\qquad
+y_{\text{ny}}=2-\tfrac14\cdot6=0{,}5.
+$$
+
+Regn ut neste punkt for hånd. Kjør så fire steg og sammenlign med svaret ditt. Prøv også `alfa = 1`.
+
+```{pyodide-python}
+#| label: opti-g-descent-fire-steg
+x, y = 3, 2
+alfa = 0.25
+for k in range(4):
+    gx = 2*x - 4
+    gy = 2*y + 2
+    x = x - alfa*gx
+    y = y - alfa*gy
+    print("Steg", k+1, "  Punkt", x, y)
+```
+
+Vi regner ut **begge** de deriverte i det gamle punktet før vi flytter på noen av koordinatene. Å gjenta en slik oppdatering kalles å **iterere**.
+
+Med $\alpha=1/4$ kommer vi til $(2{,}25,-0{,}25)$ etter to steg. Avstanden til bunnen halveres for hvert steg. Med $\alpha=1$ veksler vi mellom $(3,2)$ og $(1,-4)$. Høyden er 15 i begge punktene.
+
+## 2.2 Når kan vi stoppe? {#opti-g-descent-stopp}
+
+### Nær nok til å stoppe
+
+Hvis avstanden halveres ved hvert steg, kan vi komme svært nær bunnen før vi treffer den nøyaktig. Vanligvis kjenner vi heller ikke bunnpunktet på forhånd. Hva kan vi måle i punktet der vi står?
+
+På skålen $f(x,y)=(x-2)^2+(y+1)^2+5$ blir bakken slakere mot bunnen. Vi måler lengden til gradienten med Pytagoras. Skriver vi gradienten som $(g_x,g_y)$, er lengden
+
+$$
+\|\nabla f\|=\sqrt{g_x^2+g_y^2}.
+$$
+
+I $(3,2)$ er lengden $\sqrt{2^2+6^2}=\sqrt{40}\approx6{,}32$. Vi vil stoppe når den er mindre enn $0{,}01$. Denne grensen kaller vi **toleransen**.
+
+### Prøv en strengere toleranse
+
+Vi sjekker lengden før hvert steg. `break` avslutter løkken. For å unngå at vi fortsetter i det uendelige, setter vi også en grense på 30 steg. Prøv først `tol = 0.001` og deretter `alfa = 1`.
+
+```{pyodide-python}
+#| label: opti-g-descent-toleranse
+from math import sqrt
+
+x, y = 3, 2
+alfa = 0.25
+tol = 0.01
+maks_steg = 30
+
+for k in range(maks_steg + 1):
+    gx, gy = 2*x - 4, 2*y + 2
+    lengde = sqrt(gx**2 + gy**2)
+    if lengde < tol:
+        print("Liten gradient etter", k, "steg")
+        break
+    if k == maks_steg:
+        print("Nådde grensen for antall steg")
+        break
+    x = x - alfa*gx
+    y = y - alfa*gy
+
+print("Punkt", x, y, "  Gradientlengde", lengde)
+```
+
+Med de opprinnelige tallene stopper vi etter 10 steg. Da er gradientlengden omtrent $0{,}0062$. Vi kontrollerer også startpunktet, så den første sjekken skjer når `k` er null. Med $\alpha=1$ når vi grensen på 30 steg uten å oppfylle toleransen.
+
+En liten gradient forteller at terrenget er nesten flatt akkurat her. Det kan også skje på en topp eller i et sadelpunkt. Derfor må vi til slutt undersøke hva slags punkt vi har funnet.
+
+## 2.3 Kortere steg {#opti-g-descent-halvering}
+
+### En smalere dal
+
+Vi beholder bunnen i $(2,-1)$ og gjør dalen brattere i $y$-retningen. Den nye målfunksjonen er
+
+$$
+f(x,y)=(x-2)^2+4(y+1)^2+5.
+$$
+
+Nå er gradienten $(2x-4,8(y+1))$. Fra $(3,2)$ er den $(2,24)$. Med $\alpha=1/2$ kommer vi til $(2,-10)$. Vi treffer riktig $x$ med én gang, men drar altfor langt i $y$-retningen. Høyden stiger fra 42 til 329.
+
+### Prøv fra samme start
+
+Vi **halverer** $\alpha$ til vi finner en lavere verdi. Hvert forsøk starter fra det samme punktet. Hva blir den første verdien av $\alpha$ som virker?
+
+```{pyodide-python}
+#| label: opti-g-descent-halver
+def f(x, y):
+    return (x-2)**2 + 4*(y+1)**2 + 5
+
+x, y = 3, 2
+gx, gy = 2*x - 4, 8*(y+1)
+alfa = 0.5
+for forsok in range(8):
+    ny_x = x - alfa*gx
+    ny_y = y - alfa*gy
+    print("Steglengde", alfa, "  Høyde", f(ny_x, ny_y))
+    if f(ny_x, ny_y) < f(x, y):
+        print("Godtar punktet", ny_x, ny_y)
+        break
+    alfa = alfa / 2
+```
+
+Med $\alpha=1/4$ blir punktet $(2{,}5,-4)$ og høyden $41{,}25$. Det er lavere enn 42, så vi godtar steget. Prøv å starte med `alfa = 0.125`. Da blir høyden bare $5{,}5625$. Testen finner et steg som gir nedgang. Den kan godta et steg selv om et kortere steg hadde gitt større nedgang.
+
+I en hel iterasjon sjekker vi først om gradienten er liten. Hvis ingen forsøk gir nedgang, bør vi stoppe og melde fra. Vi har da ingen grunn til å flytte til det siste prøvepunktet.
+
+## 2.4 Newtons metode {#opti-g-descent-newton}
+
+### Bruk krumningen
+
+En bratt bakke kan flate ut rett foran oss. Newtons metode bruker både helningen og hvor raskt helningen endrer seg. For en funksjon av én variabel leter vi etter et punkt med $f'(x)=0$.
+
+Vi bruker tangenten til grafen til $f'$ i $x$. For en liten flytting $p$ gir den anslaget
+
+$$
+f'(x+p)\approx f'(x)+f''(x)p.
+$$
+
+Setter vi høyresiden lik null og løser for $p$, får vi for $f''(x)\ne0$
+
+$$
+p=-\frac{f'(x)}{f''(x)},\qquad x_{\text{ny}}=x+p.
+$$
+
+For $f(x)=(x-2)^2+5$ ved $x=3$ blir $p=-2/2=-1$. Vi lander i bunnen på ett steg. Hvordan går det på en kurve som endrer krumning?
+
+Prøv $f(x)=x^4+x^2$. Den har bunn i null. Her er $f'(x)=4x^3+2x$ og $f''(x)=12x^2+2$. Fra $x=1$ gir første steg $1-6/14=4/7$.
+
+```{pyodide-python}
+#| label: opti-g-descent-newton-1d
+x = 1
+for k in range(4):
+    forste = 4*x**3 + 2*x
+    andre = 12*x**2 + 2
+    x = x - forste / andre
+    print("Steg", k+1, "  x =", x)
+```
+
+Her må vi beregne helningen og krumningen på nytt etter hvert steg. Tangenten til $f'$ ga et anslag. For den første parabelen er $f'$ selv en rett linje, så tangenten traff nøyaktig.
+
+### To små ligninger
+
+Vi går tilbake til skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Vi vil flytte oss fra $(3,2)$ med $p_x$ langs den ene aksen og $p_y$ langs den andre. Setter vi begge partiellderiverte i det nye punktet lik null, får vi
+
+$$
+\begin{aligned}
+2(3+p_x)-4&=0 &&\Longrightarrow& 2p_x&=-2,\\
+2(2+p_y)+2&=0 &&\Longrightarrow& 2p_y&=-6.
+\end{aligned}
+$$
+
+Dermed er flyttingen $(-1,-3)$. Prøv først skålen over. Sett så `vekt = 4` for å bruke den smalere dalen fra forrige fane. Hva skjer med steget?
+
+```{pyodide-python}
+#| label: opti-g-descent-newton-2d
+x, y = 3, 2
+vekt = 1
+gx, gy = 2*(x-2), 2*vekt*(y+1)
+px = -gx / 2
+py = -gy / (2*vekt)
+x = x + px
+y = y + py
+print("Nytt punkt", x, y)
+print("Høyde", (x-2)**2 + vekt*(y+1)**2 + 5)
+```
+
+Begge forsøk gir $(2,-1)$ med verdi 5. I den smale dalen blir den andre ligningen $8p_y=-24$. Både helningen og krumningen i $y$-retningen blir fire ganger så store. Forholdet mellom dem er uendret.
+
+### Når koordinatene påvirker hverandre
+
+Hvis funksjonen har et ledd som $xy$, vil helningen i én retning også avhenge av den andre koordinaten. Da må vi løse de to Newton-ligningene sammen.
+
+$$
+\begin{aligned}
+f_{xx}p_x+f_{xy}p_y&=-f_x,\\
+f_{yx}p_x+f_{yy}p_y&=-f_y.
+\end{aligned}
+$$
+
+Alle deriverte regnes ut i punktet der vi står. Tallene på venstre side er de fire andrederiverte i hessematrisen fra fellesmodulen. I de to skålene var $f_{xy}=f_{yx}=0$. Derfor kunne vi løse én ligning om gangen.
+
+### Kan Newton treffe et sadelpunkt?
+
+Prøv $f(x,y)=x^2+y^2-3xy$. I origo er begge partiellderiverte null. For en start i $(1,1)$ blir Newtons ligninger $2p_x-3p_y=1$ og $-3p_x+2p_y=1$. Flyttingen $(-1,-1)$ oppfyller begge. Dermed havner vi i origo.
+
+Undersøk hva som skjer langs de to linjene $y=x$ og $y=-x$ gjennom origo.
+
+```{pyodide-python}
+#| label: opti-g-descent-sadel
+def f(x, y):
+    return x**2 + y**2 - 3*x*y
+
+for t in [-0.1, 0, 0.1]:
+    print("t =", t, "  f(t,t) =", f(t, t), "  f(t,-t) =", f(t, -t))
+```
+
+Langs den første linjen er $f(t,t)=-t^2$. Langs den andre er $f(t,-t)=5t^2$. Vilkårlig nær origo finner vi både lavere og høyere verdier. Vi traff et **sadelpunkt**. Når du bruker Newton til å finne et stasjonært punkt, må du også avgjøre om det er et minimum.
+
+## 2.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi svaret tilbake. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+
+#### 1. Ett steg i én variabel
+
+Du står ved `x` og kjenner den deriverte `g`. Fullfør `steg(x, g, alfa)` slik at den returnerer den nye posisjonen etter ett steg med gradientmetoden.
+
+```{py-exercise}
+#| label: opti-g-descent-ett-steg
+#| caption: Ett steg i én variabel
+#| task: Fullfør steg(x, g, alfa). Den deriverte i x er g. Returner den nye posisjonen etter ett steg med gradientmetoden med steglengde alfa.
+#| show-test-hints: true
+def steg(x, g, alfa):
+    pass
+
+## TESTS ##
+assert steg(5, 2, 0.5) == 4, "En positiv derivert betyr at vi skal mot venstre."
+assert steg(1, -6, 0.25) == 2.5, "Når den deriverte er negativ, øker x."
+assert steg(-3, 0, 1) == -3, "Uten helning beholder vi utgangspunktet."
+
+## RIGHT ##
+def steg(x, g, alfa):
+    return x - alfa*g
+
+## WRONG ##
+def steg(x, g, alfa):
+    return x + alfa*g
+```
+
+#### 2. Er gradienten liten?
+
+Fullfør `stopp(gx, gy, tol)`. Returner `True` når lengden av gradienten er strengt mindre enn den positive toleransen, ellers `False`. Du kan bruke `tall**0.5` for å finne en kvadratrot.
+
+```{py-exercise}
+#| label: opti-g-descent-liten
+#| caption: Er gradienten liten?
+#| task: Fullfør stopp(gx, gy, tol). Returner True hvis lengden av gradienten er strengt mindre enn tol, ellers False. Bruk gjerne tall**0.5 for kvadratrot.
+#| show-test-hints: true
+def stopp(gx, gy, tol):
+    pass
+
+## TESTS ##
+assert stopp(3, 4, 6) is True, "Gradienten (3, 4) har lengde 5."
+assert stopp(3, 4, 5) is False, "Ved likhet har vi ennå ikke kommet under grensen."
+assert stopp(-4, -4, 5) is False, "To små komponenter kan til sammen gi en for stor lengde."
+assert stopp(0, 0, 0.01) is True, "Nullgradienten har lengde null."
+
+## RIGHT ##
+def stopp(gx, gy, tol):
+    return (gx**2 + gy**2)**0.5 < tol
+
+## WRONG ##
+def stopp(gx, gy, tol):
+    return gx < tol and gy < tol
+```
+
+#### 3. Hvilken steglengde prøver vi nå?
+
+Fullfør `lengde(alfa, gammel, ny)`. Behold `alfa` hvis den nye funksjonsverdien er lavere enn den gamle. Ellers skal du returnere halve steglengden.
+
+```{py-exercise}
+#| label: opti-g-descent-ny-lengde
+#| caption: Hvilken steglengde prøver vi nå?
+#| task: Fullfør lengde(alfa, gammel, ny). Returner alfa hvis ny er mindre enn gammel. Ellers skal du returnere halve alfa.
+#| show-test-hints: true
+def lengde(alfa, gammel, ny):
+    pass
+
+## TESTS ##
+assert lengde(0.5, 10, 12) == 0.25, "Når verdien stiger, må neste forsøk være kortere."
+assert lengde(0.25, 8, 7) == 0.25, "Når verdien synker, kan vi bruke hele steget."
+assert lengde(1, 4, 4) == 0.5, "Uendret verdi teller ikke som nedgang."
+
+## RIGHT ##
+def lengde(alfa, gammel, ny):
+    if ny < gammel:
+        return alfa
+    return alfa / 2
+
+## WRONG ##
+def lengde(alfa, gammel, ny):
+    return alfa / 2
+```
+
+#### 4. Newton i én variabel
+
+Startkoden tar et gradientsteg med steglengde 1. Endre `newton(x, forste, andre)` til å ta ett Newton-steg. `forste` og `andre` er første- og andrederivert i `x`. Du kan anta at `andre` er ulik null.
+
+```{py-exercise}
+#| label: opti-g-descent-newton-steg
+#| caption: Newton i én variabel
+#| task: Endre newton(x, forste, andre) slik at den returnerer den nye posisjonen etter ett Newton-steg. forste og andre er første- og andrederivert i x. andre er ulik null.
+#| show-test-hints: true
+def newton(x, forste, andre):
+    return x - forste
+
+## TESTS ##
+assert newton(4, 6, 3) == 2, "Krumningen bestemmer hvor stor flyttingen blir."
+assert newton(-2, -8, 2) == 2, "Trekk fra forholdet mellom de to deriverte."
+assert newton(3, 0, 4) == 3, "Når den førstederiverte er null, blir flyttingen null."
+
+## RIGHT ##
+def newton(x, forste, andre):
+    return x - forste / andre
+
+## WRONG ##
+def newton(x, forste, andre):
+    return x - forste * andre
+```
+
+#### 5. En dal som er brattere langs den andre aksen
+
+Startkoden gir gradienten til $(x-2)^2+(y+1)^2+5$. Endre `gradient(x, y)` slik at den returnerer gradienten til $(x-2)^2+3(y+1)^2+5$ som et par.
+
+```{py-exercise}
+#| label: opti-g-descent-gradient
+#| caption: En dal som er brattere langs den andre aksen
+#| task: Endre gradient(x, y) slik at den returnerer gradienten til (x-2)**2 + 3*(y+1)**2 + 5 som et par. Legg den deriverte med hensyn på x først.
+#| show-test-hints: true
+def gradient(x, y):
+    return (2*(x-2), 2*(y+1))
+
+## TESTS ##
+assert tuple(gradient(2, 0)) == (0, 6), "Husk faktoren 3 foran det andre kvadratet."
+assert tuple(gradient(3, -1)) == (2, 0), "Bare leddet med y har fått en ny vekt."
+assert tuple(gradient(-1, -3)) == (-6, -12), "Gang hele parentesen y + 1 med den nye faktoren."
+
+## RIGHT ##
+def gradient(x, y):
+    return (2*(x-2), 6*(y+1))
+
+## WRONG ##
+def gradient(x, y):
+    return (6*(x-2), 2*(y+1))
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Ulike startpunkt](search.qmd#opti-g-search-start) · [Andrederivertstesten](extrema.qmd#kritiske-punkt-fortsettelse) · [Minste kvadraters metode](fit.qmd)
+:::

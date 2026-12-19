@@ -76,6 +76,23 @@ hele modulfilen med en selvstendig definisjon.
    utelates hvis målkapittelet mangler. Vanlige lenker må virke i alle
    emnene som bruker siden.
 
+### Laplacetransformasjon på Gjøvik
+
+IMAG2012 og IMAG2022 bruker de samme seks kapitlene i `modules/laplace/g/`.
+Rediger kapitteltekst, kodevinduer og oppgaver i den aktuelle QMD-filen og
+oppdater beskrivelsen i `module.yml` når innholdet endres. Hvert kodevindu
+kan kjøres for seg. Bygg begge emner med
+`python scripts/build_courses.py --jobs 2 imag2012 imag2022`.
+Kjør `python scripts/check-laplace.py` med NumPy, Matplotlib, SciPy og
+SymPy installert for å kontrollere eksemplene direkte fra kildene.
+
+### Optimering på Gjøvik
+
+IMAG2023 henter sju kapitler fra `modules/optimisation/g/`. Studentene
+undersøker ett eksempel for hånd, prøver det i et kodevindu og tolker
+resultatet. De fem oppgavene i **Basic python** trener på små deler av
+beregningen. Bygg med `python scripts/build_courses.py imag2023`.
+
 ### Felles referansebygg
 
 

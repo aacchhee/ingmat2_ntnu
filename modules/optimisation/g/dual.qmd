@@ -1,0 +1,300 @@
+---
+title: "7 – Dualitet og heltallsprogrammering"
+---
+
+Glassfabrikken kan få en inntekt på 2625 kr. Hvordan kan vi bevise at ingen annen plan gir mer, uten å undersøke alle hjørnene? Vi setter en pris på hver ressurs. Etterpå skal vi bruke en øvre grense til å finne de beste planene for en skruefabrikk som må produsere hele partier.
+
+::: {.panel-tabset}
+
+## 7.1 Hva er ressursene verdt? {#opti-g-priser}
+
+### Et tilbud til glassfabrikken
+
+En annen bedrift vil leie alle de 120 plassene og kjøpe hele plastlageret på 1800 kg. Den tilbyr $u$ kroner per kasseplass og $v$ kroner per kg plast. Hva må den tilby for at ressursene til hver kasse skal være verdt minst like mye som inntekten fra glassene?
+
+| Én kasse | Verdi av ressursene i kr | Inntekt i kr |
+|:---|---:|---:|
+| Ølglass | $u+20v$ | 25 |
+| Champagneglass | $u+12v$ | 20 |
+
+Vi vil ha $u+20v\ge 25$ og $u+12v\ge 20$. Begge prisene skal være minst null. Prøv først tilbudet $u=15$ og $v=0{,}50$. Er det godt nok for begge kassetypene?
+
+```{pyodide-python}
+#| label: opti-g-dual-tilbud
+u = 15
+v = 0.50
+print("Ressurser til én kasse ølglass i kr", u + 20*v)
+print("Ressurser til én kasse champagneglass i kr", u + 12*v)
+print("Samlet tilbud i kr", 120*u + 1800*v)
+```
+
+Tilbudet dekker begge typene. Ressursene til én kasse ølglass er verdt 25 kr og ressursene til én kasse champagneglass 21 kr. For alle ressursene får vi 2700 kr.
+
+### Hvorfor gir tilbudet en øvre grense?
+
+For hver kasse kan vi erstatte inntekten med ressursverdien uten å få et lavere tall. Siden fabrikken bare kan bruke ressursene den har, får vi
+
+$$
+\begin{aligned}
+25x+20y
+&\le (u+20v)x+(u+12v)y\\
+&=u(x+y)+v(20x+12y)\\
+&\le 120u+1800v.
+\end{aligned}
+$$
+
+Den siste ulikheten bruker at $u$ og $v$ er ikke-negative. Med prisene vi prøvde, kan ingen tillatt plan gi mer enn 2700 kr. Planen $(45,75)$ gir 2625 kr. Vi mangler fortsatt en forklaring på om det går an å tjene de siste 75 kronene.
+
+## 7.2 Fra produksjon til dualproblem {#opti-g-dual}
+
+### To spørsmål om den samme fabrikken
+
+I **primalproblemet** velger fabrikken mengder for å få høyest mulig inntekt. I **dualproblemet** velger vi ressurspriser for å finne den laveste øvre grensen av typen vi nettopp fant.
+
+| Primalproblem | Dualproblem |
+|:---|:---|
+| Maksimer $25x+20y$ | Minimer $120u+1800v$ |
+| $x+y\le 120$ | $u+20v\ge 25$ |
+| $20x+12y\le 1800$ | $u+12v\ge 20$ |
+| $x,y\ge 0$ | $u,v\ge 0$ |
+
+**Slik lager du dualproblemet for denne formen.** Hvert ressurskrav får én pris. Gang hver kapasitet med prisen og legg sammen for å få målet. Les deretter én produktkolonne om gangen. Den første kassetypen krever én plass og 20 kg plast, så det første priskravet blir $u+20v\ge 25$. Den andre kolonnen gir det andre kravet.
+
+### Finn prisene
+
+Den beste planen fra [kapittel 6](linear.qmd#opti-g-hjorner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
+
+$$
+u+20v=25,\qquad u+12v=20.
+$$
+
+Trekk den andre ligningen fra den første. Vi får $8v=5$, altså $v=0{,}625$ kr per kg. Dermed er $u=20-12v=12{,}50$ kr per plass.
+
+### Sjekk begge sider i Python
+
+Hva bør forskjellen mellom tilbudet og inntekten være? Kjør kontrollen. Prøv så å sette `v = 0.50` uten å endre `u`. Kan vi fortsatt bruke tilbudet som en øvre grense?
+
+```{pyodide-python}
+#| label: opti-g-dual-kontroll
+x, y = 45, 75
+u = 12.50
+v = 0.625
+
+plan_ok = x >= 0 and y >= 0 and x + y <= 120 and 20*x + 12*y <= 1800
+priser_ok = u >= 0 and v >= 0 and u + 20*v >= 25 and u + 12*v >= 20
+inntekt = 25*x + 20*y
+tilbud = 120*u + 1800*v
+
+print("Tillatt plan", plan_ok)
+print("Tillatte priser", priser_ok)
+print("Inntekt og tilbud i kr", inntekt, tilbud)
+print("Forskjell i kr", tilbud - inntekt)
+```
+
+Med de opprinnelige prisene er begge kontrollene sanne. Fabrikken kan oppnå 2625 kr, og prisene beviser at den høyst kan oppnå 2625 kr. Dermed er både planen og prisene optimale. Ved den lavere plastprisen bryter vi priskravene, og beviset faller bort.
+
+At en tillatt plan gir høyst verdien av ethvert tillatt pristilbud, kalles **svak dualitet**. For et lineært problem med en endelig optimal løsning har dualproblemet samme optimale **verdi**. Det kalles **sterk dualitet**. Variablene kan måle helt forskjellige ting. Her måler vi kasser på den ene siden og priser på den andre.
+
+Plastprisen forklarer også resultatet med 8 kg ekstra plast i kapittel 6. Så lenge vi kan bruke opp begge ressursene ved å bytte mellom produktene, øker inntekten med $8\cdot 0{,}625=5$ kr. Når alle 120 plassene brukes til ølglass, gir mer plast ingen økning.
+
+## 7.3 Hele partier {#opti-g-heltall}
+
+### To typer skruer og tre maskiner
+
+En skruefabrikk får 400 kr per parti av type 1 og 200 kr per parti av type 2. Hvert parti må gjennom tre maskiner. Tabellen viser tidsbruken i minutter. Vi kaller antall partier $x$ og $y$.
+
+| Maskin | Type 1 | Type 2 | Tid tilgjengelig |
+|:---|---:|---:|---:|
+| A | 10 | 10 | 30 |
+| B | 30 | 10 | 60 |
+| C | 50 | 30 | 150 |
+
+Vi vil maksimere $400x+200y$ under kravene
+
+$$
+10x+10y\le30,\quad 30x+10y\le60,\quad 50x+30y\le150.
+$$
+
+I tillegg skal $x$ og $y$ være ikke-negative **heltall**. Dette er et eksempel på **heltallsprogrammering**.
+
+### Hva kan vi få til hvis vi deler partiene?
+
+Legger vi heltallskravet til side, får vi flere planer å velge mellom. Dette kalles en **relaksasjon**. Den beste inntekten i relaksasjonen gir en øvre grense for heltallsproblemet.
+
+For å finne en grense kan vi prise ett minutt på A og B til 10 kr og ett minutt på C til 0 kr. Da er tiden for et parti av type 1 verdt $10\cdot 10+10\cdot 30=400$ kr. For type 2 får vi $10\cdot 10+10\cdot 10=200$ kr. Prisene dekker begge produktene, så inntekten kan høyst bli
+
+$$
+10\cdot30+10\cdot60+0\cdot150=900\text{ kr}.
+$$
+
+Planen $(1{,}5,1{,}5)$ bruker 30, 60 og 120 minutter og gir 900 kr. Den er best når partiene kan deles. Runder vi begge tall opp, krever $(2,2)$ for mye tid på A og B. Runder vi begge ned, gir $(1,1)$ bare 600 kr. Kan vi gjøre det bedre?
+
+### Prøv alle hele partier
+
+Maskin A har tid til høyst tre partier totalt. Det holder derfor å prøve tallene 0, 1, 2 og 3 for hver variabel. I Python gir `range(4)` akkurat disse fire tallene. For hvert valg av `x` prøver den indre løkken alle fire verdiene av `y`.
+
+```{pyodide-python}
+#| label: opti-g-dual-skruer
+print("x  y  inntekt i kr")
+for x in range(4):
+    for y in range(4):
+        a = 10*x + 10*y
+        b = 30*x + 10*y
+        c = 50*x + 30*y
+        if a <= 30 and b <= 60 and c <= 150:
+            print(x, y, 400*x + 200*y)
+```
+
+**To planer er best.** Både $(1,2)$ og $(2,0)$ gir 800 kr. De bruker ulik maskintid, så det kan ha betydning hvilken vi velger hvis en ny ordre kommer inn. Hvilken plan lar oss bruke flest minutter på A til en ny ordre?
+
+Vi kan også bevise at 800 kr er best uten å lese alle radene. For hele partier er inntekten $200(2x+y)$ et multiplum av 200. Det største slike tallet som ikke overstiger 900, er 800. Her er altså den beste heltallsverdien lavere enn den beste verdien for den lineære relaksasjonen.
+
+## 7.4 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+
+#### 1. Tilbud på alle ressursene
+
+Fullfør `tilbud(u, v)`. Returner samlet pris i kroner for 120 kasseplasser til $u$ kr per plass og 1800 kg plast til $v$ kr per kg.
+
+```{py-exercise}
+#| label: opti-g-dual-sum
+#| caption: Tilbud på alle ressursene
+#| task: "Fullfør tilbud(u, v). Returner samlet pris i kroner for 120 kasseplasser til u kr per plass og 1800 kg plast til v kr per kg."
+#| show-test-hints: true
+def tilbud(u, v):
+    pass
+
+## TESTS ##
+assert tilbud(1, 0) == 120, "Når plasten er gratis, betaler du bare for plassene."
+assert tilbud(0, 1) == 1800, "Gang kiloprisen med hele plastmengden."
+assert tilbud(15, 0.5) == 2700, "Legg sammen verdien av plass og plast."
+assert tilbud(12.5, 0.625) == 2625, "Behold alle desimalene i prisene."
+
+## RIGHT ##
+def tilbud(u, v):
+    return 120*u + 1800*v
+
+## WRONG ##
+def tilbud(u, v):
+    return 1800*u + 120*v
+```
+
+#### 2. Ressursverdien for én kasse
+
+Fullfør `kasse(u, v, kg)`. Returner verdien av ressursene til én kasse som bruker én plass. Argumentet `kg` er plastmengden i kilogram. Prisen per plass er $u$ og prisen per kg er $v$.
+
+```{py-exercise}
+#| label: opti-g-dual-kasse
+#| caption: Ressursverdien for én kasse
+#| task: "Fullfør kasse(u, v, kg). Returner verdien av ressursene til én kasse som bruker én plass. Argumentet kg er plastmengden i kilogram. Prisen per plass er u og prisen per kg er v."
+#| show-test-hints: true
+def kasse(u, v, kg):
+    pass
+
+## TESTS ##
+assert kasse(12.5, 0.625, 20) == 25, "Ta med prisen på én plass og 20 kg plast."
+assert kasse(12.5, 0.625, 12) == 20, "Plastmengden endrer seg fra én kassetype til en annen."
+assert kasse(3, 2, 4) == 11, "Gang kiloprisen med antall kg."
+assert kasse(5, 0, 15) == 5, "Selv om plasten er gratis, koster plassen penger."
+
+## RIGHT ##
+def kasse(u, v, kg):
+    return u + kg*v
+
+## WRONG ##
+def kasse(u, v, kg):
+    return kg*(u + v)
+```
+
+#### 3. Er prisene tillatt?
+
+Fullfør `priser(u, v)`. Returner `True` hvis $u,v\ge0$, $u+20v\ge25$ og $u+12v\ge20$. Returner ellers `False`. Bruk gjerne `and`.
+
+```{py-exercise}
+#| label: opti-g-dual-priser
+#| caption: Er prisene tillatt?
+#| task: "Fullfør priser(u, v). Returner True hvis u og v er minst null, u + 20*v er minst 25 og u + 12*v er minst 20. Returner ellers False. Bruk gjerne and."
+#| show-test-hints: true
+def priser(u, v):
+    pass
+
+## TESTS ##
+assert priser(12.5, 0.625) is True, "Likhet er tillatt i begge priskravene."
+assert priser(15, 0.5) is True, "Ressursene kan være verdt mer enn glassene."
+assert priser(20, 0) is False, "Sjekk om tilbudet dekker ølglassene."
+assert priser(5, 1) is False, "Sjekk også kravet for champagneglassene."
+assert priser(-1, 2) is False, "Prisen per plass må være minst null."
+assert priser(50, -1) is False, "Kiloprisen må være minst null."
+
+## RIGHT ##
+def priser(u, v):
+    return u >= 0 and v >= 0 and u + 20*v >= 25 and u + 12*v >= 20
+
+## WRONG ##
+def priser(u, v):
+    return u >= 0 and v >= 0 and u + 20*v >= 25
+```
+
+#### 4. Tid igjen på maskin B
+
+Startkoden returnerer ledig tid på maskin A. Endre `ledig(x, y)` så den gir ledig tid på B i minutter. B har 60 minutter og bruker 30 per parti av type 1 og 10 per parti av type 2. Et negativt svar viser hvor mange minutter som mangler.
+
+```{py-exercise}
+#| label: opti-g-dual-maskin
+#| caption: Tid igjen på maskin B
+#| task: "Startkoden returnerer ledig tid på maskin A. Endre ledig(x, y) så den gir ledig tid på B i minutter. B har 60 minutter og bruker 30 per parti av type 1 og 10 per parti av type 2. Et negativt svar viser hvor mange minutter som mangler."
+#| show-test-hints: true
+def ledig(x, y):
+    return 30 - 10*x - 10*y
+
+## TESTS ##
+assert ledig(0, 0) == 60, "Bytt til kapasiteten på B."
+assert ledig(2, 0) == 0, "To partier av type 1 bruker hele tiden på B."
+assert ledig(1, 2) == 10, "Ett parti av type 1 og to av type 2 tar 50 minutter."
+assert ledig(2, 2) == -20, "Trekk forbruket fra kapasiteten selv ved overforbruk."
+
+## RIGHT ##
+def ledig(x, y):
+    return 60 - 30*x - 10*y
+
+## WRONG ##
+def ledig(x, y):
+    return 30 - 10*x - 10*y
+```
+
+#### 5. En grense for hele partier
+
+Inntekten for hele partier er alltid et multiplum av 200 kr. Startkoden gir antall hele 200-kronersbeløp i en øvre grense `tak`. I Python gir `//` heltallsdivisjon. Endre `grense(tak)` så den returnerer det største multiplumet av 200 som er høyst `tak`. For eksempel skal `grense(900)` gi 800 kr.
+
+```{py-exercise}
+#| label: opti-g-dual-grense
+#| caption: En grense for hele partier
+#| task: "Startkoden gir antall hele 200-kronersbeløp i en øvre grense tak. I Python gir // heltallsdivisjon. Endre grense(tak) så den returnerer det største multiplumet av 200 som er høyst tak. For eksempel skal grense(900) gi 800 kr."
+#| show-test-hints: true
+def grense(tak):
+    antall = tak // 200
+    return antall
+
+## TESTS ##
+assert grense(900) == 800, "Du har fire hele beløp. Hvor mange kroner er det?"
+assert grense(800) == 800, "En grense som allerede er et multiplum av 200, kan stå."
+assert grense(199) == 0, "Her er det ikke plass til ett helt beløp."
+assert grense(1199) == 1000, "Pass på at grensen ikke blir høyere enn taket."
+
+## RIGHT ##
+def grense(tak):
+    antall = tak // 200
+    return 200*antall
+
+## WRONG ##
+def grense(tak):
+    antall = tak // 200
+    return antall
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Produksjonsmodellen](linear.qmd#opti-g-produksjon) · [Løs modellen i Python](linear.qmd#opti-g-linprog)
+:::

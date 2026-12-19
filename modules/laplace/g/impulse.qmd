@@ -1,0 +1,450 @@
+---
+title: "4 – Pulser, impulser og elektriske kretser"
+---
+
+En bryter kan endre spenningen nesten momentant. Strømmen og spenningen andre steder i kretsen kan likevel fortsette å endre seg lenge etterpå. Vi begynner med en puls med kjent varighet. Så ser vi hva en svært kort puls kan fortelle oss.
+
+::: {.panel-tabset}
+
+## 4.1 Respons på en trekantpuls {#puls}
+
+### Løs én gang og forskyv
+
+Vi bruker [trekantpulsen](transform.qmd#trekant) $f(t)=3r(t)-4r(t-1)+r(t-4)$ med rampe $r(t)=t u(t)$. Vi kaller påvirkningen $f$ for **pådrag** og svaret $y$ for **respons**. La dem henge sammen slik,
+
+$$
+y''+3y'+2y=f,\qquad y(0)=y'(0)=0.
+$$
+
+Transformasjonen gir $(s+1)(s+2)Y=F$. En enkelt rampe har transform $1/s^2$, så vi kan samle alt som handler om forsinkelsene i én faktor.
+
+$$
+\begin{aligned}
+Y(s)&=(3-4e^{-s}+e^{-4s})R_y(s),\\
+R_y(s)&=\frac{1}{s^2(s+1)(s+2)}.
+\end{aligned}
+$$
+
+Her er $R_y$ transformen av responsen på én rampe. Delbrøker gir
+
+$$
+R_y(s)=-\frac{3}{4s}+\frac{1}{2s^2}
++\frac{1}{s+1}-\frac{1}{4(s+2)}.
+$$
+
+Kall rampesvaret $g$. For $t\geq 0$ er
+
+$$
+g(t)=-\frac34+\frac t2+e^{-t}-\frac14e^{-2t}.
+$$
+
+Før null setter vi $g(t)=0$. Da er en forsinket kopi $g(t-d)$ automatisk null før $d$. Med andre skiftteorem får vi hele løsningen,
+
+$$
+y(t)=3g(t)-4g(t-1)+g(t-4).
+$$
+
+### Når er responsen størst?
+
+Tegn kurvene sammen. Legg merke til tidspunktet for hver topp og hva som skjer med $y$ etter fire sekunder.
+
+```{pyodide-python}
+#| label: laplace-rampesvar
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(-1, 7, 801)
+def rampe(x):
+    return np.maximum(x, 0)
+
+def g(x):
+    z = np.maximum(x, 0)
+    return -3/4 + z/2 + np.exp(-z) - np.exp(-2*z)/4
+
+def trekant(svar):
+    return 3*svar(t) - 4*svar(t-1) + svar(t-4)
+
+f, y = trekant(rampe), trekant(g)
+fig, ax = plt.subplots()
+ax.plot(t, f, label="Pådrag")
+ax.plot(t, y, label="Respons")
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+Pådraget har topp ved $t=1$ s. I figuren når responsen sin største verdi, omtrent $0{,}902$, først ved $t\approx 2{,}63$ s. Den synker gradvis også etter at pådraget er borte.
+
+I `g` setter vi negative argumenter til null fordi $g(0)=0$. For en funksjon med annen startverdi måtte vi slått den av eksplisitt før start.
+
+### Kontroller med symbolsk regning
+
+SymPy kan regne med selve uttrykkene. Her kontrollerer vi transformen av pulsen og ber om invers transform av $R_y$. Forenkle svaret for $t>0$ og sammenlign med $g$ ovenfor. Den første kjøringen kan ta litt tid.
+
+```{pyodide-python}
+#| label: laplace-symbolsk
+import sympy as sp
+
+t, s = sp.symbols("t s", real=True)
+def r(x):
+    return x*sp.Heaviside(x)
+
+f = 3*r(t) - 4*r(t-1) + r(t-4)
+F = sp.laplace_transform(f, t, s, noconds=True)
+print("F(s) =", sp.expand(F))
+Ry = 1/(s**2*(s+1)*(s+2))
+g = sp.inverse_laplace_transform(Ry, s, t)
+print("g(t) =", sp.expand(g))
+```
+
+## 4.2 Enhetsimpulsen {#dirac}
+
+### Hva er den inverse transformen av 1?
+
+Del polynomene i $F(s)=(s+3)/(s+1)$. Vi får $1+2/(s+1)$. Vi kjenner igjen det siste leddet. Men en konstant i **tid** har transform $1/s$ når konstanten er 1. Hva gir da tallet 1 i **transformen**?
+
+Tenk deg en rektangulær puls med bredde $a>0$, høyde $1/a$ og sentrum i null. Arealet er 1 uansett hvor liten $a$ blir. Når $a$ går mot null, får vi **Diracs delta**, $\delta(t)$, i den forstand at integraler mot glatte funksjoner nærmer seg verdien av funksjonen i null. Delta er en generalisert funksjon. En pil i en tegning markerer pulsens areal.
+
+For en puls ved tiden $d$ gjelder
+
+$$
+\begin{aligned}
+\int_{-\infty}^{\infty}\delta(t-d)\,dt&=1,\\
+\int_{-\infty}^{\infty}f(t)\delta(t-d)\,dt&=f(d).
+\end{aligned}
+$$
+
+Den siste regelen gjelder når $f$ er glatt rundt $d$. Utenfor $d$ er impulsen null. Dermed kan vi skrive $f(t)\delta(t-d)=f(d)\delta(t-d)$, også når $d=0$.
+
+### Ta med hele impulsen ved start
+
+Vi lar den ensidige transformen starte ved $0^-$, rett før null, slik at en eventuell impuls ved null teller fullt ut. For $d\geq 0$ gir utplukkingsregelen
+
+$$
+\int_{0^-}^\infty e^{-st}\delta(t-d)\,dt=e^{-sd}.
+$$
+
+Spesielt er $\mathcal L\{\delta(t)\}=1$. Dermed er svaret på åpningsspørsmålet om brøken $f(t)=\delta(t)+2e^{-t}u(t)$.
+
+Det er en nær sammenheng mellom sprang og impulser. Integral av en enhetsimpuls fra før pulsen til tiden $t$ gir et enhetssprang. I denne generaliserte betydningen er $u'(t-d)=\delta(t-d)$. Regelen for derivasjon gir da $s(1/s)-u(0^-)=1$. Bruker du $u(0^+)=1$ her, har du hoppet over impulsen ved start.
+
+## 4.3 Fra hopp til impulser {#hopp}
+
+### Knekkene i trekanten
+
+Trekanten er kontinuerlig. Den deriverte er stykkevis konstant med tre hopp. Skriv $u_d=u(t-d)$, og la signalet være null før start.
+
+$$
+\begin{aligned}
+f'(t)&=3u_0-4u_1+u_4,\\
+f''(t)&=3\delta(t)-4\delta(t-1)+\delta(t-4).
+\end{aligned}
+$$
+
+Siden $f(0^-)=f'(0^-)=0$, får vi $s^2 F(s)=3-4e^{-s}+e^{-4s}$. Dermed har vi funnet igjen transformen fra kapittel 1 ved bare å lese av endringer i stigningstall.
+
+### Når selve signalet hopper
+
+For en stykkevis glatt funksjon med endelig mange hopp legger vi til én impuls for hvert hopp. Ved tiden $t_i$ er vekten $\Delta_i=f(t_i^+)-f(t_i^-)$, altså verdien rett etter minus verdien rett før.
+
+$$
+f'=f'_{\text{mellom hoppene}}+\sum_i \Delta_i\delta(t-t_i).
+$$
+
+Se på signalet
+
+$$
+f(t)=\begin{cases}
+1,&0\leq t<2,\\
+2t,&2\leq t<4,\\
+0,&\text{ellers}.
+\end{cases}
+$$
+
+Det hopper fra 0 til 1, fra 1 til 4 og fra 8 til 0. Mellom 2 og 4 er stigningstallet 2. Da får vi
+
+$$
+\begin{aligned}
+f'(t)={}&2(u_2-u_4)+\delta(t)\\
+&+3\delta(t-2)-8\delta(t-4).
+\end{aligned}
+$$
+
+Transformer og del på $s$. Vi har $f(0^-)=0$, så resultatet blir
+
+$$
+\begin{aligned}
+F(s)={}&\frac1s+\left(\frac3s+\frac{2}{s^2}\right)e^{-2s}\\
+&-\left(\frac8s+\frac{2}{s^2}\right)e^{-4s}.
+\end{aligned}
+$$
+
+Les av hoppene og arealene til pilene i hver sin figur. Den skrå linjen i den øverste figuren gir i tillegg det konstante bidraget 2 til den deriverte på intervallet $(2,4)$.
+
+```{pyodide-python}
+#| label: laplace-hopp
+import numpy as np
+import matplotlib.pyplot as plt
+
+fig, (signal, hopp) = plt.subplots(2, 1, sharex=True, layout="constrained")
+for x, y in [([-1, 0], [0, 0]), ([0, 2], [1, 1]),
+             ([2, 4], [4, 8]), ([4, 5], [0, 0])]:
+    signal.plot(x, y, color="tab:blue")
+signal.scatter([0, 2, 4], [1, 4, 0], color="tab:blue", zorder=3)
+signal.scatter([0, 2, 4], [0, 1, 8], facecolor="white", edgecolor="tab:blue", zorder=3)
+signal.set_ylabel("Signal")
+hopp.axhline(0, color="grey")
+for tid, vekt in [(0, 1), (2, 3), (4, -8)]:
+    hopp.annotate("", (tid, vekt), (tid, 0),
+                  arrowprops=dict(arrowstyle="->", color="tab:red"))
+    hopp.text(tid+0.1, vekt, str(vekt))
+hopp.set(xlabel="Tid (s)", ylabel="Impulsvekt", ylim=(-10, 5))
+plt.show()
+```
+
+## 4.4 En krets med spole og kondensator {#krets}
+
+### Hvilken spenning får vi over kondensatoren?
+
+En kilde på 10 V kobles inn ved $t=0$. Før innkoblingen er strømmen i spolen og spenningen over kondensatoren null. Motstandene har $R_1=R_2=1\,\Omega$, induktansen er $L=1$ H og kapasitansen $C=1$ F.
+
+```{=html}
+<svg viewBox="0 0 400 166" role="img" aria-label="Kilde på 10 volt i serie med R1 og L, deretter R2 og C i parallell. Spenningen måles fra toppen av C til returledningen." style="max-width:31rem;width:100%">
+  <g stroke="currentColor" stroke-width="2" fill="none">
+    <path d="M42 68V38H81M137 38H161q8-30 16 0q8-30 16 0q8-30 16 0q8-30 16 0H332V80M332 92V142H42V112M251 38V65M251 113V142M310 80H354M310 92H354"/>
+    <circle cx="42" cy="90" r="22"/><rect x="81" y="29" width="56" height="18"/><rect x="242" y="65" width="18" height="48"/>
+  </g>
+  <g fill="currentColor" font-size="15"><text x="35" y="84">+</text><text x="35" y="106">−</text><text x="67" y="94">10 V</text><text x="100" y="21">R₁</text><text x="189" y="18">L</text><text x="267" y="95">R₂</text><text x="364" y="91">C</text><text x="346" y="64">+</text><text x="346" y="118">−</text><circle cx="251" cy="38" r="4"/><circle cx="251" cy="142" r="4"/></g>
+</svg>
+```
+
+Kildespenningen har transform $V(s)=10/s$. I serie legger vi sammen impedansene. For parallellkoblingen legger vi sammen de omvendte impedansene.
+
+$$
+\begin{aligned}
+Z_1&=R_1+sL=1+s,\\
+1/Z_p&=1/R_2+sC=1+s,\\
+Z_p&=1/(1+s).
+\end{aligned}
+$$
+
+Samme strøm går gjennom $Z_1$ og den samlede parallellkoblingen. **Spenningsdeling** gir derfor kondensatorspenningen
+
+$$
+\begin{aligned}
+V_C(s)&=\frac{Z_p}{Z_1+Z_p}\frac{10}s\\
+&=\frac{10}{s(s^2+2s+2)}\\
+&=\frac5s-\frac{5(s+1)+5}{(s+1)^2+1}.
+\end{aligned}
+$$
+
+Les av tabellen. For $t\geq 0$ får vi to likeverdige måter å skrive svaret på.
+
+$$
+\begin{aligned}
+v_C(t)&=5-5e^{-t}(\cos t+\sin t)\\
+&=5-5\sqrt{2}\,e^{-t}\cos(t-\pi/4).
+\end{aligned}
+$$
+
+Ved $t=0$ gir begge null. Etter lang tid deler de to like motstandene spenningen likt, så vi venter 5 V.
+
+### Når er strømmen størst?
+
+Velg strømretningen inn på den positive platen. Da er $i_C=Cv_C'$. Med $C=1$ og null startspenning blir
+
+$$
+\begin{aligned}
+I_C(s)&=sV_C(s)=\frac{10}{(s+1)^2+1},\\
+i_C(t)&=10e^{-t}\sin t.
+\end{aligned}
+$$
+
+Spenningen har sin første topp når strømmen skifter fortegn ved $t=\pi$. Strømmen selv har topp når $\cos t-\sin t$ først blir null, ved $t=\pi/4$. Senere topper er mindre på grunn av faktoren $e^{-t}$. Toppverdiene er omtrent $5{,}22$ V og $3{,}22$ A.
+
+Koden sammenligner uttrykkene med en beregning i SciPy. `signal.step` ganger selv med transformen $1/s$ av et enhetssprang. Vi gir derfor SciPy $sV_C=10/(s^2+2s+2)$ og $sI_C=10s/(s^2+2s+2)$. Slik blir kildens faktor 10 med én gang, og telleren $10s+0$ skrives `[10, 0]`. Listene gir koeffisientene fra høyeste potens til konstantledd. Prøv med færre tidspunkter. Hvorfor blir tidene for toppene litt annerledes?
+
+```{pyodide-python}
+#| label: laplace-kondensator
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy import signal
+
+t = np.linspace(0, 8, 801)
+v = 5 - 5*np.exp(-t)*(np.cos(t)+np.sin(t))
+i = 10*np.exp(-t)*np.sin(t)
+fig, ax = plt.subplots()
+for teller, formel, navn in [([10], v, "Spenning (V)"), ([10, 0], i, "Strøm (A)")]:
+    system = signal.lti(teller, [1, 2, 2])
+    tid, svar = signal.step(system, T=t)
+    k = np.argmax(svar)
+    print(f"{navn}: {svar[k]:.2f} ved {tid[k]:.2f} s")
+    print("Største avvik fra formelen:", np.max(np.abs(svar-formel)))
+    linje, = ax.plot(t, formel, label=navn)
+    ax.plot(tid[::40], svar[::40], "o", color=linje.get_color())
+ax.set_xlabel("Tid (s)")
+ax.legend()
+ax.grid()
+plt.show()
+```
+
+Linjene viser formlene og punktene viser beregningen i SciPy. I neste kapittel ser vi nærmere på hva `signal.step` beregner.
+
+## 4.5 Basic python {#basicpython quiz=basic-python}
+
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+
+#### 1. Vekten til en impuls
+
+Fullfør `vekt(forverdi, etterverdi)`. Et signal hopper mellom de to verdiene i funksjonskallet. Returner vekten til impulsen i den deriverte.
+
+```{py-exercise}
+#| label: laplace-g-impulse-vekt
+#| caption: Vekten til en impuls
+#| task: "Fullfør vekt(forverdi, etterverdi). Et signal hopper mellom de to verdiene i funksjonskallet. Returner vekten til impulsen i den deriverte."
+#| show-test-hints: true
+def vekt(forverdi, etterverdi):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-8)) < 1e-8)(vekt(8, 0)), "Et hopp nedover har negativ vekt."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(1, 4)), "Sjekk verdien av vekt(1, 4)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(vekt(0, 0)), "Sjekk verdien av vekt(0, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(vekt(-2, 1)), "Sjekk verdien av vekt(-2, 1)."
+
+## RIGHT ##
+def vekt(forverdi, etterverdi):
+    return etterverdi-forverdi
+
+## WRONG ##
+def vekt(forverdi, etterverdi):
+    return abs(etterverdi-forverdi)
+```
+
+#### 2. En forsinket impuls
+
+Fullfør `impuls(d, s)`. Returner transformen av en enhetsimpuls ved tiden $d\geq 0$ for $s>0$. Bruk `math.exp`.
+
+```{py-exercise}
+#| label: laplace-g-impulse-impuls
+#| caption: En forsinket impuls
+#| task: "Fullfør impuls(d, s). Returner transformen av en enhetsimpuls ved tiden $d\\geq 0$ for $s>0$. Bruk math.exp."
+#| show-test-hints: true
+import math
+
+def impuls(d, s):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(impuls(0, 2)), "Sammenlign impuls og sprang når forsinkelsen er null."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(1, 0.5)), "Sjekk verdien av impuls(1, 0.5)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0024787521766663585)) < 1e-8)(impuls(2, 3)), "Sjekk verdien av impuls(2, 3)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.6065306597126334)) < 1e-8)(impuls(0.5, 1)), "Sjekk verdien av impuls(0.5, 1)."
+
+## RIGHT ##
+import math
+
+def impuls(d, s):
+    return math.exp(-s*d)
+
+## WRONG ##
+import math
+
+def impuls(d, s):
+    return math.exp(-s*d)/s
+```
+
+#### 3. Parallellkobling
+
+Fullfør `parallell(R, C, s)`. En motstand og en kondensator står i parallell. Returner impedansen $Z_p$ når $1/Z_p=1/R+sC$. Alle tre argumentene er positive.
+
+```{py-exercise}
+#| label: laplace-g-impulse-parallell
+#| caption: Parallellkobling
+#| task: "Fullfør parallell(R, C, s). En motstand og en kondensator står i parallell. Returner impedansen $Z_p$ når $1/Z_p=1/R+sC$. Alle tre argumentene er positive."
+#| show-test-hints: true
+def parallell(R, C, s):
+    pass
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(parallell(1, 1, 1)), "Du har fått den omvendte impedansen. Hvilken størrelse skal returneres?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.8)) < 1e-8)(parallell(4, 0.5, 2)), "Sjekk verdien av parallell(4, 0.5, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.4)) < 1e-8)(parallell(2, 2, 1)), "Sjekk verdien av parallell(2, 2, 1)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.125)) < 1e-8)(parallell(0.5, 3, 2)), "Sjekk verdien av parallell(0.5, 3, 2)."
+
+## RIGHT ##
+def parallell(R, C, s):
+    return 1 / (1/R+s*C)
+
+## WRONG ##
+def parallell(R, C, s):
+    return 1/R+s*C
+```
+
+#### 4. En forsinket rampe
+
+Rett `sen(t, d)`. Koden slår på en måling ved $d$. Endre den til en rampe som starter på null ved $d$, stiger med én per sekund og er null før start.
+
+```{py-exercise}
+#| label: laplace-g-impulse-sen
+#| caption: En forsinket rampe
+#| task: "Rett sen(t, d). Koden slår på en måling ved $d$. Endre den til en rampe som starter på null ved $d$, stiger med én per sekund og er null før start."
+#| show-test-hints: true
+def sen(t, d):
+    return t if t >= d else 0
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(2, 2)), "Hvor lenge har rampen vært i gang ved start?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(sen(1, 2)), "Sjekk verdien av sen(1, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(sen(3, 2)), "Sjekk verdien av sen(3, 2)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(sen(4, 0)), "Sjekk verdien av sen(4, 0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(sen(2.5, 0.5)), "Sjekk verdien av sen(2.5, 0.5)."
+
+## RIGHT ##
+def sen(t, d):
+    return t-d if t >= d else 0
+
+## WRONG ##
+def sen(t, d):
+    return t if t >= d else 0
+```
+
+#### 5. Strøm i kondensatoren
+
+Rett `kondensator(t)`. Koden mangler dempingen. Rett den slik at den gir strømmen i ampere i kretsen i fane 4.4, $i_C(t)=10e^{-t}\sin t$ for $t\geq 0$.
+
+```{py-exercise}
+#| label: laplace-g-impulse-kondensator
+#| caption: Strøm i kondensatoren
+#| task: "Rett kondensator(t). Koden mangler dempingen. Rett den slik at den gir strømmen i ampere i kretsen i fane 4.4, $i_C(t)=10e^{-t}\\sin t$ for $t\\geq 0$."
+#| show-test-hints: true
+import math
+
+def kondensator(t):
+    return 10*math.sin(t)
+
+## TESTS ##
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (3.095598756531122)) < 1e-8)(kondensator(1)), "Hvilken faktor gjør utslagene mindre etter hvert?"
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (0.0)) < 1e-8)(kondensator(0)), "Sjekk verdien av kondensator(0)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (1.9267839720238842)) < 1e-8)(kondensator(0.25)), "Sjekk verdien av kondensator(0.25)."
+assert (lambda v: hasattr(v, "__float__") and not isinstance(v, bool) and abs(v - (-0.13861321214152955)) < 1e-8)(kondensator(4)), "Sjekk verdien av kondensator(4)."
+
+## RIGHT ##
+import math
+
+def kondensator(t):
+    return 10*math.exp(-t)*math.sin(t)
+
+## WRONG ##
+import math
+
+def kondensator(t):
+    return 10*math.sin(t)
+```
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gjentatte poler](inverse.qmd#gjentatte) · [Impuls og sprang](response.qmd#standard)
+:::

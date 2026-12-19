@@ -26,7 +26,16 @@ class Courses(unittest.TestCase):
                             variant = "g2024"
                         self.assertEqual(m["name"], f'{m["key"]}/{variant}')
                     self.assertEqual(pages["python"], courses.ROOT / "pages/python.qmd")
-                    self.assertEqual(len(pages), 17 if "heat2d" in pages else 13)
+                    counts = {"pde/at": 8, "pde/g2024": 8, "laplace/g": 6, "optimisation/g": 7}
+                    self.assertEqual(len(pages), 1 + sum(counts.get(m["name"], 4) for m in mods))
+                    if campus == "g" and "laplace" in pair:
+                        self.assertFalse(mods[-1].get("draft"))
+                        self.assertEqual(mods[-1]["chapters"], [
+                            "transform", "rules", "inverse", "impulse", "response", "filters"])
+                    if code == "imag2023":
+                        self.assertFalse(mods[-1].get("draft"))
+                        self.assertEqual(mods[-1]["chapters"], [
+                            "search", "descent", "fit", "models", "constraints", "linear", "dual"])
                     for slug in ("surfaces", "partials", "extrema", "taylor"):
                         self.assertEqual(pages[slug], courses.ROOT / f"pages/{slug}.qmd")
                     self.assertEqual(tables(mods).count("| Nr."), 3)
