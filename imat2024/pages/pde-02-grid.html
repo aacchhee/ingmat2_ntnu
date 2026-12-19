@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2 – Rutenett og numerisk derivasjon – IMAT2024 · Trondheim</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/pde-03-transport.html" rel="next">
+<link href="../pages/pde-01-solutions.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nplt.figure(figsize=(6,4))\n# lag 100 punkter mellom 0 og 1\nx = np.linspace(0,1,100)\n# beregn f(x) på alle punktene\nf = np.sin(np.pi * x)\n# Tegn grafen fra de 100 parene (x, f(x)).\nplt.plot(x,f)\nplt.xlabel(\"x\")\nplt.ylabel(\"f(x)\")\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0003df787f656935","ctm-store-id":"pde-at-grid-curve","ctm-store-save":true,"ctm-store-source":"ec99fa5c1da4658b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Grafen til en funksjon av én variabel\nTa en titt på koden under. Vi tegner grafen til \\(f(x)=\\sin(\\pi x)\\) ved å koble sammen \\(100\\) punkter \\((x_i,\\sin(\\pi x_i))\\) med rette linjestykker."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-grid-curve","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-grid-curve","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n# vi lager verdiene for x og y med 100 verdier for hver\nx = np.linspace(-1,1,100)\ny = np.linspace(-1,1,100)\n# lager rutenettet med 100x100 = 10.000 punkter\nX, Y = np.meshgrid(x,y)\n# finn sin(pi*x*y) på disse 10.000 punktene\nZ = np.sin(np.pi * X * Y)\n# Matplotlib bruker som standard et utvalg av punktene når flaten tegnes.\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"}, figsize=(6, 5))\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"f\", labelpad=-2)\nticks = np.linspace(-1, 1, 5)\nax.set_xticks(ticks)\nax.set_yticks(ticks)\nax.set_zticks(ticks)\nax.set_box_aspect(None, zoom=0.85)\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e9e2ea0093be5eac","ctm-store-id":"pde-at-grid-surface","ctm-store-save":true,"ctm-store-source":"3e7ac954c6552712","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflaten til en funksjon av to variabler\nPå samme måte, hvis vi har en funksjon \\(\\mathbb{R}^2\\rightarrow\\mathbb{R}\\) av to variabler, er det ofte nok å ha en mengde med verdier \\(\\big(x_j, y_i, f(x_j, y_i)\\big)\\).\nHvorfor kommer \\(j\\) før \\(i\\)? Vi ser nærmere på det i 2.2 Rutenett.\nVi lager et rutenett av punkter \\((x_j, y_i)\\) og beregner funksjonsverdiene \\(f(x_j,y_i)=\\sin(\\pi x_j y_i)\\). Matplotlib tegner flaten ved å koble sammen nabopunkter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-grid-surface","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-grid-surface","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nx = [0, 1, 2]\ny = [0, 10]\n# x langs kolonnene\nX1, Y1 = np.meshgrid(x,y)\n# x langs radene\nX2, Y2 = np.meshgrid(x,y,indexing='ij')\nprint(X1 + Y1)\nprint(X2 + Y2)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"deafedc53cfa3c3e","ctm-store-id":"pde-at-grid-mesh","ctm-store-save":true,"ctm-store-source":"be686e854f616603","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Rader og kolonner i et rutenett\nDu lurte kanskje på hvorfor vi brukte \\(f(x_j,y_i)\\), og ikke \\(f(x_i,y_j)\\)?\nNår vi skriver matriser kommer tradisjonelt radene først, dvs. tallet \\(A[i,j]\\) er i rad \\(i\\) og kolonne \\(j\\).\nMen når vi skal tegne grafen til en funksjon \\(f(x,y)\\), er det vanligere å la \\(x\\)-aksen gå horisontalt og \\(y\\)-aksen vertikalt. Det mest naturlige rutenettet har derfor \\(x\\)-retning tilsvarende kolonner, og \\(y\\) tilsvarende rader. Vi setter derfor opp\n\\[\nF[i,j] = f(x_j, y_i)\n\\]\nSom standard lager funksjonen meshgrid i NumPy et rutenett med \\(X[i,j]=x[j]\\) og \\(Y[i,j]=y[i]\\). Da gir \\(F=f(X,Y)\\) akkurat tabellen over.\nTo rader og tre kolonner. La x = [0, 1, 2], y = [0, 10] og \\(f(x,y)=x+y\\). Med standardvalget blir tabellen\n\\[\nF=\\begin{pmatrix}0&1&2\\\\10&11&12\\end{pmatrix}.\n\\]\nIndeksene starter på 0. Går vi fra F[1, 1] til F[1, 2], øker kolonneindeksen med én. Da går vi ett steg i \\(x\\)-retningen, fra \\(f(1,10)=11\\) til \\(f(2,10)=12\\). Rad 0 svarer til \\(y=0\\), altså nederst i et vanlig koordinatsystem.\nMed indexing=\"ij\" velger vi i stedet \\(F[i,j]=f(x_i,y_j)\\). Da bytter rader og kolonner plass. Vi får tre rader og to kolonner, og tallet 12 står i F[2, 1]. Sammenlign de to variantene i vinduet."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-grid-mesh","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-grid-mesh","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nplt.figure(figsize=(6,4))\n# lag 100 punkter mellom 0 og 1 langs x-aksen\nx = np.linspace(0,1,100)\n# vi regner f(x) på alle punktene\nf = np.sin(np.pi * x)\n# vi lager df hvor df[i] = f[i+1]-f[i]\n# funksjonen np.diff() kan også brukes\ndf = f[1:] - f[:-1]\n# vi lager dx hvor dx[i] = x[i+1] - x[i]\n# (akkurat her så kommer alle elementene til å være h)\ndx = x[1:] - x[:-1]\n# vi lager den deriverte, dvs. g[i] = df[i]/dx[i]\ng = df / dx\n# vi har kun 99 punkter siden np.diff(f) må stoppe utregningen for df[i] = f[i+1] - f[i] ved i=98.\nplt.plot(x[:-1],g)\nplt.xlabel('$x$')\nplt.ylabel(\"Approksimasjon til $f'(x)$\")\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ad91ec36c1cb695f","ctm-store-id":"pde-at-grid-differences","ctm-store-save":true,"ctm-store-source":"daa51040c2cbc253","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave om differanseformler\nHvilken differanse får vi når vi tegner resultatet ved venstre endepunkt i hvert intervall? Bytt bare x[:-1] med x[1:] i plt.plot. Hvilken metode får vi nå?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-grid-differences","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-grid-differences","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n# vi lager verdiene for x og y\nx = np.linspace(-1,1,100)\ny = np.linspace(-1,1,100)\n# vi lager rutenettet med 100x100 = 10.000 punkter\nX, Y = np.meshgrid(x,y)\n# regner sin(pi*x*y) på disse 10.000 punktene\nZ = np.sin(np.pi * X * Y)\n# vi tar differansene langs x-aksen, dZx[i,j] = Z[i,j+1] - Z[i,j]\n# Kolonneindeksen j følger x-retningen, se 2.2 Rutenett.\ndZx = Z[:,1:] - Z[:,:-1]\n# Finn avstanden mellom nabopunkter langs x-aksen.\ndX = X[:,1:] - X[:,:-1]\n# vi regner den deriverte i x-retning\n# vi kan erstatte dX med et tall h hvis avstanden mellom punktene i x er konstant lik h, slik de er her\nZx = dZx / dX\n# Tilsvarende beregning i y-retning\ndZy = Z[1:,:] - Z[:-1,:]\ndY = Y[1:,:] - Y[:-1,:]\nZy = dZy / dY\n# Vi plotter f_x til venstre og f_y til høyre\n# Hver differanse bruker to nabopunkter, så vi får ett punkt mindre langs den aktuelle aksen.\nfig, (ax1, ax2) = plt.subplots(1, 2, subplot_kw={\"projection\": \"3d\"}, figsize=(10, 5))\nax1.plot_surface(X[:,:-1], Y[:,:-1], Zx)\nax2.plot_surface(X[:-1,:], Y[:-1,:], Zy)\nax1.set_title(\"Tilnærming til $f_x$\")\nax2.set_title(\"Tilnærming til $f_y$\")\nfor ax in (ax1, ax2):\n    ax.set_xlabel(\"x\")\n    ax.set_ylabel(\"y\")\n    ax.set_box_aspect(None, zoom=0.85)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b7494bb35a267986","ctm-store-id":"pde-at-grid-partials","ctm-store-save":true,"ctm-store-source":"cc4a60f748a4103d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Partiellderiverte på et rutenett\nPartiell derivasjon fungerer som over, bare at vi nå har et rutenett med punkter \\((x_j,y_i)\\).\nLa \\(h\\) være avstanden mellom punktene i \\(x\\)-retningen. Vi holder \\(y_i\\) fast og beveger oss langs én rad for å tilnærme \\(f_x\\).\nForlengs differanser\n\\[\nf_x(x_j,y_i) \\approx \\frac{f(x_{j+1},y_i)-f(x_j,y_i)}{h}\n\\]\nBaklengs differanser\n\\[\nf_x(x_j, y_i) \\approx \\frac{f(x_j,y_i)-f(x_{j-1},y_i)}{h}\n\\]\nSentrale differanser\n\\[\nf_x(x_j, y_i) \\approx \\frac{f(x_{j+1},y_i)-f(x_{j-1},y_i)}{2h}\n\\]\nLa nå \\(k\\) være avstanden mellom punktene i \\(y\\)-retningen. Vi holder \\(x_j\\) fast og følger én kolonne for å tilnærme \\(f_y\\).\nForlengs differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i+1})-f(x_j,y_i)}{k}\n\\]\nBaklengs differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i})-f(x_j,y_{i-1})}{k}\n\\]\nSentrale differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}\n\\]\nI koden under bruker vi forlengs differanser på flaten fra 2.1. I Z[:, 1:] betyr den første : alle rader, og 1: velger alle kolonner fra og med kolonne 1. Derfor bruker Z[:, 1:] - Z[:, :-1] naboer i \\(x\\)-retningen. I Z[1:, :] - Z[:-1, :] tar vi differansen mellom rader, altså i \\(y\\)-retningen. Vi mister den siste kolonnen når vi tilnærmer \\(f_x\\), og den siste raden når vi tilnærmer \\(f_y\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-grid-partials","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-grid-partials","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking 2. Startkoden har én feil.\ndef sjekk_stigning(nx, ny):\n    import numpy as np\n\n    x = np.linspace(0, 1, nx)\n    y = np.linspace(0, 1, ny)\n    dx, dy = x[1] - x[0], y[1] - y[0]\n    X, Y = np.meshgrid(x, y)\n    u = (X + Y)**2\n    ux = (u[1:-1, 2:] - u[1:-1, :-2]) / (2*dx)\n    uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dx)\n    return np.max(np.abs(ux - uy))\n\nprint(\"Største forskjell:\", sjekk_stigning(21, 21))","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ba5f411405d22466","ctm-store-id":"debug-pde-2","ctm-store-save":true,"ctm-store-source":"c89c0c980f1547bd","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – stemmer stigningen i begge retninger?\nStartkoden inneholder én feil. Bruk Kjør for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.\nFlaten \\(u(x,y)=(x+y)^2\\) løser \\(u_x=u_y\\). Koden sammenligner de to deriverte i hvert indre punkt. På et kvadratisk rutenett ser alt riktig ut.\nSe på u[1:-1, 2:] før du kjører koden. Hvilken nabo til u[1, 1] kommer først i dette utsnittet? Når du går fra 21 til 41 punkter langs \\(y\\), hva skjer med avstanden til naboen over?\nKjør med 21 punkter i hver retning. Endre deretter bare antallet i \\(y\\)-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under \\(10^{-10}\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-pde-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-pde-2","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Sammenlign de to deriverte når rutenettet har ulik avstand i de to retningene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-solutions.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-02-grid.html">2 – Rutenett og numerisk derivasjon</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAT2024 · Trondheim</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-poisson1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-heat1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-07-poisson2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-08-heat2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diskret matematikk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-01-pairs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Par og oddetall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-02-choices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Valgmuligheter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-03-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Veier i en graf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-04-sequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Tallfølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imat2024"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-solutions.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-02-grid.html">2 – Rutenett og numerisk derivasjon</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2 – Rutenett og numerisk derivasjon</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Grafer og flater</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Rutenett</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Differanseformler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Partiellderiverte</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">2.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="pde-2-1" class="ctm-tab-target">
+
+</div>
+<p>Hvordan kan vi anslå hvor bratt terrenget er når vi bare kjenner høyden i noen punkter? Vi skal bruke forskjeller mellom naboverdier til å tilnærme de partiellderiverte.</p>
+<section id="funksjonsverdier-i-utvalgte-punkter" class="level3">
+<h3 class="anchored" data-anchor-id="funksjonsverdier-i-utvalgte-punkter">Funksjonsverdier i utvalgte punkter</h3>
+<p>Et endelig antall målinger <span class="math inline">\((x_i,f(x_i))\)</span> forteller oss ikke nøyaktig hva som skjer mellom målepunktene. Likevel kommer vi ofte langt hvis punktene ligger tett nok til å fange opp variasjonene i funksjonen.</p>
+</section>
+<section id="grafen-til-en-funksjon-av-én-variabel" class="level3">
+<h3 class="anchored" data-anchor-id="grafen-til-en-funksjon-av-én-variabel">Grafen til en funksjon av én variabel</h3>
+<p>Ta en titt på koden under. Vi tegner grafen til <span class="math inline">\(f(x)=\sin(\pi x)\)</span> ved å koble sammen <span class="math inline">\(100\)</span> punkter <span class="math inline">\((x_i,\sin(\pi x_i))\)</span> med rette linjestykker.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="overflaten-til-en-funksjon-av-to-variabler" class="level3">
+<h3 class="anchored" data-anchor-id="overflaten-til-en-funksjon-av-to-variabler">Overflaten til en funksjon av to variabler</h3>
+<p>På samme måte, hvis vi har en funksjon <span class="math inline">\(\mathbb{R}^2\rightarrow\mathbb{R}\)</span> av to variabler, er det ofte nok å ha en mengde med verdier <span class="math inline">\(\big(x_j, y_i, f(x_j, y_i)\big)\)</span>.</p>
+<p><em>Hvorfor kommer <span class="math inline">\(j\)</span> før <span class="math inline">\(i\)</span>? Vi ser nærmere på det i <a href="#pde-2-2">2.2 Rutenett</a>.</em></p>
+<p>Vi lager et rutenett av punkter <span class="math inline">\((x_j, y_i)\)</span> og beregner funksjonsverdiene <span class="math inline">\(f(x_j,y_i)=\sin(\pi x_j y_i)\)</span>. Matplotlib tegner flaten ved å koble sammen nabopunkter.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="pde-2-2" class="ctm-tab-target">
+
+</div>
+<section id="rader-og-kolonner-i-et-rutenett" class="level3">
+<h3 class="anchored" data-anchor-id="rader-og-kolonner-i-et-rutenett">Rader og kolonner i et rutenett</h3>
+<p>Du lurte kanskje på hvorfor vi brukte <span class="math inline">\(f(x_j,y_i)\)</span>, og ikke <span class="math inline">\(f(x_i,y_j)\)</span>?</p>
+<p>Når vi skriver matriser kommer tradisjonelt radene først, dvs. tallet <span class="math inline">\(A[i,j]\)</span> er i rad <span class="math inline">\(i\)</span> og kolonne <span class="math inline">\(j\)</span>.</p>
+<p>Men når vi skal tegne grafen til en funksjon <span class="math inline">\(f(x,y)\)</span>, er det vanligere å la <span class="math inline">\(x\)</span>-aksen gå horisontalt og <span class="math inline">\(y\)</span>-aksen vertikalt. Det mest naturlige rutenettet har derfor <span class="math inline">\(x\)</span>-retning tilsvarende kolonner, og <span class="math inline">\(y\)</span> tilsvarende rader. Vi setter derfor opp</p>
+<p><span class="math display">\[
+F[i,j] = f(x_j, y_i)
+\]</span></p>
+<p>Som standard lager funksjonen meshgrid i NumPy et rutenett med <span class="math inline">\(X[i,j]=x[j]\)</span> og <span class="math inline">\(Y[i,j]=y[i]\)</span>. Da gir <span class="math inline">\(F=f(X,Y)\)</span> akkurat tabellen over.</p>
+<p><strong>To rader og tre kolonner.</strong> La <code>x = [0, 1, 2]</code>, <code>y = [0, 10]</code> og <span class="math inline">\(f(x,y)=x+y\)</span>. Med standardvalget blir tabellen</p>
+<p><span class="math display">\[
+F=\begin{pmatrix}0&amp;1&amp;2\\10&amp;11&amp;12\end{pmatrix}.
+\]</span></p>
+<p>Indeksene starter på 0. Går vi fra <code>F[1, 1]</code> til <code>F[1, 2]</code>, øker kolonneindeksen med én. Da går vi ett steg i <span class="math inline">\(x\)</span>-retningen, fra <span class="math inline">\(f(1,10)=11\)</span> til <span class="math inline">\(f(2,10)=12\)</span>. Rad 0 svarer til <span class="math inline">\(y=0\)</span>, altså nederst i et vanlig koordinatsystem.</p>
+<p>Med <code>indexing="ij"</code> velger vi i stedet <span class="math inline">\(F[i,j]=f(x_i,y_j)\)</span>. Da bytter rader og kolonner plass. Vi får tre rader og to kolonner, og tallet 12 står i <code>F[2, 1]</code>. Sammenlign de to variantene i vinduet.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="pde-2-3" class="ctm-tab-target">
+
+</div>
+<section id="fra-kontinuerlige-til-diskrete-verdier" class="level3">
+<h3 class="anchored" data-anchor-id="fra-kontinuerlige-til-diskrete-verdier">Fra kontinuerlige til diskrete verdier</h3>
+<p>Hva med de partiellderiverte? Hvordan skal vi finne dem dersom vi bare vet noen funksjonsverdier <span class="math inline">\(f(x_j, y_i)\)</span>?</p>
+</section>
+<section id="tilnærming-av-den-deriverte" class="level3">
+<h3 class="anchored" data-anchor-id="tilnærming-av-den-deriverte">Tilnærming av den deriverte</h3>
+<p>Fra ProgNumSikk (PNS) kjenner vi tre måter å tilnærme den deriverte <span class="math inline">\(f'(x)\)</span> på når <span class="math inline">\(h&gt;0\)</span> er et lite steg.</p>
+<ol type="1">
+<li>Forlengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x) \approx \frac{f(x+h)-f(x)}{h}
+\]</span></p>
+<ol start="2" type="1">
+<li>Baklengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x) \approx \frac{f(x)-f(x-h)}{h}
+\]</span></p>
+<ol start="3" type="1">
+<li>Sentrale differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x) \approx \frac{f(x+h)-f(x-h)}{2h}
+\]</span></p>
+<p>Vi kan bruke de samme formlene når vi bare kjenner funksjonsverdiene <span class="math inline">\(f(x_i)\)</span> i punkter med fast avstand <span class="math inline">\(h\)</span>.</p>
+<ol type="1">
+<li>Forlengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x_i) \approx \frac{f(x_{i+1})-f(x_i)}{h}
+\]</span></p>
+<ol start="2" type="1">
+<li>Baklengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x_i) \approx \frac{f(x_i)-f(x_{i-1})}{h}
+\]</span></p>
+<ol start="3" type="1">
+<li>Sentrale differanser</li>
+</ol>
+<p><span class="math display">\[
+f'(x_i) \approx \frac{f(x_{i+1})-f(x_{i-1})}{2h}
+\]</span></p>
+<p>Her er <span class="math inline">\(x_{i+1}=x_i+h\)</span>. En sentral differanse krever at vi har en nabo på hver side av <span class="math inline">\(x_i\)</span>. I det første punktet kan vi bruke en forlengs differanse, og i det siste kan vi bruke en baklengs differanse.</p>
+</section>
+<section id="fra-én-rad-til-tre-differanser" class="level3">
+<h3 class="anchored" data-anchor-id="fra-én-rad-til-tre-differanser">Fra én rad til tre differanser</h3>
+<p>Ta en rad med fire tall, <code>f = np.array([2, 5, 9, 10])</code>. I <code>f[start:stopp]</code> er <code>start</code> med, og vi stopper rett før <code>stopp</code>. Indeksen <code>-1</code> viser til siste tall.</p>
+<ul>
+<li><code>f[1:]</code> gir <code>[5, 9, 10]</code>, fra indeks 1 og ut raden.</li>
+<li><code>f[:-1]</code> gir <code>[2, 5, 9]</code>, fra starten til rett før det siste tallet.</li>
+<li><code>f[1:-1]</code> gir de to indre verdiene <code>[5, 9]</code>.</li>
+</ul>
+<p>NumPy trekker fra tall på samme plass. Dermed gir <code>f[1:] - f[:-1]</code> differansene <code>[5-2, 9-5, 10-9]</code>, altså <code>[3, 4, 1]</code>.</p>
+</section>
+<section id="oppgave-om-differanseformler" class="level3">
+<h3 class="anchored" data-anchor-id="oppgave-om-differanseformler">Oppgave om differanseformler</h3>
+<p>Hvilken differanse får vi når vi tegner resultatet ved venstre endepunkt i hvert intervall? Bytt bare <code>x[:-1]</code> med <code>x[1:]</code> i <code>plt.plot</code>. Hvilken metode får vi nå?</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="pde-2-4" class="ctm-tab-target">
+
+</div>
+<section id="partiellderiverte-på-et-rutenett" class="level3">
+<h3 class="anchored" data-anchor-id="partiellderiverte-på-et-rutenett">Partiellderiverte på et rutenett</h3>
+<p>Partiell derivasjon fungerer som over, bare at vi nå har et rutenett med punkter <span class="math inline">\((x_j,y_i)\)</span>.</p>
+<p>La <span class="math inline">\(h\)</span> være avstanden mellom punktene i <span class="math inline">\(x\)</span>-retningen. Vi holder <span class="math inline">\(y_i\)</span> fast og beveger oss langs én rad for å tilnærme <span class="math inline">\(f_x\)</span>.</p>
+<ol type="1">
+<li>Forlengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f_x(x_j,y_i) \approx \frac{f(x_{j+1},y_i)-f(x_j,y_i)}{h}
+\]</span></p>
+<ol start="2" type="1">
+<li>Baklengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f_x(x_j, y_i) \approx \frac{f(x_j,y_i)-f(x_{j-1},y_i)}{h}
+\]</span></p>
+<ol start="3" type="1">
+<li>Sentrale differanser</li>
+</ol>
+<p><span class="math display">\[
+f_x(x_j, y_i) \approx \frac{f(x_{j+1},y_i)-f(x_{j-1},y_i)}{2h}
+\]</span></p>
+<p>La nå <span class="math inline">\(k\)</span> være avstanden mellom punktene i <span class="math inline">\(y\)</span>-retningen. Vi holder <span class="math inline">\(x_j\)</span> fast og følger én kolonne for å tilnærme <span class="math inline">\(f_y\)</span>.</p>
+<ol type="1">
+<li>Forlengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_i)}{k}
+\]</span></p>
+<ol start="2" type="1">
+<li>Baklengs differanser</li>
+</ol>
+<p><span class="math display">\[
+f_y(x_j,y_i) \approx \frac{f(x_j,y_{i})-f(x_j,y_{i-1})}{k}
+\]</span></p>
+<ol start="3" type="1">
+<li>Sentrale differanser</li>
+</ol>
+<p><span class="math display">\[
+f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}
+\]</span></p>
+<p>I koden under bruker vi forlengs differanser på flaten fra 2.1. I <code>Z[:, 1:]</code> betyr den første <code>:</code> alle rader, og <code>1:</code> velger alle kolonner fra og med kolonne 1. Derfor bruker <code>Z[:, 1:] - Z[:, :-1]</code> naboer i <span class="math inline">\(x\)</span>-retningen. I <code>Z[1:, :] - Z[:-1, :]</code> tar vi differansen mellom rader, altså i <span class="math inline">\(y\)</span>-retningen. Vi mister den siste kolonnen når vi tilnærmer <span class="math inline">\(f_x\)</span>, og den siste raden når vi tilnærmer <span class="math inline">\(f_y\)</span>.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<section id="rutenett-og-differanser" class="level3">
+<h3 class="anchored" data-anchor-id="rutenett-og-differanser">Rutenett og differanser</h3>
+<p>De fem første oppgavene er uavhengige av hverandre. Bruk <code>return</code> for å gi svaret tilbake. <strong>Sjekk</strong> tester svaret ditt med flere verdier. I <a href="#feilsoking">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<p><strong>Oppgave 1–3 · Fyll ut funksjonen</strong></p>
+<p>Behold linjen som begynner med <code>def</code>. Bytt ut <code>pass</code> med din egen kode. Behold innrykket på fire mellomrom.</p>
+<section id="steglengde" class="level4">
+<h4 class="anchored" data-anchor-id="steglengde">1. Steglengde</h4>
+<p>Intervallet fra <span class="math inline">\(a\)</span> til <span class="math inline">\(b\)</span> deles i <span class="math inline">\(n\)</span> like lange deler. Her er <span class="math inline">\(a&lt;b\)</span> og <span class="math inline">\(n\)</span> et positivt heltall. Fullfør <code>steg(a, b, n)</code> som returnerer lengden av én del.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-2-steg" data-ctm-runtime-id="ctm-block-6" data-ctm-source="3882312cfe052b46" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Steglengde","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Steglengde\nIntervallet fra \\(a\\) til \\(b\\) deles i \\(n\\) like lange deler. Her er \\(a\u003cb\\) og \\(n\\) et positivt heltall. Fullfør steg(a, b, n) som returnerer lengden av én del."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-2-steg","learnerLevel":"","policySelection":{"exercise":"pde-2-steg","name":""},"save":true,"showTestHints":true,"source":"3882312cfe052b46","starter":"def steg(a, b, n):\n    pass","storeId":"pde-2-steg","task":"Intervallet fra a til b deles i n like lange deler. Her er a\u003cb og n et positivt heltall. Fullfør steg(a, b, n) som returnerer lengden av én del.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(steg(0, 1, 4)), \"Her teller n mellomrommene, ikke punktene.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(steg(-2, 4, 3)), \"Sjekk verdien av steg(-2, 4, 3).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(steg(2, 7, 1)), \"Sjekk verdien av steg(2, 7, 1).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) \u003c 1e-8)(steg(0, 1, 3)), \"Unngå å runde av svaret når du deler strekningen i tre.\""});
+</script>
+</section>
+<section id="forlengs-differanse" class="level4">
+<h4 class="anchored" data-anchor-id="forlengs-differanse">2. Forlengs differanse</h4>
+<p>Du får funksjonsverdien <code>f0</code> ved <span class="math inline">\(x\)</span> og <code>f1</code> ved <span class="math inline">\(x+h\)</span>, der <span class="math inline">\(h&gt;0\)</span>. Fullfør <code>frem(f0, f1, h)</code> som returnerer stigningstallet til linjen gjennom de to punktene på grafen.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-2-frem" data-ctm-runtime-id="ctm-block-7" data-ctm-source="e777600225f461c1" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Forlengs differanse","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Forlengs differanse\nDu får funksjonsverdien f0 ved \\(x\\) og f1 ved \\(x+h\\), der \\(h\u003e0\\). Fullfør frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-2-frem","learnerLevel":"","policySelection":{"exercise":"pde-2-frem","name":""},"save":true,"showTestHints":true,"source":"e777600225f461c1","starter":"def frem(f0, f1, h):\n    pass","storeId":"pde-2-frem","task":"Du får funksjonsverdien f0 ved x og f1 ved x+h, der h\u003e0. Fullfør frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(frem(1, 3, 0.5)), \"Hele verdiendringen skal deles på avstanden.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(frem(3, 1, 2)), \"Sjekk verdien av frem(3, 1, 2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(frem(2, 2, 0.1)), \"Sjekk verdien av frem(2, 2, 0.1).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(frem(0,1,2)), \"frem(0,1,2) skal gi 0.5.\""});
+</script>
+</section>
+<section id="hent-en-verdi-fra-rutenettet" class="level4">
+<h4 class="anchored" data-anchor-id="hent-en-verdi-fra-rutenettet">3. Hent en verdi fra rutenettet</h4>
+<p>En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør <code>verdi(z, i, j)</code> som henter verdien i rad <code>i</code>, kolonne <code>j</code>. Begge indeksene starter på null. Her er <code>z[i]</code> en hel rad. For eksempel skal <code>verdi([[1, 2, 3], [4, 5, 6]], 1, 2)</code> gi 6.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-2-verdi" data-ctm-runtime-id="ctm-block-8" data-ctm-source="2398d6638c04f098" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hent en verdi fra rutenettet","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Hent en verdi fra rutenettet\nEn flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null. Her er z[i] en hel rad. For eksempel skal verdi([[1, 2, 3], [4, 5, 6]], 1, 2) gi 6."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-2-verdi","learnerLevel":"","policySelection":{"exercise":"pde-2-verdi","name":""},"save":true,"showTestHints":true,"source":"2398d6638c04f098","starter":"def verdi(z, i, j):\n    pass","storeId":"pde-2-verdi","task":"En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null. Her er z[i] en hel rad. For eksempel skal verdi([[1, 2, 3], [4, 5, 6]], 1, 2) gi 6.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(verdi([[1, 2], [3, 4]], 0, 1)), \"Velg først raden og deretter kolonnen.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(verdi([[1, 2], [3, 4]], 1, 0)), \"Sjekk verdien av verdi([[1, 2], [3, 4]], 1, 0).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(verdi([[0, 1, 3], [4, 2, 7]], 1, 1)), \"Sjekk verdien av verdi([[0, 1, 3], [4, 2, 7]], 1, 1).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(verdi([[9, 5], [2, 1]], 0, 0)), \"Sjekk verdien av verdi([[9, 5], [2, 1]], 0, 0).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(verdi([[.5]],0,0)), \"verdi([[.5]],0,0) skal gi 0.5.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (6)) \u003c 1e-8)(verdi([[1, 2, 3], [4, 5, 6]], 1, 2)), \"verdi([[1, 2, 3], [4, 5, 6]], 1, 2) skal gi 6.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-2.5)) \u003c 1e-8)(verdi([[4, -2.5], [0, 1]], 0, 1)), \"Ta med fortegnet på verdien i rutenettet.\""});
+</script>
+<p><strong>Oppgave 4–5 · Endre startkoden</strong></p>
+</section>
+<section id="bruk-begge-naboene" class="level4">
+<h4 class="anchored" data-anchor-id="bruk-begge-naboene">4. Bruk begge naboene</h4>
+<p>Startkoden anslår den deriverte ved <span class="math inline">\(x\)</span> med verdiene ved <span class="math inline">\(x\)</span> og <span class="math inline">\(x+h\)</span>. Endre <code>sentral</code> slik at den i stedet bruker verdiene <code>venstre</code> ved <span class="math inline">\(x-h\)</span> og <code>hoyre</code> ved <span class="math inline">\(x+h\)</span>. Returner stigningstallet til linjen gjennom disse punktene. Her er <span class="math inline">\(h&gt;0\)</span>. Behold argumentet <code>midt</code> selv om du ikke trenger det i beregningen.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-2-sentral" data-ctm-runtime-id="ctm-block-9" data-ctm-source="1fa1e3151c403fa3" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Bruk begge naboene","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Bruk begge naboene\nStartkoden anslår den deriverte ved \\(x\\) med verdiene ved \\(x\\) og \\(x+h\\). Endre sentral slik at den i stedet bruker verdiene venstre ved \\(x-h\\) og hoyre ved \\(x+h\\). Returner stigningstallet til linjen gjennom disse punktene. Her er \\(h\u003e0\\). Behold argumentet midt selv om du ikke trenger det i beregningen."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-2-sentral","learnerLevel":"","policySelection":{"exercise":"pde-2-sentral","name":""},"save":true,"showTestHints":true,"source":"1fa1e3151c403fa3","starter":"def sentral(venstre, midt, hoyre, h):\n    return (hoyre-midt)/h","storeId":"pde-2-sentral","task":"Startkoden anslår den deriverte ved x med verdiene ved x og x+h. Endre sentral slik at den i stedet bruker verdiene venstre ved x-h og hoyre ved x+h. Returner stigningstallet til linjen gjennom disse punktene. Her er h\u003e0. Behold argumentet midt selv om du ikke trenger det i beregningen.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(sentral(1, 4, 9, 1)), \"Avstanden fra venstre til høyre er to steg.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) \u003c 1e-8)(sentral(4, 2, 1, 0.5)), \"Sjekk verdien av sentral(4, 2, 1, 0.5).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(sentral(2, 5, 2, 2)), \"Sjekk verdien av sentral(2, 5, 2, 2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(sentral(0,0,1,1)), \"sentral(0,0,1,1) skal gi 0.5.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1.25)) \u003c 1e-8)(sentral(1, 4, 6, 2)), \"sentral(1, 4, 6, 2) skal gi 1.25.\""});
+</script>
+</section>
+<section id="den-deriverte-i-y-retningen" class="level4">
+<h4 class="anchored" data-anchor-id="den-deriverte-i-y-retningen">5. Den deriverte i y-retningen</h4>
+<p>Startkoden anslår den deriverte i <span class="math inline">\(x\)</span>-retningen. Endre <code>partiell(f, x, y, h)</code> slik at den anslår den deriverte i <span class="math inline">\(y\)</span>-retningen i punktet <span class="math inline">\((x,y)\)</span>. Bruk en forlengs differanse med verdiene av <code>f</code> i <span class="math inline">\((x,y)\)</span> og <span class="math inline">\((x,y+h)\)</span>, der <span class="math inline">\(h&gt;0\)</span>. Du får funksjonen <code>f</code> som argument og kan kalle den med <code>f(x, y)</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-2-partiell" data-ctm-runtime-id="ctm-block-10" data-ctm-source="7e9c175e924bfd39" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Den deriverte i y-retningen","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Den deriverte i y-retningen\nStartkoden anslår den deriverte i \\(x\\)-retningen. Endre partiell(f, x, y, h) slik at den anslår den deriverte i \\(y\\)-retningen i punktet \\((x,y)\\). Bruk en forlengs differanse med verdiene av f i \\((x,y)\\) og \\((x,y+h)\\), der \\(h\u003e0\\). Du får funksjonen f som argument og kan kalle den med f(x, y)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-2-partiell","learnerLevel":"","policySelection":{"exercise":"pde-2-partiell","name":""},"save":true,"showTestHints":true,"source":"7e9c175e924bfd39","starter":"def partiell(f, x, y, h):\n    return (f(x+h, y) - f(x, y))/h","storeId":"pde-2-partiell","task":"Startkoden anslår den deriverte i x-retningen. Endre partiell(f, x, y, h) slik at den anslår den deriverte i y-retningen i punktet (x,y). Bruk en forlengs differanse med verdiene av f i (x,y) og (x,y+h), der h\u003e0. Du får funksjonen f som argument og kan kalle den med f(x, y).","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(partiell(lambda x,y: x+3*y, 1, 2, 0.5)), \"Flytt punktet langs y-aksen og behold x.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) \u003c 1e-8)(partiell(lambda x,y: x*y, -2, 1, 0.25)), \"For f(x, y) = x*y blir stigningstallet i y lik x.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(partiell(lambda x,y: y*y, 1, 2, 1)), \"For f(x, y) = y**2 og y = 2 skal et steg på 1 gi 5.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(partiell(lambda x,y: y/2,0,0,1)), \"For f(x, y) = y/2 er stigningstallet 0.5.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(partiell(lambda x,y: y*y, 1, 2, 0.5)), \"For f(x, y) = y**2 og y = 2 skal et steg på 0.5 gi 4.5.\""});
+</script>
+</section>
+</section>
+<section id="feilsoking" class="level3">
+<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – stemmer stigningen i begge retninger?</h3>
+<p><strong>Startkoden inneholder én feil.</strong> Bruk <strong>Kjør</strong> for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.</p>
+<p>Flaten <span class="math inline">\(u(x,y)=(x+y)^2\)</span> løser <span class="math inline">\(u_x=u_y\)</span>. Koden sammenligner de to deriverte i hvert indre punkt. På et kvadratisk rutenett ser alt riktig ut.</p>
+<p>Se på <code>u[1:-1, 2:]</code> før du kjører koden. Hvilken nabo til <code>u[1, 1]</code> kommer først i dette utsnittet? Når du går fra 21 til 41 punkter langs <span class="math inline">\(y\)</span>, hva skjer med avstanden til naboen over?</p>
+<p>Kjør med 21 punkter i hver retning. Endre deretter bare antallet i <span class="math inline">\(y\)</span>-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under <span class="math inline">\(10^{-10}\)</span>.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/felles-01-surfaces.html#visualisering">Visualisering</a> · <a href="../pages/felles-02-partials.html#partiellderiverte">Partiellderiverte</a> · <a href="../pages/felles-04-taylor.html#taylors-teorem">Taylors teorem</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imat2024","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-2-steg","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"3882312cfe052b46"},{"component":"pyodide-interaktiv","id":"pde-at-grid-curve","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"ec99fa5c1da4658b"},{"component":"pyodide-interaktiv","id":"extra:pde-at-grid-curve","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"0003df787f656935"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-2-frem","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"e777600225f461c1"},{"component":"pyodide-interaktiv","id":"pde-at-grid-surface","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"3e7ac954c6552712"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-2-verdi","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"2398d6638c04f098"},{"component":"pyodide-interaktiv","id":"extra:pde-at-grid-surface","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"e9e2ea0093be5eac"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-2-sentral","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"1fa1e3151c403fa3"},{"component":"pyodide-interaktiv","id":"pde-at-grid-mesh","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"be686e854f616603"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-2-partiell","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"7e9c175e924bfd39"},{"component":"pyodide-interaktiv","id":"extra:pde-at-grid-mesh","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"deafedc53cfa3c3e"},{"component":"pyodide-interaktiv","id":"pde-at-grid-differences","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"daa51040c2cbc253"},{"component":"pyodide-interaktiv","id":"extra:pde-at-grid-differences","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"ad91ec36c1cb695f"},{"component":"pyodide-interaktiv","id":"pde-at-grid-partials","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"cc4a60f748a4103d"},{"component":"pyodide-interaktiv","id":"extra:pde-at-grid-partials","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"b7494bb35a267986"},{"component":"pyodide-interaktiv","id":"debug-pde-2","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"c89c0c980f1547bd"},{"component":"pyodide-interaktiv","id":"extra:debug-pde-2","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"ba5f411405d22466"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/pde-01-solutions.html" class="pagination-link" aria-label="1 – Løsninger av partielle differensialligninger">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Løsninger av partielle differensialligninger</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/pde-03-transport.html" class="pagination-link" aria-label="3 – Transport med konstant hastighet">
+        <span class="nav-page-text">3 – Transport med konstant hastighet</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

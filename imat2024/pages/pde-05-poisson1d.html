@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5 – Poissonligningen i én dimensjon – IMAT2024 · Trondheim</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/pde-06-heat1d.html" rel="next">
+<link href="../pages/pde-04-waves.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\n# Diskretisering av andrederivert (1D Laplace-operator)\n# Vi ser på intervallet [0, 1] og deler det inn i like store steg.\n# Endepunktene x = 0 og x = 1 er randpunkter.\n# De m indre punktene brukes som ukjente i det lineære systemet.\n\nm = 4                              # antall indre punkter\nx = np.linspace(0, 1, m + 2)       # inkluderer randpunktene\nh = x[1] - x[0]                    # steglengde i rom\n\nprint(\"Romgitter x:\")\nprint(x)\nprint(\"Steglengde h =\", h)\n\n# Matrise for u'' ≈ (u_{i-1} - 2u_i + u_{i+1}) / h^2\n# Dette gir en tridiagonal matrise:\n#   -2 på hoveddiagonalen\n#    1 på overdiagonalen og underdiagonalen\n# Matrisen har størrelse m x m, siden vi kun har m indre punkter.\n\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\nprint(\"\\nDiskret Laplace-matrise L:\")\nprint(L)\n\n# Enkel visualisering av romgitteret\nplt.figure(figsize=(6, 2.5))\n\n# Marker indre punkter og randpunkter forskjellig\nplt.plot(x[1:-1], np.zeros(m), \"o\", label=\"indre punkter\")\nplt.plot([x[0], x[-1]], [0, 0], \"s\", label=\"randpunkter\")\n\nplt.title(\"Romgitter på [0, 1]\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ccfd981d86d1b86d","ctm-store-id":"pde-at-poisson1d-diagonals","ctm-store-save":true,"ctm-store-source":"4a2c1fff10fcb07a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Matrisen bygd med diagonaler\nMed np.diag kan vi fylle ut én diagonal om gangen. Sammenlign matrisen som skrives ut med uttrykket over. Husk faktoren \\(1/h^2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-poisson1d-diagonals","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-poisson1d-diagonals","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Kjør først vinduet som lager gitteret x.\nimport numpy as np\nimport matplotlib.pyplot as plt\n\n# Bygging av Laplace-matrisen med løkke (for hånd)\n# Vi bruker samme oppsett som tidligere:\n#  - m indre punkter\n#  - steglengde h\n# Målet er å konstruere den tridiagonale matrisen\n# som representerer den andrederiverte.\n\n# Initialiserer matrisen med nuller\nL_for = np.zeros((m, m))\n\n# Løkke over radene\n# For i = 0, 1, ..., m-2 fyller vi:\n#   - hoveddiagonalen (i,i)\n#   - overdiagonalen (i,i+1)\n#   - underdiagonalen (i+1,i)\nfor i in range(m - 1):\n    L_for[i, i]     = -2\n    L_for[i, i + 1] =  1\n    L_for[i + 1, i] =  1\n\n# Siste diagonalelement (nederst til høyre)\n# Dette blir ikke satt i løkka over\nL_for[-1, -1] = -2\n\n# Skalerer med 1/h^2 (kommer fra sentraldifferansen)\nL_for = L_for / h**2\n\nprint(\"Laplace-matrise bygget med løkke:\")\nprint(L_for)\n\nprint(\"Gir de to metodene samme matrise?\", np.allclose(L_for, L))\n\nplt.figure(figsize=(6, 2.5))\nplt.plot(x[1:-1], np.zeros(m), \"o\", label=\"indre punkter\")\nplt.plot([x[0], x[-1]], [0, 0], \"s\", label=\"randpunkter\")\n\nplt.title(\"Romgitter på [0, 1]\")\nplt.xlabel(\"x\")\nplt.yticks([])\nplt.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"954ac5f0e89458a9","ctm-store-id":"pde-at-poisson1d-matrix-loop","ctm-store-save":true,"ctm-store-source":"54c57125840ef380","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Matrisen bygd med løkker\nVi kan også fylle ut matrisen med en for-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med m = 4 gir range(m - 1) indeksene 0, 1 og 2. Første runde setter vi \\(-2\\) på plass [0, 0] og \\(1\\) på plassene [0, 1] og [1, 0]. Hvilke tre plasser fyller vi i neste runde? I kapittel 7 bruker vi løkker for å holde styr på naboer i to retninger."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-poisson1d-matrix-loop","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-poisson1d-matrix-loop","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport numpy.linalg as la\n\nm = 4                              # antall indre punkter\nx = np.linspace(0, 1, m + 2)       # inkluderer randpunktene\nh = x[1] - x[0]                    # steglengde i rom\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\n# Stasjonært randverdiproblem\n#   u''(x) + ω^2 u(x) = f(x),    x ∈ (0,1)\n#   u(0) = a,   u(1) = b\n# Diskretisert med sentrale differanser.\n\nomega = 1.0        # parameter i ligningen\na = -1.0           # randverdi u(0)\nb =  1.0           # randverdi u(1)\n\n# L gir bidraget fra de indre punktene til u''.\nA = L + omega**2 * np.eye(m)\n\n# Vi starter med f(x) = 0. Prøv også kildeleddet fra neste fane\n# ved å bytte ut linjen under med F = -np.pi**2 * np.sin(np.pi * x[1:-1]).\nF = np.zeros(m)\n\n# Bidrag fra randbetingelser\n# Når vi bruker sentrale differanser, vil u_0 og u_{m+1}\n# (randpunktene) dukke opp i ligningene for de indre punktene.\n# Disse flyttes over til høyresiden.\nF[0]  -= a / h**2    # bidrag fra u(0) = a\nF[-1] -= b / h**2    # bidrag fra u(1) = b\n\n# Løs det lineære systemet\nU = la.solve(A, F)\n\nprint(\"Løsning i de indre punktene:\")\nprint(U)\n\n# Visualisering av løsningen\n# Vi setter sammen full løsning, inkludert randpunktene\nu_full = np.zeros(m + 2)\nu_full[0] = a\nu_full[-1] = b\nu_full[1:-1] = U\n\nplt.figure(figsize=(6, 4))\nplt.plot(x, u_full, \"o-\", label=\"Numerisk løsning\")\nplt.xlabel(\"x\")\nplt.ylabel(\"u(x)\")\nplt.title(f\"Numerisk løsning med faste randverdier, ω = {omega:g}\")\nplt.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d9a9c6865cdd5f66","ctm-store-id":"pde-at-poisson1d-fixed-boundaries","ctm-store-save":true,"ctm-store-source":"df5bdfc2b7c8261e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Kjente verdier ved endepunktene\nVi skal løse\n\\[\nu_{xx}+\\omega^2u=f(x),\\qquad u(0)=a,\\quad u(1)=b.\n\\]\nLa oss begynne med \\(m\\ge 2\\) indre punkter. I det første punktet har vi\n\\[\n\\frac{a-2U_1+U_2}{h^2}+\\omega^2U_1=f(x_1).\n\\]\nVi kjenner \\(a\\). Flytter vi \\(a/h^2\\) over på høyre side, får vi\n\\[\n\\frac{-2U_1+U_2}{h^2}+\\omega^2U_1=f(x_1)-\\frac{a}{h^2}.\n\\]\nI det siste punktet gjør vi det samme med \\(b/h^2\\) og får\n\\[\n\\frac{U_{m-1}-2U_m}{h^2}+\\omega^2U_m=f(x_m)-\\frac{b}{h^2}.\n\\]\nDermed blir systemet\n\\[\n(L+\\omega^2 I_m)\\vec{U}=\\vec{F},\\qquad\n\\vec{F}=\n\\begin{pmatrix}\nf(x_1)\\\\ \\vdots\\\\ f(x_m)\n\\end{pmatrix}\n-\\frac{a}{h^2}\\vec{e}_1-\\frac{b}{h^2}\\vec{e}_m.\n\\]\nHer er \\(I_m\\) identitetsmatrisen og \\(\\vec e_i\\) kolonne \\(i\\) i denne matrisen. Leddet \\(\\omega^2 I_m\\) legger \\(\\omega^2\\) til hvert tall på hoveddiagonalen i \\(L\\). Hvis vi bare har ett indre punkt, går begge randbidragene inn i den samme ligningen.\nPrøv først \\(\\omega=1\\) og \\(f(x)=0\\). Sett så omega = 0. Kjenner du igjen den rette linjen fra 5.1?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-poisson1d-fixed-boundaries","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-poisson1d-fixed-boundaries","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nimport numpy.linalg as la\n\na = -1.0\nb = 1.0\nm = 100                        # antall indre punkter\nx = np.linspace(0, 1, m + 2)   # inkluderer randpunktene\nh = x[1] - x[0]\n\nL = (1 / h**2) * (\n    np.diag((m - 1) * [1], -1) +\n    np.diag(m * [-2], 0) +\n    np.diag((m - 1) * [1], 1)\n)\n\n# Poissonligningen u'' = f med kjente randverdier\nx_in = x[1:-1]\nF = -np.pi**2 * np.sin(np.pi * x_in)\nF[0]  -= a / h**2\nF[-1] -= b / h**2\nU_num = la.solve(L, F)\n\nU_exact = np.sin(np.pi * x_in) + 2*x_in - 1\nprint(\"Maksimal absolutt feil:\", np.max(np.abs(U_num - U_exact)))\n\n# Ta med randverdiene i plottet.\nu_full = np.concatenate(([a], U_num, [b]))\nx_plot = np.linspace(0, 1, 301)\nplt.figure(figsize=(6, 4))\nplt.plot(x, u_full, label=\"numerisk\")\nplt.plot(x_plot, np.sin(np.pi*x_plot) + 2*x_plot - 1, \"--\", label=\"analytisk\")\nplt.xlabel(\"x\")\nplt.ylabel(\"u(x)\")\nplt.title(\"Poissonligningen med et sinusformet kildeledd\")\nplt.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9032e1bcd4a6ee18","ctm-store-id":"pde-at-poisson1d-exact-solution","ctm-store-save":true,"ctm-store-source":"8cedf997b983d4d1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"5.4 Kontroll mot kjent løsning\nHvordan vet vi at metoden virker? La oss velge et problem vi kan løse for hånd. Vi setter \\(\\omega=0\\) og bruker et kildeledd som varierer langs intervallet.\n\\[\nu_{xx}=-\\pi^2\\sin(\\pi x),\\qquad u(0)=-1,\\quad u(1)=1.\n\\]\nVi integrerer to ganger og får\n\\[\nu_x=\\pi\\cos(\\pi x)+A,\\qquad u(x)=\\sin(\\pi x)+Ax+B.\n\\]\nSinusleddet er null i begge endepunktene. Dermed må \\(B=-1\\) og \\(A+B=1\\), så den entydige løsningen er\n\\[\nu(x)=\\sin(\\pi x)+2x-1.\n\\]\nVi legger inn kildeleddet i hvert indre punkt og trekker fra randbidragene. Sammenlign deretter den numeriske og den analytiske løsningen i de samme punktene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-at-poisson1d-exact-solution","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-at-poisson1d-exact-solution","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking 5. Startkoden har én feil.\ndef feil_kurve(m):\n    import numpy as np\n\n    x = np.linspace(0, 1, m + 2)\n    dx = x[1] - x[0]\n    a, b = 1.0, 2.0\n    A = -2*np.eye(m) + np.eye(m, k=1) + np.eye(m, k=-1)\n    rhs = np.full(m, 2*dx**2)\n    rhs[0] += a\n    rhs[-1] -= b\n    u = np.r_[a, np.linalg.solve(A, rhs), b]\n    print(\"De tre første verdiene:\", u[:3])\n    return np.max(np.abs(u - (1 + x**2)))\n\nprint(\"Største feil:\", feil_kurve(9))","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"cc736ed549f97ba8","ctm-store-id":"debug-pde-5","ctm-store-save":true,"ctm-store-source":"903210791d23d350","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – en kurve som ikke passer ved kanten\nStartkoden inneholder én feil. Bruk Kjør for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.\nVi skal løse \\(u''(x)=2\\) med \\(u(0)=1\\) og \\(u(1)=2\\). En løsning er \\(u(x)=1+x^2\\). Programmet setter de riktige verdiene i endene, men verdiene like innenfor passer ikke med kurven.\nRegn ut \\(1+x^2\\) for \\(x=0\\), \\(0{,}1\\) og \\(0{,}2\\) før du kjører med ni indre punkter. Hvilke tre tall venter du å se i u[:3]?\nKjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under \\(10^{-10}\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-pde-5","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-pde-5","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Sammenlign den numeriske løsningen med den kjente kurven nær endepunktene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-solutions.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-05-poisson1d.html">5 – Poissonligningen i én dimensjon</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAT2024 · Trondheim</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-poisson1d.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-heat1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-07-poisson2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-08-heat2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diskret matematikk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-01-pairs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Par og oddetall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-02-choices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Valgmuligheter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-03-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Veier i en graf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-04-sequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Tallfølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imat2024"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-solutions.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-05-poisson1d.html">5 – Poissonligningen i én dimensjon</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5 – Poissonligningen i én dimensjon</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øverst i den valgte fanen. Oppgavene i <strong>Basic python</strong> er uavhengige av hverandre.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 Randverdier</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Fra punkter til matrise</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Faste randverdier</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Kontroll mot kjent løsning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="pde-8-1" class="ctm-tab-target">
+
+</div>
+<section id="poissonligningen-i-én-dimensjon" class="level3">
+<h3 class="anchored" data-anchor-id="poissonligningen-i-én-dimensjon">Poissonligningen i én dimensjon</h3>
+<p>Vi kjenner stigningen til en kurve i form av den deriverte <span class="math inline">\(u_x\)</span>. Hvordan endrer stigningen seg? Det forteller den andrederiverte <span class="math inline">\(u_{xx}\)</span> oss. I Poissonligningen</p>
+<p><span class="math display">\[
+u_{xx}=f(x)
+\]</span></p>
+<p>er denne endringen gitt. Vi kan finne <span class="math inline">\(u\)</span> ved å integrere to ganger.</p>
+</section>
+<section id="en-lineær-løsning-uten-kildeledd" class="level3">
+<h3 class="anchored" data-anchor-id="en-lineær-løsning-uten-kildeledd">En lineær løsning uten kildeledd</h3>
+<p>Hvis <span class="math inline">\(f(x)=0\)</span>, får vi</p>
+<p><span class="math display">\[
+u_x=A,\qquad u(x)=\int u_x\,dx=Ax+B.
+\]</span></p>
+<p>Gir vi kurven endepunktene <span class="math inline">\((0,a)\)</span> og <span class="math inline">\((1,b)\)</span>, må <span class="math inline">\(B=a\)</span> og <span class="math inline">\(A+B=b\)</span>. Dermed er <span class="math inline">\(u(x)=a+(b-a)x\)</span> den rette linjen mellom punktene.</p>
+</section>
+<section id="verdier-og-deriverte-ved-endepunktene" class="level3">
+<h3 class="anchored" data-anchor-id="verdier-og-deriverte-ved-endepunktene">Verdier og deriverte ved endepunktene</h3>
+<p>I flere dimensjoner skriver vi Poissonligningen som</p>
+<p><span class="math display">\[
+\Delta u(\vec{x})=f(\vec{x}),\qquad \vec{x}\in\Omega.
+\]</span></p>
+<p>Laplace-operatoren <span class="math inline">\(\Delta\)</span> er summen av de andrederiverte i hver koordinatretning. På randen <span class="math inline">\(\partial\Omega\)</span> til området <span class="math inline">\(\Omega\)</span> kan vi gi ulike opplysninger.</p>
+<ul>
+<li>Med <strong>dirichletbetingelser</strong> gir vi verdien <span class="math inline">\(u=g\)</span> på randen, slik vi gjorde i eksempelet med den rette linjen.</li>
+<li>Med <strong>neumannbetingelser</strong> gir vi den deriverte <span class="math inline">\(\partial u/\partial n=\nabla u\cdot\vec{n}=g\)</span> på randen. Her er <span class="math inline">\(\vec{n}\)</span> en enhetsnormal som peker ut av området. På intervallet <span class="math inline">\([0,1]\)</span> blir den utadrettede deriverte <span class="math inline">\(-u_x(0)\)</span> til venstre og <span class="math inline">\(u_x(1)\)</span> til høyre.</li>
+</ul>
+<p>Hvis vi bare kjenner de deriverte, kan vi flytte hele kurven opp eller ned. For eksempel har alle linjene <span class="math inline">\(u(x)=2x+B\)</span> samme stigning. På et sammenhengende, avgrenset område bestemmer rene neumannbetingelser løsningen opp til en konstant, forutsatt at dataene passer sammen. For et tilstrekkelig glatt område og glatte data krever dette</p>
+<p><span class="math display">\[
+\int_\Omega f\,dV=\int_{\partial\Omega}g\,dS.
+\]</span></p>
+<p>Vi summerer bidrag fra hele området på venstre side og fra hele randen på høyre side. I tre dimensjoner er <span class="math inline">\(dV\)</span> et lite volumelement og <span class="math inline">\(dS\)</span> et lite flateelement på randen. I planet bruker vi tilsvarende areal og buelengde.</p>
+<p>På intervallet sier dette at <span class="math inline">\(\int_0^1 f(x)\,dx=u_x(1)-u_x(0)\)</span>. Vi kan feste konstanten ved å oppgi middelverdien til <span class="math inline">\(u\)</span>.</p>
+<p>Vi kan også gi verdier på én del av randen og deriverte på en annen. En <em>robinbetingelse</em> kombinerer dem i samme ligning, for eksempel <span class="math inline">\(u+\partial u/\partial n=g\)</span>.</p>
+<p>Du kan gå rett til <a href="#kvadrat">Laplace-ligningen på et kvadrat</a> eller lese om Green-funksjonen først.</p>
+</section>
+<section id="fordypning-utenfor-pensum-analytiske-løsninger" class="level3">
+<h3 class="anchored" data-anchor-id="fordypning-utenfor-pensum-analytiske-løsninger">Fordypning utenfor pensum – analytiske løsninger</h3>
+<p>På enhetsdisken <span class="math inline">\(D=\{(x,y):x^2+y^2&lt;1\}\)</span> kan vi for eksempel løse</p>
+<p><span class="math display">\[
+\Delta u=1\ \text{ i }D,\qquad u=0\ \text{ på }\partial D
+\]</span></p>
+<p>ved å prøve <span class="math inline">\(u(x,y)=(x^2+y^2-1)/4\)</span>. Da er <span class="math inline">\(u_{xx}=u_{yy}=1/2\)</span>, og på sirkelen <span class="math inline">\(x^2+y^2=1\)</span> får vi <span class="math inline">\(u=0\)</span>.</p>
+<p>Hva om vi bytter ut <span class="math inline">\(1\)</span> med et glatt kildeledd <span class="math inline">\(f\)</span>? På den samme disken med null randverdier kan vi skrive løsningen ved hjelp av en <em>Green-funksjon</em> <span class="math inline">\(G\)</span>.</p>
+<p><span class="math display">\[
+u(\vec{x})=\int_D G(\vec{x},\vec{y})f(\vec{y})\,dA_{\vec{y}},
+\]</span></p>
+<p><span class="math display">\[
+G(\vec{x},\vec{y})=\frac{1}{2\pi}\log
+\frac{\|\vec{x}-\vec{y}\|}
+{\sqrt{1-2\vec{x}\cdot\vec{y}+\|\vec{x}\|^2\|\vec{y}\|^2}}.
+\]</span></p>
+<p>Her er <span class="math inline">\(dA_{\vec{y}}\)</span> et arealelement ved punktet <span class="math inline">\(\vec{y}\)</span>. Når <span class="math inline">\(\|\vec{x}\|=1\)</span>, er telleren og nevneren like, så logaritmen blir null. Ved <span class="math inline">\(\vec{x}=\vec{y}\)</span> har logaritmen en singularitet, men integralet er endelig. Det kan likevel være vanskelig å regne ut. Endrer vi formen på området, må vi som regel finne en ny Green-funksjon.</p>
+</section>
+<section id="kvadrat" class="level3">
+<h3 class="anchored" data-anchor-id="kvadrat">Laplace-ligningen på et kvadrat</h3>
+<p>Vi går tilbake til randverdier. På et kvadrat kan vi kontrollere en løsning ved direkte innsetting. Vi trenger hyperbolsk sinus, definert ved <span class="math inline">\(\sinh z=(e^z-e^{-z})/2\)</span>. Ligningen</p>
+<p><span class="math display">\[
+u_{xx}(x,y) + u_{yy}(x,y) = 0, \quad 0&lt;x&lt;1,\;\; 0&lt;y&lt;1
+\]</span></p>
+<p>med randbetingelsene <span class="math inline">\(u(x,0)=u(0,y)=u(1,y)=0\)</span> og <span class="math inline">\(u(x,1)=\sin(\pi x)\)</span> har løsningen</p>
+<p><span class="math display">\[
+u(x,y) = \frac{\sin(\pi x)\sinh(\pi y)}{\sinh(\pi)}
+\]</span></p>
+<p>Prøv å derivere uttrykket. Du får <span class="math inline">\(u_{xx}=-\pi^2u\)</span> og <span class="math inline">\(u_{yy}=\pi^2u\)</span>, så summen er null. Vi bruker denne løsningen til å kontrollere beregningene i <a href="../pages/pde-07-poisson2d.html#pde-10-5">kapittel 7</a>.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="pde-8-2" class="ctm-tab-target">
+
+</div>
+<section id="fra-randverdiproblem-til-ligningssystem" class="level3">
+<h3 class="anchored" data-anchor-id="fra-randverdiproblem-til-ligningssystem">Fra randverdiproblem til ligningssystem</h3>
+<p>La oss nå betrakte den ordinære differensialligningen</p>
+<p><span class="math display">\[
+u_{xx} + \omega^2 u = f(x), \quad u(0) = a,\;\; u(1) = b.
+\]</span></p>
+<p>Når <span class="math inline">\(\omega=0\)</span>, får vi Poissonligningen. Vi tar med leddet <span class="math inline">\(\omega^2u\)</span> for å se hvordan det påvirker matrisen. Vi kjenner en verdi i hver ende av intervallet og vil finne verdiene i alle de indre punktene samtidig.</p>
+</section>
+<section id="en-differanseformel-for-den-andrederiverte" class="level3">
+<h3 class="anchored" data-anchor-id="en-differanseformel-for-den-andrederiverte">En differanseformel for den andrederiverte</h3>
+<p>Sett av <span class="math inline">\(m\)</span> jevnt fordelte indre punkter mellom 0 og 1. Med endepunktene får vi <span class="math inline">\(m+2\)</span> punkter og <span class="math inline">\(m+1\)</span> mellomrom. Vi setter</p>
+<p><span class="math display">\[
+h=\frac{1}{m+1},\qquad x_i=ih,\qquad i=0,\ldots,m+1.
+\]</span></p>
+<p>I hvert indre punkt har vi én nabo på hver side. Anta at <span class="math inline">\(u\)</span> har fire kontinuerlige deriverte på intervallet. Legger vi sammen <a href="../pages/felles-04-taylor.html#tema-4-1-3">Taylorpolynomene</a> av grad tre for <span class="math inline">\(u(x_i+h)\)</span> og <span class="math inline">\(u(x_i-h)\)</span>, faller leddene med <span class="math inline">\(h\)</span> og <span class="math inline">\(h^3\)</span> bort. Hvert <a href="../pages/felles-04-taylor.html#tema-4-2-3">restledd</a> er i absoluttverdi høyst <span class="math inline">\(\max |u^{(4)}| h^4/24\)</span>. Vi trekker fra <span class="math inline">\(2u(x_i)\)</span> og deler på <span class="math inline">\(h^2\)</span>. Da får vi</p>
+<p><span class="math display">\[
+u_{xx}(x_i)=\frac{u(x_i+h)-2u(x_i)+u(x_i-h)}{h^2}+O(h^2).
+\]</span></p>
+<p>Her betyr <span class="math inline">\(O(h^2)\)</span> at absoluttverdien av feilen i differanseformelen er høyst <span class="math inline">\(C h^2\)</span> for små <span class="math inline">\(h\)</span>, med en konstant <span class="math inline">\(C\)</span> som er uavhengig av <span class="math inline">\(h\)</span>. Vi kan bruke <span class="math inline">\(C=\max |u^{(4)}|/12\)</span>. Når et ledd proporsjonalt med <span class="math inline">\(h^2\)</span> dominerer feilen, venter vi omtrent en firedel så stor feil når vi halverer <span class="math inline">\(h\)</span>. I <a href="#pde-8-5">5.4</a> undersøker vi om feilen i selve løsningen også følger dette mønsteret.</p>
+<p>Vi bruker <span class="math inline">\(U_i\)</span> som tilnærming til <span class="math inline">\(u(x_i)\)</span> for <span class="math inline">\(i=1,\ldots,m\)</span>. Verdiene <span class="math inline">\(U_0=a\)</span> og <span class="math inline">\(U_{m+1}=b\)</span> er kjent. Hver ligning blir da</p>
+<p><span class="math display">\[
+\frac{U_{i-1}-2U_i+U_{i+1}}{h^2}+\omega^2 U_i=f(x_i).
+\]</span></p>
+<p>La <span class="math inline">\(\vec{U}=(U_1,\ldots,U_m)^T\)</span>. Vi samler koeffisientene til de ukjente i differanseformelen i en <span class="math inline">\(m\times m\)</span>-matrise <span class="math inline">\(L\)</span>. For <span class="math inline">\(m=4\)</span> får vi</p>
+<p><span class="math display">\[
+L=\frac{1}{h^2}
+\begin{pmatrix}
+-2 &amp; 1 &amp; 0 &amp; 0\\
+1 &amp; -2 &amp; 1 &amp; 0\\
+0 &amp; 1 &amp; -2 &amp; 1\\
+0 &amp; 0 &amp; 1 &amp; -2
+\end{pmatrix}.
+\]</span></p>
+<p>Rad 2 gir for eksempel <span class="math inline">\((U_1-2U_2+U_3)/h^2\)</span>. For å få med begge endepunktene må vi legge <span class="math inline">\(a/h^2\)</span> til første komponent av <span class="math inline">\(L\vec{U}\)</span> og <span class="math inline">\(b/h^2\)</span> til siste. I <a href="#pde-8-4">5.3</a> flytter vi disse kjente leddene over på høyre side.</p>
+</section>
+<section id="matrisen-bygd-med-diagonaler" class="level3">
+<h3 class="anchored" data-anchor-id="matrisen-bygd-med-diagonaler">Matrisen bygd med diagonaler</h3>
+<p>Med <code>np.diag</code> kan vi fylle ut én diagonal om gangen. Sammenlign matrisen som skrives ut med uttrykket over. Husk faktoren <span class="math inline">\(1/h^2\)</span>.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="pde-8-3" class="level3">
+<h3 class="anchored" data-anchor-id="pde-8-3">Matrisen bygd med løkker</h3>
+<p>Vi kan også fylle ut matrisen med en <code>for</code>-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med <code>m = 4</code> gir <code>range(m - 1)</code> indeksene 0, 1 og 2. Første runde setter vi <span class="math inline">\(-2\)</span> på plass <code>[0, 0]</code> og <span class="math inline">\(1\)</span> på plassene <code>[0, 1]</code> og <code>[1, 0]</code>. Hvilke tre plasser fyller vi i neste runde? I <a href="../pages/pde-07-poisson2d.html#pde-10-2">kapittel 7</a> bruker vi løkker for å holde styr på naboer i to retninger.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="pde-8-4" class="ctm-tab-target">
+
+</div>
+<section id="kjente-verdier-ved-endepunktene" class="level3">
+<h3 class="anchored" data-anchor-id="kjente-verdier-ved-endepunktene">Kjente verdier ved endepunktene</h3>
+<p>Vi skal løse</p>
+<p><span class="math display">\[
+u_{xx}+\omega^2u=f(x),\qquad u(0)=a,\quad u(1)=b.
+\]</span></p>
+<p>La oss begynne med <span class="math inline">\(m\ge 2\)</span> indre punkter. I det første punktet har vi</p>
+<p><span class="math display">\[
+\frac{a-2U_1+U_2}{h^2}+\omega^2U_1=f(x_1).
+\]</span></p>
+<p>Vi kjenner <span class="math inline">\(a\)</span>. Flytter vi <span class="math inline">\(a/h^2\)</span> over på høyre side, får vi</p>
+<p><span class="math display">\[
+\frac{-2U_1+U_2}{h^2}+\omega^2U_1=f(x_1)-\frac{a}{h^2}.
+\]</span></p>
+<p>I det siste punktet gjør vi det samme med <span class="math inline">\(b/h^2\)</span> og får</p>
+<p><span class="math display">\[
+\frac{U_{m-1}-2U_m}{h^2}+\omega^2U_m=f(x_m)-\frac{b}{h^2}.
+\]</span></p>
+<p>Dermed blir systemet</p>
+<p><span class="math display">\[
+(L+\omega^2 I_m)\vec{U}=\vec{F},\qquad
+\vec{F}=
+\begin{pmatrix}
+f(x_1)\\ \vdots\\ f(x_m)
+\end{pmatrix}
+-\frac{a}{h^2}\vec{e}_1-\frac{b}{h^2}\vec{e}_m.
+\]</span></p>
+<p>Her er <span class="math inline">\(I_m\)</span> identitetsmatrisen og <span class="math inline">\(\vec e_i\)</span> kolonne <span class="math inline">\(i\)</span> i denne matrisen. Leddet <span class="math inline">\(\omega^2 I_m\)</span> legger <span class="math inline">\(\omega^2\)</span> til hvert tall på hoveddiagonalen i <span class="math inline">\(L\)</span>. Hvis vi bare har ett indre punkt, går begge randbidragene inn i den samme ligningen.</p>
+<p>Prøv først <span class="math inline">\(\omega=1\)</span> og <span class="math inline">\(f(x)=0\)</span>. Sett så <code>omega = 0</code>. Kjenner du igjen den rette linjen fra <a href="#pde-8-1">5.1</a>?</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="pde-8-5" class="ctm-tab-target">
+
+</div>
+<p>Hvordan vet vi at metoden virker? La oss velge et problem vi kan løse for hånd. Vi setter <span class="math inline">\(\omega=0\)</span> og bruker et kildeledd som varierer langs intervallet.</p>
+<p><span class="math display">\[
+u_{xx}=-\pi^2\sin(\pi x),\qquad u(0)=-1,\quad u(1)=1.
+\]</span></p>
+<p>Vi integrerer to ganger og får</p>
+<p><span class="math display">\[
+u_x=\pi\cos(\pi x)+A,\qquad u(x)=\sin(\pi x)+Ax+B.
+\]</span></p>
+<p>Sinusleddet er null i begge endepunktene. Dermed må <span class="math inline">\(B=-1\)</span> og <span class="math inline">\(A+B=1\)</span>, så den entydige løsningen er</p>
+<p><span class="math display">\[
+u(x)=\sin(\pi x)+2x-1.
+\]</span></p>
+<p>Vi legger inn kildeleddet i hvert indre punkt og trekker fra randbidragene. Sammenlign deretter den numeriske og den analytiske løsningen i de samme punktene.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><strong>Prøv selv.</strong> Kjør med <code>m = 9</code>, deretter <code>m = 19</code> og <code>m = 39</code>. Hver gang halverer du <span class="math inline">\(h\)</span>. Del den forrige maksimalfeilen på den nye. Får du omtrent 4, slik vi ventet i <a href="#pde-8-2">5.2</a>?</p>
+<p><strong>Hvorfor valgte vi <span class="math inline">\(\omega=0\)</span>?</strong> For Poissonligningen bestemmer de to randverdiene integrasjonskonstantene entydig. I den mer generelle ligningen kan valget av <span class="math inline">\(\omega\)</span> spille en rolle. Hvis <span class="math inline">\(\omega=\pi\)</span> og <span class="math inline">\(f=0\)</span>, oppfyller alle funksjonene</p>
+<p><span class="math display">\[
+u(x)=-\cos(\pi x)+A\sin(\pi x)
+\]</span></p>
+<p>ligningen <span class="math inline">\(u_{xx}+\pi^2u=0\)</span> og de samme randverdiene <span class="math inline">\(-1\)</span> og <span class="math inline">\(1\)</span>. Randverdiene forteller oss ingenting om <span class="math inline">\(A\)</span>. Da kan vi ikke velge én bestemt kurve ut fra randverdiene alene.</p>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<section id="poissonligningen-i-én-dimensjon-1" class="level3">
+<h3 class="anchored" data-anchor-id="poissonligningen-i-én-dimensjon-1">Poissonligningen i én dimensjon</h3>
+<p>De fem første oppgavene er uavhengige av hverandre. Bruk <code>return</code> for å gi svaret tilbake. <strong>Sjekk</strong> tester svaret ditt med flere verdier. I <a href="#feilsoking">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<p><strong>Oppgave 1–3 · Fyll ut funksjonen</strong></p>
+<p>Behold linjen som begynner med <code>def</code>. Bytt ut <code>pass</code> med din egen kode. Behold innrykket på fire mellomrom.</p>
+<section id="indre-punkter" class="level4">
+<h4 class="anchored" data-anchor-id="indre-punkter">1. Indre punkter</h4>
+<p>Vi fordeler <span class="math inline">\(m\)</span> punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Fullfør <code>avstand(m)</code> som returnerer denne avstanden. Her er <span class="math inline">\(m\)</span> et heltall som er minst 0. To indre punkter gir tre like lange deler.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-5-avstand" data-ctm-runtime-id="ctm-block-5" data-ctm-source="d1db0e2932e8ce0c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Indre punkter","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Indre punkter\nVi fordeler \\(m\\) punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Fullfør avstand(m) som returnerer denne avstanden. Her er \\(m\\) et heltall som er minst 0. To indre punkter gir tre like lange deler."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-5-avstand","learnerLevel":"","policySelection":{"exercise":"pde-5-avstand","name":""},"save":true,"showTestHints":true,"source":"d1db0e2932e8ce0c","starter":"def avstand(m):\n    pass","storeId":"pde-5-avstand","task":"Vi fordeler m punkter mellom 0 og 1. Avstanden mellom nabopunktene skal være den samme helt ut til endepunktene 0 og 1. Fullfør avstand(m) som returnerer denne avstanden. Her er m et heltall som er minst 0. To indre punkter gir tre like lange deler.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(avstand(1)), \"Tegn ett indre punkt. Hvor mange mellomrom får du?\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(avstand(3)), \"Sjekk verdien av avstand(3).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.2)) \u003c 1e-8)(avstand(4)), \"Sjekk verdien av avstand(4).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.1)) \u003c 1e-8)(avstand(9)), \"Sjekk verdien av avstand(9).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(avstand(0)), \"avstand(0) skal gi 1.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) \u003c 1e-8)(avstand(2)), \"To indre punkter gir tre mellomrom. Unngå å runde av svaret.\""});
+</script>
+</section>
+<section id="tre-naboverdier" class="level4">
+<h4 class="anchored" data-anchor-id="tre-naboverdier">2. Tre naboverdier</h4>
+<p>Du får funksjonsverdiene <code>v</code>, <code>m</code> og <code>h</code> i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er <code>dx</code>. Fullfør <code>krumning(v, m, h, dx)</code> som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse. Her er <code>dx</code> positiv, og <code>h</code> er funksjonsverdien til høyre.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-5-krumning" data-ctm-runtime-id="ctm-block-6" data-ctm-source="f123e33d6bef85fa" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tre naboverdier","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Tre naboverdier\nDu får funksjonsverdiene v, m og h i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er dx. Fullfør krumning(v, m, h, dx) som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse. Her er dx positiv, og h er funksjonsverdien til høyre."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-5-krumning","learnerLevel":"","policySelection":{"exercise":"pde-5-krumning","name":""},"save":true,"showTestHints":true,"source":"f123e33d6bef85fa","starter":"def krumning(v, m, h, dx):\n    pass","storeId":"pde-5-krumning","task":"Du får funksjonsverdiene v, m og h i tre punkter fra venstre mot høyre. Avstanden mellom nabopunktene er dx. Fullfør krumning(v, m, h, dx) som returnerer et anslag for den andrederiverte i det midterste punktet. Bruk sentral differanse. Her er dx positiv, og h er funksjonsverdien til høyre.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(krumning(1, 4, 9, 1)), \"Nevneren skal være kvadratet av steglengden.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-8)) \u003c 1e-8)(krumning(0, 1, 0, 0.5)), \"Sjekk verdien av krumning(0, 1, 0, 0.5).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(krumning(3, 3, 3, 2)), \"Sjekk verdien av krumning(3, 3, 3, 2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(krumning(-1, 0, 5, 2)), \"Sjekk verdien av krumning(-1, 0, 5, 2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(krumning(0,0,1,2)), \"krumning(0,0,1,2) skal gi 0.25.\""});
+</script>
+</section>
+<section id="koeffisienten-på-hoveddiagonalen" class="level4">
+<h4 class="anchored" data-anchor-id="koeffisienten-på-hoveddiagonalen">3. Koeffisienten på hoveddiagonalen</h4>
+<p>Vi tilnærmer <span class="math inline">\(u_{xx}\)</span> med trepunktsformelen i ligningen <span class="math inline">\(u_{xx}=f\)</span>. Avstanden mellom nabopunktene er <code>dx</code>. Fullfør <code>diagonal(dx)</code> som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen. Ta med faktoren som avhenger av <code>dx</code>. Ligningen er ikke ganget med kvadratet av steglengden.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-5-diagonal" data-ctm-runtime-id="ctm-block-7" data-ctm-source="f6149481dcdd7573" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Koeffisienten på hoveddiagonalen","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Koeffisienten på hoveddiagonalen\nVi tilnærmer \\(u_{xx}\\) med trepunktsformelen i ligningen \\(u_{xx}=f\\). Avstanden mellom nabopunktene er dx. Fullfør diagonal(dx) som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen. Ta med faktoren som avhenger av dx. Ligningen er ikke ganget med kvadratet av steglengden."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-5-diagonal","learnerLevel":"","policySelection":{"exercise":"pde-5-diagonal","name":""},"save":true,"showTestHints":true,"source":"f6149481dcdd7573","starter":"def diagonal(dx):\n    pass","storeId":"pde-5-diagonal","task":"Vi tilnærmer u_{xx} med trepunktsformelen i ligningen u_{xx}=f. Avstanden mellom nabopunktene er dx. Fullfør diagonal(dx) som returnerer tallet vi ganger den midterste funksjonsverdien med i denne formelen. Ta med faktoren som avhenger av dx. Ligningen er ikke ganget med kvadratet av steglengden.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) \u003c 1e-8)(diagonal(1)), \"Se på fortegnet til midtleddet i den andrederiverte.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-8)) \u003c 1e-8)(diagonal(0.5)), \"Sjekk verdien av diagonal(0.5).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.5)) \u003c 1e-8)(diagonal(2)), \"Sjekk verdien av diagonal(2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-32)) \u003c 1e-8)(diagonal(0.25)), \"Sjekk verdien av diagonal(0.25).\""});
+</script>
+<p><strong>Oppgave 4–5 · Endre startkoden</strong></p>
+</section>
+<section id="venstre-rand" class="level4">
+<h4 class="anchored" data-anchor-id="venstre-rand">4. Venstre rand</h4>
+<p>I ligningen <span class="math inline">\(u_{xx}=f\)</span> er <code>a</code> den kjente verdien ved venstre endepunkt, og <code>dx</code> er avstanden mellom nabopunktene. I første ligning står <span class="math inline">\(a/(\Delta x)^2\)</span> på venstre side og <code>f</code> på høyre side. Endre <code>forste(f, a, dx)</code> slik at den returnerer høyre side etter at du har flyttet leddet med <code>a</code> dit. Her er <code>f</code> verdien av høyresiden i det første indre punktet. For eksempel skal <code>forste(3, 1, 0.5)</code> gi −1.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-5-forste" data-ctm-runtime-id="ctm-block-8" data-ctm-source="b95122aaa59afb16" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Venstre rand","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Venstre rand\nI ligningen \\(u_{xx}=f\\) er a den kjente verdien ved venstre endepunkt, og dx er avstanden mellom nabopunktene. I første ligning står \\(a/(\\Delta x)^2\\) på venstre side og f på høyre side. Endre forste(f, a, dx) slik at den returnerer høyre side etter at du har flyttet leddet med a dit. Her er f verdien av høyresiden i det første indre punktet. For eksempel skal forste(3, 1, 0.5) gi −1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-5-forste","learnerLevel":"","policySelection":{"exercise":"pde-5-forste","name":""},"save":true,"showTestHints":true,"source":"b95122aaa59afb16","starter":"def forste(f, a, dx):\n    return f","storeId":"pde-5-forste","task":"I ligningen u_{xx}=f er a den kjente verdien ved venstre endepunkt, og dx er avstanden mellom nabopunktene. I første ligning står a/(\\Delta x)^2 på venstre side og f på høyre side. Endre forste(f, a, dx) slik at den returnerer høyre side etter at du har flyttet leddet med a dit. Her er f verdien av høyresiden i det første indre punktet. For eksempel skal forste(3, 1, 0.5) gi −1.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(forste(3, 1, 0.5)), \"Leddet skifter fortegn når det flyttes til den andre siden.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(forste(1, 0, 2)), \"Sjekk verdien av forste(1, 0, 2).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(forste(-2, -3, 1)), \"Sjekk verdien av forste(-2, -3, 1).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.25)) \u003c 1e-8)(forste(0,1,2)), \"forste(0,1,2) skal gi -0.25.\""});
+</script>
+</section>
+<section id="ett-ukjent-punkt" class="level4">
+<h4 class="anchored" data-anchor-id="ett-ukjent-punkt">5. Ett ukjent punkt</h4>
+<p>Verdien i midten er <span class="math inline">\(u\)</span>, og naboene har verdiene <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span>. Avstanden til hver nabo er <code>dx</code>. Startkoden antar at <span class="math inline">\(f=0\)</span>. Endre <code>midt(a, b, f, dx)</code> slik at den returnerer verdien av <span class="math inline">\(u\)</span> som løser <span class="math inline">\(a-2u+b=f(\Delta x)^2\)</span>. Her er <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> randverdiene, og <span class="math inline">\(f\)</span> er verdien av kildeleddet i midtpunktet. For eksempel skal <code>midt(1, 3, 4, 0.5)</code> gi 1,5.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-5-midt" data-ctm-runtime-id="ctm-block-9" data-ctm-source="0fce1c32442d1d5c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Ett ukjent punkt","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Ett ukjent punkt\nVerdien i midten er \\(u\\), og naboene har verdiene \\(a\\) og \\(b\\). Avstanden til hver nabo er dx. Startkoden antar at \\(f=0\\). Endre midt(a, b, f, dx) slik at den returnerer verdien av \\(u\\) som løser \\(a-2u+b=f(\\Delta x)^2\\). Her er \\(a\\) og \\(b\\) randverdiene, og \\(f\\) er verdien av kildeleddet i midtpunktet. For eksempel skal midt(1, 3, 4, 0.5) gi 1,5."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-5-midt","learnerLevel":"","policySelection":{"exercise":"pde-5-midt","name":""},"save":true,"showTestHints":true,"source":"0fce1c32442d1d5c","starter":"def midt(a, b, f, dx):\n    return (a+b)/2","storeId":"pde-5-midt","task":"Verdien i midten er u, og naboene har verdiene a og b. Avstanden til hver nabo er dx. Startkoden antar at f=0. Endre midt(a, b, f, dx) slik at den returnerer verdien av u som løser a-2u+b=f(\\Delta x)^2. Her er a og b randverdiene, og f er verdien av kildeleddet i midtpunktet. For eksempel skal midt(1, 3, 4, 0.5) gi 1,5.","tests":"assert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) \u003c 1e-8)(midt(0, 2, 0, 0.5)), \"Isoler u. Når f er null, skal du få det gamle svaret.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (1.5)) \u003c 1e-8)(midt(1, 3, 4, 0.5)), \"Sjekk verdien av midt(1, 3, 4, 0.5).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(midt(2, 4, -2, 1)), \"Sjekk verdien av midt(2, 4, -2, 1).\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (0.75)) \u003c 1e-8)(midt(3, -1, 2, 0.5)), \"midt(3, -1, 2, 0.5) skal gi 0.75.\"\nassert (lambda resultat: isinstance(resultat, __import__(\"numbers\").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(midt(0, 0, 2, 1)), \"Når begge randverdiene er null og f er positiv, ligger midtpunktet under null.\""});
+</script>
+</section>
+</section>
+<section id="feilsoking" class="level3">
+<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – en kurve som ikke passer ved kanten</h3>
+<p><strong>Startkoden inneholder én feil.</strong> Bruk <strong>Kjør</strong> for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.</p>
+<p>Vi skal løse <span class="math inline">\(u''(x)=2\)</span> med <span class="math inline">\(u(0)=1\)</span> og <span class="math inline">\(u(1)=2\)</span>. En løsning er <span class="math inline">\(u(x)=1+x^2\)</span>. Programmet setter de riktige verdiene i endene, men verdiene like innenfor passer ikke med kurven.</p>
+<p>Regn ut <span class="math inline">\(1+x^2\)</span> for <span class="math inline">\(x=0\)</span>, <span class="math inline">\(0{,}1\)</span> og <span class="math inline">\(0{,}2\)</span> før du kjører med ni indre punkter. Hvilke tre tall venter du å se i <code>u[:3]</code>?</p>
+<p>Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under <span class="math inline">\(10^{-10}\)</span>.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/pde-02-grid.html#pde-2-3">Numerisk derivasjon</a> · <a href="../pages/pde-06-heat1d.html#pde-9-2">Fra Poissonligningen til varmeligningen</a> · <a href="../pages/pde-07-poisson2d.html#pde-10-1">Poisson i 2D</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imat2024","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-5-avstand","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"d1db0e2932e8ce0c"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-5-krumning","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"f123e33d6bef85fa"},{"component":"pyodide-interaktiv","id":"pde-at-poisson1d-diagonals","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"4a2c1fff10fcb07a"},{"component":"pyodide-interaktiv","id":"extra:pde-at-poisson1d-diagonals","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"ccfd981d86d1b86d"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-5-diagonal","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"f6149481dcdd7573"},{"component":"pyodide-interaktiv","id":"pde-at-poisson1d-matrix-loop","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"54c57125840ef380"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-5-forste","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"b95122aaa59afb16"},{"component":"pyodide-interaktiv","id":"extra:pde-at-poisson1d-matrix-loop","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"954ac5f0e89458a9"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-5-midt","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"0fce1c32442d1d5c"},{"component":"pyodide-interaktiv","id":"pde-at-poisson1d-fixed-boundaries","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"df5bdfc2b7c8261e"},{"component":"pyodide-interaktiv","id":"extra:pde-at-poisson1d-fixed-boundaries","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"d9a9c6865cdd5f66"},{"component":"pyodide-interaktiv","id":"pde-at-poisson1d-exact-solution","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"8cedf997b983d4d1"},{"component":"pyodide-interaktiv","id":"extra:pde-at-poisson1d-exact-solution","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"9032e1bcd4a6ee18"},{"component":"pyodide-interaktiv","id":"debug-pde-5","order":14,"quiz":"basic-python","runtimeId":"ctm-runtime-14","save":true,"source":"903210791d23d350"},{"component":"pyodide-interaktiv","id":"extra:debug-pde-5","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"cc736ed549f97ba8"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/pde-04-waves.html" class="pagination-link" aria-label="4 – Bevaringslover og bølger">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Bevaringslover og bølger</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/pde-06-heat1d.html" class="pagination-link" aria-label="6 – Varmeledning i en stav">
+        <span class="nav-page-text">6 – Varmeledning i en stav</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

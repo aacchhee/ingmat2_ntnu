@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5 – Overføringsfunksjon og respons – IMAG2012 · Gjøvik</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/laplace-06-filters.html" rel="next">
+<link href="../pages/laplace-04-impulse.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\n\nmodell = signal.lti([1], [1, 3, 2])\nt = np.linspace(0, 7, 351)\nh = np.exp(-t) - np.exp(-2*t)\nsprang = 0.5 - np.exp(-t) + 0.5*np.exp(-2*t)\nfig, ax = plt.subplots()\nfor metode, formel, navn in [(signal.impulse, h, \"Impulsrespons\"),\n                              (signal.step, sprang, \"Sprangrespons\")]:\n    tid, svar = metode(modell, T=t)\n    linje, = ax.plot(t, formel, label=navn)\n    ax.plot(tid[::15], svar[::15], \"o\", color=linje.get_color())\n    print(navn, \"største avvik:\", np.max(np.abs(svar-formel)))\nax.set_xlabel(\"Tid (s)\")\nax.legend()\nax.grid()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a57151106b031cf7","ctm-store-id":"laplace-standard","ctm-store-save":true,"ctm-store-source":"27ccbe1b56095612","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To valgfrie kontroller med SciPy\nFor en overføringsfunksjon \\((a_1s+a_0)/(b_2s^2+b_1s+b_0)\\) skriver vi signal.lti([a1, a0], [b2, b1, b0]). Ta med nuller for potenser som mangler mellom ledd eller på slutten av en liste. Kurvene viser de håndregnede svarene og punktene er beregnet med SciPy.\nKjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. [::15] velger hvert femtende punkt, så du kan se kurven mellom punktene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-standard","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-standard","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\n\nt = np.linspace(0, 7, 701)\nf = np.interp(t, [0, 1, 4, 7], [0, 3, 0, 0])\nmodell = signal.lti([1], [1, 3, 2])\ntid, y, _ = signal.lsim(modell, U=f, T=t)\nfig, ax = plt.subplots()\nax.plot(t, f, label=\"Pådrag\")\nax.plot(tid, y, label=\"Respons\")\nax.set_xlabel(\"Tid (s)\")\nax.legend()\nax.grid()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"27786de0df7c51c5","ctm-store-id":"laplace-lsim","ctm-store-save":true,"ctm-store-source":"c882de1a19f9323b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Et pådrag vi velger selv\nsignal.lsim beregner responsen fra verdier av et pådrag på et jevnt tidsnett som starter ved eller etter null. Mellom målepunktene bruker funksjonen som standard rette linjer. Vi tar med knekkene ved 1 og 4 sekunder i tidsnettet.\nI tid, y, _ lagrer vi tidspunktene i tid og responsen i y. Understreken betyr at vi legger det tredje resultatet til side."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-lsim","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-lsim","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nfrom scipy import signal\n\nt = np.linspace(0, 10, 1001)\nf = 2 + np.sin(t) - 4*np.cos(2*t)\nmodell = signal.lti([10], [1, 4, 4])\ntid, y, _ = signal.lsim(modell, U=f, T=t)\nvarig_del = 5 + 1.2*np.sin(t) - 1.6*np.cos(t) - 5*np.sin(2*t)\nfig, ax = plt.subplots()\nax.plot(tid, y, label=\"Full respons\")\nax.plot(t, varig_del, \"--\", label=\"Stasjonær respons\")\nax.set_xlabel(\"Tid (s)\")\nax.legend()\nax.grid()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3c7601b8acedbf7f","ctm-store-id":"laplace-frekvenser","ctm-store-save":true,"ctm-store-source":"262168d4831bdd8b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flere frekvenser samtidig\nPrøv nå et annet system, \\(H(s)=10/(s^2+4s+4)\\), med pådrag \\(2+\\sin t-4\\cos(2t)\\). Konstanten har frekvens null. Regn for hver frekvens for seg og legg sammen.\n\\(\\omega\\)\\(H(j\\omega)\\)\\(K\\)\\(\\varphi\\)\\(0\\)\\(10/4\\)\\(5/2\\)\\(0^\\circ\\)\\(1\\)\\(10/(3+4j)\\)\\(2\\)\\(-53{,}13^\\circ\\)\\(2\\)\\(10/(8j)\\)\\(5/4\\)\\(-90^\\circ\\)\nSetter vi \\(\\theta=\\arctan(4/3)\\), får vi\n\\[\n\\begin{aligned}\ny_{\\mathrm{ss}}(t)&=5+2\\sin(t-\\theta)-5\\cos(2t-\\pi/2)\\\\\n&=5+1{,}2\\sin t-1{,}6\\cos t-5\\sin(2t).\n\\end{aligned}\n\\]\nFølg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-frekvenser","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-frekvenser","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-05-response.html">5 – Overføringsfunksjon og respons</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2012 · Gjøvik</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Laplacetransformasjon</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-01-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-02-rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-03-inverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-04-impulse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-05-response.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-06-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2012"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-05-response.html">5 – Overføringsfunksjon og respons</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5 – Overføringsfunksjon og respons</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differensialligningen på nytt hvis vi bytter pulsen med en sinuskurve? Vi kan skille det som hører til systemet, fra det som kommer inn i det.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 Overføringsfunksjonen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Impuls og sprang</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Fra puls til sinus</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Forsterkning og fase</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="system" class="ctm-tab-target">
+
+</div>
+<section id="fra-differensialligning-til-blokk" class="level3">
+<h3 class="anchored" data-anchor-id="fra-differensialligning-til-blokk">Fra differensialligning til blokk</h3>
+<p>Vi bruker igjen <span class="math inline">\(y''+3y'+2y=f\)</span>. Systemet er <strong>lineært</strong> fordi responser kan summeres og skaleres når startverdiene er null. Det er <strong>tidsinvariant</strong> fordi en forsinkelse av hele pådraget gir den samme forsinkelsen av responsen når systemet starter i ro.</p>
+<p>Skriv <span class="math inline">\(y''=f-3y'-2y\)</span>. Integrerer vi én gang, får vi <span class="math inline">\(y'\)</span>, og integrerer vi én gang til, får vi <span class="math inline">\(y\)</span>. Det er dette pilene viser. De to nederste pilene fører verdier tilbake til summen.</p>
+<p><img src="../_includes/laplace/g/05-response/feedback-loop.svg" class="img-fluid" alt="Fra f trekkes 3 ganger y-derivert og 2 ganger y. Resultatet y-dobbeltderivert integreres to ganger til y." width="595"></p>
+<p>I <span class="math inline">\(s\)</span>-planet erstattes hver integrasjon fra null med en faktor <span class="math inline">\(1/s\)</span>. Med <strong>null startverdier</strong> går vi fra <span class="math inline">\(s^2Y\)</span> via <span class="math inline">\(sY\)</span> til <span class="math inline">\(Y\)</span>. Hele skjemaet kan erstattes med én blokk, <strong>overføringsfunksjonen</strong> <span class="math inline">\(H\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+H(s)&amp;=\frac{Y(s)}{F(s)}=\frac{1}{s^2+3s+2},\\
+Y(s)&amp;=H(s)F(s).
+\end{aligned}
+\]</span></p>
+<p>For andre startverdier kommer det et ekstra bidrag til <span class="math inline">\(Y\)</span>, slik vi så i <a href="../pages/laplace-03-inverse.html#poler">kapittel 3</a>. Det bidraget må regnes ut for seg.</p>
+</section>
+<section id="hva-betyr-produktet-i-tid" class="level3">
+<h3 class="anchored" data-anchor-id="hva-betyr-produktet-i-tid">Hva betyr produktet i tid?</h3>
+<p>La <span class="math inline">\(h=\mathcal L^{-1}\{H\}\)</span>. For vanlige signaler som er null før start, svarer produktet <span class="math inline">\(HF\)</span> til <strong>konvolusjon</strong> i tid,</p>
+<p><span class="math display">\[
+y(t)=(h*f)(t)=\int_0^t h(t-v)f(v)\,dv.
+\]</span></p>
+<p>Hvert tidligere pådrag ved tiden <span class="math inline">\(v\)</span> får vekten <span class="math inline">\(h(t-v)\)</span>. Det er derfor en puls som er over, fremdeles kan påvirke svaret. For å se hvorfor transformen blir et produkt, sett <span class="math inline">\(\tau=t-v\)</span> etter å ha byttet integrasjonsrekkefølge. Området <span class="math inline">\(0\le v\le t\)</span> blir <span class="math inline">\(v,\tau\ge0\)</span>, og <span class="math inline">\(e^{-st}=e^{-sv}e^{-s\tau}\)</span>. De to integralene gir da <span class="math inline">\(F(s)\)</span> og <span class="math inline">\(H(s)\)</span>.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="standard" class="ctm-tab-target">
+
+</div>
+<section id="et-kort-støt" class="level3">
+<h3 class="anchored" data-anchor-id="et-kort-støt">Et kort støt</h3>
+<p>Ved et pådrag <span class="math inline">\(f(t)=\delta(t)\)</span> er <span class="math inline">\(F(s)=1\)</span>. Responsen blir derfor selve <span class="math inline">\(h(t)\)</span>, kalt <strong>impulsresponsen</strong>. Vi får for <span class="math inline">\(t\geq 0\)</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+H(s)&amp;=\frac{1}{(s+1)(s+2)}\\
+&amp;=\frac1{s+1}-\frac1{s+2},\\
+h(t)&amp;=e^{-t}-e^{-2t}.
+\end{aligned}
+\]</span></p>
+<p>Rett før støtet er <span class="math inline">\(h(0^-)=h'(0^-)=0\)</span>. Integrerer vi <span class="math inline">\(h''+3h'+2h=\delta\)</span> over et stadig kortere tidsrom rundt null, gir impulsen 1. Selve <span class="math inline">\(h\)</span> er kontinuerlig, så bare hoppet i <span class="math inline">\(h'\)</span> blir igjen på venstre side. Dermed er <span class="math inline">\(h'(0^+)=1\)</span>, som også stemmer med formelen.</p>
+</section>
+<section id="en-bryter-som-blir-stående-på" class="level3">
+<h3 class="anchored" data-anchor-id="en-bryter-som-blir-stående-på">En bryter som blir stående på</h3>
+<p>Ved et enhetssprang er <span class="math inline">\(F(s)=1/s\)</span>. <strong>Sprangresponsen</strong> får vi fra delbrøkene</p>
+<p><span class="math display">\[
+\frac{H(s)}s=\frac{1}{2s}-\frac1{s+1}+\frac{1}{2(s+2)}.
+\]</span></p>
+<p>Vi kan også lese faktoren <span class="math inline">\(1/s\)</span> som integrasjon og få samme resultat direkte.</p>
+<p><span class="math display">\[
+\begin{aligned}
+y_{\text{sprang}}(t)&amp;=\int_0^t h(v)\,dv\\
+&amp;=\frac12-e^{-t}+\frac12e^{-2t}.
+\end{aligned}
+\]</span></p>
+<p>Sprangresponsen nærmer seg <span class="math inline">\(1/2\)</span>. Hva blir igjen av differensialligningen hvis vi setter begge de deriverte lik null og lar pådraget være 1?</p>
+</section>
+<section id="to-valgfrie-kontroller-med-scipy" class="level3">
+<h3 class="anchored" data-anchor-id="to-valgfrie-kontroller-med-scipy">To valgfrie kontroller med SciPy</h3>
+<p>For en overføringsfunksjon <span class="math inline">\((a_1s+a_0)/(b_2s^2+b_1s+b_0)\)</span> skriver vi <code>signal.lti([a1, a0], [b2, b1, b0])</code>. Ta med nuller for potenser som mangler mellom ledd eller på slutten av en liste. Kurvene viser de håndregnede svarene og punktene er beregnet med SciPy.</p>
+<p>Kjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. <code>[::15]</code> velger hvert femtende punkt, så du kan se kurven mellom punktene.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="sinus" class="ctm-tab-target">
+
+</div>
+<section id="et-pådrag-vi-velger-selv" class="level3">
+<h3 class="anchored" data-anchor-id="et-pådrag-vi-velger-selv">Et pådrag vi velger selv</h3>
+<p><code>signal.lsim</code> beregner responsen fra verdier av et pådrag på et jevnt tidsnett som starter ved eller etter null. Mellom målepunktene bruker funksjonen som standard rette linjer. Vi tar med knekkene ved 1 og 4 sekunder i tidsnettet.</p>
+<p>I <code>tid, y, _</code> lagrer vi tidspunktene i <code>tid</code> og responsen i <code>y</code>. Understreken betyr at vi legger det tredje resultatet til side.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Sammenlign med <a href="../pages/laplace-04-impulse.html#puls">rampesvaret</a>. Bytt så ut linjen med <code>f = np.interp(...)</code> med <code>f = 20*np.sin(2*t)</code>. Hva ser du etter fem sekunder?</p>
+</section>
+<section id="hva-blir-igjen-etter-lang-tid" class="level3">
+<h3 class="anchored" data-anchor-id="hva-blir-igjen-etter-lang-tid">Hva blir igjen etter lang tid?</h3>
+<p>For <span class="math inline">\(f(t)=20\sin(2t)\)</span> er <span class="math inline">\(F(s)=40/(s^2+4)\)</span>. Vi beholder systemet fra forrige fane. Del opp produktet <span class="math inline">\(HF\)</span> med ett ledd per reell pol og en lineær teller over <span class="math inline">\(s^2+4\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+Y(s)&amp;=\frac{40}{(s+1)(s+2)(s^2+4)}\\
+&amp;=\frac8{s+1}-\frac5{s+2}-\frac{3s+2}{s^2+4}.
+\end{aligned}
+\]</span></p>
+<p>Den fulle responsen er</p>
+<p><span class="math display">\[
+y(t)=8e^{-t}-5e^{-2t}-3\cos(2t)-\sin(2t).
+\]</span></p>
+<p>De to første leddene avtar. Vi kaller denne delen <strong>transienten</strong>. Et ledd <span class="math inline">\(e^{-at}=e^{-t/\tau}\)</span> med <span class="math inline">\(a&gt;0\)</span> har <strong>tidskonstant</strong> <span class="math inline">\(\tau=1/a\)</span>. Etter én tidskonstant står omtrent <span class="math inline">\(37\,\%\)</span> igjen. Her er tidskonstantene 1 og <span class="math inline">\(1/2\)</span> sekund.</p>
+<p>Den <strong>stasjonære responsen</strong> er den delen som står igjen når transienten har dødd ut. Her svinger den fortsatt,</p>
+<p><span class="math display">\[
+y_{\mathrm{ss}}(t)=-3\cos(2t)-\sin(2t).
+\]</span></p>
+<p>Det er differansen <span class="math inline">\(y-y_{\mathrm{ss}}\)</span> som går mot null. Ved fem sekunder er den omtrent <span class="math inline">\(0{,}054\)</span>. Hvor lenge vi bør vente, avhenger av hvor stort avvik vi godtar.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="fase" class="ctm-tab-target">
+
+</div>
+<section id="en-snarvei-til-den-varige-svingningen" class="level3">
+<h3 class="anchored" data-anchor-id="en-snarvei-til-den-varige-svingningen">En snarvei til den varige svingningen</h3>
+<p>Vi ser på stabile systemer med reelle koeffisienter der alle polene til den forkortede, rasjonale overføringsfunksjonen ligger i venstre halvplan, <span class="math inline">\(\operatorname{Re}(s)&lt;0\)</span>. Da avtar bidragene fra disse polene. For en sinus med vinkelfrekvens <span class="math inline">\(\omega\)</span> finner vi den varige svingningen ved å sette <span class="math inline">\(s=j\omega\)</span> i <span class="math inline">\(H\)</span>.</p>
+<p>Det komplekse tallet <span class="math inline">\(H(j\omega)\)</span> har lengde <span class="math inline">\(K=|H(j\omega)|\)</span>, <strong>forsterkningen</strong>, og vinkel <span class="math inline">\(\varphi=\arg H(j\omega)\)</span>, <strong>faseforskyvningen</strong>. For et sinusformet pådrag med amplitude <span class="math inline">\(A\)</span> får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(t)&amp;=A\sin(\omega t),\\
+y_{\mathrm{ss}}(t)&amp;=AK\sin(\omega t+\varphi).
+\end{aligned}
+\]</span></p>
+<p>Samme regel gjelder for cosinus. Vi kan forstå den ved å skrive sinusen som imaginærdelen av <span class="math inline">\(Ae^{j\omega t}\)</span>. Faktoren <span class="math inline">\(H(j\omega)=Ke^{j\varphi}\)</span> endrer lengden og legger til en vinkel. Hvis <span class="math inline">\(K=0\)</span>, forsvinner denne frekvensen og vi trenger ingen fase.</p>
+</section>
+<section id="samme-svar-som-med-delbrøker" class="level3">
+<h3 class="anchored" data-anchor-id="samme-svar-som-med-delbrøker">Samme svar som med delbrøker</h3>
+<p>I eksempelet med <span class="math inline">\(20\sin(2t)\)</span> er <span class="math inline">\(\omega=2\)</span> rad/s. Vi får</p>
+<p><span class="math display">\[
+H(2j)=\frac1{-2+6j}=\frac{-1-3j}{20}.
+\]</span></p>
+<p>Dermed er <span class="math inline">\(K=1/(2\sqrt{10})\)</span> og <span class="math inline">\(\varphi\approx-108{,}4^\circ\)</span>. Begge komponentene er negative. Bruk <code>atan2</code> med imaginærdelen først for å få riktig kvadrant. Svaret kommer i radianer. I Python gir <code>math.degrees(math.atan2(-3, -1))</code> vinkelen i grader når du har importert <code>math</code>. Amplituden blir <span class="math inline">\(20K=\sqrt{10}\)</span>.</p>
+<p>Siden <span class="math inline">\(\cos\varphi=-1/\sqrt{10}\)</span> og <span class="math inline">\(\sin\varphi=-3/\sqrt{10}\)</span>, gir addisjonsformelen for sinus</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sqrt{10}\sin(2t+\varphi)
+&amp;=\sqrt{10}(\sin(2t)\cos\varphi\\
+&amp;\qquad+\cos(2t)\sin\varphi)\\
+&amp;=-\sin(2t)-3\cos(2t).
+\end{aligned}
+\]</span></p>
+</section>
+<section id="flere-frekvenser-samtidig" class="level3">
+<h3 class="anchored" data-anchor-id="flere-frekvenser-samtidig">Flere frekvenser samtidig</h3>
+<p>Prøv nå et annet system, <span class="math inline">\(H(s)=10/(s^2+4s+4)\)</span>, med pådrag <span class="math inline">\(2+\sin t-4\cos(2t)\)</span>. Konstanten har frekvens null. Regn for hver frekvens for seg og legg sammen.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(\omega\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(H(j\omega)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\varphi\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0^\circ\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10/(3+4j)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-53{,}13^\circ\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10/(8j)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5/4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-90^\circ\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Setter vi <span class="math inline">\(\theta=\arctan(4/3)\)</span>, får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+y_{\mathrm{ss}}(t)&amp;=5+2\sin(t-\theta)-5\cos(2t-\pi/2)\\
+&amp;=5+1{,}2\sin t-1{,}6\cos t-5\sin(2t).
+\end{aligned}
+\]</span></p>
+<p>Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="fra-pådrag-til-respons" class="level4">
+<h4 class="anchored" data-anchor-id="fra-pådrag-til-respons">1. Fra pådrag til respons</h4>
+<p>Fullfør <code>utgang(H, F)</code>. Du får reelle verdier av overføringsfunksjonen og det transformerte pådraget ved samme <span class="math inline">\(s\)</span>. Returner <span class="math inline">\(Y(s)\)</span> for null startverdier.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-g-response-utgang" data-ctm-runtime-id="ctm-block-4" data-ctm-source="a386ed27b5d15db4" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fra pådrag til respons","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Fra pådrag til respons\nFullfør utgang(H, F). Du får reelle verdier av overføringsfunksjonen og det transformerte pådraget ved samme \\(s\\). Returner \\(Y(s)\\) for null startverdier."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-g-response-utgang","learnerLevel":"","policySelection":{"exercise":"laplace-g-response-utgang","name":""},"save":true,"showTestHints":true,"source":"a386ed27b5d15db4","starter":"def utgang(H, F):\n    pass","storeId":"laplace-g-response-utgang","task":"\"Fullfør utgang(H, F). Du får reelle verdier av overføringsfunksjonen og det transformerte pådraget ved samme $s$. Returner $Y(s)$ for null startverdier.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(utgang(0.5, 6)), \"Se på sammenhengen mellom Y, H og F.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(utgang(1, 0)), \"Sjekk verdien av utgang(1, 0).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-6)) \u003c 1e-8)(utgang(-2, 3)), \"Sjekk verdien av utgang(-2, 3).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.08000000000000002)) \u003c 1e-8)(utgang(0.2, 0.4)), \"Sjekk verdien av utgang(0.2, 0.4).\""});
+</script>
+</section>
+<section id="to-reelle-poler" class="level4">
+<h4 class="anchored" data-anchor-id="to-reelle-poler">2. To reelle poler</h4>
+<p>Fullfør <code>system(s)</code>. Returner verdien av <span class="math inline">\(H(s)=1/((s+1)(s+2))\)</span> for <span class="math inline">\(s\geq 0\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-g-response-system" data-ctm-runtime-id="ctm-block-5" data-ctm-source="72e33ed698bfa6d0" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"To reelle poler","feedbackContext":{"mode":"auto","refs":"auto","text":"2. To reelle poler\nFullfør system(s). Returner verdien av \\(H(s)=1/((s+1)(s+2))\\) for \\(s\\geq 0\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-g-response-system","learnerLevel":"","policySelection":{"exercise":"laplace-g-response-system","name":""},"save":true,"showTestHints":true,"source":"72e33ed698bfa6d0","starter":"def system(s):\n    pass","storeId":"laplace-g-response-system","task":"\"Fullfør system(s). Returner verdien av $H(s)=1/((s+1)(s+2))$ for $s\\\\geq 0$.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(system(0)), \"Pass på hva som havner i nevneren.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.16666666666666666)) \u003c 1e-8)(system(1)), \"Sjekk verdien av system(1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.08333333333333333)) \u003c 1e-8)(system(2)), \"Sjekk verdien av system(2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.26666666666666666)) \u003c 1e-8)(system(0.5)), \"Sjekk verdien av system(0.5).\""});
+</script>
+</section>
+<section id="amplitude-etter-lang-tid" class="level4">
+<h4 class="anchored" data-anchor-id="amplitude-etter-lang-tid">3. Amplitude etter lang tid</h4>
+<p>Fullfør <code>amplitude(A, K)</code>. Pådraget har amplitude <span class="math inline">\(A\)</span> og systemet har forsterkning <span class="math inline">\(K\)</span> ved den aktuelle frekvensen. Returner amplituden til den varige svingningen. Begge tall er positive.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-g-response-amplitude" data-ctm-runtime-id="ctm-block-6" data-ctm-source="54fbd50dd3aa4ec5" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Amplitude etter lang tid","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Amplitude etter lang tid\nFullfør amplitude(A, K). Pådraget har amplitude \\(A\\) og systemet har forsterkning \\(K\\) ved den aktuelle frekvensen. Returner amplituden til den varige svingningen. Begge tall er positive."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-g-response-amplitude","learnerLevel":"","policySelection":{"exercise":"laplace-g-response-amplitude","name":""},"save":true,"showTestHints":true,"source":"54fbd50dd3aa4ec5","starter":"def amplitude(A, K):\n    pass","storeId":"laplace-g-response-amplitude","task":"\"Fullfør amplitude(A, K). Pådraget har amplitude $A$ og systemet har forsterkning $K$ ved den aktuelle frekvensen. Returner amplituden til den varige svingningen. Begge tall er positive.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (5.0)) \u003c 1e-8)(amplitude(20, 0.25)), \"Vil en forsterkning under én øke eller dempe utslaget?\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(amplitude(1, 2)), \"Sjekk verdien av amplitude(1, 2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(amplitude(3, 1)), \"Sjekk verdien av amplitude(3, 1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.1)) \u003c 1e-8)(amplitude(0.5, 0.2)), \"Sjekk verdien av amplitude(0.5, 0.2).\""});
+</script>
+</section>
+<section id="impulsrespons" class="level4">
+<h4 class="anchored" data-anchor-id="impulsrespons">4. Impulsrespons</h4>
+<p>Rett <code>stot(t)</code>. Et fortegn er feil. Rett koden slik at den gir impulsresponsen til <span class="math inline">\(H(s)=1/((s+1)(s+2))\)</span> for <span class="math inline">\(t\geq 0\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-g-response-stot" data-ctm-runtime-id="ctm-block-7" data-ctm-source="cb37ef5dee0621b4" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Impulsrespons","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Impulsrespons\nRett stot(t). Et fortegn er feil. Rett koden slik at den gir impulsresponsen til \\(H(s)=1/((s+1)(s+2))\\) for \\(t\\geq 0\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-g-response-stot","learnerLevel":"","policySelection":{"exercise":"laplace-g-response-stot","name":""},"save":true,"showTestHints":true,"source":"cb37ef5dee0621b4","starter":"import math\n\ndef stot(t):\n    return math.exp(-t)+math.exp(-2*t)","storeId":"laplace-g-response-stot","task":"\"Rett stot(t). Et fortegn er feil. Rett koden slik at den gir impulsresponsen til $H(s)=1/((s+1)(s+2))$ for $t\\\\geq 0$.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(stot(0)), \"Start med å undersøke responsen ved tid null.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.23254415793482963)) \u003c 1e-8)(stot(1)), \"Sjekk verdien av stot(1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.11701964434787852)) \u003c 1e-8)(stot(2)), \"Sjekk verdien av stot(2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.1920065845876915)) \u003c 1e-8)(stot(0.3)), \"Sjekk verdien av stot(0.3).\""});
+</script>
+</section>
+<section id="varig-svingning" class="level4">
+<h4 class="anchored" data-anchor-id="varig-svingning">5. Varig svingning</h4>
+<p>Rett <code>varig(t)</code>. Koden gir hele responsen på <span class="math inline">\(20\sin(2t)\)</span> i fane 5.3. Endre den slik at den bare returnerer den stasjonære delen ved <span class="math inline">\(t\geq 0\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-g-response-varig" data-ctm-runtime-id="ctm-block-8" data-ctm-source="6a664f7af43c7d75" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Varig svingning","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Varig svingning\nRett varig(t). Koden gir hele responsen på \\(20\\sin(2t)\\) i fane 5.3. Endre den slik at den bare returnerer den stasjonære delen ved \\(t\\geq 0\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-g-response-varig","learnerLevel":"","policySelection":{"exercise":"laplace-g-response-varig","name":""},"save":true,"showTestHints":true,"source":"6a664f7af43c7d75","starter":"import math\n\ndef varig(t):\n    return 8*math.exp(-t)-5*math.exp(-2*t)-3*math.cos(2*t)-math.sin(2*t)","storeId":"laplace-g-response-varig","task":"\"Rett varig(t). Koden gir hele responsen på $20\\\\sin(2t)$ i fane 5.3. Endre den slik at den bare returnerer den stasjonære delen ved $t\\\\geq 0$.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3.0)) \u003c 1e-8)(varig(0)), \"Hvilke ledd går mot null når tiden øker?\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.33914308281574557)) \u003c 1e-8)(varig(1)), \"Sjekk verdien av varig(1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-2.4623779024123156)) \u003c 1e-8)(varig(0.5)), \"Sjekk verdien av varig(0.5).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-2.601095361752172)) \u003c 1e-8)(varig(3)), \"Sjekk verdien av varig(3).\""});
+</script>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/laplace-04-impulse.html#puls">Trekantpulsen</a> · <a href="../pages/laplace-06-filters.html#filter">Høypassfilter</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2012","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-response-utgang","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"a386ed27b5d15db4"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-response-system","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"72e33ed698bfa6d0"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-response-amplitude","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"54fbd50dd3aa4ec5"},{"component":"pyodide-interaktiv","id":"laplace-standard","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"27ccbe1b56095612"},{"component":"pyodide-interaktiv","id":"extra:laplace-standard","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"a57151106b031cf7"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-response-stot","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"cb37ef5dee0621b4"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-response-varig","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"6a664f7af43c7d75"},{"component":"pyodide-interaktiv","id":"laplace-lsim","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"c882de1a19f9323b"},{"component":"pyodide-interaktiv","id":"extra:laplace-lsim","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"27786de0df7c51c5"},{"component":"pyodide-interaktiv","id":"laplace-frekvenser","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"262168d4831bdd8b"},{"component":"pyodide-interaktiv","id":"extra:laplace-frekvenser","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"3c7601b8acedbf7f"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy","scipy"]},"packages":["matplotlib","numpy","scipy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/laplace-04-impulse.html" class="pagination-link" aria-label="4 – Pulser, impulser og elektriske kretser">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Pulser, impulser og elektriske kretser</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/laplace-06-filters.html" class="pagination-link" aria-label="6 – Høypassfilter og resonans">
+        <span class="nav-page-text">6 – Høypassfilter og resonans</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

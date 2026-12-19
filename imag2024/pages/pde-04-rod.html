@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4 – Varmeligningen og Eulers metode – IMAG2024 · Gjøvik</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/pde-05-flow.html" rel="next">
+<link href="../pages/pde-03-plate.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"gammel = [60, 20, 20, 20, 20]\nr = 0.25\nprint(\"Start:\", gammel)\nfor steg in [1, 2]:\n    ny_rad = gammel.copy()\n    for i in range(1, 4):\n        V = gammel[i-1]\n        M = gammel[i]\n        H = gammel[i+1]\n        ny_rad[i] = M + r*(V-2*M+H)\n    gammel = ny_rad\n    print(\"Etter\", steg, \"sekund:\", gammel)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9133266e5e290172","ctm-store-id":"rod-g-tabell","ctm-store-save":true,"ctm-store-source":"1b69cec0b9eacf7f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Gjenskap tabellen fra kapittel 1\nVi holder endene på 60 og 20 grader. gammel.copy() lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. range(1, 4) gir plassene 1, 2 og 3."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-tabell","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-tabell","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = list(range(11))\nu = [20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20]\nr = 0.25\ndt = 1\nbilder = [u]\nfor steg in range(40):\n    ny_rad = u.copy()\n    for i in range(1, 10):\n        ny_rad[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])\n    u = ny_rad\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\", ylim=(15, 85))\ntittel = ax.set_title(\"\")\n\ndef vis(j):\n    linje.set_ydata(bilder[j])\n    tittel.set_text(f\"Tid {j*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2049a45e06522eef","ctm-store-id":"rod-g-film","ctm-store-save":true,"ctm-store-source":"bfda18ad5961e88a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvor forsvinner toppen?\nVi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80 °C ved start. Vi har nå 11 målepunkter. Hvilke to punkter blir først varmere?\nKjør animasjonen. Det er nok å følge de første linjene ned til bilder.append. Resten av koden viser temperaturene som en film. Prøv også r = 0.1. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"dt = 1\nr = 0.25*dt\nV, M, H = 20, 80, 20\nprint(\"Vekter:\", r, 1-2*r, r)\nprint(\"Ny temperatur:\", r*V + (1-2*r)*M + r*H)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"12f7ce7cb234c431","ctm-store-id":"rod-g-steg","ctm-store-save":true,"ctm-store-source":"b45be23605bd77ce","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Test grensen\nBruk \\(h=1\\) cm og \\(\\kappa=0{,}25\\) cm²/s. Prøv dt lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-steg","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-steg","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 8\nm = 16\nT = 4\nkappa = 0.25\nh = 4/n\ndt = T/m\nr = kappa*dt/h**2\nprint(\"r =\", r)\n\nx = np.linspace(0, 4, n+1)\nk = np.pi/4\nu = 20 + 40*np.sin(k*x)\nu[0] = u[-1] = 20\nfor steg in range(m):\n    ny_rad = u.copy()\n    for i in range(1, n):\n        ny_rad[i] = u[i] + r*(u[i-1]-2*u[i]+u[i+1])\n    u = ny_rad\n\neksakt = 20 + 40*np.exp(-kappa*k**2*T)*np.sin(k*x)\nfeil = abs(u-eksakt)\nprint(\"Største feil i grader:\", max(feil))\nfig, ax = plt.subplots()\nax.plot(x, eksakt, label=\"Nøyaktige verdier\")\nax.plot(x, u, \"o\", label=\"Euler\")\nax.set(xlabel=\"Sted (cm)\", ylabel=\"Temperatur (°C)\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c646dc8a0b0d33f3","ctm-store-id":"rod-g-feil","ctm-store-save":true,"ctm-store-source":"5d5b1662599da71a","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"En løsning vi kjenner\nVi går tilbake til staven fra uke 1. Lengden er 4 cm, begge endene holdes på 20 °C og \\(\\kappa=0{,}25\\) cm²/s. Med \\(k=\\pi/4\\) og \\(b=\\kappa k^2\\) er den nøyaktige løsningen\n\\[\nu(x,t)=20+40e^{-bt}\\sin(kx).\n\\]\nVed \\(t=0\\) kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.\nVi velger \\(n\\) intervaller langs staven og \\(m\\) tidssteg fram til tiden \\(T\\). Da er \\(h=4/n\\) og \\(\\Delta t=T/m\\). Legg merke til at range(1, n) hopper over begge endene. De ligger fast på 20 °C."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-feil","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-feil","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n\nkappa = 0.10\nn = 8\nm = 32\nh = 4/n\ndt = 8/m\nr = kappa*dt/h**2\nprint(\"r =\", r)\n\nx = np.linspace(0, 4, n+1)\nu = 20 + 40*np.sin(np.pi*x/4)\nu[0] = u[-1] = 20\nfor steg in range(m):\n    ny_rad = u.copy()\n    for i in range(1, n):\n        ny_rad[i] = u[i]  # Legg til endringen i temperatur\n    u = ny_rad\n\nprint(\"Høyeste temperatur:\", max(u))","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fbccc97a8bca0768","ctm-store-id":"rod-g-oppgave","ctm-store-save":true,"ctm-store-source":"8c3b8f08c5a7b2c9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"Hvilket materiale kjøles raskt nok?\nVi har tre 4 cm lange staver med samme temperaturprofil ved start. Materialene har \\(\\kappa\\) lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er \\(20+40\\sin(\\pi x/4)\\) på intervallet \\(0\\le x\\le 4\\).\nBruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for alle tre materialene. Velg deretter et passende antall steg.\nStartkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.\nGjenta med dobbelt så mange intervaller og et nytt valg av tidssteg. Sammenlign med den nøyaktige temperaturen i midten. For hvilket materiale er det viktigst å vite hvor stor feilen er?\nBegrunn anbefalingen din med både temperaturer og et anslag for feilen. Hvorfor er det utilstrekkelig å vise at programmet kjører uten feilmelding?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Sammenlign tre 4 cm lange staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [20, 20, 80, 20, 20]\nneste = u.copy()\nfor i in range(1, 4):\n    neste[i] = u[i] + 0.25*(neste[i-1]-2*u[i]+u[i+1])\nprint(neste)","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7fe85e260d395573","ctm-store-id":"debug-g24-rod","ctm-store-save":true,"ctm-store-source":"d70324efe774a059","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En skjev temperaturprofil\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-rod","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-rod","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-04-rod.html">4 – Varmeligningen og Eulers metode</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2024 · Gjøvik</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-rod.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diskret matematikk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-01-pairs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Par og oddetall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-02-choices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Valgmuligheter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-03-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Veier i en graf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-04-sequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Tallfølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2024"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-04-rod.html">4 – Varmeligningen og Eulers metode</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">4 – Varmeligningen og Eulers metode</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.</p>
+<p>Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Eulers metode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 En varm flekk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Stabilitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Måling av feil</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="oppdater" class="ctm-tab-target">
+
+</div>
+<section id="fra-tre-temperaturer-til-én-ny" class="level3">
+<h3 class="anchored" data-anchor-id="fra-tre-temperaturer-til-én-ny">Fra tre temperaturer til én ny</h3>
+<p>Vi bruker <a href="../pages/pde-01-readings.html#sjekk">varmeligningen</a> <span class="math inline">\(u_t=\kappa u_{xx}\)</span>. En temperatur som nå er <span class="math inline">\(M\)</span> og endrer seg med <span class="math inline">\(u_t\)</span> grader per sekund, vil etter en kort tid <span class="math inline">\(\Delta t\)</span> være omtrent <span class="math inline">\(M+\Delta t\,u_t\)</span>. Vi bruker stigningen ved starten av steget. Dette kalles <strong>eksplisitt Euler</strong> fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.</p>
+<p>La <span class="math inline">\(u_i^j\)</span> være temperaturanslaget ved <span class="math inline">\(x_i=ih\)</span> og <span class="math inline">\(t_j=j\Delta t\)</span>. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for <span class="math inline">\(V=u_{i-1}^j\)</span>, <span class="math inline">\(M=u_i^j\)</span> og <span class="math inline">\(H=u_{i+1}^j\)</span>. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi</p>
+<p><span class="math display">\[
+\frac{M_{\text{ny}}-M}{\Delta t}
+=\kappa\frac{V-2M+H}{h^2}.
+\]</span></p>
+<p>På høyre side kjenner vi igjen <a href="../pages/pde-02-grid.html#pde-2-3">anslaget for den andrederiverte</a>. Gang med <span class="math inline">\(\Delta t\)</span> og samle tallene som er like for alle punktene, i én vekt <span class="math inline">\(r\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+r&amp;=\frac{\kappa\Delta t}{h^2},\\
+M_{\text{ny}}&amp;=M+r(V-2M+H).
+\end{aligned}
+\]</span></p>
+<p>Vi velger <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s, <span class="math inline">\(h=1\)</span> cm og <span class="math inline">\(\Delta t=1\)</span> s. Dermed er <span class="math inline">\(r=0{,}25\)</span>. Med 60 grader til venstre, 20 i midten og 20 til høyre blir den nye temperaturen <span class="math inline">\(20+0{,}25\cdot40=30\)</span> grader.</p>
+</section>
+<section id="gjenskap-tabellen-fra-kapittel-1" class="level3">
+<h3 class="anchored" data-anchor-id="gjenskap-tabellen-fra-kapittel-1">Gjenskap tabellen fra kapittel 1</h3>
+<p>Vi holder endene på 60 og 20 grader. <code>gammel.copy()</code> lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. <code>range(1, 4)</code> gir plassene 1, 2 og 3.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Etter to sekunder skal du få samme rad som i <a href="../pages/pde-01-readings.html">kapittel 1</a>. Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får <span class="math inline">\(20+0{,}25\cdot10=22{,}5\)</span> grader. Hadde vi brukt den nye verdien 35, ville vi blandet målinger fra to ulike tider.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="varme" class="ctm-tab-target">
+
+</div>
+<section id="hvor-forsvinner-toppen" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-forsvinner-toppen">Hvor forsvinner toppen?</h3>
+<p>Vi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80 °C ved start. Vi har nå 11 målepunkter. Hvilke to punkter blir først varmere?</p>
+<p>Kjør animasjonen. Det er nok å følge de første linjene ned til <code>bilder.append</code>. Resten av koden viser temperaturene som en film. Prøv også <code>r = 0.1</code>. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved første steg synker midtverdien fra 80 til 50. Begge naboene stiger fra 20 til 35. Senere blir kurven stadig flatere. Etter lang tid nærmer hele staven seg 20 grader, siden begge endene holdes der og vi ikke tilfører mer varme.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="stabilitet" class="ctm-tab-target">
+
+</div>
+<section id="kan-en-stav-bli-kaldere-enn-begge-endene" class="level3">
+<h3 class="anchored" data-anchor-id="kan-en-stav-bli-kaldere-enn-begge-endene">Kan en stav bli kaldere enn begge endene?</h3>
+<p>Vi skriver samme oppdatering på en annen måte,</p>
+<p><span class="math display">\[
+M_{\text{ny}}=r(V+H)+(1-2r)M.
+\]</span></p>
+<p>De tre vektene summerer seg til 1. Når <span class="math inline">\(0\leq r\leq 1/2\)</span>, er alle vektene ikke-negative. Da ligger den nye verdien alltid mellom den laveste og den høyeste av de tre gamle. Dette er en trygg regel for tidssteget med vår metode i én romretning.</p>
+<p>Hva kan skje med små avvik? Tenk deg at annenhver verdi er <span class="math inline">\(\varepsilon\)</span> for høy og annenhver <span class="math inline">\(\varepsilon\)</span> for lav. Ved et indre punkt med avvik <span class="math inline">\(+\varepsilon\)</span> og to naboer med <span class="math inline">\(-\varepsilon\)</span> blir avviket etter ett steg</p>
+<p><span class="math display">\[
+\begin{gathered}
+-2r\varepsilon+(1-2r)\varepsilon\\
+=(1-4r)\varepsilon.
+\end{gathered}
+\]</span></p>
+<p>For <span class="math inline">\(r&gt;1/2\)</span> er <span class="math inline">\(|1-4r|&gt;1\)</span>. I et langt, vekslende mønster kan små feil dermed vokse og skifte fortegn fra steg til steg. Det er en grunn til at vi undersøker <strong>stabilitet</strong> før vi stoler på en beregning. Ved <span class="math inline">\(r=1/2\)</span> blir dette mønsteret ikke dempet i det indre.</p>
+</section>
+<section id="test-grensen" class="level3">
+<h3 class="anchored" data-anchor-id="test-grensen">Test grensen</h3>
+<p>Bruk <span class="math inline">\(h=1\)</span> cm og <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s. Prøv <code>dt</code> lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med tre sekunder blir vekten i midten negativ. Vi får <span class="math inline">\(-10\)</span> grader ved første steg. Det er en feil i den numeriske beregningen. Det finnes ingen kjølekilde som kan forklare denne temperaturen.</p>
+<p>For å holde <span class="math inline">\(r\leq 1/2\)</span> må <span class="math inline">\(\Delta t\leq h^2/(2\kappa)\)</span>. Hvis vi halverer avstanden mellom punktene, blir det største trygge tidssteget en firedel så stort. Derfor kan et finere gitter også bety mange flere steg i tid.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="sammenligning" class="ctm-tab-target">
+
+</div>
+<section id="en-løsning-vi-kjenner" class="level3">
+<h3 class="anchored" data-anchor-id="en-løsning-vi-kjenner">En løsning vi kjenner</h3>
+<p>Vi går tilbake til <a href="../pages/pde-01-readings.html#start-rand">staven fra uke 1</a>. Lengden er 4 cm, begge endene holdes på 20 °C og <span class="math inline">\(\kappa=0{,}25\)</span> cm²/s. Med <span class="math inline">\(k=\pi/4\)</span> og <span class="math inline">\(b=\kappa k^2\)</span> er den nøyaktige løsningen</p>
+<p><span class="math display">\[
+u(x,t)=20+40e^{-bt}\sin(kx).
+\]</span></p>
+<p>Ved <span class="math inline">\(t=0\)</span> kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverdiene når vi regner oss framover med Euler. Først ved slutten av forsøket henter vi fram formelen igjen.</p>
+<p>Vi velger <span class="math inline">\(n\)</span> intervaller langs staven og <span class="math inline">\(m\)</span> tidssteg fram til tiden <span class="math inline">\(T\)</span>. Da er <span class="math inline">\(h=4/n\)</span> og <span class="math inline">\(\Delta t=T/m\)</span>. Legg merke til at <code>range(1, n)</code> hopper over begge endene. De ligger fast på 20 °C.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="når-to-kurver-ser-like-ut" class="level3">
+<h3 class="anchored" data-anchor-id="når-to-kurver-ser-like-ut">Når to kurver ser like ut</h3>
+<p><code>abs(u-eksakt)</code> finner den absolutte feilen ved hvert gitterpunkt. Vi bruker den største av disse feilene som ett mål for hele staven ved <span class="math inline">\(T=4\)</span> s.</p>
+<p>Prøv parene <span class="math inline">\((n,m)=(8,16)\)</span>, <span class="math inline">\((16,64)\)</span> og <span class="math inline">\((32,256)\)</span>. Hvorfor beholder vi samme <span class="math inline">\(r\)</span>? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.</p>
+<p>For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden <span class="math inline">\(\Delta t\)</span> fra Euler og et av størrelsesorden <span class="math inline">\(h^2\)</span> fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. <strong>Bare</strong> å øke antall tidssteg fjerner ikke feilen i rom. Prøv <code>n = 8</code> sammen med <code>m = 256</code> og sammenlign.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="hvilket-materiale-kjøles-raskt-nok" class="level3">
+<h3 class="anchored" data-anchor-id="hvilket-materiale-kjøles-raskt-nok">Hvilket materiale kjøles raskt nok?</h3>
+<p>Vi har tre 4 cm lange staver med samme temperaturprofil ved start. Materialene har <span class="math inline">\(\kappa\)</span> lik 0,10, 0,25 og 0,40 cm²/s. Begge ender holdes på 20 °C. Etter 8 sekunder skal ingen del av staven være varmere enn 32 °C. Startprofilen er <span class="math inline">\(20+40\sin(\pi x/4)\)</span> på intervallet <span class="math inline">\(0\le x\le 4\)</span>.</p>
+<ol type="1">
+<li>Bruk åtte like lange intervaller. Finn det minste hele antallet tidssteg som oppfyller stabilitetskravet for <strong>alle tre</strong> materialene. Velg deretter et passende antall steg.</li>
+<li>Startkoden lar temperaturen stå stille. Erstatt linjen i den innerste løkken med Eulers metode. Finn den høyeste temperaturen for hvert materiale etter 8 sekunder.</li>
+<li>Gjenta med dobbelt så mange intervaller og et nytt valg av tidssteg. Sammenlign med den nøyaktige temperaturen i midten. For hvilket materiale er det viktigst å vite hvor stor feilen er?</li>
+<li>Begrunn anbefalingen din med både temperaturer og et anslag for feilen. Hvorfor er det utilstrekkelig å vise at programmet kjører uten feilmelding?</li>
+</ol>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="temperaturene-rundt-midten" class="level4">
+<h4 class="anchored" data-anchor-id="temperaturene-rundt-midten">1. Temperaturene rundt midten</h4>
+<p>Fullfør <code>forskjell(V, M, H)</code>. Du får tre naboverdier fra venstre mot høyre. Returner uttrykket <span class="math inline">\(V-2M+H\)</span> som brukes i varmesteget.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-forskjell" data-ctm-runtime-id="ctm-block-6" data-ctm-source="3c25d0d0dc636a43" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Temperaturene rundt midten","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Temperaturene rundt midten\nFullfør forskjell(V, M, H). Du får tre naboverdier fra venstre mot høyre. Returner uttrykket \\(V-2M+H\\) som brukes i varmesteget."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-g24-rod-forskjell","learnerLevel":"","policySelection":{"exercise":"pde-g24-rod-forskjell","name":""},"save":true,"showTestHints":true,"source":"3c25d0d0dc636a43","starter":"def forskjell(V, M, H):\n    pass","storeId":"pde-g24-rod-forskjell","task":"\"Fullfør forskjell(V, M, H). Du får tre naboverdier fra venstre mot høyre. Returner uttrykket $V-2M+H$ som brukes i varmesteget.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (-120)) \u003c 1e-8)(forskjell(20, 80, 20)), \"Med 80 °C i midten og 20 °C på hver side skal uttrykket bli negativt.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (10.5)) \u003c 1e-8)(forskjell(35, 22.5, 20.5)), \"Behold desimalene i forskjell(35, 22.5, 20.5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(forskjell(20, 20, 20)), \"Ved jevn temperatur skal uttrykket bli null.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (40)) \u003c 1e-8)(forskjell(60, 20, 20)), \"Sjekk verdien av forskjell(60, 20, 20).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (6)) \u003c 1e-8)(forskjell(5, 1, 3)), \"Sjekk verdien av forskjell(5, 1, 3).\""});
+</script>
+</section>
+<section id="vekten-til-en-nabo" class="level4">
+<h4 class="anchored" data-anchor-id="vekten-til-en-nabo">2. Vekten til en nabo</h4>
+<p>Fullfør <code>vekt(kappa, dt, h)</code>. Returner nabovekten <span class="math inline">\(r=\kappa\Delta t/h^2\)</span>. Her er <code>kappa</code> temperaturledningstallet i cm²/s, <code>dt</code> tidssteget i sekunder og <span class="math inline">\(h&gt;0\)</span> avstanden i cm.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-vekt" data-ctm-runtime-id="ctm-block-7" data-ctm-source="dcba8c8c601a2715" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Vekten til en nabo","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Vekten til en nabo\nFullfør vekt(kappa, dt, h). Returner nabovekten \\(r=\\kappa\\Delta t/h^2\\). Her er kappa temperaturledningstallet i cm²/s, dt tidssteget i sekunder og \\(h\u003e0\\) avstanden i cm."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-g24-rod-vekt","learnerLevel":"","policySelection":{"exercise":"pde-g24-rod-vekt","name":""},"save":true,"showTestHints":true,"source":"dcba8c8c601a2715","starter":"def vekt(kappa, dt, h):\n    pass","storeId":"pde-g24-rod-vekt","task":"\"Fullfør vekt(kappa, dt, h). Returner nabovekten r=κΔt/h². Her er kappa temperaturledningstallet i cm²/s, dt tidssteget i sekunder og $h\u003e0$ avstanden i cm.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(vekt(1, 1, 2)), \"Avstanden står i andre potens i nevneren.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(vekt(0.25, 1, 1)), \"Sjekk verdien av vekt(0.25, 1, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.8)) \u003c 1e-8)(vekt(2, 0.1, 0.5)), \"Sjekk verdien av vekt(2, 0.1, 0.5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.0125)) \u003c 1e-8)(vekt(1, 0.2, 4)), \"Sjekk verdien av vekt(1, 0.2, 4).\""});
+</script>
+</section>
+<section id="en-ny-temperatur" class="level4">
+<h4 class="anchored" data-anchor-id="en-ny-temperatur">3. En ny temperatur</h4>
+<p>Fullfør <code>ny(M, r, endring)</code>. Her er <code>endring</code> allerede beregnet som <span class="math inline">\(V-2M+H\)</span>. Returner temperaturen ett steg senere når midtverdien er <span class="math inline">\(M\)</span> og nabovekten er <span class="math inline">\(r\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-ny" data-ctm-runtime-id="ctm-block-8" data-ctm-source="3721b8bafe99dbb2" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En ny temperatur","feedbackContext":{"mode":"auto","refs":"auto","text":"3. En ny temperatur\nFullfør ny(M, r, endring). Her er endring allerede beregnet som \\(V-2M+H\\). Returner temperaturen ett steg senere når midtverdien er \\(M\\) og nabovekten er \\(r\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-g24-rod-ny","learnerLevel":"","policySelection":{"exercise":"pde-g24-rod-ny","name":""},"save":true,"showTestHints":true,"source":"3721b8bafe99dbb2","starter":"def ny(M, r, endring):\n    pass","storeId":"pde-g24-rod-ny","task":"\"Fullfør ny(M, r, endring). Her er endring allerede beregnet som $V-2M+H$. Returner temperaturen ett steg senere når midtverdien er $M$ og nabovekten er $r$.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (30.0)) \u003c 1e-8)(ny(20, 0.25, 40)), \"Start med temperaturen ved begynnelsen av steget.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (50.0)) \u003c 1e-8)(ny(80, 0.25, -120)), \"Sjekk verdien av ny(80, 0.25, -120).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (10.0)) \u003c 1e-8)(ny(10, 0.2, 0)), \"Sjekk verdien av ny(10, 0.2, 0).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (5.0)) \u003c 1e-8)(ny(0, 0.5, 10)), \"Sjekk verdien av ny(0, 0.5, 10).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (22.5)) \u003c 1e-8)(ny(20, 0.25, 10)), \"Sammenlign med midten av staven etter to sekunder i tabellen fra uke 1.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (-1.5)) \u003c 1e-8)(ny(-2, 0.25, 2)), \"En temperatur under null kan fortsatt være negativ etter en liten økning.\""});
+</script>
+</section>
+<section id="midtvekten" class="level4">
+<h4 class="anchored" data-anchor-id="midtvekten">4. Midtvekten</h4>
+<p>Rett <code>midtvekt(r)</code>. Begge naboer har vekt <span class="math inline">\(r\)</span>. Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-midtvekt" data-ctm-runtime-id="ctm-block-9" data-ctm-source="3004dc01eba5c2b5" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Midtvekten","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Midtvekten\nRett midtvekt(r). Begge naboer har vekt \\(r\\). Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-g24-rod-midtvekt","learnerLevel":"","policySelection":{"exercise":"pde-g24-rod-midtvekt","name":""},"save":true,"showTestHints":true,"source":"3004dc01eba5c2b5","starter":"def midtvekt(r):\n    return 1-r","storeId":"pde-g24-rod-midtvekt","task":"\"Rett midtvekt(r). Begge naboer har vekt $r$. Den siste vekten i koden er feil. Returner vekten til midtpunktet slik at de tre vektene summerer seg til 1.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(midtvekt(0.25)), \"Det er to naboer med hver sin vekt.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(midtvekt(0.5)), \"Sjekk verdien av midtvekt(0.5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.8)) \u003c 1e-8)(midtvekt(0.1)), \"Sjekk verdien av midtvekt(0.1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(midtvekt(0)), \"Sjekk verdien av midtvekt(0).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (-0.5)) \u003c 1e-8)(midtvekt(0.75)), \"Når nabovekten overstiger 0,5, må midtvekten bli negativ.\""});
+</script>
+</section>
+<section id="trygt-tidssteg" class="level4">
+<h4 class="anchored" data-anchor-id="trygt-tidssteg">5. Trygt tidssteg</h4>
+<p>Rett <code>grense(h, kappa)</code>. Programmet mangler en faktor. Returner det største tidssteget i sekunder som gir en nabovekt på høyst 0,5. Avstanden <span class="math inline">\(h\)</span> måles i cm og temperaturledningstallet <span class="math inline">\(\kappa&gt;0\)</span> i cm²/s.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-rod-grense" data-ctm-runtime-id="ctm-block-10" data-ctm-source="284918d393da3d5b" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Trygt tidssteg","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Trygt tidssteg\nRett grense(h, kappa). Programmet mangler en faktor. Returner det største tidssteget i sekunder som gir en nabovekt på høyst 0,5. Avstanden \\(h\\) måles i cm og temperaturledningstallet \\(\\kappa\u003e0\\) i cm²/s."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-g24-rod-grense","learnerLevel":"","policySelection":{"exercise":"pde-g24-rod-grense","name":""},"save":true,"showTestHints":true,"source":"284918d393da3d5b","starter":"def grense(h, kappa):\n    return h**2/kappa","storeId":"pde-g24-rod-grense","task":"\"Rett grense(h, kappa). Programmet mangler en faktor. Returner det største tidssteget i sekunder som gir en nabovekt på høyst 0,5. Avstanden $h$ måles i cm og temperaturledningstallet κ\u003e0 i cm²/s.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(grense(1, 0.25)), \"Ved grensen skal nabovekten bli en halv.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(grense(2, 1)), \"Sjekk verdien av grense(2, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(grense(0.5, 0.5)), \"Sjekk verdien av grense(0.5, 0.5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2.25)) \u003c 1e-8)(grense(3, 2)), \"Sjekk verdien av grense(3, 2).\""});
+</script>
+</section>
+<section id="feilsoking" class="level3">
+<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – En skjev temperaturprofil</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/pde-01-readings.html#maaling">Målinger</a> · <a href="../pages/pde-05-flow.html#flekk">Transport i et rør</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-rod-forskjell","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"3c25d0d0dc636a43"},{"component":"pyodide-interaktiv","id":"rod-g-tabell","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"1b69cec0b9eacf7f"},{"component":"pyodide-interaktiv","id":"extra:rod-g-tabell","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"9133266e5e290172"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-rod-vekt","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"dcba8c8c601a2715"},{"component":"pyodide-interaktiv","id":"rod-g-film","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"bfda18ad5961e88a"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-rod-ny","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"3721b8bafe99dbb2"},{"component":"pyodide-interaktiv","id":"extra:rod-g-film","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"2049a45e06522eef"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-rod-midtvekt","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"3004dc01eba5c2b5"},{"component":"pyodide-interaktiv","id":"rod-g-steg","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"b45be23605bd77ce"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-rod-grense","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"284918d393da3d5b"},{"component":"pyodide-interaktiv","id":"extra:rod-g-steg","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"12f7ce7cb234c431"},{"component":"pyodide-interaktiv","id":"rod-g-feil","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"5d5b1662599da71a"},{"component":"pyodide-interaktiv","id":"extra:rod-g-feil","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"c646dc8a0b0d33f3"},{"component":"pyodide-interaktiv","id":"rod-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"8c3b8f08c5a7b2c9"},{"component":"pyodide-interaktiv","id":"extra:rod-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"fbccc97a8bca0768"},{"component":"pyodide-interaktiv","id":"debug-g24-rod","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"d70324efe774a059"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-rod","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"7fe85e260d395573"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/pde-03-plate.html" class="pagination-link" aria-label="3 – Laplaces og Poissons ligninger i en plate">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Laplaces og Poissons ligninger i en plate</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/pde-05-flow.html" class="pagination-link" aria-label="5 – Transportligningen og oppstrømsmetoden">
+        <span class="nav-page-text">5 – Transportligningen og oppstrømsmetoden</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
