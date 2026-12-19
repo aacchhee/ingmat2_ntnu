@@ -236,8 +236,15 @@ SciPy og SymPy. Se [veiledningen om eksport](pages/guide-00-python.qmd).
 
 GitHub Actions bygger og kontrollerer endringsforslag. Bare en oppdatering
 av `main` publiserer det kontrollerte nettstedet på GitHub Pages.
-Etter overgangen publiseres samme versjon også på `previews/ctm-assessment/`
-slik at delte lenker til kapitler og faner fortsatt virker.
+[Emneoversikten](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/)
+samler alle tolv emnene. [Forsiden](https://aacchhee.github.io/ingmat2_ntnu/)
+og den [delte forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/ctm-assessment/)
+viser begge referanseversjonen med fellesmodulen og PDE.
+
+Har du delt en lenke til et kapittel før filene fikk modulnavn og nummer,
+må du oppdatere filnavnet i lenken. For eksempel er `pages/impulse.html#hopp`
+i IMAG2012 nå [`pages/laplace-04-impulse.html#hopp`](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/imag2012/pages/laplace-04-impulse.html#hopp).
+Lenkemålet `#hopp` åpner fortsatt fane 4.3.
 
 ### Navigasjon
 
