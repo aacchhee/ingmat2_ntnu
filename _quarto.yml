@@ -1,6 +1,7 @@
 project:
   type: website
   pre-render: python scripts/overview.py
+  resources: ["figures/*.js"]
   render:
     - index.qmd
     - pages/*.qmd

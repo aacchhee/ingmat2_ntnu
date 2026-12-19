@@ -61,7 +61,7 @@ egne endringer nederst på siden.
 def prepare(code, work, modules, pages):
     # Keep only selected sources in the render tree, including for Quarto search.
     (work / "pages").mkdir(parents=True)
-    for folder in ("_includes", "_extensions", "feedback"):
+    for folder in ("_includes", "_extensions", "feedback", "figures"):
         shutil.copytree(ROOT / folder, work / folder)
     (work / "scripts").mkdir()
     shutil.copy2(ROOT / "scripts/tab-examples.lua", work / "scripts")
@@ -136,8 +136,17 @@ def check(output, code, modules, pages):
     assert links.sidebar == ["./index.html", *[f"./pages/{s}.html" for s in pages]], code
     assert links.overview == [f"./pages/{s}.html" for s in pages if s != "python"], code
     assert all(anchor(m) in links.ids for m in modules), code
+    figures = {"surfaces": "level", "partials": "slope", "extrema": "saddle", "taylor": "plane"}
+    figures.update(constraints="road", rules="clock", impulse="circuit")
+    for filename in ("charts.js", "geometry.js", "signals.js"):
+        assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
     for slug in pages:
         text = (output / "pages" / f"{slug}.html").read_text()
+        expected = [figures[slug]] if slug in figures and slug not in drafts else []
+        assert re.findall(r'data-explore="([^"]+)"', text) == expected, (code, slug)
+        if expected:
+            script = "signals" if expected[0] in ("clock", "circuit") else "geometry"
+            assert f'src="../figures/{script}.js"' in text, (code, slug)
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
         assert manifest["course"] == f"ingmat2-{code}", (slug, manifest["course"])
         graded = [e for e in manifest["exercises"] if e["component"] == "py-exercise"]

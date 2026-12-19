@@ -1,5 +1,7 @@
 """Fast checks of course selection, navigation and module overrides."""
 from pathlib import Path
+import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
@@ -11,6 +13,13 @@ import build_courses as courses
 
 
 class Courses(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "The diagram checks use Node.js")
+    def test_figure_models(self):
+        version = subprocess.check_output(["node", "-p", "process.versions.node"], text=True)
+        if tuple(map(int, version.strip().split(".")[:2])) < (22, 12):
+            self.skipTest("Use Node 22.12 or later to import the browser modules")
+        subprocess.run(["node", Path(__file__).with_name("test-figures.mjs")], check=True)
+
     def test_programmes(self):
         choices = {"2012": ("fourier", "laplace"), "2022": ("pde", "laplace"),
                    "2023": ("pde", "optimisation"), "2024": ("pde", "discrete")}

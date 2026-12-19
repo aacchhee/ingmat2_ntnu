@@ -261,6 +261,13 @@ i_C(t)&=10e^{-t}\sin t.
 \end{aligned}
 $$
 
+[**Når slutter spenningen å stige?**]{#strom-og-spenning} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
+
+```{=html}
+<div class="lesson-figure" data-explore="circuit"></div>
+<script type="module" src="../figures/signals.js"></script>
+```
+
 Spenningen har sin første topp når strømmen skifter fortegn ved $t=\pi$. Strømmen selv har topp når $\cos t-\sin t$ først blir null, ved $t=\pi/4$. Senere topper er mindre på grunn av faktoren $e^{-t}$. Toppverdiene er omtrent $5{,}22$ V og $3{,}22$ A.
 
 Koden sammenligner uttrykkene med en beregning i SciPy. `signal.step` ganger selv med transformen $1/s$ av et enhetssprang. Vi gir derfor SciPy $sV_C=10/(s^2+2s+2)$ og $sI_C=10s/(s^2+2s+2)$. Slik blir kildens faktor 10 med én gang, og telleren $10s+0$ skrives `[10, 0]`. Listene gir koeffisientene fra høyeste potens til konstantledd. Prøv med færre tidspunkter. Hvorfor blir tidene for toppene litt annerledes?

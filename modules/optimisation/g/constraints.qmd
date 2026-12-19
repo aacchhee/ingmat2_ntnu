@@ -15,6 +15,13 @@ Sett hytta i origo og la veien følge linjen $x+y=2$. Vi måler begge koordinate
 - Målfunksjonen er $f(x,y)=x^2+y^2$.
 - Kravet $x+y=2$ er en **bibetingelse**. Bare punkter som oppfyller kravet er tillatt.
 
+[**Følg veien i to bilder.**]{#langs-veien} På kartet ser du veien og en sirkel med sentrum ved hytta. I romfiguren er høyden lik kvadratet av avstanden. Flytt punktet langs veien. Hvor er du lavest på den markerte kurven? Hvor mange steder treffer sirkelen veien da?
+
+```{=html}
+<div class="lesson-figure" data-explore="road"></div>
+<script type="module" src="../figures/geometry.js"></script>
+```
+
 Vi kan velge $x$ fritt. Da er $y=2-x$ bestemt. Sett inn og fullfør kvadratet,
 
 $$
