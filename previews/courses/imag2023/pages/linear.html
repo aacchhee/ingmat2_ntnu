@@ -492,9 +492,9 @@ window.Quarto = {
 <p>Fabrikken vil <strong>maksimere</strong> inntekten <span class="math inline">\(I(x,y)=25x+20y\)</span>. Hver rad med en begrenset ressurs gir en <strong>bibetingelse</strong>. Vi leser tabellen rad for rad og får</p>
 <p><span class="math display">\[
 \begin{aligned}
-x+y &amp;\le 120 &amp;&amp;\text{plass til kasser}\\
-20x+12y &amp;\le 1800 &amp;&amp;\text{kg plast}\\
-x,y &amp;\ge 0 &amp;&amp;\text{ingen negative mengder.}
+x+y &amp;\le 120,\\
+20x+12y &amp;\le 1800,\\
+x,y &amp;\ge 0.
 \end{aligned}
 \]</span></p>
 <p>Dette er <strong>lineær programmering</strong>. Både målfunksjonen og uttrykkene i kravene er lineære i variablene. Ordet programmering viser her til planlegging.</p>
@@ -530,9 +530,11 @@ y\le 120-x,\qquad y\le \frac{1800-20x}{12}.
 <h3 class="anchored" data-anchor-id="regn-ut-skjæringspunktet">Regn ut skjæringspunktet</h3>
 <p>Når vi bruker opp begge ressursene, er <span class="math inline">\(x+y=120\)</span> og <span class="math inline">\(20x+12y=1800\)</span>. Sett <span class="math inline">\(y=120-x\)</span> inn i den andre ligningen.</p>
 <p><span class="math display">\[
-20x+12(120-x)=1800
-\quad\Longrightarrow\quad 8x=360
-\quad\Longrightarrow\quad x=45,\quad y=75.
+\begin{aligned}
+20x+12(120-x)&amp;=1800,\\
+8x&amp;=360,\\
+x&amp;=45,\quad y=75.
+\end{aligned}
 \]</span></p>
 <p>På et linjestykke varierer inntekten lineært mellom verdiene i endepunktene. På en lukket, avgrenset mangekant kan vi derfor finne en beste plan ved å sammenligne hjørnene. Hvis en hel kant gir høyest inntekt, er begge endepunktene best.</p>
 <table class="caption-top table">

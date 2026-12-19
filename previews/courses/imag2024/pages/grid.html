@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2 – Rutenett og numerisk derivasjon – IMAG2024 · Gjøvik</title>
+<title>2 – Fra naboverdier til deriverte – IMAG2024 · Gjøvik</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -30,8 +30,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/transport.html" rel="next">
-<link href="../pages/pde.html" rel="prev">
+<link href="../pages/plate.html" rel="next">
+<link href="../pages/readings.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -166,7 +166,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nplt.figure(figsize=(6,4))\n# lag 100 punkter mellom 0 og 1\nx = np.linspace(0,1,100)\n# beregn f(x) på alle punktene\nf = np.sin(np.pi * x)\n# Tegn grafen fra de 100 parene (x, f(x)).\nplt.plot(x,f)\nplt.xlabel(\"x\")\nplt.ylabel(\"f(x)\")\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"186eda64670286ad","ctm-store-id":"m7-1-1","ctm-store-save":true,"ctm-store-source":"bda869b6234799a5","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Grafen til en funksjon av én variabel\nTa en titt på koden under. Vi tegner grafen til \\(f(x)=\\sin(\\pi x)\\) ved å koble sammen \\(100\\) punkter \\((x_i,\\sin(\\pi x_i))\\) med rette linjestykker."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m7-1-1","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m7-1-1","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n# vi lager verdiene for x og y med 100 verdier for hver\nx = np.linspace(-1,1,100)\ny = np.linspace(-1,1,100)\n# lager rutenettet med 100x100 = 10.000 punkter\nX, Y = np.meshgrid(x,y)\n# finn sin(pi*x*y) på disse 10.000 punktene\nZ = np.sin(np.pi * X * Y)\n# Matplotlib bruker som standard et utvalg av punktene når flaten tegnes.\nfig, ax = plt.subplots(subplot_kw={\"projection\": \"3d\"}, figsize=(6, 5))\nax.plot_surface(X, Y, Z)\nax.set_xlabel(\"x\")\nax.set_ylabel(\"y\")\nax.set_zlabel(\"f\", labelpad=-2)\nticks = np.linspace(-1, 1, 5)\nax.set_xticks(ticks)\nax.set_yticks(ticks)\nax.set_zticks(ticks)\nax.set_box_aspect(None, zoom=0.85)\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1b3416cb6975af97","ctm-store-id":"m7-1-2","ctm-store-save":true,"ctm-store-source":"60206ae88db7bca7","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Overflaten til en funksjon av to variabler\nPå samme måte, hvis vi har en funksjon \\(\\mathbb{R}^2\\rightarrow\\mathbb{R}\\) av to variabler, er det ofte nok å ha en mengde med verdier \\(\\big(x_j, y_i, f(x_j, y_i)\\big)\\).\nHvorfor kommer \\(j\\) før \\(i\\)? Vi ser nærmere på det i 2.2 Rutenett.\nVi lager et rutenett av punkter \\((x_j, y_i)\\) og beregner funksjonsverdiene \\(f(x_j,y_i)=\\sin(\\pi x_j y_i)\\). Matplotlib tegner flaten ved å koble sammen nabopunkter."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m7-1-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m7-1-2","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\n# lager 5 punkter mellom -1 og 0 for x og mellom 0 og 1 for y\nx = np.linspace(-1,0,5)\ny = np.linspace(0,1,5)\n# lager et rutenett med 5x5 = 25 punkter\nX1, Y1 = np.meshgrid(x,y)\n# lager samme rutenett, med motsatt indeksrekkefølge\nX2, Y2 = np.meshgrid(x,y,indexing='ij')\n# Sammenlign x-koordinatene med de to indeksrekkefølgene.\nprint(X1)\nprint(X2)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"23d9aa40976296ed","ctm-store-id":"m7-1-3","ctm-store-save":true,"ctm-store-source":"bca48db98544b88c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Rader og kolonner i et rutenett\nDu lurte kanskje på hvorfor vi brukte \\(f(x_j,y_i)\\), og ikke \\(f(x_i,y_j)\\)?\nNår vi skriver matriser kommer tradisjonelt radene først, dvs. tallet \\(A[i,j]\\) er i rad \\(i\\) og kolonne \\(j\\).\nMen når vi skal tegne grafen til en funksjon \\(f(x,y)\\), er det vanligere å la \\(x\\)-aksen gå horisontalt og \\(y\\)-aksen vertikalt. Det mest naturlige rutenettet har derfor \\(x\\)-retning tilsvarende kolonner, og \\(y\\) tilsvarende rader. Vi setter derfor opp\n\\[\nF[i,j] = f(x_j, y_i)\n\\]\nSom standard lager funksjonen meshgrid i NumPy et rutenett med \\(X[i,j]=x[j]\\) og \\(Y[i,j]=y[i]\\). Da gir \\(F=f(X,Y)\\) akkurat tabellen over.\nDet er også mulig å velge \\(F[i,j]=f(x_i,y_j)\\) hvis man foretrekker det. Du kan prøve begge variantene i kodevinduet under."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m7-1-3","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m7-1-3","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\nplt.figure(figsize=(6,4))\n# lag 100 punkter mellom 0 og 1 langs x-aksen\nx = np.linspace(0,1,100)\n# vi regner f(x) på alle punktene\nf = np.sin(np.pi * x)\n# vi lager df hvor df[i] = f[i+1]-f[i]\n# funksjonen np.diff() kan også brukes\ndf = f[1:] - f[:-1]\n# vi lager dx hvor dx[i] = x[i+1] - x[i]\n# (akkurat her så kommer alle elementene til å være h)\ndx = x[1:] - x[:-1]\n# vi lager den deriverte, dvs. g[i] = df[i]/dx[i]\ng = df / dx\n# vi har kun 99 punkter siden np.diff(f) må stoppe utregningen for df[i] = f[i+1] - f[i] ved i=98.\nplt.plot(x[:-1],g)\nplt.xlabel('$x$')\nplt.ylabel(\"Approksimasjon til $f'(x)$\")\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"879c880f4382bd82","ctm-store-id":"m7-1-4","ctm-store-save":true,"ctm-store-source":"2f10db6ef3ef2f75","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Oppgave om differanseformler\nHvilken metode har vi tatt i bruk i koden under? Kan du endre koden til å kjøre en av de andre?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m7-1-4","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m7-1-4","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n# vi lager verdiene for x og y\nx = np.linspace(-1,1,100)\ny = np.linspace(-1,1,100)\n# vi lager rutenettet med 100x100 = 10.000 punkter\nX, Y = np.meshgrid(x,y)\n# regner sin(pi*x*y) på disse 10.000 punktene\nZ = np.sin(np.pi * X * Y)\n# vi tar differansene langs x-aksen, dZx[i,j] = Z[i,j+1] - Z[i,j]\n# Kolonneindeksen j følger x-retningen, se 2.2 Rutenett.\ndZx = Z[:,1:] - Z[:,:-1]\n# Finn avstanden mellom nabopunkter langs x-aksen.\ndX = X[:,1:] - X[:,:-1]\n# vi regner den deriverte i x-retning\n# vi kan erstatte dX med et tall h hvis avstanden mellom punktene i x er konstant lik h, slik de er her\nZx = dZx / dX\n# Tilsvarende beregning i y-retning\ndZy = Z[1:,:] - Z[:-1,:]\ndY = Y[1:,:] - Y[:-1,:]\nZy = dZy / dY\n# Vi plotter f_x til venstre og f_y til høyre\n# Hver differanse bruker to nabopunkter, så vi får ett punkt mindre langs den aktuelle aksen.\nfig, (ax1, ax2) = plt.subplots(1, 2, subplot_kw={\"projection\": \"3d\"}, figsize=(10, 5))\nax1.plot_surface(X[:,:-1], Y[:,:-1], Zx)\nax2.plot_surface(X[:-1,:], Y[:-1,:], Zy)\nax1.set_title(\"Tilnærming til $f_x$\")\nax2.set_title(\"Tilnærming til $f_y$\")\nfor ax in (ax1, ax2):\n    ax.set_xlabel(\"x\")\n    ax.set_ylabel(\"y\")\n    ax.set_box_aspect(None, zoom=0.85)\n\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"b3d7ec32406e3f60","ctm-store-id":"m7-1-5","ctm-store-save":true,"ctm-store-source":"dec20d86e2329c8e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Partiellderiverte på et rutenett\nPartiell derivasjon fungerer som over, bare at vi nå har et rutenett med punkter \\((x_j,y_i)\\).\nLa \\(h\\) være avstanden mellom punktene i \\(x\\)-retningen. Vi holder \\(y_i\\) fast og beveger oss langs én rad for å tilnærme \\(f_x\\).\nForlengs differanser\n\\[\nf_x(x_j,y_i) \\approx \\frac{f(x_{j+1},y_i)-f(x_j,y_i)}{h}\n\\]\nBaklengs differanser\n\\[\nf_x(x_j, y_i) \\approx \\frac{f(x_j,y_i)-f(x_{j-1},y_i)}{h}\n\\]\nSentrale differanser\n\\[\nf_x(x_j, y_i) \\approx \\frac{f(x_{j+1},y_i)-f(x_{j-1},y_i)}{2h}\n\\]\nLa nå \\(k\\) være avstanden mellom punktene i \\(y\\)-retningen. Vi holder \\(x_j\\) fast og følger én kolonne for å tilnærme \\(f_y\\).\nForlengs differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i+1})-f(x_j,y_i)}{k}\n\\]\nBaklengs differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i})-f(x_j,y_{i-1})}{k}\n\\]\nSentrale differanser\n\\[\nf_y(x_j,y_i) \\approx \\frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}\n\\]\nI koden under bruker vi forlengs differanser på flaten fra 2.1. Vi mister den siste kolonnen når vi tilnærmer \\(f_x\\), og den siste raden når vi tilnærmer \\(f_y\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"m7-1-5","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"m7-1-5","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking 2. Startkoden har én feil.\ndef sjekk_stigning(nx, ny):\n    import numpy as np\n\n    x = np.linspace(0, 1, nx)\n    y = np.linspace(0, 1, ny)\n    dx, dy = x[1] - x[0], y[1] - y[0]\n    X, Y = np.meshgrid(x, y)\n    u = (X + Y)**2\n    ux = (u[1:-1, 2:] - u[1:-1, :-2]) / (2*dx)\n    uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dx)\n    return np.max(np.abs(ux - uy))\n\nprint(\"Største forskjell:\", sjekk_stigning(21, 21))","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"754570e8e4401904","ctm-store-id":"debug-pde-2","ctm-store-save":true,"ctm-store-source":"49623580147e1b94","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – stemmer stigningen i begge retninger?\nStartkoden inneholder én feil. Bruk Kjør for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.\nFlaten \\(u(x,y)=(x+y)^2\\) løser \\(u_x=u_y\\). Koden sammenligner de to deriverte i hvert indre punkt. På et kvadratisk rutenett ser alt riktig ut.\nKjør med 21 punkter i hver retning. Endre deretter bare antallet i \\(y\\)-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under \\(10^{-10}\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-pde-2","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-pde-2","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Sammenlign de to deriverte når rutenettet har ulik avstand i de to retningene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\n\nL = 4\nn = 5\nx = np.linspace(0, L, n)\nprint(\"Posisjoner i cm:\", x)\nprint(\"Avstand i cm:\", x[1] - x[0])","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e46ea004fdb5b49e","ctm-store-id":"rod-g-gitter","ctm-store-save":true,"ctm-store-source":"7c58ad7926ef247f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Legg til målepunkter\nnp.linspace fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-gitter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-gitter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"V, M, H = 60, 30, 20\nh = 1\nprint(\"Til venstre:\", (M-V)/h)\nprint(\"Til høyre:\", (H-M)/h)\nprint(\"Over begge intervallene:\", (H-V)/(2*h))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fbe355b68588d70b","ctm-store-id":"rod-g-stigning","ctm-store-save":true,"ctm-store-source":"fecdfc4590504df8","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign tre stigningstall"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-stigning","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-stigning","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"def u(x):\n    return x**4\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    V = u(x-h)\n    M = u(x)\n    H = u(x+h)\n    anslag = (V-2*M+H)/h**2\n    print(\"Avstand\", h, \"Anslag\", anslag, \"Feil\", abs(anslag-12))","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"791db841df39c448","ctm-store-id":"rod-g-kontroll","ctm-store-save":true,"ctm-store-source":"a5ea5d358b116e07","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv en kurve vi kjenner\nLa \\(u(x)=x^4\\). Vi vet at \\(u''(x)=12x^2\\), så den nøyaktige verdien ved \\(x=1\\) er 12. Hvilket av de tre anslagene kommer nærmest?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"rod-g-kontroll","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"rod-g-kontroll","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\ndef u(x):\n    return x**2\n\nx = 1\nfor h in [1, 0.5, 0.25]:\n    venstre = u(x-h)\n    midt = u(x)\n    hoyre = u(x+h)\n    verdi = (venstre - 2*midt + hoyre)/h\n    print(h, verdi)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0e2d00c1f9781209","ctm-store-id":"debug-g24-grid","ctm-store-save":true,"ctm-store-source":"ac69948ff7ed1d87","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Samme kurve på to gitter\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nKurven er \\(u(x)=x^2\\). Vi anslår den andrederiverte ved \\(x=1\\). Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve \\(x=2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-grid","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-grid","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -242,7 +242,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Rutenett og numerisk derivasjon</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Fra naboverdier til deriverte</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
@@ -325,50 +325,38 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/pde.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  <a href="../pages/readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Temperatur i rom og tid</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../pages/grid.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+ <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/transport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  <a href="../pages/plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/waves.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  <a href="../pages/rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varme i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/poisson1d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  <a href="../pages/flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transport i et rør</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/heat1d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Varmeledning i en stav</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pages/poisson2d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../pages/heat2d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  <a href="../pages/string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølger på en streng</span></a>
   </div>
 </li>
       </ul>
@@ -431,9 +419,9 @@ window.Quarto = {
   });
 </script>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Rutenett og numerisk derivasjon</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/grid.html">2 – Fra naboverdier til deriverte</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">2 – Rutenett og numerisk derivasjon</h1>
+<h1 class="title">2 – Fra naboverdier til deriverte</h1>
 </div>
 
 
@@ -454,248 +442,175 @@ window.Quarto = {
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Et termometer viser 30 grader. Er dette et varmt eller kaldt punkt sammenlignet med resten av staven? Vi kan lære mye av ett termometer på hver side.</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Grafer og flater</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Rutenett</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Differanseformler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Partiellderiverte</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">2.5 Basic python</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Målepunktene</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Stigningen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Endring i stigning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Basic python</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="pde-2-1" class="ctm-tab-target">
-
-</div>
-<p>Hvordan kan vi anslå hvor bratt terrenget er når vi bare kjenner høyden i noen punkter? Vi skal bruke forskjeller mellom naboverdier til å tilnærme de partiellderiverte.</p>
-<section id="funksjonsverdier-i-utvalgte-punkter" class="level3">
-<h3 class="anchored" data-anchor-id="funksjonsverdier-i-utvalgte-punkter">Funksjonsverdier i utvalgte punkter</h3>
-<p>Et endelig antall målinger <span class="math inline">\((x_i,f(x_i))\)</span> forteller oss ikke nøyaktig hva som skjer mellom målepunktene. Likevel kommer vi ofte langt hvis punktene ligger tett nok til å fange opp variasjonene i funksjonen.</p>
-</section>
-<section id="grafen-til-en-funksjon-av-én-variabel" class="level3">
-<h3 class="anchored" data-anchor-id="grafen-til-en-funksjon-av-én-variabel">Grafen til en funksjon av én variabel</h3>
-<p>Ta en titt på koden under. Vi tegner grafen til <span class="math inline">\(f(x)=\sin(\pi x)\)</span> ved å koble sammen <span class="math inline">\(100\)</span> punkter <span class="math inline">\((x_i,\sin(\pi x_i))\)</span> med rette linjestykker.</p>
-<div id="qpyodide-insertion-location-1"></div>
-<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</section>
-<section id="overflaten-til-en-funksjon-av-to-variabler" class="level3">
-<h3 class="anchored" data-anchor-id="overflaten-til-en-funksjon-av-to-variabler">Overflaten til en funksjon av to variabler</h3>
-<p>På samme måte, hvis vi har en funksjon <span class="math inline">\(\mathbb{R}^2\rightarrow\mathbb{R}\)</span> av to variabler, er det ofte nok å ha en mengde med verdier <span class="math inline">\(\big(x_j, y_i, f(x_j, y_i)\big)\)</span>.</p>
-<p><em>Hvorfor kommer <span class="math inline">\(j\)</span> før <span class="math inline">\(i\)</span>? Vi ser nærmere på det i <a href="#pde-2-2">2.2 Rutenett</a>.</em></p>
-<p>Vi lager et rutenett av punkter <span class="math inline">\((x_j, y_i)\)</span> og beregner funksjonsverdiene <span class="math inline">\(f(x_j,y_i)=\sin(\pi x_j y_i)\)</span>. Matplotlib tegner flaten ved å koble sammen nabopunkter.</p>
-<div id="qpyodide-insertion-location-2"></div>
-<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</section>
-</div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="pde-2-2" class="ctm-tab-target">
 
 </div>
-<section id="rader-og-kolonner-i-et-rutenett" class="level3">
-<h3 class="anchored" data-anchor-id="rader-og-kolonner-i-et-rutenett">Rader og kolonner i et rutenett</h3>
-<p>Du lurte kanskje på hvorfor vi brukte <span class="math inline">\(f(x_j,y_i)\)</span>, og ikke <span class="math inline">\(f(x_i,y_j)\)</span>?</p>
-<p>Når vi skriver matriser kommer tradisjonelt radene først, dvs. tallet <span class="math inline">\(A[i,j]\)</span> er i rad <span class="math inline">\(i\)</span> og kolonne <span class="math inline">\(j\)</span>.</p>
-<p>Men når vi skal tegne grafen til en funksjon <span class="math inline">\(f(x,y)\)</span>, er det vanligere å la <span class="math inline">\(x\)</span>-aksen gå horisontalt og <span class="math inline">\(y\)</span>-aksen vertikalt. Det mest naturlige rutenettet har derfor <span class="math inline">\(x\)</span>-retning tilsvarende kolonner, og <span class="math inline">\(y\)</span> tilsvarende rader. Vi setter derfor opp</p>
-<p><span class="math display">\[
-F[i,j] = f(x_j, y_i)
-\]</span></p>
-<p>Som standard lager funksjonen meshgrid i NumPy et rutenett med <span class="math inline">\(X[i,j]=x[j]\)</span> og <span class="math inline">\(Y[i,j]=y[i]\)</span>. Da gir <span class="math inline">\(F=f(X,Y)\)</span> akkurat tabellen over.</p>
-<p>Det er også mulig å velge <span class="math inline">\(F[i,j]=f(x_i,y_j)\)</span> hvis man foretrekker det. Du kan prøve begge variantene i kodevinduet under.</p>
-<div id="qpyodide-insertion-location-3"></div>
+<section id="tell-mellomrommene" class="level3">
+<h3 class="anchored" data-anchor-id="tell-mellomrommene">Tell mellomrommene</h3>
+<p>Vi deler en stav på 4 cm i fire like lange biter. Vi måler ved begge ender og i hvert delepunkt.</p>
+<svg viewbox="0 0 375 96" role="img" aria-label="Fem målepunkter fra 0 til 4 cm med fire mellomrom på én cm." style="width:100%;max-width:30rem">
+ <path d="M30 42H342" stroke="#586e86" stroke-width="5"></path>
+ <g fill="#00757d"><circle cx="30" cy="42" r="7"></circle><circle cx="108" cy="42" r="7"></circle><circle cx="186" cy="42" r="7"></circle><circle cx="264" cy="42" r="7"></circle><circle cx="342" cy="42" r="7"></circle></g>
+ <g font-size="15" text-anchor="middle" fill="currentColor"><text x="30" y="72">0</text><text x="108" y="72">1</text><text x="186" y="72">2</text><text x="264" y="72">3</text><text x="342" y="72">4 cm</text><text x="69" y="25">1 cm</text></g>
+</svg>
+<p>Fem målepunkter gir fire mellomrom. Med lengde <span class="math inline">\(L\)</span> og <span class="math inline">\(n\)</span> punkter er avstanden <span class="math inline">\(h=L/(n-1)\)</span>. Hele samlingen av punkter kaller vi et <strong>gitter</strong>.</p>
+</section>
+<section id="legg-til-målepunkter" class="level3">
+<h3 class="anchored" data-anchor-id="legg-til-målepunkter">Legg til målepunkter</h3>
+<p><code>np.linspace</code> fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni.</p>
+<div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at <code>x[1]</code> er det andre punktet i listen.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="pde-2-4" class="ctm-tab-target">
+
+</div>
+<section id="se-til-venstre-og-høyre" class="level3">
+<h3 class="anchored" data-anchor-id="se-til-venstre-og-høyre">Se til venstre og høyre</h3>
+<p>Vi holder tiden fast og måler tre temperaturer.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sted</th>
+<th style="text-align: right;">0 cm</th>
+<th style="text-align: right;">1 cm</th>
+<th style="text-align: right;">2 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Temperatur</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>Mellom de to ytterste termometrene synker temperaturen 40 grader over 2 cm. Vi kan bruke stigningen på linjen mellom dem til å anslå <span class="math inline">\(u_x\)</span> i midten. Kall de tre verdiene <span class="math inline">\(V\)</span>, <span class="math inline">\(M\)</span> og <span class="math inline">\(H\)</span> fra venstre mot høyre. Avstanden fra venstre til høyre er <span class="math inline">\(2h\)</span>.</p>
+<p><span class="math display">\[
+u_x\approx\frac{H-V}{2h}.
+\]</span></p>
+</section>
+<section id="sammenlign-tre-stigningstall" class="level3">
+<h3 class="anchored" data-anchor-id="sammenlign-tre-stigningstall">Sammenlign tre stigningstall</h3>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>De to korte linjene har stigning <span class="math inline">\(-30\)</span> og <span class="math inline">\(-10\)</span> °C/cm. Den lange har stigning <span class="math inline">\(-20\)</span> °C/cm. Prøv å endre <code>M</code> til 40. Hvorfor endres bare de to første svarene?</p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="pde-2-3" class="ctm-tab-target">
 
 </div>
-<section id="fra-kontinuerlige-til-diskrete-verdier" class="level3">
-<h3 class="anchored" data-anchor-id="fra-kontinuerlige-til-diskrete-verdier">Fra kontinuerlige til diskrete verdier</h3>
-<p>Hva med de partiellderiverte? Hvordan skal vi finne dem dersom vi bare vet noen funksjonsverdier <span class="math inline">\(f(x_j, y_i)\)</span>?</p>
+<section id="to-forskjeller-etter-hverandre" class="level3">
+<h3 class="anchored" data-anchor-id="to-forskjeller-etter-hverandre">To forskjeller etter hverandre</h3>
+<p>Når vi går fra venstre til høyre, endres stigningen fra <span class="math inline">\(-30\)</span> til <span class="math inline">\(-10\)</span>. Det er en økning på 20. Midtpunktene i de to intervallene ligger <span class="math inline">\(h\)</span> fra hverandre. Vi deler derfor forskjellen mellom stigningstallene på <span class="math inline">\(h\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+u_{xx}&amp;\approx\frac{(H-M)/h-(M-V)/h}{h}\\
+&amp;=\frac{V-2M+H}{h^2}.
+\end{aligned}
+\]</span></p>
+<p>Denne tilnærmingen kalles en <strong>andre differanse delt på <span class="math inline">\(h^2\)</span></strong>. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.</p>
 </section>
-<section id="tilnærming-av-den-deriverte" class="level3">
-<h3 class="anchored" data-anchor-id="tilnærming-av-den-deriverte">Tilnærming av den deriverte</h3>
-<p>Fra ProgNumSikk (PNS) kjenner vi tre måter å tilnærme den deriverte <span class="math inline">\(f'(x)\)</span> på når <span class="math inline">\(h&gt;0\)</span> er et lite steg.</p>
-<ol type="1">
-<li>Forlengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x) \approx \frac{f(x+h)-f(x)}{h}
-\]</span></p>
-<ol start="2" type="1">
-<li>Baklengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x) \approx \frac{f(x)-f(x-h)}{h}
-\]</span></p>
-<ol start="3" type="1">
-<li>Sentrale differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x) \approx \frac{f(x+h)-f(x-h)}{2h}
-\]</span></p>
-<p>Vi kan bruke de samme formlene når vi bare kjenner funksjonsverdiene <span class="math inline">\(f(x_i)\)</span> i punkter med fast avstand <span class="math inline">\(h\)</span>.</p>
-<ol type="1">
-<li>Forlengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x_i) \approx \frac{f(x_{i+1})-f(x_i)}{h}
-\]</span></p>
-<ol start="2" type="1">
-<li>Baklengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x_i) \approx \frac{f(x_i)-f(x_{i-1})}{h}
-\]</span></p>
-<ol start="3" type="1">
-<li>Sentrale differanser</li>
-</ol>
-<p><span class="math display">\[
-f'(x_i) \approx \frac{f(x_{i+1})-f(x_{i-1})}{2h}
-\]</span></p>
-<p>Her er <span class="math inline">\(x_{i+1}=x_i+h\)</span>. En sentral differanse krever at vi har en nabo på hver side av <span class="math inline">\(x_i\)</span>. I det første punktet kan vi bruke en forlengs differanse, og i det siste kan vi bruke en baklengs differanse.</p>
-</section>
-<section id="oppgave-om-differanseformler" class="level3">
-<h3 class="anchored" data-anchor-id="oppgave-om-differanseformler">Oppgave om differanseformler</h3>
-<p>Hvilken metode har vi tatt i bruk i koden under? Kan du endre koden til å kjøre en av de andre?</p>
-<div id="qpyodide-insertion-location-4"></div>
+<section id="prøv-en-kurve-vi-kjenner" class="level3">
+<h3 class="anchored" data-anchor-id="prøv-en-kurve-vi-kjenner">Prøv en kurve vi kjenner</h3>
+<p>La <span class="math inline">\(u(x)=x^4\)</span>. Vi vet at <span class="math inline">\(u''(x)=12x^2\)</span>, så den nøyaktige verdien ved <span class="math inline">\(x=1\)</span> er 12. Hvilket av de tre anslagene kommer nærmest?</p>
+<div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Når <span class="math inline">\(h\)</span> halveres, går feilen fra 2 til 0,5 og så til 0,125. Tettere punkter hjelper her. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.</p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<div id="pde-2-4" class="ctm-tab-target">
-
-</div>
-<section id="partiellderiverte-på-et-rutenett" class="level3">
-<h3 class="anchored" data-anchor-id="partiellderiverte-på-et-rutenett">Partiellderiverte på et rutenett</h3>
-<p>Partiell derivasjon fungerer som over, bare at vi nå har et rutenett med punkter <span class="math inline">\((x_j,y_i)\)</span>.</p>
-<p>La <span class="math inline">\(h\)</span> være avstanden mellom punktene i <span class="math inline">\(x\)</span>-retningen. Vi holder <span class="math inline">\(y_i\)</span> fast og beveger oss langs én rad for å tilnærme <span class="math inline">\(f_x\)</span>.</p>
-<ol type="1">
-<li>Forlengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f_x(x_j,y_i) \approx \frac{f(x_{j+1},y_i)-f(x_j,y_i)}{h}
-\]</span></p>
-<ol start="2" type="1">
-<li>Baklengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f_x(x_j, y_i) \approx \frac{f(x_j,y_i)-f(x_{j-1},y_i)}{h}
-\]</span></p>
-<ol start="3" type="1">
-<li>Sentrale differanser</li>
-</ol>
-<p><span class="math display">\[
-f_x(x_j, y_i) \approx \frac{f(x_{j+1},y_i)-f(x_{j-1},y_i)}{2h}
-\]</span></p>
-<p>La nå <span class="math inline">\(k\)</span> være avstanden mellom punktene i <span class="math inline">\(y\)</span>-retningen. Vi holder <span class="math inline">\(x_j\)</span> fast og følger én kolonne for å tilnærme <span class="math inline">\(f_y\)</span>.</p>
-<ol type="1">
-<li>Forlengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_i)}{k}
-\]</span></p>
-<ol start="2" type="1">
-<li>Baklengs differanser</li>
-</ol>
-<p><span class="math display">\[
-f_y(x_j,y_i) \approx \frac{f(x_j,y_{i})-f(x_j,y_{i-1})}{k}
-\]</span></p>
-<ol start="3" type="1">
-<li>Sentrale differanser</li>
-</ol>
-<p><span class="math display">\[
-f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}
-\]</span></p>
-<p>I koden under bruker vi forlengs differanser på flaten fra 2.1. Vi mister den siste kolonnen når vi tilnærmer <span class="math inline">\(f_x\)</span>, og den siste raden når vi tilnærmer <span class="math inline">\(f_y\)</span>.</p>
-<div id="qpyodide-insertion-location-5"></div>
-<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-</section>
-</div>
-<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
 
 </div>
-<section id="rutenett-og-differanser" class="level3">
-<h3 class="anchored" data-anchor-id="rutenett-og-differanser">Rutenett og differanser</h3>
-<p>De fem første oppgavene er uavhengige av hverandre. Bruk <code>return</code> for å gi svaret tilbake. <strong>Sjekk</strong> tester svaret ditt med flere verdier. I <a href="#feilsoking">oppgave 6</a> skal du finne og rette en feil i et program.</p>
-<p><strong>Oppgave 1–3 · Fyll ut funksjonen</strong></p>
-<p>Behold linjen som begynner med <code>def</code>. Bytt ut <code>pass</code> med din egen kode. Behold innrykket på fire mellomrom.</p>
-<section id="steglengde" class="level4">
-<h4 class="anchored" data-anchor-id="steglengde">1. Steglengde</h4>
-<p>Intervallet fra <span class="math inline">\(a\)</span> til <span class="math inline">\(b\)</span> deles i <span class="math inline">\(n\)</span> like lange deler. Her er <span class="math inline">\(a&lt;b\)</span> og <span class="math inline">\(n\)</span> et positivt heltall. Fullfør <code>steg(a, b, n)</code> som returnerer lengden av én del.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-2-steg" data-ctm-runtime-id="ctm-block-6" data-ctm-source="4bf01568236c755e" data-ctm-save="true">
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="mellomrom" class="level4">
+<h4 class="anchored" data-anchor-id="mellomrom">1. Mellomrom</h4>
+<p>Fullfør <code>mellomrom(n)</code>. Vi har <span class="math inline">\(n\)</span> målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-mellomrom" data-ctm-runtime-id="ctm-block-4" data-ctm-source="e8b14af478f9e415" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Steglengde","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Steglengde\nIntervallet fra \\(a\\) til \\(b\\) deles i \\(n\\) like lange deler. Her er \\(a\u003cb\\) og \\(n\\) et positivt heltall. Fullfør steg(a, b, n) som returnerer lengden av én del."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-2-steg","learnerLevel":"","policySelection":{"exercise":"pde-2-steg","name":""},"save":true,"showTestHints":true,"source":"4bf01568236c755e","starter":"def steg(a, b, n):\n    pass","storeId":"pde-2-steg","task":"Intervallet fra a til b deles i n like lange deler. Her er a\u003cb og n et positivt heltall. Fullfør steg(a, b, n) som returnerer lengden av én del.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.25)) \u003c 1e-8)(steg(0, 1, 4)), \"Her teller n mellomrommene, ikke punktene.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(steg(-2, 4, 3)), \"Sjekk verdien av steg(-2, 4, 3).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(steg(2, 7, 1)), \"Sjekk verdien av steg(2, 7, 1).\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Mellomrom","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Mellomrom\nFullfør mellomrom(n). Vi har \\(n\\) målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-g24-grid-mellomrom","learnerLevel":"","policySelection":{"exercise":"pde-g24-grid-mellomrom","name":""},"save":true,"showTestHints":true,"source":"e8b14af478f9e415","starter":"def mellomrom(n):\n    pass","storeId":"pde-g24-grid-mellomrom","task":"\"Fullfør mellomrom(n). Vi har $n$ målepunkter fra den ene enden til den andre. Returner antall mellomrom mellom punktene.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (4)) \u003c 1e-8)(mellomrom(5)), \"Tegn to punkter og tell mellomrommene.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(mellomrom(2)), \"Sjekk verdien av mellomrom(2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (8)) \u003c 1e-8)(mellomrom(9)), \"Sjekk verdien av mellomrom(9).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (10)) \u003c 1e-8)(mellomrom(11)), \"Sjekk verdien av mellomrom(11).\""});
 </script>
 </section>
-<section id="forlengs-differanse" class="level4">
-<h4 class="anchored" data-anchor-id="forlengs-differanse">2. Forlengs differanse</h4>
-<p>Du får funksjonsverdien <code>f0</code> ved <span class="math inline">\(x\)</span> og <code>f1</code> ved <span class="math inline">\(x+h\)</span>, der <span class="math inline">\(h&gt;0\)</span>. Fullfør <code>frem(f0, f1, h)</code> som returnerer stigningstallet til linjen gjennom de to punktene på grafen.</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-2-frem" data-ctm-runtime-id="ctm-block-7" data-ctm-source="8d6c27a824950880" data-ctm-save="true">
+<section id="avstand" class="level4">
+<h4 class="anchored" data-anchor-id="avstand">2. Avstand</h4>
+<p>Fullfør <code>avstand(L, n)</code>. Vi fordeler <span class="math inline">\(n\)</span> punkter jevnt på en stav med lengde <span class="math inline">\(L\)</span>. Begge ender er med og <span class="math inline">\(n\)</span> er minst 2. Returner avstanden mellom naboer.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-avstand" data-ctm-runtime-id="ctm-block-5" data-ctm-source="1a19387c9e359520" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Forlengs differanse","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Forlengs differanse\nDu får funksjonsverdien f0 ved \\(x\\) og f1 ved \\(x+h\\), der \\(h\u003e0\\). Fullfør frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-2-frem","learnerLevel":"","policySelection":{"exercise":"pde-2-frem","name":""},"save":true,"showTestHints":true,"source":"8d6c27a824950880","starter":"def frem(f0, f1, h):\n    pass","storeId":"pde-2-frem","task":"Du får funksjonsverdien f0 ved x og f1 ved x+h, der h\u003e0. Fullfør frem(f0, f1, h) som returnerer stigningstallet til linjen gjennom de to punktene på grafen.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(frem(1, 3, 0.5)), \"Hele verdiendringen skal deles på avstanden.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-1)) \u003c 1e-8)(frem(3, 1, 2)), \"Sjekk verdien av frem(3, 1, 2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(frem(2, 2, 0.1)), \"Sjekk verdien av frem(2, 2, 0.1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(frem(0,1,2)), \"frem(0,1,2) skal gi 0.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Avstand","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Avstand\nFullfør avstand(L, n). Vi fordeler \\(n\\) punkter jevnt på en stav med lengde \\(L\\). Begge ender er med og \\(n\\) er minst 2. Returner avstanden mellom naboer."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-g24-grid-avstand","learnerLevel":"","policySelection":{"exercise":"pde-g24-grid-avstand","name":""},"save":true,"showTestHints":true,"source":"1a19387c9e359520","starter":"def avstand(L, n):\n    pass","storeId":"pde-g24-grid-avstand","task":"\"Fullfør avstand(L, n). Vi fordeler $n$ punkter jevnt på en stav med lengde $L$. Begge ender er med og $n$ er minst 2. Returner avstanden mellom naboer.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.0)) \u003c 1e-8)(avstand(4, 5)), \"Hvor mange like lange biter deler fem punkter staven i?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.0)) \u003c 1e-8)(avstand(1, 2)), \"Sjekk verdien av avstand(1, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(avstand(4, 9)), \"Sjekk verdien av avstand(4, 9).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (5.0)) \u003c 1e-8)(avstand(10, 3)), \"Sjekk verdien av avstand(10, 3).\""});
 </script>
 </section>
-<section id="hent-en-verdi-fra-rutenettet" class="level4">
-<h4 class="anchored" data-anchor-id="hent-en-verdi-fra-rutenettet">3. Hent en verdi fra rutenettet</h4>
-<p>En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør <code>verdi(z, i, j)</code> som henter verdien i rad <code>i</code>, kolonne <code>j</code>. Begge indeksene starter på null. Her er <code>z[i]</code> en hel rad. For eksempel skal <code>verdi([[1, 2, 3], [4, 5, 6]], 1, 2)</code> gi 6.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-2-verdi" data-ctm-runtime-id="ctm-block-8" data-ctm-source="81c3719b5838fe86" data-ctm-save="true">
+<section id="stigning-på-ett-intervall" class="level4">
+<h4 class="anchored" data-anchor-id="stigning-på-ett-intervall">3. Stigning på ett intervall</h4>
+<p>Fullfør <code>stigning(V, H, h)</code>. Temperaturen er <span class="math inline">\(V\)</span> til venstre og <span class="math inline">\(H\)</span> til høyre. Avstanden mellom punktene er <span class="math inline">\(h&gt;0\)</span>. Returner endringen fra venstre mot høyre per lengdeenhet.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-stigning" data-ctm-runtime-id="ctm-block-6" data-ctm-source="c4d5c4da08933e70" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Hent en verdi fra rutenettet","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Hent en verdi fra rutenettet\nEn flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null. Her er z[i] en hel rad. For eksempel skal verdi([[1, 2, 3], [4, 5, 6]], 1, 2) gi 6."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-2-verdi","learnerLevel":"","policySelection":{"exercise":"pde-2-verdi","name":""},"save":true,"showTestHints":true,"source":"81c3719b5838fe86","starter":"def verdi(z, i, j):\n    pass","storeId":"pde-2-verdi","task":"En flate er lagret som en liste av rader. Bruk to sett med hakeparenteser, ett for raden og ett for kolonnen. Fullfør verdi(z, i, j) som henter verdien i rad i, kolonne j. Begge indeksene starter på null. Her er z[i] en hel rad. For eksempel skal verdi([[1, 2, 3], [4, 5, 6]], 1, 2) gi 6.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(verdi([[1, 2], [3, 4]], 0, 1)), \"Velg først raden og deretter kolonnen.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(verdi([[1, 2], [3, 4]], 1, 0)), \"Sjekk verdien av verdi([[1, 2], [3, 4]], 1, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (2)) \u003c 1e-8)(verdi([[0, 1, 3], [4, 2, 7]], 1, 1)), \"Sjekk verdien av verdi([[0, 1, 3], [4, 2, 7]], 1, 1).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (9)) \u003c 1e-8)(verdi([[9, 5], [2, 1]], 0, 0)), \"Sjekk verdien av verdi([[9, 5], [2, 1]], 0, 0).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(verdi([[.5]],0,0)), \"verdi([[.5]],0,0) skal gi 0.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (6)) \u003c 1e-8)(verdi([[1, 2, 3], [4, 5, 6]], 1, 2)), \"verdi([[1, 2, 3], [4, 5, 6]], 1, 2) skal gi 6.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Stigning på ett intervall","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Stigning på ett intervall\nFullfør stigning(V, H, h). Temperaturen er \\(V\\) til venstre og \\(H\\) til høyre. Avstanden mellom punktene er \\(h\u003e0\\). Returner endringen fra venstre mot høyre per lengdeenhet."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-g24-grid-stigning","learnerLevel":"","policySelection":{"exercise":"pde-g24-grid-stigning","name":""},"save":true,"showTestHints":true,"source":"c4d5c4da08933e70","starter":"def stigning(V, H, h):\n    pass","storeId":"pde-g24-grid-stigning","task":"\"Fullfør stigning(V, H, h). Temperaturen er $V$ til venstre og $H$ til høyre. Avstanden mellom punktene er $h\u003e0$. Returner endringen fra venstre mot høyre per lengdeenhet.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-30.0)) \u003c 1e-8)(stigning(60, 30, 1)), \"Fallende temperatur gir negativ stigning.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(stigning(2, 8, 3)), \"Sjekk verdien av stigning(2, 8, 3).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(stigning(5, 5, 2)), \"Sjekk verdien av stigning(5, 5, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(stigning(1, 2, 0.5)), \"Sjekk verdien av stigning(1, 2, 0.5).\""});
 </script>
-<p><strong>Oppgave 4–5 · Endre startkoden</strong></p>
 </section>
-<section id="bruk-begge-naboene" class="level4">
-<h4 class="anchored" data-anchor-id="bruk-begge-naboene">4. Bruk begge naboene</h4>
-<p>Startkoden anslår den deriverte ved <span class="math inline">\(x\)</span> med verdiene ved <span class="math inline">\(x\)</span> og <span class="math inline">\(x+h\)</span>. Endre <code>sentral</code> slik at den i stedet bruker verdiene <code>venstre</code> ved <span class="math inline">\(x-h\)</span> og <code>hoyre</code> ved <span class="math inline">\(x+h\)</span>. Returner stigningstallet til linjen gjennom disse punktene. Her er <span class="math inline">\(h&gt;0\)</span>. Behold argumentet <code>midt</code> selv om du ikke trenger det i beregningen.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-2-sentral" data-ctm-runtime-id="ctm-block-9" data-ctm-source="828691320b16402c" data-ctm-save="true">
+<section id="to-mellomrom" class="level4">
+<h4 class="anchored" data-anchor-id="to-mellomrom">4. To mellomrom</h4>
+<p>Rett <code>midt(V, H, h)</code>. Nå er det ett punkt midt mellom temperaturene <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span>. Avstanden fra midten til hver nabo er <span class="math inline">\(h&gt;0\)</span>. Rett nevneren i anslaget for stigningen i midten.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-midt" data-ctm-runtime-id="ctm-block-7" data-ctm-source="78d7147914366da7" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Bruk begge naboene","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Bruk begge naboene\nStartkoden anslår den deriverte ved \\(x\\) med verdiene ved \\(x\\) og \\(x+h\\). Endre sentral slik at den i stedet bruker verdiene venstre ved \\(x-h\\) og hoyre ved \\(x+h\\). Returner stigningstallet til linjen gjennom disse punktene. Her er \\(h\u003e0\\). Behold argumentet midt selv om du ikke trenger det i beregningen."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-2-sentral","learnerLevel":"","policySelection":{"exercise":"pde-2-sentral","name":""},"save":true,"showTestHints":true,"source":"828691320b16402c","starter":"def sentral(venstre, midt, hoyre, h):\n    return (hoyre-midt)/h","storeId":"pde-2-sentral","task":"Startkoden anslår den deriverte ved x med verdiene ved x og x+h. Endre sentral slik at den i stedet bruker verdiene venstre ved x-h og hoyre ved x+h. Returner stigningstallet til linjen gjennom disse punktene. Her er h\u003e0. Behold argumentet midt selv om du ikke trenger det i beregningen.","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4)) \u003c 1e-8)(sentral(1, 4, 9, 1)), \"Avstanden fra venstre til høyre er to steg.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-3)) \u003c 1e-8)(sentral(4, 2, 1, 0.5)), \"Sjekk verdien av sentral(4, 2, 1, 0.5).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0)) \u003c 1e-8)(sentral(2, 5, 2, 2)), \"Sjekk verdien av sentral(2, 5, 2, 2).\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(sentral(0,0,1,1)), \"sentral(0,0,1,1) skal gi 0.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (1.25)) \u003c 1e-8)(sentral(1, 4, 6, 2)), \"sentral(1, 4, 6, 2) skal gi 1.25.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"To mellomrom","feedbackContext":{"mode":"auto","refs":"auto","text":"4. To mellomrom\nRett midt(V, H, h). Nå er det ett punkt midt mellom temperaturene \\(V\\) og \\(H\\). Avstanden fra midten til hver nabo er \\(h\u003e0\\). Rett nevneren i anslaget for stigningen i midten."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-g24-grid-midt","learnerLevel":"","policySelection":{"exercise":"pde-g24-grid-midt","name":""},"save":true,"showTestHints":true,"source":"78d7147914366da7","starter":"def midt(V, H, h):\n    return (H-V)/h","storeId":"pde-g24-grid-midt","task":"\"Rett midt(V, H, h). Nå er det ett punkt midt mellom temperaturene $V$ og $H$. Avstanden fra midten til hver nabo er $h\u003e0$. Rett nevneren i anslaget for stigningen i midten.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-20.0)) \u003c 1e-8)(midt(60, 20, 1)), \"Bruk hele avstanden fra den ene naboen til den andre.\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (2.0)) \u003c 1e-8)(midt(2, 10, 2)), \"Sjekk verdien av midt(2, 10, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(midt(4, 4, 1)), \"Sjekk verdien av midt(4, 4, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(midt(3, 6, 0.5)), \"Sjekk verdien av midt(3, 6, 0.5).\""});
 </script>
 </section>
-<section id="den-deriverte-i-y-retningen" class="level4">
-<h4 class="anchored" data-anchor-id="den-deriverte-i-y-retningen">5. Den deriverte i y-retningen</h4>
-<p>Startkoden anslår den deriverte i <span class="math inline">\(x\)</span>-retningen. Endre <code>partiell(f, x, y, h)</code> slik at den anslår den deriverte i <span class="math inline">\(y\)</span>-retningen i punktet <span class="math inline">\((x,y)\)</span>. Bruk en forlengs differanse med verdiene av <code>f</code> i <span class="math inline">\((x,y)\)</span> og <span class="math inline">\((x,y+h)\)</span>, der <span class="math inline">\(h&gt;0\)</span>. Du får funksjonen <code>f</code> som argument og kan kalle den med <code>f(x, y)</code>.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-2-partiell" data-ctm-runtime-id="ctm-block-10" data-ctm-source="b024794c940695fa" data-ctm-save="true">
+<section id="andrederivert" class="level4">
+<h4 class="anchored" data-anchor-id="andrederivert">5. Andrederivert</h4>
+<p>Rett <code>andre(V, M, H, h)</code>. Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand <span class="math inline">\(h\)</span>. Verdiene er gitt fra venstre til høyre.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-grid-andre" data-ctm-runtime-id="ctm-block-8" data-ctm-source="1ddc5371fd199fb1" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
 </div>
 <script>
-(window.__pyExercises = window.__pyExercises || []).push({"caption":"Den deriverte i y-retningen","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Den deriverte i y-retningen\nStartkoden anslår den deriverte i \\(x\\)-retningen. Endre partiell(f, x, y, h) slik at den anslår den deriverte i \\(y\\)-retningen i punktet \\((x,y)\\). Bruk en forlengs differanse med verdiene av f i \\((x,y)\\) og \\((x,y+h)\\), der \\(h\u003e0\\). Du får funksjonen f som argument og kan kalle den med f(x, y)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-2-partiell","learnerLevel":"","policySelection":{"exercise":"pde-2-partiell","name":""},"save":true,"showTestHints":true,"source":"b024794c940695fa","starter":"def partiell(f, x, y, h):\n    return (f(x+h, y) - f(x, y))/h","storeId":"pde-2-partiell","task":"Startkoden anslår den deriverte i x-retningen. Endre partiell(f, x, y, h) slik at den anslår den deriverte i y-retningen i punktet (x,y). Bruk en forlengs differanse med verdiene av f i (x,y) og (x,y+h), der h\u003e0. Du får funksjonen f som argument og kan kalle den med f(x, y).","tests":"assert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (3)) \u003c 1e-8)(partiell(lambda x,y: x+3*y, 1, 2, 0.5)), \"Flytt punktet langs y-aksen og behold x.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (-2)) \u003c 1e-8)(partiell(lambda x,y: x*y, -2, 1, 0.25)), \"For f(x, y) = x*y blir stigningstallet i y lik x.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (5)) \u003c 1e-8)(partiell(lambda x,y: y*y, 1, 2, 1)), \"For f(x, y) = y**2 og y = 2 skal et steg på 1 gi 5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (0.5)) \u003c 1e-8)(partiell(lambda x,y: y/2,0,0,1)), \"For f(x, y) = y/2 er stigningstallet 0.5.\"\nassert (lambda resultat: hasattr(resultat, \"__float__\") and not isinstance(resultat, bool) and abs(resultat - (4.5)) \u003c 1e-8)(partiell(lambda x,y: y*y, 1, 2, 0.5)), \"For f(x, y) = y**2 og y = 2 skal et steg på 0.5 gi 4.5.\""});
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Andrederivert","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Andrederivert\nRett andre(V, M, H, h). Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand \\(h\\). Verdiene er gitt fra venstre til høyre."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-g24-grid-andre","learnerLevel":"","policySelection":{"exercise":"pde-g24-grid-andre","name":""},"save":true,"showTestHints":true,"source":"1ddc5371fd199fb1","starter":"def andre(V, M, H, h):\n    return (V-2*M+H)/h","storeId":"pde-g24-grid-andre","task":"\"Rett andre(V, M, H, h). Koden virker bare for avstand 1. Rett den slik at den anslår den andrederiverte i midten for positiv naboavstand $h$. Verdiene er gitt fra venstre til høyre.\"","tests":"assert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (-16.0)) \u003c 1e-8)(andre(1, 3, 1, 0.5)), \"Hvor mange ganger deler vi på h når vi finner endring i stigning?\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (1.25)) \u003c 1e-8)(andre(3, 1, 4, 2)), \"Sjekk verdien av andre(3, 1, 4, 2).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(andre(1, 2, 3, 1)), \"Sjekk verdien av andre(1, 2, 3, 1).\"\nassert (lambda v: hasattr(v, \"__float__\") and not isinstance(v, bool) and abs(v - (0.3333333333333333)) \u003c 1e-8)(andre(1, 0, 2, 3)), \"Sjekk verdien av andre(1, 0, 2, 3).\""});
 </script>
-</section>
 </section>
 <section id="feilsoking" class="level3">
-<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – stemmer stigningen i begge retninger?</h3>
-<p><strong>Startkoden inneholder én feil.</strong> Bruk <strong>Kjør</strong> for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.</p>
-<p>Flaten <span class="math inline">\(u(x,y)=(x+y)^2\)</span> løser <span class="math inline">\(u_x=u_y\)</span>. Koden sammenligner de to deriverte i hvert indre punkt. På et kvadratisk rutenett ser alt riktig ut.</p>
-<p>Kjør med 21 punkter i hver retning. Endre deretter bare antallet i <span class="math inline">\(y\)</span>-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under <span class="math inline">\(10^{-10}\)</span>.</p>
-<div id="qpyodide-insertion-location-6"></div>
+<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – Samme kurve på to gitter</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Kurven er <span class="math inline">\(u(x)=x^2\)</span>. Vi anslår den andrederiverte ved <span class="math inline">\(x=1\)</span>. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve <span class="math inline">\(x=2\)</span>.</p>
+<div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 </section>
 </div>
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/surfaces.html#visualisering">Visualisering</a> · <a href="../pages/partials.html#partiellderiverte">Partiellderiverte</a> · <a href="../pages/taylor.html#taylors-teorem">Taylors teorem</a></p>
+<p><strong>Se også</strong> · <a href="../pages/readings.html#endring">Endring i rom og tid</a> · <a href="../pages/plate.html#naboer">Naboer i en plate</a></p>
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-2-steg","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"4bf01568236c755e"},{"component":"pyodide-interaktiv","id":"m7-1-1","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"bda869b6234799a5"},{"component":"pyodide-interaktiv","id":"extra:m7-1-1","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"186eda64670286ad"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-2-frem","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"8d6c27a824950880"},{"component":"pyodide-interaktiv","id":"m7-1-2","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"60206ae88db7bca7"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-2-verdi","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"81c3719b5838fe86"},{"component":"pyodide-interaktiv","id":"extra:m7-1-2","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"1b3416cb6975af97"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-2-sentral","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"828691320b16402c"},{"component":"pyodide-interaktiv","id":"m7-1-3","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"bca48db98544b88c"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-2-partiell","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"b024794c940695fa"},{"component":"pyodide-interaktiv","id":"extra:m7-1-3","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"23d9aa40976296ed"},{"component":"pyodide-interaktiv","id":"m7-1-4","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"2f10db6ef3ef2f75"},{"component":"pyodide-interaktiv","id":"extra:m7-1-4","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"879c880f4382bd82"},{"component":"pyodide-interaktiv","id":"m7-1-5","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"dec20d86e2329c8e"},{"component":"pyodide-interaktiv","id":"extra:m7-1-5","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"b3d7ec32406e3f60"},{"component":"pyodide-interaktiv","id":"debug-pde-2","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"49623580147e1b94"},{"component":"pyodide-interaktiv","id":"extra:debug-pde-2","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"754570e8e4401904"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-mellomrom","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"e8b14af478f9e415"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-avstand","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"1a19387c9e359520"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-stigning","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"c4d5c4da08933e70"},{"component":"pyodide-interaktiv","id":"rod-g-gitter","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"7c58ad7926ef247f"},{"component":"pyodide-interaktiv","id":"extra:rod-g-gitter","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"e46ea004fdb5b49e"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-midt","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"78d7147914366da7"},{"component":"py-exercise","grader":"c7a9f947059edcbf1a72634d270c45a20951de4d","id":"pde-g24-grid-andre","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"1ddc5371fd199fb1"},{"component":"pyodide-interaktiv","id":"rod-g-stigning","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"fecdfc4590504df8"},{"component":"pyodide-interaktiv","id":"extra:rod-g-stigning","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"fbe355b68588d70b"},{"component":"pyodide-interaktiv","id":"rod-g-kontroll","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"a5ea5d358b116e07"},{"component":"pyodide-interaktiv","id":"extra:rod-g-kontroll","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"791db841df39c448"},{"component":"pyodide-interaktiv","id":"debug-g24-grid","order":12,"quiz":"basic-python","runtimeId":"ctm-runtime-12","save":true,"source":"ac69948ff7ed1d87"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-grid","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"0e2d00c1f9781209"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.4 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
-<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["numpy"]},"packages":["numpy"],"release":"0.28.3","v":1}</script>
 
 </main> <!-- /main -->
 <script>
@@ -1250,13 +1165,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../pages/pde.html" class="pagination-link" aria-label="1 – Løsninger av partielle differensialligninger">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Løsninger av partielle differensialligninger</span>
+      <a href="../pages/readings.html" class="pagination-link" aria-label="1 – Temperatur i rom og tid">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Temperatur i rom og tid</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/transport.html" class="pagination-link" aria-label="3 – Transport med konstant hastighet">
-        <span class="nav-page-text">3 – Transport med konstant hastighet</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/plate.html" class="pagination-link" aria-label="3 – Temperatur i en plate i likevekt">
+        <span class="nav-page-text">3 – Temperatur i en plate i likevekt</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

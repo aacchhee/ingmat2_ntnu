@@ -181,50 +181,38 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/pde.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  <a href="./pages/readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Temperatur i rom og tid</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./pages/grid.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+ <span class="menu-text">2 – Fra naboverdier til deriverte</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/transport.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  <a href="./pages/plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Temperatur i en plate i likevekt</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/waves.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  <a href="./pages/rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varme i en stav</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/poisson1d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  <a href="./pages/flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transport i et rør</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/heat1d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 – Varmeledning i en stav</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/poisson2d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/heat2d.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  <a href="./pages/string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølger på en streng</span></a>
   </div>
 </li>
       </ul>
@@ -346,44 +334,34 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/pde.html" aria-label="Partielle differensialligninger 1 – Løsninger av partielle differensialligninger">1</a></td>
-<td style="text-align: left;"><strong>Hvordan kan vi beskrive en bølge som flytter seg med konstant fart uten å endre form?</strong></td>
-<td style="text-align: left;">Vi undersøker løsninger av partielle differensialligninger med figurer og en animasjon av transport. Eksemplene viser hva som skiller lineære og ikke-lineære ligninger.</td>
+<td style="text-align: left;"><a href="./pages/readings.html" aria-label="Partielle differensialligninger 1 – Temperatur i rom og tid">1</a></td>
+<td style="text-align: left;"><strong>Hvorfor kan to termometre på samme stav vise forskjellig temperatur?</strong></td>
+<td style="text-align: left;">Vi leser av temperatur ved et bestemt sted og tidspunkt og sjekker en foreslått løsning.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/grid.html" aria-label="Partielle differensialligninger 2 – Rutenett og numerisk derivasjon">2</a></td>
-<td style="text-align: left;"><strong>Hvordan kan vi anslå hvor bratt terrenget er ut fra høydemålinger i et rutenett?</strong></td>
-<td style="text-align: left;">Vi lager et rutenett i Python og bruker forskjeller mellom naboverdier til å tilnærme de partiellderiverte.</td>
+<td style="text-align: left;"><a href="./pages/grid.html" aria-label="Partielle differensialligninger 2 – Fra naboverdier til deriverte">2</a></td>
+<td style="text-align: left;"><strong>Hva kan tre målepunkter fortelle om kurven mellom dem?</strong></td>
+<td style="text-align: left;">Vi beregner stigning og krumning fra naboverdier og prøver med kortere avstander.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/transport.html" aria-label="Partielle differensialligninger 3 – Transport med konstant hastighet">3</a></td>
-<td style="text-align: left;"><strong>Når merker vi en endring i et signal midt på en strekning hvis endringen starter i venstre ende?</strong></td>
-<td style="text-align: left;">Vi følger en startprofil langs transportretningen og undersøker hvilke verdier vi må kjenne på randen. Vi finner en analytisk løsning og prøver Lax–Friedrichs-metoden i Python.</td>
+<td style="text-align: left;"><a href="./pages/plate.html" aria-label="Partielle differensialligninger 3 – Temperatur i en plate i likevekt">3</a></td>
+<td style="text-align: left;"><strong>Hvilken temperatur får vi midt i en plate med én varm kant?</strong></td>
+<td style="text-align: left;">Vi finner likevekt med og uten varmekilde ved å løse små ligningssystemer for Laplace- og Poissonligningen.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/waves.html" aria-label="Partielle differensialligninger 4 – Bevaringslover og bølger">4</a></td>
-<td style="text-align: left;"><strong>Hva skjer med en bølge når toppen beveger seg raskere enn delen foran?</strong></td>
-<td style="text-align: left;">Fluks beskriver hvor mye som passerer en grense per tidsenhet. Med Burgers ligning ser vi hvordan sjokk oppstår og beveger seg, og når vi i stedet får en fortynningsbølge.</td>
+<td style="text-align: left;"><a href="./pages/rod.html" aria-label="Partielle differensialligninger 4 – Varme i en stav">4</a></td>
+<td style="text-align: left;"><strong>Hva skjer med det varmeste punktet på en stav når tiden går?</strong></td>
+<td style="text-align: left;">Vi beregner ett tidssteg, følger avkjølingen og ser hva som går galt med for store steg.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/poisson1d.html" aria-label="Partielle differensialligninger 5 – Poissonligningen i én dimensjon">5</a></td>
-<td style="text-align: left;"><strong>Hvordan kan vi tegne en kurve når vi kjenner endepunktene og vet hvordan stigningen endrer seg?</strong></td>
-<td style="text-align: left;">Vi erstatter den andrederiverte i Poissonligningen med differanser. Randbetingelsene inngår i et lineært ligningssystem for de indre punktene.</td>
+<td style="text-align: left;"><a href="./pages/flow.html" aria-label="Partielle differensialligninger 5 – Transport i et rør">5</a></td>
+<td style="text-align: left;"><strong>Når kommer en fargeflekk fram til enden av et rør?</strong></td>
+<td style="text-align: left;">Vi følger transport med vannstrømmen og undersøker hvilken ende vi må kjenne fargen i.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/heat1d.html" aria-label="Partielle differensialligninger 6 – Varmeledning i en stav">6</a></td>
-<td style="text-align: left;"><strong>Hvordan kjøles en varm stav ned når vi holder begge endene på null grader?</strong></td>
-<td style="text-align: left;">Vi bruker matrisen fra Poissonligningen og går fremover i tid med Eulers metode. Vi undersøker hva som skjer når tidssteget blir for stort.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><a href="./pages/poisson2d.html" aria-label="Partielle differensialligninger 7 – Poissonligningen i to dimensjoner">7</a></td>
-<td style="text-align: left;"><strong>Hvordan fyller vi ut et rutenett der hvert indre tall skal være gjennomsnittet av de fire nærmeste naboene?</strong></td>
-<td style="text-align: left;">Vi kjenner tallene langs kanten og finner alle tallene innenfor samtidig. Vi bygger matrisen for Poissonligningen med løkker og med Kroneckerproduktet og tegner feilen i hvert punkt.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><a href="./pages/heat2d.html" aria-label="Partielle differensialligninger 8 – Varmeledning i en plate">8</a></td>
-<td style="text-align: left;"><strong>Hvordan fordeler varmen seg i en plate når vi varmer opp én kant og holder de tre andre kalde?</strong></td>
-<td style="text-align: left;">Vi kombinerer rutenettet fra kapittel 7 med tidsstegene fra kapittel 6. Et 3D-plott viser temperaturen på ett tidspunkt, og et animert fargekart viser utviklingen mot likevekt.</td>
+<td style="text-align: left;"><a href="./pages/string.html" aria-label="Partielle differensialligninger 6 – Bølger på en streng">6</a></td>
+<td style="text-align: left;"><strong>Hva skjer når vi slipper en stram streng?</strong></td>
+<td style="text-align: left;">Vi ser bølgen dele seg og bli reflektert og sammenligner med transport og varmeledning.</td>
 </tr>
 </tbody>
 </table>
