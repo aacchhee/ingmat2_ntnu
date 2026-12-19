@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5 – Transportligningen og oppstrømsmetoden – IMAG2024 · Gjøvik</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/pde-06-string.html" rel="next">
+<link href="../pages/pde-04-rod.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0b7cdc66ce59d522d583c3d1141ebddd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\ndef f(x):\n    return np.maximum(0, 1-abs(x-2))\n\nc = 2\nt = 3\nx = np.linspace(0, 10, 201)\nfig, ax = plt.subplots()\nax.plot(x, f(x), \"--\", label=\"Start\")\nax.plot(x, f(x-c*t), label=\"Etter flytting\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8b88257a92547410","ctm-store-id":"flow-g-flytt","ctm-store-save":true,"ctm-store-source":"3fc9117efb372a8d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Tegn start og slutt\nVi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. np.maximum velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-flytt","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-flytt","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nsted = 8\nc = 2\nt = np.linspace(0, 5, 201)\nfarge = np.maximum(0, 1-abs(sted-c*t-2))\nfig, ax = plt.subplots()\nax.plot(t, farge)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Fargestyrke ved måleren\")\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"84234e88b85fa036","ctm-store-id":"flow-g-maaler","ctm-store-save":true,"ctm-store-source":"4b91b15a609d1463","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva ser et fast måleinstrument?\nEt instrument ved \\(x=8\\) m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-maaler","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-maaler","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\nx = [i/2 for i in range(21)]\nu = [max(0, 1-abs(sted-2)) for sted in x]\ndt = 0.25\ninn = 0\nbilder = [u]\nfor steg in range(20):\n    u = [inn] + u[:-1]\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\", ylim=(-0.05, 1.1))\ntittel = ax.set_title(\"\")\n\ndef vis(j):\n    linje.set_ydata(bilder[j])\n    tittel.set_text(f\"Tid {j*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"be3477226cabc339","ctm-store-id":"flow-g-film","ctm-store-save":true,"ctm-store-source":"23b129c60649b2b4","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se flekken passere utløpet\n[i/2 for i in range(21)] lager en liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen u gir én fargestyrke for hver posisjon, fra venstre mot høyre. u[:-1] betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre inn = 0 til inn = 0.3."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-film","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-film","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nm = 24\nT = 3\nc = 2\nx = np.linspace(0, 10, n+1)\nh = 10/n\ndt = T/m\nnu = c*dt/h\nprint(\"Couranttall:\", nu)\n\ndef f(x):\n    return np.maximum(0, 1-abs(x-2))\n\nu = f(x)\nfor steg in range(m):\n    ny = u.copy()\n    ny[0] = 0\n    for i in range(1, n+1):\n        ny[i] = (1-nu)*u[i] + nu*u[i-1]\n    u = ny\n\neksakt = f(x-c*T)\nprint(\"Høyeste verdi:\", max(u))\nprint(\"Største feil:\", max(abs(u-eksakt)))\nfig, ax = plt.subplots()\nax.plot(x, eksakt, \"--\", label=\"Nøyaktig\")\nax.plot(x, u, \"o-\", label=\"Oppstrømsmetoden\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Fargestyrke\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9685880980ea5b31","ctm-store-id":"flow-g-oppstroms","ctm-store-save":true,"ctm-store-source":"6fabd6159062e695","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To beregninger av samme utslipp\nVi tar et 10 m langt rør, klart vann i innløpet og \\(c=2\\) m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-oppstroms","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-oppstroms","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nm = 24\nc = -1.5\nh = 10/n\ndt = 4/m\nnu = abs(c)*dt/h\nx = np.linspace(0, 10, n+1)\nu = np.maximum(0, 1-abs(x-8))\nmaaler = n//2\nverdier = [u[maaler]]\nfor steg in range(m):\n    ny = u.copy()\n    # Sett innløpsverdien og oppdater resten av punktene\n    u = ny\n    verdier.append(u[maaler])\n\nt = np.linspace(0, 4, m+1)\nprint(\"Couranttall:\", nu, \"Høyeste måling:\", max(verdier))\nfig, ax = plt.subplots()\nax.plot(t, verdier, \"o-\")\nax.axhline(0.7, color=\"red\", linestyle=\"--\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"Fargestyrke ved 5 m\")\nplt.show()","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"664bfcc9fdc7cc0a","ctm-store-id":"flow-g-oppgave","ctm-store-save":true,"ctm-store-source":"767e8aa138f15727","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"Strømmen snur\nI et 10 m langt rør strømmer vannet nå mot venstre med \\(c=-1{,}5\\) m/s. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.\nBruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.\nVelg innløp og riktig nabo. Skriv opp formelen for ett steg på papir. Forklar hvorfor nu i koden er positiv selv om hastigheten er negativ.\nKoden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.\nBruk 20 intervaller langs røret og sammenlign 24 og 12 tidssteg over 4 s. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.\nI u er begge endepunktene med. Når antall intervaller n er et partall, ligger måleren i midten, på plass n//2."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"flow-g-oppgave","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"flow-g-oppgave","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nu = [0, 0, 0, 1, 0]\nprint(\"Start:\", u)\nfor j in range(4):\n    u = [0] + u[:-1]\n    print(\"Steg\", j+1, u)","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"fc25494b8983fdb1","ctm-store-id":"debug-g24-flow","ctm-store-save":true,"ctm-store-source":"70e2f97d53ad311b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"basic-python","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Fargen går mot strømmen\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nVannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"debug-g24-flow","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"debug-g24-flow","name":"basic-python"},"read-only":"false","results":"markup","save":"","task":"Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-05-flow.html">5 – Transportligningen og oppstrømsmetoden</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2024 · Gjøvik</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-flow.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diskret matematikk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-01-pairs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Par og oddetall</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-02-choices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Valgmuligheter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-03-paths.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Veier i en graf</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-04-sequence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Tallfølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2024"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-05-flow.html">5 – Transportligningen og oppstrømsmetoden</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">5 – Transportligningen og oppstrømsmetoden</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? Hvis måleren viser en svakere topp enn vi ventet, er det da vannet som har blandet seg, eller kan selve beregningen ha jevnet ut toppen?</p>
+<p>Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 En profil i bevegelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Karakteristikker</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Innløp og utløp</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Oppstrømsmetoden</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">5.6 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="flekk" class="ctm-tab-target">
+
+</div>
+<section id="samme-form-på-et-nytt-sted" class="level3">
+<h3 class="anchored" data-anchor-id="samme-form-på-et-nytt-sted">Samme form på et nytt sted</h3>
+<p>Røret er 10 m langt. Posisjonen <span class="math inline">\(x\)</span> måles fra venstre ende. Fargen er sterkest ved <span class="math inline">\(x=2\)</span> m når vi starter. Vannet beveger seg mot høyre med hastighet <span class="math inline">\(c=2\)</span> m/s. Etter tre sekunder har toppen flyttet seg <span class="math inline">\(2\cdot 3=6\)</span> m og er ved <span class="math inline">\(x=8\)</span> m.</p>
+<p>La <span class="math inline">\(u(x,t)\)</span> være fargestyrken. Skalaen går fra 0 for klart vann til 1 for den sterkeste fargen. Vi kaller fargestyrken ved start <span class="math inline">\(f(x)\)</span>. For å finne fargen ved <span class="math inline">\(x\)</span> nå må vi spore vannet <strong>bakover</strong> til stedet det var ved start,</p>
+<p><span class="math display">\[
+u(x,t)=f(x-ct).
+\]</span></p>
+<p>For vann som kommer inn etter start, antar vi her at fargen er null. Vi setter derfor <span class="math inline">\(f\)</span> lik null også utenfor røret.</p>
+</section>
+<section id="tegn-start-og-slutt" class="level3">
+<h3 class="anchored" data-anchor-id="tegn-start-og-slutt">Tegn start og slutt</h3>
+<p>Vi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. <code>np.maximum</code> velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv <code>t = 4</code>. Toppen er nå ved høyre ende. Et halvt sekund senere er hele flekken ute. Vi skal la fargen passere utløpet. Setter vi fargen der til null hele tiden, mister vi blant annet toppen ved fire sekunder.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="adveksjon" class="ctm-tab-target">
+
+</div>
+<section id="hvorfor-er-fortegnet-viktig" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-er-fortegnet-viktig">Hvorfor er fortegnet viktig?</h3>
+<p>Når et signal følger en strøm, kaller vi det <strong>adveksjon</strong>. Ved konstant hastighet <span class="math inline">\(c\)</span> er transportligningen</p>
+<p><span class="math display">\[
+u_t+c u_x=0.
+\]</span></p>
+<p>Vi kan kontrollere en glatt profil <span class="math inline">\(u(x,t)=f(x-ct)\)</span> med kjerneregelen. Sett <span class="math inline">\(z=x-ct\)</span>. Da er</p>
+<p><span class="math display">\[
+u_t=-c f'(z),\quad u_x=f'(z).
+\]</span></p>
+<p>De to leddene i ligningen opphever hverandre. På hver rette del av trekanten kan vi sjekke dette på samme måte. Akkurat i knekkene finnes ingen vanlig derivert, men vi kan fortsatt følge hvert punkt med strømmen.</p>
+</section>
+<section id="hva-ser-vi-hvis-vi-følger-vannet" class="level3">
+<h3 class="anchored" data-anchor-id="hva-ser-vi-hvis-vi-følger-vannet">Hva ser vi hvis vi følger vannet?</h3>
+<p>Tenk deg at vi slipper en liten måler i vannet ved <span class="math inline">\(x_0\)</span>. Ved tiden <span class="math inline">\(t\)</span> er den ved <span class="math inline">\(x(t)=x_0+ct\)</span>. I løpet av <span class="math inline">\(\Delta t\)</span> sekunder flytter vi oss <span class="math inline">\(c\Delta t\)</span> meter. I <span class="math inline">\((x,t)\)</span>-planet blir forflytningen <span class="math inline">\(\Delta t\,(c,1)\)</span>. Der <span class="math inline">\(u\)</span> er deriverbar, gir <a href="../pages/felles-02-partials.html#tema-2-3-2">formelen for den retningsderiverte i 2.3</a> følgende endring i fargestyrke per sekund langs banen</p>
+<p><span class="math display">\[
+\begin{aligned}
+\frac{d}{dt}u(x(t),t)&amp;=c u_x+u_t\\
+&amp;=0.
+\end{aligned}
+\]</span></p>
+<p>Langs denne banen er altså fargestyrken konstant. Tegner vi banen i et diagram med sted og tid som akser, får vi en rett linje. Den kalles en <strong>karakteristikk</strong>. For å finne fargen i punktet <span class="math inline">\((x,t)\)</span> følger vi linjen bakover til <span class="math inline">\(t=0\)</span> eller til vi treffer innløpet.</p>
+<p>La <span class="math inline">\(c=2\)</span> m/s og se på <span class="math inline">\(x=3\)</span> m etter 2 s. Regner vi oss helt tilbake til start, får vi <span class="math inline">\(3-2\cdot2=-1\)</span> m. Det ligger utenfor røret. Vannet har bare brukt <span class="math inline">\(3/2\)</span> s på å nå måleren. Vi trenger dermed fargestyrken ved innløpet ved tiden <span class="math inline">\(2-3/2=0{,}5\)</span> s.</p>
+</section>
+<section id="hva-ser-et-fast-måleinstrument" class="level3">
+<h3 class="anchored" data-anchor-id="hva-ser-et-fast-måleinstrument">Hva ser et fast måleinstrument?</h3>
+<p>Et instrument ved <span class="math inline">\(x=8\)</span> m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved 8 m kommer den fremste kanten etter <span class="math inline">\(2{,}5\)</span> s, toppen etter 3 s og den bakerste kanten etter <span class="math inline">\(3{,}5\)</span> s. Nå er det <strong>tid</strong> langs vannrett akse. I første fane var det <strong>sted</strong>.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="innlop" class="ctm-tab-target">
+
+</div>
+<section id="velg-riktig-ende" class="level3">
+<h3 class="anchored" data-anchor-id="velg-riktig-ende">Velg riktig ende</h3>
+<p>For <span class="math inline">\(c&gt;0\)</span> strømmer vannet inn fra venstre. Vi må vite hvilken farge vannet har der. Ved <span class="math inline">\(c&lt;0\)</span> er det høyre ende som er innløp. I begge tilfeller kommer informasjonen til et punkt fra siden vannet kommer fra.</p>
+<p>Vi regner først med <span class="math inline">\(c=2\)</span> m/s, avstand <span class="math inline">\(h=0{,}5\)</span> m og tidssteg <span class="math inline">\(\Delta t=0{,}25\)</span> s. Vannet flytter seg akkurat ett målepunkt per steg fordi <span class="math inline">\(c\Delta t=h\)</span>. Da kan vi beregne neste rad med verdier ved å kopiere fra venstre nabo. Ingen blanding er nødvendig.</p>
+</section>
+<section id="se-flekken-passere-utløpet" class="level3">
+<h3 class="anchored" data-anchor-id="se-flekken-passere-utløpet">Se flekken passere utløpet</h3>
+<p><code>[i/2 for i in range(21)]</code> lager en liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen <code>u</code> gir én fargestyrke for hver posisjon, fra venstre mot høyre. <code>u[:-1]</code> betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre <code>inn = 0</code> til <code>inn = 0.3</code>.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargestyrke 0,3 i innløpet kommer det farget vann etter den første flekken. Akkurat ved fem sekunder er den siste opprinnelige målingen fra <span class="math inline">\(x=0\)</span> ved utløpet.</p>
+<p><strong>Kontroll.</strong> Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="oppstroms" class="ctm-tab-target">
+
+</div>
+<section id="hva-hvis-vannet-bare-rekker-en-halv-rute" class="level3">
+<h3 class="anchored" data-anchor-id="hva-hvis-vannet-bare-rekker-en-halv-rute">Hva hvis vannet bare rekker en halv rute?</h3>
+<p>Røret har målepunkter med avstand <span class="math inline">\(h\)</span>. Vannet beveger seg mot høyre med hastighet <span class="math inline">\(c&gt;0\)</span>. I løpet av <span class="math inline">\(\Delta t\)</span> sekunder forflytter det seg <span class="math inline">\(c\Delta t\)</span> meter. Vi må altså se <span class="math inline">\(c\Delta t\)</span> meter <strong>til venstre</strong> for å finne fargen som snart kommer til punkt <span class="math inline">\(i\)</span>.</p>
+<p>Vi kaller <span class="math inline">\(\nu=c\Delta t/h\)</span> for <strong>couranttallet</strong>. Som i <a href="../pages/pde-04-rod.html#oppdater">uke 4</a> teller <span class="math inline">\(i\)</span> punkter og <span class="math inline">\(j\)</span> tidssteg i <span class="math inline">\(u_i^j\)</span>. Hvis <span class="math inline">\(0\leq\nu\leq1\)</span>, ligger stedet mellom punkt <span class="math inline">\(i-1\)</span> og punkt <span class="math inline">\(i\)</span>. Trekker vi en rett linje mellom de to gamle verdiene, får vi</p>
+<p><span class="math display">\[
+u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
+\]</span></p>
+<p>For eksempel vil <span class="math inline">\(\nu=0{,}5\)</span> gi gjennomsnittet av verdiene. Ved <span class="math inline">\(\nu=1\)</span> kopierer vi naboen, akkurat som i animasjonen. Dette kalles <strong>oppstrømsmetoden</strong> fordi vi bruker naboen vannet kommer fra.</p>
+<p>Vi får den samme formelen fra transportligningen. Bruk en foroverdifferanse i tid og en bakoverdifferanse i rom,</p>
+<p><span class="math display">\[
+\frac{u_i^{j+1}-u_i^j}{\Delta t}
+=-c\frac{u_i^j-u_{i-1}^j}{h}.
+\]</span></p>
+<p>Løs for <span class="math inline">\(u_i^{j+1}\)</span> og sammenlign. Når <span class="math inline">\(c&lt;0\)</span>, må vi i stedet bruke naboen til høyre og la <span class="math inline">\(\nu=|c|\Delta t/h\)</span>.</p>
+</section>
+<section id="to-beregninger-av-samme-utslipp" class="level3">
+<h3 class="anchored" data-anchor-id="to-beregninger-av-samme-utslipp">To beregninger av samme utslipp</h3>
+<p>Vi tar et 10 m langt rør, klart vann i innløpet og <span class="math inline">\(c=2\)</span> m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles <strong>numerisk diffusjon</strong>. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.</p>
+</section>
+<section id="hvor-stort-tidssteg-kan-vi-ta" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-stort-tidssteg-kan-vi-ta">Hvor stort tidssteg kan vi ta?</h3>
+<p>For <span class="math inline">\(\nu&gt;1\)</span> kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten <span class="math inline">\(1-\nu\)</span> blir negativ. Prøv å regne ut neste verdi for <span class="math inline">\(u_i^j=1\)</span>, <span class="math inline">\(u_{i-1}^j=0\)</span> og <span class="math inline">\(\nu=1{,}2\)</span>. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er</p>
+<p><span class="math display">\[
+\frac{|c|\Delta t}{h}\leq 1.
+\]</span></p>
+<p>Dette er et eksempel på et <strong>CFL-krav</strong>. Sammenlign med <a href="../pages/pde-04-rod.html#stabilitet">varmeligningen</a>. Hvor mye må det største tillatte tidssteget reduseres i de to metodene når vi halverer <span class="math inline">\(h\)</span>?</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="ukesoppgave" class="ctm-tab-target">
+
+</div>
+<section id="strømmen-snur" class="level3">
+<h3 class="anchored" data-anchor-id="strømmen-snur">Strømmen snur</h3>
+<p>I et 10 m langt rør strømmer vannet nå mot venstre med <span class="math inline">\(c=-1{,}5\)</span> m/s. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Det strømmer inn klart vann. En måler ved 5 m skal varsle når fargestyrken kommer over 0,7.</p>
+<ol type="1">
+<li>Bruk karakteristikker til å beregne når toppen kommer til måleren. Finn også tidsintervallet der den nøyaktige løsningen er over grensen.</li>
+<li>Velg innløp og riktig nabo. Skriv opp formelen for ett steg på papir. Forklar hvorfor <code>nu</code> i koden er positiv selv om hastigheten er negativ.</li>
+<li>Koden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.</li>
+<li>Bruk 20 intervaller langs røret og sammenlign 24 og 12 tidssteg over 4 s. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.</li>
+</ol>
+<p>I <code>u</code> er begge endepunktene med. Når antall intervaller <code>n</code> er et partall, ligger måleren i midten, på plass <code>n//2</code>.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="flytting" class="level4">
+<h4 class="anchored" data-anchor-id="flytting">1. Flytting</h4>
+<p>Fullfør <code>flytting(c, t)</code>. Returner forflytningen med fortegn etter <span class="math inline">\(t\)</span> sekunder ved konstant hastighet <span class="math inline">\(c\)</span> i meter per sekund.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-flytting" data-ctm-runtime-id="ctm-block-6" data-ctm-source="bbc16117aa688809" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Flytting","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Flytting\nFullfør flytting(c, t). Returner forflytningen med fortegn etter \\(t\\) sekunder ved konstant hastighet \\(c\\) i meter per sekund."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-g24-flow-flytting","learnerLevel":"","policySelection":{"exercise":"pde-g24-flow-flytting","name":""},"save":true,"showTestHints":true,"source":"bbc16117aa688809","starter":"def flytting(c, t):\n    pass","storeId":"pde-g24-flow-flytting","task":"\"Fullfør flytting(c, t). Returner forflytningen med fortegn etter $t$ sekunder ved konstant hastighet $c$ i meter per sekund.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (-6)) \u003c 1e-8)(flytting(-2, 3)), \"En negativ hastighet skal gi flytting mot venstre.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (6)) \u003c 1e-8)(flytting(2, 3)), \"Sjekk verdien av flytting(2, 3).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(flytting(0, 1)), \"Sjekk verdien av flytting(0, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.75)) \u003c 1e-8)(flytting(0.5, 1.5)), \"Sjekk verdien av flytting(0.5, 1.5).\""});
+</script>
+</section>
+<section id="toppens-plassering" class="level4">
+<h4 class="anchored" data-anchor-id="toppens-plassering">2. Toppens plassering</h4>
+<p>Fullfør <code>posisjon(start, c, t)</code>. Toppen starter i posisjonen <code>start</code> og beveger seg med konstant hastighet <span class="math inline">\(c\)</span>. Returner posisjonen etter <span class="math inline">\(t\)</span> sekunder.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-posisjon" data-ctm-runtime-id="ctm-block-7" data-ctm-source="500d887e5ad87b18" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Toppens plassering","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Toppens plassering\nFullfør posisjon(start, c, t). Toppen starter i posisjonen start og beveger seg med konstant hastighet \\(c\\). Returner posisjonen etter \\(t\\) sekunder."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-g24-flow-posisjon","learnerLevel":"","policySelection":{"exercise":"pde-g24-flow-posisjon","name":""},"save":true,"showTestHints":true,"source":"500d887e5ad87b18","starter":"def posisjon(start, c, t):\n    pass","storeId":"pde-g24-flow-posisjon","task":"\"Fullfør posisjon(start, c, t). Toppen starter i posisjonen start og beveger seg med konstant hastighet $c$. Returner posisjonen etter $t$ sekunder.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (8)) \u003c 1e-8)(posisjon(2, 2, 3)), \"Husk hvor toppen var ved start.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(posisjon(4, -1, 2)), \"Sjekk verdien av posisjon(4, -1, 2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(posisjon(2, 1, 0)), \"Sjekk verdien av posisjon(2, 1, 0).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (1.0)) \u003c 1e-8)(posisjon(0, 2, 0.5)), \"Sjekk verdien av posisjon(0, 2, 0.5).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2.5)) \u003c 1e-8)(posisjon(4, -1.5, 1)), \"En bevegelse mot venstre på 1,5 m gir en posisjon mellom to hele meter.\""});
+</script>
+</section>
+<section id="tid-til-måleren" class="level4">
+<h4 class="anchored" data-anchor-id="tid-til-måleren">3. Tid til måleren</h4>
+<p>Fullfør <code>tid(start, sted, c)</code>. Måleren ligger ved <code>sted</code> til høyre for toppen som starter ved <code>start</code>. Hastigheten <span class="math inline">\(c\)</span> er positiv. Returner antall sekunder før toppen når måleren.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-tid" data-ctm-runtime-id="ctm-block-8" data-ctm-source="a5a8eeb59731587e" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Tid til måleren","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Tid til måleren\nFullfør tid(start, sted, c). Måleren ligger ved sted til høyre for toppen som starter ved start. Hastigheten \\(c\\) er positiv. Returner antall sekunder før toppen når måleren."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-g24-flow-tid","learnerLevel":"","policySelection":{"exercise":"pde-g24-flow-tid","name":""},"save":true,"showTestHints":true,"source":"a5a8eeb59731587e","starter":"def tid(start, sted, c):\n    pass","storeId":"pde-g24-flow-tid","task":"\"Fullfør tid(start, sted, c). Måleren ligger ved sted til høyre for toppen som starter ved start. Hastigheten $c$ er positiv. Returner antall sekunder før toppen når måleren.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (3.0)) \u003c 1e-8)(tid(2, 8, 2)), \"Hvor langt må toppen flytte seg?\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (4.0)) \u003c 1e-8)(tid(1, 5, 1)), \"Sjekk verdien av tid(1, 5, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(tid(0, 3, 2)), \"Sjekk verdien av tid(0, 3, 2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (6.0)) \u003c 1e-8)(tid(2, 5, 0.5)), \"Sjekk verdien av tid(2, 5, 0.5).\""});
+</script>
+</section>
+<section id="spor-vannet-bakover" class="level4">
+<h4 class="anchored" data-anchor-id="spor-vannet-bakover">4. Spor vannet bakover</h4>
+<p>Rett <code>opphav(x, c, t)</code>. Vi ser vannet ved <span class="math inline">\(x\)</span> etter <span class="math inline">\(t\)</span> sekunder med hastighet <span class="math inline">\(c\)</span>. Koden går feil vei i tid. Returner posisjonen vannet hadde ved start.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-opphav" data-ctm-runtime-id="ctm-block-9" data-ctm-source="857328bbb617a17c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Spor vannet bakover","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Spor vannet bakover\nRett opphav(x, c, t). Vi ser vannet ved \\(x\\) etter \\(t\\) sekunder med hastighet \\(c\\). Koden går feil vei i tid. Returner posisjonen vannet hadde ved start."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-g24-flow-opphav","learnerLevel":"","policySelection":{"exercise":"pde-g24-flow-opphav","name":""},"save":true,"showTestHints":true,"source":"857328bbb617a17c","starter":"def opphav(x, c, t):\n    return x+c*t","storeId":"pde-g24-flow-opphav","task":"\"Rett opphav(x, c, t). Vi ser vannet ved $x$ etter $t$ sekunder med hastighet $c$. Koden går feil vei i tid. Returner posisjonen vannet hadde ved start.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(opphav(8, 2, 3)), \"Vannet som har beveget seg mot høyre, var tidligere lenger til venstre.\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (6.5)) \u003c 1e-8)(opphav(5, -1.5, 1)), \"Behold desimalene i opphav(5, -1.5, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (5)) \u003c 1e-8)(opphav(3, -1, 2)), \"Sjekk verdien av opphav(3, -1, 2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (2)) \u003c 1e-8)(opphav(2, 1, 0)), \"Sjekk verdien av opphav(2, 1, 0).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (1.0)) \u003c 1e-8)(opphav(2, 0.5, 2)), \"Sjekk verdien av opphav(2, 0.5, 2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (-1)) \u003c 1e-8)(opphav(3, 2, 2)), \"En startposisjon til venstre for innløpet har negativ koordinat.\""});
+</script>
+</section>
+<section id="velg-nabo" class="level4">
+<h4 class="anchored" data-anchor-id="velg-nabo">5. Velg nabo</h4>
+<p>Rett <code>nabo(V, H, c)</code>. I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet <span class="math inline">\(c\)</span> ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-g24-flow-nabo" data-ctm-runtime-id="ctm-block-10" data-ctm-source="5564e3aec95eb91e" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Velg nabo","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Velg nabo\nRett nabo(V, H, c). I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet \\(c\\) ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-g24-flow-nabo","learnerLevel":"","policySelection":{"exercise":"pde-g24-flow-nabo","name":""},"save":true,"showTestHints":true,"source":"5564e3aec95eb91e","starter":"def nabo(V, H, c):\n    return V","storeId":"pde-g24-flow-nabo","task":"\"Rett nabo(V, H, c). I ett steg flytter vannet seg nøyaktig én plass. Du får gammel verdi til venstre og høyre og hastighet $c$ ulik null. Koden virker bare mot høyre. Returner verdien fra riktig side.\"","tests":"assert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.8)) \u003c 1e-8)(nabo(0.3, 0.8, -1)), \"Hvilken side kommer vannet fra ved negativ hastighet?\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.2)) \u003c 1e-8)(nabo(0.2, 0.7, 1)), \"Sjekk verdien av nabo(0.2, 0.7, 1).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(nabo(1, 0, -2)), \"Sjekk verdien av nabo(1, 0, -2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.4)) \u003c 1e-8)(nabo(0.4, 0.6, 2)), \"Sjekk verdien av nabo(0.4, 0.6, 2).\"\nassert (lambda v: isinstance(v, __import__(\"numbers\").Real) and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(nabo(0.5, 1, 1)), \"Fargestyrken hos naboen kan ligge mellom 0 og 1.\""});
+</script>
+</section>
+<section id="feilsoking" class="level3">
+<h3 class="anchored" data-anchor-id="feilsoking">6. Feilsøking – Fargen går mot strømmen</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null.</p>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/pde-04-rod.html#varme">Varmeledning</a> · <a href="../pages/pde-06-string.html#streng">Bølger på en streng</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2024","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-flow-flytting","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"bbc16117aa688809"},{"component":"pyodide-interaktiv","id":"flow-g-flytt","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"3fc9117efb372a8d"},{"component":"pyodide-interaktiv","id":"extra:flow-g-flytt","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"8b88257a92547410"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-flow-posisjon","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"500d887e5ad87b18"},{"component":"pyodide-interaktiv","id":"flow-g-maaler","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"4b91b15a609d1463"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-flow-tid","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"a5a8eeb59731587e"},{"component":"pyodide-interaktiv","id":"extra:flow-g-maaler","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"84234e88b85fa036"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-flow-opphav","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"857328bbb617a17c"},{"component":"pyodide-interaktiv","id":"flow-g-film","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"23b129c60649b2b4"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"pde-g24-flow-nabo","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"5564e3aec95eb91e"},{"component":"pyodide-interaktiv","id":"extra:flow-g-film","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"be3477226cabc339"},{"component":"pyodide-interaktiv","id":"flow-g-oppstroms","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"6fabd6159062e695"},{"component":"pyodide-interaktiv","id":"extra:flow-g-oppstroms","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"9685880980ea5b31"},{"component":"pyodide-interaktiv","id":"flow-g-oppgave","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"767e8aa138f15727"},{"component":"pyodide-interaktiv","id":"extra:flow-g-oppgave","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"664bfcc9fdc7cc0a"},{"component":"pyodide-interaktiv","id":"debug-g24-flow","order":16,"quiz":"basic-python","runtimeId":"ctm-runtime-16","save":true,"source":"70e2f97d53ad311b"},{"component":"pyodide-interaktiv","id":"extra:debug-g24-flow","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"fc25494b8983fdb1"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"5.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/pde-04-rod.html" class="pagination-link" aria-label="4 – Varmeligningen og Eulers metode">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Varmeligningen og Eulers metode</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/pde-06-string.html" class="pagination-link" aria-label="6 – Bølgeligningen og stående bølger">
+        <span class="nav-page-text">6 – Bølgeligningen og stående bølger</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

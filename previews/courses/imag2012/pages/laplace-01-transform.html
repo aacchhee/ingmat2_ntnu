@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1 – Fra tid til laplacetransform – IMAG2012 · Gjøvik</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/laplace-02-rules.html" rel="next">
+<link href="../pages/felles-04-taylor.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-0b7cdc66ce59d522d583c3d1141ebddd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 6, 601)\nfig, ax = plt.subplots()\nfor s in (0.5, 2):\n    vektet = np.exp(-s*t) * np.exp(-t)\n    ax.plot(t, vektet, label=f\"s = {s}, F(s) = {1/(1+s):.3f}\")\n    ax.fill_between(t, vektet, alpha=0.12)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Vektet signal\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7ee8055841bfbe99","ctm-store-id":"laplace-vekter","ctm-store-save":true,"ctm-store-source":"b4682fceaf0b2197","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv to vekter\nHer er \\(a=1\\). Arealet under hver fargede kurve er \\(F(s)\\) for den valgte verdien av \\(s\\). Prøv også \\(s=0\\). Hva skjer med halen på kurven når \\(s\\) nærmer seg \\(-1\\) ovenfra?\nplt.subplots() gir oss figuren fig og tegneområdet ax. Løkken gjentar de innrykkede linjene først med s = 0.5 og så med s = 2. ax.plot tegner kurven og ax.fill_between fargelegger området ned til tidsaksen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-vekter","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-vekter","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(-1, 8, 901)\nslutt = 4  # Velg en verdi større enn 1\nm = -3 / (slutt - 1)\n\ndef rampekurve(x):\n    return np.maximum(x, 0)\n\nf = 3*rampekurve(t) + (m-3)*rampekurve(t-1) - m*rampekurve(t-slutt)\nfig, ax = plt.subplots()\nax.plot(t, f)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Spenning (V)\")\nax.grid()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"88c482699dae9010","ctm-store-id":"laplace-trekant","ctm-store-save":true,"ctm-store-source":"61ca37f74497a7fa","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt sluttpunktet\nEndre slutt fra 4 til 6 i koden. Hvilket stigningstall må den fallende linjen ha for fortsatt å treffe null?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-trekant","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-trekant","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">1 – Fra tid til laplacetransform</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2012 · Gjøvik</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Laplacetransformasjon</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-01-transform.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-02-rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-03-inverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-04-impulse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-05-response.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-06-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2012"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">1 – Fra tid til laplacetransform</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">1 – Fra tid til laplacetransform</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>En spenning stiger fra 0 til 3 volt på ett sekund. Så synker den jevnt til null i løpet av tre sekunder. Hvordan får vi med begge knekkene når vi skal regne ut hva som skjer i en krets? Vi begynner med en enklere kurve og kommer tilbake til trekanten i siste fagfane.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Fra <span class="math inline">\(t\)</span> til <span class="math inline">\(s\)</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Transformpar</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Demping og forsinkelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Trekantpulsen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">1.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="definisjon" class="ctm-tab-target">
+
+</div>
+<section id="én-kurve-mange-integraler" class="level3">
+<h3 class="anchored" data-anchor-id="én-kurve-mange-integraler">Én kurve, mange integraler</h3>
+<p>Tenk deg at vi måler et signal <span class="math inline">\(f(t)\)</span> fra tiden <span class="math inline">\(t=0\)</span>. Velg først et positivt tall <span class="math inline">\(s\)</span>. Vi ganger målingene med <span class="math inline">\(e^{-st}\)</span> og finner arealet med fortegn under den nye kurven. Jo større <span class="math inline">\(s\)</span> er, desto mindre teller målingene langt ute i tid.</p>
+<p>Når vi lar <span class="math inline">\(s\)</span> variere, får vi en ny funksjon <span class="math inline">\(F\)</span>. Den <strong>ensidige laplacetransformen</strong> er</p>
+<p><span class="math display">\[
+F(s)=\mathcal L\{f(t)\}=\int_0^\infty e^{-st}f(t)\,dt.
+\]</span></p>
+<p>Vi skriver også <span class="math inline">\(f(t)\longleftrightarrow F(s)\)</span>. Vi kan lese et slikt <strong>transformpar</strong> begge veier. Å gå tilbake fra <span class="math inline">\(F\)</span> til <span class="math inline">\(f\)</span> kalles invers laplacetransformasjon.</p>
+<p>I elektroteknikk lar vi gjerne <span class="math inline">\(s=\sigma+j\omega\)</span> være et komplekst tall. Her er <span class="math inline">\(j^2=-1\)</span>, <span class="math inline">\(\sigma\)</span> er realdelen og <span class="math inline">\(\omega\)</span> er vinkelfrekvensen i radianer per sekund. Da er <span class="math inline">\(e^{-st}=e^{-\sigma t}e^{-j\omega t}\)</span>. Det er realdelen som bestemmer hvor fort vekten avtar.</p>
+</section>
+<section id="en-spenning-som-avtar" class="level3">
+<h3 class="anchored" data-anchor-id="en-spenning-som-avtar">En spenning som avtar</h3>
+<p>Sett <span class="math inline">\(f(t)=e^{-at}\)</span> med <span class="math inline">\(a&gt;0\)</span>. Da får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)&amp;=\int_0^\infty e^{-(s+a)t}\,dt\\
+&amp;=\left[-\frac{e^{-(s+a)t}}{s+a}\right]_0^\infty
+=\frac{1}{s+a}.
+\end{aligned}
+\]</span></p>
+<p>Øvre grense gir null når <span class="math inline">\(\operatorname{Re}(s)&gt;-a\)</span>. Det samme regnestykket virker for andre reelle <span class="math inline">\(a\)</span> så lenge denne betingelsen holder. Med <span class="math inline">\(a=0\)</span> får vi for eksempel <span class="math inline">\(1\longleftrightarrow 1/s\)</span> for <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span>.</p>
+<p>Vi bruker funksjoner som er stykkevis kontinuerlige og som etter hvert vokser høyst som <span class="math inline">\(M e^{ct}\)</span> for noen konstanter <span class="math inline">\(M&gt;0\)</span> og <span class="math inline">\(c\)</span>. Da er integralet absolutt konvergent for <span class="math inline">\(\sigma&gt;c\)</span>. Regnereglene nedenfor gjelder der de aktuelle integralene konvergerer absolutt. Verdien i ett enkelt punkt påvirker ikke integralet.</p>
+</section>
+<section id="prøv-to-vekter" class="level3">
+<h3 class="anchored" data-anchor-id="prøv-to-vekter">Prøv to vekter</h3>
+<p>Her er <span class="math inline">\(a=1\)</span>. Arealet under hver fargede kurve er <span class="math inline">\(F(s)\)</span> for den valgte verdien av <span class="math inline">\(s\)</span>. Prøv også <span class="math inline">\(s=0\)</span>. Hva skjer med halen på kurven når <span class="math inline">\(s\)</span> nærmer seg <span class="math inline">\(-1\)</span> ovenfra?</p>
+<p><code>plt.subplots()</code> gir oss figuren <code>fig</code> og tegneområdet <code>ax</code>. Løkken gjentar de innrykkede linjene først med <code>s = 0.5</code> og så med <code>s = 2</code>. <code>ax.plot</code> tegner kurven og <code>ax.fill_between</code> fargelegger området ned til tidsaksen.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Figuren viser de første seks sekundene. Tallene i tegnforklaringen gjelder hele integralet.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="tabell" class="ctm-tab-target">
+
+</div>
+<section id="hvor-kommer-sinus-og-cosinus-fra" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-kommer-sinus-og-cosinus-fra">Hvor kommer sinus og cosinus fra?</h3>
+<p>Eulers formel gir <span class="math inline">\(e^{jbt}=\cos(bt)+j\sin(bt)\)</span> for reelt <span class="math inline">\(b\)</span>. Setter vi <span class="math inline">\(a=-jb\)</span> i integralet fra forrige fane, får vi for <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span></p>
+<p><span class="math display">\[
+\frac{1}{s-jb}=\frac{s+jb}{s^2+b^2}.
+\]</span></p>
+<p>For reell <span class="math inline">\(s&gt;0\)</span> kan vi lese av cosinus fra realdelen og sinus fra imaginærdelen. For kompleks <span class="math inline">\(s\)</span> får vi de samme formlene ved å legge sammen og trekke fra transformene av <span class="math inline">\(e^{jbt}\)</span> og <span class="math inline">\(e^{-jbt}\)</span>.</p>
+</section>
+<section id="en-liten-tabell" class="level3">
+<h3 class="anchored" data-anchor-id="en-liten-tabell">En liten tabell</h3>
+<p>Her er <span class="math inline">\(a,b,k\)</span> reelle konstanter og <span class="math inline">\(n=0,1,2,\ldots\)</span>. Fakultetet <span class="math inline">\(n!\)</span> er produktet av heltallene fra 1 til <span class="math inline">\(n\)</span>, med <span class="math inline">\(0!=1\)</span>. For udempede signaler i tabellen er <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span> tilstrekkelig. For ledd med <span class="math inline">\(e^{-at}\)</span> bruker vi <span class="math inline">\(\operatorname{Re}(s)&gt;-a\)</span>.</p>
+<div class="table-responsive">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(f(t)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(F(s)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(k/s\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/s^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t^n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n!/s^{n+1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(e^{-at}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1/(s+a)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t^n e^{-at}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n!/(s+a)^{n+1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\cos(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(s/(s^2+b^2)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sin(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b/(s^2+b^2)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(e^{-at}\cos(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((s+a)/((s+a)^2+b^2)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e^{-at}\sin(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(b/((s+a)^2+b^2)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(t\cos(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((s^2-b^2)/(s^2+b^2)^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t\sin(bt)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(2bs/(s^2+b^2)^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1-e^{-at}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(a/(s(s+a))\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>I siste rad må begge leddene konvergere. For eksempel gir <span class="math inline">\(n=2\)</span> og <span class="math inline">\(a=3\)</span> at <span class="math inline">\(t^2e^{-3t}\longleftrightarrow 2/(s+3)^3\)</span>. Vi utleder radene med en faktor <span class="math inline">\(t\)</span> i <a href="../pages/laplace-02-rules.html#skalering">kapittel 2</a>. For å ta med demping erstatter vi deretter <span class="math inline">\(s\)</span> med <span class="math inline">\(s+a\)</span>, slik vi gjør i neste fane.</p>
+</section>
+<section id="når-kan-vi-regne-ledd-for-ledd" class="level3">
+<h3 class="anchored" data-anchor-id="når-kan-vi-regne-ledd-for-ledd">Når kan vi regne ledd for ledd?</h3>
+<p>Integralet er lineært. Hvis <span class="math inline">\(f\leftrightarrow F\)</span> og <span class="math inline">\(g\leftrightarrow G\)</span>, får vi for konstanter <span class="math inline">\(c_1,c_2\)</span></p>
+<p><span class="math display">\[
+\mathcal L\{c_1f+c_2g\}=c_1F+c_2G.
+\]</span></p>
+<p>Dette er samme regel som for en lineær avbildning <span class="math inline">\(T\)</span> av vektorer. Hvis <span class="math inline">\(T(\mathbf u_i)=\mathbf v_i\)</span> for <span class="math inline">\(i=1,2\)</span>, er bildet av <span class="math inline">\(c_1\mathbf u_1+c_2\mathbf u_2\)</span> lik <span class="math inline">\(c_1\mathbf v_1+c_2\mathbf v_2\)</span>, altså matrisen med kolonner <span class="math inline">\(\mathbf v_1,\mathbf v_2\)</span> ganget med kolonnen <span class="math inline">\((c_1,c_2)^\mathsf T\)</span>.</p>
+<p>Prøv signalet</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(t)&amp;=1-e^{-t}\cos(2t)\\
+&amp;\quad+3e^{-t}\sin(2t).
+\end{aligned}
+\]</span></p>
+<p>Med <span class="math inline">\(D=(s+1)^2+4\)</span> blir</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)&amp;=\frac1s-\frac{s+1}{D}+\frac6D\\
+&amp;=\frac{7s+5}{s(s^2+2s+5)}.
+\end{aligned}
+\]</span></p>
+<p><strong>Hva med produkter?</strong> Slå sammen eksponentene først i <span class="math inline">\(e^t e^{-4t}=e^{-3t}\)</span>. Transformen blir <span class="math inline">\(1/(s+3)\)</span>. Ganger du derimot <span class="math inline">\(1/(s-1)\)</span> med <span class="math inline">\(1/(s+4)\)</span>, får du en annen brøk. I <a href="../pages/laplace-05-response.html#system">kapittel 5</a> ser vi hvilken regneoperasjon i tid som gir et produkt i <span class="math inline">\(s\)</span>.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="skift" class="ctm-tab-target">
+
+</div>
+<section id="første-skiftteorem" class="level3">
+<h3 class="anchored" data-anchor-id="første-skiftteorem">Første skiftteorem</h3>
+<p>Ganger vi signalet med <span class="math inline">\(e^{-at}\)</span>, blir vekten i integralet <span class="math inline">\(e^{-(s+a)t}\)</span>. Dermed har vi</p>
+<p><span class="math display">\[
+e^{-at}f(t)\longleftrightarrow F(s+a).
+\]</span></p>
+<p>For <span class="math inline">\(a&gt;0\)</span> dempes signalet. På den reelle <span class="math inline">\(s\)</span>-aksen flyttes grafen til <span class="math inline">\(F\)</span> mot venstre. For eksempel blir <span class="math inline">\(1/s\)</span> til <span class="math inline">\(1/(s+1)\)</span> når vi demper et konstant enhetssignal med <span class="math inline">\(e^{-t}\)</span>.</p>
+<p>For <span class="math inline">\(g(t)=t\sin(3t)\)</span> gir tabellen <span class="math inline">\(G(s)=6s/(s^2+9)^2\)</span>. Bytt ut <strong>alle</strong> forekomster av <span class="math inline">\(s\)</span> når du demper signalet.</p>
+<p><span class="math display">\[
+\mathcal L\{e^{-2t}g(t)\}
+=\frac{6(s+2)}{((s+2)^2+9)^2}.
+\]</span></p>
+</section>
+<section id="andre-skiftteorem" class="level3">
+<h3 class="anchored" data-anchor-id="andre-skiftteorem">Andre skiftteorem</h3>
+<p>For å slå på et signal ved tiden <span class="math inline">\(d\geq 0\)</span> bruker vi <strong>enhetsspranget</strong>, også kalt Heaviside-funksjonen. Vi skriver</p>
+<p><span class="math display">\[
+u_d(t)=u(t-d)=
+\begin{cases}0,&amp;t&lt;d,\\1,&amp;t\geq d.\end{cases}
+\]</span></p>
+<p>Da er <span class="math inline">\(u(t)=u_0(t)\)</span> og <span class="math inline">\(\mathcal L\{u(t)\}=1/s\)</span>. Noen velger verdien <span class="math inline">\(1/2\)</span> akkurat i spranget. I NumPy angir andre argument i <code>np.heaviside(t-d, 1.0)</code> hvilken verdi vi vil ha der.</p>
+<p>Et forsinket signal er null før <span class="math inline">\(d\)</span> og følger deretter den opprinnelige kurven fra starten. Vi skriver dette som <span class="math inline">\(u(t-d)f(t-d)\)</span>. Sett <span class="math inline">\(\tau=t-d\)</span> i integralet.</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;\int_d^\infty e^{-st}f(t-d)\,dt\\
+&amp;\quad=e^{-sd}\int_0^\infty e^{-s\tau}f(\tau)\,d\tau\\
+&amp;\quad=e^{-sd}F(s).
+\end{aligned}
+\]</span></p>
+<p>Det andre skiftteoremet kan altså skrives</p>
+<p><span class="math display">\[
+u(t-d)f(t-d)\longleftrightarrow e^{-sd}F(s).
+\]</span></p>
+<p>Dermed er <span class="math inline">\(u(t-d)\longleftrightarrow e^{-sd}/s\)</span>. Legg merke til forskjellen mellom å dempe og å vente. Demping endrer argumentet i <span class="math inline">\(F\)</span>. Forsinkelse gir en faktor utenfor <span class="math inline">\(F\)</span>.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="trekant" class="ctm-tab-target">
+
+</div>
+<section id="les-av-endringen-i-stigningstall" class="level3">
+<h3 class="anchored" data-anchor-id="les-av-endringen-i-stigningstall">Les av endringen i stigningstall</h3>
+<p>Nå kan vi beskrive spenningen fra starten av kapitlet. Fra <span class="math inline">\(t=0\)</span> til <span class="math inline">\(t=1\)</span> er stigningstallet 3. Ved <span class="math inline">\(t=1\)</span> skifter det fra 3 til <span class="math inline">\(-1\)</span>, en endring på <span class="math inline">\(-4\)</span>. Ved <span class="math inline">\(t=4\)</span> øker det med 1 og blir null.</p>
+<p><img src="../_includes/laplace/g/01-transform/triangle-pulse.svg" class="img-fluid" alt="Pulsen går fra (0, 0) til (1, 3), ned til (4, 0) og fortsetter langs tidsaksen." width="510"></p>
+<p>La <span class="math inline">\(r(t)=t\,u(t)\)</span> være en <strong>rampe</strong>, altså en rett linje som starter i null og øker med én per tidsenhet. Hver endring i stigningstall gir en ny rampe.</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(t)&amp;=3r(t)-4r(t-1)+r(t-4),\\
+F(s)&amp;=\frac{3-4e^{-s}+e^{-4s}}{s^2}.
+\end{aligned}
+\]</span></p>
+<p>Sjekk midtstykket selv. Når <span class="math inline">\(1\leq t&lt;4\)</span> er bare de to første rampene i gang, og <span class="math inline">\(3t-4(t-1)=4-t\)</span>. Etter <span class="math inline">\(t=4\)</span> summerer alle tre seg til null. Formelen for <span class="math inline">\(F\)</span> ser ubestemt ut ved <span class="math inline">\(s=0\)</span>. Der gir integralet arealet av trekanten, <span class="math inline">\(4\cdot 3/2=6\)</span>.</p>
+</section>
+<section id="flytt-sluttpunktet" class="level3">
+<h3 class="anchored" data-anchor-id="flytt-sluttpunktet">Flytt sluttpunktet</h3>
+<p>Endre <code>slutt</code> fra 4 til 6 i koden. Hvilket stigningstall må den fallende linjen ha for fortsatt å treffe null?</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Vil du lese mer om bruken i elektriske kretser, finner du flere eksempler i <em>Engineering Circuit Analysis</em> av Irwin og Nelms, i kapitlene om laplacetransformasjon.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.</p>
+<section id="et-konstant-signal" class="level4">
+<h4 class="anchored" data-anchor-id="et-konstant-signal">1. Et konstant signal</h4>
+<p>Fullfør <code>konstant(k, s)</code>. For <span class="math inline">\(f(t)=k\)</span> skal funksjonen returnere <span class="math inline">\(F(s)\)</span> for <span class="math inline">\(s&gt;0\)</span>. Bruk tabellen over transformpar.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-konstant" data-ctm-runtime-id="ctm-block-3" data-ctm-source="55bd166f79099bc0" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Et konstant signal","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Et konstant signal\nFullfør konstant(k, s). For \\(f(t)=k\\) skal funksjonen returnere \\(F(s)\\) for \\(s\u003e0\\). Bruk tabellen over transformpar."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-g-transform-konstant","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-konstant","name":""},"save":true,"showTestHints":true,"source":"55bd166f79099bc0","starter":"def konstant(k, s):\n    pass","storeId":"laplace-g-transform-konstant","task":"\"Fullfør konstant(k, s). For $f(t)=k$ skal funksjonen returnere $F(s)$ for $s\u003e0$. Bruk tabellen over transformpar.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(konstant(3, 2)), \"Prøv først en konstant med verdi 1.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0)) \u003c 1e-8)(konstant(0, 3)), \"Sjekk verdien av konstant(0, 3).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-4.0)) \u003c 1e-8)(konstant(-2, 0.5)), \"Sjekk verdien av konstant(-2, 0.5).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) \u003c 1e-8)(konstant(1, 4)), \"Sjekk verdien av konstant(1, 4).\""});
+</script>
+</section>
+<section id="en-avtakende-spenning" class="level4">
+<h4 class="anchored" data-anchor-id="en-avtakende-spenning">2. En avtakende spenning</h4>
+<p>Fullfør <code>dempet(a, s)</code>. Returner transformen av <span class="math inline">\(e^{-at}\)</span> ved <span class="math inline">\(s\)</span>. Både <span class="math inline">\(a\)</span> og <span class="math inline">\(s\)</span> er positive.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-dempet" data-ctm-runtime-id="ctm-block-4" data-ctm-source="df1105eddf2c762c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En avtakende spenning","feedbackContext":{"mode":"auto","refs":"auto","text":"2. En avtakende spenning\nFullfør dempet(a, s). Returner transformen av \\(e^{-at}\\) ved \\(s\\). Både \\(a\\) og \\(s\\) er positive."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-g-transform-dempet","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-dempet","name":""},"save":true,"showTestHints":true,"source":"df1105eddf2c762c","starter":"def dempet(a, s):\n    pass","storeId":"laplace-g-transform-dempet","task":"\"Fullfør dempet(a, s). Returner transformen av $e^{-at}$ ved $s$. Både $a$ og $s$ er positive.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.3333333333333333)) \u003c 1e-8)(dempet(1, 2)), \"Hvilke to tall skal stå sammen i nevneren?\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2)) \u003c 1e-8)(dempet(3, 2)), \"Sjekk verdien av dempet(3, 2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) \u003c 1e-8)(dempet(0.5, 1.5)), \"Sjekk verdien av dempet(0.5, 1.5).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2)) \u003c 1e-8)(dempet(4, 1)), \"Sjekk verdien av dempet(4, 1).\""});
+</script>
+</section>
+<section id="en-rampe" class="level4">
+<h4 class="anchored" data-anchor-id="en-rampe">3. En rampe</h4>
+<p>Fullfør <code>rampe(t)</code>. Returner verdien av <span class="math inline">\(r(t)=t u(t)\)</span>. Før start er verdien null. Ved og etter start er verdien <span class="math inline">\(t\)</span>. Du kan bruke <code>max</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-rampe" data-ctm-runtime-id="ctm-block-5" data-ctm-source="e7a28e196b6eb631" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En rampe","feedbackContext":{"mode":"auto","refs":"auto","text":"3. En rampe\nFullfør rampe(t). Returner verdien av \\(r(t)=t u(t)\\). Før start er verdien null. Ved og etter start er verdien \\(t\\). Du kan bruke max."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-g-transform-rampe","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-rampe","name":""},"save":true,"showTestHints":true,"source":"e7a28e196b6eb631","starter":"def rampe(t):\n    pass","storeId":"laplace-g-transform-rampe","task":"\"Fullfør rampe(t). Returner verdien av $r(t)=t u(t)$. Før start er verdien null. Ved og etter start er verdien $t$. Du kan bruke max.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(rampe(-2)), \"Undersøk hva funksjonen gir før start.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(rampe(0)), \"Sjekk verdien av rampe(0).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(rampe(1)), \"Sjekk verdien av rampe(1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.3)) \u003c 1e-8)(rampe(2.3)), \"Sjekk verdien av rampe(2.3).\""});
+</script>
+</section>
+<section id="forsinket-sprang" class="level4">
+<h4 class="anchored" data-anchor-id="forsinket-sprang">4. Forsinket sprang</h4>
+<p>Rett <code>sprang(t, d)</code>. Koden slår på signalet for sent. Returner 1 fra og med <span class="math inline">\(t=d\)</span>, og 0 tidligere.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-sprang" data-ctm-runtime-id="ctm-block-6" data-ctm-source="1f3fa0cb253f65c5" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Forsinket sprang","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Forsinket sprang\nRett sprang(t, d). Koden slår på signalet for sent. Returner 1 fra og med \\(t=d\\), og 0 tidligere."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-g-transform-sprang","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-sprang","name":""},"save":true,"showTestHints":true,"source":"1f3fa0cb253f65c5","starter":"def sprang(t, d):\n    return 1 if t \u003e d else 0","storeId":"laplace-g-transform-sprang","task":"\"Rett sprang(t, d). Koden slår på signalet for sent. Returner 1 fra og med $t=d$, og 0 tidligere.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(2, 2)), \"Undersøk tegnet i sammenligningen når tidene er like.\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(sprang(1, 2)), \"Sjekk verdien av sprang(1, 2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(3, 2)), \"Sjekk verdien av sprang(3, 2).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) \u003c 1e-8)(sprang(0, 0)), \"Sjekk verdien av sprang(0, 0).\""});
+</script>
+</section>
+<section id="en-hel-trekant" class="level4">
+<h4 class="anchored" data-anchor-id="en-hel-trekant">5. En hel trekant</h4>
+<p>Rett <code>puls(t)</code>. Koden mangler den siste rampen. Rett den slik at pulsen går gjennom <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1,3)\)</span> og <span class="math inline">\((4,0)\)</span> og er null utenfor intervallet.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-g-transform-puls" data-ctm-runtime-id="ctm-block-7" data-ctm-source="ce4322e1a023da9d" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En hel trekant","feedbackContext":{"mode":"auto","refs":"auto","text":"5. En hel trekant\nRett puls(t). Koden mangler den siste rampen. Rett den slik at pulsen går gjennom \\((0,0)\\), \\((1,3)\\) og \\((4,0)\\) og er null utenfor intervallet."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-g-transform-puls","learnerLevel":"","policySelection":{"exercise":"laplace-g-transform-puls","name":""},"save":true,"showTestHints":true,"source":"ce4322e1a023da9d","starter":"def puls(t):\n    return 3*max(t, 0) - 4*max(t-1, 0)","storeId":"laplace-g-transform-puls","task":"\"Rett puls(t). Koden mangler den siste rampen. Rett den slik at pulsen går gjennom $(0,0)$, $(1,3)$ og $(4,0)$ og er null utenfor intervallet.\"","tests":"assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(5)), \"Hvilken endring i stigningstallet trenger du ved tid 4?\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(-1)), \"Sjekk verdien av puls(-1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) \u003c 1e-8)(puls(1)), \"Sjekk verdien av puls(1).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(puls(2.5)), \"Sjekk verdien av puls(2.5).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) \u003c 1e-8)(puls(4)), \"Sjekk verdien av puls(4).\"\nassert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5)) \u003c 1e-8)(puls(0.5)), \"Sjekk verdien av puls(0.5).\""});
+</script>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/laplace-02-rules.html#skalering">Regneregler</a> · <a href="../pages/laplace-04-impulse.html#puls">Respons på en trekantpuls</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2012","exercises":[{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-transform-konstant","order":3,"quiz":"basic-python","runtimeId":"ctm-block-3","save":true,"source":"55bd166f79099bc0"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-transform-dempet","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"df1105eddf2c762c"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-transform-rampe","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"e7a28e196b6eb631"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-transform-sprang","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"1f3fa0cb253f65c5"},{"component":"pyodide-interaktiv","id":"laplace-vekter","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"b4682fceaf0b2197"},{"component":"pyodide-interaktiv","id":"extra:laplace-vekter","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"7ee8055841bfbe99"},{"component":"py-exercise","grader":"ac0046722a6c2e24b01281d76fdba605253beef0","id":"laplace-g-transform-puls","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"ce4322e1a023da9d"},{"component":"pyodide-interaktiv","id":"laplace-trekant","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"61ca37f74497a7fa"},{"component":"pyodide-interaktiv","id":"extra:laplace-trekant","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"88c482699dae9010"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"1.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const slot = document.querySelector('#basicpython.ctm-progress-slot');
+  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
+  if (!slot || !panel) return;
+  const total = panel.querySelector('.ctm-progress-total');
+  if (total) {
+    total.classList.remove('ctm-sr-only');
+    total.setAttribute('aria-live', 'polite');
+  }
+  slot.append(panel);
+  document.body.classList.add('practice-progress-inline');
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/felles-04-taylor.html" class="pagination-link" aria-label="4 – Taylors teorem">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4 – Taylors teorem</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/laplace-02-rules.html" class="pagination-link" aria-label="2 – Regneregler og startverdier">
+        <span class="nav-page-text">2 – Regneregler og startverdier</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
