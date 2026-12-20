@@ -80,7 +80,7 @@ plt.show()
 Kjør hele vinduet som det står. `tid, svar` tar imot tidspunktene og de beregnede verdiene. `:.2f` skriver et tall med to desimaler. `ax.plot` gir en liste med én linje, og `linje, =` henter den ut slik at punktene kan få samme farge. `[::40]` velger hvert førtiende punkt fra det første. Prøv så med 81 tidspunkter i stedet for 801. Hvorfor blir tidene for toppene litt annerledes?
 
 ```{pyodide-python}
-#| label: laplace-impulse-capacitor-response
+#| label: laplace-impulse-scipy-step-check
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

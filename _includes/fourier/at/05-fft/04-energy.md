@@ -56,7 +56,7 @@ Konvolusjonsteoremet gir $Y[k]=F[k]G[k]$. Gang tall på samme plass og bruk inve
 Følg første runde med `n = 0`. Den indre løkken henter `g` på plass 0, 2 og 1 etter tur. Etter de tre produktene legger `y.append(verdi)` tallet $-4$ i listen.
 
 ```{pyodide-python}
-#| label: fourier-fft-cyclic-convolution
+#| label: fourier-fft-convolution-theorem
 import numpy as np
 
 f = [2, -1, 4]

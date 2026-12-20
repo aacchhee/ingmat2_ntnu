@@ -52,14 +52,10 @@ def module(name, seen=()):
     return {**config, "key": subject, "name": name, "paths": paths}
 
 
-def anchor(m):
-    return "fellesmodul" if m["key"] == "felles" else m["key"]
-
-
 def tables(modules):
     lines = ["::: {.course-overview}", ""]
     for m in modules:
-        lines.extend([f'## {m["title"]} {{#{anchor(m)}}}', ""])
+        lines.extend([f'## {m["title"]} {{#{m["key"]}}}', ""])
         if m.get("draft"):
             lines.extend(["*Prøveinnhold · Kapitlene er under utvikling og dekker ennå ikke pensum.*", ""])
         lines.extend(["| Nr. | Hva undersøker vi? | Matematisk innhold og anvendelser |",

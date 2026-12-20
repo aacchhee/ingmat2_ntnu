@@ -116,7 +116,7 @@ $$h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N],\quad n=0,1,\dots,N-1.$$
 I Python skriver vi $(n-m)\bmod N$ som `(n-m) % N`. Funksjonen `syklisk(f, g)` skal returnere listen `h` med $N$ tall. Nå gir `syklisk([2, -1, 4], [-3, 1, 2])` listen `[-6, 5, -9]`. Den skal gi `[-4, 13, -9]`, som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\,g[2]$ og $f[2]\,g[1]$. Se på hvilke verdier av `m` den indre løkken går gjennom, og sammenlign med summen i formelen.
 
 ```{py-exercise}
-#| label: fourier-fft-ring-convolution
+#| label: fourier-fft-cyclic-convolution
 #| caption: Syklisk konvolusjon
 #| task: "Syklisk konvolusjon fra fane 5.4 behandler listene som om de ligger på en ring. For to lister f og g med samme lengde $N$ er $h[n]=\\sum_{m=0}^{N-1} f[m]\\,g[(n-m)\\bmod N],\\quad n=0,1,\\dots,N-1.$ I Python skriver vi $(n-m)\\bmod N$ som (n-m) % N. Funksjonen syklisk(f, g) skal returnere listen h med $N$ tall. Nå gir syklisk([2, -1, 4], [-3, 1, 2]) listen [-6, 5, -9]. Den skal gi [-4, 13, -9], som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\\,g[2]$ og $f[2]\\,g[1]$. Se på hvilke verdier av m den indre løkken går gjennom, og sammenlign med summen i formelen."
 def syklisk(f, g):

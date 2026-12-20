@@ -9,7 +9,7 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 ## 3.1 Startbetingelser {#initial-data}
 {{< include /_includes/pde/at/03-transport/01-initial-data.md >}}
 
-## 3.2 Randbetingelser {#boundaries}
+## 3.2 Randbetingelser {#boundary-conditions}
 {{< include /_includes/pde/at/03-transport/02-boundaries.md >}}
 
 ## 3.3 Numerisk transport {#numerical-transport}

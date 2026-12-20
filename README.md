@@ -212,8 +212,11 @@ Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
 Etiketten har formen fag-kapittel-hva, med små engelske ord og bindestrek:
 modulmappen, for eksempel `optimisation` (`guide` i Python-veiledningen),
 kapittelmappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
-`pde-transport-characteristic-lines`. En feilsøkingsoppgave slutter på `-debug`.
-Ta ikke med studiested eller numre som bare gir plassen på siden.
+`pde-transport-characteristic-lines`. Feilsøkingsoppgaven i et kapittel heter
+fag-kapittel-debug, for eksempel `fourier-series-debug`. Har to varianter av et
+kapittel ulike feilsøkingsoppgaver, får den ene et ord eller to om oppgaven foran
+`-debug`, for eksempel `pde-grid-second-difference-debug`. Ta ikke med
+studiested eller numre som bare gir plassen på siden.
 Bruk samme etikett når et kapittel deles mellom emner. Emnekoden og siden
 skiller de lagrede svarene. Bygget stopper hvis en etikett brukes to ganger
 på samme side eller lagring blir slått av. Et kodevindu uten etikett får en

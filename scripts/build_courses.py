@@ -19,7 +19,7 @@ from threading import Lock
 import yaml
 from chapters import GUIDE, chapter_folder
 from course_links import Links, verify
-from overview import ROOT, anchor, module, read_yaml, tables
+from overview import ROOT, module, read_yaml, tables
 
 COURSES = ROOT / "courses"
 SITE = ROOT / "site"
@@ -60,7 +60,7 @@ def plan(code):
 def homepage(code, modules):
     note = " Modulene merket *Prøveinnhold* er under utvikling." if any(m.get("draft") for m in modules) else ""
     links = [f"[Python i nettleseren](pages/{GUIDE.name})"]
-    links.extend(f'[{m["title"]}](#{anchor(m)})' for m in modules)
+    links.extend(f'[{m["title"]}](#{m["key"]})' for m in modules)
     return f"""---
 title: "{code.upper()} · Matematikk 2"
 subtitle: "{CAMPUS[code[3]]}"
@@ -259,7 +259,7 @@ def check(output, code, modules, pages, preview=False):
                          "https://creativecommons.org/licenses/by-sa/4.0/deed.en")
     assert links.sidebar == ["./index.html", *["./" + url for url in lessons]], code
     assert links.overview == ["./" + url for url in lessons[1:]], code
-    assert all(anchor(m) in links.ids for m in modules), code
+    assert all(m["key"] in links.ids for m in modules), code
     for script in sorted((ROOT / "figures").glob("*.js")):  # resources in _quarto.yml
         copy = output / "figures" / script.name
         if not copy.is_file() or copy.read_bytes() != script.read_bytes():

@@ -59,7 +59,7 @@ Hva om vi bruker de 16 forsøkene på tilfeldige punkt i det samme kvadratet? N�
 `range(16)` gir heltallene 0 til 15. Det gir 16 runder i løkken. I hver runde trekker vi to koordinater. `uniform(-1, 1)` trekker et tall jevnt fordelt mellom $-1$ og $1$. Tallet i `seed` gjør at vi kan gjenta forsøket. Bytt 7 med 8 og sammenlign med gittersøket.
 
 ```{pyodide-python}
-#| label: optimisation-search-random-points
+#| label: optimisation-search-random-minimum
 import random
 
 random.seed(7)
@@ -74,7 +74,7 @@ print("Minste verdi:", best)
 Vi kan tegne hvert punkt med `plt.plot` med en gang vi har trukket det. Bruk samme tall i `seed` i de to kodevinduene hvis du vil sammenligne.
 
 ```{pyodide-python}
-#| label: optimisation-search-random-draws
+#| label: optimisation-search-random-points-plot
 import random
 import matplotlib.pyplot as plt
 
