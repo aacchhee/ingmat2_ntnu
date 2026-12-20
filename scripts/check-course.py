@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from chapters import GUIDE, PDE_PAGES, COMMON_PAGES, lesson_text
+from fences import bodies
 import ast
 import json
 import re
@@ -44,7 +45,7 @@ documents = {}
 for page in pages:
     source = lesson_text(page)
     output = page.with_suffix(".html").name
-    cells = re.findall(r"^```\{pyodide-python\}\n(.*?)^```", source, re.M | re.S)
+    cells = bodies(source, "pyodide-python")
     html = (site / "pages" / output).read_text(encoding="utf8")
     assert not re.search(r"\bDel\s+\d", html), page
     parser = Page()
@@ -63,7 +64,7 @@ for page in pages:
         assert numbers == [f"{part}.{i+1}" for i in range(parser.tabs)], page
         assert f"## {numbers[-1]} Basic python {{#basicpython quiz=basic-python}}" in source, page
         practice = source.split("{#basicpython quiz=basic-python}", 1)[1]
-        blocks = re.findall(r"^```\{py-exercise\}\n(.*?)^```", practice, re.M | re.S)
+        blocks = bodies(practice, "py-exercise")
         assert len(blocks) == len(parser.exercises) == 5, page
         rendered = [json.loads(row) for row in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", html)]
         assert len(rendered) == len(blocks), page

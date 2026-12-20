@@ -11,6 +11,7 @@ from numpy.testing import assert_allclose
 
 from overview import module
 from chapters import lesson_text
+from fences import bodies
 from check_debugging import check_printed_repair
 
 # Mistake, one-line repair and a line that only the repaired program prints.
@@ -41,10 +42,10 @@ def examples():
     for week, (slug, path) in enumerate(module("fourier")["paths"].items(), 1):
         text = lesson_text(path)
         assert text.count("::: {.panel-tabset}") == 1
-        assert text.count("```{py-exercise}") == 5
+        assert len(bodies(text, "py-exercise")) == 5
         assert f"## {week}.7 Basic python " in text
         debugging = []
-        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
+        for code in bodies(text, "pyodide-python"):
             label = re.search(r"^#\| label: (\S+)$", code, re.M)[1]
             if label.startswith("debug-"):
                 assert label == f"debug-fourier-{slug}", label

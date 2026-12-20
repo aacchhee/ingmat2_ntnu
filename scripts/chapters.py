@@ -1,6 +1,7 @@
 """Locate chapter materials and read the same tab sources as Quarto."""
 import re
 
+from fences import labelled
 from overview import MODULES, ROOT, module
 
 COMMON = module("felles")["paths"]
@@ -28,5 +29,4 @@ def lesson_text(source):
 
 
 def common_examples(chapter):
-    text = lesson_text(COMMON[chapter])
-    return re.findall(r"^```\{pyodide-python\}\n#\| label: (\S+)\n(.*?)^```", text, re.M | re.S)
+    return labelled(lesson_text(COMMON[chapter]))

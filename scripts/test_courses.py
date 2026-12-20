@@ -10,6 +10,7 @@ from urllib.parse import urljoin
 
 import overview
 from chapters import GUIDE, chapter_folder
+from fences import blocks
 from overview import module, tables
 
 import build_courses as courses
@@ -97,9 +98,9 @@ class Courses(unittest.TestCase):
                     self.assertTrue(content.strip(), path)
                     if source != GUIDE and number == len(tabs):
                         self.assertEqual(path.name, f"{number:02d}-basic-python.md")
-                        self.assertIn("```{py-exercise}", content)
+                        self.assertTrue(blocks(content, "py-exercise"), path)
                     else:
-                        self.assertNotIn("```{py-exercise}", content)
+                        self.assertFalse(blocks(content, "py-exercise"), path)
                     seen.add(path)
                     for asset in re.findall(r"/(_includes/[\w/-]+\.(?:svg|html|webp))\b", content):
                         self.assertEqual((root / asset).parent, folder)

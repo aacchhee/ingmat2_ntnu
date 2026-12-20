@@ -168,6 +168,23 @@ Forklar hva studenten skal endre og hva funksjonen skal returnere.
 I fellesmodulen sperrer `py-exercise.forbidden-imports` import av SymPy
 i de vurderte oppgavene. Studentene kan fortsatt bruke SymPy i kodevinduene.
 
+### Kodeblokker med punktum
+
+Skriv åpningen med punktum: ` ```{.py-exercise} ` for en vurdert oppgave og
+` ```{.pyodide-python} ` for et kodevindu. Alle Quarto-versjoner leser denne
+formen som en vanlig kodeblokk. Den eldre formen uten punktum,
+` ```{py-exercise} ` og ` ```{pyodide-python} `, gir samme oppgave og samme
+vindu, med samme merkelapp, lagrede svar og notatbok. En side kan blande
+formene.
+
+Kontrollskriptene leser blokkene med [`scripts/fences.py`](scripts/fences.py),
+så de godtar begge formene. `python scripts/fences.py` teller blokkene av hver
+form, og `python scripts/fences.py --migrate` skriver om de eldre åpningene.
+Bare åpningslinjen endres. `python scripts/check-fences.py` kontrollerer at
+eldre form, punktumform og en blanding gir samme blokker og samme oppsett med
+`# reuse:`. Etter `quarto render` kontrollerer den også at den installerte
+`pyodide-interaktiv` leser formene som kapitlene bruker.
+
 Behold oppgavens etikett når du redigerer. Legg testene etter `## TESTS ##`,
 en modelløsning etter `## RIGHT ##` og en vanlig feil etter `## WRONG ##`.
 Quarto kontrollerer svarene under byggingen. Med
@@ -229,7 +246,7 @@ undersøke ved å endre én verdi. Her er to eksempler du kan bruke som mal.
   `ani = FuncAnimation(...)` når du kopierer eksemplet. Den viser filmen
   både i nettleseren og i en Jupyter-notatbok.
 
-Legg koden i et `pyodide-python`-vindu i fanens Markdown-fil. Gi en ny kopi
+Legg koden i et ` ```{.pyodide-python} `-vindu i fanens Markdown-fil. Gi en ny kopi
 en egen, stabil `#| label:`. Ta med importene i vinduet, og prøv eksemplet
 fra en nyåpnet fane. Last også ned notatboken og kjør den fra starten.
 Kontroller eksemplene over med `python scripts/check-common-figures.py`

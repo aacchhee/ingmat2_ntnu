@@ -4,6 +4,8 @@ import re
 
 import numpy as np
 
+from fences import bodies
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,7 +55,7 @@ def check():
     checked = set()
     count = 0
     for path in sorted(paths):
-        for block in re.findall(r"^```\{py-exercise\}\n(.*?)^```", path.read_text(), re.M | re.S):
+        for block in bodies(path.read_text(), "py-exercise"):
             label = re.search(r"^#\| label: (\S+)", block, re.M)[1]
             starter, tests, model, wrong = re.split(r"^## (?:TESTS|RIGHT|WRONG) ##\n", block, flags=re.M)
             assert passes(model, tests), (path, label, "model")

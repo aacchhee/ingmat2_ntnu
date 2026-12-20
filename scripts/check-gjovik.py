@@ -12,6 +12,7 @@ from numpy.testing import assert_allclose
 
 from overview import ROOT, module
 from chapters import chapter_folder, lesson_text
+from fences import bodies
 
 
 def run(code, label):
@@ -29,7 +30,7 @@ def examples(name, figures=False):
     data = {}
     for slug, path in module(name)["paths"].items():
         text = lesson_text(path)
-        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
+        for code in bodies(text, "pyodide-python"):
             label = re.search(r"^#\| label: (.+)$", code, re.M)[1]
             assert label not in data, label
             env = run(code, label)

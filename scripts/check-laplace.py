@@ -13,6 +13,7 @@ import sympy as sp
 
 from overview import module
 from chapters import lesson_text
+from fences import bodies
 from check_debugging import check_printed_repair
 
 # Mistake, one-line repair and a line that only the repaired program prints.
@@ -33,7 +34,7 @@ def run_examples():
     examples = {}
     for slug, path in module("laplace/g")["paths"].items():
         debugging = []
-        for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", lesson_text(path), re.M | re.S):
+        for code in bodies(lesson_text(path), "pyodide-python"):
             label = re.search(r"^#\| label: (\S+)$", code, re.M)[1]
             if label.startswith("debug-"):
                 assert label == f"debug-laplace-g-{slug}", label
