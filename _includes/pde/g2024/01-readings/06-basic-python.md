@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du hvert sted til riktig kolonne etter om det blir varmere, blir kaldere eller har uendret temperatur. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du hvert sted til riktig kolonne etter om det blir varmere, blir kaldere eller har uendret temperatur. Hver oppgave kjøres for seg.
 
 #### 1. Sjekk varmeligningen
 

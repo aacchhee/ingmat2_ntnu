@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 sorterer du sju kombinasjoner av hastighet, avstand og tidssteg ved å dra dem på plass. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 sorterer du sju kombinasjoner av hastighet, avstand og tidssteg ved å dra dem på plass. Hver oppgave kjøres for seg.
 
 #### 1. Tid til måleren
 
@@ -77,16 +77,16 @@ def profil(x, c, t):
 ```
 #### 3. Ett steg med kopiering
 
-I fane 5.3 er $c\Delta t=h$, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør `kopier_steg(u, inn)` slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som `u`. Her er `u` en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og `inn` er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien `inn`, og at plass `i` får den gamle verdien `u[i-1]` for `i` = 1, 2, …, `len(u)-1`. Den siste gamle verdien renner ut av røret. Lag en kopi med `u.copy()`, og fyll den med en `for`-løkke over `range(1, len(u))`, som i fane 5.4. Ikke endre `u`. I fane 5.3 er `u` en vanlig liste, og der virker `[inn] + u[:-1]`. For en NumPy-array betyr `+` at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal `kopier_steg(np.array([0, 1, 0.5, 0]), 0.3)` gi `[0.3, 0, 1, 0.5]`.
+I fane 5.3 er $c\Delta t=h$, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør `kopier_steg(u, inn)` slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som `u`. Her er `u` en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og `inn` er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien `inn`, og at plass `i` får den gamle verdien `u[i-1]` for `i` = 1, 2, …, `len(u)-1`. Den siste gamle verdien renner ut av røret. En heltallsarray kan ikke lagre desimaltall. Lag en kopi med `u.astype(float)`, og fyll den med en `for`-løkke over `range(1, len(u))`, som i fane 5.4. Ikke endre `u`. I fane 5.3 er `u` en vanlig liste, og der virker `[inn] + u[:-1]`. For en NumPy-array betyr `+` at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal `kopier_steg(np.array([0, 1, 0.5, 0]), 0.3)` gi `[0.3, 0, 1, 0.5]`.
 
 ```{.py-exercise}
 #| label: pde-flow-copy-step
 #| caption: Ett steg med kopiering
-#| task: "I fane 5.3 er c·Δt = h, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør kopier_steg(u, inn) slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som u. Her er u en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og inn er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien inn, og at plass i får den gamle verdien u[i-1] for i = 1, 2, ..., len(u)-1. Den siste gamle verdien renner ut av røret. Lag en kopi med u.copy(), og fyll den med en for-løkke over range(1, len(u)), som i fane 5.4. Ikke endre u. I fane 5.3 er u en vanlig liste, og der virker [inn] + u[:-1]. For en NumPy-array betyr + at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal kopier_steg(np.array([0, 1, 0.5, 0]), 0.3) gi [0.3, 0, 1, 0.5]."
+#| task: "I fane 5.3 er c·Δt = h, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør kopier_steg(u, inn) slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som u. Her er u en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og inn er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien inn, og at plass i får den gamle verdien u[i-1] for i = 1, 2, ..., len(u)-1. Den siste gamle verdien renner ut av røret. En heltallsarray kan ikke lagre desimaltall. Lag en kopi med u.astype(float), og fyll den med en for-løkke over range(1, len(u)), som i fane 5.4. Ikke endre u. I fane 5.3 er u en vanlig liste, og der virker [inn] + u[:-1]. For en NumPy-array betyr + at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal kopier_steg(np.array([0, 1, 0.5, 0]), 0.3) gi [0.3, 0, 1, 0.5]."
 import numpy as np
 
 def kopier_steg(u, inn):
-    # Lag en kopi av u til de nye verdiene.
+    # En heltallsarray kan ikke lagre desimaltall. Lag en kopi av u til de nye verdiene.
     # Sett plass 0 lik inn, og hent de andre verdiene fra naboen til venstre.
     # Returner kopien.
     pass
@@ -95,13 +95,13 @@ def kopier_steg(u, inn):
 check(kopier_steg(__import__('numpy').array([0, 1, 0.5, 0]), 0.3), [0.3, 0, 1, 0.5], 'Plass 0 skal få inn, og plass i skal få den gamle verdien på plass i − 1. Svaret skal ha like mange tall som u.')
 check(kopier_steg(__import__('numpy').array([0.2, 0.4, 0.6, 0.8, 1.0]), 0), [0, 0.2, 0.4, 0.6, 0.8], 'Alle verdiene flytter seg én plass mot høyre, og den siste gamle verdien renner ut.')
 check(kopier_steg(kopier_steg(kopier_steg(__import__('numpy').array([0, 1.0, 0, 0, 0]), 0.3), 0.3), 0.3), [0.3, 0.3, 0.3, 0, 1], 'Med `inn = 0.3` kommer farget vann inn bak flekken, som i fane 5.3. Tre steg fra [0, 1, 0, 0, 0] skal gi [0.3, 0.3, 0.3, 0, 1], og da har toppen nådd utløpet.')
-all((check(len(kopier_steg(u, 0.5)), 3, 'Funksjonen skal ikke endre u. I fane 5.3 lagrer vi hver rad i bilder, og da må den gamle raden være uendret. Lag en kopi med u.copy() før du endrer noe.') and check(u, [0, 1, 0]) for u in [np.array([0, 1.0, 0])]))
+all((check(len(kopier_steg(u, 0.5)), 3, 'Funksjonen skal ikke endre u. I fane 5.3 lagrer vi hver rad i bilder, og da må den gamle raden være uendret. En heltallsarray kan ikke lagre desimaltall. Lag en kopi med u.astype(float) før du endrer noe.') and check(u, [0, 1, 0]) for u in [np.array([0, 1.0, 0])]))
 
 ## RIGHT ##
 import numpy as np
 
 def kopier_steg(u, inn):
-    ny = u.copy()
+    ny = u.astype(float)
     ny[0] = inn
     for i in range(1, len(u)):
         ny[i] = u[i-1]

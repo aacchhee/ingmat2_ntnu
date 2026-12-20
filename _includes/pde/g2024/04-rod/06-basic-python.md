@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 avgjør du for seks valg av $\kappa$, $h$ og $\Delta t$ om tidssteget er trygt, ved å dra hvert valg til riktig kolonne. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 avgjør du for seks valg av $\kappa$, $h$ og $\Delta t$ om tidssteget er trygt, ved å dra hvert valg til riktig kolonne. Hver oppgave kjøres for seg.
 
 #### 1. Vekten til en nabo
 
@@ -77,14 +77,14 @@ I fane 4.1 lager vi en ny rad med temperaturer ett tidssteg senere. Fullfør `eu
 - Endene holdes fast. Den nye raden har samme første og siste verdi som `u`.
 - På hver indre plass `i` er den nye verdien $M+r(V-2M+H)$, der $V$ er `u[i-1]`, $M$ er `u[i]` og $H$ er `u[i+1]`.
 
-Lag først en kopi med `u.copy()`. Gå så gjennom de indre plassene 1, 2, …, `len(u)-2` med en `for`-løkke, og skriv de nye verdiene inn i kopien. I fane 4.1 ga `range(1, 4)` plassene 1, 2 og 3 for en liste med fem tall. Sluttverdien 4 er ikke med. Her skal løkken virke for alle lengder av `u`, så sluttverdien må regnes ut fra `len(u)`. Ta $V$, $M$ og $H$ fra `u`, ikke fra kopien, slik at alle verdiene på høyre side er fra samme tid. Selve `u` skal ikke endres.
+En heltallsarray kan ikke lagre desimaltall. Lag først en kopi med `list(u)`. Gå så gjennom de indre plassene 1, 2, …, `len(u)-2` med en `for`-løkke, og skriv de nye verdiene inn i kopien. I fane 4.1 ga `range(1, 4)` plassene 1, 2 og 3 for en liste med fem tall. Sluttverdien 4 er ikke med. Her skal løkken virke for alle lengder av `u`, så sluttverdien må regnes ut fra `len(u)`. Ta $V$, $M$ og $H$ fra `u`, ikke fra kopien, slik at alle verdiene på høyre side er fra samme tid. Selve `u` skal ikke endres.
 
 For eksempel skal `euler_steg([60, 20, 20, 20, 20], 0.25)` gi `[60, 30, 20, 20, 20]`. Det er raden etter 1 sekund i tabellen i fane 4.1.
 
 ```{.py-exercise}
 #| label: pde-rod-euler-step
 #| caption: Ett tidssteg for hele staven
-#| task: "I fane 4.1 lager vi en ny rad med temperaturer ett tidssteg senere. Fullfør euler_steg(u, r) slik at den gjør ett slikt steg for hele staven. Her er u en liste eller en NumPy-array med temperaturene nå (minst tre tall), og r er nabovekten. Returner en ny liste eller array med like mange tall. Endene holdes fast. Den nye raden har samme første og siste verdi som u. På hver indre plass i er den nye verdien M + r(V - 2M + H), der V er u[i-1], M er u[i] og H er u[i+1]. Lag først en kopi med u.copy(). Gå så gjennom de indre plassene 1, 2, …, len(u)-2 med en for-løkke, og skriv de nye verdiene inn i kopien. I fane 4.1 ga range(1, 4) plassene 1, 2 og 3 for en liste med fem tall. Sluttverdien 4 er ikke med. Her skal løkken virke for alle lengder av u, så sluttverdien må regnes ut fra len(u). Ta V, M og H fra u, ikke fra kopien, slik at alle verdiene på høyre side er fra samme tid. Selve u skal ikke endres. For eksempel skal euler_steg([60, 20, 20, 20, 20], 0.25) gi [60, 30, 20, 20, 20]. Det er raden etter 1 sekund i tabellen i fane 4.1."
+#| task: "I fane 4.1 lager vi en ny rad med temperaturer ett tidssteg senere. Fullfør euler_steg(u, r) slik at den gjør ett slikt steg for hele staven. Her er u en liste eller en NumPy-array med temperaturene nå (minst tre tall), og r er nabovekten. Returner en ny liste eller array med like mange tall. Endene holdes fast. Den nye raden har samme første og siste verdi som u. På hver indre plass i er den nye verdien M + r(V - 2M + H), der V er u[i-1], M er u[i] og H er u[i+1]. En heltallsarray kan ikke lagre desimaltall. Lag først en kopi med list(u). Gå så gjennom de indre plassene 1, 2, …, len(u)-2 med en for-løkke, og skriv de nye verdiene inn i kopien. I fane 4.1 ga range(1, 4) plassene 1, 2 og 3 for en liste med fem tall. Sluttverdien 4 er ikke med. Her skal løkken virke for alle lengder av u, så sluttverdien må regnes ut fra len(u). Ta V, M og H fra u, ikke fra kopien, slik at alle verdiene på høyre side er fra samme tid. Selve u skal ikke endres. For eksempel skal euler_steg([60, 20, 20, 20, 20], 0.25) gi [60, 30, 20, 20, 20]. Det er raden etter 1 sekund i tabellen i fane 4.1."
 def euler_steg(u, r):
     # Lag en kopi av u til den nye raden.
     # Gå gjennom de indre plassene og regn ut ny verdi fra de gamle verdiene i u.
@@ -96,11 +96,11 @@ check(euler_steg([60, 20, 20, 20, 20], 0.25), [60, 30, 20, 20, 20], 'euler_steg(
 check(euler_steg([20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20], 0.25), [20, 20, 20, 20, 35, 50, 35, 20, 20, 20, 20], 'euler_steg([20, 20, 20, 20, 20, 80, 20, 20, 20, 20, 20], 0.25) skal gi [20, 20, 20, 20, 35, 50, 35, 20, 20, 20, 20], som etter første steg i fane 4.2. Går løkken gjennom alle de indre plassene, fra 1 til len(u)-2?')
 check(euler_steg([10.0, 30.0, 20.0, 50.0, 40.0], 0.1), [10, 27, 24, 46, 40], 'euler_steg([10.0, 30.0, 20.0, 50.0, 40.0], 0.1) skal gi [10, 27, 24, 46, 40]. Også plass 3, rett ved høyre ende, skal få en ny verdi.')
 check(euler_steg(__import__('numpy').array([0.0, 10.0, 40.0]), 0.1), [0, 12, 40], 'euler_steg skal også virke for en NumPy-array med bare ett indre punkt: euler_steg(np.array([0.0, 10.0, 40.0]), 0.1) skal gi [0, 12, 40].')
-all((check(euler_steg(u, 0.25), [20, 20, 20, 20, 30, 60], 'euler_steg([20, 20, 20, 20, 20, 60], 0.25) skal gi [20, 20, 20, 20, 30, 60], og listen u skal være uendret etter kallet. Lag en kopi med u.copy() og endre bare kopien.') and check(u, [20, 20, 20, 20, 20, 60]) for u in [[20, 20, 20, 20, 20, 60]]))
+all((check(euler_steg(u, 0.25), [20, 20, 20, 20, 30, 60], 'euler_steg([20, 20, 20, 20, 20, 60], 0.25) skal gi [20, 20, 20, 20, 30, 60], og listen u skal være uendret etter kallet. Lag en kopi med list(u) og endre bare kopien.') and check(u, [20, 20, 20, 20, 20, 60]) for u in [[20, 20, 20, 20, 20, 60]]))
 
 ## RIGHT ##
 def euler_steg(u, r):
-    ny = u.copy()
+    ny = list(u)
     for i in range(1, len(u)-1):
         ny[i] = u[i] + r*(u[i-1] - 2*u[i] + u[i+1])
     return ny

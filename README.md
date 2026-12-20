@@ -159,7 +159,9 @@ sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
 har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
-**Basic python** har fem vurderte oppgaver og én feilsøkingsoppgave per uke.
+**Basic python** har vanligvis fem vurderte oppgaver. I IMAG2024 er det
+seks. I oppgave 6 setter studentene kodelinjer i riktig rekkefølge.
+Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 Endringer her påvirker bare IMAG2024. Bygg den med
 `python scripts/build_courses.py imag2024`.
 
@@ -238,9 +240,10 @@ den er fane nummer fem, heter filen `05-basic-python.md`. Behold
 framdrift og delpoeng. Studenten kan trykke på et nummer for å gå til oppgaven.
 
 Et ferdig kapittel har vanligvis fem vurderte oppgaver og et prøvekapittel én.
+I IMAG2024 er en Parsons-oppgave nummer 6 i framdriftslinjen.
 Bruk `py-exercise`. Hver oppgave kjøres for seg og har et ferdig funksjonshode.
 I de tre første oppgavene erstatter studenten `pass` med egen kode.
-I de to siste endrer studenten et program som allerede kan kjøres.
+I oppgave 4 og 5 endrer studenten et program som allerede kan kjøres.
 Forklar hva studenten skal endre og hva funksjonen skal returnere.
 
 I fellesmodulen sperrer `py-exercise.forbidden-imports` import av SymPy
@@ -271,7 +274,7 @@ gratis delpoeng og flytter numrene i meldingene om tester som feiler.
 ### Feilsøking
 
 I hvert ferdige kapittel i PDE, fourieranalyse, Laplace på Gjøvik og optimering
-på Gjøvik får studentene også en sjette oppgave. De retter en feil i et vanlig
+på Gjøvik får studentene også en feilsøkingsoppgave. De retter en feil i et vanlig
 kodevindu uten automatisk vurdering. Opplys om feilen i oppgaveteksten og i en
 kodekommentar. La studenten finne rettingen. Hold statiske hint og løsningen
 utenfor studentens side.
