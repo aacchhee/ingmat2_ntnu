@@ -126,7 +126,8 @@ def prepare(code, work, modules, pages, preview=False):
         text = source.read_text(encoding="utf-8")
         if source != GUIDE:  # The guide is part of the shared site files.
             folder = chapter_folder(source)
-            shutil.copytree(folder, work / folder.relative_to(ROOT))
+            if folder.is_dir():  # a chapter without tab files has no folder; Quarto names a missing include
+                shutil.copytree(folder, work / folder.relative_to(ROOT))
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if source in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)

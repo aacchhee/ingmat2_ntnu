@@ -1,3 +1,5 @@
-# Gjøvik bruker kapitlene fra Ålesund og Trondheim. Legg en kapittelfil her, med fanene
-# i _includes/felles/g/, bare når Gjøvik trenger sin egen versjon av kapitlet.
+# Gjøvik bruker kapitlene fra Ålesund og Trondheim. Trenger Gjøvik sin egen versjon av et
+# kapittel, kopierer du kapittelfilen hit og fanemappen til _includes/felles/g/. Bytt så
+# /_includes/felles/at/ med /_includes/felles/g/ i include-linjene i kapittelfilen og i
+# figurstiene i fanene: et emne tar bare med kapitlets egen fanemappe (se README.md).
 extends: felles/at

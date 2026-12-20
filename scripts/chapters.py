@@ -1,10 +1,12 @@
 """Locate the chapter materials: the Python guide, the tab folder of each chapter and the files a chapter includes."""
 import re
 
-from fences import fenced
+from fences import fenced, relative
 from overview import MODULES, ROOT
 
 GUIDE = ROOT / "pages/guide-00-python.qmd"
+# A course build copies all of _includes/site/ and, of the other folders in _includes/, only chapter_folder(chapter).
+SITE_INCLUDES = ROOT / "_includes/site"
 # Quarto reads an include only when the line holds nothing else and has one space after {{< and before >}}:
 # {{< include /_includes/laplace/g/04-impulse/03-jumps.md >}}
 INCLUDE = re.compile(r"""^\s*\{\{< include\s+("[^"]*"|'[^']*'|[^"'\s]+)\s* >\}\}\s*$""")
@@ -14,7 +16,11 @@ def chapter_folder(source):
     """Use the source module's campus even when a course inherits the chapter."""
     if source == GUIDE:
         return ROOT / "_includes/site/all/00-python"
-    subject, campus = source.parent.relative_to(MODULES).parts
+    try:
+        subject, campus = source.parent.relative_to(MODULES).parts
+    except ValueError:  # not modules/<fag>/<sted>/
+        raise ValueError(f"{relative(source)}: legg kapitlet i en studiestedsmappe, "
+                         "for eksempel modules/<fag>/at/") from None
     return ROOT / "_includes" / subject / campus / source.stem.removeprefix(subject + "-")
 
 

@@ -19,13 +19,14 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 4. **Forhåndsvis ett kapittel** fra det aktiverte miljøet:
    `quarto preview modules/<fag>/<sted>/<kapittel>.qmd`, for eksempel
    `modules/laplace/g/laplace-04-impulse.qmd` eller
-   `modules/felles/at/felles-01-surfaces.qmd`. Første gang bygger `quarto preview` alle kapitlene
-   (noen minutter), og den stopper hvis ett av dem feiler. Etterpå tar et
-   kapittel omtrent ti sekunder. `quarto render` med samme fil bygger bare ditt
-   kapittel, på omtrent ti sekunder. Har du endret en fanefil under `_includes`,
-   lagrer du kapitlets `.qmd`-fil på nytt og laster siden på nytt. Quarto
-   stopper med en melding hvis en etikett er brukt to ganger, et oppgavevalg er
-   ukjent eller `## RIGHT ##`/`## WRONG ##` ikke stemmer med testene.
+   `modules/felles/at/felles-01-surfaces.qmd`. Første gang bygger
+   `quarto preview` alle kapitlene (noen minutter), og den stopper hvis ett av
+   dem feiler. Etterpå tar et kapittel omtrent ti sekunder. `quarto render` med
+   samme fil bygger bare ditt kapittel, på omtrent ti sekunder. Har du endret en
+   fanefil under `_includes`, lagrer du kapitlets `.qmd`-fil på nytt og laster
+   siden på nytt. Quarto stopper med en melding hvis en etikett er brukt to
+   ganger, et oppgavevalg er ukjent eller `## RIGHT ##`/`## WRONG ##` ikke
+   stemmer med testene.
 5. **Bare Python?** `python scripts/check-examples.py _includes/<fag>/<sted>/<nn-kapittel>`,
    for eksempel `_includes/laplace/g/04-impulse`, kjører kodevinduene i kapitlet
    på noen sekunder uten å bygge sidene. Kapitlets `.qmd`-fil virker også.
@@ -76,8 +77,9 @@ kjøre dem selv (se [Forhåndsvis kapitlene](#forhåndsvis-kapitlene)).
 - **Fanenumrene.** En fanetittel i et fagkapittel begynner med kapittel- og
   fanenummer, for eksempel `## 4.3 Fra hopp til impulser`. En `##`-overskrift
   i en fanefil blir en ekstra fane uten nummer, så kontrollen melder fra om den.
-- **Filer og lenker.** Filene og figurene fanene viser, finnes, og Quarto kan
-  lese hver `include`-linje. Lenkene på de ferdige sidene virker.
+- **Filer og lenker.** Filene og figurene fanene viser, finnes og ligger i
+  kapitlets egen fanemappe eller i `_includes/site/`, og Quarto kan lese hver
+  `include`-linje. Lenkene på de ferdige sidene virker.
 
 GitHub Actions kjører alle `scripts/check-*.py` og bygger deretter alle tolv
 emnene. Byggingen sjekker også lagringen, lenkene og at eksemplene ikke
@@ -142,8 +144,13 @@ modules:
 Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
 fag i et emne. I fellesmodulen og fourieranalyse har `g/module.yml` bare
 `extends`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
-av et kapittel, legger du kapittelfilen med samme navn i `modules/<fag>/g/` og
-fanene i `_includes/<fag>/g/`. De andre kapitlene kommer fortsatt fra `at`.
+av et kapittel, kopierer du kapittelfilen med samme navn til `modules/<fag>/g/`
+og fanemappen til `_includes/<fag>/g/`. Bytt så `/_includes/<fag>/at/` med
+`/_includes/<fag>/g/` i `include`-linjene i kapittelfilen og i figurstiene i
+fanene. Et emne tar bare med kapitlets egen fanemappe, så hvert kapittel i `g`
+trenger sin egen mappe i `_includes/<fag>/g/`.
+`python scripts/check-chapters.py` melder fra om en sti som peker utenfor. De
+andre kapitlene kommer fortsatt fra `at`.
 
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
 har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har

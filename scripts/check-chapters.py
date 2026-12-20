@@ -8,6 +8,8 @@ file and line:
 - a tab file has no ## heading, since Quarto would show it as an extra tab without a number;
 - Quarto reads every include line, and every file a tab includes, and every figure under
   /_includes/ (.svg, .html, .webp), exists, also when the chapter is built in a course;
+- those files lie in the chapter's own tab folder or in _includes/site/, the only folders of
+  _includes/ a course build copies for the chapter (a chapter copied from at/ to g/ must point to g/);
 - every code block is closed.
 
     python scripts/check-chapters.py
@@ -15,7 +17,7 @@ file and line:
 import re
 import sys
 
-from chapters import GUIDE, chapter_folder, include, prose
+from chapters import GUIDE, SITE_INCLUDES, chapter_folder, include, prose
 from fences import ROOT, Unclosed, relative
 from overview import MODULES
 
@@ -76,6 +78,14 @@ def references(numbered, chapter, name):
     return found, problems
 
 
+def elsewhere(found, source, name, tab):
+    """The problems of the files in `found` that a course build does not copy for the chapter `source`."""
+    folder = chapter_folder(source)
+    return [f"{name}:{at}: {written} ligger utenfor kapitlets fanemappe {relative(folder)}/ ({tab}) – "
+            f"et emne tar bare med den og _includes/site/, så skriv for eksempel /{relative(folder / path.name)}"
+            for at, written, path in found if not {folder, SITE_INCLUDES} & set(path.parents)]
+
+
 def check(source):
     """The problems of one chapter, and its number of tabs."""
     chapter = relative(source)
@@ -83,14 +93,17 @@ def check(source):
         lines = prose(source.read_text(encoding="utf-8"), chapter)
     except Unclosed as error:
         return [str(error)], 0
-    number = re.match(r"\d+", chapter_folder(source).name)
+    try:
+        number = re.match(r"\d+", chapter_folder(source).name)
+    except ValueError as error:  # a chapter outside modules/<fag>/<sted>/
+        return [str(error)], 0
     problems, found = [], tabs(lines)
     for position, (line, title, body) in enumerate(found, 1):
         label = re.sub(r"\s*\{[^{}]*\}$", "", title)  # without {#mål quiz=...}
         if source != GUIDE and number and not title.startswith(f"{int(number[0])}.{position} "):
             problems.append(f"{chapter}:{line}: fanetittelen «{label}» må begynne med «{int(number[0])}.{position} »")
         files, wrong = references(body, source, chapter)
-        problems += wrong
+        problems += wrong + elsewhere(files, source, chapter, f"fanen «{label}»")
         for at, written, path in files:
             if not path.is_file():
                 problems.append(f"{chapter}:{at}: {written} finnes ikke (fanen «{label}»)")
@@ -107,7 +120,7 @@ def check(source):
                          "bruk ### for overskrifter i en fane"
                          for inner, text in top_level(content) if text.startswith("## ")]
             shown, wrong = references(enumerate(content, 1), source, name)
-            problems += wrong
+            problems += wrong + elsewhere(shown, source, name, f"fanen «{label}» i {chapter}")
             problems += [f"{name}:{inner}: {written} finnes ikke (fanen «{label}» i {chapter})"
                          for inner, written, figure in shown if not figure.is_file()]
     return problems, len(found)
