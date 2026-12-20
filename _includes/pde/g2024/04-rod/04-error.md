@@ -11,7 +11,7 @@ Ved $t=0$ kjenner vi derfor alle startverdiene. Vi bruker bare disse og randverd
 Vi velger $n$ intervaller langs staven og $m$ tidssteg fram til tiden $T$. Da er $h=4/n$ og $\Delta t=T/m$. Legg merke til at `range(1, n)` hopper over begge endene. De ligger fast på 20 °C.
 
 ```{pyodide-python}
-#| label: rod-g-feil
+#| label: pde-rod-euler-error
 import numpy as np
 import matplotlib.pyplot as plt
 

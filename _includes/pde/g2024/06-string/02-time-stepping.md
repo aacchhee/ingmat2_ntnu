@@ -34,7 +34,7 @@ $$
 Med null starthastighet og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et punkt med $V=H=0$, $M=2$ cm og starthastighet 1 cm/s. Sett $h=1$ m, $c=1$ m/s og $\Delta t=0{,}5$ s. Regn ut de tre bidragene før du kjører.
 
 ```{pyodide-python}
-#| label: string-g-fart
+#| label: pde-string-initial-velocity
 V, M, H = 0, 2, 0
 w = 1
 dt = 0.5
@@ -52,7 +52,7 @@ Leddet med starthastigheten gir $+0{,}5$ cm og krumningen gir $-0{,}5$ cm. Punkt
 Vi går tilbake til $\nu=1$. Tenk deg at begge naboene og midten har utslag null nå. Prøv `forrige` lik 2 og deretter $-2$.
 
 ```{pyodide-python}
-#| label: string-g-minne
+#| label: pde-string-previous-value
 venstre = 0
 hoyre = 0
 forrige = 2

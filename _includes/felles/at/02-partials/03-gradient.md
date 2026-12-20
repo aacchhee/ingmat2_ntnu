@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Retning](#tema-2-3-1) · [Utregning](#tema-2-3-2) · [Gradient](#tema-2-3-3) · [Tolkning](#tema-2-3-4) · [Klatring](#tema-2-3-5)
+[Retning](#direction) · [Utregning](#directional-derivative) · [Gradient](#gradient) · [Tolkning](#gradient-field) · [Klatring](#along-gradient)
 :::
 
 ### Den deriverte som lineær avbildning
@@ -8,7 +8,7 @@ I 2.1 fant vi stigningen i én retning ved å følge en linje gjennom et punkt. 
 
 Vi forutsetter her at $f$ er deriverbar i punktet vi undersøker. Det er for eksempel nok at de partiellderiverte finnes og er kontinuerlige i en omegn av punktet.
 
-### Retningens betydning for stigningen {#tema-2-3-1}
+### Retningens betydning for stigningen {#direction}
 
 La $f$ være en skalar funksjon på et åpent område i $\mathbb R^m$. Når $f$ er deriverbar i $\vec{x}$, kan vi tilnærme endringen i funksjonsverdien med en lineær avbildning av forflytningen $\vec{h}$,
 
@@ -40,7 +40,7 @@ Df(\vec{x})=
 \end{pmatrix}.
 $$
 
-### Fra partiellderiverte til retningsderivert {#tema-2-3-2}
+### Fra partiellderiverte til retningsderivert {#directional-derivative}
 
 Nå kan vi multiplisere raden med kolonnevektoren $\vec{n}$ for å finne stigningen,
 
@@ -80,7 +80,7 @@ $$
 = \frac{1}{\sqrt{5}}(-2\cdot 1 + 1\cdot (-2)) = \frac{-4}{\sqrt{5}}.
 $$
 
-### Gradienten i et punkt {#tema-2-3-3}
+### Gradienten i et punkt {#gradient}
 
 Vi får *gradienten* ved å skrive de partiellderiverte i en kolonne. Den er altså den transponerte av raden $Df(\vec{x})$,
 
@@ -147,7 +147,7 @@ $$
 \frac{\vec{x}}{\|\vec{x}\|^3}
 $$
 
-### Gradienten som vektorfelt {#tema-2-3-4}
+### Gradienten som vektorfelt {#gradient-field}
 
 I hvilken retning stiger terrenget mest akkurat der vi står? For en enhetsvektor $\vec{n}$ og en gradient som er forskjellig fra null, kan vi bruke vinkelen $\alpha$ mellom dem til å skrive
 
@@ -173,7 +173,7 @@ I fysikken møter vi den samme avhengigheten av avstanden i Newtons gravitasjons
 Vi tegner brønnen med sirkler rundt origo. Hvert punkt er bestemt av avstanden $r$ og vinkelen $v$. Vi starter med $r=0{,}1$ fordi vi ikke kan dele på null.
 
 ```{pyodide-python}
-#| label: felles-all-partials-potential
+#| label: felles-partials-potential-well
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -192,7 +192,7 @@ plt.show()
 Nå vil vi se hvilken vei gradienten peker. Med `quiver` tegner vi en pil i hvert punkt. Pilene har lik lengde, og fargen viser hvor bratt det er. Hvor finner du de største verdiene på fargeskalaen?
 
 ```{pyodide-python}
-#| label: felles-all-partials-gradient-field
+#| label: felles-partials-gradient-field
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -214,7 +214,7 @@ fig.colorbar(piler, ax=ax, label="Lengden av gradienten")
 plt.show()
 ```
 
-### Eksempel 4 – bevegelse langs gradienten {#tema-2-3-5}
+### Eksempel 4 – bevegelse langs gradienten {#along-gradient}
 
 Alle pilene i figuren er tegnet like lange for at vi skal se retningene tydelig. Fargen viser lengden av gradienten, $1/r^2$, på en logaritmisk skala. Når vi halverer avstanden til origo, blir stigningen i den bratteste retningen fire ganger så stor.
 

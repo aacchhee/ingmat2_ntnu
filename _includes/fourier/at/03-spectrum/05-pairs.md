@@ -19,7 +19,7 @@ Med $\alpha=1$ er realdelen $1/(1+\omega^2)$ og imaginærdelen $-\omega/(1+\omeg
 Prøv to ulike verdier av `a`. Legg merke til både høyden ved null og hvor langt ut vi må gå før høyden er halvert.
 
 ```{pyodide-python}
-#| label: fourier-avtakende
+#| label: fourier-spectrum-decay-transform
 import numpy as np
 import matplotlib.pyplot as plt
 

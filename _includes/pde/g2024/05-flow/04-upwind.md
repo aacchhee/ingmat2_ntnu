@@ -24,7 +24,7 @@ Løs for $u_i^{j+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til
 Vi tar et 10 m langt rør, klart vann i innløpet og $c=2$ m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.
 
 ```{pyodide-python}
-#| label: flow-g-oppstroms
+#| label: pde-flow-upwind-comparison
 import numpy as np
 import matplotlib.pyplot as plt
 

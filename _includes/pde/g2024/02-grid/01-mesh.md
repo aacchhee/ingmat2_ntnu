@@ -11,7 +11,7 @@ Fem målepunkter gir fire mellomrom. Når vi deler en stav med lengde $L$ i $n$ 
 `np.linspace` fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni.
 
 ```{pyodide-python}
-#| label: rod-g-gitter
+#| label: pde-grid-measuring-points
 import numpy as np
 
 L = 4

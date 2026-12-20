@@ -41,7 +41,7 @@ I den nederste grafen ligger den prikkete linjen ved $-3$ dB. Endre `w0` til 500
 `np.logspace(1, 5, 501)` gir 501 vinkelfrekvenser fra 10 til $10^5$ rad/s, jevnt fordelt på en logaritmisk skala. `semilogx` tegner med logaritmisk frekvensakse. Med `where="post"` holder `step` hver verdi fram til neste punkt, så det ideelle filteret hopper fra 0 til 1 ved 1000 rad/s.
 
 ```{pyodide-python}
-#| label: laplace-hoypass
+#| label: laplace-filters-high-pass-gain
 import numpy as np
 import matplotlib.pyplot as plt
 

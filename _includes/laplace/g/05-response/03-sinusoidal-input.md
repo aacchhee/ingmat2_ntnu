@@ -5,7 +5,7 @@
 `np.interp` trekker rette linjer mellom verdiene 0, 3, 0 og 0 ved 0, 1, 4 og 7 sekunder og gir pådraget i hvert tidspunkt i `t`. I `tid, y, _` lagrer vi tidspunktene i `tid` og responsen i `y`. Understreken betyr at vi legger det tredje resultatet til side.
 
 ```{pyodide-python}
-#| label: laplace-lsim
+#| label: laplace-response-lsim-pulse
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

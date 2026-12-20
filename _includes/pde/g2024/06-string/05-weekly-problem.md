@@ -14,7 +14,7 @@ Modellstrengen fra fane 6.1 er 10 m lang, begge endene står fast og $c=1$ m/s. 
    Bestem $B$ fra starthastigheten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både $h$ og $\Delta t$ og gjenta.
 
 ```{pyodide-python}
-#| label: string-g-oppgave
+#| label: pde-string-rest-or-velocity
 #| task: "En 10 m lang streng med faste ender og c=1 m/s starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og starthastighet sin(pi x/10) cm/s. Bruk ν=1/2. Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s."
 #| feedback-policy: basic-python
 import numpy as np

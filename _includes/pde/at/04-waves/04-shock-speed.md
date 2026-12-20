@@ -13,7 +13,7 @@ Den numeriske metoden glatter ut spranget. Dette kalles numerisk viskositet. Vi 
 Hvor langt rekker sjokket ved $t=0{,}8$? Kjør først med de opprinnelige verdiene. Bytt så bare sluttiden `T = 1.6` til `T = 0.8` og sjekk plasseringen av den svarte linjen i siste bilde.
 
 ```{pyodide-python}
-#| label: pde-at-waves-shock-speed
+#| label: pde-waves-shock-speed
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

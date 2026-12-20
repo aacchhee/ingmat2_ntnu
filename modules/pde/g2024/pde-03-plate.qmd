@@ -29,5 +29,5 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 :::
 
 ::: {.lesson-related}
-**Se også** · [Endring i stigning](pde-02-grid.qmd#pde-2-3) · [Varme i en stav](pde-04-rod.qmd#oppdater)
+**Se også** · [Endring i stigning](pde-02-grid.qmd#differences) · [Varme i en stav](pde-04-rod.qmd#oppdater)
 :::

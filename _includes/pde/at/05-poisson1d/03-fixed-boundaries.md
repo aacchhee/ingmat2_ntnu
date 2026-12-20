@@ -37,10 +37,10 @@ $$
 
 Her er $I_m$ identitetsmatrisen og $\vec e_i$ kolonne $i$ i denne matrisen. Leddet $\omega^2 I_m$ legger $\omega^2$ til hvert tall på hoveddiagonalen i $L$. Hvis vi bare har ett indre punkt, går begge randbidragene inn i den samme ligningen.
 
-Prøv først $\omega=1$ og $f(x)=0$. Sett så `omega = 0`. Kjenner du igjen den rette linjen fra [5.1](#pde-8-1)?
+Prøv først $\omega=1$ og $f(x)=0$. Sett så `omega = 0`. Kjenner du igjen den rette linjen fra [5.1](#boundary-values)?
 
 ```{pyodide-python}
-#| label: pde-at-poisson1d-fixed-boundaries
+#| label: pde-poisson1d-fixed-boundaries
 import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la

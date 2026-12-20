@@ -30,7 +30,7 @@ Da må vi løse et lineært system i hvert steg. I koden under bruker vi forleng
 I `U0[i, j]` kommer $x$ først og $y$ sist, som i kapittel 7. `imshow` tegner `U0.T` med første bilderad nederst, slik at $x$ øker mot høyre og $y$ oppover. Vi viser bare de indre punktene. I `u` lagrer vi alle de indre verdiene i én vektor per tidspunkt. Med `m = n = 20` får vi derfor 10 000 rader med 400 temperaturer i hver.
 
 ```{pyodide-python}
-#| label: pde-at-heat2d-euler
+#| label: pde-heat2d-euler-plate
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -140,12 +140,12 @@ ax.set_title("Starttemperatur i de indre punktene")
 plt.show()
 ```
 
-### Temperaturen ved ett tidspunkt {#pde-11-3}
+### Temperaturen ved ett tidspunkt {#snapshot}
 
-Kjør først Euler-metoden øverst i [denne fanen](#pde-11-2). Hver rad i `u` inneholder temperaturene ved ett tidspunkt. Rad 0 er starttilstanden. Bruk `step` til å velge en rad mellom 0 og `N - 1`.
+Kjør først Euler-metoden øverst i [denne fanen](#temperature-map). Hver rad i `u` inneholder temperaturene ved ett tidspunkt. Rad 0 er starttilstanden. Bruk `step` til å velge en rad mellom 0 og `N - 1`.
 
 ```{pyodide-python}
-#| label: pde-at-heat2d-temperature
+#| label: pde-heat2d-temperature-snapshot
 # Kjør først Euler-metoden i vinduet over.
 import numpy as np
 import matplotlib.pyplot as plt
@@ -170,6 +170,6 @@ ax.set_title(f"Temperatur i platen ved t = {t[step]:.4f}")
 plt.show()
 ```
 
-Prøv `step` lik 0, 500, 2000 og 9999. Hvor på platen avtar temperaturen raskest i starten? Ved senere tidspunkter nærmer temperaturen seg [likevektstilstanden fra kapittel 7](pde-07-poisson2d.qmd#pde-10-5).
+Prøv `step` lik 0, 500, 2000 og 9999. Hvor på platen avtar temperaturen raskest i starten? Ved senere tidspunkter nærmer temperaturen seg [likevektstilstanden fra kapittel 7](pde-07-poisson2d.qmd#solution-error).
 
 Hvis du øker `N` og beholder samme sluttid, blir tidssteget mindre. Da viser samme `step` et tidligere tidspunkt i simuleringen.

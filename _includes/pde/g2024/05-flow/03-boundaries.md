@@ -9,7 +9,7 @@ Vi regner først med $c=2$ m/s, avstand $h=0{,}5$ m og tidssteg $\Delta t=0{,}25
 `[i/2 for i in range(21)]` lager en vanlig Python-liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen `u` gir én fargestyrke for hver posisjon, fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste, og `u[1:]` betyr alle unntatt den første. Med `+` setter vi to lister etter hverandre. Slik legger vi til en verdi for det nye vannet helt til venstre. Prøv å endre `inn = 0` til `inn = 0.3`.
 
 ```{pyodide-python}
-#| label: flow-g-film
+#| label: pde-flow-outlet-animation
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 

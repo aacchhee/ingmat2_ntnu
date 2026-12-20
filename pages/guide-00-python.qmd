@@ -19,5 +19,5 @@ title: "Python i nettleseren"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Kurveplott og flater](felles-01-surfaces.qmd#visualisering) · [Rutenett i NumPy](pde-02-grid.qmd#pde-2-2)
+**Se også** · [Kurveplott og flater](felles-01-surfaces.qmd#visualisering) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
 :::

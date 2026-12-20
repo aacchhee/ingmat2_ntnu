@@ -6,13 +6,13 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 
 ::: {.panel-tabset}
 
-## 8.1 Start- og randverdier {#pde-11-1}
+## 8.1 Start- og randverdier {#initial-boundary}
 {{< include /_includes/pde/at/08-heat2d/01-initial-boundary-data.md >}}
 
-## 8.2 Temperatur i 3D {#pde-11-2}
+## 8.2 Temperatur i 3D {#temperature-map}
 {{< include /_includes/pde/at/08-heat2d/02-temperature-map.md >}}
 
-## 8.3 Temperatur over tid {#pde-11-4}
+## 8.3 Temperatur over tid {#temperature-over-time}
 {{< include /_includes/pde/at/08-heat2d/03-animation.md >}}
 
 ## 8.4 Basic python {#basicpython quiz=basic-python}
@@ -21,5 +21,5 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 :::
 
 ::: {.lesson-related}
-**Se også** · [Eulers metode i én dimensjon](pde-06-heat1d.qmd#pde-9-3) · [Kroneckerprodukt](pde-07-poisson2d.qmd#pde-10-3) · [Randbetingelser i 2D](pde-07-poisson2d.qmd#pde-10-4)
+**Se også** · [Eulers metode i én dimensjon](pde-06-heat1d.qmd#euler) · [Kroneckerprodukt](pde-07-poisson2d.qmd#matrix) · [Randbetingelser i 2D](pde-07-poisson2d.qmd#edge-values)
 :::

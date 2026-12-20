@@ -3,7 +3,7 @@
 Fullfør `steg(l)`. Returner lengden av hvert intervall når l meter deles i 4 like intervaller. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: pde-g-mesh
+#| label: pde-mesh-step-length
 #| caption: Avstand mellom målepunkter
 #| task: Fullfør steg(l). Returner lengden av hvert intervall når l meter deles i 4 like intervaller.
 def steg(l):

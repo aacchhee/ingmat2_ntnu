@@ -3,7 +3,7 @@
 Fullfør `stigning(a, b)`. Returner gjennomsnittlig temperaturendring per meter fra a til b grader over 2 meter. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: pde-g-slope
+#| label: pde-slope-temperature-gradient
 #| caption: Endring langs en stav
 #| task: Fullfør stigning(a, b). Returner gjennomsnittlig temperaturendring per meter fra a til b grader over 2 meter.
 def stigning(a, b):

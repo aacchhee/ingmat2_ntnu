@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Middelverdisetningen](#tema-4-2-1) · [Cauchys middelverdisetning](#tema-4-2-2) · [Feilestimering](#tema-4-2-3)
+[Middelverdisetningen](#mean-value-theorem) · [Cauchys middelverdisetning](#cauchy-mean-value) · [Feilestimering](#error-bounds)
 :::
 
 ### Feilen i en Taylortilnærming {#feilen-i-en-taylor-tilnærming}
@@ -12,7 +12,7 @@ $$
 
 Indeksen $k$ forteller hvilken derivert vi skal bruke for å anslå den absolutte feilen $|R_k(x)|$.
 
-### Middelverdisetningen {#tema-4-2-1}
+### Middelverdisetningen {#mean-value-theorem}
 
 La $x_0$ og $x$ være to forskjellige tall. Vi skriver $I$ for det lukkede intervallet med disse endepunktene, uansett hvilket tall som er størst.
 
@@ -73,7 +73,7 @@ $$
 ligger i intervallet $(1,3)$. Hver tangent har ligningen $y=f(a)+(x-a)$.
 
 ```{pyodide-python}
-#| label: felles-all-taylor-mean-value
+#| label: felles-taylor-mean-value
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -95,9 +95,9 @@ plt.legend()
 plt.show()
 ```
 
-### Cauchys middelverdisetning {#tema-4-2-2}
+### Cauchys middelverdisetning {#cauchy-mean-value}
 
-**Beviset i dette avsnittet er ikke pensum.** Du kan gå rett til [feilgrensene](#tema-4-2-3).
+**Beviset i dette avsnittet er ikke pensum.** Du kan gå rett til [feilgrensene](#error-bounds).
 
 La $f$ og $g$ være kontinuerlige på $I$ og deriverbare i det indre av $I$. Anta i tillegg at $g'(t)\ne0$ i hele det indre. Da er $g(x)\ne g(x_0)$ ved middelverdisetningen, og Cauchys middelverdisetning gir et tall $a$ strengt mellom $x_0$ og $x$ slik at
 
@@ -149,7 +149,7 @@ $$
 
 siden den deriverte av orden $k$ er null for $P_{k-1}$ og én for $g_k$. Vi ganger med $g_k(x)$ og skriver $a$ for $a_k$.
 
-### Feilgrenser for Taylorpolynomer {#tema-4-2-3}
+### Feilgrenser for Taylorpolynomer {#error-bounds}
 
 La $k\ge1$ være et heltall, og la $f$ ha $k$ kontinuerlige deriverte på det lukkede intervallet $I$ med endepunkter $x_0$ og $x$. Når $x\ne x_0$, gir **Taylors teorem** med restledd på Lagranges form
 

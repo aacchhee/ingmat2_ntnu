@@ -35,7 +35,7 @@ Her er $a=1$. Arealet under hver fargede kurve er $F(s)$ for den valgte verdien 
 `plt.subplots()` gir oss figuren `fig` og tegneområdet `ax`. Løkken gjentar de innrykkede linjene først med `s = 0.5` og så med `s = 2`. Med `if s > -1` viser vi $F(s)$ i tegnforklaringen bare når integralet konvergerer. `ax.plot` tegner kurven og `ax.fill_between` fargelegger området ned til tidsaksen. I tegnforklaringen skriver `:.3f` verdien av $F(s)$ med tre desimaler. `np.trapezoid` regner ut arealet tilnærmet med smale trapeser.
 
 ```{pyodide-python}
-#| label: laplace-vekter
+#| label: laplace-transform-weighted-area
 import numpy as np
 import matplotlib.pyplot as plt
 

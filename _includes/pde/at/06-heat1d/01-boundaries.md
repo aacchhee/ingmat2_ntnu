@@ -18,7 +18,7 @@ Vi kan for eksempel oppgi temperaturen i hver ende (Dirichletbetingelser) eller 
 
 I tillegg trenger vi en initialbetingelse $u(x,0)=g(x)$. Den forteller oss hvordan temperaturen er fordelt i staven når vi starter.
 
-Gå til [6.2 Fra rom til tid](#pde-9-2) for å regne på en stav med to endepunkter. Du kan lese om varmekjernen senere.
+Gå til [6.2 Fra rom til tid](#space-to-time) for å regne på en stav med to endepunkter. Du kan lese om varmekjernen senere.
 
 ### Fordypning utenfor pensum – analytiske løsninger
 
@@ -85,4 +85,4 @@ er positiv for alle $t>0$, selv om $u(2,0)=0$.
 
 Det oppvarmede stykket påvirker altså temperaturen i $x=2$ uansett hvor kort tid som har gått. I denne modellen sprer informasjonen seg uendelig fort!
 
-Vi vender tilbake til [staven med to endepunkter i 6.2](#pde-9-2).
+Vi vender tilbake til [staven med to endepunkter i 6.2](#space-to-time).

@@ -45,7 +45,7 @@ $$
 Her er $f(t)=e^{-|t|}$. Prøv å redusere `a` fra 6 til 2. Hva skjer med avstanden mellom de to kopiene?
 
 ```{pyodide-python}
-#| label: fourier-baere
+#| label: fourier-convolution-carrier-modulation
 import numpy as np
 import matplotlib.pyplot as plt
 

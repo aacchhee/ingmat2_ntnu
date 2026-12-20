@@ -52,7 +52,7 @@ I figuren til venstre bruker vi forlengs Euler med 1000 tidspunkter, altså 999 
 **Før du kjører.** Finn `for r in [0.44, 0.60]`. Hvilken av de to feilkurvene tror du vokser? Bruk stabilitetsgrensen til å begrunne svaret.
 
 ```{pyodide-python}
-#| label: pde-at-heat1d-euler
+#| label: pde-heat1d-euler-stability
 import numpy as np
 import matplotlib.pyplot as plt
 

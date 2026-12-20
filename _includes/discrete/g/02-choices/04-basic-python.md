@@ -3,7 +3,7 @@
 Fullfør `valg(a, b)`. Returner antall kombinasjoner av én skjorte og én bukse med a skjorter og b bukser. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: discrete-g-choices
+#| label: discrete-choices-outfit-combinations
 #| caption: Valgmuligheter
 #| task: Fullfør valg(a, b). Returner antall kombinasjoner av én skjorte og én bukse med a skjorter og b bukser.
 def valg(a, b):

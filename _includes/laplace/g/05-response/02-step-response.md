@@ -38,7 +38,7 @@ For en overføringsfunksjon $(a_1s+a_0)/(b_2s^2+b_1s+b_0)$ skriver vi `signal.lt
 Kjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. `ax.plot` gir en liste med én linje, og `linje, =` henter den ut slik at punktene kan få samme farge. `[::15]` velger hvert femtende punkt, så du kan se kurven mellom punktene.
 
 ```{pyodide-python}
-#| label: laplace-standard
+#| label: laplace-response-impulse-and-step
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

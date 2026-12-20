@@ -17,7 +17,7 @@ Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. I 
 ![](/_includes/optimisation/g/04-models/parabel.webp){width=430 fig-alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden."}
 
 ```{pyodide-python}
-#| label: opti-g-models-parabel
+#| label: opt-models-line-or-parabola
 import numpy as np
 import matplotlib.pyplot as plt
 

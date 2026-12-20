@@ -20,7 +20,7 @@ Dette kalles en **sentral differanse** fordi vi går like langt til begge sider 
 ### Sammenlign tre stigningstall
 
 ```{pyodide-python}
-#| label: rod-g-stigning
+#| label: pde-grid-three-slopes
 V, M, H = 60, 30, 20
 h = 1
 print("Til venstre:", (M-V)/h)
@@ -50,7 +50,7 @@ $$
 Vi prøver med $u(x)=x^3$. Da er den nøyaktige verdien $u'(1)=3$.
 
 ```{pyodide-python}
-#| label: grid-g-orden
+#| label: pde-grid-slope-accuracy
 def tredjegrad(x):
     return x**3
 

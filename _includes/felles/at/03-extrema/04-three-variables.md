@@ -83,7 +83,7 @@ I origo er $t=0$. Da er egenverdiene $-\sqrt2$, $0$ og $\sqrt2$. Vi har altså e
 Prøv å endre `t` i koden. Funksjonen `np.linalg.eigh` gir egenverdiene i stigende rekkefølge. Kolonnene i matrisen med egenvektorer følger samme rekkefølge. En egenverdi som er nøyaktig null, kan vises som et svært lite tall på grunn av avrunding. Ser du for eksempel `-6.07e-18` i midten når `t = 0`, er den eksakte egenverdien null. Fortegnet til hver egenvektor kan også variere.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-three-variables
+#| label: felles-extrema-three-variables
 import numpy as np
 
 # Velg et punkt på den kritiske kurven.

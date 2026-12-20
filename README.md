@@ -188,12 +188,14 @@ Endringer her påvirker bare IMAG2024. Bygg den med
 
 ## Navigasjon og kodevinduer
 
-Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
-`## 7.3 Matrise og randverdier {#pde-10-3}`. Bruk `###` for underoverskrifter
+Bruk én `.panel-tabset` per side. Gi hver ny fane et lenkemål med ett eller
+to ord om innholdet, uten nummer, for eksempel
+`## 7.3 Matrise og randverdier {#matrix}`. Da virker lenkene også når fanene
+får nye numre. Bruk `###` for underoverskrifter
 i fanefilene (`##` gir en ny fane), og korte lenker i `.lesson-jumps` inne i
 lange faner. Forrige og neste fane hentes fra overskriftene. Legg lenker til
 beslektede temaer i `.lesson-related` etter fanene, for eksempel
-`[Kroneckerprodukt](pde-07-poisson2d.qmd#pde-10-3)`.
+`[Kroneckerprodukt](pde-07-poisson2d.qmd#matrix)`.
 
 Du kan starte i hvilken som helst fane. Kodevinduene på en side bruker
 samme Python-miljø. Ved fanebytte eller omstart kjører du vinduene i den
@@ -205,8 +207,11 @@ fanens eget kodevindu. Det studentene ser i vinduet, er det som kjøres og
 kommer med i Jupyter.
 
 Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
-For nye kodevinduer kan du bruke modul, studiested, kapittel og tema,
-for eksempel `pde-at-transport-characteristics`.
+Etiketten har formen fag-kapittel-hva, med små engelske ord og bindestrek:
+faget (`felles`, `fourier`, `laplace`, `opt`, `pde`, `discrete` eller `guide`),
+kapittelmappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
+`pde-transport-characteristic-lines`. En feilsøkingsoppgave slutter på `-debug`.
+Ta ikke med studiested eller numre som bare gir plassen på siden.
 Bruk samme etikett når et kapittel deles mellom emner. Emnekoden og siden
 skiller de lagrede svarene. Bygget stopper hvis en etikett brukes to ganger
 på samme side eller lagring blir slått av. Et kodevindu uten etikett får en

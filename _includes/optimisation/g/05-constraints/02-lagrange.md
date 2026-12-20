@@ -4,7 +4,7 @@ Skriv kravet som $g(x,y)=x+y-2=0$. Øker vi $x$ med 1 km, må vi redusere $y$ me
 
 I punktet $(1,1)$ er $\nabla f=(2,2)^T$. Også her får vi $\nabla f\cdot\vec v=2-2=0$. Veien og sirkelen har felles tangent, og begge gradientene står vinkelrett på denne tangenten.
 
-Hvorfor gjelder dette mer generelt? Langs en glatt nivåkurve er funksjonsverdien konstant. Endringsraten langs kurven er derfor null. I et punkt med tangentvektor $\vec v$ er denne raten [skalarproduktet](felles-02-partials.qmd#tema-2-3-3) av gradienten og $\vec v$. Dermed står en gradient som er ulik null, vinkelrett på nivåkurven.
+Hvorfor gjelder dette mer generelt? Langs en glatt nivåkurve er funksjonsverdien konstant. Endringsraten langs kurven er derfor null. I et punkt med tangentvektor $\vec v$ er denne raten [skalarproduktet](felles-02-partials.qmd#gradient) av gradienten og $\vec v$. Dermed står en gradient som er ulik null, vinkelrett på nivåkurven.
 
 I et ekstremalpunkt som ikke er et endepunkt på kurven, må også endringsraten til $f$ langs kurven være null. Når $\nabla g\ne 0$, må derfor $\nabla f$ være et multiplum av $\nabla g$, også når $\nabla f$ selv er null.
 
@@ -36,7 +36,7 @@ Tallet $\lambda$ forteller i tillegg hvor raskt den minste verdien av $f$ endrer
 Husk at $\lambda$ er ukjent, akkurat som $x$ og $y$. Endre `x` og `y` til et annet punkt på veien, for eksempel $(0,2)$. Prøv så flere verdier av `lam`. Finnes det en verdi som gir avvik null i begge gradientligningene?
 
 ```{pyodide-python}
-#| label: opti-g-constraints-lagrange
+#| label: opt-constraints-lagrange-check
 x, y = 1, 1
 lam = 2
 print("Avvik fra veikravet:", x+y-2)

@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Linearisering](#tema-4-3-1) · [Andre orden](#tema-4-3-2) · [Kritiske punkter](#tema-4-3-3) · [Restledd](#tema-4-3-4)
+[Linearisering](#linearisation) · [Andre orden](#quadratic-approximation) · [Kritiske punkter](#critical-points) · [Restledd](#remainder)
 :::
 
 ### Taylorpolynomer i flere variabler
@@ -14,7 +14,7 @@ $$
 
 der $P_k$ er Taylorpolynomet av orden $k$ og $R_{k+1}$ er restleddet.
 
-### Lineær tilnærming {#tema-4-3-1}
+### Lineær tilnærming {#linearisation}
 
 Et polynom av grad høyst én i to variabler har formen
 
@@ -76,7 +76,7 @@ $$
 I punktet $(a,a)$ er høyden $z_0=\sqrt{9-2a^2}$, og begge de partiellderiverte er $-a/z_0$. Vi tegner et lite utsnitt av halvkulen i blått. `plot_wireframe` legger et oransje nett over flaten for å vise tangentplanet. Kjør først med `a = 0` og så med `a = 2`. Hvorfor må vi velge et lite utsnitt for å holde oss innenfor sirkelen når vi er nær kanten?
 
 ```{pyodide-python}
-#| label: felles-all-taylor-tangent-plane
+#| label: felles-taylor-tangent-plane
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -94,7 +94,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="z")
 plt.show()
 ```
 
-### Tilnærming av andre orden {#tema-4-3-2}
+### Tilnærming av andre orden {#quadratic-approximation}
 
 Et polynom av grad høyst to i to variabler kan skrives på formen
 
@@ -157,7 +157,7 @@ Ved $(1,1)$ er $f(1,1)=\sqrt7\approx2{,}646$. Tangentplanet gir høyden $3$, men
 Hvor mye mindre blir feilen når vi tar med andregradsleddene? Prøv med `x = 1` og `y = 1`. Halver deretter begge koordinatene.
 
 ```{pyodide-python}
-#| label: felles-all-taylor-approximation-error
+#| label: felles-taylor-approximation-error
 from math import sqrt
 
 x, y = 1, 1
@@ -170,7 +170,7 @@ print("Feil med andre grad:", abs(p2-hoyde))
 Vi bruker det samme oransje nettet for $P_2$. Det ligger så nær halvkulen at det er vanskelig å se forskjellen. Derfor tegner vi også den absolutte feilen $|R_3|=|f-P_2|$ i en egen figur. Hvor er feilen størst?
 
 ```{pyodide-python}
-#| label: felles-all-taylor-quadratic-surface
+#| label: felles-taylor-quadratic-surface
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -192,7 +192,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="Absolutt feil")
 plt.show()
 ```
 
-### Sammenhengen med kritiske punkter {#tema-4-3-3}
+### Sammenhengen med kritiske punkter {#critical-points}
 
 I et kritisk punkt $\vec x_0$ er $Df(\vec x_0)=\vec 0^T$. For en funksjon med kontinuerlige andrederiverte i nærheten har vi
 
@@ -211,7 +211,7 @@ Dette forklarer [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#kritis
 
 Hvis minst én av de to egenverdiene er null, kan vi ikke avgjøre typen med denne testen. For eksempel har $x^4+y^4$ og $x^4-y^4$ begge nullmatrisen som hessematrise i origo. Den første har et minimum der, og den andre har et sadelpunkt.
 
-### Restledd og nøyaktighet {#tema-4-3-4}
+### Restledd og nøyaktighet {#remainder}
 
 **Dette avsnittet og eksempel 3 er ikke pensum.**
 

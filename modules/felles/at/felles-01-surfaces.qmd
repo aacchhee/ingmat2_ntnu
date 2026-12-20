@@ -21,5 +21,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd#partiellderiverte) · [Rutenett i NumPy](pde-02-grid.qmd#pde-2-2)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partiellderiverte) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
 :::

@@ -56,7 +56,7 @@ $$
 Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?
 
 ```{pyodide-python}
-#| label: laplace-frekvenser
+#| label: laplace-response-sine-steady-state
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

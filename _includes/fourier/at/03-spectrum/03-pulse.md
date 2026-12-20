@@ -22,7 +22,7 @@ Ved $\omega=0$ gir integralet arealet 2. Vi bruker denne verdien i stedet for å
 For den gjentatte pulsen er $Lc_n=F(n\Delta\omega)$. Vi ganger med $L$ for å sammenligne høydene. Prøv `L = 4`, `8` og `20`. `np.arange(-40, 41)` gir heltallene fra $-40$ til $40$. Sluttverdien 41 er ikke med. NumPy bruker `np.sinc(x)` for $\sin(\pi x)/(\pi x)$ med verdi 1 i null.
 
 ```{pyodide-python}
-#| label: fourier-pulstog
+#| label: fourier-spectrum-pulse-train
 import numpy as np
 import matplotlib.pyplot as plt
 

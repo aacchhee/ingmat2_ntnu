@@ -11,7 +11,7 @@ $$
 For eksempel flytter toppen i fane 5.1 seg fra 2 m til 8 m med 2 m/s. Da skal `tid(2, 8, 2)` gi $6/2=3$.
 
 ```{py-exercise}
-#| label: pde-g24-flow-tid
+#| label: pde-flow-arrival-time
 #| caption: Tid til måleren
 #| task: "Hvor lang tid bruker toppen av fargeflekken fra fane 5.1 på å nå en måler lenger nede i røret? Fullfør tid(start, sted, c) slik at den returnerer svaret i sekunder, som et tall. Toppen starter ved start meter, og måleren står ved sted meter, til høyre for toppen. Vannet strømmer mot høyre med hastigheten c > 0 m/s. Toppen må flytte seg sted − start meter, og den flytter seg c meter hvert sekund. Tiden er derfor (sted − start)/c. For eksempel flytter toppen i fane 5.1 seg fra 2 m til 8 m med 2 m/s. Da skal tid(2, 8, 2) gi 6/2 = 3."
 def tid(start, sted, c):
@@ -45,7 +45,7 @@ $$
 med toppen 1 ved 2 m. Fullfør `profil(x, c, t)` slik at den returnerer fargestyrken $f(x-ct)$ i alle posisjonene i `x`, som en NumPy-array med like mange tall som `x`. Her er `x` en NumPy-array med posisjoner i meter, for eksempel fra `np.linspace`. Hastigheten `c` er i m/s og kan være negativ, og `t` er tiden i sekunder. Regn ut $x-ct$ for hele arrayen på én gang. Bruk så `np.maximum` og `abs` som i fane 5.1. Vanlig `max` virker ikke på en hel array. For eksempel har toppen flyttet seg fra 2 m til 8 m etter 3 s med $c=2$ m/s. Da skal `profil(np.array([7.5, 8, 8.5]), 2, 3)` gi `[0.5, 1, 0.5]`.
 
 ```{py-exercise}
-#| label: pde-g24-flow-profil
+#| label: pde-flow-traced-profile
 #| caption: Fargen langs hele røret
 #| task: "I fane 5.1 finner vi fargestyrken langs hele røret ved å spore vannet bakover til stedet det var ved start: u(x,t) = f(x − ct). Startprofilen er trekanten f(z) = max(0, 1 − |z − 2|), med toppen 1 ved 2 m. Fullfør profil(x, c, t) slik at den returnerer fargestyrken f(x − ct) i alle posisjonene i x, som en NumPy-array med like mange tall som x. Her er x en NumPy-array med posisjoner i meter, for eksempel fra np.linspace. Hastigheten c er i m/s og kan være negativ, og t er tiden i sekunder. Regn ut x − ct for hele arrayen på én gang. Bruk så np.maximum og abs som i fane 5.1. Vanlig max virker ikke på en hel array. For eksempel har toppen flyttet seg fra 2 m til 8 m etter 3 s med c = 2 m/s. Da skal profil(np.array([7.5, 8, 8.5]), 2, 3) gi [0.5, 1, 0.5]."
 import numpy as np
@@ -80,7 +80,7 @@ def profil(x, c, t):
 I fane 5.3 er $c\Delta t=h$, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør `kopier_steg(u, inn)` slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som `u`. Her er `u` en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og `inn` er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien `inn`, og at plass `i` får den gamle verdien `u[i-1]` for `i` = 1, 2, …, `len(u)-1`. Den siste gamle verdien renner ut av røret. Lag en kopi med `u.copy()`, og fyll den med en `for`-løkke over `range(1, len(u))`, som i fane 5.4. Ikke endre `u`. I fane 5.3 er `u` en vanlig liste, og der virker `[inn] + u[:-1]`. For en NumPy-array betyr `+` at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal `kopier_steg(np.array([0, 1, 0.5, 0]), 0.3)` gi `[0.3, 0, 1, 0.5]`.
 
 ```{py-exercise}
-#| label: pde-g24-flow-kopier
+#| label: pde-flow-copy-step
 #| caption: Ett steg med kopiering
 #| task: "I fane 5.3 er c·Δt = h, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør kopier_steg(u, inn) slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som u. Her er u en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og inn er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien inn, og at plass i får den gamle verdien u[i-1] for i = 1, 2, ..., len(u)-1. Den siste gamle verdien renner ut av røret. Lag en kopi med u.copy(), og fyll den med en for-løkke over range(1, len(u)), som i fane 5.4. Ikke endre u. I fane 5.3 er u en vanlig liste, og der virker [inn] + u[:-1]. For en NumPy-array betyr + at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal kopier_steg(np.array([0, 1, 0.5, 0]), 0.3) gi [0.3, 0, 1, 0.5]."
 import numpy as np
@@ -128,7 +128,7 @@ $$
 Løkken over `i` er kopiert fra varmeligningen i uke 4. Der har begge endene fast temperatur. Nå endres derfor aldri verdien i det siste punktet. Farge som kommer til utløpet, blir borte, og fargen som lå der ved start, blir liggende. I et rør skal vannet strømme fritt ut, slik fane 5.1 og 5.3 viser. Bare innløpet har fast verdi. Se på hvilke plasser løkken over `i` går gjennom, og rett koden. For eksempel skal `oppstrom(np.array([0, 0, 1, 0.0]), 0.5, 1)` gi `[0, 0, 0.5, 0.5]`, fordi det siste punktet skal få $(1-0{,}5)\cdot 0+0{,}5\cdot 1=0{,}5$. Nå gir koden `[0, 0, 0.5, 0]`. Når du prøver funksjonen selv, må minst ett av tallene i arrayen skrives med punktum, som `0.0`. Ellers kan arrayen bare lagre hele tall.
 
 ```{py-exercise}
-#| label: pde-g24-flow-utlop
+#| label: pde-flow-upwind-outlet
 #| caption: Vannet skal renne ut
 #| task: "Funksjonen oppstrom(u, nu, m) skal ta m tidssteg med oppstrømsmetoden fra fane 5.4 og returnere fargestyrken etter siste steg som en NumPy-array. Her er u en NumPy-array med fargestyrken ved start, nu er couranttallet ν med 0 < ν ≤ 1, og m er antall steg, et helt tall. Vannet strømmer mot høyre, og rent vann kommer inn på plass 0. Alle de andre punktene skal få ny verdi med formelen u_i^(j+1) = (1 − ν)·u_i^j + ν·u_(i−1)^j. Løkken over i er kopiert fra varmeligningen i uke 4. Der har begge endene fast temperatur. Nå endres derfor aldri verdien i det siste punktet. Farge som kommer til utløpet, blir borte, og fargen som lå der ved start, blir liggende. I et rør skal vannet strømme fritt ut, slik fane 5.1 og 5.3 viser. Bare innløpet har fast verdi. Se på hvilke plasser løkken over i går gjennom, og rett koden. For eksempel skal oppstrom(np.array([0, 0, 1, 0.0]), 0.5, 1) gi [0, 0, 0.5, 0.5], fordi det siste punktet skal få (1 − 0,5)·0 + 0,5·1 = 0,5. Nå gir koden [0, 0, 0.5, 0]. Når du prøver funksjonen selv, må minst ett av tallene i arrayen skrives med punktum, som 0.0. Ellers kan arrayen bare lagre hele tall."
 import numpy as np
@@ -179,7 +179,7 @@ def oppstrom(u, nu, m):
 Programmet følger fargeflekken fra fane 5.1 med oppstrømsmetoden fra fane 5.4. Røret er 10 m langt og er delt i `n` intervaller med lengde $h=10/n$. Hastigheten er $c=2$ m/s, og rent vann kommer inn. Programmet tar `m` tidssteg på til sammen 5 s. En fast måler står ved $x=8$ m, som i fane 5.2. Funksjonen `maalinger(n, m)` skal returnere en liste med de $m+1$ verdiene måleren registrerer ved tidene $0, \Delta t, 2\Delta t, \dots, 5$ s, der $\Delta t=5/m$. Toppen må flytte seg 6 m med 2 m/s, så den skal nå måleren etter 3 s. Med `n = 20` og `m = 20` er $\Delta t=0{,}25$ s og $\nu=1$. Da skal `maalinger(20, 20)[12]` være 1, fordi måling nummer 12 er ved 3 s. Nå er det `maalinger(20, 20)[4]` som er 1, ved 1 s. Feilen er at koden leser av feil punkt. I arrayene `x` og `u` ligger plass nummer `i` ved $x=ih$ meter, ikke ved $i$ meter. Rett koden slik at den virker for alle `n` som er delelige med 5, for eksempel 10, 20 og 40. En plass i en array må være et helt tall, så bruk `round`.
 
 ```{py-exercise}
-#| label: pde-g24-flow-maaler
+#| label: pde-flow-sensor-readings
 #| caption: Måleren ved 8 m
 #| task: "Programmet følger fargeflekken fra fane 5.1 med oppstrømsmetoden fra fane 5.4. Røret er 10 m langt og er delt i n intervaller med lengde h = 10/n. Hastigheten er c = 2 m/s, og rent vann kommer inn. Programmet tar m tidssteg på til sammen 5 s. En fast måler står ved x = 8 m, som i fane 5.2. Funksjonen maalinger(n, m) skal returnere en liste med de m + 1 verdiene måleren registrerer ved tidene 0, Δt, 2Δt, ..., 5 s, der Δt = 5/m. Toppen må flytte seg 6 m med 2 m/s, så den skal nå måleren etter 3 s. Med n = 20 og m = 20 er Δt = 0,25 s og ν = 1. Da skal maalinger(20, 20)[12] være 1, fordi måling nummer 12 er ved 3 s. Nå er det maalinger(20, 20)[4] som er 1, ved 1 s. Feilen er at koden leser av feil punkt. I arrayene x og u ligger plass nummer i ved x = i·h meter, ikke ved i meter. Rett koden slik at den virker for alle n som er delelige med 5, for eksempel 10, 20 og 40. En plass i en array må være et helt tall, så bruk round."
 import numpy as np
@@ -298,7 +298,7 @@ Hver linje gir $c$, $h$ og $\Delta t$ for oppstrømsmetoden, der naboen hentes f
 Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null.
 
 ```{pyodide-python}
-#| label: debug-g24-flow
+#| label: pde-flow-debug
 #| task: "Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

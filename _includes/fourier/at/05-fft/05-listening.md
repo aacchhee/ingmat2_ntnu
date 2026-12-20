@@ -9,7 +9,7 @@ Ved halv fart bruker vi de samme prøvene over to sekunder. Tonene blir 220 og 6
 ### Tegn både signalet og spekteret
 
 ```{pyodide-python}
-#| label: fourier-toner
+#| label: fourier-fft-tone-spectrum
 import numpy as np
 import matplotlib.pyplot as plt
 

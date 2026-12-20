@@ -3,7 +3,7 @@
 Fullfør `transform(s)`. Returner verdien av 1/s for et positivt tall s. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: laplace-at-transform
+#| label: laplace-transform-constant-signal
 #| caption: Fra tid til transform
 #| task: Fullfør transform(s). Returner verdien av 1/s for et positivt tall s.
 def transform(s):

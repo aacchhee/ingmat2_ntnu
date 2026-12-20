@@ -24,7 +24,7 @@ $$
 Prøv $\theta=\pi/3$. Hvilke deler av pilene opphever hverandre når vi legger dem sammen?
 
 ```{pyodide-python}
-#| label: fourier-piler
+#| label: fourier-spectrum-complex-arrows
 import numpy as np
 import matplotlib.pyplot as plt
 

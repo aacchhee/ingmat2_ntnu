@@ -24,7 +24,7 @@ Her må intervallet fra $u_{\min}$ til $u_{\max}$ dekke alle verdiene vi bruker 
 
 ### Oppgave om konstant transporthastighet
 
-Sett $f(u)=au$ inn i oppdateringen og i CFL-betingelsen. Får du igjen formelen og kravet til tidssteget fra [3.3 Numerisk transport](pde-03-transport.qmd#pde-3-3)?
+Sett $f(u)=au$ inn i oppdateringen og i CFL-betingelsen. Får du igjen formelen og kravet til tidssteget fra [3.3 Numerisk transport](pde-03-transport.qmd#numerical-transport)?
 
 ### Fluksen i Burgers ligning
 
@@ -36,14 +36,14 @@ $$
 x=x_0+g(x_0)t.
 $$
 
-Tegn linjene fra $x_0=0$ og $x_0=1$ når $g(0)=1$ og $g(1)=0$. Hvilken tar igjen den andre? Der linjene møtes, kan ikke én glatt løsning ha begge verdiene. Ved et sprang bruker vi bevaringsformen $u_t+(u^2/2)_x=0$ og den integrerte balansen fra [4.1](#pde-6-1).
+Tegn linjene fra $x_0=0$ og $x_0=1$ når $g(0)=1$ og $g(1)=0$. Hvilken tar igjen den andre? Der linjene møtes, kan ikke én glatt løsning ha begge verdiene. Ved et sprang bruker vi bevaringsformen $u_t+(u^2/2)_x=0$ og den integrerte balansen fra [4.1](#conservation).
 
 Alle tre animasjonene kan kjøres direkte. Vi bruker et stort intervall $[-4,4]$ slik at vi kan studere bølgen rundt sentrum. Vi lar verdiene langt ute på hver side fortsette forbi endepunktene. Disse verdiene brukes som ekstra naboer i den numeriske formelen. De er valgt ut fra startprofilen i hvert forsøk.
 
 **Se først på startprofilen.** Finn linjen med `u0` i hver av fanene 4.3–4.5. Sammenlign den røde startprofilen med den blå kurven. Hva skjer når vi bytter om venstre og høyre verdi i de to siste forsøkene? Du kan la funksjonen som regner ut ett steg, stå uendret.
 
 ```{pyodide-python}
-#| label: pde-at-waves-flux
+#| label: pde-waves-burgers-flux
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -89,4 +89,4 @@ plt.yticks([])
 plt.show()
 ```
 
-**Fordypning.** Hvordan kan vi ellers finne fluksen mellom to naboceller med ulike verdier? Godunovs metode løser et lokalt problem med én konstant verdi på hver side av et sprang. Et slikt problem kalles et *Riemann-problem*. Vi ser eksempler på slike startprofiler i [4.4](#pde-6-4) og [4.5](#pde-6-5).
+**Fordypning.** Hvordan kan vi ellers finne fluksen mellom to naboceller med ulike verdier? Godunovs metode løser et lokalt problem med én konstant verdi på hver side av et sprang. Et slikt problem kalles et *Riemann-problem*. Vi ser eksempler på slike startprofiler i [4.4](#shock-speed) og [4.5](#rarefaction).

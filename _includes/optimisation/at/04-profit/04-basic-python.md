@@ -3,7 +3,7 @@
 Fullfør `fortjeneste(i, k)`. Du får inntekten som `i` og kostnaden som `k`, begge i kroner. Returner fortjenesten. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: optimisation-at-profit
+#| label: opt-profit-income-minus-cost
 #| caption: Fortjeneste
 #| task: Fullfør fortjeneste(i, k). Du får inntekten som i og kostnaden som k, begge i kroner. Returner fortjenesten.
 def fortjeneste(i, k):

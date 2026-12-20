@@ -27,5 +27,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Visualisering](felles-01-surfaces.qmd#visualisering) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk partiellderivasjon](pde-02-grid.qmd#pde-2-4)
+**Se også** · [Visualisering](felles-01-surfaces.qmd#visualisering) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk partiellderivasjon](pde-02-grid.qmd#derivatives)
 :::

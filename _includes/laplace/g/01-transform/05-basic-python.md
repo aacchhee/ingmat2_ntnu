@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Funksjonen `dempet(a, s)` skal gi laplacetransformen av en spenning som avtar, $f(t)=e^{-at}$, som i fane 1.1. Der fant vi $F(s)=\frac{1}{s+a}$. Fullfør `dempet(a, s)` slik at den returnerer denne verdien som et tall. Anta at $s>0$ og $a\geq 0$. Med $a=0$ er signalet konstant lik 1, og da blir svaret $1/s$. For eksempel skal `dempet(1, 2)` gi $1/(2+1)=1/3\approx 0{,}3333$.
 
 ```{py-exercise}
-#| label: laplace-g-transform-dempet
+#| label: laplace-transform-decaying-voltage
 #| caption: En avtakende spenning
 #| task: "Funksjonen dempet(a, s) skal gi laplacetransformen av en spenning som avtar, f(t) = e^(-at), som i fane 1.1. Der fant vi F(s) = 1/(s+a). Fullfør dempet(a, s) slik at den returnerer denne verdien som et tall. Anta at s > 0 og a ≥ 0. Med a = 0 er signalet konstant lik 1, og da blir svaret 1/s. For eksempel skal dempet(1, 2) gi 1/(2+1) = 1/3 ≈ 0,3333."
 def dempet(a, s):
@@ -31,7 +31,7 @@ def dempet(a, s):
 Funksjonen `cos_sin_par(b, s)` skal gi transformene av $\cos(bt)$ og $\sin(bt)$ på én gang, slik vi fant dem i fane 1.2. For reell $s>0$ er $\frac{1}{s-jb}=\frac{s}{s^2+b^2}+j\,\frac{b}{s^2+b^2}$. Realdelen er transformen av $\cos(bt)$, og imaginærdelen er transformen av $\sin(bt)$. Fullfør `cos_sin_par(b, s)`. Regn først ut det komplekse tallet $z=1/(s-jb)$. I Python skriver vi $j$ som `1j`, så $jb$ blir `1j*b`. Returner så et par med realdelen først og imaginærdelen etterpå. `z.real` gir realdelen og `z.imag` gir imaginærdelen. Anta at $s>0$ og at $b$ er et reelt tall. For eksempel er $1/(1-2j)=(1+2j)/5$, så `cos_sin_par(2, 1)` skal gi paret `(0.2, 0.4)`.
 
 ```{py-exercise}
-#| label: laplace-g-transform-cos-sin
+#| label: laplace-transform-cos-sin-pair
 #| caption: Cosinus og sinus fra én brøk
 #| task: "Funksjonen cos_sin_par(b, s) skal gi transformene av cos(bt) og sin(bt) på én gang, slik vi fant dem i fane 1.2. For reell s > 0 er 1/(s - jb) = s/(s^2 + b^2) + j·b/(s^2 + b^2). Realdelen er transformen av cos(bt), og imaginærdelen er transformen av sin(bt). Fullfør cos_sin_par(b, s). Regn først ut det komplekse tallet z = 1/(s - jb). I Python skriver vi j som 1j, så jb blir 1j*b. Returner så et par med realdelen først og imaginærdelen etterpå. z.real gir realdelen og z.imag gir imaginærdelen. Anta at s > 0 og at b er et reelt tall. For eksempel er 1/(1 - 2j) = (1 + 2j)/5, så cos_sin_par(2, 1) skal gi paret (0.2, 0.4)."
 def cos_sin_par(b, s):
@@ -62,7 +62,7 @@ def cos_sin_par(b, s):
 Funksjonen `ledd_for_ledd(c, a, s)` skal gi laplacetransformen av et signal med flere ledd, $f(t)=c_0e^{-a_0t}+c_1e^{-a_1t}+\dots$. Transformen er lineær, så vi kan regne ledd for ledd, som i fane 1.2. Da blir $F(s)=\frac{c_0}{s+a_0}+\frac{c_1}{s+a_1}+\dots$, altså brøken fra oppgave 1 for hvert ledd, ganget med tallet foran. Tallet $c_k$ står i `c[k]`, og $a_k$ står i `a[k]`. Listene `c` og `a` er like lange og har minst ett tall. Med $a_k=0$ er leddet konstanten $c_k$, og brøken blir $c_k/s$. Anta at $s>0$ og at alle $a_k\geq 0$. Returner $F(s)$ som et tall. Start med summen 0, og bruk `for k in range(len(c)):` til å legge til ett ledd om gangen. For eksempel er $f(t)=2+3e^{-t}$ gitt ved `c = [2, 3]` og `a = [0, 1]`. Da skal `ledd_for_ledd([2, 3], [0, 1], 1)` gi $2/1+3/2=3{,}5$.
 
 ```{py-exercise}
-#| label: laplace-g-transform-ledd
+#| label: laplace-transform-term-by-term
 #| caption: Ledd for ledd
 #| task: "Funksjonen ledd_for_ledd(c, a, s) skal gi laplacetransformen av et signal med flere ledd, f(t) = c_0·e^(-a_0·t) + c_1·e^(-a_1·t) + ... . Transformen er lineær, så vi kan regne ledd for ledd, som i fane 1.2. Da blir F(s) = c_0/(s + a_0) + c_1/(s + a_1) + ..., altså brøken fra oppgave 1 for hvert ledd, ganget med tallet foran. Tallet c_k står i c[k], og a_k står i a[k]. Listene c og a er like lange og har minst ett tall. Med a_k = 0 er leddet konstanten c_k, og brøken blir c_k/s. Anta at s > 0 og at alle a_k ≥ 0. Returner F(s) som et tall. Start med summen 0, og bruk for k in range(len(c)): til å legge til ett ledd om gangen. For eksempel er f(t) = 2 + 3e^(-t) gitt ved c = [2, 3] og a = [0, 1]. Da skal ledd_for_ledd([2, 3], [0, 1], 1) gi 2/1 + 3/2 = 3,5."
 def ledd_for_ledd(c, a, s):
@@ -96,7 +96,7 @@ def ledd_for_ledd(c, a, s):
 Funksjonen `numerisk_transform(a, s)` skal finne laplacetransformen av $f(t)=e^{-at}$ som et areal, slik figuren i fane 1.1 viser, og returnere et tall nær den eksakte verdien $1/(s+a)$. Definisjonen er $F(s)=\int_0^\infty e^{-st}f(t)\,dt$. Programmet lager tidspunkter `t` fra 0 til 40 sekunder med `np.linspace`. Avstanden mellom to tidspunkter er `dt`, altså 0,001 s. Programmet ganger signalet med vekten i hvert tidspunkt og legger sammen høyde ganger bredde med `np.sum(...) * dt`. Etter 40 sekunder er resten av arealet så lite at vi kan se bort fra det. Anta at $a\geq 0$ og $s\geq 0{,}5$. Nå gir `numerisk_transform(1, 1)` omtrent 40, men svaret skal være omtrent $1/(1+1)=0{,}5$. Vekten skal gjøre at sene tidspunkter teller mindre jo større $s$ er. Rett programmet slik at det følger definisjonen. Programmet skal fortsatt regne ut arealet, så ikke returner $1/(s+a)$ direkte.
 
 ```{py-exercise}
-#| label: laplace-g-transform-numerisk
+#| label: laplace-transform-area-estimate
 #| caption: Transformen som et areal
 #| task: "Funksjonen numerisk_transform(a, s) skal finne laplacetransformen av f(t) = e^(-at) som et areal, slik figuren i fane 1.1 viser, og returnere et tall nær den eksakte verdien 1/(s+a). Definisjonen er F(s) = integralet fra 0 til uendelig av e^(-st)·f(t) dt. Programmet lager tidspunkter t fra 0 til 40 sekunder med np.linspace. Avstanden mellom to tidspunkter er dt, altså 0,001 s. Programmet ganger signalet med vekten i hvert tidspunkt og legger sammen høyde ganger bredde med np.sum(...) * dt. Etter 40 sekunder er resten av arealet så lite at vi kan se bort fra det. Anta at a ≥ 0 og s ≥ 0,5. Nå gir numerisk_transform(1, 1) omtrent 40, men svaret skal være omtrent 1/(1+1) = 0,5. Vekten skal gjøre at sene tidspunkter teller mindre jo større s er. Rett programmet slik at det følger definisjonen. Programmet skal fortsatt regne ut arealet, så ikke returner 1/(s+a) direkte."
 import numpy as np
@@ -139,7 +139,7 @@ def numerisk_transform(a, s):
 Funksjonen `stykkevis(t, stigning, start)` skal gi verdien ved tiden $t$ av et signal som består av rette linjestykker, som trekantpulsen i fane 1.4. Signalet er 0 før tiden `start[0]`. Fra tiden `start[k]` og fram til neste starttid har det stigningstallet `stigning[k]`. Det siste stigningstallet gjelder resten av tiden. Listene er like lange, og starttidene øker. I fane 1.4 skrev vi et slikt signal som en sum av ramper $r(t-d)=\max(t-d,\,0)$, én rampe for hver starttid $d$. Tallet foran rampen er **endringen** i stigningstall ved $d$, altså det nye stigningstallet minus det forrige. Før `start[0]` er stigningstallet 0. Trekantpulsen har `stigning = [3, -1, 0]` og `start = [0, 1, 4]`. Endringene $3$, $-4$ og $1$ gir $f(t)=3r(t)-4r(t-1)+r(t-4)$. Nå ganger programmet hver rampe med selve stigningstallet `stigning[k]`. Derfor gir `stykkevis(2, [3, -1, 0], [0, 1, 4])` tallet 5, men svaret skal være 2, fordi pulsen er $4-t$ mellom $t=1$ og $t=4$. Endre programmet slik at hver rampe ganges med endringen i stigningstall. Tips: Lag en variabel som husker det forrige stigningstallet.
 
 ```{py-exercise}
-#| label: laplace-g-transform-stykkevis
+#| label: laplace-transform-piecewise-ramps
 #| caption: Ramper fra stigningstall
 #| task: "Funksjonen stykkevis(t, stigning, start) skal gi verdien ved tiden t av et signal som består av rette linjestykker, som trekantpulsen i fane 1.4. Signalet er 0 før tiden start[0]. Fra tiden start[k] og fram til neste starttid har det stigningstallet stigning[k]. Det siste stigningstallet gjelder resten av tiden. Listene er like lange, og starttidene øker. I fane 1.4 skrev vi et slikt signal som en sum av ramper r(t-d) = max(t-d, 0), én rampe for hver starttid d. Tallet foran rampen er endringen i stigningstall ved d, altså det nye stigningstallet minus det forrige. Før start[0] er stigningstallet 0. Trekantpulsen har stigning = [3, -1, 0] og start = [0, 1, 4]. Endringene 3, -4 og 1 gir f(t) = 3r(t) - 4r(t-1) + r(t-4). Nå ganger programmet hver rampe med selve stigningstallet stigning[k]. Derfor gir stykkevis(2, [3, -1, 0], [0, 1, 4]) tallet 5, men svaret skal være 2, fordi pulsen er 4-t mellom t = 1 og t = 4. Endre programmet slik at hver rampe ganges med endringen i stigningstall. Tips: Lag en variabel som husker det forrige stigningstallet."
 def stykkevis(t, stigning, start):
@@ -185,7 +185,7 @@ def stykkevis(t, stigning, start):
 Programmet skal regne ut laplacetransformen $F(s)$ av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten $e^{-st}$ er høyst 1 når $s>0$. Derfor må $F(s)$ være mindre enn arealet 6. Utskriften gir et større tall ved $s=0{,}5$. Finn feilen. Kjør også med $s=0{,}01$. Da skal $F(s)$ ligge like under 6.
 
 ```{pyodide-python}
-#| label: debug-laplace-g-transform
+#| label: laplace-transform-debug
 #| task: "Programmet skal regne ut laplacetransformen F(s) av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten e^(-st) er høyst 1 når s>0. Derfor må F(s) være mindre enn arealet 6. Utskriften gir et større tall ved s=0,5. Finn feilen. Kjør også med s=0,01. Da skal F(s) ligge like under 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

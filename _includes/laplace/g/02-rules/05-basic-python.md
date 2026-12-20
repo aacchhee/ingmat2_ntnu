@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Vi skriver målingen i fane 2.1 som en funksjon av tiden. Måleren viser $t$ ved tiden $t$, men vi tar bare med målingene fra og med tiden 1 til rett før tiden 4. Fullfør `maaling(t)` slik at den returnerer det målte signalet $f(t)=t\,(u_1-u_4)$ som et tall. Svaret er altså $t$ når $1\le t<4$ og 0 ellers. Bruk en `if`-test med betingelsen `1 <= t < 4`. For eksempel skal `maaling(2.5)` gi 2,5, `maaling(1)` gi 1 og `maaling(4)` gi 0.
 
 ```{py-exercise}
-#| label: laplace-g-rules-maaling
+#| label: laplace-rules-window-measurement
 #| caption: Måling i et tidsvindu
 #| task: "Vi skriver målingen i fane 2.1 som en funksjon av tiden. Måleren viser t ved tiden t, men vi tar bare med målingene fra og med tiden 1 til rett før tiden 4. Fullfør maaling(t) slik at den returnerer det målte signalet f(t) = t(u_1 - u_4) som et tall. Svaret er altså t når 1 ≤ t < 4 og 0 ellers. Bruk en if-test med betingelsen 1 <= t < 4. For eksempel skal maaling(2.5) gi 2,5, maaling(1) gi 1 og maaling(4) gi 0."
 def maaling(t):
@@ -38,7 +38,7 @@ def maaling(t):
 Funksjonen `maalinger(t, fra, til)` skal regne ut målingen i et tidsvindu for mange tider på én gang. Kodevinduet i fane 2.1 gjør det samme for trekantpulsen med `np.heaviside`. Her er `t` en NumPy-array med tider. Måleren viser $t$ ved tiden $t$, og vi tar med målingene fra og med tiden `fra` til rett før tiden `til`. Returner en NumPy-array med verdiene av $f(t)=t\,(u_{\text{fra}}-u_{\text{til}})$, ett tall for hver tid. Enhetsspranget $u_d=u(t-d)$ er 0 før tiden $d$ og 1 fra og med tiden $d$. For alle tidene i `t` på én gang får du det med `np.heaviside(t - d, 1.0)`. Det andre argumentet, `1.0`, gir verdien akkurat i skiftet $t=d$, som i fane 1.3. Du trenger ingen løkke. Anta at `fra` er mindre enn `til`. For eksempel skal `maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4)` gi `[0, 1, 2.5, 0, 0]`, som i oppgave 1.
 
 ```{py-exercise}
-#| label: laplace-g-rules-maalinger
+#| label: laplace-rules-window-with-numpy
 #| caption: Målinger i et tidsvindu med NumPy
 #| task: "Funksjonen maalinger(t, fra, til) skal regne ut målingen i et tidsvindu for mange tider på én gang. Kodevinduet i fane 2.1 gjør det samme for trekantpulsen med np.heaviside. Her er t en NumPy-array med tider. Måleren viser t ved tiden t, og vi tar med målingene fra og med tiden fra til rett før tiden til. Returner en NumPy-array med verdiene av f(t) = t(u_fra - u_til), ett tall for hver tid. Enhetsspranget u_d = u(t - d) er 0 før tiden d og 1 fra og med tiden d. For alle tidene i t på én gang får du det med np.heaviside(t - d, 1.0). Det andre argumentet, 1.0, gir verdien akkurat i skiftet t = d, som i fane 1.3. Du trenger ingen løkke. Anta at fra er mindre enn til. For eksempel skal maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4) gi [0, 1, 2.5, 0, 0], som i oppgave 1."
 import numpy as np
@@ -76,7 +76,7 @@ def maalinger(t, fra, til):
 Vi lager en tabell over transformene av $1, t, t^2, t^3, \dots$ med regelen for faktoren $t$ fra fane 2.2. Der starter vi med konstanten 1, som har transformen $1/s$, og får $\mathcal L\{t^k\}=k!/s^{k+1}$ for $k=0,1,2,\dots$. Fullfør `potenser(s, n)` slik at den returnerer en liste med de $n$ første transformene, altså verdiene av $k!/s^{k+1}$ for $k=0,1,\dots,n-1$ i denne rekkefølgen. Det første tallet er $1/s$. Bruk en `for`-løkke over `range(n)`, legg til ett tall om gangen med `append`, og regn ut $k!$ med `math.factorial(k)`. Anta at $s>0$ og at $n\ge1$ er et helt tall. For eksempel skal `potenser(2, 4)` gi `[0.5, 0.25, 0.25, 0.375]`, altså $1/2$, $1/2^2$, $2/2^3$ og $6/2^4$.
 
 ```{py-exercise}
-#| label: laplace-g-rules-potenser
+#| label: laplace-rules-power-transforms
 #| caption: Transformene av potenser av t
 #| task: "Vi lager en tabell over transformene av 1, t, t^2, t^3, ... med regelen for faktoren t fra fane 2.2. Der starter vi med konstanten 1, som har transformen 1/s, og får L{t^k} = k!/s^(k+1) for k = 0, 1, 2 og så videre. Fullfør potenser(s, n) slik at den returnerer en liste med de n første transformene, altså verdiene av k!/s^(k+1) for k = 0, 1, ..., n-1 i denne rekkefølgen. Det første tallet er 1/s. Bruk en for-løkke over range(n), legg til ett tall om gangen med append, og regn ut k! med math.factorial(k). Anta at s > 0 og at n ≥ 1 er et helt tall. For eksempel skal potenser(2, 4) gi [0.5, 0.25, 0.25, 0.375], altså 1/2, 1/2^2, 2/2^3 og 6/2^4."
 import math
@@ -122,7 +122,7 @@ $$
 Her er `F` verdien av $F(s)$, og listen `startverdier` er $[f(0), f'(0), \dots, f^{(n-1)}(0)]$. Altså er `startverdier[k]` lik $f^{(k)}(0)$, og $n\ge1$ er lengden av listen. Løkken trekker fra ett ledd for hver startverdi. Programmet gir riktig svar for $n=1$, men feil svar når $n\ge2$. Et eksempel: For $f(t)=e^{-t}$ er $F(s)=1/(s+1)$, så $F(3)=0{,}25$. Startverdiene er $f(0)=1$ og $f'(0)=-1$. Siden $f''(t)=e^{-t}$ igjen, skal `hoyere_derivert(3, 0.25, [1, -1])` gi 0,25. Programmet gir nå 4,25. Skriv opp leddene i formelen for $n=2$, og sammenlign med det løkken trekker fra for $k=0$ og $k=1$. Rett programmet slik at det virker for alle $n\ge1$.
 
 ```{py-exercise}
-#| label: laplace-g-rules-hoyere-derivert
+#| label: laplace-rules-higher-derivative
 #| caption: Transformen av en høyere derivert
 #| task: "Programmet hoyere_derivert(s, F, startverdier) skal finne transformen av den n-te deriverte f^(n) ved s og returnere den som et tall. Det bruker formelen fra fane 2.3, der hver ny derivasjon gir en ny startverdi: L{f^(n)} = s^n F - (summen for k = 0, ..., n-1 av s^(n-1-k) f^(k)(0)). Her er F verdien av F(s), og listen startverdier er [f(0), f'(0), ..., f^(n-1)(0)]. Altså er startverdier[k] lik f^(k)(0), og n ≥ 1 er lengden av listen. Løkken trekker fra ett ledd for hver startverdi. Programmet gir riktig svar for n = 1, men feil svar når n ≥ 2. Et eksempel: For f(t) = e^(-t) er F(s) = 1/(s+1), så F(3) = 0,25. Startverdiene er f(0) = 1 og f'(0) = -1. Siden f''(t) = e^(-t) igjen, skal hoyere_derivert(3, 0.25, [1, -1]) gi 0,25. Programmet gir nå 4,25. Skriv opp leddene i formelen for n = 2, og sammenlign med det løkken trekker fra for k = 0 og k = 1. Rett programmet slik at det virker for alle n ≥ 1."
 def hoyere_derivert(s, F, startverdier):
@@ -166,7 +166,7 @@ $$
 Startspenningen $v_C(0)$ virker som en ekstra spenningskilde i serie. Kilden er en konstant spenning `kilde` i volt som slås på ved $t=0$, så $V(s)=\text{kilde}/s$. Kondensatoren holder allerede spenningen `start` i volt, altså er $v_C(0)=\text{start}$. Som i kodevinduet i fane 2.4 er $R=2$ ohm og $C=0{,}5$ farad, og alle $s$ i listen er positive. Programmet gir riktig svar for en uladet kondensator, men feil svar når den er ladet. For eksempel gir `strom_tabell(5, 3, [1, 3])` nå `[1.25, 0.625]`, men svaret skal være `[0.5, 0.25]`. Løs ligningen for $I(s)$ for hånd, og rett linjen som regner ut `I`. En kondensator som allerede holder kildespenningen, gir ingen strøm. Derfor skal `strom_tabell(4, 4, [1, 2])` gi `[0, 0]`.
 
 ```{py-exercise}
-#| label: laplace-g-rules-strom-tabell
+#| label: laplace-rules-current-table
 #| caption: Strømmen fra en ladet kondensator
 #| task: "Kapitlet begynte med en kondensator som er ladet før vi slår på bryteren. Programmet strom_tabell(kilde, start, s_verdier) skal ta med den ladningen når det regner ut transformen I(s) av strømmen i kretsen fra fane 2.4. Det skal returnere en liste med ett tall I(s) for hver s i listen s_verdier. I fane 2.4 ga motstanden og kondensatoren i serie ligningen V(s) = (R + 1/(sC)) I(s) + v_C(0)/s. Startspenningen v_C(0) virker som en ekstra spenningskilde i serie. Kilden er en konstant spenning kilde i volt som slås på ved t = 0, så V(s) = kilde/s. Kondensatoren holder allerede spenningen start i volt, altså er v_C(0) = start. Som i kodevinduet i fane 2.4 er R = 2 ohm og C = 0,5 farad, og alle s i listen er positive. Programmet gir riktig svar for en uladet kondensator, men feil svar når den er ladet. For eksempel gir strom_tabell(5, 3, [1, 3]) nå [1.25, 0.625], men svaret skal være [0.5, 0.25]. Løs ligningen for I(s) for hånd, og rett linjen som regner ut I. En kondensator som allerede holder kildespenningen, gir ingen strøm. Derfor skal strom_tabell(4, 4, [1, 2]) gi [0, 0]."
 def strom_tabell(kilde, start, s_verdier):
@@ -214,7 +214,7 @@ def strom_tabell(kilde, start, s_verdier):
 Programmet skal finne transformen $F(s)$ av målingen i fane 2.1. Målingen er $t$ fra og med tiden 1 til rett før 4. Funksjonen `kant` skal gi transformen av $t\,u(t-d)$. For positive $s$ er vekten $e^{-st}$ aldri større enn 1. Den går mot 1 når $s$ går mot null. Derfor kan $F(s)$ ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små $s$. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5.
 
 ```{pyodide-python}
-#| label: debug-laplace-g-rules
+#| label: laplace-rules-debug
 #| task: "Programmet skal finne transformen F(s) av målingen i fane 2.1. Målingen er t fra og med tiden 1 til rett før 4. Funksjonen kant skal gi transformen av t·u(t-d). For positive s er vekten e^(-st) aldri større enn 1. Den går mot 1 når s går mot null. Derfor kan F(s) ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små s. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Andrederivertstesten](#tema-3-2-2) · [Diagonalisering](#tema-3-2-1) · [Begrunnelse](#tema-3-2-3)
+[Andrederivertstesten](#second-derivative-test) · [Diagonalisering](#diagonalisation) · [Begrunnelse](#test-justification)
 :::
 
 ### To metoder for å klassifisere kritiske punkter
@@ -53,7 +53,7 @@ H = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-### Andrederivertstesten {#tema-3-2-2}
+### Andrederivertstesten {#second-derivative-test}
 
 La $(x_0,y_0)$ være et kritisk punkt, og anta at $f$ har kontinuerlige andreordens partiellderiverte i en omegn av punktet. Vi skriver hessematrisen og determinanten i punktet som
 
@@ -84,7 +84,7 @@ $$
 
 Siden $\Delta>0$ og $a=-2<0$, ser vi at $(2,3)$ er et lokalt maksimumspunkt.
 
-### Diagonalisering {#tema-3-2-1}
+### Diagonalisering {#diagonalisation}
 
 Hva forteller matrisen om retninger? Når $H\vec v=\lambda\vec v$ for en vektor $\vec v\ne\vec 0$, kaller vi $\vec v$ en *egenvektor* og tallet $\lambda$ den tilhørende *egenverdien*. Prøv å gange hver rad i matrisen med kolonnen under.
 
@@ -137,7 +137,7 @@ Begge egenverdiene er negative. Vi har altså et lokalt maksimum i $(2,3)$, med 
 I Python bruker vi `np.linalg.eigh` for en reell symmetrisk matrise. Egenverdiene kommer i stigende rekkefølge. Kolonne nummer $i$ hører til egenverdi nummer $i$. En egenvektor kan ha motsatt fortegn av den som står i $P$ og likevel beskrive samme akse.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-eigenvalues
+#| label: felles-extrema-hessian-eigenvalues
 import numpy as np
 
 H = np.array([[-2, 1], [1, -2]])
@@ -149,7 +149,7 @@ print(f"Egenverdiene er {egenverdier}\n\nEgenvektorene er\n{egenvektorer}")
 Figuren viser grafen over rektangelet $[1,3]\times[2,4]$ med toppen markert.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-quadratic-peak
+#| label: felles-extrema-quadratic-peak
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -211,7 +211,7 @@ $$
 Vi kan likevel klassifisere punktene ved å se på selve funksjonen. Siden $f(x,y)=(-1)^n$ langs kurven, gir partall $n$ globalt maksimum $1$ og oddetall $n$ globalt minimum $-1$. Hver av disse verdiene oppnås langs hele kurven.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-sine-product
+#| label: felles-extrema-sine-product
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -225,7 +225,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Fordypning utenfor pensum – begrunnelse for testen {#tema-3-2-3}
+### Fordypning utenfor pensum – begrunnelse for testen {#test-justification}
 
 La $\vec h=P\vec u$ være en forskyvning fra det kritiske punktet. Her er $\vec u$ koordinatene til forskyvningen i den ortonormale egenbasisen. I andreordensleddet i [Taylorutviklingen](felles-04-taylor.qmd#taylors-teorem-flere-variabler) møter vi uttrykket
 

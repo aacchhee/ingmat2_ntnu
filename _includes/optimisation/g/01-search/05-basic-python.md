@@ -11,7 +11,7 @@ $$
 Her er `bredde` et positivt tall, og `x` ligger mellom 0 og `bredde`. For eksempel skal `brukost(30, 10)` gi $10^2+20^2=500$, som i fane 1.1.
 
 ```{py-exercise}
-#| label: opti-g-search-brukost
+#| label: opt-search-bridge-cost
 #| caption: Kostnaden for brua
 #| task: "Når vi skal velge hvor pilaren i fane 1.1 skal stå, trenger vi kostnaden for hver plassering. Elva er bredde meter bred, og pilaren står x meter fra venstre bredd. Da er det venstre spennet x meter langt og det høyre spennet bredde - x meter langt. I modellen er kostnaden for et spenn kvadratet av lengden. Fullfør brukost(bredde, x) slik at den returnerer den samlede kostnaden som et tall, K = x^2 + (bredde - x)^2. Her er bredde et positivt tall, og x ligger mellom 0 og bredde. For eksempel skal brukost(30, 10) gi 10^2 + 20^2 = 500, som i fane 1.1."
 def brukost(bredde, x):
@@ -47,7 +47,7 @@ for hver av `n` jevnt fordelte plasseringer `x` fra 0 til og med `bredde`. Svare
 For eksempel gir `np.linspace(0, 30, 4)` plasseringene 0, 10, 20 og 30. Da skal `kostnadstabell(30, 4)` gi kostnadene 900, 500, 500 og 900. Med fire plasseringer bommer tabellen på midten $x=15$, akkurat som gitteret med fire verdier på hver akse i fane 1.3.
 
 ```{py-exercise}
-#| label: opti-g-search-kostnadstabell
+#| label: opt-search-cost-table
 #| caption: En tabell med kostnader
 #| task: "I fane 1.1 regnet vi ut kostnaden for noen få plasseringer. Nå lager vi en hel tabell med jevnt fordelte plasseringer over elva, slik vi lagde gitteret i fane 1.3. Fullfør kostnadstabell(bredde, n) slik at den returnerer kostnaden K = x^2 + (bredde - x)^2 for hver av n jevnt fordelte plasseringer x fra 0 til og med bredde. Svaret skal være en NumPy-array med n tall. Lag plasseringene med np.linspace(0, bredde, n). Med en NumPy-array kan du regne ut alle kostnadene på én gang, slik vi regnet ut alle høydene på gitteret i fane 1.3. Her er bredde et positivt tall, og n er et helt tall, minst 2. For eksempel gir np.linspace(0, 30, 4) plasseringene 0, 10, 20 og 30. Da skal kostnadstabell(30, 4) gi kostnadene 900, 500, 500 og 900. Med fire plasseringer bommer tabellen på midten x = 15, akkurat som gitteret med fire verdier på hver akse i fane 1.3."
 import numpy as np
@@ -91,7 +91,7 @@ Start med en tom liste `[]`. Gå gjennom de indre plassene med en `for`-løkke. 
 For eksempel har profilen i fane 1.2 et lokalt minimumspunkt i $x=1$ og et globalt minimumspunkt i $x=4$. Også punktet i $x=4$ er lavere enn begge naboene, så `lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0])` skal gi `[1, 4]`.
 
 ```{py-exercise}
-#| label: opti-g-search-bunner
+#| label: opt-search-local-minima
 #| caption: Alle bunnene i en tabell
 #| task: "Et lokalt søk kan ende i hvilken som helst bunn, som i fane 1.4. Her skal vi finne alle bunnene i en tabell med høyder. Fullfør lokale_bunner(x, hoyde) slik at den returnerer en liste med x-verdiene til alle de lokale minimumspunktene blant de indre punktene, i samme rekkefølge som i tabellen. Her er x og hoyde lister eller NumPy-arrayer med like mange tall, minst tre, og hoyde[i] er høyden i x[i]. len(hoyde) er antall tall i hoyde. De indre punktene har plassene i = 1, 2, ..., len(hoyde) - 2. Det første og det siste punktet tar vi ikke med. Et indre punkt er et lokalt minimumspunkt når høyden der er lavere enn hos begge naboene, altså når hoyde[i] < hoyde[i-1] og hoyde[i] < hoyde[i+1]. Start med en tom liste []. Gå gjennom de indre plassene med en for-løkke. Husk at range(a, b) gir de hele tallene fra a til og med b - 1. Bruk if med and for å sammenligne med begge naboene. Med liste.append(verdi) legger du verdi til bakerst i liste. Finnes det ingen bunner, blir listen tom. For eksempel har profilen i fane 1.2 et lokalt minimumspunkt i x = 1 og et globalt minimumspunkt i x = 4. Også punktet i x = 4 er lavere enn begge naboene, så lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0]) skal gi [1, 4]."
 def lokale_bunner(x, hoyde):
@@ -138,7 +138,7 @@ Endre linjen som lager `x`, slik at arrayen bare inneholder de tillatte plasseri
 For eksempel gir `beste_pilar(30, 18)` nå plasseringen 15 og kostnaden 450. Det skal gi plasseringen 12 og kostnaden 468, som i fane 1.1.
 
 ```{py-exercise}
-#| label: opti-g-search-pilar
+#| label: opt-search-best-pillar
 #| caption: Krav fra båtene
 #| task: "I fane 1.1 trenger båtene minst 18 meter fri bredde til høyre for pilaren. Da ble den beste tillatte plasseringen x = 12. Funksjonen beste_pilar(bredde, fri) skal gjøre det samme for ei elv som er bredde meter bred, når båtene trenger minst fri meter. Den skal finne den billigste tillatte plasseringen i hele meter og returnere et par (x, K) med plasseringen og kostnaden K = x^2 + (bredde - x)^2 der. Programmet lager en NumPy-array x med plasseringene, regner ut alle kostnadene på én gang og finner plassen til den laveste kostnaden med np.argmin, som i fane 1.2. Nå prøver det alle plasseringene fra 0 til bredde, også plasseringer som ikke er tillatt. Som i fane 1.1 må begge spennene være minst 8 meter, og spennet til høyre må være minst fri meter: x >= 8 og bredde - x >= fri. Endre linjen som lager x, slik at arrayen bare inneholder de tillatte plasseringene. Husk at np.arange(a, b) gir de hele tallene fra a til og med b - 1, akkurat som range(a, b). Her er bredde og fri hele tall, fri er minst 8, og bredde - fri er minst 8. For eksempel gir beste_pilar(30, 18) nå plasseringen 15 og kostnaden 450. Det skal gi plasseringen 12 og kostnaden 468, som i fane 1.1."
 import numpy as np
@@ -194,7 +194,7 @@ Lag to lister til, én for $x$-verdiene og én for $y$-verdiene. Fyll dem i den 
 For eksempel er verdiene på aksene $-1$, $0$, $1$, $2$ og $3$ når vi kaller `skalbunn(-1, 3, 5)`. Da er bunnen med i gitteret. Nå gir funksjonen bare høyden 4, men den skal gi $x=1$, $y=2$ og høyden 4. Med `skalbunn(0, 3, 3)` er verdiene $0$, $1{,}5$ og $3$. Da ligger bunnen mellom gitterpunktene, og svaret skal bli $x=1{,}5$, $y=1{,}5$ og høyden $4{,}5$.
 
 ```{py-exercise}
-#| label: opti-g-search-skalbunn
+#| label: opt-search-grid-bottom
 #| caption: Hvor på gitteret er bunnen?
 #| task: "Vi bruker gittersøket fra fane 1.3 på skålen f(x,y) = (x-1)^2 + (y-2)^2 + 4. Bunnen ligger i (1, 2) og har høyden 4. Funksjonen skalbunn(a, b, n) lager n jevnt fordelte verdier fra a til b med np.linspace og bruker dem både som x-verdier og som y-verdier. De to løkkene går gjennom alle gitterpunktene og samler høydene i listen hoyder. Nå returnerer funksjonen bare den laveste høyden. Som i fane 1.2 vil vi også vite hvor på gitteret den ligger. Endre programmet slik at det returnerer tre tall: x og y i gitterpunktet med lavest høyde, og høyden der. Lag to lister til, én for x-verdiene og én for y-verdiene. Fyll dem i den indre løkken, på samme sted som hoyder. Da står samme gitterpunkt på samme plass i alle tre listene. Finn plassen til den laveste høyden med np.argmin, og hent punktet og høyden fra den plassen. Her er a mindre enn b, og n er et helt tall, minst 2. For eksempel er verdiene på aksene -1, 0, 1, 2 og 3 når vi kaller skalbunn(-1, 3, 5). Da er bunnen med i gitteret. Nå gir funksjonen bare høyden 4, men den skal gi x = 1, y = 2 og høyden 4. Med skalbunn(0, 3, 3) er verdiene 0, 1,5 og 3. Da ligger bunnen mellom gitterpunktene, og svaret skal bli x = 1,5, y = 1,5 og høyden 4,5."
 import numpy as np
@@ -250,7 +250,7 @@ def skalbunn(a, b, n):
 Vi bruker gittersøket fra fane 1.3 på skålen fra oppgave 5, $f(x,y)=(x-1)^2+(y-2)^2+4$. Bunnen ligger i $(1,2)$ og har høyden 4. Ingen punkter i skålen ligger lavere. Med fem verdier fra $-1$ til $3$ på hver akse er bunnen med i gitteret. Programmet skal derfor finne høyden 4, men skriver ut 0. Finn ut hvorfor søket svarer med en høyde som ingen av punktene i gitteret har. Kjør også med `n = 4`. Da ligger bunnen mellom gitterpunktene, og svaret skal bli større enn 4.
 
 ```{pyodide-python}
-#| label: debug-opti-g-search
+#| label: opt-search-debug
 #| task: "Vi bruker gittersøket fra fane 1.3 på skålen fra oppgave 5, $f(x,y)=(x-1)^2+(y-2)^2+4$. Bunnen ligger i $(1,2)$ og har høyden 4. Ingen punkter i skålen ligger lavere. Med fem verdier fra $-1$ til $3$ på hver akse er bunnen med i gitteret. Programmet skal derfor finne høyden 4, men skriver ut 0. Finn ut hvorfor søket svarer med en høyde som ingen av punktene i gitteret har. Kjør også med `n = 4`. Da ligger bunnen mellom gitterpunktene, og svaret skal bli større enn 4. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

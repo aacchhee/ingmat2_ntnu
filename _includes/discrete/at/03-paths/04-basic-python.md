@@ -3,7 +3,7 @@
 Fullfør `lengde(a, b)`. Returner samlet lengde i km av to etapper på a og b km. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: discrete-at-paths
+#| label: discrete-paths-route-length
 #| caption: Veier i en graf
 #| task: Fullfør lengde(a, b). Returner samlet lengde i km av to etapper på a og b km.
 def lengde(a, b):

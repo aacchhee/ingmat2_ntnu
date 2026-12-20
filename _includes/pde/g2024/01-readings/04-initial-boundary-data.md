@@ -32,7 +32,7 @@ Se på temperaturforskjellen mellom midten og endene. Hva er temperaturen i midt
 I `for`-løkken får `t` verdiene 0, 4 og 8 etter tur. De innrykkede linjene kjøres én gang for hver verdi. Første gang er `t = 0`, så `A` blir 40 og vi tegner starttemperaturen. `f"{t} s"` setter inn tiden i teksten ved kurven.
 
 ```{pyodide-python}
-#| label: readings-g-avkjoling
+#| label: pde-readings-cooling-profiles
 import numpy as np
 import matplotlib.pyplot as plt
 

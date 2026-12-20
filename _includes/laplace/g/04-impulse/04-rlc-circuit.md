@@ -57,7 +57,7 @@ Her er $3{,}22$ A bare strømmen inn i kondensatoren. Strømmen fra kilden går 
 Tegn først de to formlene mot tid. Finn punktet der strømmen går fra positiv til negativ. Hvor på spenningskurven er du da?
 
 ```{pyodide-python}
-#| label: laplace-kretskurver
+#| label: laplace-impulse-circuit-curves
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -80,7 +80,7 @@ plt.show()
 Kjør hele vinduet som det står. `tid, svar` tar imot tidspunktene og de beregnede verdiene. `:.2f` skriver et tall med to desimaler. `ax.plot` gir en liste med én linje, og `linje, =` henter den ut slik at punktene kan få samme farge. `[::40]` velger hvert førtiende punkt fra det første. Prøv så med 81 tidspunkter i stedet for 801. Hvorfor blir tidene for toppene litt annerledes?
 
 ```{pyodide-python}
-#| label: laplace-kondensator
+#| label: laplace-impulse-capacitor-response
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

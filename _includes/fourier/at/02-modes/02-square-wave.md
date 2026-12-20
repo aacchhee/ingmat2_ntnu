@@ -16,7 +16,7 @@ Når $n$ er et partall, får vi null. For oddetall får vi $4/(n\pi)$. **Odde fu
 I `range(1, 2*N, 2)` starter vi på 1 og går to plasser om gangen. Med `N = 3` får vi 1, 3 og 5.
 
 ```{pyodide-python}
-#| label: fourier-firkant
+#| label: fourier-modes-square-wave-sum
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -17,7 +17,7 @@ Vi skriver $u(x,t)$ for temperaturen ved posisjonen $x$ cm og tiden $t$ sekunder
 Hver liste inne i `tabell` er én rad. Python teller fra null. Vi velger først raden med tiden og deretter kolonnen med stedet. I akkurat denne tabellen er numrene også lik antall sekunder og centimeter.
 
 ```{pyodide-python}
-#| label: rod-g-data
+#| label: pde-readings-table-lookup
 tabell = [
     [60, 20, 20, 20, 20],
     [60, 30, 20, 20, 20],

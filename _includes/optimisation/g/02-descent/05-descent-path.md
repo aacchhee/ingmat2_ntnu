@@ -28,7 +28,7 @@ Følg den blå streken fra start. Hvor mange ganger krysser den linjen $y=-1$? K
 **Slik leser du tegnekoden.** Løkken tar de samme stegene som i fane 2.1. `xs.append(x)` og `ys.append(y)` legger de nye koordinatene bakerst i hver sin liste. Følg dem ned til `kart.plot`, som tegner punktene med linjestykker mellom. Koden for å vise den samme banen i tre dimensjoner er ferdig og kan stå uendret.
 
 ```{pyodide-python}
-#| label: opti-g-descent-bowl
+#| label: opt-descent-bowl-path
 import numpy as np
 import matplotlib.pyplot as plt
 

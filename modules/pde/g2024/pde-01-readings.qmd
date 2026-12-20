@@ -29,5 +29,5 @@ Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på de
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd) · [Avstand mellom målepunkter](pde-02-grid.qmd#pde-2-2)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
 :::

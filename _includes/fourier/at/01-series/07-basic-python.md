@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Frekvensen sier hvor mange svingninger det er på ett sekund, som i fane 1.1. Fullfør `hertz(T)` slik at den returnerer frekvensen $1/T$ i hertz som et tall. Her er `T` grunnperioden i sekunder, og `T` er positiv. For eksempel skal `hertz(0.005)` gi 200, fordi det går 200 svingninger på ett sekund.
 
 ```{py-exercise}
-#| label: fourier-series-hertz
+#| label: fourier-series-frequency-in-hertz
 #| caption: Fra tid til frekvens
 #| task: "Frekvensen sier hvor mange svingninger det er på ett sekund, som i fane 1.1. Fullfør hertz(T) slik at den returnerer frekvensen $1/T$ i hertz som et tall. Her er T grunnperioden i sekunder, og T er positiv. For eksempel skal hertz(0.005) gi 200, fordi det går 200 svingninger på ett sekund."
 def hertz(T):
@@ -31,7 +31,7 @@ def hertz(T):
 I fane 1.2 gjentar vi stykket $f(x)=x^2$ på $[0,1)$ med periode 1. Fullfør `utvidelse(start, slutt, antall)` slik at den returnerer verdiene til denne periodiske utvidelsen i `antall` jevnt fordelte punkter fra `start` til og med `slutt`. Svaret skal være en NumPy-array med `antall` tall. Lag først en array `x` med disse punktene. Bruk `np.linspace`. Regn så ut kvadratet av `x % 1` for hele arrayen på én gang. Som i fane 1.2 gir `x % 1` den delen av tallet som ligger i $[0,1)$. Her er `antall` et helt tall, minst 2. For eksempel gir `np.linspace(-1, 1, 5)` tallene $-1$, $-0{,}5$, $0$, $0{,}5$ og $1$. Da skal `utvidelse(-1, 1, 5)` gi `[0, 0.25, 0, 0.25, 0]`. I heltallene blir verdien 0, slik vi valgte i skjøten.
 
 ```{py-exercise}
-#| label: fourier-series-utvidelse
+#| label: fourier-series-extension-values
 #| caption: Verdier av en gjentatt kurve
 #| task: "I fane 1.2 gjentar vi stykket $f(x)=x^2$ på $[0,1)$ med periode 1. Fullfør utvidelse(start, slutt, antall) slik at den returnerer verdiene til denne periodiske utvidelsen i antall jevnt fordelte punkter fra start til og med slutt. Svaret skal være en NumPy-array med antall tall. Lag først en array x med disse punktene. Bruk np.linspace. Regn så ut kvadratet av x % 1 for hele arrayen på én gang. Som i fane 1.2 gir x % 1 den delen av tallet som ligger i $[0,1)$. Her er antall et helt tall, minst 2. For eksempel gir np.linspace(-1, 1, 5) tallene $-1$, $-0{,}5$, $0$, $0{,}5$ og $1$. Da skal utvidelse(-1, 1, 5) gi [0, 0.25, 0, 0.25, 0]. I heltallene blir verdien 0, slik vi valgte i skjøten."
 import numpy as np
@@ -67,7 +67,7 @@ def utvidelse(start, slutt, antall):
 Når vi regner med mange ledd i en fourierrekke, er det nyttig å samle koeffisientene i en liste. Sagtannen $f(x)=x$ på $(-\pi,\pi)$ i fane 1.5 har bare sinusledd, med koeffisientene $b_n=2(-1)^{n+1}/n$. Fullfør `sinuskoeff(N)` slik at den returnerer en liste med de `N` første koeffisientene $b_1, b_2, \dots, b_N$. Her er `N` et helt tall, $N\ge1$. Lag en tom liste, og gå gjennom $n=1,\dots,N$ med `range(1, N+1)`, som i fane 1.4. Med `liste.append(tall)` legger du et tall bakerst i en liste. Skriv $(-1)^{n+1}$ som `(-1)**(n+1)`, med parentes rundt $-1$. For eksempel skal `sinuskoeff(3)` gi `[2, -1, 2/3]`. Det er tallene foran $\sin x$, $\sin(2x)$ og $\sin(3x)$ i rekken $2\sin x-\sin(2x)+\tfrac23\sin(3x)$.
 
 ```{py-exercise}
-#| label: fourier-series-sinuskoeff
+#| label: fourier-series-sine-coefficients
 #| caption: Koeffisientene i en liste
 #| task: "Når vi regner med mange ledd i en fourierrekke, er det nyttig å samle koeffisientene i en liste. Sagtannen $f(x)=x$ på $(-\\pi,\\pi)$ i fane 1.5 har bare sinusledd, med koeffisientene $b_n=2(-1)^{n+1}/n$. Fullfør sinuskoeff(N) slik at den returnerer en liste med de N første koeffisientene $b_1, b_2, \\dots, b_N$. Her er N et helt tall, $N\\ge1$. Lag en tom liste, og gå gjennom $n=1,\\dots,N$ med range(1, N+1), som i fane 1.4. Med liste.append(tall) legger du et tall bakerst i en liste. Skriv $(-1)^{n+1}$ som (-1)**(n+1), med parentes rundt $-1$. For eksempel skal sinuskoeff(3) gi [2, -1, 2/3]. Det er tallene foran $\\sin x$, $\\sin(2x)$ og $\\sin(3x)$ i rekken $2\\sin x-\\sin(2x)+\\tfrac23\\sin(3x)$."
 def sinuskoeff(N):
@@ -107,7 +107,7 @@ $$
 Her er `N` et helt tall, $N\ge1$, og `x` er et tall eller en NumPy-array. Koden bruker `np.sin` og `np.pi`, så den virker for begge. Er `x` en array, blir svaret en array med like mange tall. Nå tar koden bare med gjennomsnittet og den siste bølgen. For eksempel gir `delsum(0.25, 2)` nå $1-1/\pi\approx0{,}682$. Den skal gi $S_2=1-\sqrt2/\pi-1/\pi\approx0{,}232$, som i fane 1.4. Rett koden slik at hver runde legger den nye bølgen til summen så langt. Se på linjen som oppdaterer `s` i løkken.
 
 ```{py-exercise}
-#| label: fourier-series-delsum
+#| label: fourier-series-partial-sum
 #| caption: Én bølge om gangen
 #| task: "I fane 1.4 bygger vi opp sagtannen $f(x)=x$ på $[0,2)$. Vi starter med gjennomsnittet 1 og legger til én bølge om gangen. Funksjonen delsum(x, N) skal returnere delsummen $S_N(x)=1-\\frac2\\pi\\sum_{n=1}^{N}\\frac{\\sin(n\\pi x)}{n}.$ Her er N et helt tall, $N\\ge1$, og x er et tall eller en NumPy-array. Koden bruker np.sin og np.pi, så den virker for begge. Er x en array, blir svaret en array med like mange tall. Nå tar koden bare med gjennomsnittet og den siste bølgen. For eksempel gir delsum(0.25, 2) nå $1-1/\\pi\\approx0{,}682$. Den skal gi $S_2=1-\\sqrt2/\\pi-1/\\pi\\approx0{,}232$, som i fane 1.4. Rett koden slik at hver runde legger den nye bølgen til summen så langt. Se på linjen som oppdaterer s i løkken."
 import numpy as np
@@ -157,7 +157,7 @@ $$
 Med en motstand på 1 ohm er $M$ gjennomsnittseffekten i watt. Listene `a` og `b` har like mange tall, $N$. Python teller fra 0, så `a[0]` er $a_1$, `a[1]` er $a_2$ og så videre. Det samme gjelder `b`. For spenningen $v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t)$ volt i fane 1.6 er `a0 = 0`, `a = [1, 0, 0.5]` og `b = [0, -1/3, 0]`. Da skal `parseval(0, [1, 0, 0.5], [0, -1/3, 0])` gi $49/72\approx0{,}681$. Nå gir koden bare $13/72\approx0{,}181$. Rett koden slik at alle bølgene kommer med. Se på hvilke indekser løkken går gjennom.
 
 ```{py-exercise}
-#| label: fourier-series-parseval
+#| label: fourier-series-parseval-power
 #| caption: Effekt fra koeffisientene
 #| task: "Med Parsevals identitet fra fane 1.6 finner vi gjennomsnittseffekten direkte fra fourierkoeffisientene. Funksjonen parseval(a0, a, b) skal returnere tallet $M=\\frac{a_0^2}{4}+\\frac12\\sum_{n=1}^{N}(a_n^2+b_n^2).$ Med en motstand på 1 ohm er $M$ gjennomsnittseffekten i watt. Listene a og b har like mange tall, $N$. Python teller fra 0, så a[0] er $a_1$, a[1] er $a_2$ og så videre. Det samme gjelder b. For spenningen $v(t)=\\cos t-\\tfrac13\\sin(2t)+\\tfrac12\\cos(3t)$ volt i fane 1.6 er a0 = 0, a = [1, 0, 0.5] og b = [0, -1/3, 0]. Da skal parseval(0, [1, 0, 0.5], [0, -1/3, 0]) gi $49/72\\approx0{,}681$. Nå gir koden bare $13/72\\approx0{,}181$. Rett koden slik at alle bølgene kommer med. Se på hvilke indekser løkken går gjennom."
 def parseval(a0, a, b):
@@ -194,7 +194,7 @@ def parseval(a0, a, b):
 Vi bruker spenningen $v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t)$ volt fra fane 1.6. Motstanden er 1 ohm. Programmet skal finne fourierkoeffisientene $a_1$, $b_2$ og $a_3$ fra 1000 målinger med metoden i fane 1.3. De skal bli $a_1=1$, $b_2=-1/3$ og $a_3=1/2$. Da blir effekten fra bølgene den samme som fra målingene, $49/72\approx0{,}681$ W. Programmet gir for lite effekt fra bølgene. Sammenlign utskriften med disse tallene, og finn feilen. Kjør også med 100 målinger.
 
 ```{pyodide-python}
-#| label: debug-fourier-series
+#| label: fourier-series-debug
 #| task: "Vi bruker spenningen v(t) = cos t - sin(2t)/3 + cos(3t)/2 volt fra fane 1.6. Motstanden er 1 ohm. Programmet skal finne fourierkoeffisientene a1, b2 og a3 fra 1000 målinger med metoden i fane 1.3. De skal bli a1 = 1, b2 = -1/3 og a3 = 1/2. Da blir effekten fra bølgene den samme som fra målingene, 49/72 ≈ 0,681 W. Programmet gir for lite effekt fra bølgene. Sammenlign utskriften med disse tallene, og finn feilen. Kjør også med 100 målinger. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

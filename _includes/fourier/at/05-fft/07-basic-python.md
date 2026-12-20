@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 I fane 5.2 ser vi at alle vektene er 1 når $k=0$. Derfor er det første tallet i transformen, $F[0]$, summen av alle prøvene. Fullfør `forste(prover)` slik at den returnerer $F[0]$ som et tall. Her er `prover` en liste med reelle målinger. Bruk `sum` for å legge sammen alle tallene i listen. For eksempel skal `forste([-1, 4, 2])` gi $-1+4+2=5$.
 
 ```{py-exercise}
-#| label: fourier-fft-forste
+#| label: fourier-fft-first-coefficient
 #| caption: Første tall i transformen
 #| task: "I fane 5.2 ser vi at alle vektene er 1 når $k=0$. Derfor er det første tallet i transformen, $F[0]$, summen av alle prøvene. Fullfør forste(prover) slik at den returnerer $F[0]$ som et tall. Her er prover en liste med reelle målinger. Bruk sum for å legge sammen alle tallene i listen. For eksempel skal forste([-1, 4, 2]) gi $-1+4+2=5$."
 def forste(prover):
@@ -33,7 +33,7 @@ $$F[k]=\sum_{n=0}^{N-1} f[n]\,e^{-2\pi jnk/N}.$$
 Her er `f` en liste med $N$ prøver, og `k` er et helt tall fra 0 til $N-1$. Finn $N$ med `len(f)`. Svaret er et komplekst tall. Start med summen 0. Gå gjennom $n=0,1,\dots,N-1$ med en `for`-løkke, og legg til `f[n]` ganget med vekten $e^{-2\pi jnk/N}$, slik den indre løkken i fane 5.2 gjør. Bruk `np.exp`, og skriv $2\pi j$ som `2j*np.pi`. For eksempel er vektene 1 og $-1$ når $N=2$ og $k=1$. Da skal `dft_verdi([-1, 2], 1)` gi $-1\cdot1+2\cdot(-1)=-3$.
 
 ```{py-exercise}
-#| label: fourier-fft-dftverdi
+#| label: fourier-fft-dft-value
 #| caption: Ett tall i transformen
 #| task: "DFT-en lager ett nytt tall for hver plass $k$, som i fane 5.2. Fullfør dft_verdi(f, k) slik at den returnerer tallet $F[k]=\\sum_{n=0}^{N-1} f[n]\\,e^{-2\\pi jnk/N}.$ Her er f en liste med $N$ prøver, og k er et helt tall fra 0 til $N-1$. Finn $N$ med len(f). Svaret er et komplekst tall. Start med summen 0. Gå gjennom $n=0,1,\\dots,N-1$ med en for-løkke, og legg til f[n] ganget med vekten $e^{-2\\pi jnk/N}$, slik den indre løkken i fane 5.2 gjør. Bruk np.exp, og skriv $2\\pi j$ som 2j*np.pi. For eksempel er vektene 1 og $-1$ når $N=2$ og $k=1$. Da skal dft_verdi([-1, 2], 1) gi $-1\\cdot1+2\\cdot(-1)=-3$."
 import numpy as np
@@ -79,7 +79,7 @@ $$\frac1N\sum_{k=0}^{N-1}|F[k]|^2$$
 som et tall. Her er `F` en liste eller en NumPy-array med de $N$ komplekse tallene $F[0],\dots,F[N-1]$ fra en DFT. Start med summen 0. Gå gjennom tallene i `F` med en `for`-løkke, og legg til kvadratet av absoluttverdien til hvert tall. Bruk `abs`. Merk at $|z|^2$ ikke er det samme som $z^2$ når $z$ er kompleks. Del til slutt på antallet $N$, som du får med `len(F)`. For eksempel er $|-j|^2=1$ og $|j|^2=1$. Da skal `energi_spekter([1, -1j, -1, 1j])` gi $(1+1+1+1)/4=1$.
 
 ```{py-exercise}
-#| label: fourier-fft-rayleigh
+#| label: fourier-fft-spectrum-energy
 #| caption: Energi fra spekteret
 #| task: "Rayleighs identitet i fane 5.4 sier at vi kan finne energien i prøvene direkte fra transformen. Fullfør energi_spekter(F) slik at den returnerer energien $\\frac1N\\sum_{k=0}^{N-1}|F[k]|^2$ som et tall. Her er F en liste eller en NumPy-array med de $N$ komplekse tallene $F[0],\\dots,F[N-1]$ fra en DFT. Start med summen 0. Gå gjennom tallene i F med en for-løkke, og legg til kvadratet av absoluttverdien til hvert tall. Bruk abs. Merk at $|z|^2$ ikke er det samme som $z^2$ når $z$ er kompleks. Del til slutt på antallet $N$, som du får med len(F). For eksempel er $|-j|^2=1$ og $|j|^2=1$. Da skal energi_spekter([1, -1j, -1, 1j]) gi $(1+1+1+1)/4=1$."
 def energi_spekter(F):
@@ -116,7 +116,7 @@ $$h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N],\quad n=0,1,\dots,N-1.$$
 I Python skriver vi $(n-m)\bmod N$ som `(n-m) % N`. Funksjonen `syklisk(f, g)` skal returnere listen `h` med $N$ tall. Nå gir `syklisk([2, -1, 4], [-3, 1, 2])` listen `[-6, 5, -9]`. Den skal gi `[-4, 13, -9]`, som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\,g[2]$ og $f[2]\,g[1]$. Se på hvilke verdier av `m` den indre løkken går gjennom, og sammenlign med summen i formelen.
 
 ```{py-exercise}
-#| label: fourier-fft-syklisk
+#| label: fourier-fft-ring-convolution
 #| caption: Syklisk konvolusjon
 #| task: "Syklisk konvolusjon fra fane 5.4 behandler listene som om de ligger på en ring. For to lister f og g med samme lengde $N$ er $h[n]=\\sum_{m=0}^{N-1} f[m]\\,g[(n-m)\\bmod N],\\quad n=0,1,\\dots,N-1.$ I Python skriver vi $(n-m)\\bmod N$ som (n-m) % N. Funksjonen syklisk(f, g) skal returnere listen h med $N$ tall. Nå gir syklisk([2, -1, 4], [-3, 1, 2]) listen [-6, 5, -9]. Den skal gi [-4, 13, -9], som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\\,g[2]$ og $f[2]\\,g[1]$. Se på hvilke verdier av m den indre løkken går gjennom, og sammenlign med summen i formelen."
 def syklisk(f, g):
@@ -165,7 +165,7 @@ I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen `filtrer(lyd, rate
 For eksempel gir `t = np.arange(8)/8` og `lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t)` to toner på 1 Hz og 3 Hz med `rate = 8`. Da skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, altså `np.cos(2*np.pi*t)`. Nå gir koden `np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)`.
 
 ```{py-exercise}
-#| label: fourier-fft-filtrer
+#| label: fourier-fft-cutoff-filter
 #| caption: Lavpassfilter med FFT
 #| task: "I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen filtrer(lyd, rate, grense) får prøvene lyd, prøvingsraten rate i prøver per sekund og avskjæringsfrekvensen grense i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn grense, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som lyd. Hver tone gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null. For eksempel gir t = np.arange(8)/8 og lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t) to toner på 1 Hz og 3 Hz med rate = 8. Da skal filtrer(lyd, 8, 2) gi bare tonen på 1 Hz, altså np.cos(2*np.pi*t). Nå gir koden np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)."
 import numpy as np
@@ -208,7 +208,7 @@ def filtrer(lyd, rate, grense):
 Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med `N = 16000`, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler.
 
 ```{pyodide-python}
-#| label: debug-fourier-fft
+#| label: fourier-fft-debug
 #| task: "Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med N = 16000, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

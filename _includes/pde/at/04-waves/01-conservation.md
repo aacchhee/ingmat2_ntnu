@@ -10,7 +10,7 @@ for en **bevaringslov** med **fluks** $J$. Hva er det som bevares?
 
 Tenk deg at vi følger et stoff som strømmer gjennom et rør. La $u(x,t)$ være mengden stoff per lengdeenhet. Fluksen $J(x,t)$ forteller hvor mye stoff som passerer punktet $x$ per tidsenhet. Vi regner strøm mot høyre som positiv.
 
-Hvis stoffet beveger seg med hastighet $v$, er transportfluksen $J=uv$. Ofte kan vi skrive fluksen som en funksjon av $u$ alene, altså $J=f(u)$. For konstant hastighet $a$ får vi $f(u)=au$, slik vi så i [transportligningen](pde-03-transport.qmd#pde-3-1).
+Hvis stoffet beveger seg med hastighet $v$, er transportfluksen $J=uv$. Ofte kan vi skrive fluksen som en funksjon av $u$ alene, altså $J=f(u)$. For konstant hastighet $a$ får vi $f(u)=au$, slik vi så i [transportligningen](pde-03-transport.qmd#initial-data).
 
 ### Strøm gjennom en grense
 
@@ -38,7 +38,7 @@ $$
 
 Denne balansen gir mening selv når det er et sprang i løsningen. Vi kan derfor bruke den til å undersøke bevaring også der vi ikke kan derivere $u$.
 
-**Første gjennomgang.** Husk at fluksen inn minus fluksen ut gir endringen i mengde per tidsenhet. Gå direkte til [4.2 Burgers ligning](#pde-6-2) og følg fluksen $f(u)=u^2/2$ i de tre forsøkene. Du kan komme tilbake til modellene nedenfor etterpå.
+**Første gjennomgang.** Husk at fluksen inn minus fluksen ut gir endringen i mengde per tidsenhet. Gå direkte til [4.2 Burgers ligning](#burgers) og følg fluksen $f(u)=u^2/2$ i de tre forsøkene. Du kan komme tilbake til modellene nedenfor etterpå.
 
 ### Ficks lover og diffusjon
 

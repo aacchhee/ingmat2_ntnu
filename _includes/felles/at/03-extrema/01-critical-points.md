@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Kritiske punkter](#tema-3-1-1) · [Maks](#tema-3-1-2) · [Min](#tema-3-1-3) · [Sadelpunkt](#tema-3-1-4) · [Unntak](#tema-3-1-5)
+[Kritiske punkter](#zero-gradient) · [Maks](#local-maximum) · [Min](#local-minimum) · [Sadelpunkt](#saddle-point) · [Unntak](#inconclusive-test)
 :::
 
 ### Lokale ekstremalpunkter
@@ -18,7 +18,7 @@ Hva skjer med denne testen når vi har flere variabler? Da må vi ta hensyn til 
 - Kjenne igjen tilfeller der testen ikke gir svar.
 - Finne den største og minste verdien av en funksjon på et område ved å undersøke både det indre av området og randen.
 
-### Punkter der gradienten er null {#tema-3-1-1}
+### Punkter der gradienten er null {#zero-gradient}
 
 Her bruker vi *kritisk punkt* om et indre punkt der funksjonen er differensierbar og gradienten er null. Et slikt punkt kalles også et *stasjonært punkt*.
 
@@ -53,7 +53,7 @@ $$
 Vi markerer tre av dem på flaten. I `ax.plot` gir `"ro"` røde punkter, og `zorder=5` gjør dem synlige også når flaten ligger foran dem. Klarer du å se hvilket som er et maksimumspunkt, hvilket som er et minimumspunkt og hvilket som er et sadelpunkt?
 
 ```{pyodide-python}
-#| label: felles-all-extrema-sine-cosine
+#| label: felles-extrema-sine-cosine
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -96,7 +96,7 @@ $$
 
 Hvis $A$ eller $B$ er null, avgjør ikke testen for en diagonal hessematrise hvilken type punkt vi har. Generelle metoder for å klassifisere slike punkter er **ikke pensum**.
 
-### Lokalt maksimum {#tema-3-1-2}
+### Lokalt maksimum {#local-maximum}
 
 Funksjonen $f(x,y)=-x^2-y^2$ kan skrives på matriseform som
 
@@ -116,7 +116,7 @@ $$
 Dermed er $(0,0)$ det eneste kritiske punktet. De blandede andrederiverte er null, og $A=B=-2<0$. Vi er i tilfelle 1 og har et lokalt maksimum i origo. Her kan vi også se direkte at $f(x,y)\leq 0$ overalt. I neste kapittel bruker vi Taylors teorem til å forklare sammenhengen mellom slike kvadratiske uttrykk og hessematrisen.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-maximum
+#| label: felles-extrema-local-maximum
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -132,7 +132,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Lokalt minimum {#tema-3-1-3}
+### Lokalt minimum {#local-minimum}
 
 Hva skjer når vi snur fortegnet? Funksjonen $f(x,y)=x^2+y^2$ kan skrives som
 
@@ -152,7 +152,7 @@ $$
 Igjen er $(0,0)$ det eneste kritiske punktet. De blandede andrederiverte er null, og $A=B=2>0$. Vi er i tilfelle 2 og har et lokalt minimum i origo.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-minimum
+#| label: felles-extrema-local-minimum
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -167,12 +167,12 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Sadelpunkt {#tema-3-1-4}
+### Sadelpunkt {#saddle-point}
 
 Se på $f(x,y)=x^2-y^2$. Prøv å flytte deg like langt langs hver av aksene. Bytt ut `t` med 0,1 og deretter 0,01. Bruk punktum i Python. Kan du finne både en positiv og en negativ verdi så nær origo du vil?
 
 ```{pyodide-python}
-#| label: felles-all-extrema-saddle-sections
+#| label: felles-extrema-saddle-sections
 def f(x, y):
     return x**2 - y**2
 
@@ -203,7 +203,7 @@ $$
 Det eneste kritiske punktet er $(0,0)$. De blandede andrederiverte er null, og $A=2>0$ og $B=-2<0$. Vi er i tilfelle 3 og har et sadelpunkt i origo.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-saddle
+#| label: felles-extrema-saddle-surface
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -218,7 +218,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Når andrederivertstesten ikke gir svar {#tema-3-1-5}
+### Når andrederivertstesten ikke gir svar {#inconclusive-test}
 
 Hva kan skje når hele hessematrisen er null i et kritisk punkt? Se på disse tre funksjonene. Alle har nullgradient og nullmatrise som hessematrise i origo.
 
@@ -229,7 +229,7 @@ Hva kan skje når hele hessematrisen er null i et kritisk punkt? Se på disse tr
 Her er grafen til $g$.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-flat-point
+#| label: felles-extrema-flat-point
 import numpy as np
 import matplotlib.pyplot as plt
 

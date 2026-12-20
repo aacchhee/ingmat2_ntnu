@@ -4,7 +4,7 @@ Denne filen publiseres ikke. Den ligger utenfor `modules/` og `_includes/`, så 
 `quarto preview` eller emnebyggene leser den. Studentene ser bare startkoden med feilen.
 
 Hver oppgave er det siste kodevinduet i **Basic python**, under overskriften
-«N. Feilsøking – …», og etiketten begynner med `debug-`. Tabellen lenker til fanefilen.
+«N. Feilsøking – …», og etiketten slutter på `-debug`. Tabellen lenker til fanefilen.
 Programmet kjører uten feilmelding, men gir feil resultat. Rettingen er én endring i koden.
 Kontroller en endret oppgave slik: kjør vinduet og se at resultatet er feil, gjør rettingen
 under og kjør igjen. Da skal resultatet i siste kolonne komme. Endrer du en oppgave,

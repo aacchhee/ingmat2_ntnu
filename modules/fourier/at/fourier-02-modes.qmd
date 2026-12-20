@@ -30,5 +30,5 @@ title: "2 – Sinusrekker, bølger og varme"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Summen ved et sprang](fourier-01-series.qmd#grense) · [Komplekse rekker](fourier-03-spectrum.qmd#kompleks) · [Plate med sinuskurve langs øvre kant](pde-07-poisson2d.qmd#pde-10-3)
+**Se også** · [Summen ved et sprang](fourier-01-series.qmd#grense) · [Komplekse rekker](fourier-03-spectrum.qmd#kompleks) · [Plate med sinuskurve langs øvre kant](pde-07-poisson2d.qmd#matrix)
 :::

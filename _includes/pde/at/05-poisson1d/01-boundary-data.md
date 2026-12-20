@@ -83,4 +83,4 @@ $$
 u(x,y) = \frac{\sin(\pi x)\sinh(\pi y)}{\sinh(\pi)}
 $$
 
-Prøv å derivere uttrykket. Du får $u_{xx}=-\pi^2u$ og $u_{yy}=\pi^2u$, så summen er null. Vi bruker denne løsningen til å kontrollere beregningene i [kapittel 7](pde-07-poisson2d.qmd#pde-10-5).
+Prøv å derivere uttrykket. Du får $u_{xx}=-\pi^2u$ og $u_{yy}=\pi^2u$, så summen er null. Vi bruker denne løsningen til å kontrollere beregningene i [kapittel 7](pde-07-poisson2d.qmd#solution-error).

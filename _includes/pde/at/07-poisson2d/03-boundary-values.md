@@ -1,10 +1,10 @@
-[Kroneckerprodukt](#kronecker) · [Randbetingelser](#pde-10-4)
+[Kroneckerprodukt](#kronecker) · [Randbetingelser](#edge-values)
 
 ### Matrisen bygd med Kroneckerproduktet {#kronecker}
 
 Vi kan bygge den samme matrisen ved hjelp av [Kroneckerproduktet](https://en.wikipedia.org/wiki/Kronecker_product), som vi skriver $\otimes$. I produktet $A\otimes B$ erstatter vi hvert tall $a_{ij}$ i $A$ med blokken $a_{ij}B$.
 
-La $L_x$ og $L_y$ være matrisene for den andrederiverte i hver sin retning, med steglengdene $h$ og $k$. La $I_m$ og $I_n$ være identitetsmatrisene av størrelse $m$ og $n$. Med rekkefølgen fra [7.2](#pde-10-2) får vi
+La $L_x$ og $L_y$ være matrisene for den andrederiverte i hver sin retning, med steglengdene $h$ og $k$. La $I_m$ og $I_n$ være identitetsmatrisene av størrelse $m$ og $n$. Med rekkefølgen fra [7.2](#row-by-row) får vi
 
 $$
 L=L_x\otimes I_n+I_m\otimes L_y.
@@ -15,7 +15,7 @@ Det første leddet kobler sammen verdier i samme kolonne i naborader. Det andre 
 **Prøv selv.** Sett `m = 2` og `n = 3` og legg til `print(L)`. Sammenlign med matrisen fra 7.2. Sett så begge tilbake til 20 for å se eksempelet med like steglengder.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-kronecker
+#| label: pde-poisson2d-kronecker-matrix
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -67,7 +67,7 @@ plt.show()
 
 Hver rad har høyst fem tall som er ulike null. En slik matrise kalles *sparsom*. Her bruker vi vanlige NumPy-matriser. På store rutenett kan vi spare mye plass ved å lagre bare de elementene som er ulike null, og hvor de står.
 
-### Kjente verdier langs kanten {#pde-10-4}
+### Kjente verdier langs kanten {#edge-values}
 
 Vi gir dirichletbetingelser på de fire sidene av kvadratet. Langs nederste og øverste kant varierer $x$, så vi bruker $f_1(x)$ og $f_2(x)$. Langs venstre og høyre kant varierer $y$, så vi bruker $f_3(y)$ og $f_4(y)$.
 
@@ -100,7 +100,7 @@ Når vi endrer de oppgitte randverdiene, endres bare $\vec{F}$. Bytter vi til en
 
 ### En sinuskurve langs den øvre kanten
 
-Vi velger $f(x,y)=0$ og lar $u(x,1)=\sin(\pi x)$. På de tre andre kantene setter vi $u=0$. Fra [5.1](pde-05-poisson1d.qmd#pde-8-1) kjenner vi den eksakte løsningen
+Vi velger $f(x,y)=0$ og lar $u(x,1)=\sin(\pi x)$. På de tre andre kantene setter vi $u=0$. Fra [5.1](pde-05-poisson1d.qmd#boundary-values) kjenner vi den eksakte løsningen
 
 $$
 u(x,y)=\frac{\sin(\pi x)\sinh(\pi y)}{\sinh(\pi)}.
@@ -109,7 +109,7 @@ $$
 Hvordan får vi randbidragene på riktig plass i vektoren? For eksempel skal verdien øverst trekkes fra i den siste ligningen i hver rad av tabellen, med faktor $1/k^2$. Vi lager en vektor `Zn_r` med $-1/k^2$ på siste plass og null ellers. Med Kroneckerproduktet ganger vi denne vektoren med én randverdi om gangen og legger resultatene etter hverandre.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-edges
+#| label: pde-poisson2d-edge-values
 # Kjør først vinduet med Kroneckerproduktet i denne fanen.
 import numpy as np
 import matplotlib.pyplot as plt
@@ -175,7 +175,7 @@ Nå legger vi til kildeleddet. Prøv gjerne å bytte `return 0 * x * y` med `ret
 I `Z[i, j]` velger `i` en $x$-verdi og `j` en $y$-verdi. `imshow` viser kolonnene vannrett. Vi bytter derfor om rader og kolonner med `Z.T` og legger første bilderad nederst med `origin="lower"`. Da vokser $x$ mot høyre og $y$ oppover.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-source
+#| label: pde-poisson2d-source-term
 import numpy as np
 import matplotlib.pyplot as plt
 

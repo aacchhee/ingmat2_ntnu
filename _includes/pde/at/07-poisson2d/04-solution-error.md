@@ -1,15 +1,15 @@
-[Numerisk løsning](#numerisk) · [Feilflate](#pde-10-6)
+[Numerisk løsning](#numerisk) · [Feilflate](#pointwise-error)
 
 ### Numerisk og analytisk løsning {#numerisk}
 
-Første kodevindu i denne fanen har en egen kopi av oppsettet fra [7.3](#pde-10-3). Det starter med null kildeledd og en sinuskurve langs øvre kant, også hvis du har endret noe i den andre fanen. Endrer du problemet her, må du også tilpasse den analytiske løsningen før du tolker feilen.
+Første kodevindu i denne fanen har en egen kopi av oppsettet fra [7.3](#matrix). Det starter med null kildeledd og en sinuskurve langs øvre kant, også hvis du har endret noe i den andre fanen. Endrer du problemet her, må du også tilpasse den analytiske løsningen før du tolker feilen.
 
-Vi løser $L\vec{u}=\vec{F}$ og bruker `reshape` for å få tilbake tabellen med de indre verdiene. Med `indexing="ij"` ligger verdien `U[i,j]` i punktet `(x_in[i], y_in[j])`. Se også [2.2 Rutenett](pde-02-grid.qmd#pde-2-2).
+Vi løser $L\vec{u}=\vec{F}$ og bruker `reshape` for å få tilbake tabellen med de indre verdiene. Med `indexing="ij"` ligger verdien `U[i,j]` i punktet `(x_in[i], y_in[j])`. Se også [2.2 Rutenett](pde-02-grid.qmd#grid).
 
 **Første gjennomgang.** På hvilken kant venter du de største verdiene? Kjør først de tre vinduene for løsning og feil uendret. Du kan hoppe over oppsettet når du leser koden. Finn `u = la.solve(L, F)` og følg løsningen fram til `ax.plot_surface`. I neste forsøk skal du bare endre `m` og `n` øverst i første vindu.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-numerical
+#| label: pde-poisson2d-numerical-solution
 import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la
@@ -145,7 +145,7 @@ plt.show()
 Nå tegner vi den eksakte løsningen på det samme rutenettet. Ser du noen forskjell mellom flatene?
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-exact
+#| label: pde-poisson2d-exact-solution
 # Bruk rutenettet fra den numeriske løsningen.
 import numpy as np
 import matplotlib.pyplot as plt
@@ -170,7 +170,7 @@ ax.set_title("Analytisk løsning av Laplace-ligningen")
 plt.show()
 ```
 
-### Feilen i hvert punkt {#pde-10-6}
+### Feilen i hvert punkt {#pointwise-error}
 
 I stedet for å lete etter små forskjeller med øyet kan vi beregne den absolutte feilen i hvert indre punkt.
 
@@ -181,7 +181,7 @@ $$
 Randverdiene er gitt, så vi setter feilen der til null. Hvor på kvadratet er feilen størst?
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-error
+#| label: pde-poisson2d-error-surface
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -214,7 +214,7 @@ Med $m=n=20$ er den største absolutte feilen omtrent $0{,}00064$. Prøv $m=n=9$
 Figuren under viser veien fra Poissonligningen med randverdier til en beregnet løsning.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-error-map
+#| label: pde-poisson2d-workflow-diagram
 import matplotlib.pyplot as plt
 
 # Vertikal oppsummeringsfigur: numerisk arbeidsflyt i 2D

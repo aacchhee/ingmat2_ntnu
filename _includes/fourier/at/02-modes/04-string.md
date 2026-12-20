@@ -46,7 +46,7 @@ Leddet $u_n$ gjentar seg etter tiden $2/n$. For en streng med lengde $a$ og bøl
 La $g(x)=\sin(4\pi x)-3\sin(\pi x)$. Vi leser av $b_4=1$ og $b_1=-3$. Resten er null. Løsningen er $u_4-3u_1$. Prøv først å forutsi hvilke ledd som er igjen ved tiden $t=0{,}5$.
 
 ```{pyodide-python}
-#| label: fourier-streng
+#| label: fourier-modes-string-two-modes
 import numpy as np
 import matplotlib.pyplot as plt
 

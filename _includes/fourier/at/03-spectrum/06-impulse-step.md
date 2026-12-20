@@ -3,7 +3,7 @@
 En rektangulær puls med bredde $h$ og høyde $1/h$ har alltid areal 1. Legg midten ved $d$. Hva måler vi hvis vi ganger pulsen med en kontinuerlig funksjon $g$ og integrerer? Vi får gjennomsnittet av $g$ i et lite intervall rundt $d$.
 
 ```{pyodide-python}
-#| label: fourier-stot
+#| label: fourier-spectrum-shrinking-pulse
 import numpy as np
 
 d = np.pi

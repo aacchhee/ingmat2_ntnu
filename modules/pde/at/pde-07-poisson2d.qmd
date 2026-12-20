@@ -6,16 +6,16 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 
 ::: {.panel-tabset}
 
-## 7.1 Rutenett {#pde-10-1}
+## 7.1 Rutenett {#grid}
 {{< include /_includes/pde/at/07-poisson2d/01-mesh.md >}}
 
-## 7.2 Matrisen rad for rad {#pde-10-2}
+## 7.2 Matrisen rad for rad {#row-by-row}
 {{< include /_includes/pde/at/07-poisson2d/02-matrix.md >}}
 
-## 7.3 Matrise og randverdier {#pde-10-3}
+## 7.3 Matrise og randverdier {#matrix}
 {{< include /_includes/pde/at/07-poisson2d/03-boundary-values.md >}}
 
-## 7.4 Løsning og feil {#pde-10-5}
+## 7.4 Løsning og feil {#solution-error}
 {{< include /_includes/pde/at/07-poisson2d/04-solution-error.md >}}
 
 ## 7.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 :::
 
 ::: {.lesson-related}
-**Se også** · [Poisson i 1D](pde-05-poisson1d.qmd#pde-8-2) · [Varmeligningen i 2D](pde-08-heat2d.qmd#pde-11-1)
+**Se også** · [Poisson i 1D](pde-05-poisson1d.qmd#matrix) · [Varmeligningen i 2D](pde-08-heat2d.qmd#initial-boundary)
 :::

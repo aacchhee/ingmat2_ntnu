@@ -31,7 +31,7 @@ Start med `A = 1`, `w = 1` og `fase = 0`. Prøv så å endre ett av tallene til 
 `plt.subplots()` gir oss hele figuren `fig` og tegneområdet `ax`. Med `ax.plot` tegner vi en kurve i dette området.
 
 ```{pyodide-python}
-#| label: fourier-svingning
+#| label: fourier-series-wave-parameters
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -6,13 +6,13 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 
 ::: {.panel-tabset}
 
-## 3.1 Startbetingelser {#pde-3-1}
+## 3.1 Startbetingelser {#initial-data}
 {{< include /_includes/pde/at/03-transport/01-initial-data.md >}}
 
-## 3.2 Randbetingelser {#pde-3-2}
+## 3.2 Randbetingelser {#boundaries}
 {{< include /_includes/pde/at/03-transport/02-boundaries.md >}}
 
-## 3.3 Numerisk transport {#pde-3-3}
+## 3.3 Numerisk transport {#numerical-transport}
 {{< include /_includes/pde/at/03-transport/03-numerical-transport.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
@@ -21,5 +21,5 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 :::
 
 ::: {.lesson-related}
-**Se også** · [Transport](pde-01-solutions.qmd#pde-1-2) · [Lax–Friedrichs for bevaringslover](pde-04-waves.qmd#pde-6-2)
+**Se også** · [Transport](pde-01-solutions.qmd#transport) · [Lax–Friedrichs for bevaringslover](pde-04-waves.qmd#burgers)
 :::

@@ -7,7 +7,7 @@ Nabovekten $r$ fra fane 4.1 sier hvor mye hver nabo påvirker et punkt i ett tid
 Regelen er $r=\kappa\,\Delta t/h^2$, altså `kappa` ganger `dt` delt på `h` i andre potens. Her er `kappa` temperaturledningstallet $\kappa$ i cm²/s, `dt` tidssteget $\Delta t$ i sekunder og `h` avstanden mellom punktene i cm, med $h>0$. Bruk `**` for potens. For eksempel skal `vekt(1, 1, 2)` gi 0,25, fordi $1\cdot 1/2^2=0{,}25$.
 
 ```{py-exercise}
-#| label: pde-g24-rod-vekt
+#| label: pde-rod-neighbour-weight
 #| caption: Vekten til en nabo
 #| task: "Nabovekten r fra fane 4.1 sier hvor mye hver nabo påvirker et punkt i ett tidssteg med Euler. Fullfør vekt(kappa, dt, h) slik at den returnerer r som et tall. Regelen er r = κΔt/h², altså kappa ganger dt delt på h i andre potens. Her er kappa temperaturledningstallet κ i cm²/s, dt tidssteget Δt i sekunder og h avstanden mellom punktene i cm, med h > 0. Bruk ** for potens. For eksempel skal vekt(1, 1, 2) gi 0,25, fordi 1·1/2² = 0,25."
 def vekt(kappa, dt, h):
@@ -37,7 +37,7 @@ Her er `kappa` temperaturledningstallet i cm²/s, `h` avstanden mellom punktene 
 For eksempel skal `midtvekter(0.25, 1, [1, 2, 3])` gi `[0.5, 0, -0.5]`, som når du prøver `dt` lik 1, 2 og 3 i fane 4.3. Med 3 sekunder blir midtvekten negativ.
 
 ```{py-exercise}
-#| label: pde-g24-rod-midtvekter
+#| label: pde-rod-centre-weights
 #| caption: Midtvekten for flere tidssteg
 #| task: "I fane 4.3 skriver vi Euler-steget som M_ny = r(V + H) + (1 - 2r)M. Midtvekten 1 - 2r må ikke bli negativ, for da kan staven bli kaldere enn begge endene. Fullfør midtvekter(kappa, h, tider) slik at den lager en tabell over midtvekten for mange tidssteg på en gang. Her er kappa temperaturledningstallet i cm²/s, h avstanden mellom punktene i cm og tider en liste eller en NumPy-array med tidssteg i sekunder. For hvert tidssteg dt i tider er r lik kappa ganger dt delt på h i andre potens, som i oppgave 1, og midtvekten er 1 - 2r. Gjør tider om til en NumPy-array med np.array. Da kan du regne ut alle midtvektene med ett uttrykk, uten løkke. Returner en NumPy-array med like mange tall som i tider. For eksempel skal midtvekter(0.25, 1, [1, 2, 3]) gi [0.5, 0, -0.5], som når du prøver dt lik 1, 2 og 3 i fane 4.3. Med 3 sekunder blir midtvekten negativ."
 import numpy as np
@@ -82,7 +82,7 @@ Lag først en kopi med `u.copy()`. Gå så gjennom de indre plassene 1, 2, …, 
 For eksempel skal `euler_steg([60, 20, 20, 20, 20], 0.25)` gi `[60, 30, 20, 20, 20]`. Det er raden etter 1 sekund i tabellen i fane 4.1.
 
 ```{py-exercise}
-#| label: pde-g24-rod-euler-steg
+#| label: pde-rod-euler-step
 #| caption: Ett tidssteg for hele staven
 #| task: "I fane 4.1 lager vi en ny rad med temperaturer ett tidssteg senere. Fullfør euler_steg(u, r) slik at den gjør ett slikt steg for hele staven. Her er u en liste eller en NumPy-array med temperaturene nå (minst tre tall), og r er nabovekten. Returner en ny liste eller array med like mange tall. Endene holdes fast. Den nye raden har samme første og siste verdi som u. På hver indre plass i er den nye verdien M + r(V - 2M + H), der V er u[i-1], M er u[i] og H er u[i+1]. Lag først en kopi med u.copy(). Gå så gjennom de indre plassene 1, 2, …, len(u)-2 med en for-løkke, og skriv de nye verdiene inn i kopien. I fane 4.1 ga range(1, 4) plassene 1, 2 og 3 for en liste med fem tall. Sluttverdien 4 er ikke med. Her skal løkken virke for alle lengder av u, så sluttverdien må regnes ut fra len(u). Ta V, M og H fra u, ikke fra kopien, slik at alle verdiene på høyre side er fra samme tid. Selve u skal ikke endres. For eksempel skal euler_steg([60, 20, 20, 20, 20], 0.25) gi [60, 30, 20, 20, 20]. Det er raden etter 1 sekund i tabellen i fane 4.1."
 def euler_steg(u, r):
@@ -121,7 +121,7 @@ Nå gir koden samme svar som etter ett steg, uansett hvor stor `m` er. For eksem
 Rett løkken over tidsstegene slik at hvert nytt steg bygger på resultatet fra steget før, som i fane 4.2. Skriv gjerne `print(varm_flekk(0.25, 2))` under funksjonen for å sjekke.
 
 ```{py-exercise}
-#| label: pde-g24-rod-varm-flekk
+#| label: pde-rod-hot-spot-steps
 #| caption: Mange tidssteg med en varm flekk
 #| task: "I fane 4.2 følger vi en varm flekk på en stav med 11 punkter. Endene holdes på 20 °C, og midten (plass 5) starter på 80 °C. Funksjonen varm_flekk(r, m) skal ta m tidssteg med Euler og returnere en NumPy-array med de 11 temperaturene etter det siste steget. Her er r nabovekten og m et helt tall, m ≥ 1. Nå gir koden samme svar som etter ett steg, uansett hvor stor m er. For eksempel gir varm_flekk(0.25, 2) nå 50 grader i midten, akkurat som etter ett steg. Riktig svar er 42,5 grader i midten, fordi det andre steget skal starte fra temperaturene etter det første steget. Rett løkken over tidsstegene slik at hvert nytt steg bygger på resultatet fra steget før, som i fane 4.2. Skriv gjerne print(varm_flekk(0.25, 2)) under funksjonen for å sjekke."
 import numpy as np
@@ -177,7 +177,7 @@ Nå gir `storste_feil(8, 16)` omtrent 7,05 grader, og feilen blir bare halvert n
 Legg inn `print(u)` og `print(eksakt)` rett før `return`, og skriv `storste_feil(8, 16)` under funksjonen. Startprofilen er symmetrisk om midten av staven, men `u` på slutten er det ikke. Én av de indre verdiene endrer seg aldri. Rett programmet slik at alle de indre punktene får en ny verdi i hvert tidssteg.
 
 ```{py-exercise}
-#| label: pde-g24-rod-storste-feil
+#| label: pde-rod-largest-error
 #| caption: Den største feilen ved T = 4 s
 #| task: "I fane 4.4 måler vi feilen i Euler-beregningen for staven fra uke 1. Staven er 4 cm lang, begge endene holdes på 20 °C og κ = 0,25 cm²/s. Den nøyaktige løsningen er u(x,t) = 20 + 40e^(-bt) sin(kx) med k = π/4 og b = κk². Funksjonen storste_feil(n, m) bruker n intervaller langs staven og m tidssteg fram til T = 4 s. Den skal returnere den største absolutte feilen i gitterpunktene ved T = 4 s, som et tall i grader. Her er n og m hele tall, med n ≥ 2. Nå gir storste_feil(8, 16) omtrent 7,05 grader, og feilen blir bare halvert når du bytter til (16, 64). Riktig program gir omtrent 0,086 grader for (8, 16) og 0,021 grader for (16, 64), altså omtrent en firedel, som i fane 4.4. Legg inn print(u) og print(eksakt) rett før return, og skriv storste_feil(8, 16) under funksjonen. Startprofilen er symmetrisk om midten av staven, men u på slutten er det ikke. Én av de indre verdiene endrer seg aldri. Rett programmet slik at alle de indre punktene får en ny verdi i hvert tidssteg."
 import numpy as np
@@ -295,7 +295,7 @@ Dra hvert valg til riktig kolonne.
 Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten.
 
 ```{pyodide-python}
-#| label: debug-g24-rod
+#| label: pde-rod-debug
 #| task: "Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

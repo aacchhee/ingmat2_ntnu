@@ -10,7 +10,7 @@ I et 10 m langt rør strømmer vannet nå mot venstre med $c=-1{,}5$ m/s. Ved st
 Her er `u` en NumPy-tabell, ikke en liste som i fane 5.3. Begge endepunktene er med. Når antall intervaller `n` er et partall, ligger måleren i midten, på plass `n//2`.
 
 ```{pyodide-python}
-#| label: flow-g-oppgave
+#| label: pde-flow-sensor-alarm
 #| task: "Transport mot venstre med c=-1,5 m/s i et 10 m langt rør. Ved start er fargestyrken 1 ved 8 m. Den avtar lineært til 0 ved 7 og 9 m og er null ellers. Implementer oppstrømsmetoden med rent vann inn og vurder en alarmgrense på 0,7 ved 5 m. Sammenlign med karakteristikker."
 #| feedback-policy: basic-python
 import numpy as np

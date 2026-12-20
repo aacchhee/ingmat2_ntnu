@@ -2,7 +2,7 @@
 
 Tenk deg et snitt gjennom en dal med høyde $f(x)=(x-2)^2+5$. Du står ved $x=3$. Her er $f(3)=6$ og stigningstallet $f'(3)=2$. Går du én enhet mot venstre, treffer du bunnen. Går du to, er du like høyt som du startet.
 
-I **gradientmetoden** går vi mot venstre når den deriverte er positiv, og mot høyre når den er negativ. Den positive **skrittfaktoren** $\alpha$ svarer til $h$ i [fellesmodulen](felles-02-partials.qmd#tema-2-3-5). Vi bruker minustegn for å gå nedover. Den nye posisjonen er
+I **gradientmetoden** går vi mot venstre når den deriverte er positiv, og mot høyre når den er negativ. Den positive **skrittfaktoren** $\alpha$ svarer til $h$ i [fellesmodulen](felles-02-partials.qmd#along-gradient). Vi bruker minustegn for å gå nedover. Den nye posisjonen er
 
 $$
 x_{\text{ny}}=x-\alpha f'(x).
@@ -15,7 +15,7 @@ Steget har lengde $\alpha|f'(x)|$. Prøv først $\alpha=1$. Da får vi $x_{\text
 Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$? Skriv `alfa = 0.5` og deretter `alfa = 1.25` i Python.
 
 ```{pyodide-python}
-#| label: opti-g-descent-tall
+#| label: opt-descent-first-step
 alfa = 1
 x = 3
 ny = x - alfa*(2*x-4)
@@ -26,7 +26,7 @@ print("Høyde:", (ny-2)**2 + 5)
 Sett `alfa` til samme verdi i vinduet under. `ax.plot` tegner parabelen, og de to linjene med `ax.scatter` markerer startpunktet og det nye punktet.
 
 ```{pyodide-python}
-#| label: opti-g-descent-snitt
+#| label: opt-descent-step-on-parabola
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -76,7 +76,7 @@ $$
 Regn ut neste punkt for hånd. I løkken gir `range(4)` tallene 0, 1, 2 og 3. Derfor skriver vi `k+1` for å nummerere stegene fra 1 til 4. Kjør alle fire stegene og sammenlign med svaret ditt. Prøv også `alfa = 1`.
 
 ```{pyodide-python}
-#| label: opti-g-descent-fire-steg
+#| label: opt-descent-four-steps
 x, y = 3, 2
 alfa = 0.25
 for k in range(4):

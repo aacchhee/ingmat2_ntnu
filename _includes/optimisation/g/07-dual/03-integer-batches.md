@@ -51,7 +51,7 @@ Sjekk siste rad. Hvilken maskin hindrer oss i å lage et parti av type 2 når $x
 Maskin A har tid til høyst tre partier totalt. Det holder derfor å prøve tallene 0, 1, 2 og 3 for hver variabel. I Python gir `range(4)` akkurat disse fire tallene. For hvert valg av `x` prøver den indre løkken alle fire verdiene av `y`.
 
 ```{pyodide-python}
-#| label: opti-g-dual-skruer
+#| label: opt-dual-every-batch
 print("x  y  inntekt i kr")
 for x in range(4):
     for y in range(4):
@@ -71,7 +71,7 @@ Vi kan også bevise at 800 kr er best uten å lese alle radene. For hele partier
 `linprog` kan også kreve hele tall. Med `integrality=[1, 1]` må både $x$ og $y$ være heltall. Kjør koden. Hvilken av de to beste planene får du?
 
 ```{pyodide-python}
-#| label: opti-g-dual-heltall
+#| label: opt-dual-integer-linprog
 from scipy.optimize import linprog
 
 svar = linprog([-400, -200],

@@ -24,5 +24,5 @@ En hytte ligger på en holme. En rett vei går forbi på land. Hvor på veien er
 :::
 
 ::: {.lesson-related}
-**Se også** · [Ekstremalpunkter](felles-03-extrema.qmd) · [Lineær programmering](optimisation-06-linear.qmd#opti-g-produksjon)
+**Se også** · [Ekstremalpunkter](felles-03-extrema.qmd) · [Lineær programmering](optimisation-06-linear.qmd#model)
 :::

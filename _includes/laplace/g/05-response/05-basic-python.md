@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Vi trenger verdien av overføringsfunksjonen $H(s)=1/(s^2+3s+2)$ fra fane 5.1, både for reelle $s\geq 0$ og for komplekse $s$ som $2j$ i fane 5.4. Fullfør `system(s)` slik at den returnerer tallet $H(s)$. Skriv nevneren med `**`, `*` og `+`, og sett hele nevneren i parentes. Da virker koden også for komplekse tall, og du trenger ingen import. For eksempel skal `system(1)` gi $1/6\approx 0{,}1667$, og `system(2j)` skal gi $(-1-3j)/20=-0{,}05-0{,}15j$ som i fane 5.4.
 
 ```{py-exercise}
-#| label: laplace-g-response-system
+#| label: laplace-response-transfer-value
 #| caption: Verdien av overføringsfunksjonen
 #| task: "Vi trenger verdien av overføringsfunksjonen H(s) = 1/(s^2+3s+2) fra fane 5.1, både for reelle s ≥ 0 og for komplekse s som 2j i fane 5.4. Fullfør system(s) slik at den returnerer tallet H(s). Skriv nevneren med **, * og +, og sett hele nevneren i parentes. Da virker koden også for komplekse tall, og du trenger ingen import. For eksempel skal system(1) gi 1/6 ≈ 0,1667, og system(2j) skal gi (-1-3j)/20 = -0,05-0,15j som i fane 5.4."
 def system(s):
@@ -33,7 +33,7 @@ def system(s):
 Funksjonen `forsterkning(w)` skal gi forsterkningen $K=|H(j\omega)|$ fra fane 5.4 for mange vinkelfrekvenser på én gang. $K$ sier hvor mye systemet $H(s)=1/(s^2+3s+2)$ forsterker en sinus med vinkelfrekvens $\omega$. Her er `w` en NumPy-array med vinkelfrekvenser $\omega\geq 0$ i rad/s. Returner en NumPy-array med $K$ for hver verdi i `w`. Sett `s = 1j*w` og regn ut $H(s)$ for hele arrayen på én gang. Bruk så `np.abs` for å få lengden av hvert komplekst tall. Funksjonen fra oppgave 1 finnes ikke her, så skriv formelen for $H$ på nytt. For eksempel skal `forsterkning(np.array([0, 2]))` gi omtrent `[0.5, 0.158]`, fordi $H(0)=1/2$ og $|H(2j)|=1/(2\sqrt{10})$ som i fane 5.4.
 
 ```{py-exercise}
-#| label: laplace-g-response-forsterkning
+#| label: laplace-response-gain-curve
 #| caption: Forsterkning for mange frekvenser
 #| task: "Funksjonen forsterkning(w) skal gi forsterkningen K = |H(jω)| fra fane 5.4 for mange vinkelfrekvenser på én gang. K sier hvor mye systemet H(s) = 1/(s^2+3s+2) forsterker en sinus med vinkelfrekvens ω. Her er w en NumPy-array med vinkelfrekvenser ω ≥ 0 i rad/s. Returner en NumPy-array med K for hver verdi i w. Sett s = 1j*w og regn ut H(s) for hele arrayen på én gang. Bruk så np.abs for å få lengden av hvert komplekst tall. Funksjonen fra oppgave 1 finnes ikke her, så skriv formelen for H på nytt. For eksempel skal forsterkning(np.array([0, 2])) gi omtrent [0.5, 0.158], fordi H(0) = 1/2 og |H(2j)| = 1/(2·sqrt(10)) som i fane 5.4."
 import numpy as np
@@ -77,7 +77,7 @@ $$
 der $K=|H(j\omega)|$ og $\varphi$ er vinkelen til det komplekse tallet $H(j\omega)$ i radianer. Her er `A` og `w` positive tall, med `w` i rad/s, og `t` er en NumPy-array med tider i sekunder. Returner en NumPy-array med $y_{\mathrm{ss}}$ for hver tid i `t`. Regn ut $H$ ved `s = 1j*w`. Bruk `np.abs` for $K$, `np.angle` for $\varphi$ og `np.sin` for sinus. `np.angle(H)` gir samme vinkel som `math.atan2(H.imag, H.real)` i fane 5.4, og den er i radianer slik `np.sin` trenger. For eksempel er $y_{\mathrm{ss}}(t)=-3\cos(2t)-\sin(2t)$ i fane 5.3 når $A=20$ og $\omega=2$. Derfor skal `stasjonaer(20, 2, np.array([0.0]))` gi `[-3.0]`.
 
 ```{py-exercise}
-#| label: laplace-g-response-stasjonaer
+#| label: laplace-response-steady-oscillation
 #| caption: Den varige svingningen
 #| task: "Funksjonen stasjonaer(A, w, t) skal finne den varige svingningen med snarveien i fane 5.4, uten delbrøker. Systemet er H(s) = 1/(s^2+3s+2), og pådraget er f(t) = A sin(ωt). Da er y_ss(t) = A K sin(ωt + φ), der K = |H(jω)| og φ er vinkelen til det komplekse tallet H(jω) i radianer. Her er A og w positive tall, med w i rad/s, og t er en NumPy-array med tider i sekunder. Returner en NumPy-array med y_ss for hver tid i t. Regn ut H ved s = 1j*w. Bruk np.abs for K, np.angle for φ og np.sin for sinus. np.angle(H) gir samme vinkel som math.atan2(H.imag, H.real) i fane 5.4, og den er i radianer slik np.sin trenger. For eksempel er y_ss(t) = -3cos(2t) - sin(2t) i fane 5.3 når A = 20 og ω = 2. Derfor skal stasjonaer(20, 2, np.array([0.0])) gi [-3.0]."
 import numpy as np
@@ -127,7 +127,7 @@ Pådraget ved tiden $v$ får altså vekten $h(t-v)$.
 Programmet lager 2001 tider `v` fra 0 til `t` og finner $f$ med `np.interp` som i fane 5.3. `np.sum` legger sammen alle produktene, og summen ganges med steget `dv`. Svaret skal stemme med kurven i fane 4.1, der toppen er omtrent $0{,}902$ ved $t=2{,}63$ s. For eksempel skal `pulsrespons(1)` gi omtrent $0{,}252$, som er $3g(1)$ med rampesvaret $g$ fra fane 4.1. Nå gir koden omtrent $0{,}347$. Etter $t=4$ blir svaret dessuten stående på $0{,}932$, selv om responsen skal dø ut når pulsen er over. Sammenlign linjen som lager `h` med formelen for $y(t)$, og rett den.
 
 ```{py-exercise}
-#| label: laplace-g-response-pulsrespons
+#| label: laplace-response-pulse-convolution
 #| caption: Respons som konvolusjon
 #| task: "Programmet pulsrespons(t) skal finne responsen på trekantpulsen fra fane 4.1 ved å regne ut konvolusjonen fra fane 5.1 som en sum. Pulsen f går gjennom (0,0), (1,3) og (4,0), og h(t) = e^(-t) - e^(-2t) er impulsresponsen fra fane 5.2. Ved tiden t ≥ 0 (i sekunder) er responsen tallet y(t) = integralet fra 0 til t av h(t-v) f(v) dv. Pådraget ved tiden v får altså vekten h(t-v). Programmet lager 2001 tider v fra 0 til t og finner f med np.interp som i fane 5.3. np.sum legger sammen alle produktene, og summen ganges med steget dv. Svaret skal stemme med kurven i fane 4.1, der toppen er omtrent 0,902 ved t = 2,63 s. For eksempel skal pulsrespons(1) gi omtrent 0,252, som er 3g(1) med rampesvaret g fra fane 4.1. Nå gir koden omtrent 0,347. Etter t = 4 blir svaret dessuten stående på 0,932, selv om responsen skal dø ut når pulsen er over. Sammenlign linjen som lager h med formelen for y(t), og rett den."
 import numpy as np
@@ -181,7 +181,7 @@ $$
 Derfor skal `flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` gi `[-6.6]`, men nå gir koden `[-5.0]`. Prøv koden med ett ledd om gangen og sammenlign. Rett programmet slik at alle bidragene kommer med i svaret.
 
 ```{py-exercise}
-#| label: laplace-g-response-flere-frekvenser
+#| label: laplace-response-several-frequencies
 #| caption: Flere frekvenser samtidig
 #| task: "Programmet flere_frekvenser(ledd, t) skal finne den varige svingningen når pådraget er en sum av sinusledd, som i «Flere frekvenser samtidig» i fane 5.4. Systemet er H(s) = 10/(s^2+4s+4) fra samme fane. ledd er en liste med par (A, w), ett for hvert ledd A sin(ωt) i pådraget, med A > 0 og ω > 0 i rad/s. t er en NumPy-array med tider i sekunder. Vi regner for hver frekvens for seg og legger sammen. Hvert ledd gir bidraget A K sin(ωt + φ), der K = |H(jω)| og φ er vinkelen til H(jω). Funksjonen skal returnere summen av alle bidragene som en NumPy-array med én verdi for hver tid i t. I koden lager np.zeros(len(t)) en array med nuller som er like lang som t. Løkken regner ut H(jω), K, φ og bidraget for hvert ledd. For pådraget sin(t) + 4sin(2t) gir K og φ fra tabellen i fane 5.4 y_ss(t) = 2sin(t - 53,13°) + 5sin(2t - 90°) = 1,2sin(t) - 1,6cos(t) - 5cos(2t). Derfor skal flere_frekvenser([(1, 1), (4, 2)], np.array([0.0])) gi [-6.6], men nå gir koden [-5.0]. Prøv koden med ett ledd om gangen og sammenlign. Rett programmet slik at alle bidragene kommer med i svaret."
 import numpy as np
@@ -235,7 +235,7 @@ def flere_frekvenser(ledd, t):
 Programmet skal finne forsterkningen $K$ og faseforskyvningen når en sinus med vinkelfrekvens $\omega$ går gjennom systemet $H(s)=10/(s^2+4s+4)$ fra fane 5.4. Utskriften skal stemme med tabellen der. For $\omega=1$ skal $K$ bli 2 og fasen $-53{,}1^\circ$. For $\omega=2$ skal $K$ bli 1,25 og fasen $-90^\circ$. Finn ut hvorfor bare raden for $\omega=0$ stemmer, og hvorfor fasen alltid blir null. Kjør også med $\omega=4$. Da skal $K$ bli 0,5 og fasen ligge mellom $-90^\circ$ og $-180^\circ$.
 
 ```{pyodide-python}
-#| label: debug-laplace-g-response
+#| label: laplace-response-debug
 #| task: "Programmet skal finne forsterkningen K og faseforskyvningen når en sinus med vinkelfrekvens ω går gjennom systemet H(s)=10/(s^2+4s+4) fra fane 5.4. Utskriften skal stemme med tabellen der. For ω=1 skal K bli 2 og fasen -53,1 grader. For ω=2 skal K bli 1,25 og fasen -90 grader. Finn ut hvorfor bare raden for ω=0 stemmer, og hvorfor fasen alltid blir null. Kjør også med ω=4. Da skal K bli 0,5 og fasen ligge mellom -90 og -180 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

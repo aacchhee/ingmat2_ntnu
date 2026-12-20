@@ -19,7 +19,7 @@ $$
 Setter vi $g=f$, får vi energiformelen som også kalles **Rayleighs identitet**. Summen av $|f[n]|^2$ er lik summen av $|F[k]|^2$ delt på $N$.
 
 ```{pyodide-python}
-#| label: fourier-energi
+#| label: fourier-fft-rayleigh-energy
 import numpy as np
 
 f = np.array([-1, 4, 2])
@@ -56,7 +56,7 @@ Konvolusjonsteoremet gir $Y[k]=F[k]G[k]$. Gang tall på samme plass og bruk inve
 Følg første runde med `n = 0`. Den indre løkken henter `g` på plass 0, 2 og 1 etter tur. Etter de tre produktene legger `y.append(verdi)` tallet $-4$ i listen.
 
 ```{pyodide-python}
-#| label: fourier-syklus
+#| label: fourier-fft-cyclic-convolution
 import numpy as np
 
 f = [2, -1, 4]

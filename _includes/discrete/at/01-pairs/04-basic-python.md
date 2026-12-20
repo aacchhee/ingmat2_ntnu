@@ -3,7 +3,7 @@
 Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren `%`. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: discrete-at-pairs
+#| label: discrete-pairs-odd-one-out
 #| caption: Par og oddetall
 #| task: Fullfør til_overs(n). Returner resten når n deles på 2. Bruk operatoren %.
 def til_overs(n):

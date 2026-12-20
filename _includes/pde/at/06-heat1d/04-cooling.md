@@ -1,7 +1,7 @@
 Vi viser de første 200 tidspunktene, fram til $t\approx 0{,}20$. Hvilke punkter holder samme temperatur hele tiden? Kjør først hele vinduet. Bytt så bare `c = 1.0` med `c = 0.5`. Hvordan tror du temperaturen i de to punktene nærmest midten endrer seg når diffusjonskoeffisienten blir en firedel så stor?
 
 ```{pyodide-python}
-#| label: pde-at-heat1d-cooling
+#| label: pde-heat1d-cooling-animation
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Fullfør `polar(z)`, som finner lengden og vinkelen til et komplekst tall $z$. Med dem kan vi skrive $z=re^{jv}$, som i fane 3.1. Lengden $r=|z|$ er lengden av pilen fra origo til $z$. Vinkelen $v$ er i radianer og måles fra den positive reelle aksen mot klokken. Returner et par `(r, v)` med to reelle tall. Bruk `abs(z)` for lengden og `math.atan2(z.imag, z.real)` for vinkelen. Her er `z.real` realdelen og `z.imag` imaginærdelen. Med `atan2` havner vinkelen i riktig kvadrant, mellom $-\pi$ og $\pi$. For eksempel peker $-3j$ rett ned. Da skal `polar(-3j)` gi lengden 3 og vinkelen $-\pi/2\approx-1{,}571$.
 
 ```{py-exercise}
-#| label: fourier-spectrum-polar
+#| label: fourier-spectrum-polar-form
 #| caption: Lengde og vinkel
 #| task: "Fullfør polar(z), som finner lengden og vinkelen til et komplekst tall z. Med dem kan vi skrive z = r·e^(jv), som i fane 3.1. Lengden r = |z| er lengden av pilen fra origo til z. Vinkelen v er i radianer og måles fra den positive reelle aksen mot klokken. Returner et par (r, v) med to reelle tall. Bruk abs(z) for lengden og math.atan2(z.imag, z.real) for vinkelen. Her er z.real realdelen og z.imag imaginærdelen. Med atan2 havner vinkelen i riktig kvadrant, mellom -π og π. For eksempel peker -3j rett ned. Da skal polar(-3j) gi lengden 3 og vinkelen -π/2 ≈ -1,571."
 import math
@@ -44,7 +44,7 @@ def polar(z):
 Fullfør `koeffisienter(a, b)`, som gjør om cosinus- og sinuskoeffisientene $a_n$ og $b_n$ til de komplekse koeffisientene $c_n$ fra fane 3.2. For $n>0$ er $c_n=(a_n-jb_n)/2$. Listene `a` og `b` er like lange, og `a[k]` og `b[k]` hører til samme $n$. Returner en liste med like mange komplekse tall. Tallet på plass `k` i listen skal være `a[k]` minus $j$ ganger `b[k]`, delt på 2. Skriv $j$ som `1j` i Python. Lag en tom liste, gå gjennom `k` i `range(len(a))` og bruk `append`. For eksempel har $\cos(t)+2\sin(2t)$ koeffisientene $a_1=1$, $b_1=0$, $a_2=0$ og $b_2=2$. Da skal `koeffisienter([1, 0], [0, 2])` gi `[0.5, -1j]`, altså $c_1=1/2$ og $c_2=-j$. Python viser 0,5 som `(0.5+0j)` når tallet er komplekst.
 
 ```{py-exercise}
-#| label: fourier-spectrum-koeffisienter
+#| label: fourier-spectrum-complex-coefficients
 #| caption: Komplekse koeffisienter
 #| task: "Fullfør koeffisienter(a, b), som gjør om cosinus- og sinuskoeffisientene a_n og b_n til de komplekse koeffisientene c_n fra fane 3.2. For n > 0 er c_n = (a_n - j·b_n)/2. Listene a og b er like lange, og a[k] og b[k] hører til samme n. Returner en liste med like mange komplekse tall. Tallet på plass k i listen skal være a[k] minus j ganger b[k], delt på 2. Skriv j som 1j i Python. Lag en tom liste, gå gjennom k i range(len(a)) og bruk append. For eksempel har cos(t) + 2sin(2t) koeffisientene a_1 = 1, b_1 = 0, a_2 = 0 og b_2 = 2. Da skal koeffisienter([1, 0], [0, 2]) gi [0.5, -1j], altså c_1 = 1/2 og c_2 = -j. Python viser 0,5 som (0.5+0j) når tallet er komplekst."
 def koeffisienter(a, b):
@@ -79,7 +79,7 @@ def koeffisienter(a, b):
 Fullfør `pulspunkter(L, N)`, som regner ut punktene på pulsspekteret fra fane 3.3. Der gjentar vi pulsen med høyde 1 fra $-1$ til 1 med periode $L$. Frekvensene i rekken ligger $\Delta\omega=2\pi/L$ fra hverandre, og de skalerte koeffisientene $Lc_n$ ligger på kurven $F(\omega)=2\sin(\omega)/\omega$, med $F(0)=2$. Returner en NumPy-array med de $N+1$ tallene $Lc_n=F(n\Delta\omega)$ for $n=0,1,\dots,N$. Her er $L>2$, og $N\ge0$ er et heltall. Lag `n` med `np.arange(N+1)` og regn ut alle frekvensene $n\Delta\omega$ på én gang. Bruk så at $F(\omega)$ er `2*np.sinc(omega/np.pi)`, der `omega` er arrayen med frekvenser. `np.sinc(x)` er $\sin(\pi x)/(\pi x)$ med verdi 1 i null, så du slipper å dele på null. For eksempel er $\Delta\omega=\pi/2$ når $L=4$. Da skal `pulspunkter(4, 2)` gi de tre tallene $F(0)=2$, $F(\pi/2)=4/\pi\approx1{,}273$ og $F(\pi)=0$.
 
 ```{py-exercise}
-#| label: fourier-spectrum-pulspunkter
+#| label: fourier-spectrum-pulse-spectrum-points
 #| caption: Punkter på pulsspekteret
 #| task: "Fullfør pulspunkter(L, N), som regner ut punktene på pulsspekteret fra fane 3.3. Der gjentar vi pulsen med høyde 1 fra -1 til 1 med periode L. Frekvensene i rekken ligger Δω = 2π/L fra hverandre, og de skalerte koeffisientene L·c_n ligger på kurven F(ω) = 2sin(ω)/ω, med F(0) = 2. Returner en NumPy-array med de N+1 tallene L·c_n = F(n·Δω) for n = 0, 1, ..., N. Her er L > 2, og N ≥ 0 er et heltall. Lag n med np.arange(N+1) og regn ut alle frekvensene n·Δω på én gang. Bruk så at F(ω) er 2*np.sinc(omega/np.pi), der omega er arrayen med frekvenser. np.sinc(x) er sin(πx)/(πx) med verdi 1 i null, så du slipper å dele på null. For eksempel er Δω = π/2 når L = 4. Da skal pulspunkter(4, 2) gi de tre tallene F(0) = 2, F(π/2) = 4/π ≈ 1,273 og F(π) = 0."
 import numpy as np
@@ -124,7 +124,7 @@ $$
 Leddene for $n$ og $-n$ er komplekskonjugerte, så summen er reell. Når $N$ vokser, nærmer $S_N(t)$ seg $t$. Startkoden går bare gjennom $n=1,\dots,N$ og mangler leddene for negative $n$. Endre løkken slik at den går gjennom $n=-N,\dots,N$. Husk at `range` stopper før sluttverdien. Hopp over $n=0$ med en `if`-test, siden $c_0=0$ og formelen for $c_n$ deler på null der. Behold `.real`, slik at svaret blir et reelt tall. For eksempel skal `delsum(0.25, 1)` gi $1/\pi\approx0{,}318$, men startkoden gir $1/(2\pi)\approx0{,}159$.
 
 ```{py-exercise}
-#| label: fourier-spectrum-delsum
+#| label: fourier-spectrum-complex-partial-sum
 #| caption: Positive og negative frekvenser
 #| task: "Funksjonen delsum(t, N) skal regne ut en delsum av den komplekse fourierrekken fra fane 3.2. Den rekken er en sum over både positive og negative n. Vi ser på f(t) = t på (-1/2, 1/2) med periode L = 1. Da er c_0 = 0 og c_n = j(-1)^n/(2πn) for n ≠ 0, og delsummen er S_N(t) = summen av c_n·e^(j2πnt) for n = -N, ..., N. Leddene for n og -n er komplekskonjugerte, så summen er reell. Når N vokser, nærmer S_N(t) seg t. Startkoden går bare gjennom n = 1, ..., N og mangler leddene for negative n. Endre løkken slik at den går gjennom n = -N, ..., N. Husk at range stopper før sluttverdien. Hopp over n = 0 med en if-test, siden c_0 = 0 og formelen for c_n deler på null der. Behold .real, slik at svaret blir et reelt tall. For eksempel skal delsum(0.25, 1) gi 1/π ≈ 0,318, men startkoden gir 1/(2π) ≈ 0,159."
 import numpy as np
@@ -170,7 +170,7 @@ def delsum(t, N):
 Funksjonen `transform(a, w)` skal regne ut fouriertransformen $F(\omega)=\int_{-\infty}^{\infty}f(t)e^{-j\omega t}\,dt$ fra fane 3.3 med en sum. Signalet er det jevne signalet $f(t)=e^{-a|t|}$, der $a>0$, og `w` er vinkelfrekvensen $\omega$. Tabellen i fane 3.5 gir svaret $F(\omega)=2a/(a^2+\omega^2)$, så vi kan kontrollere summen. Programmet deler tidsaksen i små intervaller med bredde `dt`. I midtpunktet `t` av hvert intervall regner det ut $f(t)e^{-j\omega t}\,dt$, og `np.sum` legger sammen bidragene. Vi stopper ved $|t|=40$, der signalet nesten er null. Startkoden tar bare med $t>0$ og bruker $e^{-at}$. Den regner derfor ut transformen $1/(a+j\omega)$ av $u(t)e^{-at}$ i stedet. Endre linjene for `t` og `f` slik at summen også tar med negativ tid. Der er signalet $e^{at}$, så bruk `abs(t)`. Returner $F(\omega)$ som et tall. Det blir reelt, bortsett fra små avrundingsfeil, fordi signalet er jevnt. For eksempel skal `transform(1, 1)` gi $2/(1+1)=1$, men startkoden gir $1/(1+j)=0{,}5-0{,}5j$. Ved $\omega=0$ skal vi få arealet under signalet, så `transform(1, 0)` skal gi 2 og ikke 1.
 
 ```{py-exercise}
-#| label: fourier-spectrum-transform
+#| label: fourier-spectrum-two-sided-transform
 #| caption: Ta med negativ tid
 #| task: "Funksjonen transform(a, w) skal regne ut fouriertransformen F(ω) = integralet av f(t)·e^(-jωt) dt over hele tidsaksen, fra fane 3.3, med en sum. Signalet er det jevne signalet f(t) = e^(-a|t|), der a > 0, og w er vinkelfrekvensen ω. Tabellen i fane 3.5 gir svaret F(ω) = 2a/(a² + ω²), så vi kan kontrollere summen. Programmet deler tidsaksen i små intervaller med bredde dt. I midtpunktet t av hvert intervall regner det ut f(t)·e^(-jωt)·dt, og np.sum legger sammen bidragene. Vi stopper ved |t| = 40, der signalet nesten er null. Startkoden tar bare med t > 0 og bruker e^(-at). Den regner derfor ut transformen 1/(a + jω) av u(t)e^(-at) i stedet. Endre linjene for t og f slik at summen også tar med negativ tid. Der er signalet e^(at), så bruk abs(t). Returner F(ω) som et tall. Det blir reelt, bortsett fra små avrundingsfeil, fordi signalet er jevnt. For eksempel skal transform(1, 1) gi 2/(1+1) = 1, men startkoden gir 1/(1+j) = 0,5 - 0,5j. Ved ω = 0 skal vi få arealet under signalet, så transform(1, 0) skal gi 2 og ikke 1."
 import numpy as np
@@ -217,7 +217,7 @@ def transform(a, w):
 Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av $2\sin(\omega)/\omega$. Pulsen har høyde 1 for $|t|<1$ og 0 for $|t|>1$. I kanten $t=1$ skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen $2/(1+\omega^2)$ fra fane 3.5. Da skal du få $e^{-|t|}$, som er 1 ved $t=0$ og omtrent 0,37 ved $t=1$.
 
 ```{pyodide-python}
-#| label: debug-fourier-spectrum
+#| label: fourier-spectrum-debug
 #| task: "Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av 2sin(ω)/ω. Pulsen har høyde 1 for |t| < 1 og 0 for |t| > 1. I kanten t = 1 skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen 2/(1+ω²) fra fane 3.5. Da skal du få e^(-|t|), som er 1 ved t = 0 og omtrent 0,37 ved t = 1. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

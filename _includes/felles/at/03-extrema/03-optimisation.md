@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Én variabel](#tema-3-3-1) · [To variabler](#tema-3-3-2) · [Eksempel 3](#tema-3-3-3) · [Eksempel 4](#tema-3-3-4)
+[Én variabel](#one-variable) · [To variabler](#two-variables) · [Eksempel 3](#quadratic-example) · [Eksempel 4](#square-root-example)
 :::
 
 ### Største og minste verdi på et område
@@ -8,7 +8,7 @@ Hvordan finner vi den høyeste toppen i et landskap? Et lokalt maksimum fortelle
 
 Vi begynner med én variabel før vi går videre til to.
 
-### Funksjoner av én variabel {#tema-3-3-1}
+### Funksjoner av én variabel {#one-variable}
 
 En kontinuerlig funksjon $f:[a,b]\rightarrow\mathbb R$ på et lukket, begrenset intervall har både en største og en minste verdi. Dette er *ekstremalverdisetningen*.
 
@@ -52,7 +52,7 @@ $$
 De globale ekstremalverdiene ligger begge i endepunktene. I figuren tegner vi alle fire kandidatene som røde punkter. Minimumsverdien er $-9$ ved $x=-2$, og maksimumsverdien er $3$ ved $x=2$.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-interval
+#| label: felles-extrema-interval-extremes
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -81,7 +81,7 @@ Når $x\to 0^+$, går $f(x)$ mot uendelig. Funksjonen har derfor ingen maksimums
 
 Funksjonen er kontinuerlig på $(0,1)$. Intervallet er åpent, så ekstremalverdisetningen for lukkede intervaller gjelder ikke her.
 
-### Funksjoner av to variabler {#tema-3-3-2}
+### Funksjoner av to variabler {#two-variables}
 
 En **kontinuerlig** funksjon $f:D\to\mathbb R$ har både en største og en minste verdi når $D\subseteq\mathbb R^2$ er **ikke-tom og kompakt**. I planet betyr kompakt at mengden er lukket og begrenset. Da er hele randen med, og hele mengden får plass i en skive med endelig radius.
 
@@ -100,9 +100,9 @@ $$
 g(y)=f(a,y),\qquad c\leq y\leq d.
 $$
 
-Vi følger samme fremgangsmåte som i [eksemplet med én variabel](#tema-3-3-1). Endepunktene på sidene gir oss de fire hjørnene $(a,c)$, $(a,d)$, $(b,c)$ og $(b,d)$. Til slutt sammenligner vi funksjonsverdiene i alle kandidatpunktene.
+Vi følger samme fremgangsmåte som i [eksemplet med én variabel](#one-variable). Endepunktene på sidene gir oss de fire hjørnene $(a,c)$, $(a,d)$, $(b,c)$ og $(b,d)$. Til slutt sammenligner vi funksjonsverdiene i alle kandidatpunktene.
 
-### Eksempel 3 – en andregradsfunksjon {#tema-3-3-3}
+### Eksempel 3 – en andregradsfunksjon {#quadratic-example}
 
 La oss se på
 
@@ -161,7 +161,7 @@ $$
 Den største verdien er $10$ i hjørnet $(3,0)$. Den minste verdien er $0$ i $(1,1)$. Vi kan også se hvorfor dette er minimumspunktet ved å skrive $f(x,y)=(x-y)^2+(y-1)^2$. Begge kvadratene er null akkurat når $x=y=1$.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-quadratic
+#| label: felles-extrema-rectangle-extremes
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -175,7 +175,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Eksempel 4 – en kvadratrotfunksjon {#tema-3-3-4}
+### Eksempel 4 – en kvadratrotfunksjon {#square-root-example}
 
 Hva er største og minste verdi av $f(x,y)=\sqrt{2x^2+y^2}$ på skiven $x^2+y^2\leq4$? Funksjonen er kontinuerlig, og skiven er lukket og begrenset. Dermed vet vi at begge verdiene finnes.
 
@@ -207,7 +207,7 @@ På hele skiven er altså minimumsverdien $0$ i origo og maksimumsverdien $\sqrt
 Vi tegner skiven ved å variere avstanden $r$ fra origo mellom 0 og 2 og vinkelen $v$ mellom 0 og $2\pi$. Den mørke kurven viser funksjonsverdiene langs randen.
 
 ```{pyodide-python}
-#| label: felles-all-extrema-disk
+#| label: felles-extrema-disk-extremes
 import numpy as np
 import matplotlib.pyplot as plt
 

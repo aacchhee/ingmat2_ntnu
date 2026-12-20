@@ -1,6 +1,6 @@
 ### Fra tre forslag til en finere inndeling
 
-Forsøkene tyder på at $k$ ligger nær $0{,}10$. Vi kan undersøke mange verdier og beholde den beste. Dette er [gittersøk](optimisation-01-search.qmd#opti-g-search-gitter) i én variabel. Vi sammenligner med `least_squares` i SciPy. Den starter med et forslag og forbedrer det i flere steg.
+Forsøkene tyder på at $k$ ligger nær $0{,}10$. Vi kan undersøke mange verdier og beholde den beste. Dette er [gittersøk](optimisation-01-search.qmd#grid-or-random) i én variabel. Vi sammenligner med `least_squares` i SciPy. Den starter med et forslag og forbedrer det i flere steg.
 
 ### Gi Python avvikene
 
@@ -9,7 +9,7 @@ Funksjonen `avvik` skal returnere **ett tall per måling**. SciPy kvadrerer og s
 I `minimize` var `svar.fun` verdien av målfunksjonen. I `least_squares` inneholder `svar.fun` derimot ett avvik per måling. Derfor bruker vi `sum(svar.fun**2)` for å få kvadratsummen.
 
 ```{pyodide-python}
-#| label: opti-g-models-tilpasning
+#| label: opt-models-least-squares-fit
 import numpy as np
 from scipy.optimize import least_squares
 

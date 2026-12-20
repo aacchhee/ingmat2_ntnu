@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 I fane 2.1 speiler vi en kurve som er gitt for $0<x<1$, slik at vi får en odde funksjon på $-1<x<1$. Her er kurven $f(x)=x^2$. Fullfør `odde(x)` slik at den returnerer verdien av den odde utvidelsen i punktet `x` som et tall. Regelen er: Hvis $0\le x<1$, er verdien $f(x)=x^2$. Hvis $-1<x<0$, er verdien $-f(-x)$. Bruk `if` og `else` for å velge regel. For eksempel skal `odde(-0.5)` gi $-0{,}25$, og `odde(0.5)` skal gi $0{,}25$.
 
 ```{py-exercise}
-#| label: fourier-modes-odde
+#| label: fourier-modes-odd-extension
 #| caption: Odde utvidelse
 #| task: "I fane 2.1 speiler vi en kurve som er gitt for 0 < x < 1, slik at vi får en odde funksjon på -1 < x < 1. Her er kurven f(x) = x^2. Fullfør odde(x) slik at den returnerer verdien av den odde utvidelsen i punktet x som et tall. Regelen er: Hvis 0 ≤ x < 1, er verdien f(x) = x^2. Hvis -1 < x < 0, er verdien -f(-x). Bruk if og else for å velge regel. For eksempel skal odde(-0.5) gi -0,25, og odde(0.5) skal gi 0,25."
 def odde(x):
@@ -39,7 +39,7 @@ $$
 Fullfør `firkantsum(x, N)` slik at den returnerer summen av de `N` første leddene, altså $n=1,3,\ldots,2N-1$, som et tall. Bruk en `for`-løkke over `range(1, 2*N, 2)` som i fane 2.2, og bruk `np.sin` og `np.pi`. Her er `x` et tall og `N` et helt tall med $N\ge1$. For eksempel skal `firkantsum(0.5, 2)` gi $\frac{4}{\pi}\sin\frac{\pi}{2}+\frac{4}{3\pi}\sin\frac{3\pi}{2}=\frac{8}{3\pi}\approx0{,}8488$.
 
 ```{py-exercise}
-#| label: fourier-modes-firkantsum
+#| label: fourier-modes-square-partial-sum
 #| caption: Summen for firkantbølgen
 #| task: "I fane 2.2 bygger vi opp firkantbølgen ved å legge sammen sinusledd i en løkke. Firkantbølgen er den odde utvidelsen av f(x) = 1, og bare odde n er med. Leddet for n er 4 sin(nπx)/(nπ) for n = 1, 3, 5, ... Fullfør firkantsum(x, N) slik at den returnerer summen av de N første leddene, altså n = 1, 3, ..., 2N-1, som et tall. Bruk en for-løkke over range(1, 2*N, 2) som i fane 2.2, og bruk np.sin og np.pi. Her er x et tall og N et helt tall med N ≥ 1. For eksempel skal firkantsum(0.5, 2) gi (4/π) sin(π/2) + (4/(3π)) sin(3π/2) = 8/(3π) ≈ 0,8488."
 import numpy as np
@@ -83,7 +83,7 @@ $$
 Fullfør `trekant(N)` slik at den returnerer en NumPy-array med de `N` første koeffisientene $b_1,b_2,\ldots,b_N$. Lag først en NumPy-array `n` med de hele tallene $1,2,\ldots,N$. Bruk `np.arange(start, stopp)`. Den gir de hele tallene fra `start` til og med `stopp-1`, så tallet `stopp` er ikke med. Regn så ut alle koeffisientene på én gang med `np.sin` og `np.pi`, slik vi regner med hele arrayen `x` i fane 2.3. Her er `N` et helt tall med $N\ge1$. For eksempel skal `trekant(4)` gi omtrent `[0.6002, 0.2122, 0.0667, 0]`. Det fjerde tallet er null fordi $\sin(\pi)=0$. Python skriver det kanskje som et svært lite tall, for eksempel `6.5e-18`.
 
 ```{py-exercise}
-#| label: fourier-modes-trekant
+#| label: fourier-modes-triangle-coefficients
 #| caption: Koeffisientene for trekanten
 #| task: "I fane 2.3 fant vi sinuskoeffisientene for en streng som er trukket opp en fjerdedel av veien fra venstre ende: b_n = 8 sin(nπ/4)/(3π n^2) for n = 1, 2, 3, ... Fullfør trekant(N) slik at den returnerer en NumPy-array med de N første koeffisientene b_1, b_2, ..., b_N. Lag først en NumPy-array n med de hele tallene 1, 2, ..., N. Bruk np.arange(start, stopp). Den gir de hele tallene fra start til og med stopp-1, så tallet stopp er ikke med. Regn så ut alle koeffisientene på én gang med np.sin og np.pi, slik vi regner med hele arrayen x i fane 2.3. Her er N et helt tall med N ≥ 1. For eksempel skal trekant(4) gi omtrent [0.6002, 0.2122, 0.0667, 0]. Det fjerde tallet er null fordi sin(π) = 0. Python skriver det kanskje som et svært lite tall, for eksempel 6.5e-18."
 import numpy as np
@@ -122,7 +122,7 @@ $$
 Funksjonen `streng(b, x, t)` får de $N$ koeffisientene i listen `b`, et sted `x` mellom 0 og 1 og en tid `t`. Den skal returnere utslaget $u(x,t)$ som et tall. Legg merke til at `b[0]` er $b_1$, `b[1]` er $b_2$ og så videre. Startkoden gir feil svar. Løkken går gjennom `n = 0, 1, ..., N-1` og ganger `b[n]` med $\sin(n\pi x)\cos(n\pi t)$. Startformen $g(x)=\sin(4\pi x)-3\sin(\pi x)$ fra fane 2.4 har `b = [-3, 0, 0, 1]`. Ved $t=0$ skal utslaget være lik startformen, så `streng([-3, 0, 0, 1], 0.5, 0)` skal gi $g(0{,}5)=-3$. Startkoden gir $-1$. Rett løkken slik at `b[0]` blir ganget med leddet for $n=1$, `b[1]` med leddet for $n=2$, og så videre. Alle tallene i listen skal være med.
 
 ```{py-exercise}
-#| label: fourier-modes-streng
+#| label: fourier-modes-string-displacement
 #| caption: Strengen sluppet fra ro
 #| task: "Strengen i fane 2.4 er festet i begge ender og slippes fra ro. Startformen har sinuskoeffisientene b_1, b_2, ..., b_N. Da er utslaget u(x,t) = summen av b_n sin(nπx) cos(nπt) for n = 1, ..., N. Funksjonen streng(b, x, t) får de N koeffisientene i listen b, et sted x mellom 0 og 1 og en tid t. Den skal returnere utslaget u(x,t) som et tall. Legg merke til at b[0] er b_1, b[1] er b_2 og så videre. Startkoden gir feil svar. Løkken går gjennom n = 0, 1, ..., N-1 og ganger b[n] med sin(nπx) cos(nπt). Startformen g(x) = sin(4πx) - 3 sin(πx) fra fane 2.4 har b = [-3, 0, 0, 1]. Ved t = 0 skal utslaget være lik startformen, så streng([-3, 0, 0, 1], 0.5, 0) skal gi g(0,5) = -3. Startkoden gir -1. Rett løkken slik at b[0] blir ganget med leddet for n = 1, b[1] med leddet for n = 2, og så videre. Alle tallene i listen skal være med."
 import numpy as np
@@ -167,7 +167,7 @@ $$
 Funksjonen `stav(x, t, N)` får en NumPy-array `x` med steder mellom 0 og 1, tiden $t\ge0$ og antall ledd $N\ge1$. Den skal returnere en NumPy-array med $u(x,t)$ for hvert sted i `x`. Startkoden regner ut tidsfaktoren `T` én gang, før løkken, med $n=1$. Da dempes alle leddene like raskt. Men hvert ledd skal ha sin egen tidsfaktor $e^{-(n\pi)^2t}$, slik at korte bølger dempes raskere enn lange. Rett programmet. For eksempel skal `stav(np.array([0.25, 0.5]), 0.01, 2)` gi omtrent `[0.0967, 0.2884]`, men startkoden gir `[0.0597, 0.2884]`. Ved $x=0{,}25$ er riktig svar $\frac{1}{\pi}\sin\frac{\pi}{4}\,e^{-\pi^2\cdot0{,}01}-\frac{1}{2\pi}\sin\frac{\pi}{2}\,e^{-4\pi^2\cdot0{,}01}\approx0{,}0967$.
 
 ```{py-exercise}
-#| label: fourier-modes-stav
+#| label: fourier-modes-rod-temperature
 #| caption: Varme i en stav
 #| task: "Staven i fane 2.5 har startprofilen g(x) = x/2, og endene holdes på referansetemperaturen. Sinuskoeffisientene er b_n = (-1)^(n+1)/(nπ). Med N ledd er temperaturforskjellen u(x,t) = summen av b_n sin(nπx) e^(-(nπ)^2 t) for n = 1, ..., N. Funksjonen stav(x, t, N) får en NumPy-array x med steder mellom 0 og 1, tiden t ≥ 0 og antall ledd N ≥ 1. Den skal returnere en NumPy-array med u(x,t) for hvert sted i x. Startkoden regner ut tidsfaktoren T én gang, før løkken, med n = 1. Da dempes alle leddene like raskt. Men hvert ledd skal ha sin egen tidsfaktor e^(-(nπ)^2 t), slik at korte bølger dempes raskere enn lange. Rett programmet. For eksempel skal stav(np.array([0.25, 0.5]), 0.01, 2) gi omtrent [0.0967, 0.2884], men startkoden gir [0.0597, 0.2884]. Ved x = 0,25 er riktig svar (1/π) sin(π/4) e^(-π^2·0,01) - (1/(2π)) sin(π/2) e^(-4π^2·0,01) ≈ 0,0967."
 import numpy as np
@@ -215,7 +215,7 @@ def stav(x, t, N):
 Strengen i fane 2.4 er festet i begge ender. Den starter med formen $g(x)=\sin(4\pi x)-3\sin(\pi x)$ for $0<x<1$. Der leste vi av $b_1=-3$ og $b_4=1$, mens $b_2$ og $b_3$ er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til $a=1$. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen $g(x)=x/2$ fra fane 2.5. Da skal du få omtrent $0{,}318$ for $n=1$ og $-0{,}159$ for $n=2$.
 
 ```{pyodide-python}
-#| label: debug-fourier-modes
+#| label: fourier-modes-debug
 #| task: "Strengen i fane 2.4 er festet i begge ender. Den starter med formen g(x) = sin(4πx) - 3 sin(πx) for 0 < x < 1. Der leste vi av b_1 = -3 og b_4 = 1, mens b_2 og b_3 er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til a = 1. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen g(x) = x/2 fra fane 2.5. Da skal du få omtrent 0,318 for n = 1 og -0,159 for n = 2. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

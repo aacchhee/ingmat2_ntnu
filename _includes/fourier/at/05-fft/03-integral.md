@@ -17,7 +17,7 @@ Del avstanden mellom to naboverdier av $\omega_k$ på $2\pi$. Da får vi frekven
 ### Seksten prøver
 
 ```{pyodide-python}
-#| label: fourier-anslag
+#| label: fourier-fft-transform-estimate
 import numpy as np
 import matplotlib.pyplot as plt
 

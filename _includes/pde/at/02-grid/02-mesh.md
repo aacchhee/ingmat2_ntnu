@@ -23,7 +23,7 @@ Indeksene starter på 0. Går vi fra `F[1, 1]` til `F[1, 2]`, øker kolonneindek
 Med `indexing="ij"` velger vi i stedet $F[i,j]=f(x_i,y_j)$. Da bytter rader og kolonner plass. Vi får tre rader og to kolonner, og tallet 12 står i `F[2, 1]`. Sammenlign de to variantene i vinduet.
 
 ```{pyodide-python}
-#| label: pde-at-grid-mesh
+#| label: pde-grid-meshgrid-indexing
 import numpy as np
 x = [0, 1, 2]
 y = [0, 10]

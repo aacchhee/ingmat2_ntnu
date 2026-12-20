@@ -24,7 +24,7 @@ $$
 
 ### Finn prisene
 
-Den beste planen fra [kapittel 6](optimisation-06-linear.qmd#opti-g-hjorner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
+Den beste planen fra [kapittel 6](optimisation-06-linear.qmd#best-corner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
 
 $$
 \begin{gathered}
@@ -58,7 +58,7 @@ Det er ikke nødvendig at enkeltradene stemmer overens. Den første tabellen del
 Hva bør forskjellen mellom tilbudet og inntekten være? Kjør kontrollen. Prøv så å sette `v = 0.50` uten å endre `u`. Kan vi fortsatt bruke tilbudet som en øvre grense?
 
 ```{pyodide-python}
-#| label: opti-g-dual-kontroll
+#| label: opt-dual-both-sides
 x, y = 45, 75
 u = 12.50
 v = 0.625
@@ -82,10 +82,10 @@ At en tillatt plan gir høyst verdien av ethvert tillatt pristilbud, kalles **sv
 
 Plastprisen forklarer også resultatet med 8 kg ekstra plast i kapittel 6. Så lenge vi kan bruke opp begge ressursene ved å bytte mellom produktene, øker inntekten med $8\cdot 0{,}625=5$ kr. Når alle 120 plassene brukes til ølglass, gir mer plast ingen økning.
 
-Prisene $u=12{,}50$ og $v=0{,}625$ kalles **skyggepriser**. En skyggepris viser hvor mye den største inntekten øker når vi får én enhet mer av en ressurs. `linprog` finner skyggeprisene sammen med planen. De ligger i `svar.ineqlin.marginals`, i samme rekkefølge som radene i `A_ub`. Koden løser modellen fra [fane 6.3](optimisation-06-linear.qmd#opti-g-linprog) på nytt. Kjør den og endre så `plasser` til 121. Hvor mye øker inntekten?
+Prisene $u=12{,}50$ og $v=0{,}625$ kalles **skyggepriser**. En skyggepris viser hvor mye den største inntekten øker når vi får én enhet mer av en ressurs. `linprog` finner skyggeprisene sammen med planen. De ligger i `svar.ineqlin.marginals`, i samme rekkefølge som radene i `A_ub`. Koden løser modellen fra [fane 6.3](optimisation-06-linear.qmd#linprog) på nytt. Kjør den og endre så `plasser` til 121. Hvor mye øker inntekten?
 
 ```{pyodide-python}
-#| label: opti-g-dual-skyggepris
+#| label: opt-dual-shadow-prices
 from scipy.optimize import linprog
 
 plasser = 120

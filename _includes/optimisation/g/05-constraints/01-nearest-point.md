@@ -33,7 +33,7 @@ Flytter vi oss fra $x=1$ til $x=1{,}5$, må vi samtidig gå fra $y=1$ til $y=0{,
 Velg `x = 1.5` og sjekk radiusen mot tabellen. De tre linjene med `ax.plot` tegner veien, sirkelen og linjestykket fra hytta til veien. `aspect="equal"` gir samme målestokk på begge aksene.
 
 ```{pyodide-python}
-#| label: opti-g-constraints-vei
+#| label: opt-constraints-road-distance
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -9,7 +9,7 @@ $$
 =\kappa\frac{V-2M+H}{h^2}.
 $$
 
-På høyre side kjenner vi igjen [anslaget for den andrederiverte](pde-02-grid.qmd#pde-2-3). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
+På høyre side kjenner vi igjen [anslaget for den andrederiverte](pde-02-grid.qmd#differences). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
 
 $$
 \begin{aligned}
@@ -25,7 +25,7 @@ Vi velger $\kappa=0{,}25$ cm²/s, $h=1$ cm og $\Delta t=1$ s. Dermed er $r=0{,}2
 Vi holder endene på 60 og 20 grader. `gammel.copy()` lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. `range(1, 4)` gir plassene 1, 2 og 3.
 
 ```{pyodide-python}
-#| label: rod-g-tabell
+#| label: pde-rod-euler-table
 gammel = [60, 20, 20, 20, 20]
 r = 0.25
 print("Start:", gammel)

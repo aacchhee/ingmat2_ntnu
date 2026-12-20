@@ -3,7 +3,7 @@
 Fullfør `volum(v)`. Returner volumet etter ett minutt når tanken starter med v liter og får 2 liter til. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: laplace-at-initial
+#| label: laplace-initial-tank-volume
 #| caption: Startverdi
 #| task: Fullfør volum(v). Returner volumet etter ett minutt når tanken starter med v liter og får 2 liter til.
 def volum(v):

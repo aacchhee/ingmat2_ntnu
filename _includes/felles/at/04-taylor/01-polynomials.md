@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Lineær tilnærming](#tema-4-1-1) · [Andre orden](#tema-4-1-2) · [Generell orden](#tema-4-1-3) · [Nøyaktighet](#tema-4-1-4)
+[Lineær tilnærming](#linear-approximation) · [Andre orden](#second-order) · [Generell orden](#any-degree) · [Nøyaktighet](#accuracy)
 :::
 
 ### Tilnærming med polynomer
@@ -16,7 +16,7 @@ Med Taylors teorem kan vi tilnærme en funksjon $f$ nær et valgt punkt $x_0$ me
 - Finn tangentplanet og Taylorpolynomet av andre orden for en funksjon av to variabler.
 - Bruk andregradsleddene til å forklare hvordan vi kan klassifisere kritiske punkter.
 
-### Lineær tilnærming {#tema-4-1-1}
+### Lineær tilnærming {#linear-approximation}
 
 La $f$ være deriverbar i $x_0$. Tangentlinjen gjennom $(x_0,f(x_0))$ har stigningstall $f'(x_0)$. Nær $x_0$ bruker vi derfor tilnærmingen
 
@@ -67,7 +67,7 @@ $$
 Se på avstanden mellom grafen og tangenten. Hva skjer når vi zoomer inn rundt $x=1$? Kjør koden først som den står. Bytt så ut intervallet fra `0.2` til `3` med intervallet fra `0.7` til `1.3` i `np.linspace`.
 
 ```{pyodide-python}
-#| label: felles-all-taylor-log-tangent
+#| label: felles-taylor-log-tangent
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -79,7 +79,7 @@ plt.legend()
 plt.show()
 ```
 
-### Tilnærming av andre orden {#tema-4-1-2}
+### Tilnærming av andre orden {#second-order}
 
 Tangenten har samme verdi og stigningstall som funksjonen i $x_0$. Hvis også $f''(x_0)$ finnes, kan vi velge et polynom som i tillegg har samme andrederiverte i $x_0$. Vi får
 
@@ -100,7 +100,7 @@ $$
 Kjør med begge intervallene fra eksempel 2. Sammenlign de to tilnærmingene nær $x=1$ og ved $x=3$.
 
 ```{pyodide-python}
-#| label: felles-all-taylor-log-quadratic
+#| label: felles-taylor-log-quadratic
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -117,7 +117,7 @@ plt.show()
 
 Nær $1$ følger parabelen grafen tettere enn tangenten. Ved $x=3$ er $P_1(3)=2$, $P_2(3)=0$ og $\ln(3)\approx1{,}099$. Her er altså tangenten nærmest. Høyere orden gir ingen garanti for bedre nøyaktighet langt fra utviklingspunktet.
 
-### Taylorpolynomer av vilkårlig grad {#tema-4-1-3}
+### Taylorpolynomer av vilkårlig grad {#any-degree}
 
 La $k$ være et heltall med $k\ge 0$. Når $f$ har deriverte til og med orden $k$ i $x_0$, er *Taylorpolynomet av orden $k$* gitt ved
 
@@ -187,6 +187,6 @@ $$
 \end{aligned}
 $$
 
-### Nøyaktigheten til tilnærmingen {#tema-4-1-4}
+### Nøyaktigheten til tilnærmingen {#accuracy}
 
 En kalkulator gir $\sqrt{1{,}1}=1{,}048808848\ldots$. Anslaget vårt er altså omtrent $0{,}00000365$ for høyt. Kunne vi sagt noe om nøyaktigheten uten kalkulator? I [avsnitt 4.2](#restledd) bruker vi restleddet til å finne en feilgrense for både kvadratroten og logaritmen.

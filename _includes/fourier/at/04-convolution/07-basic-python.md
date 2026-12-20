@@ -5,7 +5,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 Fullfør `fase(w, d)`, som gir faseendringen når et signal kommer `d` sekunder senere. Ifølge andre skiftteorem i fane 4.2 ganges transformen da med $e^{-j\omega d}$. Denne faktoren har lengde 1, så den endrer bare fasen, og endringen er $-\omega d$ radianer. Her er `w` vinkelfrekvensen i radianer per sekund, og `d` er forsinkelsen i sekunder. Returner faseendringen $-w\cdot d$ som et tall. Ikke trekk fra hele omdreininger på $2\pi$, selv om tallet blir stort. For eksempel skal `fase(3, 2)` gi $-6$.
 
 ```{py-exercise}
-#| label: fourier-convolution-fase
+#| label: fourier-convolution-delay-phase
 #| caption: Fasen ved en forsinkelse
 #| task: "Fullfør fase(w, d), som gir faseendringen når et signal kommer d sekunder senere. Ifølge andre skiftteorem i fane 4.2 ganges transformen da med e^(-jωd). Denne faktoren har lengde 1, så den endrer bare fasen, og endringen er -ωd radianer. Her er w vinkelfrekvensen i radianer per sekund, og d er forsinkelsen i sekunder. Returner faseendringen -w·d som et tall. Ikke trekk fra hele omdreininger på 2π, selv om tallet blir stort. For eksempel skal fase(3, 2) gi -6."
 def fase(w, d):
@@ -36,7 +36,7 @@ $$
 ett tall for hver vinkelfrekvens i `w`. Du trenger ingen løkke. Når `w` er en array, er `w-a` en ny array der `a` er trukket fra hvert tall, og `(w-a)**2` kvadrerer hvert tall. Du kan lage en hjelpefunksjon `F` inne i `modulert`, slik som i kodevinduet i fane 4.1, eller skrive ut uttrykket for $F$ to ganger. For eksempel skal `modulert(np.array([0, 2]), 2)` gi en array med tallene $(F(-2)+F(2))/2=0{,}4$ og $(F(0)+F(4))/2\approx1{,}0588$.
 
 ```{py-exercise}
-#| label: fourier-convolution-modulert
+#| label: fourier-convolution-modulated-spectrum
 #| caption: To kopier av spekteret
 #| task: "Fullfør modulert(w, a), som regner ut spekteret etter modulasjon for mange vinkelfrekvenser på én gang. Når vi ganger et signal med cos(at), får vi to kopier av spekteret (fane 4.1). Den ene kopien er flyttet a mot høyre og den andre a mot venstre, og hver av dem har vekten en halv. Signalet er e^(-|t|) med transformen F(ω) = 2/(1+ω²). Parameteren w er en NumPy-array med vinkelfrekvenser, og a er et tall. Returner en NumPy-array med verdiene (F(w-a) + F(w+a))/2, ett tall for hver vinkelfrekvens i w. Du trenger ingen løkke. Når w er en array, er w-a en ny array der a er trukket fra hvert tall, og (w-a)**2 kvadrerer hvert tall. Du kan lage en hjelpefunksjon F inne i modulert, slik som i kodevinduet i fane 4.1, eller skrive ut uttrykket for F to ganger. For eksempel skal modulert(np.array([0, 2]), 2) gi en array med tallene (F(-2) + F(2))/2 = 0,4 og (F(0) + F(4))/2 ≈ 1,0588."
 import numpy as np
@@ -73,7 +73,7 @@ def modulert(w, a):
 Fullfør `derivasjoner(w, F, n)`, som lager en tabell over transformene til $f, f', f'', \dots, f^{(n)}$ ved én vinkelfrekvens. Hver gang vi deriverer et signal, ganges transformen med $j\omega$. Det er derivasjonsregelen i fane 4.6. Du får vinkelfrekvensen `w`, transformverdien `F` til $f$ ved denne frekvensen og et helt tall `n` $\ge 0$. Returner en liste med `n+1` tall. Det første tallet er `F`, og hvert nye tall er det forrige ganget med $jw$. I Python skrives $j$ som `1j`, så $jw$ er `1j*w`. Bruk en `for`-løkke med `range(n)` og `append`. For eksempel skal `derivasjoner(2, 3, 2)` gi `[3, 6j, -12]`, fordi $2j\cdot3=6j$ og $2j\cdot6j=-12$.
 
 ```{py-exercise}
-#| label: fourier-convolution-derivasjoner
+#| label: fourier-convolution-derivative-transforms
 #| caption: Transformen til de deriverte
 #| task: "Fullfør derivasjoner(w, F, n), som lager en tabell over transformene til f, f', f'', ..., f^(n) ved én vinkelfrekvens. Hver gang vi deriverer et signal, ganges transformen med jω. Det er derivasjonsregelen i fane 4.6. Du får vinkelfrekvensen w, transformverdien F til f ved denne frekvensen og et helt tall n ≥ 0. Returner en liste med n+1 tall. Det første tallet er F, og hvert nye tall er det forrige ganget med jw. I Python skrives j som 1j, så jw er 1j*w. Bruk en for-løkke med range(n) og append. For eksempel skal derivasjoner(2, 3, 2) gi [3, 6j, -12], fordi 2j·3 = 6j og 2j·6j = -12."
 def derivasjoner(w, F, n):
@@ -112,7 +112,7 @@ def derivasjoner(w, F, n):
 Rett `avlesning(t, start, slutt)`. Funksjonen skal regne ut hva måleren i fane 4.4 viser ved tiden `t`, og returnere det som et tall. Måleren har impulsresponsen $g(t)=u(t)e^{-t}$, og inngangen er en puls med høyde 1 fra `start` til `slutt`. Avlesningen er integralet av $e^{\lambda-t}$ over de $\lambda$ der pulsen virker og $\lambda\le t$. Fra en nedre grense $a$ til en øvre grense $b$ er dette integralet $e^{b-t}-e^{a-t}$. Koden bruker nedre grense `start` og øvre grense `t`. Det stemmer før og under pulsen. Men etter `slutt` fortsetter avlesningen å vokse, som om pulsen aldri tok slutt. For eksempel gir `avlesning(2, -1, 1)` nå omtrent 0,950, men svaret skal være $(1-e^{-2})e^{-1}\approx0{,}318$, som formelen i fane 4.4 gir. Rett den øvre grensen. Den skal være `t` mens pulsen varer og `slutt` etterpå, altså den minste av de to. Python-funksjonen `min(x, y)` gir det minste av to tall.
 
 ```{py-exercise}
-#| label: fourier-convolution-avlesning
+#| label: fourier-convolution-meter-reading
 #| caption: Når pulsen er over
 #| task: "Rett avlesning(t, start, slutt). Funksjonen skal regne ut hva måleren i fane 4.4 viser ved tiden t, og returnere det som et tall. Måleren har impulsresponsen g(t) = u(t)e^(-t), og inngangen er en puls med høyde 1 fra start til slutt. Avlesningen er integralet av e^(λ-t) over de λ der pulsen virker og λ ≤ t. Fra en nedre grense a til en øvre grense b er dette integralet e^(b-t) - e^(a-t). Koden bruker nedre grense start og øvre grense t. Det stemmer før og under pulsen. Men etter slutt fortsetter avlesningen å vokse, som om pulsen aldri tok slutt. For eksempel gir avlesning(2, -1, 1) nå omtrent 0,950, men svaret skal være (1-e^(-2))e^(-1) ≈ 0,318, som formelen i fane 4.4 gir. Rett den øvre grensen. Den skal være t mens pulsen varer og slutt etterpå, altså den minste av de to. Python-funksjonen min(x, y) gir det minste av to tall."
 import math
@@ -164,7 +164,7 @@ print(avlesning(2, -1, 1))
 Rett `maalerkurve(tider, N)`. Funksjonen skal regne ut avlesningene til måleren i fane 4.4 med en sum, slik som i det siste kodevinduet der, og returnere en liste med én avlesning for hver tid i listen `tider`. Pulsen har høyde 1 fra $-1$ til 1, og impulsresponsen er $g(t)=u(t)e^{-t}$. Pulsen deles i `N` like brede biter med bredde $2/N$, og arrayen `s` inneholder midtpunktene $\lambda$. For en avlesningstid $t$ gir hvert midtpunkt med $\lambda\le t$ bidraget $e^{\lambda-t}$ ganger bredden. Avlesningen er summen av disse bidragene. Nå blir den første avlesningen riktig, men de neste blir for store. For eksempel gir `maalerkurve([1, 2], 40)` nå omtrent `[0.8646, 1.1826]`, men svaret skal være omtrent `[0.8646, 0.3181]`. Hver avlesning er en egen sum. Rett programmet slik at summen starter på null for hver ny tid `t`.
 
 ```{py-exercise}
-#| label: fourier-convolution-maalerkurve
+#| label: fourier-convolution-meter-curve
 #| caption: Avlesninger fra en sum
 #| task: "Rett maalerkurve(tider, N). Funksjonen skal regne ut avlesningene til måleren i fane 4.4 med en sum, slik som i det siste kodevinduet der, og returnere en liste med én avlesning for hver tid i listen tider. Pulsen har høyde 1 fra -1 til 1, og impulsresponsen er g(t) = u(t)e^(-t). Pulsen deles i N like brede biter med bredde 2/N, og arrayen s inneholder midtpunktene λ. For en avlesningstid t gir hvert midtpunkt med λ ≤ t bidraget e^(λ-t) ganger bredden. Avlesningen er summen av disse bidragene. Nå blir den første avlesningen riktig, men de neste blir for store. For eksempel gir maalerkurve([1, 2], 40) nå omtrent [0.8646, 1.1826], men svaret skal være omtrent [0.8646, 0.3181]. Hver avlesning er en egen sum. Rett programmet slik at summen starter på null for hver ny tid t."
 import numpy as np
@@ -232,7 +232,7 @@ print(np.round(maalerkurve([1, 2], 40), 4))
 Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117.
 
 ```{pyodide-python}
-#| label: debug-fourier-convolution
+#| label: fourier-convolution-debug
 #| task: "Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

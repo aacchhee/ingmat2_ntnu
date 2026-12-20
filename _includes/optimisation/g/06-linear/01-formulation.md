@@ -1,6 +1,6 @@
 ### Hva kan fabrikken velge?
 
-La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. Vi tillater desimaltall. Da betyr $x=45{,}5$ glass nok til 45,5 kasser. Glass til en halv kasse bruker halvparten så mye plass og plast som en full kasse. I [kapittel 7](optimisation-07-dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
+La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. Vi tillater desimaltall. Da betyr $x=45{,}5$ glass nok til 45,5 kasser. Glass til en halv kasse bruker halvparten så mye plass og plast som en full kasse. I [kapittel 7](optimisation-07-dual.qmd#whole-batches) skal vi se hva som skjer når antall enheter må være heltall.
 
 | Per kasse | Ølglass | Champagneglass | Tilgjengelig |
 |:---|---:|---:|---:|
@@ -27,7 +27,7 @@ Dette er **lineær programmering**. Både målfunksjonen og uttrykkene i kravene
 Vi får akkurat plass til 120 kasser. Holder plasten også? **Slakk** er det vi har tilgjengelig minus det vi bruker. Regn ut slakken for plasten før du kjører koden.
 
 ```{pyodide-python}
-#| label: opti-g-linear-plan
+#| label: opt-linear-slack-check
 x = 60
 y = 60
 print("Inntekt i kr", 25*x + 20*y)

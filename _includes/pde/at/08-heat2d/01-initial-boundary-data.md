@@ -1,4 +1,4 @@
-Hvordan fordeler varmen seg i en kvadratisk plate? Vi bruker matrisen fra [kapittel 7](pde-07-poisson2d.qmd#pde-10-3) og tar ett tidssteg om gangen slik vi gjorde for [staven i kapittel 6](pde-06-heat1d.qmd#pde-9-3).
+Hvordan fordeler varmen seg i en kvadratisk plate? Vi bruker matrisen fra [kapittel 7](pde-07-poisson2d.qmd#matrix) og tar ett tidssteg om gangen slik vi gjorde for [staven i kapittel 6](pde-06-heat1d.qmd#euler).
 
 ### Starttemperatur og temperatur langs kanten
 
@@ -21,7 +21,7 @@ $$
 
 Startprofilen passer ikke overalt med de nye randverdiene. For eksempel går starttemperaturen mot $1/2$ når vi nærmer oss midten av venstre kant, mens selve kanten holdes på null grader. Derfor kan vi vente oss raske endringer nær kanten i starten.
 
-Vi beregner temperaturen i de indre punktene. Som i [kapittel 7](pde-07-poisson2d.qmd#pde-10-4) gir de kjente randverdiene et bidrag til $\vec F$. Da får vi
+Vi beregner temperaturen i de indre punktene. Som i [kapittel 7](pde-07-poisson2d.qmd#edge-values) gir de kjente randverdiene et bidrag til $\vec F$. Da får vi
 
 $$
 \frac{d\vec u}{dt}=L\vec u-\vec F.
@@ -32,7 +32,7 @@ Her er diffusjonskoeffisienten 1, så matrisen $A$ fra kapittel 6 er nå $L$. N�
 **Finn kantene.** Kjør hele vinduet. Finn så `f1` og `f2` i koden. Hvilken funksjon gir den buede linjen i figuren? Endre bare `return np.sin(np.pi * x)` til `return 0.5*np.sin(np.pi * x)` og sjekk hvor høy toppen blir. Toppen ligger ved $x=1/2$, mellom to av punktene våre. Hvorfor blir den største verdien i `topp` litt mindre enn $0{,}5$? Neste fane bruker den opprinnelige sinuskurven.
 
 ```{pyodide-python}
-#| label: pde-at-heat2d-matrix
+#| label: pde-heat2d-boundary-edges
 import numpy as np
 import matplotlib.pyplot as plt
 

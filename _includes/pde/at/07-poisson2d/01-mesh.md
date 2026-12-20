@@ -1,4 +1,4 @@
-Vi kjenner verdiene langs kanten av et kvadrat. Hvordan kan vi fylle ut resten av rutenettet slik at hvert indre tall blir gjennomsnittet av de fire nærmeste naboene? Vi skal se hvordan denne oppgaven henger sammen med Poissonligningen. I [kapittel 8](pde-08-heat2d.qmd#pde-11-1) bruker vi det samme rutenettet til å studere varmeledning i en plate.
+Vi kjenner verdiene langs kanten av et kvadrat. Hvordan kan vi fylle ut resten av rutenettet slik at hvert indre tall blir gjennomsnittet av de fire nærmeste naboene? Vi skal se hvordan denne oppgaven henger sammen med Poissonligningen. I [kapittel 8](pde-08-heat2d.qmd#initial-boundary) bruker vi det samme rutenettet til å studere varmeledning i en plate.
 
 ### Poissonligningen på et kvadrat
 
@@ -18,9 +18,9 @@ $$
 y_j=jk,\quad k=\frac{1}{n+1},\quad j=0,\ldots,n+1.
 $$
 
-Vi bruker $U_{i,j}$ som tilnærming til $u(x_i,y_j)$. **Nå kommer $x$ først.** I standardrutenettet i [2.2](pde-02-grid.qmd#pde-2-2) fulgte $x$ kolonnene. Her følger $x$ radene og $y$ kolonnene, som med `indexing="ij"` i NumPy.
+Vi bruker $U_{i,j}$ som tilnærming til $u(x_i,y_j)$. **Nå kommer $x$ først.** I standardrutenettet i [2.2](pde-02-grid.qmd#grid) fulgte $x$ kolonnene. Her følger $x$ radene og $y$ kolonnene, som med `indexing="ij"` i NumPy.
 
-I hvert indre punkt bruker vi [trepunktsformelen](pde-05-poisson1d.qmd#pde-8-2) én gang i hver retning. Summen gir *fempunktsformelen*.
+I hvert indre punkt bruker vi [trepunktsformelen](pde-05-poisson1d.qmd#matrix) én gang i hver retning. Summen gir *fempunktsformelen*.
 
 $$
 \frac{U_{i-1,j}-2U_{i,j}+U_{i+1,j}}{h^2}
@@ -51,7 +51,7 @@ $$
 Tenk deg at du legger den andre raden rett etter den første. Hvilken indeks får tallet 5 i vektoren når vi teller fra null? Kjør koden og sjekk svaret ditt.
 
 ```{pyodide-python}
-#| label: pde-at-poisson2d-reshape
+#| label: pde-poisson2d-reshape-grid
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -33,7 +33,7 @@ $$
 ### Finn leddene som mangler
 
 ```{pyodide-python}
-#| label: fourier-trekant
+#| label: fourier-modes-triangle-series
 import numpy as np
 import matplotlib.pyplot as plt
 

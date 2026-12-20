@@ -22,7 +22,7 @@ $$
 Gjennomsnittseffekten i watt er $\tfrac12(1+1/9+1/4)=49/72$. Kontroller med jevnt fordelte målinger. Vi utelater endepunktet for å unngå å telle starten to ganger.
 
 ```{pyodide-python}
-#| label: fourier-effekt
+#| label: fourier-series-average-power
 import numpy as np
 
 R = 1

@@ -13,7 +13,7 @@ Vi bruker NumPy til å regne og Matplotlib til å tegne. Hvert kodevindu kan kj�
 La $t$ være tiden. Et punkt beveger seg slik at $x=t$ og $y=t^2$. Etter to sekunder er det i $(2,4)$. Hvor er det etter tre? Endre `t` og kjør.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-point
+#| label: felles-surfaces-moving-point
 t = 2
 x = t
 y = t**2
@@ -27,7 +27,7 @@ Vi skriver bevegelsen som $f(t)=(t,t^2)$. Ett tall inn gir to tall ut. Vi kaller
 Nå vil vi se hele bevegelsen fra $t=0$ til $t=3$. De to første linjene gir oss kortnavnene `np` og `plt`. Med `np.linspace(0, 3, 4)` får vi fire tidspunkter, nemlig 0, 1, 2 og 3. Python regner ut alle de fire høydene med én linje.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-parabola
+#| label: felles-surfaces-parabola-path
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -55,7 +55,7 @@ Sett inn $t=0$, $1$ og $-1$. Vi får $(0,0)$, $(1,0)$ og $(-1,0)$. Finn igjen pu
 Nå går vi fra $t=-12$ til $t=12$. Med `plt.axis("equal")` blir én enhet like lang på begge aksene. Prøv også med bare 20 punkter. Hvilke deler av kurven blir dårlig gjengitt?
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-loops
+#| label: felles-surfaces-loop-curve
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -77,7 +77,7 @@ Vi vil tegne $(\cos t,\sin t)$ for $0\le t\le\pi$. Hvilke tre punkter får du n�
 Koden tegner foreløpig en rett linje. Endre `x` og `y` ved hjelp av `np.cos(t)` og `np.sin(t)`. Sjekk at kurven går gjennom de tre punktene.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-parameter-exercise
+#| label: felles-surfaces-half-circle
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -105,7 +105,7 @@ Når $t$ øker med $2\pi$, går vi én hel omdreining og kommer én enhet høyer
 For å tegne i rommet lager vi først et koordinatsystem med tre akser. Vi kaller det `ax`. Nå får `ax.plot` tre koordinater, og `ax.set` gir aksene navn.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-space-curve
+#| label: felles-surfaces-space-curve
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -143,7 +143,7 @@ Vi tegner grafen over rektangelet $[-3,3]\times[-4,4]$. Det betyr at $x$ variere
 Linjen `from math import exp` henter funksjonen `exp` fra modulen `math`. Den regner ut $e^x$ for ett tall om gangen. Når vi regner i mange punkter samtidig, bruker vi `np.exp`.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-height
+#| label: felles-surfaces-point-height
 from math import exp
 
 x, y = 0, 0
@@ -156,7 +156,7 @@ Hvor er flaten høyest? I punktet $(3,2)$ er funksjonsverdien omtrent $0{,}00057
 I et **overflateplott** tegner vi høyden i mange punkter samtidig. Vi velger 41 verdier langs hver akse. `np.meshgrid` setter dem sammen til et rutenett med $41\cdot41=1681$ punkter. Tabellene `X` og `Y` inneholder koordinatene til hvert punkt. I hvert punkt regner vi ut høyden `z`. Så tegner `ax.plot_surface` flaten. Med `z.max()` finner vi den største av høydene vi har regnet ut. Hvilken del ville du undersøkt for å finne toppen?
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-surface
+#| label: felles-surfaces-surface-plot
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -192,7 +192,7 @@ nivåkurven $x^2+y^2=1$ når $c=1$. Det er en sirkel med sentrum i origo og radi
 Vi tegner tre sirkler på $[-2,2]\times[-2,2]$. Her bruker vi samme tall langs begge aksene. Med `plt.contour` velger vi hvilke høyder vi vil tegne. Prøv å bytte ut `2` i listen over høyder med `3`. Hvilken sirkel endrer seg?
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-circles
+#| label: felles-surfaces-level-circles
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -208,7 +208,7 @@ plt.show()
 Vi kan også tegne høydekurver for flaten fra [overflateplottet](#overflateplott). På et turkart følger høydekurvene steder med samme høyde over havet. Vi har valgt høyder med $0{,}3$ mellom hvert nivå. Når kurver for to påfølgende nivåer ligger tett, endrer høyden seg raskt over en kort avstand. Hvor ville det vært bratt å gå? Nå skriver vi også høydene på kurvene med `plt.clabel`. Med `plt.axis("scaled")` beholder vi både kartutsnittet og lik målestokk på aksene.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-contours
+#| label: felles-surfaces-contour-map
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -231,7 +231,7 @@ Et *fargekart*, også kalt et *varmeplott*, viser funksjonsverdier med farger. F
 Vi bruker samme rektangel og samme funksjon som i nivåkurvekartet. Her fargelegger `plt.pcolormesh` rutene, og `plt.colorbar()` viser fargeskalaen. Sammenlign plasseringen av de høyeste punktene i de to kartene.
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-heatmap
+#| label: felles-surfaces-heat-map
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -254,7 +254,7 @@ Tenk deg at vi varmer opp en stålplate langs kantene. Hvis $f(x,y)$ beskriver t
 Koden tegner et fargekart for `z = X + Y`. Prøv først å forutsi hvor fargen er lysest. Endre så **bare høyden** til $g(x,y)=x^2+y^2$. Bruk store bokstaver for `X` og `Y` i koden. Hvilken farge får bunnen? Hvor i fargekartet kjenner du igjen sirklene fra [vannkanten](#vannkant)? Tegn til slutt grafen til $g$ som en flate i en ny kodeblokk. Bruk `ax.plot_surface` som i [overflateplottet](#overflateplott).
 
 ```{pyodide-python}
-#| label: felles-all-surfaces-surface-exercise
+#| label: felles-surfaces-bowl-heat-map
 import numpy as np
 import matplotlib.pyplot as plt
 

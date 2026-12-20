@@ -3,7 +3,7 @@
 Fullfør `rest(m)`. Returner massen som er igjen av m gram etter én halveringstid. Bytt ut `pass` med en linje som begynner med `return`.
 
 ```{py-exercise}
-#| label: laplace-at-decay
+#| label: laplace-decay-half-life
 #| caption: Eksponentiell nedgang
 #| task: Fullfør rest(m). Returner massen som er igjen av m gram etter én halveringstid.
 def rest(m):

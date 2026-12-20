@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Funksjoner generelt](#funksjoner-generelt) · [Endelige mengder](#eksempel-1---endelige-mengder) · [Lineære transformasjoner](#eksempel-2---lineære-transformasjoner) · [Differensialligninger](#eksempel-3---løsninger-til-ordinære-differensialligninger) · [Flere variabler](#funksjoner-av-flere-variable)
+[Funksjoner generelt](#funksjoner-generelt) · [Endelige mengder](#finite-sets) · [Lineære transformasjoner](#linear-maps) · [Differensialligninger](#differential-equations) · [Flere variabler](#funksjoner-av-flere-variable)
 :::
 
 ### Definisjonsmengde og verdimengde {#funksjoner-generelt}
@@ -18,7 +18,7 @@ I matematikk 1 så vi at funksjoner kan være [injektive, surjektive og bijektiv
 - En *surjektiv* funksjon treffer alle elementene i $Y$, altså $f(X)=Y$.
 - En *bijektiv* funksjon er både injektiv og surjektiv.
 
-#### Eksempel 1 – endelige mengder {#eksempel-1---endelige-mengder}
+#### Eksempel 1 – endelige mengder {#finite-sets}
 
 For eksempel, om domenet er mengden $X = \{1,2,3\}$ og verdiområdet er $Y=\{4,5,6\}$ kan vi lage funksjonene $f:X\to Y$ og $g:X\to Y$ som følger:
 
@@ -29,7 +29,7 @@ Her er $f(X)=\{4,5\}$. Både $1$ og $3$ sendes til $4$, og ingen sendes til $6$.
 
 Funksjoner definert på endelige mengder er kanskje mest relevant for IMAx2024.
 
-#### Eksempel 2 – lineære transformasjoner {#eksempel-2---lineære-transformasjoner}
+#### Eksempel 2 – lineære transformasjoner {#linear-maps}
 
 I matematikk 1 så vi på lineære transformasjoner (se lenkene over for en påminnelse).
 
@@ -55,7 +55,7 @@ Er transformasjonen $f$ gitt over
 5. surjektiv?
 6. bijektiv?
 
-#### Eksempel 3 – løsninger av en differensialligning {#eksempel-3---løsninger-til-ordinære-differensialligninger}
+#### Eksempel 3 – løsninger av en differensialligning {#differential-equations}
 
 En differensialligning kan også bestemme en funksjon. Se for eksempel på
 

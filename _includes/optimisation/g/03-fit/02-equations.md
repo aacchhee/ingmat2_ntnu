@@ -31,7 +31,7 @@ $$
 
 Disse kalles **normalligningene**. Løs dem ved å trekke tre ganger den første fra to ganger den andre. Da får vi $3y=5$ og dermed $y=5/3$ og $x=-1$.
 
-Er dette virkelig bunnen? Vi kontrollerer svaret på samme måte som etter [Newton-steget](optimisation-02-descent.qmd#opti-g-descent-newton). Sett $x=-1+s$ og $y=5/3+t$ inn i $S$ og gang ut. De lineære leddene faller bort, og økningen fra verdien i $(-1,5/3)$ blir
+Er dette virkelig bunnen? Vi kontrollerer svaret på samme måte som etter [Newton-steget](optimisation-02-descent.qmd#newton). Sett $x=-1+s$ og $y=5/3+t$ inn i $S$ og gang ut. De lineære leddene faller bort, og økningen fra verdien i $(-1,5/3)$ blir
 
 $$
 \begin{gathered}
@@ -47,7 +47,7 @@ Hvis $t\ne 0$, er siste kvadrat positivt. Hvis $t=0$ og $s\ne0$, er de to først
 Vi skriver de tre opprinnelige ligningene som en tabell. Hver rad i `A` inneholder tallene foran $x$ og $y$. Den siste raden er `[0, 1]` fordi siste ligning bare inneholder $y$. Listen `hoyre` inneholder høyresidene i samme rekkefølge. `lstsq` er en forkortelse for *least squares*. Det første resultatet, nummer 0 i Python, inneholder de to ukjente.
 
 ```{pyodide-python}
-#| label: opti-g-fit-krav
+#| label: opt-fit-three-equations
 import numpy as np
 
 A = [[1, 1], [1, 2], [0, 1]]

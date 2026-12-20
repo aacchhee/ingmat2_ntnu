@@ -33,7 +33,7 @@ I de to kandidatene er $y=2x$, så $f=6-10x$. Med $x=1/\sqrt5$ blir dette $6-2\s
 ### Sammenlign de to punktene
 
 ```{pyodide-python}
-#| label: opti-g-constraints-sirkel
+#| label: opt-constraints-circle-candidates
 import math
 
 for x in [1/math.sqrt(5), -1/math.sqrt(5)]:

@@ -21,5 +21,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Gradient](felles-02-partials.qmd#gradient-og-retningsderiverte) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk derivasjon](pde-02-grid.qmd#pde-2-3)
+**Se også** · [Gradient](felles-02-partials.qmd#gradient-og-retningsderiverte) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk derivasjon](pde-02-grid.qmd#differences)
 :::
