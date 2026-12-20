@@ -1,5 +1,7 @@
 # Matematikk for ingeniørfag 2
 
+Se [veiledningen for bidragsytere](AGENTS.md) for kursdesign, språk og Python-oppgaver.
+
 På [forsiden](https://aacchhee.github.io/ingmat2_ntnu/) velger du studiested
 og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 [IMAG2012](https://aacchhee.github.io/ingmat2_ntnu/imag2012/).
