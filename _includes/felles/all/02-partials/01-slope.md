@@ -68,7 +68,7 @@ h = 0.1
 print((g(h) - g(-h))/(2*h))
 ```
 
-La oss sammenligne flaten $z=f(x,y)$ med grafen til $g(t)$. Vi velger $-1\leq t\leq 1$ slik at hele den viste delen av linjen ligger innenfor rutenettet. Vi tegner først flaten og deretter snittet i det samme koordinatsystemet. Med `alpha=0.5` blir flaten delvis gjennomsiktig.
+La oss sammenligne flaten $z=f(x,y)$ med grafen til $g(t)$. Vi velger $-1\leq t\leq 1$ slik at hele den viste delen av linjen ligger innenfor rutenettet. Vi tegner først flaten og deretter snittet i det samme koordinatsystemet. Med `alpha=0.5` blir flaten delvis gjennomsiktig. Med `"r"` blir snittet rødt, og `zorder=5` tegner det oppå flaten.
 
 ```{pyodide-python}
 #| label: felles-all-partials-surface
@@ -76,13 +76,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 akse = np.linspace(-3, 3, 101)
-x, y = np.meshgrid(akse, akse)
+X, Y = np.meshgrid(akse, akse)
 t = np.linspace(-1, 1, 201)
 u = 2 + t/np.sqrt(2)
 v = -1 - t/np.sqrt(2)
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, np.sin(x*y), alpha=0.5)
+ax.plot_surface(X, Y, np.sin(X*Y), alpha=0.5)
 ax.plot(u, v, np.sin(u*v), "r", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()

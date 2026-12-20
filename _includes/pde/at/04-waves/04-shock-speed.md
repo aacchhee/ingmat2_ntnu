@@ -22,6 +22,9 @@ import matplotlib.animation as animation
 
 # Bruk 0 til venstre og −1 fra og med x = 0.
 u0 = np.where(x_grid < 0, 0.0, -1.0)
+u_L, u_R = u0[0], u0[-1]
+# Rankine–Hugoniot-betingelsen gir hastigheten til sjokket.
+s = (flux_burgers(u_R) - flux_burgers(u_L)) / (u_R - u_L)
 
 # Lagrer løsningen for alle tider (praktisk for animasjon)
 u = np.zeros((t_grid.size, x_grid.size))
@@ -48,7 +51,6 @@ ax.set_xlim(-2, 2)
 ax.set_ylim(np.min(u) - 0.08, np.max(u) + 0.08)
 ax.set_xlabel("x")
 ax.set_ylabel("u(x,t)")
-ax.set_title("Sjokk med hastighet −0,5", loc="left")
 
 # Rød stiplet: startprofil
 ax.plot(x_grid, u0, color="red", linestyle="--", label="u(x,0) (startprofil)")
@@ -56,14 +58,20 @@ ax.plot(x_grid, u0, color="red", linestyle="--", label="u(x,0) (startprofil)")
 # Blå kurve: løsning som oppdateres
 line, = ax.plot(x_grid, u[0, :], color="blue", label="u(x,t)")
 
-position = ax.axvline(0, color="black", linestyle="--", label="x = −t/2")
-ax.legend(loc="upper right")
+# Svart stiplet: sjokket ved x = s*t. En fortynningsbølge får ingen linje.
+if u_L > u_R:
+    ax.set_title(f"Sjokk med hastighet {s:g}", loc="left")
+    position = ax.axvline(0, color="black", linestyle="--", label="x = s·t")
+else:
+    ax.set_title(f"Fortynningsbølge mellom {u_L:g} og {u_R:g}", loc="left")
+    position = ax.axvline(0, visible=False)
+ax.legend(loc="center right")
 tid = ax.set_title("", loc="right")
 
 def animate(i):
     line.set_ydata(u[i, :])
     tid.set_text(f"t = {t_grid[i]:.3f}")
-    position.set_xdata([-t_grid[i]/2]*2)
+    position.set_xdata([s*t_grid[i]]*2)
     return line, tid, position
 
 ani = animation.FuncAnimation(

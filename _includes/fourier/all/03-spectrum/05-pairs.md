@@ -61,7 +61,7 @@ I tabellen er $a>0$. Den første raden er [pulsen fra fane 3.3](#puls) med bredd
 | $e^{-a\lvert t\rvert}$ | $\dfrac{2a}{a^2+\omega^2}$ |
 | $e^{-at^2}$ | $\sqrt{\dfrac{\pi}{a}}\,e^{-\omega^2/(4a)}$ |
 
-For første rad bruker vi $2a$ ved null. Dobler vi høyden på pulsen fra fane 3.3, får vi $4\sin(\omega)/\omega$ med verdi 4 ved null.
+For første rad bruker vi $2a$ ved null. Dobler vi høyden på pulsen fra fane 3.3, får vi $4\sin(\omega)/\omega$ med verdi 4 ved null. Med bredde $2a$ ligger det første nullpunktet ved $\omega=\pi/a$. En puls som er 1000 ganger kortere, sprer seg derfor over et 1000 ganger bredere frekvensbånd.
 
 Prøv å finne raden og tallet $a$ før du leser hvert svar.
 

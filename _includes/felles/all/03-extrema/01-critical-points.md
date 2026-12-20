@@ -59,11 +59,11 @@ import matplotlib.pyplot as plt
 
 # Velg et rutenett som inneholder alle de markerte punktene.
 akse = np.linspace(-5*np.pi/3, 5*np.pi/3, 41)
-x, y = np.meshgrid(akse, akse)
-z = np.sin(x) + np.cos(y)
+X, Y = np.meshgrid(akse, akse)
+z = np.sin(X) + np.cos(Y)
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 xp = np.array([np.pi/2, -np.pi/2, np.pi/2])
 yp = np.array([0, -np.pi, -np.pi])
 ax.plot(xp, yp, np.sin(xp) + np.cos(yp), "ro", zorder=5)
@@ -122,11 +122,11 @@ import matplotlib.pyplot as plt
 
 # Med 49 punkter langs hver akse får vi med origo.
 akse = np.linspace(-3, 3, 49)
-x, y = np.meshgrid(akse, akse)
-z = -x**2 - y**2
+X, Y = np.meshgrid(akse, akse)
+z = -X**2 - Y**2
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([0], [0], [0], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
@@ -157,11 +157,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 akse = np.linspace(-3, 3, 49)
-x, y = np.meshgrid(akse, akse)
-z = x**2 + y**2
+X, Y = np.meshgrid(akse, akse)
+z = X**2 + Y**2
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([0], [0], [0], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
@@ -208,11 +208,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 akse = np.linspace(-3, 3, 49)
-x, y = np.meshgrid(akse, akse)
-z = x**2 - y**2
+X, Y = np.meshgrid(akse, akse)
+z = X**2 - Y**2
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([0], [0], [0], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
@@ -234,11 +234,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 akse = np.linspace(-3, 3, 49)
-x, y = np.meshgrid(akse, akse)
-z = x**3 + y**3
+X, Y = np.meshgrid(akse, akse)
+z = X**3 + Y**3
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([0], [0], [0], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="g(x, y)")
 plt.show()

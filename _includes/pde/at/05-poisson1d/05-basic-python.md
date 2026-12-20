@@ -168,11 +168,12 @@ def feil_kurve(m):
     x = np.linspace(0, 1, m + 2)
     dx = x[1] - x[0]
     a, b = 1.0, 2.0
-    A = -2*np.eye(m) + np.eye(m, k=1) + np.eye(m, k=-1)
-    rhs = np.full(m, 2*dx**2)
+    A = np.diag((m - 1)*[1], -1) + np.diag(m*[-2], 0) + np.diag((m - 1)*[1], 1)
+    rhs = 2*dx**2*np.ones(m)
     rhs[0] += a
     rhs[-1] -= b
-    u = np.r_[a, np.linalg.solve(A, rhs), b]
+    U = np.linalg.solve(A, rhs)
+    u = np.concatenate(([a], U, [b]))
     print("De tre første verdiene:", u[:3])
     return np.max(np.abs(u - (1 + x**2)))
 

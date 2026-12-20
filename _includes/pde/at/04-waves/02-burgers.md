@@ -66,18 +66,19 @@ def lax_friedrichs_step(u, dx, dt, venstre, hoyre):
     # For Burgers ligning er f'(u) = u. Ta med begge de ekstra naboene.
     if dt/dx * np.max(np.abs(utvidet)) > 1 + 1e-12:
         raise ValueError("Velg et mindre tidssteg for Burgers ligning.")
-    v, h = utvidet[:-2], utvidet[2:]
-    return (v + h)/2 - dt/(2*dx) * (flux_burgers(h) - flux_burgers(v))
+    venstre_nabo, hoyre_nabo = utvidet[:-2], utvidet[2:]
+    return ((venstre_nabo + hoyre_nabo)/2
+            - dt/(2*dx) * (flux_burgers(hoyre_nabo) - flux_burgers(venstre_nabo)))
 
 # Partall gir like mange punkter på hver side av spranget ved x = 0.
 T = 1.6
 nt = 201
-a, b = -4.0, 4.0
+xmin, xmax = -4.0, 4.0
 nx = 800
 t_grid = np.linspace(0.0, T, nt)
-x_grid = np.linspace(a, b, nx)
+x_grid = np.linspace(xmin, xmax, nx)
 dt = T / (nt - 1)
-dx = (b - a) / (nx - 1)
+dx = (xmax - xmin) / (nx - 1)
 # end
 
 # Vis et utsnitt slik at vi ser punktene på hver side av x = 0.

@@ -139,21 +139,21 @@ def rest(ut, uxx, kappa):
     return ut+kappa*uxx
 ```
 
-### 6. Feilsøking – Et termometer som flytter seg {#feilsoking}
+### 6. Feilsøking – Et punkt som flytter seg {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
-Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling.
+Vi følger temperaturen ved 1 cm i tabellen fra 1.1. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også temperaturen ved 2 cm. Den skal først endre seg ved siste tidspunkt.
 
 ```{pyodide-python}
 #| label: debug-g24-readings
-#| task: "Vi følger termometeret ved 1 cm gjennom tre målinger. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også termometeret ved 2 cm. Det skal først endre verdi ved siste måling. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| task: "Vi følger temperaturen ved 1 cm i tabellen fra 1.1. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også temperaturen ved 2 cm. Den skal først endre seg ved siste tidspunkt. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
-maaling = [[60, 20, 20, 20, 20],
-           [60, 30, 20, 20, 20],
-           [60, 35, 22.5, 20, 20]]
+tabell = [[60, 20, 20, 20, 20],
+          [60, 30, 20, 20, 20],
+          [60, 35, 22.5, 20, 20]]
 sted = 1
 for tid in [0, 1, 2]:
-    print(tid, maaling[sted][tid])
+    print(tid, tabell[sted][tid])
 ```

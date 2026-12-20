@@ -53,7 +53,7 @@ def tables(modules):
     for m in modules:
         lines.extend([f'## {m["title"]} {{#{anchor(m)}}}', ""])
         if m.get("draft"):
-            lines.extend(["*Prøveinnhold · Fire korte eksempler viser hvordan modulen kan bygges opp.*", ""])
+            lines.extend(["*Prøveinnhold · Kapitlene er under utvikling og dekker ennå ikke pensum.*", ""])
         lines.extend(["| Nr. | Hva undersøker vi? | Matematisk innhold og anvendelser |",
                       "|:---|:---|:---|"])
         for i, (slug, source) in enumerate(m["paths"].items(), 1):

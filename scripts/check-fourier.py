@@ -66,6 +66,31 @@ def examples():
                 assert_allclose(changed["spekter"].get_xlim(), [435, 446])
                 amplitude = abs(changed["F"])/len(changed["lyd"])
                 assert_allclose(amplitude[440:442], [0.31848, 0.31814], atol=1e-5)
+                # 4800 Hz is above the Nyquist frequency and shows up at ±3200 Hz.
+                edited = code.replace("1200*t", "4800*t").replace("(-1600, 1600)", "(-4000, 4000)")
+                changed = run_example(edited, label)
+                assert_allclose(changed["spekter"].get_xlim(), [-4000, 4000])
+                amplitude = abs(changed["F"])/len(changed["lyd"])
+                assert_allclose(sorted(changed["hz"][amplitude > 0.1]), [-3200, -440, 440, 3200])
+                assert_allclose(amplitude[3200], 0.25)
+            if label == "anslag":
+                # The jump at t=0 adds about T/2 at all frequencies, which matters most at the edges.
+                w, estimate = data[label]["w"], data[label]["anslag"]
+                edge = abs(w) > 0.8*np.pi/data[label]["T"]
+                assert all(abs(estimate[edge]) > 1.4*abs(1/(2+1j*w[edge])))
+
+                def at_zero(size, step, mean=False):
+                    edited = code.replace("N = 16", f"N = {size}").replace("T = 0.1", f"T = {step}")
+                    if mean:  # The mean value 1/2 at the jump removes the extra T/2.
+                        edited = edited.replace("f = np.exp(-2*t)\n", "f = np.exp(-2*t)\nf[0] = 0.5\n")
+                    return run_example(edited, label)["anslag"][0]
+                assert_allclose(at_zero(32, 0.1), 0.5507, atol=5e-5)
+                assert_allclose(at_zero(64, 0.05) - 0.5, (at_zero(32, 0.1) - 0.5)/2, rtol=0.1)
+                assert abs(at_zero(64, 0.05, mean=True) - 0.5) < 1e-3
+            if label == "filter":
+                # Without copy() both filters change F, and both curves vanish.
+                changed = run_example(code.replace(".copy()", ""), label)
+                assert max(abs(changed["dyp"])) < 1e-10 and max(abs(changed["lys"])) < 1e-10
         # Each week ends with one debugging task in Basic python.
         assert len(debugging) == 1, slug
     return data
@@ -117,9 +142,9 @@ def transforms(d):
     tone = d["baere"]
     assert_allclose(tone["flyttet"], tone["flyttet"][::-1])
     response = d["respons"]
-    assert_allclose(response["anslag"], response["h"], atol=response["bredde"]/2)
-    assert_allclose(response["tid"][np.argmax(response["h"])], 1)
-    assert_allclose(max(response["h"]), 1-np.exp(-2))
+    assert_allclose(response["anslag"], response["y"], atol=response["bredde"]/2)
+    assert_allclose(response["tid"][np.argmax(response["y"])], 1)
+    assert_allclose(max(response["y"]), 1-np.exp(-2))
 
 
 def samples(d):
@@ -131,8 +156,8 @@ def samples(d):
     ratio = np.exp(-(2+1j*a["w"])*a["T"])
     assert_allclose(a["anslag"], a["T"]*(1-ratio**a["N"])/(1-ratio))
     assert_allclose([d["energi"]["tid"], d["energi"]["frekvens"]], 21)
-    assert_allclose(d["syklus"]["h"], [-4, 13, -9])
-    assert_allclose(d["syklus"]["svar"], d["syklus"]["h"])
+    assert_allclose(d["syklus"]["y"], [-4, 13, -9])
+    assert_allclose(d["syklus"]["svar"], d["syklus"]["y"])
     tones = d["toner"]
     peaks = tones["hz"][abs(tones["F"]) > 1]
     assert_allclose(sorted(peaks), [-1200, -440, 440, 1200])

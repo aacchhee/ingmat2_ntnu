@@ -6,6 +6,8 @@ $$
 y'(t)+2y(t)+\int_0^t y(\tau)\,d\tau=1.
 $$
 
+Ligningen beskriver for eksempel strømmen $y$ i ampere når en kilde på 1 V kobles inn ved $t=0$ i en seriekrets med $L=1$ H, $R=2\,\Omega$ og en uladet kondensator med $C=1$ F.
+
 Skriv $Y=\mathcal L\{y\}$. Den deriverte gir $sY$ fordi startverdien er null. Integralet gir $Y/s$, og konstanten på høyre side gir $1/s$. Nå står alle ledd med $Y$ på samme side.
 
 $$
@@ -40,7 +42,7 @@ print("Største absolutte avvik:", np.max(np.abs(avvik)))
 fig, ax = plt.subplots()
 ax.plot(t, y, label="Forslag til løsning")
 ax.plot(t, avvik, label="Venstre side minus høyre side")
-ax.set_xlabel("Tid")
+ax.set(xlabel="Tid (s)", ylabel="Funksjonsverdi")
 ax.legend()
 plt.show()
 ```

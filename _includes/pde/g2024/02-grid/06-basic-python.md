@@ -142,11 +142,11 @@ def andre(V, M, H, h):
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
-Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$.
+Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til $u(x)=x^4$. Da skal anslagene nærme seg $u''(1)=12$.
 
 ```{pyodide-python}
 #| label: debug-g24-grid
-#| task: "Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du prøve $x=2$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| task: "Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til $u(x)=x^4$. Da skal anslagene nærme seg $u''(1)=12$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
 def andregrad(x):

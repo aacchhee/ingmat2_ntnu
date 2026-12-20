@@ -153,11 +153,11 @@ Figuren viser grafen over rektangelet $[1,3]\times[2,4]$ med toppen markert.
 import numpy as np
 import matplotlib.pyplot as plt
 
-x, y = np.meshgrid(np.linspace(1, 3, 49), np.linspace(2, 4, 49))
-z = x*y - x**2 - y**2 + x + 4*y
+X, Y = np.meshgrid(np.linspace(1, 3, 49), np.linspace(2, 4, 49))
+z = X*Y - X**2 - Y**2 + X + 4*Y
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([2], [3], [7], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
@@ -215,11 +215,11 @@ Vi kan likevel klassifisere punktene ved å se på selve funksjonen. Siden $f(x,
 import numpy as np
 import matplotlib.pyplot as plt
 
-x, y = np.meshgrid(np.linspace(-2, 2, 49), np.linspace(-2, 2, 49))
-z = np.sin(x*y)
+X, Y = np.meshgrid(np.linspace(-2, 2, 49), np.linspace(-2, 2, 49))
+z = np.sin(X*Y)
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([0], [0], [0], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()

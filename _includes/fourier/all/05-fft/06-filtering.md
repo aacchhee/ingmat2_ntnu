@@ -31,7 +31,7 @@ plt.show()
 print("Største avvik etter summering:", max(abs(lyd-dyp-lys)))
 ```
 
-Lavpass med grense 800 Hz beholder 440 Hz. Høypass med grense 600 Hz beholder 1200 Hz. `copy()` gir hver beregning sin egen liste. `.real` henter realdelen etter at vi har behandlet frekvensene symmetrisk.
+Lavpass med grense 800 Hz beholder 440 Hz. Høypass med grense 600 Hz beholder 1200 Hz. `abs(hz) > 800` gir en tabell med `True` eller `False` for hver frekvens. Linjen `lav[abs(hz) > 800] = 0` setter bare plassene med `True` til null. `F.copy()` gir hvert filter sin egen kopi av `F`. Uten `copy()` er `lav`, `hoy` og `F` samme tabell, og begge kurvene blir null. `.real` henter realdelen etter at vi har behandlet frekvensene symmetrisk.
 
 Her får vi tilbake signalet når vi legger sammen svarene, opp til avrunding. Men hva om vi legger til en tone på 700 Hz? Begge filtrene slipper den gjennom. Summen vil da telle den to ganger.
 

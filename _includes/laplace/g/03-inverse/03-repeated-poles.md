@@ -62,14 +62,3 @@ $$
 &+10x^2+5x+1.
 \end{aligned}
 $$
-
-For en reell eksponent $\alpha$ som ikke er et ikke-negativt heltall, får vi i stedet en uendelig rekke. For $|x|<1$ er
-
-$$
-\begin{aligned}
-(1+x)^\alpha={}&1+\alpha x+\frac{\alpha(\alpha-1)}{2!}x^2\\
-&+\frac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+\cdots.
-\end{aligned}
-$$
-
-Koeffisienten foran $x^k$ er produktet av $k$ påfølgende faktorer fra $\alpha$ ned til $\alpha-k+1$, delt på $k!$.

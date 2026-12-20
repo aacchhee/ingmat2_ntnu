@@ -21,4 +21,4 @@ print("Posisjoner i cm:", x)
 print("Avstand i cm:", x[1] - x[0])
 ```
 
-Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet i listen.
+Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet fordi Python teller fra null.

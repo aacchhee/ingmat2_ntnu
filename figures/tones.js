@@ -26,7 +26,8 @@ group.addEventListener("click", async (event) => {
       next.disconnect();
       if (source === next) { source = null; status.textContent = ""; }
     };
-    status.textContent = "Spiller " + button.textContent.toLowerCase();
+    const label = button.textContent.trim();
+    status.textContent = "Spiller " + label[0].toLowerCase() + label.slice(1);
     next.start();
   } catch {
     status.textContent = "Kunne ikke spille av lyden. Du kan følge de samme tonene i figuren under.";

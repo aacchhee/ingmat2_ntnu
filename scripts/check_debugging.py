@@ -25,6 +25,13 @@ CASES = {
         [((1,), 0), ((50,), 0)]),
 }
 
+# A line that only the repaired program prints, and a tempting one-line edit
+# that keeps the mistake but returns the expected values.
+PRINTED = {
+    # Signal prescribed at both ends: the outflow end must stay 0.
+    3: ("Venstre og høyre ende: 0.0 0.6", ("ny[-1] = 0", "ny[-1] = n * dt")),
+}
+
 
 def check_printed_repair(label, code, mistake, repair, expected):
     """The starter code hides the expected printout and the one-line repair shows it."""
@@ -42,6 +49,13 @@ def check_printed_repair(label, code, mistake, repair, expected):
 def check_debugging(number, code):
     name, mistake, repair, tolerance, cases = CASES[number]
     assert code.count(mistake) == 1, name
+    if number in PRINTED:
+        expected, (line, edit) = PRINTED[number]
+        check_printed_repair(name, code, mistake, repair, expected)
+        assert code.count(line) == 1, name
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            exec(code.replace(line, edit), {})
+        assert expected not in output.getvalue(), name
     with contextlib.redirect_stdout(io.StringIO()):
         for fixed in (False, True):
             scope = {}

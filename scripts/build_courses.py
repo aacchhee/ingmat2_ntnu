@@ -23,6 +23,11 @@ CAMPUS = {"a": "Ålesund", "t": "Trondheim", "g": "Gjøvik"}
 NOINDEX = '<meta name="robots" content="noindex">'
 
 
+def menu_title(m):
+    # Mark draft modules where only the module title is shown.
+    return f'{m["title"]} (prøveinnhold)' if m.get("draft") else m["title"]
+
+
 def storage_key(code, preview):
     return f"ingmat2-preview-{code}" if preview else f"ingmat2-{code}"
 
@@ -80,7 +85,7 @@ def prepare(code, work, modules, pages, preview=False):
     contents = [{"text": "Oversikt", "file": "index.qmd"}, f"pages/{GUIDE.name}"]
     for m in modules:
         chapters = [f"pages/{p.name}" for p in m["paths"].values()]
-        contents.append({"section": m["title"], "contents": chapters})
+        contents.append({"section": menu_title(m), "contents": chapters})
     config["website"]["sidebar"]["contents"] = contents
     config["website"]["title"] = f"{code.upper()} · {CAMPUS[code[3]]}"
     if preview:
@@ -237,7 +242,7 @@ def catalogue(codes, preview=False):
         items = []
         for code in sorted(c for c in codes if c[3] == campus):
             modules, _ = plan(code)
-            subjects = [m["title"] for m in modules if m["key"] != "felles"]
+            subjects = [menu_title(m) for m in modules if m["key"] != "felles"]
             label = " og ".join([subjects[0], *[s.lower() for s in subjects[1:]]])
             items.append(f'<li><a href="{code}/"><strong>{code.upper()}</strong>'
                          f'<span>{escape(label)}</span></a></li>')

@@ -1,18 +1,20 @@
 ### Konvolusjonsteoremet
 
-Når $f$ og $g$ er absolutt integrerbare, er
+Når $f$ og $h$ er absolutt integrerbare, er
 $$
-\mathcal F\{f*g\}(\omega)=F(\omega)G(\omega).
+\mathcal F\{f*h\}(\omega)=F(\omega)H(\omega).
 $$
 
-For å se hvorfor, hold $\lambda$ fast i integralet fra fane 4.4. Transformen av $g(t-\lambda)$ er $e^{-j\omega\lambda}G(\omega)$. Vi kan ta $G(\omega)$ utenfor integralet over $\lambda$. Resten er nettopp $F(\omega)$.
+For å se hvorfor, hold $\lambda$ fast i integralet fra fane 4.4. Transformen av $h(t-\lambda)$ er $e^{-j\omega\lambda}H(\omega)$. Vi kan ta $H(\omega)$ utenfor integralet over $\lambda$. Resten er nettopp $F(\omega)$.
 
-For måleren får vi
+Pulsen har $F(\omega)=2\sin(\omega)/\omega$, og måleren har $H(\omega)=1/(1+j\omega)$. Utslaget har derfor transformen
 $$
-H(\omega)=\frac{2\sin\omega}{\omega}
+Y(\omega)=\frac{2\sin\omega}{\omega}
 \cdot\frac1{1+j\omega}.
 $$
-Ved null er verdien 2. Dermed er det samlede arealet under responsen det samme som under pulsen.
+Ved null er verdien 2. Dermed er det samlede arealet under utslaget det samme som under pulsen.
+
+Lengden $|H(\omega)|=1/\sqrt{1+\omega^2}$ er nær 1 når $|\omega|$ er mye mindre enn 1 rad/s, og liten når $|\omega|$ er mye større. Måleren er altså et lavpassfilter. De bratte kantene på pulsen krever høye frekvenser, og disse dempes. Derfor stiger og synker utslaget gradvis, og det varer en stund etter at pulsen er over.
 
 ### Gå motsatt vei
 

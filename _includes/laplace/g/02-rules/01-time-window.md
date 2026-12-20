@@ -7,7 +7,7 @@ f(t)=t(u_1-u_4)
 =\begin{cases}t,&1\le t<4,\\0,&\text{ellers}.\end{cases}
 $$
 
-[**Når starter klokken?**]{#to-klokker} Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden $a$. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når $a=1$?
+[**Når starter klokken?**]{#to-klokker} Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden $d$. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når $d=1$?
 
 {{< include /_includes/laplace/g/02-rules/clock.html >}}
 
@@ -36,6 +36,8 @@ p(t)&=3t(u_0-u_1)+(4-t)(u_1-u_4)\\
 $$
 
 Her møtes linjene uten hopp. Derfor står det bare ramper igjen når vi samler leddene.
+
+Den stiplede kurven er målingen $t(u_1-u_4)$ fra starten av fanen. Koden tegner den fra en liste med punkter. Lag den heller med funksjonen `u`, på samme måte som `p`. Blir kurven den samme?
 
 ```{pyodide-python}
 #| label: laplace-vindu

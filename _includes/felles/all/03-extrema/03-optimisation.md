@@ -165,11 +165,11 @@ Den største verdien er $10$ i hjørnet $(3,0)$. Den minste verdien er $0$ i $(1
 import numpy as np
 import matplotlib.pyplot as plt
 
-x, y = np.meshgrid(np.linspace(0, 3, 49), np.linspace(0, 2, 49))
-z = x**2 - 2*x*y + 2*y**2 - 2*y + 1
+X, Y = np.meshgrid(np.linspace(0, 3, 49), np.linspace(0, 2, 49))
+z = X**2 - 2*X*Y + 2*Y**2 - 2*Y + 1
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z)
+ax.plot_surface(X, Y, z)
 ax.plot([1, 3], [1, 0], [0, 10], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
@@ -211,14 +211,14 @@ Vi tegner skiven ved å variere avstanden $r$ fra origo mellom 0 og 2 og vinkele
 import numpy as np
 import matplotlib.pyplot as plt
 
-r, v = np.meshgrid(np.linspace(0, 2, 41), np.linspace(0, 2*np.pi, 97))
-x, y = r*np.cos(v), r*np.sin(v)
-z = np.sqrt(2*x**2 + y**2)
+R, V = np.meshgrid(np.linspace(0, 2, 41), np.linspace(0, 2*np.pi, 97))
+X, Y = R*np.cos(V), R*np.sin(V)
+z = np.sqrt(2*X**2 + Y**2)
 
 ax = plt.axes(projection="3d")
-ax.plot_surface(x, y, z, rstride=1, cstride=1, alpha=0.75)
+ax.plot_surface(X, Y, z, rstride=1, cstride=1, alpha=0.75)
 # Siste kolonne har r = 2 og følger hele randen.
-ax.plot(x[:, -1], y[:, -1], z[:, -1], color="navy")
+ax.plot(X[:, -1], Y[:, -1], z[:, -1], color="navy")
 ax.plot([-2, 0, 2], [0, 0, 0], [np.sqrt(8), 0, np.sqrt(8)], "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()

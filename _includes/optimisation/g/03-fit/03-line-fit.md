@@ -32,6 +32,8 @@ $$
 
 Tre ganger den andre ligningen gir $45a+15b=30$. Trekk dette fra den første. Da forsvinner $b$ og vi står igjen med $10a=5$, altså $a=0{,}5$. Sett inn i den andre ligningen. Vi får $7{,}5+5b=10$, så $b=0{,}5$.
 
+Her har $A$ radene $[t_i,1]$, så den ene kolonnen er tidene og den andre bare enere. Kolonnene er lineært uavhengige så lenge ikke alle tidene er like. Fra fane 3.2 vet vi da at $a=b=0{,}5$ gir den minste kvadratsummen, og at ingen andre verdier gir like liten sum.
+
 ### Hva om den siste målingen var 4?
 
 Hvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i `maalt` fra 3 til 4.
@@ -47,7 +49,7 @@ print("a og b:", round(a, 2), round(b, 2))
 print("Etter seks minutter:", round(6*a+b, 2))
 ```
 
-Vi tegner målingene som punkter og den tilpassede linjen som en strek. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?
+Vi tegner målingene som punkter og den tilpassede linjen som en strek. I koden lager `np.column_stack` matrisen `A` av to kolonner: tidene i `t` og like mange enere fra `np.ones(len(t))`. Da får `A` de riktige radene $[t_i,1]$ også når du endrer tidene. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?
 
 ```{pyodide-python}
 #| label: opti-g-fit-linje
@@ -56,7 +58,7 @@ import matplotlib.pyplot as plt
 
 t = np.array([1, 2, 3, 4, 5])
 maalt = np.array([1, 1, 3, 2, 3])
-A = [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]]
+A = np.column_stack([t, np.ones(len(t))])
 a, b = np.linalg.lstsq(A, maalt, rcond=None)[0]
 
 tid = np.linspace(0, 6, 61)

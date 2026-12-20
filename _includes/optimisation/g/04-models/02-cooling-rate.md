@@ -1,6 +1,6 @@
 ### Ta med romtemperaturen
 
-Ved start er kaffen 60 grader varmere enn rommet. Vi antar at denne forskjellen minker med samme prosent i hvert like langt tidsrom. Da får vi modellen
+Ved start er kaffen 60 grader varmere enn rommet. Jo større forskjellen er, desto raskere avgir kaffen varme. Vi antar at temperaturen synker med en fart som er proporsjonal med forskjellen, $T'(t)=-k\,(T(t)-20)$. Dette kalles **Newtons avkjølingslov**. Da minker forskjellen med samme prosent i hvert like langt tidsrom, og vi får modellen
 
 $$
 T(t)=20+60e^{-kt},\qquad k>0.

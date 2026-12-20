@@ -31,13 +31,15 @@ I en lineær ligning med null på høyre side kan vi legge sammen løsninger og 
 
 ### Følg ett sinusledd
 
-Vi velger enheter slik at lengden og bølgefarten begge er 1. Utslaget $u(x,t)$ oppfyller **bølgeligningen** $u_{tt}=u_{xx}$ for $0<x<1$. Endene er festet, så $u(0,t)=u(1,t)=0$. Vi starter med formen $g(x)$ og slipper uten å dytte. Det betyr $u(x,0)=g(x)$ og $u_t(x,0)=0$.
+Vi ser på en ensartet, stram streng uten demping, med så små utslag at den bare heller litt. Vi velger enheter slik at lengden og bølgefarten begge er 1. Utslaget $u(x,t)$ oppfyller da **bølgeligningen** $u_{tt}=u_{xx}$ for $0<x<1$. Fordi ligningen er lineær, kan vi måle utslaget i en annen enhet, for eksempel millimeter. Endene er festet, så $u(0,t)=u(1,t)=0$. Vi starter med formen $g(x)$ og slipper uten å dytte. Det betyr $u(x,0)=g(x)$ og $u_t(x,0)=0$.
 
 For $g(x)=\sin(n\pi x)$ er løsningen
 $$
 u_n(x,t)=\sin(n\pi x)\cos(n\pi t).
 $$
 Enten vi deriverer to ganger i $x$ eller to ganger i $t$, får vi faktoren $-(n\pi)^2$. Ved $t=0$ er cosinus lik 1 og den deriverte av den lik 0. Sjekk selv endene.
+
+Leddet $u_n$ gjentar seg etter tiden $2/n$. For en streng med lengde $a$ og bølgefart $c$ er frekvensen $nc/(2a)$. Det er $n$ ganger grunnfrekvensen $c/(2a)$. Derfor gjentar hele bevegelsen seg etter tiden $2a/c$, og vi hører én tone.
 
 ### Bland to svingninger
 

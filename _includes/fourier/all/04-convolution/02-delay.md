@@ -1,6 +1,6 @@
 ### Et klapp kommer senere
 
-En forsinkelse $d>0$ gir $g(t)=f(t-d)$. Bytt variabel til $s=t-d$ i integralet. Siden $t=s+d$, får vi faktoren $e^{-j\omega d}$ utenfor integralet. Det gir **andre skiftteorem**
+En forsinkelse $d>0$ gir $g(t)=f(t-d)$. Bytt variabel til $\tau=t-d$ i integralet. Siden $t=\tau+d$, får vi faktoren $e^{-j\omega d}$ utenfor integralet. Det gir **andre skiftteorem**
 $$
 f(t-d)\longleftrightarrow e^{-j\omega d}F(\omega).
 $$

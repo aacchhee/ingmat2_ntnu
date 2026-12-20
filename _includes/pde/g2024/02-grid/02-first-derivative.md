@@ -1,12 +1,12 @@
 ### Se til venstre og høyre
 
-Vi holder tiden fast og måler tre temperaturer.
+Vi holder tiden fast og ser på tre temperaturer.
 
 | Sted | 0 cm | 1 cm | 2 cm |
 |:---|---:|---:|---:|
 | Temperatur (°C) | 60 | 30 | 20 |
 
-Mellom de to ytterste termometrene synker temperaturen 40 grader over 2 cm. Vi kan bruke stigningen på linjen mellom dem til å anslå $u_x$ i midten. Kall de tre verdiene $V$, $M$ og $H$ fra venstre mot høyre. Avstanden fra venstre til høyre er $2h$.
+Mellom de to ytterste punktene synker temperaturen 40 grader over 2 cm. Vi kan bruke stigningen på linjen mellom dem til å anslå $u_x$ i midten. Kall de tre verdiene $V$, $M$ og $H$ fra venstre mot høyre. Avstanden fra venstre til høyre er $2h$.
 
 $$
 u_x\approx\frac{H-V}{2h}.
@@ -29,3 +29,39 @@ print("Over begge intervallene:", (H-V)/(2*h))
 ```
 
 De to korte linjene har stigning $-30$ og $-10$ °C/cm. Den lange har stigning $-20$ °C/cm. Prøv å endre `M` til 40. Hvorfor endres bare de to første svarene?
+
+### Hvilket anslag er best?
+
+La nå $V=u(x-h)$, $M=u(x)$ og $H=u(x+h)$. Når $u$ er glatt, gir [Taylors formel](felles-04-taylor.qmd#taylors-teorem) om $x$ for forover- og bakoverdifferansen
+
+$$
+\begin{aligned}
+\frac{H-M}{h}&=u'(x)+\frac{h}{2}u''(x)+\frac{h^2}{6}u'''(x)+\dots,\\
+\frac{M-V}{h}&=u'(x)-\frac{h}{2}u''(x)+\frac{h^2}{6}u'''(x)+\dots
+\end{aligned}
+$$
+
+Prikkene står for ledd med høyere potenser av $h$. Den sentrale differansen er gjennomsnittet av de to. Da faller leddene med $h$ bort, og vi får
+
+$$
+\frac{H-V}{2h}=u'(x)+\frac{h^2}{6}u'''(x)+\dots
+$$
+
+Vi prøver med $u(x)=x^3$. Da er den nøyaktige verdien $u'(1)=3$.
+
+```{pyodide-python}
+#| label: grid-g-orden
+def tredjegrad(x):
+    return x**3
+
+x = 1
+for h in [1, 0.5, 0.25]:
+    V = tredjegrad(x-h)
+    M = tredjegrad(x)
+    H = tredjegrad(x+h)
+    forover = (H-M)/h
+    sentral = (H-V)/(2*h)
+    print("Avstand", h, "Feil forover", abs(forover-3), "Feil sentral", abs(sentral-3))
+```
+
+Feilen i foroverdifferansen går fra 4 til 1,75 og så til 0,8125. Den blir omtrent halvert når $h$ halveres. Feilen i den sentrale differansen deles på fire hver gang. Her er $u'''=6$ og alle høyere deriverte null, så denne feilen er nøyaktig $h^2$. Vi sier at forover- og bakoverdifferanser har **første ordens nøyaktighet**. Den sentrale differansen har **andre ordens nøyaktighet**. For små $h$ gir den derfor vanligvis det beste anslaget.

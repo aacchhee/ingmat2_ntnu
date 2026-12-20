@@ -162,7 +162,7 @@ Vi løser $u_t+a u_x=0$ for $0<x<1$ med $a=-1$. Ved start er $u=0$ overalt. Fra 
 
 Se på endene `ny[0]` og `ny[-1]` før du kjører koden. Hvilken av dem skal ha verdien $0{,}01$ etter første steg når $a=-1$?
 
-Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av randverdien. Etter 60 steg skal signalet ha nådd midtpunktet, der verdien skal være 0,1. Behold tidssteget og formelen for de indre punktene.
+Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av randverdien. Etter 60 steg skal signalet ha nådd midtpunktet, der verdien skal være 0,1. Venstre ende skal fortsatt være 0, fordi signalet ikke har nådd $x=0$ ennå. Behold tidssteget og formelen for de indre punktene.
 
 ```{pyodide-python}
 #| label: debug-pde-3

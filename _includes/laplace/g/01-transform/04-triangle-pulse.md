@@ -17,7 +17,9 @@ Sjekk midtstykket selv. Når $1\leq t<4$ er bare de to første rampene i gang, o
 
 ### Flytt sluttpunktet
 
-Endre `slutt` fra 4 til 6 i koden. Hvilket stigningstall må den fallende linjen ha for fortsatt å treffe null?
+Endre `slutt` fra 4 til 6 i koden. Hvor ender kurven nå? Hvilket stigningstall `m` må den fallende linjen ha for fortsatt å treffe null?
+
+`np.maximum(x, 0)` velger det største av `x` og 0 i hvert punkt. Da er `rampekurve(t-1)` null før $t=1$.
 
 ```{pyodide-python}
 #| label: laplace-trekant
@@ -26,7 +28,7 @@ import matplotlib.pyplot as plt
 
 t = np.linspace(-1, 8, 901)
 slutt = 4  # Velg en verdi større enn 1
-m = -3 / (slutt - 1)
+m = -1     # Stigningstallet etter toppen
 
 def rampekurve(x):
     return np.maximum(x, 0)

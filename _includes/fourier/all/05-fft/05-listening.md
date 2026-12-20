@@ -1,6 +1,6 @@
 ### Ett sekund med lyd
 
-Vi lager selv 8000 prøver på ett sekund. Den høye tonen har halvparten så stor amplitude som den lave. Lytt gjerne på lavt volum. Knappene spiller de faste eksemplene, også før Python er klar.
+Vi lager selv 8000 prøver på ett sekund. Da er nyquistfrekvensen 4000 Hz, godt over tonene på 440 og 1200 Hz. Den høye tonen har halvparten så stor amplitude som den lave. Lytt gjerne på lavt volum. Knappene spiller de faste eksemplene, også før Python er klar.
 
 {{< include /_includes/fourier/all/05-fft/tones.html >}}
 
@@ -33,3 +33,7 @@ plt.show()
 Her går det et helt antall svingninger i opptaket. Prøv nå 440,5 Hz. Bytt `440` med `440.5` i koden og sett `xlim=(435, 446)`. Husk desimalpunktum i Python. Hva ser du ved 440 og 441 Hz?
 
 Med ett sekunds måletid ligger 440,5 Hz midt mellom to punkter i DFT-en. Tonen fullfører en halv ekstra svingning, og utslaget fordeles over flere frekvenser. Dette kalles **spektrallekkasje**.
+
+Bruk igjen `440`, bytt `1200` med `4800` og sett `xlim=(-4000, 4000)`. Toppene fra den høye tonen havner ved $\pm3200$ Hz. Ved prøvetidene gir 4800 Hz og $4800-8000=-3200$ Hz de samme verdiene. Dette er aliasing som i [fane 5.1](#prover).
+
+Telefonsamtaler har lenge brukt 8000 prøver per sekund. Øret hører opp til om lag 20 000 Hz. Derfor bruker CD-er 44 100 prøver per sekund. Da er nyquistfrekvensen 22 050 Hz.

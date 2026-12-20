@@ -140,7 +140,7 @@ def kilde(q, h):
     return q*h
 ```
 
-### 6. Feilsøking – En ovn på feil sted {#feilsoking}
+### 6. Feilsøking – Varmest på feil side {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
@@ -154,8 +154,8 @@ Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperat
 import numpy as np
 
 varme = 15
-A = [[4, -1], [-1, 4]]
-side = [120, 120+varme]
+A = [[4, 1], [-1, 4]]
+side = [120+varme, 120]
 a, b = np.linalg.solve(A, side)
 print("Fra venstre mot høyre:", a, b)
 ```

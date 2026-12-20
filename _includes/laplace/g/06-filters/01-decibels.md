@@ -16,6 +16,8 @@ K_{\mathrm{dB}}=20\log_{10}K,\qquad
 K=10^{K_{\mathrm{dB}}/20}.
 $$
 
+Desibel er egentlig definert for effektforhold, $10\log_{10}(P_{\mathrm{ut}}/P_{\mathrm{inn}})$. Effekten i en motstand er proporsjonal med amplituden i andre. Over like store motstander blir effektforholdet derfor $K^2$, og $10\log_{10}K^2=20\log_{10}K$.
+
 Forsterkningen i eksempelet blir omtrent $-16$ dB. Ved $0$ dB er amplitudene like. Ved $-20$ dB er utgangsamplituden en tidel av inngangsamplituden. Når $K$ nærmer seg null, går desibeltallet mot minus uendelig.
 
 ### Hvorfor bruke logaritmer?

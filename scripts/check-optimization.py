@@ -21,7 +21,7 @@ def check_plot(label, env):
         return
 
     assert ax.get_zlabel(), label
-    x, y, z = env["x"], env["y"], env["z"]
+    x, y, z = env["X"], env["Y"], env["z"]
     # Check each marker against a point of the actual surface grid.
     xp, yp, zp = ax.lines[-1].get_data_3d()
     for a, b, c in zip(xp, yp, zp):

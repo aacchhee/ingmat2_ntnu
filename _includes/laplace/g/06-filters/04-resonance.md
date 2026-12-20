@@ -31,11 +31,11 @@ $$
 y(t)=\frac A2\bigl(\sin(\omega_0t)+\omega_0t\cos(\omega_0t)\bigr).
 $$
 
-Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perioder $t=2\pi n/\omega_0$ er inngangen null, mens utgangen er $A\pi n$. Denne veksten er et eksempel på **resonans**. Med liten, positiv demping avtar transienten etter hvert, og amplituden holder seg begrenset.
+Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perioder $t=2\pi n/\omega_0$ er inngangen null, mens utgangen er $A\pi n$. Denne veksten er et eksempel på **resonans**. Inngangen dytter i takt med kretsens egen svingning, så kretsen får mer energi for hver periode. Uten motstand går ingen energi tapt, og utslaget vokser. Med liten, positiv demping avtar transienten etter hvert. Til slutt tar motstanden ut like mye energi per periode som inngangen tilfører, og amplituden nærmer seg $|H(j\omega_0)|A=A/(2\zeta)$.
 
 ### Sammenlign med og uten demping
 
-Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene nesten like ut?
+Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Med $A=1$ og $\zeta=0{,}1$ nærmer den dempede kurven seg amplituden 5. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene med og uten demping nesten like ut?
 
 ```{pyodide-python}
 #| label: laplace-resonans
@@ -54,7 +54,8 @@ fig, ax = plt.subplots()
 ax.plot(t, uten, label="Uten demping")
 ax.plot(tid, y, label=f"Relativ demping {demping}")
 ax.plot(t[::400], uten[::400], "o", label="Hele perioder uten demping")
-ax.set_xlabel("Tid (s)")
+ax.plot(t, x, ":", label="Inngang")
+ax.set(xlabel="Tid (s)", ylabel="Spenning (V)")
 ax.legend()
 ax.grid()
 plt.show()

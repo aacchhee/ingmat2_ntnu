@@ -6,7 +6,7 @@ Vi regner først med $c=2$ m/s, avstand $h=0{,}5$ m og tidssteg $\Delta t=0{,}25
 
 ### Se flekken passere utløpet
 
-`[i/2 for i in range(21)]` lager en liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen `u` gir én fargestyrke for hver posisjon, fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste. Vi legger til en verdi for det nye vannet helt til venstre. Prøv å endre `inn = 0` til `inn = 0.3`.
+`[i/2 for i in range(21)]` lager en vanlig Python-liste med posisjoner fra 0 til 10 m i steg på 0,5 m. Listen `u` gir én fargestyrke for hver posisjon, fra venstre mot høyre. `u[:-1]` betyr alle verdiene unntatt den siste, og `u[1:]` betyr alle unntatt den første. Med `+` setter vi to lister etter hverandre. Slik legger vi til en verdi for det nye vannet helt til venstre. Prøv å endre `inn = 0` til `inn = 0.3`.
 
 ```{pyodide-python}
 #| label: flow-g-film
@@ -44,3 +44,5 @@ else:
 Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargestyrke 0,3 i innløpet kommer det farget vann etter den første flekken. Akkurat ved fem sekunder er den siste opprinnelige målingen fra $x=0$ ved utløpet.
 
 **Kontroll.** Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.
+
+I fane 5.4 og i ukesoppgaven er `u` en NumPy-tabell og ikke en liste. Da regner `+` og `*` med hvert tall for seg. Vi bruker derfor en løkke over punktene.

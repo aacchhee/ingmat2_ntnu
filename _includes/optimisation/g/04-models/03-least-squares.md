@@ -38,4 +38,6 @@ if svar.success:
 
 Gittersøket prøver bare multipler av $0{,}01$. SciPy kan også prøve verdier mellom dem. Endre startforslaget `[0.05]` til `[0.15]` og sammenlign. Begge startpunktene gir $k\approx 0{,}10002$ per minutt. For andre modeller kan ulike startpunkter gi ulike lokale minima.
 
+Hva betyr $k\approx 0{,}10$ per minutt for kaffen? Hvert minutt ganges forskjellen til rommet med $e^{-k}\approx 0{,}90$. Forskjellen blir altså omtrent 10 prosent mindre hvert minutt. I starten synker temperaturen omtrent $60k\approx 6$ grader per minutt, og forskjellen halveres på omtrent $\ln(2)/k\approx 7$ minutter.
+
 Grensen `(0, np.inf)` lar oss prøve alle ikke-negative rater, også grensetilfellet $k=0$ uten avkjøling. Med $k\approx 0{,}10$ har vi etter ti minutter omtrent $60e^{-1}\approx 22$ grader igjen av forskjellen til rommet. Sammenlign med målingen ved ti minutter. Sjekk både avvikene og om raten er tillatt. I neste kapittel undersøker vi hvordan slike krav begrenser hvilke løsninger vi kan velge.

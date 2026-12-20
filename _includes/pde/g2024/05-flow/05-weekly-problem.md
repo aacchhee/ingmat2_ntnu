@@ -7,7 +7,7 @@ I et 10 m langt rør strømmer vannet nå mot venstre med $c=-1{,}5$ m/s. Ved st
 3. Koden registrerer verdiene, men mangler selve transporten. Fyll inn innløpsverdien og en løkke for de andre punktene. La vannet passere fritt ut av røret.
 4. Bruk 20 intervaller langs røret og sammenlign 24 og 12 tidssteg over 4 s. Varsler måleren i begge forsøkene? Prøv så 40 intervaller og 48 steg. Sammenlign forsøk med samme couranttall og forklar hva dette betyr for en som skal stole på varselet.
 
-I `u` er begge endepunktene med. Når antall intervaller `n` er et partall, ligger måleren i midten, på plass `n//2`.
+Her er `u` en NumPy-tabell, ikke en liste som i fane 5.3. Begge endepunktene er med. Når antall intervaller `n` er et partall, ligger måleren i midten, på plass `n//2`.
 
 ```{pyodide-python}
 #| label: flow-g-oppgave

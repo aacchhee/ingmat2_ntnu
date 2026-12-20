@@ -10,7 +10,7 @@ Hvis $T=0{,}1$ s, tar vi 10 prøver per sekund. Med 16 prøver er siste tidspunk
 
 ### Kan to toner gi de samme tallene?
 
-Vi måler en cosinus med frekvens 2 Hz og en med frekvens 8 Hz, begge med ti prøver per sekund. Se på prikkene før du følger kurvene mellom dem.
+Vi måler en cosinus med frekvens 2 Hz og en med frekvens 8 Hz, begge med ti prøver per sekund. `np.arange(rate)` gir heltallene fra 0 til `rate` minus 1. Delt på `rate` blir de prøvetidene $nT$. Se på prikkene før du følger kurvene mellom dem.
 
 ```{pyodide-python}
 #| label: fourier-prover

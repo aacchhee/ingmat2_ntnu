@@ -2,7 +2,7 @@
 title: "1 – Hvordan finner vi det beste valget?"
 ---
 
-Da vi undersøkte temperaturen i en stav, valgte vi noen få [målepunkter](pde-02-mesh.qmd). Nå skal vi velge ett punkt som gir lavest mulig kostnad. Hvor skal vi plassere en pilar under ei bru? Vi kan prøve noen plasseringer og velge den billigste. Hvordan vet vi om det finnes en bedre plassering mellom dem?
+Vi skal velge ett punkt som gir lavest mulig kostnad. Hvor skal vi plassere en pilar under ei bru? Vi kan prøve noen plasseringer og velge den billigste. Hvordan vet vi om det finnes en bedre plassering mellom dem?
 
 ::: {.panel-tabset}
 
@@ -24,5 +24,5 @@ Da vi undersøkte temperaturen i en stav, valgte vi noen få [målepunkter](pde-
 :::
 
 ::: {.lesson-related}
-**Se også** · [Optimering på et område](felles-03-extrema.qmd#optimering) · [Gradientmetoden](optimisation-02-descent.qmd#opti-g-descent-steg)
+**Se også** · [Optimering på et område](felles-03-extrema.qmd#optimering) · [Avstand mellom målepunkter](pde-02-mesh.qmd) · [Gradientmetoden](optimisation-02-descent.qmd#opti-g-descent-steg)
 :::

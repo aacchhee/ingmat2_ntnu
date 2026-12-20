@@ -1,12 +1,14 @@
 ### Hva kan fabrikken velge?
 
-La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. En kasse kan fylles delvis. En halv kasse bruker da en halv plass og halvparten så mye plast. I [kapittel 7](optimisation-07-dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
+La $x$ være antall kasser med ølglass og $y$ antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. Vi tillater desimaltall. Da betyr $x=45{,}5$ glass nok til 45,5 kasser. Glass til en halv kasse bruker halvparten så mye plass og plast som en full kasse. I [kapittel 7](optimisation-07-dual.qmd#opti-g-heltall) skal vi se hva som skjer når antall enheter må være heltall.
 
 | Per kasse | Ølglass | Champagneglass | Tilgjengelig |
 |:---|---:|---:|---:|
 | Plass til kasser | 1 | 1 | 120 |
 | Plast i kg | 20 | 12 | 1800 |
 | Inntekt i kr | 25 | 20 | |
+
+Tallene er valgt for å gjøre regningen enkel. Beløpene i kroner er mye mindre enn i en virkelig fabrikk.
 
 Fabrikken vil **maksimere** inntekten $I(x,y)=25x+20y$. Hver rad med en begrenset ressurs gir en **bibetingelse**. Vi leser tabellen rad for rad og får
 

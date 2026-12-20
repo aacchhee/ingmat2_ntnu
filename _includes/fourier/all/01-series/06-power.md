@@ -4,7 +4,9 @@ En spenning $v(t)$ over en motstand $R$ gir effekt $v(t)^2/R$. Hva er gjennomsni
 $$
 M=\frac1L\int_0^L v(t)^2\,dt.
 $$
-Gjennomsnittseffekten er $M/R$. Vi kan også regne ut $M$ direkte fra koeffisientene med **Parsevals identitet**.
+Gjennomsnittseffekten er $M/R$. Kvadratroten $\sqrt M$ kalles **effektivverdien** (RMS) til spenningen. En likespenning med denne verdien gir samme effekt. De 230 V i stikkontakten er en effektivverdi.
+
+Vi kan også regne ut $M$ direkte fra koeffisientene med **Parsevals identitet**.
 
 $$
 M=\frac{a_0^2}{4}+
@@ -23,11 +25,12 @@ Gjennomsnittseffekten i watt er $\tfrac12(1+1/9+1/4)=49/72$. Kontroller med jevn
 #| label: fourier-effekt
 import numpy as np
 
+R = 1
 t = np.linspace(0, 2*np.pi, 1000, endpoint=False)
 konstant = 0
 v = konstant + np.cos(t) - np.sin(2*t)/3 + np.cos(3*t)/2
-maalt_effekt = np.mean(v**2)
-fra_rekken = konstant**2 + (1 + 1/9 + 1/4)/2
+maalt_effekt = np.mean(v**2)/R
+fra_rekken = (konstant**2 + (1 + 1/9 + 1/4)/2)/R
 print("Fra målingene:", maalt_effekt, "W")
 print("Fra bølgene:", fra_rekken, "W")
 ```

@@ -152,7 +152,7 @@ def rammer(n, hopp):
 
 En plate dekker enhetskvadratet. Temperaturen er $u(x,y,0)=xy$, og vi holder temperaturen fast langs hele kanten. Siden $u_{xx}+u_{yy}=0$, skal temperaturen ikke endre seg når vi løser $u_t=u_{xx}+u_{yy}$.
 
-Her går $x$ langs kolonnene igjen, som i [2.2](pde-02-grid.qmd#pde-2-2). Raden med indeks 0 svarer til $y=0$ og den siste til $y=1$. Bruk $u=xy$ til å forutsi verdiene i `u[5, 5]` og `u[-1, 5]` etter ett steg før du kjører koden.
+Som i [8.2](#pde-11-2) kommer $x$ først i `u[i, j]`. Kolonnen med indeks 0 svarer til $y=0$ og den siste til $y=1$. Bruk $u=xy$ til å forutsi verdiene i `u[5, 5]` og `u[5, -1]` etter ett steg før du kjører koden.
 
 Sammenlign tallene etter ett og etter 50 tidssteg. Hvor oppstår den første feilen? Rett koden slik at både temperaturen i midten og temperaturen midt på øvre kant holder seg på startverdiene. Største endring skal være under $10^{-10}$.
 
@@ -165,8 +165,8 @@ def plate_endring(steg):
     import numpy as np
 
     x = y = np.linspace(0, 1, 11)
-    # Her går x langs kolonnene og y langs radene.
-    X, Y = np.meshgrid(x, y, indexing="xy")
+    # Første indeks følger x, andre indeks følger y.
+    X, Y = np.meshgrid(x, y, indexing="ij")
     u = X * Y
     dx = x[1] - x[0]
     dt = 0.2 * dx**2
@@ -176,7 +176,7 @@ def plate_endring(steg):
         naboer = u[1:-1, :-2] + u[1:-1, 2:] + u[:-2, 1:-1] + u[2:, 1:-1]
         ny[1:-1, 1:-1] = u[1:-1, 1:-1] + r*(naboer - 4*u[1:-1, 1:-1])
         u = ny
-    print("Midten og øvre kant:", u[5, 5], u[-1, 5])
+    print("Midten og øvre kant:", u[5, 5], u[5, -1])
     return np.max(np.abs(u - X*Y))
 
 print("Største endring:", plate_endring(1))

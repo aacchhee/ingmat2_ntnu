@@ -168,11 +168,9 @@ def steg(v, h, r):
 
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
-I Burgers ligning $u_t+(u^2/2)_x=0$ går verdien fra 1 til 0 ved $x=0$. Sjokket skal ha hastighet $1/2$. Programmet bruker Lax–Friedrichs-metoden på $[-1,1]$ med faste verdier ved endene.
+I Burgers ligning går verdien fra 1 til 0 ved $x=0$. Sjokket skal ha hastighet $1/2$. Programmet bruker Lax–Friedrichs-metoden på $[-1,1]$ med faste verdier ved endene.
 
-Se på startprofilen `u` før du kjører koden. Ved $x=0$ er venstre nabo 1 og høyre nabo 0. Hvilke to tall skal fluksfunksjonen gi for disse naboene?
-
-Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. Finn feilen i modellen. Behold tidssteget. Kontroller også ved $t=0{,}2$. Et avvik på inntil to romsteg er greit.
+Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. Hvilken hastighet gir programmet? Bruk formelen for sjokkets hastighet i [4.4](#pde-6-4) til å finne feilen i modellen. Behold tidssteget. Kontroller også ved $t=0{,}2$. Et avvik på inntil to romsteg er greit.
 
 ```{pyodide-python}
 #| label: debug-pde-4

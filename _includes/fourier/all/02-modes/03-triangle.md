@@ -10,7 +10,7 @@ x & 0\le x\le\pi/4,\\
 \end{cases}
 $$
 
-Begge uttrykk gir $\pi/4$ ved knekken. Kurven er null i begge ender, så vi prøver en sinusrekke. Her er $a=\pi$ og $k_n=n$. Sett $p=\pi/4$.
+Begge uttrykk gir $\pi/4$ ved knekken. Høyden er sterkt overdrevet, slik at formen blir lett å se. Kurven er null i begge ender, så vi prøver en sinusrekke. Her er $a=\pi$ og $k_n=n$. Sett $p=\pi/4$.
 
 Vi bruker delvis integrasjon. Når vi summerer de to stykkene, opphever grenseleddene $-f(x)\cos(nx)/n$ hverandre ved $p$. Igjen står to integraler med stigningstallene 1 og $-1/3$.
 
@@ -53,4 +53,4 @@ ax.legend()
 plt.show()
 ```
 
-Hvert fjerde ledd forsvinner fordi sinusfaktoren er null. Sammenlign `N = 3` og `N = 4`. Prøv så 5. Her avtar størrelsen på koeffisientene minst like raskt som en konstant delt på $n^2$. Firkantbølgen har sprang og trenger flere ledd for å få fram de bratte overgangene.
+Hvert fjerde ledd forsvinner fordi sinusfaktoren er null. For $n=8$ står det `-0.0`. Tallet `np.pi` er litt mindre enn $\pi$, så sinusfaktoren blir omtrent $-2{,}4\cdot10^{-16}$ i stedet for null. Etter avrundingen står bare fortegnet igjen. Strengen er trukket opp ved $x=\pi/4$, der $\sin(4x)$, $\sin(8x)$ og så videre er null. Når vi slipper den, mangler disse svingningene. Hvor vi knipser en gitarstreng, påvirker altså klangen. Sammenlign `N = 3` og `N = 4`. Prøv så 5. Her avtar størrelsen på koeffisientene minst like raskt som en konstant delt på $n^2$. Firkantbølgen har sprang og trenger flere ledd for å få fram de bratte overgangene.

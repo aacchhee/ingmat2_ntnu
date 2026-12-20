@@ -73,7 +73,7 @@ $$
 
 {{< include /_includes/felles/all/04-taylor/plane.html >}}
 
-I punktet $(a,a)$ er høyden $h=\sqrt{9-2a^2}$, og begge de partiellderiverte er $-a/h$. Vi tegner et lite utsnitt av halvkulen i blått. `plot_wireframe` legger et oransje nett over flaten for å vise tangentplanet. Kjør først med `a = 0` og så med `a = 2`. Hvorfor må vi velge et lite utsnitt for å holde oss innenfor sirkelen når vi er nær kanten?
+I punktet $(a,a)$ er høyden $z_0=\sqrt{9-2a^2}$, og begge de partiellderiverte er $-a/z_0$. Vi tegner et lite utsnitt av halvkulen i blått. `plot_wireframe` legger et oransje nett over flaten for å vise tangentplanet. Kjør først med `a = 0` og så med `a = 2`. Hvorfor må vi velge et lite utsnitt for å holde oss innenfor sirkelen når vi er nær kanten?
 
 ```{pyodide-python}
 #| label: felles-all-taylor-tangent-plane
@@ -81,11 +81,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 a = 0
-t = np.linspace(a - 0.1, a + 0.1, 15)
-X, Y = np.meshgrid(t, t)
+akse = np.linspace(a - 0.1, a + 0.1, 15)
+X, Y = np.meshgrid(akse, akse)
 Z1 = np.sqrt(9 - X**2 - Y**2)
-h = np.sqrt(9 - 2*a**2)
-Z2 = h - a/h * (X - a) - a/h * (Y - a)
+z0 = np.sqrt(9 - 2*a**2)
+Z2 = z0 - a/z0 * (X - a) - a/z0 * (Y - a)
 
 ax = plt.axes(projection="3d")
 ax.plot_surface(X, Y, Z1, color="tab:blue")
@@ -174,8 +174,8 @@ Vi bruker det samme oransje nettet for $P_2$. Det ligger så nær halvkulen at d
 import numpy as np
 import matplotlib.pyplot as plt
 
-t = np.linspace(-1, 1, 21)
-X, Y = np.meshgrid(t, t)
+akse = np.linspace(-1, 1, 21)
+X, Y = np.meshgrid(akse, akse)
 Z1 = np.sqrt(9 - X**2 - Y**2)
 Z3 = 3 - (X**2 + Y**2)/6
 absolutt_feil = abs(Z1 - Z3)

@@ -6,6 +6,8 @@ Legg en 4 cm lang stav med en varm midte mellom to kjøleblokker. Begge endene h
 2. **Randbetingelser** ved endene, $u(0,t)=u(4,t)=20$.
 3. **Startbetingelse** langs hele staven, $u(x,0)=20+40\sin(\pi x/4)$.
 
+En randbetingelse kan også si at en ende er **isolert**. Da går det ingen varme gjennom enden, så $J=0$, og [Fouriers lov](#endring) gir $u_x=0$ der.
+
 Ved start er temperaturen i midten 60 °C. Hvorfor passer en sinuskurve så godt her? Den er null i begge ender og får samme form tilbake når vi deriverer to ganger, med en faktor foran. Vi prøver derfor å la bare høyden over 20 grader avta med tiden.
 
 For en stav av lengde $L$ har denne sinuskurven **bølgetall** $k=\pi/L$. Her er $k=\pi/4$ cm⁻¹. Vi prøver $u(x,t)=20+A(t)\sin(kx)$. Da er
@@ -51,3 +53,9 @@ plt.show()
 En halvering betyr at forskjellen går fra 40 til 20 grader. Løs $e^{-\kappa k^2t}=1/2$ ved å ta logaritmen på begge sider. Du får $t=\ln(2)/(\kappa k^2)$, omtrent 4,5 sekunder. Sammenlign med utskriften og prøv tidspunktet i koden.
 
 Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#sammenligning) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
+
+### Hvorfor kan den ene enden være kald?
+
+Varmen bruker tid på å spre seg. Gjør vi samme forsøk med en 30 cm lang stålstav, der $\kappa$ er omtrent $0{,}12$ cm²/s, blir halveringstiden nesten ni minutter. Varmer vi den ene enden av en slik stav, tar det derfor lang tid før den andre enden blir varm.
+
+Etter lang tid endrer temperaturen seg ikke lenger. Da er $u_{xx}=0$, og profilen er rett. Holder vi den ene enden varm og den andre kald, strømmer det hele tiden varme ut gjennom den kalde enden. Den holder seg kald bare hvis noe fjerner varmen der, for eksempel hånden din eller en kjøleblokk. Er den andre enden isolert, blir hele staven til slutt like varm som den varme enden. I en lang stav kan også luften langs siden fjerne mye varme. Det har vi sett bort fra i modellen.

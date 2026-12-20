@@ -51,7 +51,7 @@ def examples(name, figures=False):
 
 
 def optimisation(data):
-    assert len(data) == 45
+    assert len(data) == 47
     profile = data["opti-g-search-profil"]
     assert profile["i"] == 4
     changed = run(profile["source"].replace("[2, 0, 1", "[-2, 0, 1"), "new low")
@@ -91,10 +91,14 @@ def optimisation(data):
     changed = run(fit["source"].replace("[1, 1, 3, 2, 3]", "[1, 1, 3, 2, 4]"), "measurement")
     assert_allclose([changed["a"], changed["b"]], [0.7, 0.1])
     for label, point in [("models-tilpasning", [0.10002]), ("constraints-skive", [0, 1]),
-                         ("linear-linprog", [45, 75]), ("linear-grenser", [-4, 6])]:
+                         ("linear-linprog", [45, 75]), ("linear-grenser", [120, 0, -600])]:
         result = data["opti-g-" + label]["svar"]
         assert result.success, label
         assert_allclose(result.x, point, atol=1e-5)
+    trade = data["opti-g-linear-grenser"]
+    assert_allclose(-trade["svar"].fun, 2700)
+    sell_only = run(trade["source"].replace("(None, None)]", "(0, None)]"), "sell only")["svar"]
+    assert_allclose([*sell_only.x, -sell_only.fun], [45, 75, 0, 2625], atol=1e-5)
     cooling = data["opti-g-models-tilpasning"]
     residuals = cooling["svar"].fun
     assert_allclose(residuals, cooling["avvik"](cooling["svar"].x))
@@ -109,6 +113,33 @@ def optimisation(data):
     plans = data["opti-g-dual-skruer"]["printed"].splitlines()[1:]
     assert sorted(row for row in plans if row.endswith(" 800")) == ["1 2 800", "2 0 800"]
     assert max(int(row.split()[-1]) for row in plans) == 800
+
+    # The solver's marginals are the shadow prices, valid while both resources are used up.
+    shadow = data["opti-g-dual-skyggepris"]
+
+    def resources(places, plastic):
+        code = shadow["source"].replace("plasser = 120", f"plasser = {places}")
+        return run(code.replace("plasser, 1800]", f"plasser, {plastic}]"), "shadow prices")["svar"]
+
+    prices = [dual["u"], dual["v"]]
+    assert_allclose(-shadow["svar"].ineqlin.marginals, prices)
+    extra = resources(121, 1800)
+    assert_allclose([*extra.x, -extra.fun], [43.5, 77.5, 2625 + dual["u"]])
+    for places, plastic in [(90, 1800), (150, 1800), (120, 1440), (120, 2400)]:
+        edge = resources(places, plastic)
+        assert_allclose(-edge.fun, 2625 + np.dot(prices, [places - 120, plastic - 1800]))
+        assert_allclose([edge.x.sum(), np.dot(edge.x, [20, 12])], [places, plastic], atol=1e-6)
+    for places, plastic in [(89, 1800), (151, 1800), (120, 1439), (120, 2401)]:
+        assert not np.allclose(-resources(places, plastic).ineqlin.marginals, prices)
+    full = resources(151, 1800)
+    assert_allclose([-full.fun, full.ineqlin.marginals[0]], [3000, 0], atol=1e-9)
+    whole = data["opti-g-dual-heltall"]
+    assert_allclose(-whole["svar"].fun, 800)
+    assert_allclose(whole["svar"].x, np.round(whole["svar"].x))
+    assert f"{round(whole['x'])} {round(whole['y'])} 800" in plans
+    relaxed = run(whole["source"].replace("integrality=[1, 1]", "integrality=[0, 0]"), "relaxation")
+    assert_allclose([relaxed["x"], relaxed["y"], -relaxed["svar"].fun], [1.5, 1.5, 900])
+    assert_allclose(-relaxed["svar"].ineqlin.marginals, [10, 10, 0], atol=1e-9)
 
     # Each debugging task must demonstrate the error before the repair.
     repairs = {
@@ -166,12 +197,25 @@ def weekly_problems(data):
         assert image.origin == "upper" and image.get_clim() == (20, 80)
         assert image.get_array().shape == shape
     assert_allclose(chart["kart"], [[42.5, 42.5], [27.5, 27.5]])
-    assert_allclose(chart["A"] @ chart["u"], chart["b"])
+    assert_allclose(chart["A"] @ chart["u"], chart["side"])
+    fine = data["plate-g-finere"]
+    assert_allclose(fine["platekart"](3), chart["kart"])
+    k = np.arange(1, 200, 2)
+    # Sine series for the plate with 80 °C on top, evaluated 1 cm from the left and top edges.
+    series = 20 + 60*sum(4/(k*np.pi)*np.sin(k*np.pi/3)*np.sinh(2*k*np.pi/3)/np.sinh(k*np.pi))
+    assert_allclose(fine["eksakt"], series, atol=5e-5)
+    errors = [series - fine["platekart"](n)[n//3 - 1, n//3 - 1] for n in (3, 6, 12, 24)]
+    assert_allclose(errors, [0.343, 0.116, 0.032, 0.008], atol=5e-4)
+    assert fine["printed"].splitlines() == [
+        "h = 1.0 cm: 42.5 °C. Feil: 0.343", "h = 0.5 cm: 42.727 °C. Feil: 0.116",
+        "h = 0.25 cm: 42.811 °C. Feil: 0.032", "h = 0.125 cm: 42.835 °C. Feil: 0.008"]
+    ratios = np.array(errors[:-1])/errors[1:]
+    assert all(np.diff(ratios) > 0) and 3.9 < ratios[-1] < 4
     assert_allclose(data["plate-g-oppgave"]["u"], 20)
     assert sorted(data["plate-g-oppgave"]["naboer"][4]) == [1, 3, 5, 7]
     for i, q, centre in [(0, 30, 21.875), (1, 30, 23.75), (4, 30, 31.25), (1, 80, 30)]:
         e = trial("plate-g-oppgave", {"plass = 0": f"plass = {i}", "q = 30": f"q = {q}",
-                                     "# Legg til bidraget fra varmeelementet her": "b[plass] += q*h**2"})
+                                     "# Legg til bidraget fra varmeelementet her": "side[plass] += q*h**2"})
         assert_allclose(e["u"][4], centre)
 
     errors = []
@@ -181,6 +225,17 @@ def weekly_problems(data):
         assert_allclose(e["u"][[0, -1]], 20)
         errors.append(max(e["feil"]))
     assert_allclose(np.array(errors[:-1])/errors[1:], 4, rtol=0.01)
+    # More time steps alone: Euler (too cold) no longer cancels the space error (too warm).
+    centre = []
+    for m in (16, 256, 4096):
+        e = trial("rod-g-feil", {"m = 16": f"m = {m}"})
+        centre.append(e["u"][4] - e["eksakt"][4])
+        if m == 256:
+            assert 1.7 < max(e["feil"])/errors[0] < 2
+    assert centre[0] < 0 < centre[1] < centre[2] and round(centre[2], 2) == 0.17
+    # Over one minute the rod from 4.1 approaches the straight line from 2.4 with q = 0.
+    line = trial("rod-g-tabell", {"[1, 2]": "range(1, 61)"})
+    assert_allclose(line["gammel"], [60, 50, 40, 30, 20], atol=0.01)
     for kappa in (0.1, 0.25, 0.4):
         for n, m in [(8, 32), (16, 128)]:
             e = trial("rod-g-oppgave", {"kappa = 0.10": f"kappa = {kappa}",
@@ -212,8 +267,8 @@ def weekly_problems(data):
     for speed in (0, 1):
         errors = []
         for n in (20, 40):
-            e = trial("string-g-oppgave", {"n = 20": f"n = {n}", "v_midt = 0": f"v_midt = {speed}",
-                                           "dt*v[i]": "dt*v[i] + nu**2*D/2",
+            e = trial("string-g-oppgave", {"n = 20": f"n = {n}", "w_midt = 0": f"w_midt = {speed}",
+                                           "dt*w[i]": "dt*w[i] + nu**2*D/2",
                                            "2*u[i] - forrige[i]": "2*u[i] - forrige[i] + nu**2*D"})
             k = np.pi/10
             exact = 2*np.cos(k*e["tid"]) + speed*np.sin(k*e["tid"])/k
@@ -225,10 +280,31 @@ def weekly_problems(data):
 
 
 def pde(data):
-    assert len(data) == 37
+    assert len(data) == 39
     weekly_problems(data)
-    assert_allclose(data["rod-g-tabell"]["gammel"], data["rod-g-data"]["maaling"][2])
+    assert_allclose(data["rod-g-tabell"]["gammel"], data["rod-g-data"]["tabell"][2])
+    # 1.3 evaluates the proposed formula, so changing the formula changes the residual.
+    rest = data["rod-g-rest"]["source"]
+    for before, after, residual in [("a = 2", "a = 2", 0), ("a = 2", "a = 3", 1),
+                                    ("x**2 + a*t", "x**3 + a*t", -4)]:
+        assert rest.count(before) == 1, before
+        e = run(rest.replace(before, after), "rod-g-rest")
+        assert_allclose(e["ut"] - e["kappa"]*e["uxx"], residual, atol=1e-3)
+        assert f"høyre side: {float(residual)}\n" in e["printed"], after
+    # 4.2: with both ends insulated no heat leaves the rod, so it settles above 20 degrees.
+    film = data["rod-g-film"]["source"]
+    assert film.count("    u = ny_rad\n") == 1
+    ends = ("    ny_rad[10] = u[10] + 2*r*(u[9]-u[10])\n"
+            "    ny_rad[0] = u[0] + 2*r*(u[1]-u[0])\n")
+    insulated = np.array(run(film.replace("    u = ny_rad\n", ends + "    u = ny_rad\n"),
+                             "insulated")["bilder"])
+    assert_allclose(insulated.sum(axis=1) - insulated[:, [0, -1]].sum(axis=1)/2, 260)
+    assert insulated[-1].min() > 25
     assert_allclose(data["rod-g-kontroll"]["anslag"], 12.125)
+    # For x**3 at x = 1 the forward error is 3h + h**2 and the central error is h**2.
+    h = np.array([1, 0.5, 0.25])
+    rows = np.array(re.findall(r"[\d.]+", data["grid-g-orden"]["printed"]), float).reshape(3, 3)
+    assert_allclose(rows, np.column_stack([h, 3*h + h**2, h**2]))
     for label, expected in [("plate-g-to", [40, 40]), ("plate-g-kilde", [44, 41])]:
         assert_allclose([data[label]["a"], data[label]["b"]], expected)
     for name, frames in [("rod", 41), ("flow", 21), ("string", 49)]:
@@ -255,7 +331,7 @@ def pde(data):
     repairs = {
         "readings": ("[sted][tid]", "[tid][sted]", "0 20\n1 30\n2 35"),
         "grid": ("hoyre)/h", "hoyre)/h**2", "1 2.0\n0.5 2.0\n0.25 2.0"),
-        "plate": ("[120, 120+varme]", "[120+varme, 120]", "44.0 41.0"),
+        "plate": ("[[4, 1], [-1, 4]]", "[[4, -1], [-1, 4]]", "44.0 41.0"),
         "rod": ("neste[i-1]", "u[i-1]", "[20, 35.0, 50.0, 35.0, 20]"),
         "flow": ("[0] + u[:-1]", "u[1:] + [0]", "Steg 3 [1, 0, 0, 0, 0]\nSteg 4 [0, 0, 0, 0, 0]"),
         "string": ("+ forrige[i]", "- forrige[i]", "Steg 4 [0, 0, -2, 0, 0]"),
@@ -265,6 +341,16 @@ def pde(data):
         assert cell["source"].count(mistake) == 1, slug
         assert expected not in cell["printed"], slug
         assert expected in run(cell["source"].replace(mistake, repair), slug)["printed"], slug
+    # The suggested follow-up must also tell the mistake from the repair.
+    for slug, before, after, expected in [
+            ("grid", "x**2", "x**4", "1 14.0\n0.5 12.5\n0.25 12.125"),
+            ("string", "[2, 3, 4]", "range(2, 9)", "Steg 8 [0, 0, 2, 0, 0]")]:
+        mistake, repair, _ = repairs[slug]
+        code = data["debug-g24-" + slug]["source"]
+        assert code.count(before) == 1, slug
+        code = code.replace(before, after)
+        assert expected not in run(code, slug)["printed"], slug
+        assert expected in run(code.replace(mistake, repair), slug)["printed"], slug
 
 
 if __name__ == "__main__":
@@ -273,5 +359,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     optimisation(examples("optimisation/g", args.figures))
     pde(examples("pde/g2024"))
-    print("Checked 45 optimisation cells and 37 PDE cells, including three animations "
+    print("Checked 47 optimisation cells and 39 PDE cells, including three animations "
           "and 13 debugging tasks.")

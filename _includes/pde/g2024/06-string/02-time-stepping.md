@@ -25,10 +25,10 @@ $$
 
 ### Det første steget er annerledes
 
-Ved start mangler vi $F$. I stedet kjenner vi starthastigheten $v=u_t(x,0)$ i punktet. Bruk en sentral differanse i tid, $(N-F)/(2\Delta t)=v$. Da er $F=N-2\Delta t\,v$. Sett dette inn i den generelle formelen over og samle de to leddene med $N$. Første steg blir
+Ved start mangler vi $F$. I stedet kjenner vi starthastigheten $w=u_t(x,0)$ i punktet. Bruk en sentral differanse i tid, $(N-F)/(2\Delta t)=w$. Da er $F=N-2\Delta t\,w$. Sett dette inn i den generelle formelen over og samle de to leddene med $N$. Første steg blir
 
 $$
-N=M+\Delta t\,v+\frac{\nu^2}{2}D.
+N=M+\Delta t\,w+\frac{\nu^2}{2}D.
 $$
 
 Med null starthastighet og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et punkt med $V=H=0$, $M=2$ cm og starthastighet 1 cm/s. Sett $h=1$ m, $c=1$ m/s og $\Delta t=0{,}5$ s. Regn ut de tre bidragene før du kjører.
@@ -36,12 +36,12 @@ Med null starthastighet og $\nu=1$ står vi igjen med $N=(V+H)/2$. Prøv nå et 
 ```{pyodide-python}
 #| label: string-g-fart
 V, M, H = 0, 2, 0
-v = 1
+w = 1
 dt = 0.5
 c = 1
 h = 1
 nu = c*dt/h
-N = M + dt*v + nu**2/2*(V-2*M+H)
+N = M + dt*w + nu**2/2*(V-2*M+H)
 print("Første utslag i cm:", N)
 ```
 

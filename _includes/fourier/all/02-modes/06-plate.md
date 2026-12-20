@@ -1,12 +1,12 @@
 ### Tre kanter ved referansetemperaturen
 
-Vi venter til temperaturen står stille i en kvadratisk plate uten indre varmekilder. Nå er både $x$ og $y$ posisjoner mellom 0 og 1. **Laplaces ligning** er
+Vi venter til temperaturen står stille i en tynn, kvadratisk plate uten indre varmekilder. Platen er isolert på over- og undersiden. Nå er både $x$ og $y$ posisjoner mellom 0 og 1. **Laplaces ligning** er
 
 $$
 u_{xx}+u_{yy}=0.
 $$
 
-Som for staven er $u$ forskjellen fra referansetemperaturen. Vi holder $u=0$ langs $x=0$, $y=0$ og $y=1$. Denne gangen legger vi den varierende profilen på høyre kant, $u(1,y)=g(y)$. Har du regnet på en plate med en sinuskurve langs øvre kant, kan du sammenligne retningen inn i platen i de to forsøkene. Her er det ingen tid i ligningen. Den samme ligningen beskriver også elektrisk potensial i et område uten ladning.
+Som for staven er $u$ forskjellen fra referansetemperaturen. Vi holder $u=0$ langs $x=0$, $y=0$ og $y=1$. Denne gangen legger vi den varierende profilen på høyre kant, $u(1,y)=g(y)$. Her er det ingen tid i ligningen. Den samme ligningen beskriver også elektrisk potensial i et område uten ladning.
 
 ### Gå fra kanten og innover
 

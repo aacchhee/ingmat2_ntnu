@@ -22,6 +22,8 @@ c_{-n}&=\frac{a_n+jb_n}2.
 $$
 For reelle signaler er $c_{-n}$ og $c_n$ komplekskonjugerte. Eksempelvis har $\cos(3t)$ med $L=2\pi$ to bidrag på $1/2$, ved $n=3$ og $n=-3$.
 
+Vi summerer symmetrisk, fra $-N$ til $N$, og lar $N$ vokse. Da er delsummene de samme som i rekken med sinus og cosinus, og ved et sprang går de mot [middelverdien](fourier-01-series.qmd#grense).
+
 ### Hvor mye av perioden kjenner vi?
 
 Hvis vi bare kjenner $f(t)=t$ på $(-1/2,1/2)$, har vi én hel periode ved $L=1$. Den odde symmetrien gir $c_0=0$. For $n\ne0$ forsvinner cosinusdelen i integralet. Delvis integrasjon av sinusdelen gir

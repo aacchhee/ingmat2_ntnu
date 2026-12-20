@@ -4,7 +4,7 @@ title: "1 – Svingninger og fourierrekker"
 
 **Uke 1 av 5** · En gitar og en fløyte kan spille samme tone og likevel låte helt forskjellig. Vi skal lete etter de enkelte svingningene i et sammensatt signal. Til slutt bruker vi dem til å regne ut effekten i en motstand.
 
-Har du sett på varmeledning i en plate? Der kunne temperaturen langs en kant følge en sinuskurve. Nå spør vi hvordan vi kan bygge opp en mer sammensatt kurve ved å legge sammen enkle svingninger.
+Lyden fra en stemmegaffel følger nesten en ren sinuskurve. Lyden fra en gitar er mer sammensatt. Nå spør vi hvordan vi kan bygge opp en slik kurve ved å legge sammen enkle svingninger.
 
 ::: {.panel-tabset}
 

@@ -38,22 +38,22 @@ Tenk deg at $g=[-3,1,2]$ gjentas. Ett steg bak plass 0 ligger den siste verdien,
 
 For to lister med lengde $N$ er **syklisk konvolusjon**
 $$
-h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N].
+y[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N].
 $$
 Med $f=[2,-1,4]$ og $g$ som over får vi
 
 $$
 \begin{aligned}
-h[0]&=2(-3)+(-1)2+4\cdot1\\
+y[0]&=2(-3)+(-1)2+4\cdot1\\
 &=-6-2+4=-4.
 \end{aligned}
 $$
 
 ### To regnemåter
 
-Konvolusjonsteoremet gir $H[k]=F[k]G[k]$. Gang tall på samme plass og bruk invers DFT på produktet. Prøv begge metodene.
+Konvolusjonsteoremet gir $Y[k]=F[k]G[k]$. Gang tall på samme plass og bruk invers DFT på produktet. Prøv begge metodene.
 
-Følg første runde med `n = 0`. Den indre løkken henter `g` på plass 0, 2 og 1 etter tur. Etter de tre produktene legger `h.append(verdi)` tallet $-4$ i listen.
+Følg første runde med `n = 0`. Den indre løkken henter `g` på plass 0, 2 og 1 etter tur. Etter de tre produktene legger `y.append(verdi)` tallet $-4$ i listen.
 
 ```{pyodide-python}
 #| label: fourier-syklus
@@ -62,15 +62,15 @@ import numpy as np
 f = [2, -1, 4]
 g = [-3, 1, 2]
 N = len(f)
-h = []
+y = []
 for n in range(N):
     verdi = 0
     for m in range(N):
         verdi = verdi + f[m]*g[(n-m) % N]
-    h.append(verdi)
+    y.append(verdi)
 produkt = np.fft.fft(f)*np.fft.fft(g)
 svar = np.fft.ifft(produkt)
-print("Fra summen:", h)
+print("Fra summen:", y)
 print("Med FFT:", np.round(svar, 6))
 ```
 

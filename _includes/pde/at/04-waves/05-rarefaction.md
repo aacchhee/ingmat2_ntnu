@@ -14,6 +14,7 @@ import matplotlib.animation as animation
 
 # Bruk −1 til venstre og 0 fra og med x = 0.
 u0 = np.where(x_grid < 0, -1.0, 0.0)
+u_L, u_R = u0[0], u0[-1]
 
 # Lagrer løsningen for alle tider
 u = np.zeros((t_grid.size, x_grid.size))
@@ -40,7 +41,10 @@ ax.set_xlim(-2, 2)
 ax.set_ylim(np.min(u) - 0.08, np.max(u) + 0.08)
 ax.set_xlabel("x")
 ax.set_ylabel("u(x,t)")
-ax.set_title("Fortynningsbølge mellom −1 og 0", loc="left")
+if u_L < u_R:
+    ax.set_title(f"Fortynningsbølge mellom {u_L:g} og {u_R:g}", loc="left")
+else:
+    ax.set_title("Sjokk", loc="left")
 
 # Rød stiplet: startprofil
 ax.plot(x_grid, u0, color="red", linestyle="--", label="u(x,0) (startprofil)")
@@ -48,7 +52,7 @@ ax.plot(x_grid, u0, color="red", linestyle="--", label="u(x,0) (startprofil)")
 # Blå kurve: løsning som oppdateres
 line, = ax.plot(x_grid, u[0, :], color="blue", label="u(x,t)")
 
-ax.legend(loc="lower right")
+ax.legend(loc="center right")
 
 tid = ax.set_title("", loc="right")
 

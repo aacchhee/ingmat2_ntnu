@@ -19,7 +19,7 @@ Ved $\omega=0$ gir integralet arealet 2. Vi bruker denne verdien i stedet for å
 
 ### Sett punkter på den sammenhengende kurven
 
-For den gjentatte pulsen er $Lc_n=F(n\Delta\omega)$. Vi ganger med $L$ for å sammenligne høydene. Prøv `L = 4`, `8` og `20`. NumPy bruker `np.sinc(x)` for $\sin(\pi x)/(\pi x)$ med verdi 1 i null.
+For den gjentatte pulsen er $Lc_n=F(n\Delta\omega)$. Vi ganger med $L$ for å sammenligne høydene. Prøv `L = 4`, `8` og `20`. `np.arange(-40, 41)` gir heltallene fra $-40$ til $40$. Sluttverdien 41 er ikke med. NumPy bruker `np.sinc(x)` for $\sin(\pi x)/(\pi x)$ med verdi 1 i null.
 
 ```{pyodide-python}
 #| label: fourier-pulstog
@@ -41,3 +41,5 @@ plt.show()
 ```
 
 Hvert ledd i rekken har nå vekten $F(n\Delta\omega)\Delta\omega/(2\pi)$. Dette ser ut som bidragene i en integralsum. Det forklarer faktoren i neste fane.
+
+For en puls som bare kommer én gang, er altså bidragene fordelt langs hele kurven, ikke samlet i punktene $n\Delta\omega$. Regner vi ut energien fra $|F(\omega)|^2$, ligger omtrent 90 % av den mellom de første nullpunktene $\omega=\pm\pi$ rad/s. Det svarer til frekvenser under 0,5 Hz.

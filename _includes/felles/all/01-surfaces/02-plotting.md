@@ -140,6 +140,8 @@ $$
 
 Vi tegner grafen over rektangelet $[-3,3]\times[-4,4]$. Det betyr at $x$ varierer fra $-3$ til $3$, og $y$ fra $-4$ til $4$. Regn først ut høyden i origo. Prøv så punktet $(3,2)$ og et punkt litt til venstre for origo.
 
+Linjen `from math import exp` henter funksjonen `exp` fra modulen `math`. Den regner ut $e^x$ for ett tall om gangen. Når vi regner i mange punkter samtidig, bruker vi `np.exp`.
+
 ```{pyodide-python}
 #| label: felles-all-surfaces-height
 from math import exp
@@ -249,7 +251,7 @@ plt.show()
 Tenk deg at vi varmer opp en stålplate langs kantene. Hvis $f(x,y)$ beskriver temperaturen i punktet $(x,y)$ på platen, kan vi bruke et slikt fargekart til å se hvor platen er varmest.
 
 #### Oppgave om overflater og fargekart
-Koden tegner et fargekart for `z = X + Y`. Prøv først å forutsi hvor fargen er lysest. Endre så **bare høyden** til $g(x,y)=x^2+y^2$. Bruk store bokstaver for `X` og `Y` i koden. Hvilken farge får bunnen? Hvor i fargekartet kjenner du igjen sirklene fra [vannkanten](#vannkant)?
+Koden tegner et fargekart for `z = X + Y`. Prøv først å forutsi hvor fargen er lysest. Endre så **bare høyden** til $g(x,y)=x^2+y^2$. Bruk store bokstaver for `X` og `Y` i koden. Hvilken farge får bunnen? Hvor i fargekartet kjenner du igjen sirklene fra [vannkanten](#vannkant)? Tegn til slutt grafen til $g$ som en flate i en ny kodeblokk. Bruk `ax.plot_surface` som i [overflateplottet](#overflateplott).
 
 ```{pyodide-python}
 #| label: felles-all-surfaces-surface-exercise

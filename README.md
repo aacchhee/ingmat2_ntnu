@@ -78,12 +78,12 @@ modules:
   - discrete/g
 ```
 
-| Emne | Etter fellesmodulen |
-| --- | --- |
-| 2012 | Laplacetransformasjon og fourieranalyse |
-| 2022 | Partielle differensialligninger og fourieranalyse |
-| 2023 | Partielle differensialligninger og optimering |
-| 2024 | Partielle differensialligninger og diskret matematikk |
+| Emne | Etter fellesmodulen | Prøveinnhold |
+| --- | --- | --- |
+| 2012 | Laplacetransformasjon og fourieranalyse | Laplace i Ålesund og Trondheim |
+| 2022 | Partielle differensialligninger og fourieranalyse | PDE på Gjøvik |
+| 2023 | Partielle differensialligninger og optimering | PDE på Gjøvik, optimering i Ålesund og Trondheim |
+| 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
 
 For moduler med campusvarianter deler Ålesund og Trondheim `at`. Gjøvik
 bruker `g`. IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`.
@@ -112,7 +112,8 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
    beskrivelsen mangler.
 4. `draft: true` merker prøveinnhold. Hvert prøvekapittel har tre fagfaner
    og én oppgave i **Basic python**. Fjern merket når modulen er ferdig og
-   kapitlene har de fem ordinære oppgavene.
+   kapitlene har de fem ordinære oppgavene. Oppdater da også kolonnen
+   «Prøveinnhold» i tabellen over.
 5. Bruk **Se også** for valgfrie lenker mellom kapitler. En slik lenke
    utelates hvis målkapittelet mangler. Vanlige lenker må virke i alle
    emnene som bruker siden.

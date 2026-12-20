@@ -6,7 +6,9 @@ $$
 u_t = c^2 u_{xx} - f.
 $$
 
-Her er $c^2>0$ diffusjonskoeffisienten for varme. For et homogent materiale med konstante egenskaper er den lik varmeledningstallet delt på varmekapasiteten per volumenhet. Måler vi lengde i meter og tid i sekunder, har $c^2$ enhet $\mathrm{m}^2/\mathrm{s}$. Vi har valgt fortegnet slik at et positivt $f$ trekker varme ut av staven. I flere romdimensjoner erstatter vi $u_{xx}$ med $\Delta u$.
+Her er $c^2>0$ diffusjonskoeffisienten for varme. For et homogent materiale med konstante egenskaper er den lik varmeledningstallet delt på varmekapasiteten per volumenhet. Måler vi lengde i meter og tid i sekunder, har $c^2$ enhet $\mathrm{m}^2/\mathrm{s}$. For kobber er $c^2\approx 1{,}2\cdot 10^{-4}\,\mathrm{m}^2/\mathrm{s}$. I eksemplene velger vi enheter slik at staven har lengde 1 og $c=1$. For en kobberstav på 1 m svarer $t=0{,}1$ da til omtrent et kvarter.
+
+Vi har valgt fortegnet slik at et positivt $f$ trekker varme ut av staven. I flere romdimensjoner erstatter vi $u_{xx}$ med $\Delta u$.
 
 Når temperaturen har nådd en likevektstilstand, er $u_t=0$. Med et tidsuavhengig $f$ får vi da Poissonligningen $c^2\Delta u=f$.
 

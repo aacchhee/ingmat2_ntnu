@@ -156,7 +156,7 @@ def punktfeil(u, fasit, i, j):
 
 Vi løser $u_{xx}+u_{yy}=0$ på enhetskvadratet. Langs alle kantene bruker vi verdiene fra $u(x,y)=x^2-y^2$. Denne funksjonen løser også ligningen inne i kvadratet.
 
-Her går $x$ langs kolonnene igjen, som i [2.2](pde-02-grid.qmd#pde-2-2). Finn naboen over `u[1, 1]` i $xy$-planet før du kjører koden. Hvilken indeks øker? Når vi bruker 10 intervaller langs $x$ og 5 langs $y$, hvilken nabo ligger nærmest, den over eller den til høyre?
+Som i [7.1](#pde-10-1) kommer $x$ først, så `u[i, j]` er verdien i punktet $(x_i,y_j)$. Finn naboen over `u[1, 1]` i $xy$-planet før du kjører koden. Hvilken indeks øker? Når vi bruker 10 intervaller langs $x$ og 5 langs $y$, hvilken nabo ligger nærmest, den over eller den til høyre?
 
 Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange ganger. Kjør først med 10 intervaller i begge retninger. Bytt så til 10 i $x$-retningen og 5 i $y$-retningen. Finn hvorfor feilen blir større, og rett vektene i gjennomsnittet. Etter 500 runder skal feilen være under $10^{-8}$ i begge tilfeller.
 
@@ -170,16 +170,16 @@ def feil_rutenett(nx, ny):
 
     x = np.linspace(0, 1, nx + 1)
     y = np.linspace(0, 1, ny + 1)
-    # Her går x langs kolonnene og y langs radene.
-    X, Y = np.meshgrid(x, y, indexing="xy")
+    # Første indeks følger x, andre indeks følger y.
+    X, Y = np.meshgrid(x, y, indexing="ij")
     fasit = X**2 - Y**2
     u = fasit.copy()
     u[1:-1, 1:-1] = 0
     vx = 1 / (x[1] - x[0])**2
     vy = vx
     for steg in range(500):
-        vannrett = u[1:-1, :-2] + u[1:-1, 2:]
-        loddrett = u[:-2, 1:-1] + u[2:, 1:-1]
+        vannrett = u[:-2, 1:-1] + u[2:, 1:-1]
+        loddrett = u[1:-1, :-2] + u[1:-1, 2:]
         u[1:-1, 1:-1] = (vx*vannrett + vy*loddrett) / (2*(vx + vy))
     return np.max(np.abs(u - fasit))
 

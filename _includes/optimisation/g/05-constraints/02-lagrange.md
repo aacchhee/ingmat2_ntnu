@@ -31,7 +31,9 @@ $$
 
 De to første ligningene gir $x=y$. Den siste gir da $x=y=1$ og $\lambda=2$. Vi kjenner igjen punktet fra forrige fane. Der viste vi også at det faktisk gir den minste avstanden.
 
-Endre `x` og `y` i programmet. Finn et punkt som oppfyller kravet om å ligge på veien, men som ikke oppfyller begge gradientligningene.
+Tallet $\lambda$ forteller i tillegg hvor raskt den minste verdien av $f$ endrer seg når vi endrer høyre side av kravet $x+y=2$. Flytter vi veien til $x+y=2{,}1$, blir det nærmeste punktet $x=y=1{,}05$. Den minste kvadrerte avstanden blir $2\cdot1{,}05^2=2{,}205$ km², omtrent $\lambda\cdot0{,}1=0{,}2$ km² mer enn før.
+
+Husk at $\lambda$ er ukjent, akkurat som $x$ og $y$. Endre `x` og `y` til et annet punkt på veien, for eksempel $(0,2)$. Prøv så flere verdier av `lam`. Finnes det en verdi som gir avvik null i begge gradientligningene?
 
 ```{pyodide-python}
 #| label: opti-g-constraints-lagrange
@@ -42,4 +44,4 @@ print("Avvik i x-ligningen:", 2*x-lam)
 print("Avvik i y-ligningen:", 2*y-lam)
 ```
 
-Et null i første linje forteller bare at punktet er tillatt. Ved et punkt som $(0,2)$ kan vi fremdeles gå langs veien og komme nærmere hytta.
+Et null i første linje forteller bare at punktet er tillatt. I $(0,2)$ gir `lam = 0` avvik null i $x$-ligningen, og `lam = 4` gir avvik null i $y$-ligningen. Ingen verdi av $\lambda$ gir null i begge, så punktet er ingen kandidat. Fra $(0,2)$ kan vi fremdeles gå langs veien og komme nærmere hytta.

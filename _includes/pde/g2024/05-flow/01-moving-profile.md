@@ -1,6 +1,6 @@
 ### Samme form på et nytt sted
 
-Røret er 10 m langt. Posisjonen $x$ måles fra venstre ende. Fargen er sterkest ved $x=2$ m når vi starter. Vannet beveger seg mot høyre med hastighet $c=2$ m/s. Etter tre sekunder har toppen flyttet seg $2\cdot 3=6$ m og er ved $x=8$ m.
+Røret er 10 m langt. Posisjonen $x$ måles fra venstre ende. Fargen er sterkest ved $x=2$ m når vi starter. Vi antar at alt vannet beveger seg mot høyre med samme hastighet $c=2$ m/s. Etter tre sekunder har toppen flyttet seg $2\cdot 3=6$ m og er ved $x=8$ m.
 
 La $u(x,t)$ være fargestyrken. Skalaen går fra 0 for klart vann til 1 for den sterkeste fargen. Vi kaller fargestyrken ved start $f(x)$. For å finne fargen ved $x$ nå må vi spore vannet **bakover** til stedet det var ved start,
 

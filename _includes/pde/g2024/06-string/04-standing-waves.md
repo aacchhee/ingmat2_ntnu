@@ -16,6 +16,8 @@ $$
 
 Tallet $p$ teller halve bølgelengder langs strengen. Perioden er tiden for én hel svingning, $T=2\pi/\omega=2L/(pc)$. Punkter som alltid har utslag null, kalles **knutepunkter**. De ligger der $\sin(kx)=0$.
 
+For A-strengen på en gitar er $L\approx0{,}65$ m og $c\approx143$ m/s. Med $p=1$ blir $1/T=c/(2L)\approx110$ svingninger per sekund, altså 110 Hz. Det er tonen vi hører. Mønstrene med $p=2$ og $p=3$ gir overtoner med to og tre ganger så høy frekvens.
+
 ### Samme streng, flere svingemønstre
 
 Vi velger $L=10$ m, $c=1$ m/s, $A=2$ cm og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?

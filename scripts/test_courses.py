@@ -71,6 +71,18 @@ class Courses(unittest.TestCase):
             modules, _ = courses.plan(code)
             self.assertEqual("Prøveinnhold" in courses.homepage(code, modules), code == "imag2023")
 
+    def test_catalogue_and_sidebar_mark_draft_modules(self):
+        self.assertEqual(courses.menu_title({"title": "Optimering", "draft": True}), "Optimering (prøveinnhold)")
+        self.assertEqual(courses.menu_title({"title": "Optimering"}), "Optimering")
+        codes = sorted(p.stem for p in courses.COURSES.glob("*.yml"))
+        with TemporaryDirectory() as folder, patch.object(courses, "SITE", Path(folder)):
+            courses.catalogue(codes)
+            html = (courses.SITE / "index.html").read_text()
+        for code in codes:
+            label = re.search(rf"{code.upper()}</strong><span>([^<]+)</span>", html)[1]
+            drafts = any(m.get("draft") for m in courses.plan(code)[0])
+            self.assertEqual("(prøveinnhold)" in label, drafts, code)
+
     def test_one_markdown_file_per_tab(self):
         # Only the introduction, tab titles and chapter links live in the QMD.
         root = courses.ROOT

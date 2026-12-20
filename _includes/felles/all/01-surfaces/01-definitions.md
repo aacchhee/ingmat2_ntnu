@@ -92,7 +92,7 @@ Løsningen er $\vec{x}(t)=(\cos t,-\sin t)^T$. Prøv å sette den inn i systemet
 
 ##### Oppgave om løsningskurver
 
-Er du ny i Python? Prøv gjerne [eksempel 4–6](#funksjoner-av-flere-variable) og [det første kurveplottet i 1.2](#kurveplott) først. Bruk en ny kodeblokk i 1.2 til å tegne grafene i de tre oppgavene her.
+Er du ny i Python? Les gjerne siden [Python i nettleseren](guide-00-python.qmd#python-i-nettleseren) og prøv [de første kodevinduene i 1.2](#kurveplott) først. Bruk en ny kodeblokk i 1.2 til å tegne grafene i de tre oppgavene her.
 
 1. Plott løsningen $y(x)=2J_1(x)$ på intervallet $[-2,2]$. Anslå den største verdien på intervallet. Til tegningen kan du bruke tilnærmingen
 

@@ -35,7 +35,7 @@ Sprangresponsen nærmer seg $1/2$. Hva blir igjen av differensialligningen hvis 
 
 For en overføringsfunksjon $(a_1s+a_0)/(b_2s^2+b_1s+b_0)$ skriver vi `signal.lti([a1, a0], [b2, b1, b0])`. Ta med nuller for potenser som mangler mellom ledd eller på slutten av en liste. Kurvene viser de håndregnede svarene og punktene er beregnet med SciPy.
 
-Kjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. `[::15]` velger hvert femtende punkt, så du kan se kurven mellom punktene.
+Kjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. `ax.plot` gir en liste med én linje, og `linje, =` henter den ut slik at punktene kan få samme farge. `[::15]` velger hvert femtende punkt, så du kan se kurven mellom punktene.
 
 ```{pyodide-python}
 #| label: laplace-standard
@@ -54,7 +54,7 @@ for metode, formel, navn in [(signal.impulse, h, "Impulsrespons"),
     linje, = ax.plot(t, formel, label=navn)
     ax.plot(tid[::15], svar[::15], "o", color=linje.get_color())
     print(navn, "største avvik:", np.max(np.abs(svar-formel)))
-ax.set_xlabel("Tid (s)")
+ax.set(xlabel="Tid (s)", ylabel="Respons")
 ax.legend()
 ax.grid()
 plt.show()

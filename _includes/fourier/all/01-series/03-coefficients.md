@@ -12,6 +12,8 @@ $$
 
 Tegnet $\sim$ betyr her at vi har skrevet opp den tilhørende rekken. Vi skal snart se hva summen blir i et sprang.
 
+Er $x$ tiden i sekunder, har leddet $s_n$ frekvensen $n/L$ hertz. Når $L$ er grunnperioden, er $1/L$ **grunnfrekvensen**. Den bestemmer hvilken tone vi hører. Spiller en gitar og en fløyte samme tone, har fourierrekkene deres derfor de samme frekvensene $n/L$. Mye av forskjellen i klang ligger i hvor store $a_n$ og $b_n$ er.
+
 ### Hvorfor gange med en bølge?
 
 Tenk deg at du leter etter $\cos(2x)$ i en blanding med periode $2\pi$. Gang hele signalet med $\cos(2x)$ og ta gjennomsnittet over perioden. Produktet med $\sin(2x)$ har gjennomsnitt null. Det samme gjelder produktene med alle de andre frekvensene. Dette kalles **ortogonalitet**.

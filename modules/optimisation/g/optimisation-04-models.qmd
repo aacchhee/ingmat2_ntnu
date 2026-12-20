@@ -2,9 +2,9 @@
 title: "4 – Rette linjer og krumme modeller"
 ---
 
-En kopp kaffe blir stående på bordet. Temperaturen faller raskest i starten. Etter hvert som kaffen nærmer seg romtemperaturen, går avkjølingen saktere. Hvor godt kan en rett linje beskrive dette?
+En tynn kopp med en skvett kaffe blir stående på bordet. Temperaturen faller raskest i starten. Etter hvert som kaffen nærmer seg romtemperaturen, går avkjølingen saktere. Hvor godt kan en rett linje beskrive dette?
 
-I [staven](pde-04-diffusion.qmd) kunne temperaturen variere med både sted og tid. Her antar vi at kaffen er godt blandet. Da kan vi beskrive hele koppen med én temperatur $T(t)$ ved hvert tidspunkt.
+I en stav kan temperaturen variere med både sted og tid. Her antar vi at kaffen er godt blandet. Da kan vi beskrive hele koppen med én temperatur $T(t)$ ved hvert tidspunkt.
 
 ::: {.panel-tabset}
 
@@ -23,5 +23,5 @@ I [staven](pde-04-diffusion.qmd) kunne temperaturen variere med både sted og ti
 :::
 
 ::: {.lesson-related}
-**Se også** · [Beste tilpasning](optimisation-03-fit.qmd#linje) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#veien)
+**Se også** · [Varmefordeling i en stav](pde-04-diffusion.qmd) · [Beste tilpasning](optimisation-03-fit.qmd#linje) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#veien)
 :::

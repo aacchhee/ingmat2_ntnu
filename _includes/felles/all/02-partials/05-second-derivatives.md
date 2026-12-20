@@ -2,7 +2,7 @@
 
 Hva skjer når vi deriverer to ganger? Vi begynner med en funksjon $f$ som har kontinuerlige første- og andreordens partiellderiverte på et åpent område i planet. Det skriver vi som $f\in C^2$.
 
-Først deriverer vi i en fast retning $\vec{n}$ og deretter i en fast retning $\vec{m}$. Da får vi $D_{\vec{m}}(D_{\vec{n}}f)$. Vi leser rekkefølgen fra høyre mot venstre, akkurat som i $f_{xy}=\frac{\partial^2 f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$.
+Først deriverer vi i en fast retning $\vec{n}$ og deretter i en fast retning $\vec{m}$. Da får vi $D_{\vec{m}}(D_{\vec{n}}f)$. Vi leser rekkefølgen fra høyre mot venstre, akkurat som i $\frac{\partial^2 f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)$.
 
 Vi samler de andreordens partiellderiverte i *Hessematrisen*
 
