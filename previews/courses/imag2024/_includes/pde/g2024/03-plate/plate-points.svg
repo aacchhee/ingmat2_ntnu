@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 183" font-family="sans-serif" color="#343a40">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 207" font-family="sans-serif" color="#343a40">
   <title>To nabopunkter a og b i midten. Over begge står 80, under begge 20. Venstre og høyre side holder 20 grader.</title>
- <path d="M45 23H285V159H45ZM45 91H285M125 23V159M205 23V159" stroke="#86959b" fill="none" stroke-width="2"/>
+ <path d="M45 23H285V183H45ZM45 103H285M125 23V183M205 23V183" stroke="#86959b" fill="none" stroke-width="2"/>
  <g font-size="16" text-anchor="middle" stroke="white" stroke-width="20" stroke-linejoin="round" paint-order="stroke" fill="#263747">
-  <text x="45" y="29">20</text><text x="285" y="29">20</text><text x="45" y="97">20</text><text x="285" y="97">20</text>
-  <text x="45" y="165">20</text><text x="125" y="165">20</text><text x="205" y="165">20</text><text x="285" y="165">20</text>
-  <text fill="#ab371e" x="125" y="29">80</text><text fill="#ab371e" x="205" y="29">80</text><text x="125" y="97">a</text><text x="205" y="97">b</text>
+  <text x="45" y="29">20</text><text x="285" y="29">20</text><text x="45" y="109">20</text><text x="285" y="109">20</text>
+  <text x="45" y="189">20</text><text x="125" y="189">20</text><text x="205" y="189">20</text><text x="285" y="189">20</text>
+  <text fill="#ab371e" x="125" y="29">80</text><text fill="#ab371e" x="205" y="29">80</text><text x="125" y="109">a</text><text x="205" y="109">b</text>
  </g>
 </svg>

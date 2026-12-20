@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0b7cdc66ce59d522d583c3d1141ebddd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
@@ -199,7 +199,7 @@ globalThis.qpyodideCanvasBackend = "webagg";
 globalThis.qpyodideLang = "nb";
 
 // Store cell data
-globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nplt.plot(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"3ffb0cf97a4319a0","ctm-store-id":"ide","ctm-store-save":true,"ctm-store-source":"6e523beb81a1dfae","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel – grafen til sinusfunksjonen"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"ide","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"ide","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(0, 2*np.pi, 200)\ny = np.sin(x)\n\nplt.plot(x, y)\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a3976ea1108e16ae","ctm-store-id":"guide-python-sine-graph","ctm-store-save":true,"ctm-store-source":"b4cc50d633e219db","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Eksempel – grafen til sinusfunksjonen"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"guide-python-sine-graph","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"guide-python-sine-graph","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}}];
 
 // AI feedback feature settings ----
 //
@@ -350,7 +350,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Laplacetransformasjon</span></a>
+ <span class="menu-text">Laplacetransformasjon (prøveinnhold)</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -472,7 +472,7 @@ window.Quarto = {
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Kjør Python-kode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Svar i Basic python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Lagre og eksportere</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Feil og forbedringsforslag</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
-<div id="python-i-nettleseren" class="ctm-tab-target">
+<div id="run" class="ctm-tab-target">
 
 </div>
 <p>Denne siden er en <strong>mini-IDE</strong> for Python som kjører direkte i nettleseren ved hjelp av <strong>Pyodide</strong>. Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.</p>
@@ -500,7 +500,7 @@ window.Quarto = {
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
-<div id="svar-i-basic-python" class="ctm-tab-target">
+<div id="exercises" class="ctm-tab-target">
 
 </div>
 <p>I automatisk vurderte oppgaver betyr <strong>Sjekk</strong> at Python tester svaret ditt med flere verdier. <strong>Shift + Enter</strong> gjør det samme. Du kan rette svaret og prøve igjen. Bruk de nummererte rutene til å hoppe mellom oppgavene. En grønn rute viser at du klarte alle testene. Du får også delpoeng. Hvis du klarer én av fire tester i en oppgave, får du 0,25 poeng.</p>
@@ -536,38 +536,38 @@ En for-løkke lar deg gjøre det samme for flere tall. Prøv å forutsi hva som 
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
-<div id="lagre-og-eksportere" class="ctm-tab-target">
+<div id="export" class="ctm-tab-target">
 
 </div>
 <p>Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.</p>
 <p>På sider med kjørbare kodeeksempler kan du velge <strong>Last ned som Jupyter-notatbok (.ipynb)</strong> nederst på siden. På sider med bare oppgaver finner du nedlastingen under <strong>Eksporter svarene mine</strong> i innstillingene. Da får du med forklaringer og koden slik den står nå. Kjør cellene fra toppen i Jupyter for å lage variabler og figurer på nytt. Alle cellene i notatboka deler navn. På nettsiden sjekkes derimot hver <strong>Basic python</strong>-oppgave for seg. Gå tilbake til nettsiden for å sjekke svaret.</p>
-<p>Du trenger vanligvis NumPy og Matplotlib i Jupyter. Noen eksempler i optimering og de tre siste kapitlene om laplacetransformasjon på Gjøvik bruker også SciPy. Kapittel 4 om laplacetransformasjon bruker dessuten SymPy. Se etter <code>import</code> i eksemplet du vil kjøre.</p>
+<p>Du trenger vanligvis NumPy og Matplotlib i Jupyter. Noen eksempler i optimering og de tre siste kapitlene om laplacetransformasjon på Gjøvik bruker også SciPy. Kapittel 4 om laplacetransformasjon på Gjøvik bruker dessuten SymPy. Se etter <code>import</code> i eksemplet du vil kjøre.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<div id="tilbakemelding" class="ctm-tab-target">
+<div id="feedback" class="ctm-tab-target">
 
 </div>
 <section id="meld-en-feil-på-github" class="level3">
 <h3 class="anchored" data-anchor-id="meld-en-feil-på-github">Meld en feil på GitHub</h3>
-<p>Åpne ei sak på github <a href="https://github.com/aacchhee/ingmat2_ntnu" class="uri">https://github.com/aacchhee/ingmat2_ntnu</a>. Lag en god beskrivelse av saka.</p>
+<p>Åpne ei sak på GitHub <a href="https://github.com/aacchhee/ingmat2_ntnu" class="uri">https://github.com/aacchhee/ingmat2_ntnu</a>. Lag en god beskrivelse av saka.</p>
 </section>
 <section id="foreslå-en-endring-på-github" class="level3">
 <h3 class="anchored" data-anchor-id="foreslå-en-endring-på-github">Foreslå en endring på GitHub</h3>
-<p>Gå til github <a href="https://github.com/aacchhee/ingmat2_ntnu" class="uri">https://github.com/aacchhee/ingmat2_ntnu</a>, clone repository (via fork), fix a bug, send pull request.</p>
+<p>Lag en fork av repositoriet på GitHub <a href="https://github.com/aacchhee/ingmat2_ntnu" class="uri">https://github.com/aacchhee/ingmat2_ntnu</a>, gjør endringen og send en pull request.</p>
 </section>
 <section id="kontakt-faglærer-på-e-post" class="level3">
 <h3 class="anchored" data-anchor-id="kontakt-faglærer-på-e-post">Kontakt faglærer på e-post</h3>
-<p>Det er aldri for seint å åpne en konto på github. Har du sterke innvendinger mot github, send en epost til <a href="mailto:andrey.chesnokov@ntnu.no" class="email">andrey.chesnokov@ntnu.no</a> og beskriv saka i eposten.</p>
+<p>Det er aldri for seint å åpne en konto på GitHub. Har du sterke innvendinger mot GitHub, send en e-post til <a href="mailto:andrey.chesnokov@ntnu.no" class="email">andrey.chesnokov@ntnu.no</a> og beskriv saka i e-posten.</p>
 </section>
 </div>
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/felles-01-surfaces.html#visualisering">Kurveplott og flater</a></p>
+<p><strong>Se også</strong> · <a href="../pages/felles-01-surfaces.html#plotting">Kurveplott og flater</a></p>
 </div>
 
 
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imat2012","exercises":[{"component":"pyodide-interaktiv","id":"ide","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"6e523beb81a1dfae"},{"component":"pyodide-interaktiv","id":"extra:ide","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"3ffb0cf97a4319a0"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imat2012","exercises":[{"component":"pyodide-interaktiv","id":"guide-python-sine-graph","order":1,"runtimeId":"ctm-runtime-1","save":true,"source":"b4cc50d633e219db"},{"component":"pyodide-interaktiv","id":"extra:guide-python-sine-graph","order":2,"runtimeId":"ctm-runtime-2","save":true,"source":"a3976ea1108e16ae"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
 

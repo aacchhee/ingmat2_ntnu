@@ -1,38 +1,38 @@
 import { chart, panel, slider, button, samples, axes, fmt, teal, rust, ink } from "./charts.js";
 
-export function clocks(a,t) {
-  return a <= t && t < 4 ? [t,t-a] : [0,0];
+export function clocks(d,t) {
+  return d <= t && t < 4 ? [t,t-d] : [0,0];
 }
 
 function clock(root) {
   const report = panel(root,"To klokker i samme tidsvindu");
   const charts = [
     chart(root,"Klokken går allerede","Den første grafen følger tiden i målevinduet og er null ellers."),
-    chart(root,"Klokken starter ved a","Den andre grafen viser tid siden start i målevinduet og er null ellers.")
+    chart(root,"Klokken starter ved d","Den andre grafen viser tid siden start i målevinduet og er null ellers.")
   ];
-  const start = slider(root,"Starttid a i sekunder","a",1,0,3.5,0.5,draw);
+  const start = slider(root,"Starttid d i sekunder","d",1,0,3.5,0.5,draw);
   const time = slider(root,"Avlesningstid t i sekunder","t",1,0,5,0.1,draw);
   button(root,"Ved start",()=>{time.value=start.value;});
   button(root,"Rett før slutt",()=>{time.value=3.9;});
   button(root,"Ved slutt",()=>{time.value=4;});
   const xy = (t,w) => [44+t*58,222-w*46];
   function draw() {
-    const a = start.value, t = time.value;
-    const values = clocks(a,t);
+    const d = start.value, t = time.value;
+    const values = clocks(d,t);
     charts.forEach((c,j) => {
-      const offset = j*a;
+      const offset = j*d;
       axes(c,xy,[0,1,2,3,4,5],[0,1,2,3,4],"Tid (s)","Registrert verdi (s)");
-      c.line([xy(0,0),xy(a,0)],teal,3);
-      c.line([xy(a,a-offset),xy(4,4-offset)],teal,3);
+      c.line([xy(0,0),xy(d,0)],teal,3);
+      c.line([xy(d,d-offset),xy(4,4-offset)],teal,3);
       c.line([xy(4,0),xy(5,0)],teal,3);
-      for (const [x,y,open] of [[a,0,true],[a,a-offset,false],[4,4-offset,true],[4,0,false]]) {
+      for (const [x,y,open] of [[d,0,true],[d,d-offset,false],[4,4-offset,true],[4,0,false]]) {
         c.dot(xy(x,y),open?"white":teal,4.5,teal);
       }
       c.line([xy(t,0),xy(t,4.2)],rust,1.5,[5,4]);
       c.dot(xy(t,values[j]));
     });
     report("Ved t = "+fmt(t)+" s registrerer vi "+fmt(values[0])+" s fra den første klokken og "+
-      fmt(values[1])+" s fra den andre. "+(t<a?"Målingen har ikke startet.":
+      fmt(values[1])+" s fra den andre. "+(t<d?"Målingen har ikke startet.":
       t<4?"Målingen er i gang.":"Målingen er avsluttet."));
   }
   draw();
