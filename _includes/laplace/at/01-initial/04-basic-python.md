@@ -6,7 +6,6 @@ Fullfør `volum(v)`. Returner volumet etter ett minutt når tanken starter med v
 #| label: laplace-at-initial
 #| caption: Startverdi
 #| task: Fullfør volum(v). Returner volumet etter ett minutt når tanken starter med v liter og får 2 liter til.
-#| show-test-hints: true
 def volum(v):
     pass
 

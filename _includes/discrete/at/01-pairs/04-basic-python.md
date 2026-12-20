@@ -6,7 +6,6 @@ Fullfør `til_overs(n)`. Returner resten når n deles på 2. Bruk operatoren `%`
 #| label: discrete-at-pairs
 #| caption: Par og oddetall
 #| task: Fullfør til_overs(n). Returner resten når n deles på 2. Bruk operatoren %.
-#| show-test-hints: true
 def til_overs(n):
     pass
 

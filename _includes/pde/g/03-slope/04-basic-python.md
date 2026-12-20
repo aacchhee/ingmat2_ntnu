@@ -6,7 +6,6 @@ Fullfør `stigning(a, b)`. Returner gjennomsnittlig temperaturendring per meter 
 #| label: pde-g-slope
 #| caption: Endring langs en stav
 #| task: Fullfør stigning(a, b). Returner gjennomsnittlig temperaturendring per meter fra a til b grader over 2 meter.
-#| show-test-hints: true
 def stigning(a, b):
     pass
 

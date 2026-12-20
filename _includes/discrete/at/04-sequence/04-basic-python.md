@@ -6,7 +6,6 @@ Fullfør `neste(n)`. Returner tallet etter n i en følge som øker med 3 i hvert
 #| label: discrete-at-sequence
 #| caption: Tallfølger
 #| task: Fullfør neste(n). Returner tallet etter n i en følge som øker med 3 i hvert steg.
-#| show-test-hints: true
 def neste(n):
     pass
 

@@ -6,7 +6,6 @@ Fullfør `rest(m)`. Returner massen som er igjen av m gram etter én halveringst
 #| label: laplace-at-decay
 #| caption: Eksponentiell nedgang
 #| task: Fullfør rest(m). Returner massen som er igjen av m gram etter én halveringstid.
-#| show-test-hints: true
 def rest(m):
     pass
 

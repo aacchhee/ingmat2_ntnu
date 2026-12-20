@@ -6,7 +6,6 @@ Fullfør `midten(a, b)`. Returner gjennomsnittet av temperaturene a og b i enden
 #| label: pde-g-diffusion
 #| caption: Varmefordeling
 #| task: Fullfør midten(a, b). Returner gjennomsnittet av temperaturene a og b i endene.
-#| show-test-hints: true
 def midten(a, b):
     pass
 

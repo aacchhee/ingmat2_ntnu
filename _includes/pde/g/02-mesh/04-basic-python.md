@@ -6,7 +6,6 @@ Fullfør `steg(l)`. Returner lengden av hvert intervall når l meter deles i 4 l
 #| label: pde-g-mesh
 #| caption: Avstand mellom målepunkter
 #| task: Fullfør steg(l). Returner lengden av hvert intervall når l meter deles i 4 like intervaller.
-#| show-test-hints: true
 def steg(l):
     pass
 

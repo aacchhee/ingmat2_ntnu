@@ -6,7 +6,6 @@ Fullfør `transform(s)`. Returner verdien av 1/s for et positivt tall s. Bytt ut
 #| label: laplace-at-transform
 #| caption: Fra tid til transform
 #| task: Fullfør transform(s). Returner verdien av 1/s for et positivt tall s.
-#| show-test-hints: true
 def transform(s):
     pass
 

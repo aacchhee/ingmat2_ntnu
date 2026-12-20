@@ -6,7 +6,6 @@ Fullfør `endring(a, b)`. Returner endringen i spenning fra a volt til b volt. B
 #| label: laplace-at-step
 #| caption: Sprang i et signal
 #| task: Fullfør endring(a, b). Returner endringen i spenning fra a volt til b volt.
-#| show-test-hints: true
 def endring(a, b):
     pass
 

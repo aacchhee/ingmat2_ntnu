@@ -6,7 +6,6 @@ Fullfør `fortjeneste(i, k)`. Du får inntekten som `i` og kostnaden som `k`, be
 #| label: optimisation-at-profit
 #| caption: Fortjeneste
 #| task: Fullfør fortjeneste(i, k). Du får inntekten som i og kostnaden som k, begge i kroner. Returner fortjenesten.
-#| show-test-hints: true
 def fortjeneste(i, k):
     pass
 

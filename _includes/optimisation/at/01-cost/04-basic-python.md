@@ -6,7 +6,6 @@ Fullfør `kostnad(n)`. Returner kostnaden for n deler med 10 kroner i oppstart o
 #| label: optimisation-at-cost
 #| caption: Kostnad
 #| task: Fullfør kostnad(n). Returner kostnaden for n deler med 10 kroner i oppstart og 2 kroner per del.
-#| show-test-hints: true
 def kostnad(n):
     pass
 

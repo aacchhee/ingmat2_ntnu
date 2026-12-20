@@ -6,7 +6,6 @@ Fullfør `billigst(a, b)`. Returner den laveste av prisene a og b. Du kan bruke 
 #| label: optimisation-at-minimum
 #| caption: Minste verdi
 #| task: Fullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min.
-#| show-test-hints: true
 def billigst(a, b):
     pass
 

@@ -6,7 +6,6 @@ Fullfør `temperatur(x)`. Returner starttemperaturen x meter fra venstre ende n�
 #| label: pde-g-field
 #| caption: Temperaturfelt
 #| task: Fullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter.
-#| show-test-hints: true
 def temperatur(x):
     pass
 

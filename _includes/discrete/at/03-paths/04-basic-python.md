@@ -6,7 +6,6 @@ Fullfør `lengde(a, b)`. Returner samlet lengde i km av to etapper på a og b km
 #| label: discrete-at-paths
 #| caption: Veier i en graf
 #| task: Fullfør lengde(a, b). Returner samlet lengde i km av to etapper på a og b km.
-#| show-test-hints: true
 def lengde(a, b):
     pass
 

@@ -6,7 +6,6 @@ Fullfør `ledig(n)`. Returner antall ledige plasser når n av 10 plasser er bruk
 #| label: optimisation-at-capacity
 #| caption: Kapasitet
 #| task: Fullfør ledig(n). Returner antall ledige plasser når n av 10 plasser er brukt.
-#| show-test-hints: true
 def ledig(n):
     pass
 

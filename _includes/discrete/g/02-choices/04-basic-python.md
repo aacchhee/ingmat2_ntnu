@@ -6,7 +6,6 @@ Fullfør `valg(a, b)`. Returner antall kombinasjoner av én skjorte og én bukse
 #| label: discrete-g-choices
 #| caption: Valgmuligheter
 #| task: Fullfør valg(a, b). Returner antall kombinasjoner av én skjorte og én bukse med a skjorter og b bukser.
-#| show-test-hints: true
 def valg(a, b):
     pass
 

@@ -1,50 +1,22 @@
 I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
-#### 1. Tid mellom prøver
+#### 1. Første tall i transformen
 
-Fullfør `avstand(rate)`. Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver.
-
-```{py-exercise}
-#| label: fourier-fft-avstand
-#| caption: Tid mellom prøver
-#| task: "Fullfør avstand(rate). Du får antall prøver per sekund som et positivt tall. Returner antall sekunder mellom to prøver."
-#| show-test-hints: true
-def avstand(rate):
-    pass
-
-## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.1)) < 1e-8)(avstand(10)), "Hvor mange like lange intervaller skal få plass i ett sekund?"
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.000125)) < 1e-8)(avstand(8000)), "Sjekk verdien av avstand(8000)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0)) < 1e-8)(avstand(1)), "Sjekk verdien av avstand(1)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(avstand(4)), "Sjekk verdien av avstand(4)."
-
-## RIGHT ##
-def avstand(rate):
-    return 1/rate
-
-## WRONG ##
-def avstand(rate):
-    return rate
-```
-
-#### 2. Første tall i transformen
-
-Fullfør `forste(prover)`. `prover` er en liste med reelle målinger. Returner DFT-verdien $F[0]$. Du kan bruke `sum`.
+I fane 5.2 ser vi at alle vektene er 1 når $k=0$. Derfor er det første tallet i transformen, $F[0]$, summen av alle prøvene. Fullfør `forste(prover)` slik at den returnerer $F[0]$ som et tall. Her er `prover` en liste med reelle målinger. Bruk `sum` for å legge sammen alle tallene i listen. For eksempel skal `forste([-1, 4, 2])` gi $-1+4+2=5$.
 
 ```{py-exercise}
 #| label: fourier-fft-forste
 #| caption: Første tall i transformen
-#| task: "Fullfør forste(prover). prover er en liste med reelle målinger. Returner DFT-verdien $F[0]$. Du kan bruke sum."
-#| show-test-hints: true
+#| task: "I fane 5.2 ser vi at alle vektene er 1 når $k=0$. Derfor er det første tallet i transformen, $F[0]$, summen av alle prøvene. Fullfør forste(prover) slik at den returnerer $F[0]$ som et tall. Her er prover en liste med reelle målinger. Bruk sum for å legge sammen alle tallene i listen. For eksempel skal forste([-1, 4, 2]) gi $-1+4+2=5$."
 def forste(prover):
+    # Legg sammen alle prøvene og returner summen.
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(forste([-1, 4, 2])), "Hva er vekten til hver måling når k er null?"
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.75)) < 1e-8)(forste([-1, 0.25])), "Summen kan være negativ. Ta også med desimalene."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(forste([2, -2])), "Sjekk verdien av forste([2, -2])."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(forste([3])), "Sjekk verdien av forste([3])."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(forste([1, 2, 3, 4])), "Sjekk verdien av forste([1, 2, 3, 4])."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(forste([-1, 4, 2])), "Når k = 0, er alle vektene 1. Da er F[0] summen av alle prøvene. `forste([-1, 4, 2])` skal gi 5."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.75)) < 1e-8)(forste([-1, 0.25])), "Summen kan være negativ og ha desimaler. `forste([-1, 0.25])` skal gi −0,75."
+assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(forste(p)) for p, y in (([2, -2], 0), ([3], 3), ([1, 2, 3, 4], 10))), "Legg sammen alle tallene i listen. `forste([2, -2])` skal gi 0, `forste([3])` skal gi 3 og `forste([1, 2, 3, 4])` skal gi 10."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.40785)) < 1e-8)(forste([0.1234, -0.5, -0.03125])), "Ikke rund av svaret. `forste([0.1234, -0.5, -0.03125])` skal gi −0,40785."
 
 ## RIGHT ##
 def forste(prover):
@@ -54,97 +26,181 @@ def forste(prover):
 def forste(prover):
     return prover[0]
 ```
+#### 2. Ett tall i transformen
 
-#### 3. Tilbake rundt ringen
-
-Fullfør `plass(n, m, N)`. Returner heltallsindeksen til `g` i ledd nummer `m` når du beregner syklisk konvolusjon ved plass `n`. Listen har lengde `N`. Bruk `%` så svaret alltid ligger fra 0 til `N` minus 1.
+DFT-en lager ett nytt tall for hver plass $k$, som i fane 5.2. Fullfør `dft_verdi(f, k)` slik at den returnerer tallet
+$$F[k]=\sum_{n=0}^{N-1} f[n]\,e^{-2\pi jnk/N}.$$
+Her er `f` en liste med $N$ prøver, og `k` er et helt tall fra 0 til $N-1$. Finn $N$ med `len(f)`. Svaret er et komplekst tall. Start med summen 0. Gå gjennom $n=0,1,\dots,N-1$ med en `for`-løkke, og legg til `f[n]` ganget med vekten $e^{-2\pi jnk/N}$, slik den indre løkken i fane 5.2 gjør. Bruk `np.exp`, og skriv $2\pi j$ som `2j*np.pi`. For eksempel er vektene 1 og $-1$ når $N=2$ og $k=1$. Da skal `dft_verdi([-1, 2], 1)` gi $-1\cdot1+2\cdot(-1)=-3$.
 
 ```{py-exercise}
-#| label: fourier-fft-plass
-#| caption: Tilbake rundt ringen
-#| task: "Fullfør plass(n, m, N). Returner heltallsindeksen til g i ledd nummer m når du beregner syklisk konvolusjon ved plass n. Listen har lengde N. Bruk % så svaret alltid ligger fra 0 til N minus 1."
-#| show-test-hints: true
-def plass(n, m, N):
+#| label: fourier-fft-dftverdi
+#| caption: Ett tall i transformen
+#| task: "DFT-en lager ett nytt tall for hver plass $k$, som i fane 5.2. Fullfør dft_verdi(f, k) slik at den returnerer tallet $F[k]=\\sum_{n=0}^{N-1} f[n]\\,e^{-2\\pi jnk/N}.$ Her er f en liste med $N$ prøver, og k er et helt tall fra 0 til $N-1$. Finn $N$ med len(f). Svaret er et komplekst tall. Start med summen 0. Gå gjennom $n=0,1,\\dots,N-1$ med en for-løkke, og legg til f[n] ganget med vekten $e^{-2\\pi jnk/N}$, slik den indre løkken i fane 5.2 gjør. Bruk np.exp, og skriv $2\\pi j$ som 2j*np.pi. For eksempel er vektene 1 og $-1$ når $N=2$ og $k=1$. Da skal dft_verdi([-1, 2], 1) gi $-1\\cdot1+2\\cdot(-1)=-3$."
+import numpy as np
+
+def dft_verdi(f, k):
+    # Finn N og start med summen 0.
+    # Gå gjennom n = 0, ..., N-1 og legg til f[n] ganget med vekten.
+    # Returner summen.
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 2)(plass(0, 1, 3)), "Hva er plassen rett før den første i en liste med tre tall?"
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 3)(plass(0, 2, 5)), "Gå to plasser bakover fra 0 på en ring med fem plasser. Returner et heltall."
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 3)(plass(1, 3, 5)), "Tell tre plasser bakover fra plass 1."
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 1)(plass(0, 2, 3)), "Hvor havner du to plasser bak 0 når ringen har tre plasser?"
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 3)(plass(1, 2, 4)), "Sjekk verdien av plass(1, 2, 4)."
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 2)(plass(3, 1, 4)), "Sjekk verdien av plass(3, 1, 4)."
-assert (lambda v: isinstance(v, __import__('numbers').Integral) and not isinstance(v, bool) and v == 0)(plass(0, 0, 2)), "Sjekk verdien av plass(0, 0, 2)."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(dft_verdi([-1, 2], 1)), "Gang hver prøve med vekten sin og legg sammen alle produktene. Med N = 2 og k = 1 er vektene 1 og −1, så `dft_verdi([-1, 2], 1)` skal gi −3."
+assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(dft_verdi(f, 0)) for f, y in (([-1, 4, 2], 5), ([3], 3), ([0.5, -1.25, 2, 1], 2.25))), "Når k = 0, er alle vektene 1, og svaret er summen av prøvene. `dft_verdi([-1, 4, 2], 0)` skal gi 5."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-4-1.7320508075688772j)) < 1e-8)(dft_verdi([-1, 4, 2], 1)), "Husk minustegnet i eksponenten. `dft_verdi([-1, 4, 2], 1)` skal gi −4 − j√3 ≈ −4 − 1,7321j, som i fane 5.2."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-4+1.7320508075688772j)) < 1e-8)(dft_verdi([-1, 4, 2], 2)) and (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (3+1.7320508075688772j)) < 1e-8)(dft_verdi([3, -1, 1], 1)), "`dft_verdi([-1, 4, 2], 2)` skal gi −4 + j√3, og `dft_verdi([3, -1, 1], 1)` skal gi 3 + j√3, som i fane 5.2."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-1j)) < 1e-8)(dft_verdi([0, 1, 0, 0], 1)) and (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1j)) < 1e-8)(dft_verdi([0, 1, 0, 0], 3)), "Med f = [0, 1, 0, 0] er svaret vekten til n = 1. `dft_verdi([0, 1, 0, 0], 1)` skal gi −j, altså `-1j`, og `dft_verdi([0, 1, 0, 0], 3)` skal gi j."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (__import__('numpy').fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2])) < 1e-8)(dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2)), "Bruk lengden av listen som N. `dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2)` skal gi det samme som `np.fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2]`, omtrent 2,5833 − 1,2417j."
 
 ## RIGHT ##
-def plass(n, m, N):
-    return (n-m) % N
+import numpy as np
+
+def dft_verdi(f, k):
+    N = len(f)
+    verdi = 0
+    for n in range(N):
+        verdi = verdi + f[n]*np.exp(-2j*np.pi*n*k/N)
+    return verdi
 
 ## WRONG ##
-def plass(n, m, N):
-    return n-m
+import numpy as np
+
+def dft_verdi(f, k):
+    N = len(f)
+    verdi = 0
+    for n in range(N):
+        verdi = verdi + f[n]*np.exp(2j*np.pi*n*k/N)
+    return verdi
 ```
+#### 3. Energi fra spekteret
 
-#### 4. Energi fra spekteret
-
-Rett `energi(kvadrater)`. Listen inneholder tallene $|F[k]|^2$ for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk `len(kvadrater)` for antallet.
+Rayleighs identitet i fane 5.4 sier at vi kan finne energien i prøvene direkte fra transformen. Fullfør `energi_spekter(F)` slik at den returnerer energien
+$$\frac1N\sum_{k=0}^{N-1}|F[k]|^2$$
+som et tall. Her er `F` en liste eller en NumPy-array med de $N$ komplekse tallene $F[0],\dots,F[N-1]$ fra en DFT. Start med summen 0. Gå gjennom tallene i `F` med en `for`-løkke, og legg til kvadratet av absoluttverdien til hvert tall. Bruk `abs`. Merk at $|z|^2$ ikke er det samme som $z^2$ når $z$ er kompleks. Del til slutt på antallet $N$, som du får med `len(F)`. For eksempel er $|-j|^2=1$ og $|j|^2=1$. Da skal `energi_spekter([1, -1j, -1, 1j])` gi $(1+1+1+1)/4=1$.
 
 ```{py-exercise}
-#| label: fourier-fft-energi
+#| label: fourier-fft-rayleigh
 #| caption: Energi fra spekteret
-#| task: "Rett energi(kvadrater). Listen inneholder tallene $|F[k]|^2$ for alle frekvensene. Koden glemmer en faktor. Returner energien i de opprinnelige prøvene. Bruk len(kvadrater) for antallet."
-#| show-test-hints: true
-def energi(kvadrater):
-    return sum(kvadrater)
+#| task: "Rayleighs identitet i fane 5.4 sier at vi kan finne energien i prøvene direkte fra transformen. Fullfør energi_spekter(F) slik at den returnerer energien $\\frac1N\\sum_{k=0}^{N-1}|F[k]|^2$ som et tall. Her er F en liste eller en NumPy-array med de $N$ komplekse tallene $F[0],\\dots,F[N-1]$ fra en DFT. Start med summen 0. Gå gjennom tallene i F med en for-løkke, og legg til kvadratet av absoluttverdien til hvert tall. Bruk abs. Merk at $|z|^2$ ikke er det samme som $z^2$ når $z$ er kompleks. Del til slutt på antallet $N$, som du får med len(F). For eksempel er $|-j|^2=1$ og $|j|^2=1$. Da skal energi_spekter([1, -1j, -1, 1j]) gi $(1+1+1+1)/4=1$."
+def energi_spekter(F):
+    # Start med summen 0.
+    # Gå gjennom tallene i F og legg til kvadratet av absoluttverdien.
+    # Del på antallet tall i F og returner svaret.
+    pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (21.0)) < 1e-8)(energi([25, 19, 19])), "Sjekk normaliseringen i energiformelen for tre prøver."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4.0)) < 1e-8)(energi([4, 4])), "Sjekk verdien av energi([4, 4])."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.0)) < 1e-8)(energi([2])), "Sjekk verdien av energi([2])."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(energi([1, 0, 0, 0])), "Sjekk verdien av energi([1, 0, 0, 0])."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(energi_spekter([1, -1j, -1, 1j])), "Bruk kvadratet av absoluttverdien, |z|², ikke z². For eksempel er |−j|² = 1, mens (−j)² = −1. `energi_spekter([1, -1j, -1, 1j])` skal gi 1."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (21)) < 1e-8)(energi_spekter(__import__('numpy').fft.fft([-1, 4, 2]))), "Fra fane 5.4: |F[k]|² er 25, 19 og 19, og (25 + 19 + 19)/3 = 21. `energi_spekter(np.fft.fft([-1, 4, 2]))` skal gi 21."
+assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(energi_spekter(F)) for F, y in (([9, 1], 41), ([2], 4), ([3, 3], 9))), "Husk å dele på antallet tall i F. `energi_spekter([9, 1])` skal gi (81 + 1)/2 = 41, og `energi_spekter([2])` skal gi 4."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(energi_spekter([3+4j, 0, 0, 0, 0])), "|3 + 4j| = 5, så |3 + 4j|² = 25. `energi_spekter([3+4j, 0, 0, 0, 0])` skal gi 25/5 = 5."
+assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1.945129)) < 1e-8)(energi_spekter(__import__('numpy').fft.fft([0.123, -1.2, 0.7]))), "Svaret skal være summen av kvadratene av prøvene, som i fane 5.4. `energi_spekter(np.fft.fft([0.123, -1.2, 0.7]))` skal gi 0,123² + (−1,2)² + 0,7² = 1,945129. Ikke rund av svaret."
 
 ## RIGHT ##
-def energi(kvadrater):
-    return sum(kvadrater)/len(kvadrater)
+def energi_spekter(F):
+    total = 0
+    for z in F:
+        total = total + abs(z)**2
+    return total/len(F)
 
 ## WRONG ##
-def energi(kvadrater):
-    return sum(kvadrater)
+def energi_spekter(F):
+    total = 0
+    for z in F:
+        total = total + z**2
+    return total/len(F)
 ```
+#### 4. Syklisk konvolusjon
 
-#### 5. Lavpass med to sider
-
-Rett `lavpass(hz, verdi)`. Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet `verdi` uendret.
+Syklisk konvolusjon fra fane 5.4 behandler listene som om de ligger på en ring. For to lister `f` og `g` med samme lengde $N$ er
+$$h[n]=\sum_{m=0}^{N-1} f[m]\,g[(n-m)\bmod N],\quad n=0,1,\dots,N-1.$$
+I Python skriver vi $(n-m)\bmod N$ som `(n-m) % N`. Funksjonen `syklisk(f, g)` skal returnere listen `h` med $N$ tall. Nå gir `syklisk([2, -1, 4], [-3, 1, 2])` listen `[-6, 5, -9]`. Den skal gi `[-4, 13, -9]`, som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\,g[2]$ og $f[2]\,g[1]$. Se på hvilke verdier av `m` den indre løkken går gjennom, og sammenlign med summen i formelen.
 
 ```{py-exercise}
-#| label: fourier-fft-lavpass
-#| caption: Lavpass med to sider
-#| task: "Rett lavpass(hz, verdi). Koden fjerner bare de høye positive frekvensene. Returner 0 hvis frekvensen er over 800 Hz i absoluttverdi. Ellers skal du returnere det reelle tallet verdi uendret."
-#| show-test-hints: true
-def lavpass(hz, verdi):
-    return 0 if hz > 800 else verdi
+#| label: fourier-fft-syklisk
+#| caption: Syklisk konvolusjon
+#| task: "Syklisk konvolusjon fra fane 5.4 behandler listene som om de ligger på en ring. For to lister f og g med samme lengde $N$ er $h[n]=\\sum_{m=0}^{N-1} f[m]\\,g[(n-m)\\bmod N],\\quad n=0,1,\\dots,N-1.$ I Python skriver vi $(n-m)\\bmod N$ som (n-m) % N. Funksjonen syklisk(f, g) skal returnere listen h med $N$ tall. Nå gir syklisk([2, -1, 4], [-3, 1, 2]) listen [-6, 5, -9]. Den skal gi [-4, 13, -9], som i fane 5.4. Koden glemmer leddene som går rundt ringen. I $h[0]$ mangler for eksempel $f[1]\\,g[2]$ og $f[2]\\,g[1]$. Se på hvilke verdier av m den indre løkken går gjennom, og sammenlign med summen i formelen."
+def syklisk(f, g):
+    N = len(f)
+    h = []
+    for n in range(N):
+        verdi = 0
+        for m in range(n+1):
+            verdi = verdi + f[m]*g[(n-m) % N]
+        h.append(verdi)
+    return h
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(-1200, 2)), "Hva bør skje med toppen ved minus 1200 Hz?"
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(800.5, 1)), "Sammenlign med grensen før du runder av."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1.25)) < 1e-8)(lavpass(-0.5, -1.25)), "Behold hele verdien innenfor frekvensbåndet."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(-801, -1)), "Sjekk frekvensen like utenfor grensen på negativ side."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(801, 1)), "Sjekk frekvensen like utenfor grensen på positiv side."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(lavpass(1200, -3)), "Sjekk verdien av lavpass(1200, -3)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(lavpass(800, 2)), "Sjekk verdien av lavpass(800, 2)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(lavpass(-800, 4)), "Sjekk verdien av lavpass(-800, 4)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(lavpass(440, -1)), "Sjekk verdien av lavpass(440, -1)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(lavpass(0, 3)), "Sjekk verdien av lavpass(0, 3)."
+assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (-4, 13, -9))))(syklisk([2, -1, 4], [-3, 1, 2])), "Summen skal gå over alle m = 0, ..., N−1, også leddene som går rundt ringen. `syklisk([2, -1, 4], [-3, 1, 2])` skal gi [-4, 13, -9], som i fane 5.4."
+assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 4)(syklisk([1, 2, 3, 4], [1, 1, 1, 1])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 1 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (6,))))(syklisk([2], [3])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (-3, 1, 2))))(syklisk([1, 0, 0], [-3, 1, 2])), "Listen skal ha N tall. `syklisk([2], [3])` skal gi [6], og `syklisk([1, 0, 0], [-3, 1, 2])` skal gi [-3, 1, 2]."
+assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 2 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (7, 11))))(syklisk([5, 4], [-1, 3])), "`syklisk([5, 4], [-1, 3])` skal gi [7, 11], som i fane 5.4. Her er h[0] = 5·(−1) + 4·3 = 7."
+assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 4 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (4, 1, 2, 3))))(syklisk([0, 1, 0, 0], [1, 2, 3, 4])), "Med f = [0, 1, 0, 0] flyttes g ett steg rundt ringen, og det siste tallet kommer først. `syklisk([0, 1, 0, 0], [1, 2, 3, 4])` skal gi [4, 1, 2, 3]."
+assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (0.6666666666666666, 0.3333333333333333, 1.0416666666666667))))(syklisk([0.5, 0.25, 0.125], [1/3, 0, 2])), "Ikke rund av. `syklisk([0.5, 0.25, 0.125], [1/3, 0, 2])` skal gi omtrent [0.666667, 0.333333, 1.041667]."
 
 ## RIGHT ##
-def lavpass(hz, verdi):
-    return 0 if abs(hz) > 800 else verdi
+def syklisk(f, g):
+    N = len(f)
+    h = []
+    for n in range(N):
+        verdi = 0
+        for m in range(N):
+            verdi = verdi + f[m]*g[(n-m) % N]
+        h.append(verdi)
+    return h
 
 ## WRONG ##
-def lavpass(hz, verdi):
-    return 0 if hz > 800 else verdi
+def syklisk(f, g):
+    N = len(f)
+    h = []
+    for n in range(N):
+        verdi = 0
+        for m in range(N-1):
+            verdi = verdi + f[m]*g[(n-m) % N]
+        h.append(verdi)
+    return h
 ```
+#### 5. Lavpassfilter med FFT
 
+I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen `filtrer(lyd, rate, grense)` får prøvene `lyd`, prøvingsraten `rate` i prøver per sekund og avskjæringsfrekvensen `grense` i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn `grense`, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som `lyd`. Hver tone gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null.
+
+For eksempel gir `t = np.arange(8)/8` og `lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t)` to toner på 1 Hz og 3 Hz med `rate = 8`. Da skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, altså `np.cos(2*np.pi*t)`. Nå gir koden `np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)`.
+
+```{py-exercise}
+#| label: fourier-fft-filtrer
+#| caption: Lavpassfilter med FFT
+#| task: "I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen filtrer(lyd, rate, grense) får prøvene lyd, prøvingsraten rate i prøver per sekund og avskjæringsfrekvensen grense i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn grense, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som lyd. Hver tone gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null. For eksempel gir t = np.arange(8)/8 og lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t) to toner på 1 Hz og 3 Hz med rate = 8. Da skal filtrer(lyd, 8, 2) gi bare tonen på 1 Hz, altså np.cos(2*np.pi*t). Nå gir koden np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)."
+import numpy as np
+
+def filtrer(lyd, rate, grense):
+    F = np.fft.fft(lyd)
+    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    F[hz > grense] = 0
+    return np.fft.ifft(F).real
+
+## TESTS ##
+assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (np.cos(2*np.pi*t)))) < 1e-8)(filtrer(np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t), 8, 2)))(np.arange(8)/8))(__import__('numpy')), "Hver tone gir to topper, ved +3 Hz og −3 Hz. Begge må settes til null, ellers blir tonen bare halvert. Med tonene på 1 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, `np.cos(2*np.pi*t)`."
+assert (lambda np: (lambda t: all(np.shape(r) == np.shape(y) and np.max(np.abs(np.asarray(r) - y)) < 1e-8 for r, y in ((filtrer(np.array([1, 2, 3, 4]), 4, 2), np.array([1, 2, 3, 4])), (filtrer(np.sin(2*np.pi*t), 8, 3), np.sin(2*np.pi*t)))))(np.arange(8)/8))(__import__('numpy')), "Svaret skal ha like mange tall som `lyd`, og lyd uten frekvenser over grensen skal komme uendret tilbake. `filtrer(np.array([1, 2, 3, 4]), 4, 2)` skal gi [1, 2, 3, 4]."
+assert (lambda np: (lambda t: (lambda r: np.shape(r) == (80,) and np.max(np.abs(np.asarray(r) - (np.sin(2*np.pi*4*t)))) < 1e-8)(filtrer(np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t), 80, 20)))(np.arange(80)/80))(__import__('numpy')), "Som i fane 5.6 skal den høye tonen forsvinne helt. Med `t = np.arange(80)/80` og `lyd = np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t)` skal `filtrer(lyd, 80, 20)` gi `np.sin(2*np.pi*4*t)`."
+assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (3))) < 1e-8)(filtrer(3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t), 8, 0)))(np.arange(8)/8))(__import__('numpy')), "Med `grense = 0` blir bare gjennomsnittet igjen. For `lyd = 3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t)` med `t = np.arange(8)/8` skal `filtrer(lyd, 8, 0)` gi 3 i alle punktene."
+assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (np.cos(2*np.pi*2*t)))) < 1e-8)(filtrer(np.cos(2*np.pi*2*t) + np.cos(2*np.pi*3*t), 8, 2)))(np.arange(8)/8))(__import__('numpy')), "Bare frekvenser over grensen skal fjernes, så en tone akkurat på grensen blir igjen. Med tonene på 2 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 2 Hz, `np.cos(2*np.pi*2*t)`."
+
+## RIGHT ##
+import numpy as np
+
+def filtrer(lyd, rate, grense):
+    F = np.fft.fft(lyd)
+    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    F[abs(hz) > grense] = 0
+    return np.fft.ifft(F).real
+
+## WRONG ##
+import numpy as np
+
+def filtrer(lyd, rate, grense):
+    F = np.fft.fft(lyd)
+    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    F[hz < -grense] = 0
+    return np.fft.ifft(F).real
+```
 ### 6. Feilsøking – Toner som flytter seg {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
