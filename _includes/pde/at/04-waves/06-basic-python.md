@@ -85,7 +85,7 @@ def startprofil(v, h, n):
     pass
 
 ## TESTS ##
-check(startprofil(0, -1, 5), ([-1, -0.5, 0, 0.5, 1], [0, 0, -1, -1, -1]), 'med x = [-1, -0.5, 0, 0.5, 1] og u = [0, 0, -1, -1, -1]. Bruk v der x < 0 og h der x >= 0.')
+check(startprofil(0, -1, 5), ([-1, -0.5, 0, 0.5, 1], [0, 0, -1, -1, -1]), 'Returner paret (x, u). Bruk v der x < 0 og h der x >= 0.')
 check(startprofil(2, 1, 8), (list(__import__('numpy').linspace(-1, 1, 8)), [2, 2, 2, 2, 1, 1, 1, 1]), '`startprofil(2, 1, 8)` skal gi 8 jevnt fordelte punkter fra -1 til 1 i x og u = [2, 2, 2, 2, 1, 1, 1, 1].')
 check(startprofil(-1, 0, 3), ([-1, 0, 1], [-1, 0, 0]), 'Ved x = 0 skal du bruke h.')
 check(startprofil(1, 3, 9), ([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1], [1, 1, 1, 1, 3, 3, 3, 3, 3]), '`startprofil(1, 3, 9)` skal gi u = [1, 1, 1, 1, 3, 3, 3, 3, 3], med verdien h også ved x = 0.')

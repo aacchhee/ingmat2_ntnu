@@ -54,7 +54,7 @@ def andrederivert(u, h):
 check(andrederivert(__import__('numpy').array([0, 1, 0, 2]), 0.5), [-8, 12], 'Ta verdien til venstre minus to ganger verdien i midten pluss verdien til høyre, og del på h². andrederivert(np.array([0, 1, 0, 2]), 0.5) skal gi [-8, 12].')
 check(andrederivert(__import__('numpy').linspace(0, 1, 7), 1 / 6), __import__('numpy').full(5, 0), 'Svaret skal ha ett tall for hvert indre punkt, altså to tall mindre enn u. Med u = np.linspace(0, 1, 7) og h = 1/6 skal du få fem tall, og alle skal være 0, siden en rett linje ikke krummer.')
 check(andrederivert(__import__('numpy').linspace(0, 2, 6) ** 2, 0.4), __import__('numpy').full(4, 2), 'Formelen er eksakt for andregradspolynomer. Med u = x**2 for x = np.linspace(0, 2, 6) og h = 0.4 skal du få fire tall som alle er 2.')
-all(check(andrederivert(np.sin(np.pi * np.linspace(0, 2, 201)), 0.01), -np.pi ** 2 * np.sin(np.pi * np.linspace(0, 2, 201)[1:-1]), 'Med u = np.sin(np.pi*x) for x = np.linspace(0, 2, 201) og h = 0.01 skal svaret ligge nær den andrederiverte -π² sin(πx) i de 199 indre punktene.', tol=0.01) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=0.01), True, 'Med u = np.sin(np.pi*x) for x = np.linspace(0, 2, 201) og h = 0.01 skal svaret ligge nær den andrederiverte -π² sin(πx) i de 199 indre punktene.') for verdi, fasit in [(andrederivert(np.sin(np.pi * np.linspace(0, 2, 201)), 0.01), -np.pi ** 2 * np.sin(np.pi * np.linspace(0, 2, 201)[1:-1]))]) for np in [__import__('numpy')])
 check(andrederivert(__import__('numpy').array([1, 0, 1]), 2), [0.5], 'En kurve som bøyer seg oppover, har positiv andrederivert. andrederivert(np.array([1, 0, 1]), 2) skal gi [0.5].')
 
 ## RIGHT ##
@@ -225,11 +225,11 @@ def feiltabell(ms):
     return [feil]
 
 ## TESTS ##
-check(feiltabell([9, 19]), [0.008265417, 0.0020587068], 'Lag listen før løkken, og legg til én feil for hver m inne i løkken. feiltabell([9, 19]) skal gi omtrent [0.0083, 0.0021].', tol=1e-06)
-check(feiltabell([9]), [0.008265417], 'Med bare én m i listen skal du få én feil. feiltabell([9]) skal gi omtrent [0.0083], som fane 5.4 med m = 9.', tol=1e-06)
-check(feiltabell([4, 9, 19, 39]), [0.031915927, 0.008265417, 0.0020587068, 0.00051420048], 'Du skal få én feil for hver m i ms, regnet ut med sin egen m. feiltabell([4, 9, 19, 39]) skal gi omtrent [0.032, 0.0083, 0.0021, 0.00051].', tol=1e-06)
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=1e-6, atol=0), True, 'Lag listen før løkken, og legg til én feil for hver m inne i løkken. feiltabell([9, 19]) skal gi omtrent [0.0083, 0.0021].') for verdi, fasit in [(feiltabell([9, 19]), [0.008265417, 0.0020587068])]) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=1e-6, atol=0), True, 'Med bare én m i listen skal du få én feil. feiltabell([9]) skal gi omtrent [0.0083], som fane 5.4 med m = 9.') for verdi, fasit in [(feiltabell([9]), [0.008265417])]) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=1e-6, atol=0), True, 'Du skal få én feil for hver m i ms, regnet ut med sin egen m. feiltabell([4, 9, 19, 39]) skal gi omtrent [0.032, 0.0083, 0.0021, 0.00051].') for verdi, fasit in [(feiltabell([4, 9, 19, 39]), [0.031915927, 0.008265417, 0.0020587068, 0.00051420048])]) for np in [__import__('numpy')])
 all((check(len(r), 3, 'Med ms = [9, 19, 39] halveres h hver gang. Da skal hver feil være omtrent en firedel av den forrige.') and check(3.5 < r[0] / r[1] < 4.5 and 3.5 < r[1] / r[2] < 4.5, True) for r in [feiltabell([9, 19, 39])]))
-check(feiltabell([39, 9]), [0.00051420048, 0.008265417], 'Feilene skal komme i samme rekkefølge som m-verdiene i ms. feiltabell([39, 9]) skal gi omtrent [0.00051, 0.0083].', tol=1e-06)
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=1e-6, atol=0), True, 'Feilene skal komme i samme rekkefølge som m-verdiene i ms. feiltabell([39, 9]) skal gi omtrent [0.00051, 0.0083].') for verdi, fasit in [(feiltabell([39, 9]), [0.00051420048, 0.008265417])]) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np

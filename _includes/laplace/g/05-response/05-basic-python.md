@@ -89,8 +89,8 @@ def stasjonaer(A, w, t):
     pass
 
 ## TESTS ##
-check(stasjonaer(20, 2, __import__('numpy').array([0.0])), [-3.0], '`stasjonaer(20, 2, np.array([0.0]))` skal gi -3,0, som -3cos(0) - sin(0) i fane 5.3. Husk fasen φ inne i sinus, målt i radianer.', tol=1e-06)
-all(check(stasjonaer(20, 2, np.linspace(0, 3, 7)), -3 * np.cos(2 * np.linspace(0, 3, 7)) - np.sin(2 * np.linspace(0, 3, 7)), 'fra fane 5.3, med én reell verdi for hver av de 7 tidene.', tol=1e-06) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, '`stasjonaer(20, 2, np.array([0.0]))` skal gi -3,0, som -3cos(0) - sin(0) i fane 5.3. Husk fasen φ inne i sinus, målt i radianer.') for verdi, fasit in [(stasjonaer(20, 2, __import__('numpy').array([0.0])), [-3.0])]) for np in [__import__('numpy')])
+all((all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, 'Bruk −3cos(2t) − sin(2t) fra fane 5.3 og gi én reell verdi for hver av de sju tidene.') for verdi, fasit in [(stasjonaer(20, 2, np.linspace(0, 3, 7)), -3 * np.cos(2 * np.linspace(0, 3, 7)) - np.sin(2 * np.linspace(0, 3, 7)))]) for np in [__import__('numpy')]))
 check(stasjonaer(1, 1, __import__('numpy').array([0.0, 1.0, 2.0])), [-0.3, -0.07794359, 0.21577379], 'Her er H(j) = (1-3j)/10.', tol=1e-06)
 check(stasjonaer(5, 4, __import__('numpy').array([0.0, 0.5])), [-0.17647059, -0.11377062], tol=1e-06)
 
@@ -197,10 +197,10 @@ def flere_frekvenser(ledd, t):
     return y
 
 ## TESTS ##
-check(flere_frekvenser([(1, 1), (4, 2)], __import__('numpy').array([0.0])), [-6.6], '`flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` skal gi -6,6, altså -1,6 fra det første leddet og -5 fra det andre. Begge bidragene skal være med i svaret.', tol=1e-06)
-all(check(flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13)), 1.2 * np.sin(np.linspace(0, 6, 13)) - 1.6 * np.cos(np.linspace(0, 6, 13)) - 5 * np.cos(2 * np.linspace(0, 6, 13)), '`flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13))` skal gi 1,2sin(t) - 1,6cos(t) - 5cos(2t), med én reell verdi for hver av de 13 tidene.', tol=1e-06) for np in [__import__('numpy')])
-check(flere_frekvenser([(2, 0.5), (1, 1), (3, 4)], __import__('numpy').array([0.0, 1.0])), [-5.01453287, 1.65803493], tol=1e-06)
-all((check(flere_frekvenser(ledd, np.array([0.0, 1.0])), e, 'Med bare ett ledd skal du få bidraget A K sin(ωt + φ) fra det leddet.', tol=1e-06) for ledd, e in (([(1, 1)], [-1.6, 0.14528149]), ([(4, 2)], [-5.0, 2.08073418]))))
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, '`flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` skal gi -6,6, altså -1,6 fra det første leddet og -5 fra det andre. Begge bidragene skal være med i svaret.') for verdi, fasit in [(flere_frekvenser([(1, 1), (4, 2)], __import__('numpy').array([0.0])), [-6.6])]) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, '`flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13))` skal gi 1,2sin(t) - 1,6cos(t) - 5cos(2t), med én reell verdi for hver av de 13 tidene.') for verdi, fasit in [(flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13)), 1.2 * np.sin(np.linspace(0, 6, 13)) - 1.6 * np.cos(np.linspace(0, 6, 13)) - 5 * np.cos(2 * np.linspace(0, 6, 13)))]) for np in [__import__('numpy')])
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True) for verdi, fasit in [(flere_frekvenser([(2, 0.5), (1, 1), (3, 4)], __import__('numpy').array([0.0, 1.0])), [-5.01453287, 1.65803493])]) for np in [__import__('numpy')])
+all(all((all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, 'Med bare ett ledd skal du få bidraget A K sin(ωt + φ) fra det leddet.') for verdi, fasit in [(flere_frekvenser(ledd, np.array([0.0, 1.0])), e)]) for ledd, e in (([(1, 1)], [-1.6, 0.14528149]), ([(4, 2)], [-5.0, 2.08073418])))) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np

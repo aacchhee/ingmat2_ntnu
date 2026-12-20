@@ -22,7 +22,7 @@ def startpunkt(x, t, c):
 check(startpunkt(1, 2, 3), 7, 'Løsningen er u(x,t) = g(x + ct). Tallet inni g er startpunktet. startpunkt(1, 2, 3) skal gi 7.')
 all((check(startpunkt(*argumenter), forventet, 'Når t = 0 eller c = 0, har ingenting flyttet seg. startpunkt(3, 0, 2) skal gi 3, og startpunkt(4, 2, 0) skal gi 4.') for argumenter, forventet in (((3, 0, 2), 3), ((4, 2, 0), 4))))
 check(startpunkt(-1, 0.5, -2), -2, 'Med c < 0 går profilen mot høyre, så verdien kom fra venstre. startpunkt(-1, 0.5, -2) skal gi -2.')
-check(startpunkt(0, 0.5, 3), 1.5, 'startpunkt(0, 0.5, 3) skal gi 1.5.')
+check(startpunkt(0, 0.5, 3), 1.5)
 
 ## RIGHT ##
 def startpunkt(x, t, c):
@@ -142,11 +142,11 @@ def bilder(c, dt, n):
     return liste
 
 ## TESTS ##
-check(bilder(1, np.pi / 2, 3), [[np.sin(2 * np.pi * j / 8 + t) for j in range(9)] for t in (0, np.pi / 2, np.pi)], 'Bilde nummer 0 skal være startprofilen ved t = 0. bilder(1, np.pi/2, 3) skal gi bildene ved t = 0, π/2 og π. Det første tallet i bildene skal være 0, 1 og 0.')
-all((check(np.shape(r), (n, 9), 'Listen skal ha n bilder med 9 tall i hvert. bilder(2, 0.1, 4) skal gi 4 bilder. Med c = 0 står profilen stille, så alle bildene i bilder(0, 0.3, 2) skal være sin x.') and (c != 0 or check(r, [np.sin(np.pi * np.arange(9) / 4)] * n)) for c, dt, n in ((2, 0.1, 4), (0, 0.3, 2), (1, 0.5, 1)) for r in [bilder(c, dt, n)]))
-all((check(len(r), 4, 'Det første bildet skal være startprofilen. bilder(2, 0.1, 4)[0] skal gi sin x i de 9 punktene.') and check(r[0], np.sin(np.pi * np.arange(9) / 4)) for r in [bilder(2, 0.1, 4)]))
-all((check(len(r), 4, 'Bilde nummer 3 hører til tiden t = 3*0.1 = 0.3. bilder(2, 0.1, 4)[3] skal gi sin(x + 0.6).') and check(r[3], np.sin(np.pi * np.arange(9) / 4 + 0.6)) for r in [bilder(2, 0.1, 4)]))
-check(bilder(-1, 0.5, 5), [np.sin(2 * np.pi * np.arange(9) / 8 - 0.5 * i) for i in range(5)], 'Med c < 0 går profilen mot høyre. I bilder(-1, 0.5, 5) skal bilde nummer i være sin(x - 0.5*i).')
+all(check(bilder(1, np.pi / 2, 3), [[np.sin(2 * np.pi * j / 8 + t) for j in range(9)] for t in (0, np.pi / 2, np.pi)], 'Bilde nummer 0 skal være startprofilen ved t = 0. bilder(1, np.pi/2, 3) skal gi bildene ved t = 0, π/2 og π. Det første tallet i bildene skal være 0, 1 og 0.') for np in [__import__('numpy')])
+all(all((check(np.shape(r), (n, 9), 'Listen skal ha n bilder med 9 tall i hvert. bilder(2, 0.1, 4) skal gi 4 bilder. Med c = 0 står profilen stille, så alle bildene i bilder(0, 0.3, 2) skal være sin x.') and (c != 0 or check(r, [np.sin(np.pi * np.arange(9) / 4)] * n)) for c, dt, n in ((2, 0.1, 4), (0, 0.3, 2), (1, 0.5, 1)) for r in [bilder(c, dt, n)])) for np in [__import__('numpy')])
+all(all((check(len(r), 4, 'Det første bildet skal være startprofilen. bilder(2, 0.1, 4)[0] skal gi sin x i de 9 punktene.') and check(r[0], np.sin(np.pi * np.arange(9) / 4)) for r in [bilder(2, 0.1, 4)])) for np in [__import__('numpy')])
+all(all((check(len(r), 4, 'Bilde nummer 3 hører til tiden t = 3*0.1 = 0.3. bilder(2, 0.1, 4)[3] skal gi sin(x + 0.6).') and check(r[3], np.sin(np.pi * np.arange(9) / 4 + 0.6)) for r in [bilder(2, 0.1, 4)])) for np in [__import__('numpy')])
+all(check(bilder(-1, 0.5, 5), [np.sin(2 * np.pi * np.arange(9) / 8 - 0.5 * i) for i in range(5)], 'Med c < 0 går profilen mot høyre. I bilder(-1, 0.5, 5) skal bilde nummer i være sin(x - 0.5*i).') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -195,11 +195,11 @@ def rest(k, c):
     return ut - c*ux
 
 ## TESTS ##
-check(rest(2, 2), np.zeros((5, 9)), 'Deriver sin(x + kt) med hensyn på t, og husk den indre deriverte. rest(2, 2) skal gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x.')
-check(rest(1, 1), np.zeros((5, 9)), 'Behold rutenettet med 5 rader og 9 kolonner. rest(1, 1) skal gi bare nuller, og rest(1, 3) skal gi -2 i punktet (0, 0).') and check(rest(1, 3), -2 * np.cos(np.add.outer(np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))))
-check(rest(2, 1), np.cos(np.add.outer(2 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'sin(x + 2t) løser ikke u_t = u_x. rest(2, 1) skal gi 1 i punktet (0, 0), ikke 0.')
-check(rest(-2, -2), np.zeros((5, 9)), 'Med k = c = -2 er u en løsning. rest(-2, -2) skal gi bare nuller.')
-check(rest(3, 0), 3 * np.cos(np.add.outer(3 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'Med c = 0 er resten bare u_t. rest(3, 0) skal gi 3 i punktet (0, 0).')
+all(check(rest(2, 2), np.zeros((5, 9)), 'Deriver sin(x + kt) med hensyn på t, og husk den indre deriverte. rest(2, 2) skal gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x.') for np in [__import__('numpy')])
+all(check(rest(1, 1), np.zeros((5, 9)), 'Behold rutenettet med 5 rader og 9 kolonner. rest(1, 1) skal gi bare nuller, og rest(1, 3) skal gi -2 i punktet (0, 0).') and check(rest(1, 3), -2 * np.cos(np.add.outer(np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9)))) for np in [__import__('numpy')])
+all(check(rest(2, 1), np.cos(np.add.outer(2 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'sin(x + 2t) løser ikke u_t = u_x. rest(2, 1) skal gi 1 i punktet (0, 0), ikke 0.') for np in [__import__('numpy')])
+all(check(rest(-2, -2), np.zeros((5, 9)), 'Med k = c = -2 er u en løsning. rest(-2, -2) skal gi bare nuller.') for np in [__import__('numpy')])
+all(check(rest(3, 0), 3 * np.cos(np.add.outer(3 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'Med c = 0 er resten bare u_t. rest(3, 0) skal gi 3 i punktet (0, 0).') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np

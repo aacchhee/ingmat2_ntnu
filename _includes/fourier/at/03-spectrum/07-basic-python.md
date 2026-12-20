@@ -56,7 +56,7 @@ def koeffisienter(a, b):
 ## TESTS ##
 check(koeffisienter([1, 0], [0, 2]), [0.5 + 0j, -1j], 'koeffisienter([1, 0], [0, 2]) skal gi [0.5, -1j]. Regn ut (a[k] - j·b[k])/2 med minus foran b[k], og skriv j som 1j.')
 all((check(__import__('numpy').shape(koeffisienter(a, b)), (len(a),), 'Svaret skal være en liste med ett tall for hver k. koeffisienter([7], [7]) skal gi én verdi, og fem tall i a og b skal gi fem verdier.') for a, b in (([1, 2, 3, 4, 5], [0, 1, 0, 1, 0]), ([7], [7]))))
-check(koeffisienter([4, -2, 0], [2, 1, -6]), [2 - 1j, -1 - 0.5j, 3j], 'koeffisienter([4, -2, 0], [2, 1, -6]) skal gi [2-1j, -1-0.5j, 3j].')
+check(koeffisienter([4, -2, 0], [2, 1, -6]), [2 - 1j, -1 - 0.5j, 3j])
 check(koeffisienter([0.5], [-0.5]), [0.25 + 0.25j], 'koeffisienter([0.5], [-0.5]) skal gi [0.25+0.25j]. En negativ b gir positiv imaginærdel i c.')
 all((check(koeffisienter(a, b), [complex(z) for z in svar], 'Når alle b er null, er c = a/2. koeffisienter([2, 4, 6], [0, 0, 0]) skal gi [1, 2, 3].') for a, b, svar in (([2, 4, 6], [0, 0, 0], [1, 2, 3]), ([0, -1], [0, 0], [0, -0.5]))))
 
@@ -185,7 +185,7 @@ def transform(a, w):
 
 ## TESTS ##
 check(transform(1, 1), complex(1), 'Signalet e^(-a|t|) finnes også for t < 0. transform(1, 1) skal gi 2·1/(1+1) = 1. Startkoden gir 1/(1+j) = 0.5-0.5j, som er transformen av u(t)e^(-t).', tol=0.001)
-all((check(transform(a, 0), complex(svar), 'Ved ω = 0 er transformen arealet under hele signalet. transform(1, 0) skal gi 2, og transform(2, 0) skal gi 1.', tol=0.001) for a, svar in ((1, 2), (2, 1))))
+all((check(transform(a, 0), complex(svar), 'Ved ω = 0 er transformen arealet under hele signalet. transform(1, 0) skal gi 2, og transform(2, 0) skal gi 1.', tol=0.001 / svar) for a, svar in ((1, 2), (2, 1))))
 check(transform(2, 1), complex(0.8), 'transform(2, 1) skal gi 2·2/(4+1) = 0.8.', tol=0.001)
 check(transform(1, -3), complex(0.2), 'transform(1, -3) skal gi 2/(1+9) = 0.2. Et jevnt signal gir samme verdi for ω og -ω, og ingen imaginærdel.', tol=0.001)
 check(transform(0.5, 2), complex(0.23529411764705882), 'transform(0.5, 2) skal gi 2·0.5/(0.25+4) ≈ 0.2353.', tol=0.001)

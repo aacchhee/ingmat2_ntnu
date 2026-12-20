@@ -115,10 +115,10 @@ def laveste_tilbud(plast):
     return np.min(samlet)
 
 ## TESTS ##
-check(laveste_tilbud(1800), 2625, 'Det laveste tillatte tilbudet skal være 2625 kr, like mye som den største inntekten. Får du mindre, dekker u ikke begge kassetypene.', tol=1e-06)
-check(laveste_tilbud(1808), 2630, 'Med 8 kg mer plast øker tilbudet med 8 · 0,625 = 5 kr, som i fane 7.2.', tol=1e-06)
-check(laveste_tilbud(1500), 2437.5, 'Da er det billigste tilbudet u = 12,5 og v = 0,625.', tol=1e-06)
-check(laveste_tilbud(3000), 3000, 'Med så mye plast er det billigste tilbudet v = 0 og u = 25.', tol=1e-06)
+check(laveste_tilbud(1800), 2625, 'Det laveste tillatte tilbudet skal være 2625 kr, like mye som den største inntekten. Får du mindre, dekker u ikke begge kassetypene.', tol=1e-06 / 2625)
+check(laveste_tilbud(1808), 2630, 'Med 8 kg mer plast øker tilbudet med 8 · 0,625 = 5 kr, som i fane 7.2.', tol=1e-06 / 2630)
+check(laveste_tilbud(1500), 2437.5, 'Da er det billigste tilbudet u = 12,5 og v = 0,625.', tol=1e-06 / 2437.5)
+check(laveste_tilbud(3000), 3000, 'Med så mye plast er det billigste tilbudet v = 0 og u = 25.', tol=1e-06 / 3000)
 
 ## RIGHT ##
 import numpy as np
@@ -172,7 +172,7 @@ def beste_planer(pris1, pris2):
 
 ## TESTS ##
 check(sorted((tuple((int(t) for t in p)) for p in beste_planer(400, 200))), [(1, 2), (2, 0)], 'Både (1, 2) og (2, 0) gir 800 kr, så `beste_planer(400, 200)` skal gi begge. En plan som gir like mye som `best`, skal legges til i listen.')
-check(sorted((tuple((int(t) for t in p)) for p in beste_planer(200, 200))), [(0, 3), (1, 2)], 'og (1, 2), som begge gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt.')
+check(sorted((tuple((int(t) for t in p)) for p in beste_planer(200, 200))), [(0, 3), (1, 2)], 'Både (0, 3) og (1, 2) gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt.')
 all((check(sorted((tuple((int(t) for t in p)) for p in beste_planer(*a))), e, 'Når én plan er best, skal listen bare ha den: `beste_planer(500, 200)` skal gi [(2, 0)], `beste_planer(100, 300)` [(0, 3)] og `beste_planer(300, 200)` [(1, 2)].') for a, e in [((500, 200), [(2, 0)]), ((100, 300), [(0, 3)]), ((300, 200), [(1, 2)])]))
 check(sorted((tuple((int(t) for t in p)) for p in beste_planer(0, 0))), [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0)], '`beste_planer(0, 0)` skal gi alle de 8 tillatte planene, fordi alle gir 0 kr. Hver plan skal stå én gang.')
 

@@ -212,7 +212,7 @@ all(check(svingeledd(-1, 4, 2, 3, np.array([0, np.pi / 6])), [-1, 2 * np.exp(-np
 all(check(svingeledd(-1, 4, 2, 3, np.linspace(0, 4, 401)), np.exp(-2 * np.linspace(0, 4, 401)) * (-np.cos(3 * np.linspace(0, 4, 401)) + 2 * np.sin(3 * np.linspace(0, 4, 401))), 'Med t = np.linspace(0, 4, 401) skal svingeledd(-1, 4, 2, 3, t) gi 401 tall lik e^(-2t)(-cos(3t) + 2sin(3t)), kurven fra fane 3.4.') for np in [__import__('numpy')])
 all(check(svingeledd(0, 3, 1, 3, np.linspace(0, 3, 31)), np.exp(-np.linspace(0, 3, 31)) * np.sin(3 * np.linspace(0, 3, 31)), 'svingeledd(0, 3, 1, 3, t) skal gi e^(-t)·sin(3t), fra raden b/((s+a)^2 + b^2) i tabellen i fane 1.2.') for np in [__import__('numpy')])
 all(check(svingeledd(1, 5, 1, 2, np.linspace(0, 3, 31)), np.exp(-np.linspace(0, 3, 31)) * (np.cos(2 * np.linspace(0, 3, 31)) + 2 * np.sin(2 * np.linspace(0, 3, 31))), 'svingeledd(1, 5, 1, 2, t) skal gi e^(-t)(cos(2t) + 2sin(2t)), fordi s + 5 = (s + 1) + 2·2.') for np in [__import__('numpy')])
-all((check(svingeledd(2, 0, 0, 1, t), 2 * np.cos(t), 'Når C = a·B, er det ikke noe sinusledd. Da skal svingeledd(2, 0, 0, 1, t) gi 2cos(t), og svingeledd(1, 2, 2, 3, t) skal gi e^(-2t)·cos(3t). Begge skal gi B ved t = 0.') and check(svingeledd(1, 2, 2, 3, t), np.exp(-2 * t) * np.cos(3 * t)) for t in [np.linspace(0, 5, 51)]))
+all(all((check(svingeledd(2, 0, 0, 1, t), 2 * np.cos(t), 'Når C = a·B, er det ikke noe sinusledd. Da skal svingeledd(2, 0, 0, 1, t) gi 2cos(t), og svingeledd(1, 2, 2, 3, t) skal gi e^(-2t)·cos(3t). Begge skal gi B ved t = 0.') and check(svingeledd(1, 2, 2, 3, t), np.exp(-2 * t) * np.cos(3 * t)) for t in [np.linspace(0, 5, 51)])) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np

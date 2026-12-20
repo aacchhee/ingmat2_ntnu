@@ -139,7 +139,7 @@ def varm_flekk(r, m):
 check(varm_flekk(0.25, 2), [20, 20, 20, 23.75, 35, 42.5, 35, 23.75, 20, 20, 20], 'varm_flekk(0.25, 2) skal gi [20, 20, 20, 23.75, 35, 42.5, 35, 23.75, 20, 20, 20]. Det andre steget skal starte fra temperaturene etter det første steget, ikke fra startverdiene.')
 all((check(varm_flekk(r, 1), f, 'Etter ett steg skal varm_flekk(0.25, 1) gi 50 i midten og 35 på hver side, som i fane 4.2. varm_flekk(0.1, 1) skal gi 68 i midten og 26 på hver side.') for r, f in ((0.25, [20, 20, 20, 20, 35, 50, 35, 20, 20, 20, 20]), (0.1, [20, 20, 20, 20, 26, 68, 26, 20, 20, 20, 20]))))
 check(varm_flekk(0.1, 4), [20, 20.006, 20.192, 22.328, 32.864, 49.22, 32.864, 22.328, 20.192, 20.006, 20], 'varm_flekk(0.1, 4) skal gi [20, 20.006, 20.192, 22.328, 32.864, 49.22, 32.864, 22.328, 20.192, 20.006, 20]. Etter fire steg har varmen nådd plass 1 og plass 9, rett ved endene.')
-check(varm_flekk(0.25, 40), [20, 21.375492, 22.617031, 23.603208, 24.236942, 24.455432, 24.236942, 23.603208, 22.617031, 21.375492, 20], 'varm_flekk(0.25, 40) skal gi omtrent 24.4554 grader i midten. Det er den siste kurven i filmen i fane 4.2.', tol=4e-07)
+all(all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-5), True, 'varm_flekk(0.25, 40) skal gi omtrent 24.4554 grader i midten. Det er den siste kurven i filmen i fane 4.2.') for verdi, fasit in [(varm_flekk(0.25, 40), [20, 21.375492, 22.617031, 23.603208, 24.236942, 24.455432, 24.236942, 23.603208, 22.617031, 21.375492, 20])]) for np in [__import__('numpy')])
 check(varm_flekk(0.25, 400), [20] * 11, 'Etter 400 steg skal varm_flekk(0.25, 400) gi nesten 20 grader overalt, med avvik under 0.01. Varmen forsvinner ut gjennom endene (fane 4.2).', tol=0.0005)
 
 ## RIGHT ##

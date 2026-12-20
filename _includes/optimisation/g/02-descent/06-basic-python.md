@@ -148,9 +148,9 @@ def newton_iterasjon(x, n):
     return x
 
 ## TESTS ##
-check(newton_iterasjon(2, 2), 1.0952978056426332, 'Regn ut den førstederiverte og den andrederiverte på nytt i hvert nytt punkt.', tol=1e-06)
+check(newton_iterasjon(2, 2), 1.0952978056426332, 'Regn ut den førstederiverte og den andrederiverte på nytt i hvert nytt punkt.', tol=1e-06 / 1.0952978056426332)
 check(newton_iterasjon(2, 6), 1, 'Etter seks steg fra x = 2 skal vi være i bunnen x = 1 med mange desimaler.')
-check(newton_iterasjon(-1, 3), 1.8030369035797604, 'Fra x = −1 går det første steget til omtrent −0,1429, og det andre går forbi bunnen til omtrent 2,6623.', tol=1e-06)
+check(newton_iterasjon(-1, 3), 1.8030369035797604, 'Fra x = −1 går det første steget til omtrent −0,1429, og det andre går forbi bunnen til omtrent 2,6623.', tol=1e-06 / 1.8030369035797604)
 all((check(newton_iterasjon(x, n), s, "Ett steg fra x = 2 skal gi 1,4, og i bunnen x = 1 er f'(1) = 0, så der blir vi stående.") for x, n, s in [(2, 1, 1.4), (1, 3, 1), (0.5, 0, 0.5)]))
 
 ## RIGHT ##

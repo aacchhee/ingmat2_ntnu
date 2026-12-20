@@ -47,9 +47,9 @@ def punkt(t):
 
 ## TESTS ##
 check(punkt(-2), (-2, 3), 'Med x = t og y = t**2 - 1 skal punkt(-2) gi (-2, 3). Står x først i paret?')
-check(punkt(0), (0, -1), 'punkt(0) skal gi (0, -1).')
-check(punkt(1), (1, 0), 'punkt(1) skal gi (1, 0).')
-check(punkt(0.5), (0.5, -0.75), 'punkt(0.5) skal gi (0.5, -0.75).')
+check(punkt(0), (0, -1))
+check(punkt(1), (1, 0))
+check(punkt(0.5), (0.5, -0.75))
 
 ## RIGHT ##
 def punkt(t):
@@ -76,7 +76,7 @@ def nivaakurve(x, y):
 ## TESTS ##
 check(nivaakurve(3, 4), (25, 5), 'Nivåkurven gjennom (3, 4) er sirkelen x**2 + y**2 = 25 med radius 5. Da skal nivaakurve(3, 4) gi (25, 5.0), med c først.')
 check(nivaakurve(-1, 1), (2, 1.4142135623730951), 'nivaakurve(-1, 1) skal gi (2, 2**0.5), altså omtrent (2, 1.414).')
-check(nivaakurve(1.5, 2), (6.25, 2.5), 'nivaakurve(1.5, 2) skal gi (6.25, 2.5).')
+check(nivaakurve(1.5, 2), (6.25, 2.5))
 check(nivaakurve(0, 0), (0, 0), 'I origo er c = 0, og sirkelen krymper til ett punkt. nivaakurve(0, 0) skal gi (0, 0).')
 
 ## RIGHT ##
@@ -111,7 +111,7 @@ def banetabell(T):
 ## TESTS ##
 check(banetabell(2), (-1, -0.75, 0, 1.25, 3), 'banetabell(2) skal gi de fem høydene [-1, -0.75, 0, 1.25, 3] for t = 0; 0,5; 1; 1,5; 2. Fem punkter fra 0 til 2 gir fire mellomrom på 0,5.')
 check(__import__('numpy').shape(banetabell(3)), (7,), 'banetabell(3) skal gi 7 tall, ett for hvert tidspunkt 0; 0,5; 1; ...; 3.')
-check(banetabell(1), (-1, -0.75, 0), 'banetabell(1) skal gi [-1, -0.75, 0].')
+check(banetabell(1), (-1, -0.75, 0))
 check(banetabell(4), (-1, -0.75, 0, 1.25, 3, 5.25, 8, 11.25, 15), 'banetabell(4) skal gi 9 tall, fra -1 for t = 0 til 15 for t = 4.')
 all((check((r[0], r[-1]), (-1, T * T - 1), 'Tabellen skal begynne med -1 for t = 0 og slutte med T**2 - 1 for t = T.') for T in (1, 2, 3) for r in [banetabell(T)]))
 
@@ -151,7 +151,7 @@ check(storste_hoyde(5), 4, 'Med n = 5 er (1, -1) et punkt i rutenettet, så stor
 check(storste_hoyde(4), 34 / 9, 'storste_hoyde(4) skal gi 34/9 (omtrent 3.778). Da er (1, -1) ikke med i rutenettet, og det nærmeste punktet er (2/3, -2/3).')
 check(storste_hoyde(6), 3.92, 'storste_hoyde(6) skal gi 3.92, i punktet (1.2, -1.2).')
 check(storste_hoyde(8), 4 - 2 / 49, 'storste_hoyde(8) skal gi 4 - 2/49, omtrent 3.959.')
-check(storste_hoyde(41), 4, 'storste_hoyde(41) skal gi 4.')
+check(storste_hoyde(41), 4)
 
 ## RIGHT ##
 def storste_hoyde(n):

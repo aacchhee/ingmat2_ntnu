@@ -44,7 +44,7 @@ def knekkvekter(stigninger):
 check(knekkvekter([0, 3, -1, 0]), (3, -4, 1), 'Trekanten i fane 4.3 har stigningstallene 0, 3, -1 og 0. Da skal knekkvekter([0, 3, -1, 0]) gi [3, -4, 1]: nytt minus gammelt stigningstall i hver av de tre knekkene.')
 check(__import__('numpy').shape(knekkvekter([0, 2, 0, 1, 0])), (4,), 'Med n stigningstall er det n - 1 knekker. knekkvekter([0, 2, 0, 1, 0]) skal gi en liste med 4 tall. Returnerer du listen etter løkken?')
 check(knekkvekter([0, 2, 0]), (2, -2), 'En rampe med stigning 2 som flater ut: knekkvekter([0, 2, 0]) skal gi [2, -2].')
-check(knekkvekter([0, 0.5, -1.5, 2, 0]), (0.5, -2, 3.5, -2), 'knekkvekter([0, 0.5, -1.5, 2, 0]) skal gi [0.5, -2.0, 3.5, -2.0].')
+check(knekkvekter([0, 0.5, -1.5, 2, 0]), (0.5, -2, 3.5, -2))
 check(knekkvekter([0, 1]), [1], 'Én rampe r(t) har én knekk ved start. knekkvekter([0, 1]) skal gi [1].')
 
 ## RIGHT ##

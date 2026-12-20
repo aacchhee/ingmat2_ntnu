@@ -50,7 +50,7 @@ def indekstabell(m, n):
 
 ## TESTS ##
 check(indekstabell(2, 3), [[0, 1, 2], [3, 4, 5]], 'Fyll tabellen rad for rad. Hver rad har n verdier, så `indekstabell(2, 3)` skal gi radene [0, 1, 2] og [3, 4, 5].')
-check(np.shape(indekstabell(3, 2)), (3, 2), '`indekstabell(3, 2)` skal ha 3 rader og 2 kolonner. Lag tabellen med np.zeros((m, n)).')
+all(check(np.shape(indekstabell(3, 2)), (3, 2), '`indekstabell(3, 2)` skal ha 3 rader og 2 kolonner. Lag tabellen med np.zeros((m, n)).') for np in [__import__('numpy')])
 check(indekstabell(3, 2), [[0, 1], [2, 3], [4, 5]], 'Gang radnummeret i med antall kolonner n.')
 check(indekstabell(3, 4), [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]])
 
@@ -225,9 +225,9 @@ def laplacematrise(m, n, h, k):
 
 ## TESTS ##
 check(laplacematrise(2, 2, 1, 1), [[-4, 1, 1, 0], [1, -4, 0, 1], [1, 0, -4, 1], [0, 1, 1, -4]], 'Punkt 1 står sist i rad 0 og punkt 2 først i rad 1. De er ikke naboer, så `laplacematrise(2, 2, 1, 1)` skal ha 0 på plassene [1, 2] og [2, 1].')
-all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(2, 3, 0.5, 0.25)` skal være en 6×6-matrise med −40 på diagonalen, 4 for naboene i x-retningen og 16 for naboene i y-retningen. Punkt 2 og punkt 3 er ikke naboer.') for m, n, h, k in [(2, 3, 0.5, 0.25)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)]))
+all(all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(2, 3, 0.5, 0.25)` skal være en 6×6-matrise med −40 på diagonalen, 4 for naboene i x-retningen og 16 for naboene i y-retningen. Punkt 2 og punkt 3 er ikke naboer.') for m, n, h, k in [(2, 3, 0.5, 0.25)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)])) for np in [__import__('numpy')])
 check(laplacematrise(3, 1, 0.5, 0.25), [[-40, 4, 0], [4, -40, 4], [0, 4, -40]], 'Med n = 1 har hver rad i tabellen bare ett punkt, så ingen punkter har indre naboer i y-retningen. `laplacematrise(3, 1, 0.5, 0.25)` skal ha −40 på diagonalen og 4 = 1/h² rett ved siden av.')
-all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(3, 4, 0.25, 0.5)` og `laplacematrise(1, 3, 1, 0.5)` skal være lik matrisen L = Lx ⊗ I_n + I_m ⊗ Ly fra fane 7.3. Med n = 4 er for eksempel punkt 3 og punkt 4 ikke naboer.') for m, n, h, k in [(3, 4, 0.25, 0.5), (1, 3, 1, 0.5)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)]))
+all(all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(3, 4, 0.25, 0.5)` og `laplacematrise(1, 3, 1, 0.5)` skal være lik matrisen L = Lx ⊗ I_n + I_m ⊗ Ly fra fane 7.3. Med n = 4 er for eksempel punkt 3 og punkt 4 ikke naboer.') for m, n, h, k in [(3, 4, 0.25, 0.5), (1, 3, 1, 0.5)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)])) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np

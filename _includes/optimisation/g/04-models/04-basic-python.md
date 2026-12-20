@@ -147,10 +147,10 @@ def parabel_anslag(t, maalt, t_ny):
     return a*t_ny + b
 
 ## TESTS ##
-check(parabel_anslag(__import__('numpy').array([0, 1, 2]), __import__('numpy').array([1, 2, 5]), 3), 10, 'Målingene 1, 2 og 5 ligger på parabelen t² + 1, så parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) skal gi 10. Har hver rad tre tall, og bruker du alle tre koeffisientene?', tol=1e-06)
-check(parabel_anslag(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42]), 5), 57, 'Gjennom tre målinger går det nøyaktig én parabel. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57.', tol=1e-06)
-check(parabel_anslag(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 35), 53, 'Med de fem målingene fra fane 4.1 skal parabelens anslag ved t_ny = 35 bli 53 grader. Linjen gir −16 grader.', tol=1e-06)
-check(parabel_anslag(__import__('numpy').array([0, 2, 4, 6]), __import__('numpy').array([80, 70, 64, 62]), 10), 70, 'Målingene 80, 70, 64 og 62 ved t = 0, 2, 4, 6 ligger på parabelen 0,5t² − 6t + 80, så anslaget ved t_ny = 10 skal bli 70. Står koeffisientene i samme rekkefølge som tallene i raden?', tol=1e-06)
+check(parabel_anslag(__import__('numpy').array([0, 1, 2]), __import__('numpy').array([1, 2, 5]), 3), 10, 'Målingene 1, 2 og 5 ligger på parabelen t² + 1, så parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) skal gi 10. Har hver rad tre tall, og bruker du alle tre koeffisientene?', tol=1e-06 / 10)
+check(parabel_anslag(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42]), 5), 57, 'Gjennom tre målinger går det nøyaktig én parabel. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57.', tol=1e-06 / 57)
+check(parabel_anslag(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 35), 53, 'Med de fem målingene fra fane 4.1 skal parabelens anslag ved t_ny = 35 bli 53 grader. Linjen gir −16 grader.', tol=1e-06 / 53)
+check(parabel_anslag(__import__('numpy').array([0, 2, 4, 6]), __import__('numpy').array([80, 70, 64, 62]), 10), 70, 'Målingene 80, 70, 64 og 62 ved t = 0, 2, 4, 6 ligger på parabelen 0,5t² − 6t + 80, så anslaget ved t_ny = 10 skal bli 70. Står koeffisientene i samme rekkefølge som tallene i raden?', tol=1e-06 / 70)
 
 ## RIGHT ##
 import numpy as np

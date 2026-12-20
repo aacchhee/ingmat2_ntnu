@@ -93,8 +93,8 @@ def feilgrense(h):
 ## TESTS ##
 check(feilgrense(0.1), 0.00125, "Feilgrensen er h²/2 ganget med den største verdien av |f''(t)| for t mellom 1 og 1 + h. feilgrense(0.1) skal gi 0.00125.")
 check(feilgrense(-0.19), 0.006189986282578874, "h kan være negativ. Da ligger t mellom 1 + h og 1, og |f''(t)| er størst i t = 1 + h. feilgrense(-0.19) skal gi omtrent 0.00619.")
-check(feilgrense(0.5), 0.03125, 'feilgrense(0.5) skal gi 0.03125.')
-check(feilgrense(-0.36), 0.031640625, 'feilgrense(-0.36) skal gi 0.031640625.')
+check(feilgrense(0.5), 0.03125)
+check(feilgrense(-0.36), 0.031640625)
 all((check(isinstance(g, __import__('numbers').Real) and (not isinstance(g, bool)) and (g >= abs(__import__('math').sqrt(1 + h) - (1 + h / 2))), True, "Feilgrensen skal være minst like stor som den faktiske feilen |√(1 + h) − (1 + h/2)|. Det svikter for h = -0.5 eller h = 0.6. Ta den største verdien av |f''(t)| over hele intervallet.") for h in (-0.5, 0.6) for g in [feilgrense(h)]))
 
 ## RIGHT ##

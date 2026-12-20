@@ -165,7 +165,7 @@ sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
 har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
 **Basic python** har vanligvis fem vurderte oppgaver. I IMAG2024 er det
-seks. I oppgave 6 setter studentene kodelinjer i riktig rekkefølge.
+seks. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å dra dem på plass.
 Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 Endringer her påvirker bare IMAG2024. Bygg den med
 `python scripts/build_courses.py imag2024`.

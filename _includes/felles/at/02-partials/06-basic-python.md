@@ -123,11 +123,11 @@ def derivert(x, y):
     return (hoyre - venstre)/(2*h)
 
 ## TESTS ##
-check(derivert(3, 1), 18, 'Sett inn ∂f/∂x = 3x² + y i stedet for f i linjene hoyre og venstre.', tol=1e-06)
-check(derivert(-1, 3), -6, tol=1e-06)
+check(derivert(3, 1), 18, 'Sett inn ∂f/∂x = 3x² + y i stedet for f i linjene hoyre og venstre.', tol=1e-06 / 18)
+check(derivert(-1, 3), -6, tol=1e-06 / 6)
 check(derivert(0, 5), 0, 'Leddet y i ∂f/∂x er en konstant når y holdes fast, så det blir borte når du deriverer med hensyn på x.', tol=1e-06)
-all((check(derivert(1, y), 6, 'Her avhenger ∂²f/∂x² ikke av y. `derivert(1, -7)`, `derivert(1, 0)` og `derivert(1, 7)` skal alle gi 6.', tol=1e-06) for y in (-7, 0, 7)))
-check(derivert(0.5, -2), 3, tol=1e-06)
+all((check(derivert(1, y), 6, 'Her avhenger ∂²f/∂x² ikke av y. `derivert(1, -7)`, `derivert(1, 0)` og `derivert(1, 7)` skal alle gi 6.', tol=1e-06 / 6) for y in (-7, 0, 7)))
+check(derivert(0.5, -2), 3, tol=1e-06 / 3)
 
 ## RIGHT ##
 def derivert(x, y):
@@ -173,10 +173,10 @@ def bratteste(x, y):
     return stigning.max()
 
 ## TESTS ##
-check(bratteste(2, 1), 32 ** 0.5, 'Når du går i retningen (cos v, sin v), skal både x og y flyttes. `bratteste(2, 1)` skal gi ett tall, omtrent 5.657, som er lengden av gradienten (4, 4).', tol=0.001)
+check(bratteste(2, 1), 32 ** 0.5, 'Når du går i retningen (cos v, sin v), skal både x og y flyttes. `bratteste(2, 1)` skal gi ett tall, omtrent 5.657, som er lengden av gradienten (4, 4).', tol=0.001 / 32 ** 0.5)
 check(bratteste(1, 0), 1, 'Her er gradienten (0, 1), så det er brattest i y-retningen.', tol=0.001)
-check(bratteste(-1, 2), 17 ** 0.5, '`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1).', tol=0.001)
-check(bratteste(2, -0.5), 20 ** 0.5, '`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4).', tol=0.001)
+check(bratteste(-1, 2), 17 ** 0.5, '`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1).', tol=0.001 / 17 ** 0.5)
+check(bratteste(2, -0.5), 20 ** 0.5, '`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4).', tol=0.001 / 20 ** 0.5)
 check(bratteste(-3, 1), 117 ** 0.5, '`bratteste(-3, 1)` skal gi omtrent 10.817, som er lengden av gradienten (-6, 9).', tol=0.001 / 117 ** 0.5)
 
 ## RIGHT ##

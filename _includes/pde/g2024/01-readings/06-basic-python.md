@@ -213,10 +213,10 @@ def tid_til(grense, L):
         t = t + 0.1
 
 ## TESTS ##
-check(tid_til(40, 4), 4.5, 'Temperaturen i midten må regnes ut på nytt hver gang t har fått en ny verdi. `tid_til(40, 4)` skal gi 4.5, like etter halveringstiden 4,49 s fra fane 1.4.', tol=1e-06)
-check(tid_til(30, 2), 2.3, 'Fra 60 til 30 grader halveres forskjellen fra 20 grader to ganger.', tol=1e-06)
-check(tid_til(40, 2), 1.2, 'En kortere stav kjøles raskere ned. Kommer svaret ett steg for sent, må du sjekke rekkefølgen av linjene i løkken.', tol=1e-06)
-check(tid_til(40, 6), 10.2, 'i sekunder, ikke nummeret på runden.', tol=1e-06)
+check(tid_til(40, 4), 4.5, 'Temperaturen i midten må regnes ut på nytt hver gang t har fått en ny verdi. `tid_til(40, 4)` skal gi 4.5, like etter halveringstiden 4,49 s fra fane 1.4.', tol=1e-06 / 4.5)
+check(tid_til(30, 2), 2.3, 'Fra 60 til 30 grader halveres forskjellen fra 20 grader to ganger.', tol=1e-06 / 2.3)
+check(tid_til(40, 2), 1.2, 'En kortere stav kjøles raskere ned. Kommer svaret ett steg for sent, må du sjekke rekkefølgen av linjene i løkken.', tol=1e-06 / 1.2)
+check(tid_til(40, 6), 10.2, 'Gi tiden i sekunder, ikke nummeret på runden.', tol=1e-06 / 10.2)
 all((check(tid_til(60, L), 0, 'Ved t = 0 er midten 60 °C. Da er grensen 60 nådd med en gang, og `tid_til(60, 4)` skal gi 0.', tol=1e-06) for L in (4, 6)))
 
 ## RIGHT ##
