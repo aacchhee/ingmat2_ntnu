@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Fra tid til frekvens
 
@@ -145,4 +145,31 @@ def effekt(a, b):
 ## WRONG ##
 def effekt(a, b):
     return a**2/2
+```
+
+### 6. Feilsøking – For lite effekt fra bølgene {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vi bruker spenningen $v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t)$ volt fra fane 1.6. Motstanden er 1 ohm. Programmet skal finne fourierkoeffisientene $a_1$, $b_2$ og $a_3$ fra 1000 målinger med metoden i fane 1.3. De skal bli $a_1=1$, $b_2=-1/3$ og $a_3=1/2$. Da blir effekten fra bølgene den samme som fra målingene, $49/72\approx0{,}681$ W. Programmet gir for lite effekt fra bølgene. Sammenlign utskriften med disse tallene, og finn feilen. Kjør også med 100 målinger.
+
+```{pyodide-python}
+#| label: debug-fourier-series
+#| task: "Vi bruker spenningen v(t) = cos t - sin(2t)/3 + cos(3t)/2 volt fra fane 1.6. Motstanden er 1 ohm. Programmet skal finne fourierkoeffisientene a1, b2 og a3 fra 1000 målinger med metoden i fane 1.3. De skal bli a1 = 1, b2 = -1/3 og a3 = 1/2. Da blir effekten fra bølgene den samme som fra målingene, 49/72 ≈ 0,681 W. Programmet gir for lite effekt fra bølgene. Sammenlign utskriften med disse tallene, og finn feilen. Kjør også med 100 målinger. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+tid = np.linspace(0, 2*np.pi, 1000, endpoint=False)
+spenning = np.cos(tid) - np.sin(2*tid)/3 + np.cos(3*tid)/2
+
+def koeff_fra_maaling(bolge):
+    return np.mean(spenning*bolge)
+
+a1 = koeff_fra_maaling(np.cos(tid))
+b2 = koeff_fra_maaling(np.sin(2*tid))
+a3 = koeff_fra_maaling(np.cos(3*tid))
+print("a1, b2, a3:", a1, b2, a3)
+print("Fra målingene:", np.mean(spenning**2), "W")
+print("Fra bølgene:", (a1**2 + b2**2 + a3**2)/2, "W")
 ```

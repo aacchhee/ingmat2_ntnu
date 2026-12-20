@@ -175,17 +175,26 @@ Quarto kontrollerer svarene under byggingen. Med
 og alternative studentsvar. Legg gjerne til flere riktige løsninger og typiske
 regnefeil i skriptet.
 
-### Feilsøking i PDE
+### Feilsøking
 
-I hvert ferdige PDE-kapittel får studentene også en sjette oppgave. De
-retter en feil i et vanlig kodevindu uten automatisk vurdering. Opplys om
-feilen i oppgaveteksten og i en kodekommentar. La studenten finne rettingen.
-Hold statiske hint og løsningen utenfor studentens side.
+I hvert ferdige kapittel i PDE, fourieranalyse, Laplace på Gjøvik og optimering
+på Gjøvik får studentene også en sjette oppgave. De retter en feil i et vanlig
+kodevindu uten automatisk vurdering. Opplys om feilen i oppgaveteksten og i en
+kodekommentar. La studenten finne rettingen. Hold statiske hint og løsningen
+utenfor studentens side.
+
+Feilen skal ligge i metoden fra kapitlet, ikke i en skrivefeil. Programmet
+kjører uten feilmelding, men skriver ut et resultat som avviker fra det
+oppgaveteksten sier at vi skal få. Rettingen er én endring i én linje.
+Kontrollen sjekker at feilen står i koden nøyaktig én gang, og at utskriften
+først blir riktig etter rettingen.
 
 | Kapitler | Slik kontrollerer du feilen og rettingen |
 | --- | --- |
 | PDE i Ålesund og Trondheim | Kjør `quarto render` og deretter `python scripts/check-examples.py`. |
-| PDE i IMAG2024 | Kjør `python scripts/check-gjovik.py` direkte på kildefilene. |
+| PDE i IMAG2024 og optimering på Gjøvik | Kjør `python scripts/check-gjovik.py` direkte på kildefilene. |
+| Fourieranalyse | Kjør `python scripts/check-fourier.py` direkte på kildefilene. |
+| Laplace på Gjøvik | Kjør `python scripts/check-laplace.py` direkte på kildefilene. |
 
 ### KI-tilbakemelding
 
@@ -324,7 +333,7 @@ Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
 Bygg alle seks med
 `python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Kjør `python scripts/check-fourier.py` med NumPy og Matplotlib for å kontrollere
-beregningene og figurene. Lydforsøket lager tonene i nettleseren.
+beregningene, figurene og feilsøkingsoppgavene. Lydforsøket lager tonene i nettleseren.
 
 ### Laplacetransformasjon på Gjøvik
 
@@ -333,14 +342,16 @@ Rediger tekst, kodevinduer og oppgaver i fanefilene under `_includes/laplace/g/`
 oppdater beskrivelsen i `module.yml` når innholdet endres. Hvert kodevindu
 kan kjøres for seg. Bygg emnet med `python scripts/build_courses.py imag2012`.
 Kjør `python scripts/check-laplace.py` med NumPy, Matplotlib, SciPy og
-SymPy installert for å kontrollere eksemplene direkte fra kildene.
+SymPy installert for å kontrollere eksemplene og feilsøkingsoppgavene direkte
+fra kildene.
 
 ### Optimering på Gjøvik
 
 IMAG2023 henter sju kapitler fra `modules/optimisation/g/`. Studentene
 undersøker ett eksempel for hånd, prøver det i et kodevindu og tolker
 resultatet. De fem oppgavene i **Basic python** trener på små deler av
-beregningen. Bygg med `python scripts/build_courses.py imag2023`.
+beregningen. I den sjette oppgaven finner og retter studentene en feil i
+metoden. Bygg med `python scripts/build_courses.py imag2023`.
 
 Regneeksemplene kan følges for hånd. Koden som tegner figurene med Matplotlib,
 er synlig fra starten. Referansefigurene ligger sammen
@@ -348,8 +359,8 @@ med fanefilene i `_includes/optimisation/g/` som WebP-filer. Tegneprogrammene ka
 de korte eksemplene.
 Etter endringer i tegnekoden lager du figurene på nytt med
 `python scripts/check-gjovik.py --figures`. Uten `--figures` kontrollerer
-skriptet regneeksemplene i optimering for IMAG2023 og PDE for IMAG2024 uten å skrive
-filer. Begge deler krever NumPy, Matplotlib og SciPy.
+skriptet regneeksemplene og feilsøkingsoppgavene i optimering for IMAG2023 og
+PDE for IMAG2024 uten å skrive filer. Begge deler krever NumPy, Matplotlib og SciPy.
 
 ## Lisens
 

@@ -1,4 +1,4 @@
-I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Tilbud på alle ressursene
 
@@ -140,4 +140,29 @@ def grense(tak):
 def grense(tak):
     antall = tak // 200
     return antall
+```
+
+### 6. Feilsøking – Negativ pris per plass {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, så begge priskravene skal gjelde med likhet: $u+20v=25$ og $u+12v=20$. Ligningene løses med `lstsq` som i kapittel 3. Tilbudet for alle ressursene skal da bli 2625 kr, like mye som den største inntekten. I stedet blir prisen per plass negativ. Sett prisene fra utskriften inn i de to ligningene. Hvilke ligninger har programmet egentlig løst? Kjør også med 1808 kg plast. Da skal tilbudet øke med 5 kr, som inntekten i kapittel 6.
+
+```{pyodide-python}
+#| label: debug-opti-g-dual
+#| task: "Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, så begge priskravene skal gjelde med likhet: $u+20v=25$ og $u+12v=20$. Ligningene løses med `lstsq` som i kapittel 3. Tilbudet for alle ressursene skal da bli 2625 kr, like mye som den største inntekten. I stedet blir prisen per plass negativ. Sett prisene fra utskriften inn i de to ligningene. Hvilke ligninger har programmet egentlig løst? Kjør også med 1808 kg plast. Da skal tilbudet øke med 5 kr, som inntekten i kapittel 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+# Rader: plass og plast. Kolonner: ølglass og champagneglass.
+bruk = np.array([[1, 1], [20, 12]])
+inntekt_kasse = [25, 20]
+plast = 1800
+
+# Begge kassetypene lages, så begge priskravene gjelder med likhet.
+u, v = np.linalg.lstsq(bruk, inntekt_kasse, rcond=None)[0]
+print("Pris per plass i kr", round(u, 3))
+print("Pris per kg plast i kr", round(v, 3))
+print("Tilbud for alle ressursene i kr", round(120*u + plast*v, 2))
 ```

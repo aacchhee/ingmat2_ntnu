@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Til desibel
 
@@ -151,4 +151,28 @@ import math
 
 def resonans(A, n):
     return A*math.pi
+```
+
+### 6. Feilsøking – Et filter som forsterker {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme.
+
+```{pyodide-python}
+#| label: debug-laplace-g-filters
+#| task: "Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+R = 4         # motstand i ohm
+knekk = 1000  # begge knekkene i rad/s
+C = 1/(knekk*R)
+L = 1/(knekk**2*C)
+print(f"C = {1e6*C:.1f} µF og L = {1e3*L:.1f} mH")
+for omega in [100, 1000, 1554]:
+    s = 1j*omega
+    H = s**2 / (s**2 + s/(R*C) + 1/(L*C))
+    print(f"{omega} rad/s: {20*np.log10(np.abs(H)):.2f} dB")
 ```

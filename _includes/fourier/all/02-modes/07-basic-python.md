@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Odde utvidelse
 
@@ -157,4 +157,28 @@ import math
 
 def demping(n, t):
     return math.exp(-math.pi**2*t)
+```
+
+### 6. Feilsøking – Strengen får feil koeffisienter {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Strengen i fane 2.4 er festet i begge ender. Den starter med formen $g(x)=\sin(4\pi x)-3\sin(\pi x)$ for $0<x<1$. Der leste vi av $b_1=-3$ og $b_4=1$, mens $b_2$ og $b_3$ er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til $a=1$. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen $g(x)=x/2$ fra fane 2.5. Da skal du få omtrent $0{,}318$ for $n=1$ og $-0{,}159$ for $n=2$.
+
+```{pyodide-python}
+#| label: debug-fourier-modes
+#| task: "Strengen i fane 2.4 er festet i begge ender. Den starter med formen g(x) = sin(4πx) - 3 sin(πx) for 0 < x < 1. Der leste vi av b_1 = -3 og b_4 = 1, mens b_2 og b_3 er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til a = 1. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen g(x) = x/2 fra fane 2.5. Da skal du få omtrent 0,318 for n = 1 og -0,159 for n = 2. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+a = 1
+x = np.linspace(0, a, 1000, endpoint=False)
+g = np.sin(4*np.pi*x) - 3*np.sin(np.pi*x)
+for n in range(1, 5):
+    k = n*np.pi/a
+    # Integralet fra 0 til a er a ganger gjennomsnittet.
+    integral = a*np.mean(g*np.cos(k*x))
+    b = 2/a*integral
+    print(n, round(b, 3))
 ```

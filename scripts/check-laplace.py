@@ -13,13 +13,35 @@ import sympy as sp
 
 from overview import module
 from chapters import lesson_text
+from check_debugging import check_printed_repair
+
+# Mistake, one-line repair and a line that only the repaired program prints.
+REPAIRS = {
+    "transform": ("rampe_transform(s + d)", "np.exp(-s*d) * rampe_transform(s)",
+                  "s = 0.5: F(s) = 2.837\ns = 1: F(s) = 1.547\ns = 2: F(s) = 0.615"),
+    "rules": ("return np.exp(-d*s) / s**2", "return np.exp(-d*s) * (1/s**2 + d/s)",
+              "s = 0.001: F(s) = 7.479"),
+    "inverse": ("s = p", "s = -p", "y(0) = 2.0\ny'(0) = -1.0"),
+    "impulse": ("startverdi = 1", "startverdi = 0", "s = 1: fra regelen 1.494, fra hoppene 1.494"),
+    "response": ("s = w", "s = 1j*w",
+                 "ω = 1: K = 2.00, fase = -53.1 grader\nω = 2: K = 1.25, fase = -90.0 grader"),
+    "filters": ("C = 1/(knekk*R)", "C = 1/(2*knekk*R)", "1000 rad/s: -6.02 dB"),
+}
 
 
 def run_examples():
     examples = {}
-    for path in module("laplace/g")["paths"].values():
+    for slug, path in module("laplace/g")["paths"].items():
+        debugging = []
         for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", lesson_text(path), re.M | re.S):
-            label = re.search(r"^#\| label: laplace-(.+)$", code, re.M)[1]
+            label = re.search(r"^#\| label: (\S+)$", code, re.M)[1]
+            if label.startswith("debug-"):
+                assert label == f"debug-laplace-g-{slug}", label
+                check_printed_repair(label, code, *REPAIRS[slug])
+                debugging.append(label)
+                continue
+            assert label.startswith("laplace-"), label
+            label = label.removeprefix("laplace-")
             assert label not in examples, label
             env = {}
             with redirect_stdout(StringIO()):
@@ -29,6 +51,8 @@ def run_examples():
                 plt.gcf().canvas.draw()
             plt.close("all")
             examples[label] = env
+        # Each chapter ends with one debugging task in Basic python.
+        assert len(debugging) == 1, slug
     return examples
 
 
@@ -81,4 +105,5 @@ def check(data):
 
 if __name__ == "__main__":
     check(run_examples())
-    print("Checked 16 standalone Laplace examples, including the circuit and lossless resonance.")
+    print("Checked 16 standalone Laplace examples, including the circuit and lossless resonance, "
+          f"and {len(REPAIRS)} debugging tasks.")

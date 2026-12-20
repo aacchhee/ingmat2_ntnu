@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. En enkel pol
 
@@ -153,4 +153,36 @@ import math
 
 def trippel(t):
     return t**2*math.exp(-t)
+```
+
+### 6. Feilsøking – En løsning som starter feil {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet spalter $Y(s)=(2s^2+7s+9)/(s(s+1)(s+3))$ fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i $y(0)=2$ med stigning $y'(0)=-1$ og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise $y(0)=0$ og $y'(0)=0$.
+
+```{pyodide-python}
+#| label: debug-laplace-g-inverse
+#| task: "Programmet spalter Y(s)=(2s^2+7s+9)/(s(s+1)(s+3)) fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i y(0)=2 med stigning y'(0)=-1 og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise y(0)=0 og y'(0)=0. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import math
+
+# Y(s) = (2s^2+7s+9)/(s(s+1)(s+3)) fra fane 3.2
+def delbrok_koeff(p, q, r):
+    # Ganger vi Y med s+p, står s+q og s+r igjen i nevneren.
+    s = p
+    return (2*s**2 + 7*s + 9)/((s+q)*(s+r))
+
+k0 = delbrok_koeff(0, 1, 3)
+k1 = delbrok_koeff(1, 0, 3)
+k3 = delbrok_koeff(3, 0, 1)
+
+def delbrok_y(t):
+    return k0 + k1*math.exp(-t) + k3*math.exp(-3*t)
+
+print("Koeffisienter:", k0, k1, k3)
+print("y(0) =", delbrok_y(0))
+print("y'(0) =", -k1 - 3*k3)
+print(f"y(10) = {delbrok_y(10):.3f}")
 ```

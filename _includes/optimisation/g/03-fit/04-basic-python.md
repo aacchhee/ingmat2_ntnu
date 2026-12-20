@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Temperatur ved tiden t
 
@@ -133,4 +133,28 @@ def anslag(t):
 ## WRONG ##
 def anslag(t):
     return 0.5*t+0.5
+```
+
+### 6. Feilsøking – En linje med for stor kvadratsum {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er $a=0{,}5$ og $b=0{,}5$ med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli $T(t)=0{,}7t+0{,}1$.
+
+```{pyodide-python}
+#| label: debug-opti-g-fit
+#| task: "Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er $a=0{,}5$ og $b=0{,}5$ med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli $T(t)=0{,}7t+0{,}1$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+t = np.array([1, 2, 3, 4, 5])
+maalt = np.array([1, 1, 3, 2, 3])
+# Normalligningene: tallene foran a og b, og høyresidene
+venstre = [[sum(t**2), sum(t)],
+           [sum(t), 1]]
+hoyre = [sum(t*maalt), sum(maalt)]
+a, b = np.linalg.lstsq(venstre, hoyre, rcond=None)[0]
+print("a og b:", round(a, 2), round(b, 2))
+print("Kvadratsum:", round(sum((a*t + b - maalt)**2), 2))
 ```

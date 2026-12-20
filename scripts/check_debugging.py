@@ -26,6 +26,19 @@ CASES = {
 }
 
 
+def check_printed_repair(label, code, mistake, repair, expected):
+    """The starter code hides the expected printout and the one-line repair shows it."""
+    assert code.count(mistake) == 1, label
+    printed = []
+    for source in (code, code.replace(mistake, repair)):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            exec(compile(source, label, "exec"), {})
+        plt.close("all")
+        printed.append(output.getvalue())
+    assert expected not in printed[0], label
+    assert expected in printed[1], label
+
+
 def check_debugging(number, code):
     name, mistake, repair, tolerance, cases = CASES[number]
     assert code.count(mistake) == 1, name

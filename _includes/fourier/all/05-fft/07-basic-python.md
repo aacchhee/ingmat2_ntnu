@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Tid mellom prøver
 
@@ -143,4 +143,29 @@ def lavpass(hz, verdi):
 ## WRONG ##
 def lavpass(hz, verdi):
     return 0 if hz > 800 else verdi
+```
+
+### 6. Feilsøking – Toner som flytter seg {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med `N = 16000`, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler.
+
+```{pyodide-python}
+#| label: debug-fourier-fft
+#| task: "Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med N = 16000, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+rate = 8000
+N = 4000
+t = np.arange(N)/rate
+lyd = np.sin(2*np.pi*440*t) + 0.5*np.sin(2*np.pi*1200*t)
+F = np.fft.fft(lyd)
+hz = np.fft.fftfreq(N, d=1/N)
+print("Måletid:", N/rate, "s")
+for k in range(N):
+    if abs(F[k])/N > 0.1:
+        print("Topp ved", round(hz[k]), "Hz med høyde", round(abs(F[k])/N, 2))
 ```

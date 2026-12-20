@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Fra pådrag til respons
 
@@ -145,4 +145,28 @@ import math
 
 def varig(t):
     return 8*math.exp(-t)-5*math.exp(-2*t)-3*math.cos(2*t)-math.sin(2*t)
+```
+
+### 6. Feilsøking – En fase som alltid er null {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal finne forsterkningen $K$ og faseforskyvningen når en sinus med vinkelfrekvens $\omega$ går gjennom systemet $H(s)=10/(s^2+4s+4)$ fra fane 5.4. Utskriften skal stemme med tabellen der. For $\omega=1$ skal $K$ bli 2 og fasen $-53{,}1^\circ$. For $\omega=2$ skal $K$ bli 1,25 og fasen $-90^\circ$. Finn ut hvorfor bare raden for $\omega=0$ stemmer, og hvorfor fasen alltid blir null. Kjør også med $\omega=4$. Da skal $K$ bli 0,5 og fasen ligge mellom $-90^\circ$ og $-180^\circ$.
+
+```{pyodide-python}
+#| label: debug-laplace-g-response
+#| task: "Programmet skal finne forsterkningen K og faseforskyvningen når en sinus med vinkelfrekvens ω går gjennom systemet H(s)=10/(s^2+4s+4) fra fane 5.4. Utskriften skal stemme med tabellen der. For ω=1 skal K bli 2 og fasen -53,1 grader. For ω=2 skal K bli 1,25 og fasen -90 grader. Finn ut hvorfor bare raden for ω=0 stemmer, og hvorfor fasen alltid blir null. Kjør også med ω=4. Da skal K bli 0,5 og fasen ligge mellom -90 og -180 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import math
+
+def overforing(s):
+    return 10 / (s**2 + 4*s + 4)
+
+for w in [0, 1, 2]:
+    s = w
+    H = overforing(s)
+    K = abs(H)
+    fase = math.degrees(math.atan2(H.imag, H.real))
+    print(f"ω = {w}: K = {K:.2f}, fase = {fase:.1f} grader")
 ```

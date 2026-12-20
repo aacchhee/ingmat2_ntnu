@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Vekten til en impuls
 
@@ -148,4 +148,32 @@ import math
 
 def kondensator(t):
     return 10*math.sin(t)
+```
+
+### 6. Feilsøking – Den deriverte på to måter {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Signalet i fane 4.3 hopper fra 0 til 1 ved $t=0$. Programmet finner transformen av den deriverte $f'$ på to måter. Den første bruker regelen for derivasjon med $F(s)$ fra fane 4.3. Den andre leser av den skrå delen og impulsene 1, 3 og $-8$ i figuren der. De to tallene skal være like for hver $s$. For store $s$ teller nesten bare det som skjer ved $t=0$, så begge skal nærme seg 1. Startkoden gir i stedet en forskjell på nøyaktig 1. Hvilket signal har transform 1? Kjør også med $s=0{,}5$.
+
+```{pyodide-python}
+#| label: debug-laplace-g-impulse
+#| task: "Signalet i fane 4.3 hopper fra 0 til 1 ved t = 0. Programmet finner transformen av den deriverte f' på to måter. Den første bruker regelen for derivasjon med F(s) fra fane 4.3. Den andre leser av den skrå delen og impulsene 1, 3 og -8 i figuren der. De to tallene skal være like for hver s. For store s teller nesten bare det som skjer ved t = 0, så begge skal nærme seg 1. Startkoden gir i stedet en forskjell på nøyaktig 1. Hvilket signal har transform 1? Kjør også med s = 0,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+def fra_formel(s):
+    # F(s) for signalet i fane 4.3
+    return 1/s + (3/s + 2/s**2)*np.exp(-2*s) - (8/s + 2/s**2)*np.exp(-4*s)
+
+def fra_hopp(s):
+    # Den skrå delen av f' og impulsene 1, 3 og -8 ved t = 0, 2 og 4
+    skraa = 2*(np.exp(-2*s) - np.exp(-4*s))/s
+    return skraa + 1 + 3*np.exp(-2*s) - 8*np.exp(-4*s)
+
+startverdi = 1
+for s in (1, 2, 4):
+    regel = s*fra_formel(s) - startverdi
+    print(f"s = {s}: fra regelen {regel:.3f}, fra hoppene {fra_hopp(s):.3f}")
 ```

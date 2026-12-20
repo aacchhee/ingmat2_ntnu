@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Måling i et tidsvindu
 
@@ -136,4 +136,31 @@ def sinus(a, s):
 ## WRONG ##
 def sinus(a, s):
     return 1 / (s**2+1)
+```
+
+### 6. Feilsøking – Et tidsvindu med for stor transform {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal finne transformen $F(s)$ av målingen i fane 2.1. Målingen er $t$ fra og med tiden 1 til rett før 4. Funksjonen `kant` skal gi transformen av $t\,u(t-d)$. For positive $s$ er vekten $e^{-st}$ aldri større enn 1. Den går mot 1 når $s$ går mot null. Derfor kan $F(s)$ ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små $s$. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5.
+
+```{pyodide-python}
+#| label: debug-laplace-g-rules
+#| task: "Programmet skal finne transformen F(s) av målingen i fane 2.1. Målingen er t fra og med tiden 1 til rett før 4. Funksjonen kant skal gi transformen av t·u(t-d). For positive s er vekten e^(-st) aldri større enn 1. Den går mot 1 når s går mot null. Derfor kan F(s) ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små s. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+fra, til = 1, 4
+
+def kant(s, d):
+    # Transformen av t*u(t-d), altså målingen t fra og med tiden d.
+    return np.exp(-d*s) / s**2
+
+def vindu_transform(s):
+    return kant(s, fra) - kant(s, til)
+
+print("Areal under målingen:", (til**2 - fra**2)/2)
+for s in (1, 0.1, 0.01, 0.001):
+    print(f"s = {s}: F(s) = {vindu_transform(s):.3f}")
 ```

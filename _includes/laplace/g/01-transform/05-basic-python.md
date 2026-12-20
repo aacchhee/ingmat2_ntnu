@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Et konstant signal
 
@@ -135,4 +135,33 @@ def puls(t):
 ## WRONG ##
 def puls(t):
     return 3*max(t, 0) - 4*max(t-1, 0)
+```
+
+### 6. Feilsøking – En transform som blir for stor {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal regne ut laplacetransformen $F(s)$ av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten $e^{-st}$ er høyst 1 når $s>0$. Derfor må $F(s)$ være mindre enn arealet 6. Utskriften gir et større tall ved $s=0{,}5$. Finn feilen. Kjør også med $s=0{,}01$. Da skal $F(s)$ ligge like under 6.
+
+```{pyodide-python}
+#| label: debug-laplace-g-transform
+#| task: "Programmet skal regne ut laplacetransformen F(s) av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten e^(-st) er høyst 1 når s>0. Derfor må F(s) være mindre enn arealet 6. Utskriften gir et større tall ved s=0,5. Finn feilen. Kjør også med s=0,01. Da skal F(s) ligge like under 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+def rampe_transform(s):
+    # Transformen av rampen r(t) fra tabellen.
+    return 1 / s**2
+
+def forsinket_rampe(s, d):
+    # Transformen av rampen r(t-d), som slås på ved tiden d.
+    return rampe_transform(s + d)
+
+def trekant_transform(s):
+    # Trekantpulsen er 3r(t) - 4r(t-1) + r(t-4).
+    return 3*forsinket_rampe(s, 0) - 4*forsinket_rampe(s, 1) + forsinket_rampe(s, 4)
+
+for s in (0.5, 1, 2):
+    print(f"s = {s}: F(s) = {trekant_transform(s):.3f}")
 ```

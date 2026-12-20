@@ -11,6 +11,18 @@ from numpy.testing import assert_allclose
 
 from overview import module
 from chapters import lesson_text
+from check_debugging import check_printed_repair
+
+# Mistake, one-line repair and a line that only the repaired program prints.
+REPAIRS = {
+    "series": ("return np.mean(", "return 2*np.mean(", "Fra bølgene: 0.6805"),
+    "modes": ("np.cos(k*x)", "np.sin(k*x)", "1 -3.0"),
+    "spectrum": ("np.exp(1j*omega*tidspunkt))", "np.exp(1j*omega*tidspunkt))/(2*np.pi)",
+                 "Tid 0   Verdi 1.0\nTid 0.5   Verdi 1.0\nTid 1   Verdi 0.5\nTid 2   Verdi 0.0"),
+    "convolution": ("stottider - lesetid", "lesetid - stottider",
+                    "Tid 1   Avlesning 0.865\nTid 2   Avlesning 0.318"),
+    "fft": ("d=1/N", "d=1/rate", "Topp ved 440 Hz med høyde 0.5"),
+}
 
 
 def run_example(code, label):
@@ -26,13 +38,21 @@ def run_example(code, label):
 
 def examples():
     data = {}
-    for week, path in enumerate(module("fourier")["paths"].values(), 1):
+    for week, (slug, path) in enumerate(module("fourier")["paths"].items(), 1):
         text = lesson_text(path)
         assert text.count("::: {.panel-tabset}") == 1
         assert text.count("```{py-exercise}") == 5
         assert f"## {week}.7 Basic python " in text
+        debugging = []
         for code in re.findall(r"^```\{pyodide-python\}\n(.*?)^```", text, re.M | re.S):
-            label = re.search(r"^#\| label: fourier-(.+)$", code, re.M)[1]
+            label = re.search(r"^#\| label: (\S+)$", code, re.M)[1]
+            if label.startswith("debug-"):
+                assert label == f"debug-fourier-{slug}", label
+                check_printed_repair(label, code, *REPAIRS[slug])
+                debugging.append(label)
+                continue
+            assert label.startswith("fourier-"), label
+            label = label.removeprefix("fourier-")
             assert label not in data, label
             data[label] = run_example(code, label)
             if label == "effekt":
@@ -45,6 +65,8 @@ def examples():
                 assert_allclose(changed["spekter"].get_xlim(), [435, 446])
                 amplitude = abs(changed["F"])/len(changed["lyd"])
                 assert_allclose(amplitude[440:442], [0.31848, 0.31814], atol=1e-5)
+        # Each week ends with one debugging task in Basic python.
+        assert len(debugging) == 1, slug
     return data
 
 
@@ -125,4 +147,5 @@ if __name__ == "__main__":
     series(data)
     transforms(data)
     samples(data)
-    print(f"Checked {len(data)} Fourier examples, including the PDE solutions and both filters.")
+    print(f"Checked {len(data)} Fourier examples, including the PDE solutions and both filters, "
+          f"and {len(REPAIRS)} debugging tasks.")

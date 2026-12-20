@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Lengden av en pil
 
@@ -159,4 +159,26 @@ import math
 
 def puls(w):
     return 0 if w == 0 else 2*math.sin(w)/w
+```
+
+### 6. Feilsøking – En puls som blir for høy {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av $2\sin(\omega)/\omega$. Pulsen har høyde 1 for $|t|<1$ og 0 for $|t|>1$. I kanten $t=1$ skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen $2/(1+\omega^2)$ fra fane 3.5. Da skal du få $e^{-|t|}$, som er 1 ved $t=0$ og omtrent 0,37 ved $t=1$.
+
+```{pyodide-python}
+#| label: debug-fourier-spectrum
+#| task: "Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av 2sin(ω)/ω. Pulsen har høyde 1 for |t| < 1 og 0 for |t| > 1. I kanten t = 1 skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen 2/(1+ω²) fra fane 3.5. Da skal du få e^(-|t|), som er 1 ved t = 0 og omtrent 0,37 ved t = 1. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+grense = 2500
+omega = np.linspace(-grense, grense, 500001)
+spekter = 2*np.sinc(omega/np.pi)
+for tidspunkt in [0, 0.5, 1, 2]:
+    # Integralet er bredden ganger gjennomsnittet.
+    hoyde = 2*grense*np.mean(spekter*np.exp(1j*omega*tidspunkt))
+    print("Tid", tidspunkt, "  Verdi", round(hoyde.real, 2))
 ```

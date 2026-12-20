@@ -1,4 +1,4 @@
-I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Inntekt fra glass
 
@@ -138,4 +138,33 @@ def flest(x):
 ## WRONG ##
 def flest(x):
     return 120 - x
+```
+
+### 6. Feilsøking – En plan som bruker for mye plast {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet skal løse modellen for glassfabrikken fra fane 6.1 med `linprog`. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr.
+
+```{pyodide-python}
+#| label: debug-opti-g-linear
+#| task: "Programmet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+from scipy.optimize import linprog
+
+plast_kg = 1800
+losning = linprog([-25, -20],
+                  A_ub=[[1, 20], [1, 12]],
+                  b_ub=[120, plast_kg],
+                  bounds=(0, None), method="highs-ipm")
+
+if losning.success:
+    x, y = losning.x
+    print("Kasser med ølglass og champagneglass", round(x), round(y))
+    print("Største inntekt i kr", round(-losning.fun))
+    print("Ledige plasser", round(120 - (x + y)))
+    print("Plast igjen i kg", round(plast_kg - (20*x + 12*y)))
+else:
+    print(losning.message)
 ```

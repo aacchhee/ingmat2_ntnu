@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
 
 #### 1. Fall i temperatur
 
@@ -152,4 +152,32 @@ import math
 
 def bidrag(t, k, maalt):
     return 20+60*math.exp(-k*t)-maalt
+```
+
+### 6. Feilsøking – En kopp som kjøles for fort {#feilsoking}
+
+**Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
+
+Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10.
+
+```{pyodide-python}
+#| label: debug-opti-g-models
+#| task: "Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: basic-python
+# Feilsøking. Startkoden har én feil.
+import numpy as np
+
+t = np.array([0, 5, 10, 15, 20])
+maalt = np.array([80, 57, 42, 33, 28])
+
+def kvadratsum(k):
+    avvikene = 20 + 60*np.exp(-k*t) - maalt
+    return sum(avvikene)
+
+beste_rate = 0.01
+for rate in np.linspace(0.01, 0.20, 20):
+    if kvadratsum(rate) < kvadratsum(beste_rate):
+        beste_rate = rate
+print("Beste rate:", round(beste_rate, 2))
+print("Kvadratsum:", round(kvadratsum(beste_rate), 2))
 ```

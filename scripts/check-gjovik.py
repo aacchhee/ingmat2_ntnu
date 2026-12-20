@@ -50,7 +50,7 @@ def examples(name, figures=False):
 
 
 def optimisation(data):
-    assert len(data) == 38
+    assert len(data) == 45
     profile = data["opti-g-search-profil"]
     assert profile["i"] == 4
     changed = run(profile["source"].replace("[2, 0, 1", "[-2, 0, 1"), "new low")
@@ -108,6 +108,28 @@ def optimisation(data):
     plans = data["opti-g-dual-skruer"]["printed"].splitlines()[1:]
     assert sorted(row for row in plans if row.endswith(" 800")) == ["1 2 800", "2 0 800"]
     assert max(int(row.split()[-1]) for row in plans) == 800
+
+    # Each debugging task must demonstrate the error before the repair.
+    repairs = {
+        "search": ("best = 0", "best = flyttet_skal(-1, -1)", "Minste verdi: 4.0"),
+        "descent": ("hoyde(x, y) < tol", "gradientlengde < tol", "Stopper etter 10 steg"),
+        "fit": ("[sum(t), 1]]", "[sum(t), len(t)]]", "a og b: 0.5 0.5\nKvadratsum: 1.5"),
+        "models": ("sum(avvikene)", "sum(avvikene**2)", "Beste rate: 0.1\nKvadratsum: 0.54"),
+        "constraints": ("vx, vy = 1, 1", "vx, vy = 1, -1",
+                        "Punkt 0 2   Endringsrate -4\nPunkt 1 1   Endringsrate 0"),
+        "linear": ("[[1, 20], [1, 12]]", "[[1, 1], [20, 12]]",
+                   "Kasser med ølglass og champagneglass 45 75\nStørste inntekt i kr 2625"),
+        "dual": ("lstsq(bruk,", "lstsq(bruk.T,",
+                 "Pris per plass i kr 12.5\nPris per kg plast i kr 0.625\n"
+                 "Tilbud for alle ressursene i kr 2625.0"),
+    }
+    assert sorted(label for label in data if label.startswith("debug-")) == \
+        sorted("debug-opti-g-" + slug for slug in repairs)
+    for slug, (mistake, repair, expected) in repairs.items():
+        cell = data["debug-opti-g-" + slug]
+        assert cell["source"].count(mistake) == 1, slug
+        assert expected not in cell["printed"], slug
+        assert expected in run(cell["source"].replace(mistake, repair), slug)["printed"], slug
 
 
 def weekly_problems(data):
@@ -250,4 +272,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     optimisation(examples("optimisation/g", args.figures))
     pde(examples("pde/g2024"))
-    print("Checked 38 optimisation examples and 37 PDE cells, including three animations.")
+    print("Checked 45 optimisation cells and 37 PDE cells, including three animations "
+          "and 13 debugging tasks.")
