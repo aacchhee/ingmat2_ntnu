@@ -48,7 +48,7 @@ Rad 2 gir for eksempel $(U_1-2U_2+U_3)/h^2$. For å få med begge endepunktene m
 
 Med `np.diag` kan vi fylle ut én diagonal om gangen. Sammenlign matrisen som skrives ut med uttrykket over. Husk faktoren $1/h^2$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson1d-matrix-diagonals
 import numpy as np
 import matplotlib.pyplot as plt
@@ -99,7 +99,7 @@ plt.show()
 
 Vi kan også fylle ut matrisen med en `for`-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med `m = 4` gir `range(m - 1)` indeksene 0, 1 og 2. Første runde setter vi $-2$ på plass `[0, 0]` og $1$ på plassene `[0, 1]` og `[1, 0]`. Hvilke tre plasser fyller vi i neste runde? I [kapittel 7](pde-07-poisson2d.qmd#row-by-row) bruker vi løkker for å holde styr på naboer i to retninger.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson1d-matrix-loop
 # Kjør først vinduet som lager gitteret x.
 import numpy as np

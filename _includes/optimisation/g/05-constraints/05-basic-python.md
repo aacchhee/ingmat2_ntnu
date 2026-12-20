@@ -4,7 +4,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 `vei(x)` skal finne $y$-koordinaten til punktet på veien fra fane 5.1 når vi velger $x$. Veien følger linjen $x+y=2$, så kravet bestemmer $y$. Løs kravet for $y$, som i fane 5.1, og returner $y$. Når `x` er et tall, blir svaret et tall. For eksempel skal `vei(0.5)` gi 1,5. Når `x` er en NumPy-array med flere $x$-verdier, skal svaret bli en array med én $y$-verdi for hver $x$. Det skjer av seg selv når du returnerer en formel i `x`, uten `if` og løkker.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-constraints-road-point
 #| caption: Et punkt på veien
 #| task: "vei(x) skal finne $y$-koordinaten til punktet på veien fra fane 5.1 når vi velger $x$. Veien følger linjen $x+y=2$, så kravet bestemmer $y$. Løs kravet for $y$, som i fane 5.1, og returner $y$. Når x er et tall, blir svaret et tall. For eksempel skal vei(0.5) gi 1,5. Når x er en NumPy-array med flere $x$-verdier, skal svaret bli en array med én $y$-verdi for hver $x$. Det skjer av seg selv når du returnerer en formel i x, uten if og løkker."
@@ -30,7 +30,7 @@ def vei(x):
 
 `veisok(a, b, n)` skal finne punktet på veien $x+y=2$ som ligger nærmest hytta i origo, med et gittersøk som i fane 1.3. Langs veien er $y=2-x$ bestemt av $x$, som i fane 5.1. Derfor trenger vi bare et gitter for $x$. Returner punktet som et par `(x, y)`. Lag `n` verdier av $x$ fra `a` til `b` med `np.linspace`, og regn ut $y=2-x$ for alle på én gang, som i oppgave 1. Regn så ut kvadratet av avstanden til hytta, $x^2+y^2$, for alle punktene. Finn plassen til den minste verdien med `np.argmin`, som i fane 1.2, og returner $x$ og $y$ på denne plassen. For eksempel gir `veisok(0, 2, 5)` $x$-verdiene 0; 0,5; 1; 1,5 og 2. Kvadratene av avstandene blir 4; 2,5; 2; 2,5 og 4, så svaret er $(1,1)$. Her er $a<b$, og $n$ er et helt tall minst 2.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-constraints-road-search
 #| caption: Søk langs veien
 #| task: "veisok(a, b, n) skal finne punktet på veien $x+y=2$ som ligger nærmest hytta i origo, med et gittersøk som i fane 1.3. Langs veien er $y=2-x$ bestemt av $x$, som i fane 5.1. Derfor trenger vi bare et gitter for $x$. Returner punktet som et par (x, y). Lag n verdier av $x$ fra a til b med np.linspace, og regn ut $y=2-x$ for alle på én gang, som i oppgave 1. Regn så ut kvadratet av avstanden til hytta, $x^2+y^2$, for alle punktene. Finn plassen til den minste verdien med np.argmin, som i fane 1.2, og returner $x$ og $y$ på denne plassen. For eksempel gir veisok(0, 2, 5) $x$-verdiene 0; 0,5; 1; 1,5 og 2. Kvadratene av avstandene blir 4; 2,5; 2; 2,5 og 4, så svaret er $(1,1)$. Her er $a<b$, og $n$ er et helt tall minst 2."
@@ -71,7 +71,7 @@ def veisok(a, b, n):
 
 `lagrange_avvik(x, y, lam)` skal regne ut avvikene i Lagranges betingelser $\nabla f=\lambda\nabla g$ og $g=0$, slik programmet i fane 5.2 gjør for veien. Vi bruker sirkelproblemet fra fane 5.3, med $f(x,y)=(x-1)^2+(y-2)^2$ og $g(x,y)=x^2+y^2-1$. Gradientene er $\nabla f=(2(x-1),\,2(y-2))$ og $\nabla g=(2x,\,2y)$. Bruk dem slik de står her, uten å dele på 2. Returner en NumPy-array med tre tall: de to komponentene av $\nabla f-\lambda\nabla g$ og verdien av $g$. Her står `lam` for $\lambda$. I et kandidatpunkt er alle tre tallene null. Lag gradientene med `np.array`. Da kan du regne ut $\nabla f-\lambda\nabla g$ på én linje, som med vektorer. For eksempel skal `lagrange_avvik(0, 1, 0)` gi `[-2, -2, 0]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-constraints-lagrange-residuals
 #| caption: Lagranges betingelser på sirkelen
 #| task: "lagrange_avvik(x, y, lam) skal regne ut avvikene i Lagranges betingelser $\\nabla f=\\lambda\\nabla g$ og $g=0$, slik programmet i fane 5.2 gjør for veien. Vi bruker sirkelproblemet fra fane 5.3, med $f(x,y)=(x-1)^2+(y-2)^2$ og $g(x,y)=x^2+y^2-1$. Gradientene er $\\nabla f=(2(x-1),\\,2(y-2))$ og $\\nabla g=(2x,\\,2y)$. Bruk dem slik de står her, uten å dele på 2. Returner en NumPy-array med tre tall: de to komponentene av $\\nabla f-\\lambda\\nabla g$ og verdien av $g$. Her står lam for $\\lambda$. I et kandidatpunkt er alle tre tallene null. Lag gradientene med np.array. Da kan du regne ut $\\nabla f-\\lambda\\nabla g$ på én linje, som med vektorer. For eksempel skal lagrange_avvik(0, 1, 0) gi [-2, -2, 0]."
@@ -111,7 +111,7 @@ def lagrange_avvik(x, y, lam):
 
 `naermest_vei(p, q, c)` skal finne punktet på veien $x+y=c$ som ligger nærmest en hytte i punktet $(p,q)$, med Lagranges metode fra fane 5.2. Returner punktet som et par `(x, y)`. Med $f(x,y)=(x-p)^2+(y-q)^2$ og $g(x,y)=x+y-c$ gir $\nabla f=\lambda\nabla g$ og $g=0$ tre ligninger: $2(x-p)=\lambda$, $2(y-q)=\lambda$ og $x+y=c$. Programmet skriver ligningene som en tabell `A` med én rad per ligning og høyresidene i listen `b`, som i fane 3.2. Hver rad har tallene foran $x$, $y$ og $\lambda$. Ligningene har en eksakt løsning, så `np.linalg.lstsq` finner den. Nå regner programmet som om hytta lå i origo. For eksempel gir `naermest_vei(1, 2, 2)` nå punktet $(1,1)$, men svaret skal være punktet med $x=0{,}5$ og $y=1{,}5$. Rett høyresidene i `b`. Gang først ut parentesene og flytt alle ledd uten $x$, $y$ og $\lambda$ over på høyre side.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-constraints-lagrange-system
 #| caption: Lagranges ligninger som et system
 #| task: "naermest_vei(p, q, c) skal finne punktet på veien $x+y=c$ som ligger nærmest en hytte i punktet $(p,q)$, med Lagranges metode fra fane 5.2. Returner punktet som et par (x, y). Med $f(x,y)=(x-p)^2+(y-q)^2$ og $g(x,y)=x+y-c$ gir $\\nabla f=\\lambda\\nabla g$ og $g=0$ tre ligninger: $2(x-p)=\\lambda$, $2(y-q)=\\lambda$ og $x+y=c$. Programmet skriver ligningene som en tabell A med én rad per ligning og høyresidene i listen b, som i fane 3.2. Hver rad har tallene foran $x$, $y$ og $\\lambda$. Ligningene har en eksakt løsning, så np.linalg.lstsq finner den. Nå regner programmet som om hytta lå i origo. For eksempel gir naermest_vei(1, 2, 2) nå punktet $(1,1)$, men svaret skal være punktet med $x=0{,}5$ og $y=1{,}5$. Rett høyresidene i b. Gang først ut parentesene og flytt alle ledd uten $x$, $y$ og $\\lambda$ over på høyre side."
@@ -158,7 +158,7 @@ def naermest_vei(p, q, c):
 
 `kravstatus(x, y)` skal fortelle hvordan punktet $(x,y)$ forholder seg til de tre kravene fra fane 5.4: $x\leq0$, $y\geq0$ og $x^2+y^2\leq1$. Programmet regner først ut **slakken** til hvert krav. Slakken er den siden av kravet som skal være størst, minus den siden som skal være minst. For de tre kravene blir den $-x$, $y$ og $1-x^2-y^2$. Slakken er positiv når kravet er oppfylt med margin, null når kravet er oppfylt med likhet, og negativ når kravet er brutt. Da kaller vi kravet **inaktivt**, **aktivt** eller **brutt**. Python regner med avrunding, og løseren i fane 5.4 bruker en toleranse. Derfor regner vi slakken `s` som null når `abs(s) < 1e-9`. Funksjonen skal returnere en liste med tre ord, `'aktiv'`, `'inaktiv'` eller `'brutt'`, ett for hvert krav i samme rekkefølge. Nå kaller programmet også brutte krav aktive. For eksempel gir `kravstatus(1, 0)` nå `['aktiv', 'aktiv', 'aktiv']`, men svaret skal være `['brutt', 'aktiv', 'aktiv']`. Rett `if`-setningene i løkken slik at programmet skiller mellom alle tre tilfellene. Bruk `if`, `elif` og `else`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-constraints-active-or-broken
 #| caption: Aktive og brutte krav
 #| task: "kravstatus(x, y) skal fortelle hvordan punktet $(x,y)$ forholder seg til de tre kravene fra fane 5.4: $x\\leq0$, $y\\geq0$ og $x^2+y^2\\leq1$. Programmet regner først ut slakken til hvert krav. Slakken er den siden av kravet som skal være størst, minus den siden som skal være minst. For de tre kravene blir den $-x$, $y$ og $1-x^2-y^2$. Slakken er positiv når kravet er oppfylt med margin, null når kravet er oppfylt med likhet, og negativ når kravet er brutt. Da kaller vi kravet inaktivt, aktivt eller brutt. Python regner med avrunding, og løseren i fane 5.4 bruker en toleranse. Derfor regner vi slakken s som null når abs(s) < 1e-9. Funksjonen skal returnere en liste med tre ord, 'aktiv', 'inaktiv' eller 'brutt', ett for hvert krav i samme rekkefølge. Nå kaller programmet også brutte krav aktive. For eksempel gir kravstatus(1, 0) nå ['aktiv', 'aktiv', 'aktiv'], men svaret skal være ['brutt', 'aktiv', 'aktiv']. Rett if-setningene i løkken slik at programmet skiller mellom alle tre tilfellene. Bruk if, elif og else."
@@ -212,7 +212,7 @@ def kravstatus(x, y):
 
 Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-constraints-debug
 #| task: "Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

@@ -26,7 +26,7 @@ Den deriverte er $(1-t)e^{-t}$ og integralet er $1-(t+1)e^{-t}$. Samler vi ledde
 
 Endre `a` i koden. Hvilken del av kontrollen oppdager at du har endret løsningen? Her er $a>0$, og integralet av $t e^{-at}$ er regnet ut fra 0 til $t$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-inverse-solution-check
 import numpy as np
 import matplotlib.pyplot as plt

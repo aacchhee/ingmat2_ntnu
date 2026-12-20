@@ -9,7 +9,7 @@ Så gjentar vi hele stykket. Prøv med $a=1$ og $f(x)=x^2$. Tenk gjennom hvilken
 
 I Python fordeler `tegn, navn = (1, "Jevn")` et par på to navn. Da blir `tegn` lik 1 og `navn` lik `"Jevn"`. Løkken under fordeler tre verdier på samme måte. Først tegner vi i øverste felt `akser[0]` med fortegn 1. Så tegner vi i nederste felt `akser[1]` med fortegn −1.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-modes-even-odd-extension
 import numpy as np
 import matplotlib.pyplot as plt

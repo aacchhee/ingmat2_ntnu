@@ -13,7 +13,7 @@ Her er $k=\pi/8$. Den ene foreslår $b=\pi^2/64$, den andre $b=\pi^2/256$. Talle
 3. En kollega har bare målt temperaturen ved endene. Kan disse målingene skille forslagene? Foreslå et sted og et tidspunkt for en bedre måling og begrunn valget med tall.
 4. Hvordan endres halveringstiden når lengden dobles? Forklar sammenhengen med den andrederiverte.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-readings-compare-decay-rates
 #| task: "En 8 cm lang stav har κ = 0,25 cm²/s og begge ender på 20 °C. Sammenlign b=pi²/64 og pi²/256 i u=20+40 exp(-bt) sin(pi x/8). Bruk ligning, start- og randdata og foreslå en måling som skiller modellene."
 #| feedback-policy: basic-python

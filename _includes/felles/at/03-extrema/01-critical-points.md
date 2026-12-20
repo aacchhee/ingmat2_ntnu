@@ -52,7 +52,7 @@ $$
 
 Vi markerer tre av dem på flaten. I `ax.plot` gir `"ro"` røde punkter, og `zorder=5` gjør dem synlige også når flaten ligger foran dem. Klarer du å se hvilket som er et maksimumspunkt, hvilket som er et minimumspunkt og hvilket som er et sadelpunkt?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-sine-cosine
 import numpy as np
 import matplotlib.pyplot as plt
@@ -115,7 +115,7 @@ $$
 
 Dermed er $(0,0)$ det eneste kritiske punktet. De blandede andrederiverte er null, og $A=B=-2<0$. Vi er i tilfelle 1 og har et lokalt maksimum i origo. Her kan vi også se direkte at $f(x,y)\leq 0$ overalt. I neste kapittel bruker vi Taylors teorem til å forklare sammenhengen mellom slike kvadratiske uttrykk og hessematrisen.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-local-maximum
 import numpy as np
 import matplotlib.pyplot as plt
@@ -151,7 +151,7 @@ $$
 
 Igjen er $(0,0)$ det eneste kritiske punktet. De blandede andrederiverte er null, og $A=B=2>0$. Vi er i tilfelle 2 og har et lokalt minimum i origo.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-local-minimum
 import numpy as np
 import matplotlib.pyplot as plt
@@ -171,7 +171,7 @@ plt.show()
 
 Se på $f(x,y)=x^2-y^2$. Prøv å flytte deg like langt langs hver av aksene. Bytt ut `t` med 0,1 og deretter 0,01. Bruk punktum i Python. Kan du finne både en positiv og en negativ verdi så nær origo du vil?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-saddle-sections
 def f(x, y):
     return x**2 - y**2
@@ -202,7 +202,7 @@ $$
 
 Det eneste kritiske punktet er $(0,0)$. De blandede andrederiverte er null, og $A=2>0$ og $B=-2<0$. Vi er i tilfelle 3 og har et sadelpunkt i origo.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-saddle-surface
 import numpy as np
 import matplotlib.pyplot as plt
@@ -228,7 +228,7 @@ Hva kan skje når hele hessematrisen er null i et kritisk punkt? Se på disse tr
 
 Her er grafen til $g$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-flat-point
 import numpy as np
 import matplotlib.pyplot as plt

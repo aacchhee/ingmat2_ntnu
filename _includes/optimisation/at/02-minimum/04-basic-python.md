@@ -2,7 +2,7 @@
 
 Fullfør `billigst(a, b)`. Returner den laveste av prisene a og b. Du kan bruke min. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-minimum-lower-price
 #| caption: Minste verdi
 #| task: Fullfør billigst(a, b). Returner den laveste av prisene a og b. Du kan bruke min.

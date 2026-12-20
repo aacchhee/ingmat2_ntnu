@@ -15,7 +15,7 @@ I hvert punkt gjør vi det samme. Skriv 4 på punktets egen plass i raden, $-1$ 
 
 Denne gangen viser `imshow` bare de fire indre punktene. Rad 0 i kartet viser derfor $u_0$ og $u_1$, like under den varme kanten. Vi beholder samme fargeskala som før.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-temperature-map
 import numpy as np
 import matplotlib.pyplot as plt
@@ -51,7 +51,7 @@ Selv en riktig løsning av ligningssystemet er en tilnærming til temperaturen i
 
 Med $n$ intervaller langs hver kant er $h=3/n$ cm, og det er $m=n-1$ indre punkter i hver retning. Vi nummererer dem som før, én rad om gangen. Punktet i rad `i` og kolonne `j` får nummer `p = i*m + j`. For hver av de fire naboene setter vi enten inn $-1$ i matrisen eller legger kantverdien til høyre side.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-finer-grid
 import numpy as np
 

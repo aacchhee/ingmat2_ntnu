@@ -30,7 +30,7 @@ $$
 
 Vi skriver koeffisientene i rekkefølgen $u_1,u_2,u_3$. I første ligning er det ikke noe ledd med $u_3$, så den første raden blir `[2, -1, 0]`. Samlingen av rader kalles en **matrise**. Vi skriver systemet kort som $A\mathbf u=\mathbf b$. Python løser alle ligningene samtidig med `np.linalg.solve`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-grid-poisson-system
 import numpy as np
 

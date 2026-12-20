@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Lax–Friedrichs-metoden i fane 4.2 bruker fluksen $f(u)$ i hvert punkt på rutenettet. I Burgers ligning er fluksen $f(u)=u^2/2$, som i `flux_burgers` i fane 4.2. Fullfør `fluks(u)` slik at den returnerer $u^2/2$. Bruk `**` for kvadratet. Da virker funksjonen både når `u` er et tall og når `u` er en NumPy-array, og den gir et tall eller en array tilbake. For eksempel skal `fluks(-2)` gi 2, og `fluks(np.array([-1.0, 0.0, 2.0]))` skal gi en array med verdiene 0,5, 0 og 2.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-waves-flux-function
 #| caption: Fluks for Burgers ligning
 #| task: "Lax–Friedrichs-metoden i fane 4.2 bruker fluksen f(u) i hvert punkt på rutenettet. I Burgers ligning er fluksen f(u) = u^2/2, som i flux_burgers i fane 4.2. Fullfør fluks(u) slik at den returnerer u^2/2. Bruk ** for kvadratet. Da virker funksjonen både når u er et tall og når u er en NumPy-array, og den gir et tall eller en array tilbake. For eksempel skal fluks(-2) gi 2, og fluks(np.array([-1.0, 0.0, 2.0])) skal gi en array med verdiene 0,5, 0 og 2."
@@ -36,7 +36,7 @@ def fluks(u):
 
 I fane 4.1 så vi at fluksen inn minus fluksen ut gir endringen i mengde per tidsenhet. Fullfør `mengde(M0, inn, ut, dt)` som regner ut mengden etter hvert tidssteg. `M0` er mengden ved start. `inn` og `ut` er like lange lister med fluksen inn og fluksen ut i hvert tidssteg, målt i enheter per sekund. `dt` er lengden av ett tidssteg i sekunder. I steg nummer `k` er den nye mengden lik forrige mengde pluss `(inn[k] - ut[k])*dt`. Returner en liste med startmengden først og deretter mengden etter hvert steg. Listen får altså ett tall mer enn `inn`. Bruk en `for`-løkke over `range(len(inn))` og `append`. For eksempel skal `mengde(10, [3, 3], [1, 2], 2)` gi `[10, 14, 16]`, fordi 10 + (3 - 1)·2 = 14 og 14 + (3 - 2)·2 = 16.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-waves-amount-balance
 #| caption: Mengden steg for steg
 #| task: "I fane 4.1 så vi at fluksen inn minus fluksen ut gir endringen i mengde per tidsenhet. Fullfør mengde(M0, inn, ut, dt) som regner ut mengden etter hvert tidssteg. M0 er mengden ved start. inn og ut er like lange lister med fluksen inn og fluksen ut i hvert tidssteg, målt i enheter per sekund. dt er lengden av ett tidssteg i sekunder. I steg nummer k er den nye mengden lik forrige mengde pluss (inn[k] - ut[k])*dt. Returner en liste med startmengden først og deretter mengden etter hvert steg. Listen får altså ett tall mer enn inn. Bruk en for-løkke over range(len(inn)) og append. For eksempel skal mengde(10, [3, 3], [1, 2], 2) gi [10, 14, 16], fordi 10 + (3 - 1)·2 = 14 og 14 + (3 - 2)·2 = 16."
@@ -74,7 +74,7 @@ def mengde(M0, inn, ut, dt):
 
 I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved $x=0$, med verdien `v` til venstre og verdien `h` til høyre. Fullfør `startprofil(v, h, n)` som lager rutenettet og startverdiene for et slikt forsøk på intervallet $[-1,1]$. Skriv `import numpy as np` som første linje i funksjonen. Lag `x` med `np.linspace(-1, 1, n)`, der `n` er et helt tall, minst 2. Lag så `u` med `np.where`, slik `u0` lages i fane 4.4. `u` skal være `v` der $x<0$ og `h` der $x\ge 0$. Ved $x=0$ bruker vi altså `h`, som i fane 4.3. Returner paret `(x, u)` med to NumPy-arrayer. For eksempel skal `startprofil(0, -1, 5)` gi `x` lik `[-1, -0.5, 0, 0.5, 1]` og `u` lik `[0, 0, -1, -1, -1]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-waves-jump-profile
 #| caption: Startprofil med sprang på et rutenett
 #| task: "I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved x = 0, med verdien v til venstre og verdien h til høyre. Fullfør startprofil(v, h, n) som lager rutenettet og startverdiene for et slikt forsøk på intervallet [-1, 1]. Skriv import numpy as np som første linje i funksjonen. Lag x med np.linspace(-1, 1, n), der n er et helt tall, minst 2. Lag så u med np.where, slik u0 lages i fane 4.4. u skal være v der x < 0 og h der x >= 0. Ved x = 0 bruker vi altså h, som i fane 4.3. Returner paret (x, u) med to NumPy-arrayer. For eksempel skal startprofil(0, -1, 5) gi x lik [-1, -0.5, 0, 0.5, 1] og u lik [0, 0, -1, -1, -1]."
@@ -118,7 +118,7 @@ Nå behandler koden alle tilfeller som et sjokk som går med farten $s=(v+h)/2$.
 
 Endre koden slik at den bruker sjokket når $v>h$ og fortynningsbølgen ellers. Legg til en `if`-test på `v` og `h`, og gå gjennom alle `j` i begge tilfellene. For eksempel gir `eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1)` nå `[-1, -1, 1, 1, 1]`. Det skal gi `[-1, -0.5, 0, 0.5, 1]`, fordi viften går fra $x=-4$ til $x=4$ og $u=x/4$ der.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-waves-exact-riemann
 #| caption: Sjokk eller fortynningsbølge
 #| task: "Funksjonen eksakt(x, t, v, h) skal gi den eksakte løsningen av Burgers ligning ved tiden t > 0, slik fane 4.4 og 4.5 beskriver den. Startprofilen er v for x < 0 og h for x >= 0. x er en NumPy-array med posisjoner, og funksjonen returnerer en NumPy-array med like mange verdier. Nå behandler koden alle tilfeller som et sjokk som går med farten s = (v + h)/2. Det stemmer bare når v > h, som i fane 4.4. Når v < h, går karakteristikkene fra hverandre, og vi får en fortynningsbølge som i fane 4.5: u = v der x < v*t, u = x/t der v*t <= x <= h*t, og u = h der x > h*t. Endre koden slik at den bruker sjokket når v > h og fortynningsbølgen ellers. Legg til en if-test på v og h, og gå gjennom alle j i begge tilfellene. For eksempel gir eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1) nå [-1, -1, 1, 1, 1]. Det skal gi [-1, -0.5, 0, 0.5, 1], fordi viften går fra x = -4 til x = 4 og u = x/4 der."
@@ -198,7 +198,7 @@ der begge naboene er verdier fra **forrige** tidssteg.
 
 Nå skriver løkken den nye verdien rett inn i `u`. Når neste punkt regnes ut, er venstre nabo `u[j-1]` allerede byttet ut med en ny verdi. Endre koden inne i løkken over `n` slik at de nye verdiene skrives inn i en kopi av `u`. Lag kopien med `u.copy()` før løkken over `j`, og la `u` bli kopien når løkken over `j` er ferdig. Returner en NumPy-array med like mange verdier som `u0`. For eksempel gir `burgers([1, 1, 0, 0], 0.5, 1)` nå `[1, 0.625, 0.361328125, 0]`. Det skal gi `[1, 0.625, 0.625, 0]`, fordi punktet med `j = 2` skal bruke de gamle naboene 1 og 0: $(1+0)/2-0{,}25\cdot(0-0{,}5)=0{,}625$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-waves-burgers-steps
 #| caption: Tidssteg med Lax–Friedrichs
 #| task: "Funksjonen burgers(u0, r, steg) løser Burgers ligning med Lax–Friedrichs-metoden fra fane 4.2. u0 er startverdiene i rompunktene, r er forholdet k/h mellom tidssteg og romsteg, og steg er antall tidssteg, minst 1. Endeverdiene u[0] og u[-1] holdes faste. Vi antar at CFL-betingelsen r*max|u| <= 1 holder. I hvert indre punkt j er den nye verdien (u[j-1] + u[j+1])/2 - (r/2)*(f(u[j+1]) - f(u[j-1])) med f(u) = u^2/2, der begge naboene er verdier fra forrige tidssteg. Nå skriver løkken den nye verdien rett inn i u. Når neste punkt regnes ut, er venstre nabo u[j-1] allerede byttet ut med en ny verdi. Endre koden inne i løkken over n slik at de nye verdiene skrives inn i en kopi av u. Lag kopien med u.copy() før løkken over j, og la u bli kopien når løkken over j er ferdig. Returner en NumPy-array med like mange verdier som u0. For eksempel gir burgers([1, 1, 0, 0], 0.5, 1) nå [1, 0.625, 0.361328125, 0]. Det skal gi [1, 0.625, 0.625, 0], fordi punktet med j = 2 skal bruke de gamle naboene 1 og 0: (1 + 0)/2 - 0,25*(0 - 0,5) = 0,625."
@@ -250,7 +250,7 @@ I Burgers ligning går verdien fra 1 til 0 ved $x=0$. Sjokket skal ha hastighet 
 
 Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. Hvilken hastighet gir programmet? Bruk formelen for sjokkets hastighet i [4.4](#shock-speed) til å finne feilen i modellen. Behold tidssteget. Kontroller også ved $t=0{,}2$. Et avvik på inntil to romsteg er greit.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-waves-debug
 #| task: Sammenlign den beregnede sjokkfarten med farten i Burgers ligning. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

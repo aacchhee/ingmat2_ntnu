@@ -14,7 +14,7 @@ For vann som kommer inn etter start, antar vi her at fargen er null. Vi setter d
 
 Vi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. `np.maximum` velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-flow-shifted-triangle
 import numpy as np
 import matplotlib.pyplot as plt

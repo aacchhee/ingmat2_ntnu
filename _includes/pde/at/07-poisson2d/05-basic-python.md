@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Når vi løser $L\vec{u}=\vec{F}$, legger vi radene i tabellen med ukjente etter hverandre i én vektor, som i [fane 7.2](#row-by-row). Fullfør `indeks(i, j, n)` som returnerer plassen i vektoren til verdien i rad `i` og kolonne `j` når hver rad har `n` verdier. Alle indekser teller fra 0. Før rad `i` ligger `i` hele rader med `n` verdier i hver. Deretter kommer `j` verdier i samme rad. Plassen er derfor $p=i\cdot n+j$. Returner et heltall. For eksempel skal `indeks(1, 2, 3)` gi 5. Med tre kolonner har rad 0 plassene 0, 1 og 2, og rad 1 har plassene 3, 4 og 5.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson2d-vector-index
 #| caption: Fra rute til vektor
 #| task: "Når vi løser $L\\vec{u}=\\vec{F}$, legger vi radene i tabellen med ukjente etter hverandre i én vektor, som i fane 7.2. Fullfør indeks(i, j, n) som returnerer plassen i vektoren til verdien i rad i og kolonne j når hver rad har n verdier. Alle indekser teller fra 0. Før rad i ligger i hele rader med n verdier i hver. Deretter kommer j verdier i samme rad. Plassen er derfor $p=i\\cdot n+j$. Returner et heltall. For eksempel skal indeks(1, 2, 3) gi 5. Med tre kolonner har rad 0 plassene 0, 1 og 2, og rad 1 har plassene 3, 4 og 5."
@@ -36,7 +36,7 @@ def indeks(i, j, n):
 
 Figuren i [fane 7.2](#row-by-row) skriver plassen i vektoren ved hvert indre punkt. Nå skal vi lagre de samme tallene i en tabell. Fullfør `indekstabell(m, n)` som returnerer en NumPy-array med `m` rader og `n` kolonner. Tallet i rad `i` og kolonne `j` skal være plassen $i\cdot n+j$ fra oppgave 1. Her er `m` og `n` positive heltall. Lag først en tabell med nuller med `np.zeros((m, n))`. Bruk så to `for`-løkker inni hverandre. Den ytre løkken går gjennom radene med `range(m)`, og den indre går gjennom kolonnene med `range(n)`. Kaller du tabellen `tabell`, er tallet i rad `i` og kolonne `j` elementet `tabell[i, j]`. For eksempel skal `indekstabell(2, 3)` gi en tabell med radene `[0, 1, 2]` og `[3, 4, 5]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson2d-index-table
 #| caption: Nummerer de indre punktene
 #| task: "Figuren i fane 7.2 skriver plassen i vektoren ved hvert indre punkt. Nå skal vi lagre de samme tallene i en tabell. Fullfør indekstabell(m, n) som returnerer en NumPy-array med m rader og n kolonner. Tallet i rad i og kolonne j skal være plassen $i\\cdot n+j$ fra oppgave 1. Her er m og n positive heltall. Lag først en tabell med nuller med np.zeros((m, n)). Bruk så to for-løkker inni hverandre. Den ytre løkken går gjennom radene med range(m), og den indre går gjennom kolonnene med range(n). Kaller du tabellen tabell, er tallet i rad i og kolonne j elementet tabell[i, j]. For eksempel skal indekstabell(2, 3) gi en tabell med radene [0, 1, 2] og [3, 4, 5]."
@@ -84,7 +84,7 @@ $$
 
 I Python er $U_{i-1,j}$ elementet `U[i-1, j]`. Et punkt er indre når verken `i` eller `j` er første eller siste indeks. I randpunktene ligger noen av naboene utenfor rutenettet. Der skal svaret være 0. Antall rader er `U.shape[0]` og antall kolonner er `U.shape[1]`, som i [fane 7.1](#grid). Lag svaret med `np.zeros(U.shape)`. Bruk to `for`-løkker over de indre indeksene, fra 1 til og med nest siste indeks. For eksempel har `np.array([[0, 0, 0], [0, 1, 0], [0, 0, 0]])` bare ett indre punkt. Med `h = 0.5` blir verdien der $(0+0+0+0-4\cdot 1)/0{,}25=-16$. Svaret skal altså ha −16 i midten og 0 ellers.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson2d-five-point
 #| caption: Fempunktsformelen i hele rutenettet
 #| task: "Med fempunktsformelen fra fane 7.1 får vi en tilnærming til $\\Delta u=u_{xx}+u_{yy}$ i hvert indre punkt. Her er U en NumPy-array med verdiene i alle punktene i rutenettet, også randpunktene. Steglengden h er den samme i begge retninger. Fullfør fempunkt(U, h) som returnerer en NumPy-array med samme form som U. I et indre punkt (i, j) skal svaret være $(U_{i-1,j}+U_{i+1,j}+U_{i,j-1}+U_{i,j+1}-4U_{i,j})/h^2$. I Python er $U_{i-1,j}$ elementet U[i-1, j]. Et punkt er indre når verken i eller j er første eller siste indeks. I randpunktene ligger noen av naboene utenfor rutenettet. Der skal svaret være 0. Antall rader er U.shape[0] og antall kolonner er U.shape[1], som i fane 7.1. Lag svaret med np.zeros(U.shape). Bruk to for-løkker over de indre indeksene, fra 1 til og med nest siste indeks. For eksempel har np.array([[0, 0, 0], [0, 1, 0], [0, 0, 0]]) bare ett indre punkt. Med h = 0.5 blir verdien der $(0+0+0+0-4\\cdot 1)/0{,}25=-16$. Svaret skal altså ha −16 i midten og 0 ellers."
@@ -138,7 +138,7 @@ $$
 
 Startkoden lager `x` med `np.linspace(0, 1, m)`. Da ligger de $m$ punktene jevnt fordelt fra og med 0 til og med 1, også på randen. Derfor regner programmet ut $u$ i feil punkter. Endre linjene som lager `x` og `y`. Når vi tar med randpunktene, har hele rutenettet $m+2$ punkter i $x$-retningen og $n+2$ punkter i $y$-retningen. Lag det med `np.linspace`, som i [fane 7.3](#matrix), og behold bare de indre punktene med `[1:-1]`. For eksempel er det bare ett indre punkt, $(0{,}5;\,0{,}5)$, når $m=n=1$. Der er $u\approx 0{,}1993$. Da skal `maksfeil(np.zeros((1, 1)))` gi omtrent 0,1993. Startkoden gir 0, fordi den bruker punktet $(0,0)$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson2d-max-error
 #| caption: Største feil i de indre punktene
 #| task: "I fane 7.4 sammenligner vi den numeriske løsningen med den eksakte løsningen $u(x,y)=\\sin(\\pi x)\\sinh(\\pi y)/\\sinh(\\pi)$. U er en NumPy-array med de numeriske verdiene i de indre punktene. Den har m rader og n kolonner. Radene følger x og kolonnene følger y. maksfeil(U) skal returnere den største absolutte feilen $|U_{i,j}-u(x_i,y_j)|$ som et tall. De indre punktene er $x_i=ih$ for $i=1,\\ldots,m$ med $h=1/(m+1)$ og $y_j=jk$ for $j=1,\\ldots,n$ med $k=1/(n+1)$. Startkoden lager x med np.linspace(0, 1, m). Da ligger de m punktene jevnt fordelt fra og med 0 til og med 1, også på randen. Derfor regner programmet ut u i feil punkter. Endre linjene som lager x og y. Når vi tar med randpunktene, har hele rutenettet m+2 punkter i x-retningen og n+2 punkter i y-retningen. Lag det med np.linspace, som i fane 7.3, og behold bare de indre punktene med [1:-1]. For eksempel er det bare ett indre punkt, (0,5; 0,5), når m=n=1. Der er u ≈ 0,1993. Da skal maksfeil(np.zeros((1, 1))) gi omtrent 0,1993. Startkoden gir 0, fordi den bruker punktet (0,0)."
@@ -195,7 +195,7 @@ Programmet bygger matrisen $L$ fra [fane 7.2](#row-by-row) med en løkke over al
 
 Startkoden tar med `p - 1` og `p + 1` så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når `j == n - 1`, er `p + 1` det første punktet i neste rad. Det er ikke en nabo, for den virkelige naboen ligger på randen. På samme måte er `p - 1` ikke en nabo når `j == 0`. Endre de to betingelsene for naboene i $y$-retningen. Funksjonen skal fortsatt returnere en NumPy-array med $mn$ rader og $mn$ kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når `m = n = 2`. Derfor skal `laplacematrise(2, 2, 1, 1)[1, 2]` være 0. Startkoden gir 1.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson2d-laplace-matrix
 #| caption: Bare ekte naboer i matrisen
 #| task: "Programmet bygger matrisen L fra fane 7.2 med en løkke over alle de mn ukjente. Her er m antall indre punkter i x-retningen og n antall indre punkter i y-retningen. h er steglengden i x-retningen og k steglengden i y-retningen. Punktet på plass p står i rad i = p // n og kolonne j = p % n i tabellen. Naboene i x-retningen har plassene p - n og p + n. Naboene i y-retningen har plassene p - 1 og p + 1. En nabo skal bare være med i L hvis den er et indre punkt. Startkoden tar med p - 1 og p + 1 så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når j == n - 1, er p + 1 det første punktet i neste rad. Det er ikke en nabo, for den virkelige naboen ligger på randen. På samme måte er p - 1 ikke en nabo når j == 0. Endre de to betingelsene for naboene i y-retningen. Funksjonen skal fortsatt returnere en NumPy-array med mn rader og mn kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når m = n = 2. Derfor skal laplacematrise(2, 2, 1, 1)[1, 2] være 0. Startkoden gir 1."
@@ -289,7 +289,7 @@ Som i [7.1](#grid) kommer $x$ først, så `u[i, j]` er verdien i punktet $(x_i,y
 
 Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange ganger. Kjør først med 10 intervaller i begge retninger. Bytt så til 10 i $x$-retningen og 5 i $y$-retningen. Finn hvorfor feilen blir større, og rett vektene i gjennomsnittet. Etter 500 runder skal feilen være under $10^{-8}$ i begge tilfeller.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-debug
 #| task: Undersøk hvorfor rutenett med ulike steglengder påvirker feilen. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

@@ -8,7 +8,7 @@ Start i planen $(45,75)$ fra fane 6.3, der $z=0$. Hvert bytte fra én kasse cham
 
 En likhet skrives med `A_eq` og `b_eq`. Med tre variabler får hver rad tre tall, så plasskravet blir `[1, 1, 0]`. Hver variabel får nå sitt eget par med nedre og øvre grense. Kjør først koden slik den står. Bytt deretter det siste paret til `(0, None)`. Hva skjer med inntekten?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-linear-free-variable
 from scipy.optimize import linprog
 

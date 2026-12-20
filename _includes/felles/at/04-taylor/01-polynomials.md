@@ -66,7 +66,7 @@ $$
 
 Se på avstanden mellom grafen og tangenten. Hva skjer når vi zoomer inn rundt $x=1$? Kjør koden først som den står. Bytt så ut intervallet fra `0.2` til `3` med intervallet fra `0.7` til `1.3` i `np.linspace`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-log-tangent
 import numpy as np
 import matplotlib.pyplot as plt
@@ -99,7 +99,7 @@ $$
 
 Kjør med begge intervallene fra eksempel 2. Sammenlign de to tilnærmingene nær $x=1$ og ved $x=3$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-log-quadratic
 import numpy as np
 import matplotlib.pyplot as plt

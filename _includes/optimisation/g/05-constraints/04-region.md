@@ -8,7 +8,7 @@ Hva om en bekk renner langs $y$-aksen og et gjerde går langs $x$-aksen? Teltet 
 
 `minimize` leter etter en liten verdi av funksjonen vi gir den. Her får funksjonene et punkt `p` som vi pakker ut med `x, y = p`. I `NonlinearConstraint` angir vi funksjonen som skal begrenses, deretter nedre og øvre grense. `bounds` gir egne grenser for $x$ og $y$. `None` betyr at vi lar den siden være fri.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-constraints-disk-region
 from scipy.optimize import minimize, NonlinearConstraint
 

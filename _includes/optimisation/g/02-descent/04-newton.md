@@ -18,7 +18,7 @@ For $f(x)=(x-2)^2+5$ ved $x=3$ blir $p=-2/2=-1$. Vi lander i bunnen på ett steg
 
 Prøv $f(x)=x^4+x^2$. Den har bunn i null. Her er $f'(x)=4x^3+2x$ og $f''(x)=12x^2+2$. Fra $x=1$ gir første steg $1-6/14=4/7$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-newton-one-variable
 x = 1
 for k in range(4):
@@ -43,7 +43,7 @@ $$
 
 Dermed er flyttingen $(-1,-3)$. Prøv først skålen over. Sett så `vekt = 4` for å bruke den smalere dalen fra forrige fane. Hva skjer med steget?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-newton-two-variables
 x, y = 3, 2
 vekt = 1
@@ -107,7 +107,7 @@ Prøv $f(x,y)=x^2+y^2-3xy$. I origo er begge partiellderiverte null. For en star
 
 Undersøk hva som skjer langs de to linjene $y=x$ og $y=-x$ gjennom origo.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-newton-saddle
 def f(x, y):
     return x**2 + y**2 - 3*x*y

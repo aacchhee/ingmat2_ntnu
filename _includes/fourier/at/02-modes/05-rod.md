@@ -8,7 +8,7 @@ I likevekt er $u_t=0$, så $u_{xx}=0$ og temperaturprofilen er en rett linje. Ut
 
 Vi skiller sted og tid ved å prøve $u_n(x,t)=\sin(n\pi x)G_n(t)$. Tidsfaktoren må oppfylle $G_n'=-(n\pi)^2G_n$. Med $G_n(0)=1$ får vi $G_n(t)=e^{-(n\pi)^2t}$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-modes-rod-cooling
 import numpy as np
 import matplotlib.pyplot as plt

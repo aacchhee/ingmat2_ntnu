@@ -14,7 +14,7 @@ Det første leddet kobler sammen verdier i samme kolonne i naborader. Det andre 
 
 **Prøv selv.** Sett `m = 2` og `n = 3` og legg til `print(L)`. Sammenlign med matrisen fra 7.2. Sett så begge tilbake til 20 for å se eksempelet med like steglengder.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-kronecker-matrix
 import numpy as np
 import matplotlib.pyplot as plt
@@ -108,7 +108,7 @@ $$
 
 Hvordan får vi randbidragene på riktig plass i vektoren? For eksempel skal verdien øverst trekkes fra i den siste ligningen i hver rad av tabellen, med faktor $1/k^2$. Vi lager en vektor `Zn_r` med $-1/k^2$ på siste plass og null ellers. Med Kroneckerproduktet ganger vi denne vektoren med én randverdi om gangen og legger resultatene etter hverandre.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-edge-values
 # Kjør først vinduet med Kroneckerproduktet i denne fanen.
 import numpy as np
@@ -174,7 +174,7 @@ Nå legger vi til kildeleddet. Prøv gjerne å bytte `return 0 * x * y` med `ret
 
 I `Z[i, j]` velger `i` en $x$-verdi og `j` en $y$-verdi. `imshow` viser kolonnene vannrett. Vi bytter derfor om rader og kolonner med `Z.T` og legger første bilderad nederst med `origin="lower"`. Da vokser $x$ mot høyre og $y$ oppover.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-source-term
 import numpy as np
 import matplotlib.pyplot as plt

@@ -32,7 +32,7 @@ Vi bruker en 10 m lang modellstreng med $c=1$ m/s, slik at vi kan følge bevegel
 
 Med null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Listen `start` har fem punkter rundt midten. Koden regner ut nye utslag i de tre indre punktene.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-string-first-step
 start = [0, 0, 2, 0, 0]
 for i in [1, 2, 3]:

@@ -39,7 +39,7 @@ Her er $I_m$ identitetsmatrisen og $\vec e_i$ kolonne $i$ i denne matrisen. Ledd
 
 Prøv først $\omega=1$ og $f(x)=0$. Sett så `omega = 0`. Kjenner du igjen den rette linjen fra [5.1](#boundary-values)?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson1d-fixed-boundaries
 import numpy as np
 import matplotlib.pyplot as plt

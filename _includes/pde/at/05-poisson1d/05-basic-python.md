@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Steglengden $h$ er avstanden mellom to nabopunkter i gitteret i fane 5.2. Vi har $m$ indre punkter mellom 0 og 1. Sammen med endepunktene 0 og 1 blir det $m+2$ punkter og $m+1$ like lange mellomrom, så $h=1/(m+1)$. Fullfør `avstand(m)` slik at den returnerer $h$ som et tall. Her er $m$ et heltall som er 0 eller større. For eksempel skal `avstand(3)` gi 0,25. Det er avstanden mellom punktene i `np.linspace(0, 1, 5)`, som gir `[0, 0.25, 0.5, 0.75, 1]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson1d-grid-spacing
 #| caption: Steglengde i gitteret
 #| task: "Steglengden h er avstanden mellom to nabopunkter i gitteret i fane 5.2. Vi har m indre punkter mellom 0 og 1. Sammen med endepunktene 0 og 1 blir det m+2 punkter og m+1 like lange mellomrom, så h = 1/(m+1). Fullfør avstand(m) slik at den returnerer h som et tall. Her er m et heltall som er 0 eller større. For eksempel skal avstand(3) gi 0,25. Det er avstanden mellom punktene i np.linspace(0, 1, 5), som gir [0, 0.25, 0.5, 0.75, 1]."
@@ -38,7 +38,7 @@ def avstand(m):
 
 I fane 5.2 tilnærmer vi den andrederiverte i det indre punktet $x_i$ med $(U_{i-1}-2U_i+U_{i+1})/h^2$. Fullfør `andrederivert(u, h)` slik at den bruker denne formelen i alle de indre punktene på én gang. Her er `u` en NumPy-array med verdiene $U_0, U_1, \dots, U_{m+1}$, randpunktene medregnet, og $U_i$ er `u[i]`. Avstanden mellom nabopunktene er $h>0$. Returner en NumPy-array med de $m$ tallene $(U_{i-1}-2U_i+U_{i+1})/h^2$ for $i=1, \dots, m$. Svaret har altså to tall mindre enn `u`. Bruk utsnitt av `u`. Utsnittet `u[1:-1]` gir verdiene i de indre punktene, som `x[1:-1]` i fane 5.4. Utsnittet `u[:-2]` gir naboene til venstre. Hvilket utsnitt gir naboene til høyre? For eksempel skal `andrederivert(np.array([0, 1, 0, 2]), 0.5)` gi `[-8, 12]`, fordi $(0-2\cdot 1+0)/0{,}25=-8$ og $(1-2\cdot 0+2)/0{,}25=12$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson1d-second-difference
 #| caption: Andrederivert i alle indre punkter
 #| task: "I fane 5.2 tilnærmer vi den andrederiverte i det indre punktet x_i med (U_(i-1) - 2U_i + U_(i+1))/h^2. Fullfør andrederivert(u, h) slik at den bruker denne formelen i alle de indre punktene på én gang. Her er u en NumPy-array med verdiene U_0, U_1, ..., U_(m+1), randpunktene medregnet, og U_i er u[i]. Avstanden mellom nabopunktene er h>0. Returner en NumPy-array med de m tallene (U_(i-1) - 2U_i + U_(i+1))/h^2 for i = 1, ..., m. Svaret har altså to tall mindre enn u. Bruk utsnitt av u. Utsnittet u[1:-1] gir verdiene i de indre punktene, som x[1:-1] i fane 5.4. Utsnittet u[:-2] gir naboene til venstre. Hvilket utsnitt gir naboene til høyre? For eksempel skal andrederivert(np.array([0, 1, 0, 2]), 0.5) gi [-8, 12], fordi (0 - 2·1 + 0)/0,25 = -8 og (1 - 2·0 + 2)/0,25 = 12."
@@ -79,7 +79,7 @@ def andrederivert(u, h):
 
 I fane 5.2 samler vi koeffisientene fra differanseformelen i en matrise $L$ med $m$ rader og $m$ kolonner. Fullfør `poissonmatrise(m)` slik at den bygger $L$ for $m$ indre punkter på intervallet $[0,1]$ og returnerer den som en NumPy-array. Bruk $h=1/(m+1)$. Alle tallene på hoveddiagonalen skal være $-2/h^2$. Tallene rett over og rett under hoveddiagonalen skal være $1/h^2$. Resten skal være 0. Start med `np.zeros((m, m))` og fyll inn tallene med en `for`-løkke, som i fane 5.2. Her er $m\ge 1$ et heltall. For eksempel er $h=0{,}25$ og $1/h^2=16$ når $m=3$. Da skal `poissonmatrise(3)` gi `[[-32, 16, 0], [16, -32, 16], [0, 16, -32]]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson1d-build-matrix
 #| caption: Matrisen bygd med en løkke
 #| task: "I fane 5.2 samler vi koeffisientene fra differanseformelen i en matrise L med m rader og m kolonner. Fullfør poissonmatrise(m) slik at den bygger L for m indre punkter på intervallet [0,1] og returnerer den som en NumPy-array. Bruk h = 1/(m+1). Alle tallene på hoveddiagonalen skal være -2/h^2. Tallene rett over og rett under hoveddiagonalen skal være 1/h^2. Resten skal være 0. Start med np.zeros((m, m)) og fyll inn tallene med en for-løkke, som i fane 5.2. Her er m ≥ 1 et heltall. For eksempel er h = 0,25 og 1/h^2 = 16 når m = 3. Da skal poissonmatrise(3) gi [[-32, 16, 0], [16, -32, 16], [0, 16, -32]]."
@@ -129,7 +129,7 @@ def poissonmatrise(m):
 
 Vi løser $u_{xx}=f(x)$ med $u(0)=a$ og $u(1)=b$, som i fane 5.3 med $\omega=0$. Programmet under gjør dette for kildeleddet $f(x)=6x$ med $m$ indre punkter. `poisson_rand(a, b, m)` returnerer hele løsningen som en NumPy-array med $m+2$ tall, randverdiene medregnet. Nå setter programmet $a$ og $b$ inn i endene av svaret, men bruker dem ikke i ligningene. Det regner derfor ut de indre verdiene som om $a=b=0$. Endre høyresiden `F` før systemet løses. Flytt de kjente leddene $a/h^2$ og $b/h^2$ over på høyre side i den første og den siste ligningen, som i fane 5.3. Du trenger bare å legge til linjer rett etter `F = 6*x[1:-1]`. Løsningen av problemet er $u(x)=x^3+(b-a-1)x+a$. Feilen i differanseformelen i fane 5.2 avhenger av den fjerdederiverte $u^{(4)}$, som er null for et tredjegradspolynom. Derfor skal svaret treffe denne funksjonen i alle gitterpunktene. Her er $m\ge 1$ et heltall. For eksempel gir `poisson_rand(1, 2, 1)` nå `[1, -0.375, 2]`, men skal gi `[1, 1.125, 2]`. Da er $h=0{,}5$ og $u(x)=x^3+1$, så $u(0{,}5)=0{,}125+1=1{,}125$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson1d-boundary-terms
 #| caption: Randverdier i ligningssystemet
 #| task: "Vi løser u_xx = f(x) med u(0) = a og u(1) = b, som i fane 5.3 med ω = 0. Programmet under gjør dette for kildeleddet f(x) = 6x med m indre punkter. poisson_rand(a, b, m) returnerer hele løsningen som en NumPy-array med m+2 tall, randverdiene medregnet. Nå setter programmet a og b inn i endene av svaret, men bruker dem ikke i ligningene. Det regner derfor ut de indre verdiene som om a = b = 0. Endre høyresiden F før systemet løses. Flytt de kjente leddene a/h^2 og b/h^2 over på høyre side i den første og den siste ligningen, som i fane 5.3. Du trenger bare å legge til linjer rett etter F = 6*x[1:-1]. Løsningen av problemet er u(x) = x^3 + (b-a-1)x + a. Feilen i differanseformelen i fane 5.2 avhenger av den fjerdederiverte u^(4), som er null for et tredjegradspolynom. Derfor skal svaret treffe denne funksjonen i alle gitterpunktene. Her er m ≥ 1 et heltall. For eksempel gir poisson_rand(1, 2, 1) nå [1, -0.375, 2], men skal gi [1, 1.125, 2]. Da er h = 0,5 og u(x) = x^3 + 1, så u(0,5) = 0,125 + 1 = 1,125."
@@ -198,7 +198,7 @@ def poisson_rand(a, b, m):
 
 Vi vil se hvor raskt feilen avtar når vi bruker flere punkter, som i **Prøv selv** i fane 5.4. Der løser vi $u_{xx}=-\pi^2\sin(\pi x)$ med $u(0)=-1$ og $u(1)=1$. Den kjente løsningen er $u(x)=\sin(\pi x)+2x-1$. Programmet under løser problemet med $m$ indre punkter og regner ut den største absolutte feilen i de indre punktene. Nå gjør det dette bare for den første verdien `ms[0]` i listen `ms`. Endre `feiltabell(ms)` slik at den regner ut feilen for hver $m$ i `ms` og returnerer en liste med feilene i samme rekkefølge. Lag en tom liste før løkken. Bytt ut linjen `m = ms[0]` med en `for`-løkke over `ms`, og rykk inn linjene under, slik at hele utregningen av feilen skjer inne i løkken. Legg hver feil til i listen med `append`, og returner listen etter løkken. Her er `ms` en liste med heltall som er minst 1. For eksempel gir `feiltabell([9, 19])` nå bare feilen for $m=9$, omtrent `[0.0083]`, men skal gi omtrent `[0.0083, 0.0021]`. Den første feilen er den samme som fane 5.4 skriver ut med `m = 9`. Når $h$ halveres, blir feilen omtrent en firedel så stor, slik vi ventet i fane 5.2.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-poisson1d-error-table
 #| caption: Feilen når h halveres
 #| task: "Vi vil se hvor raskt feilen avtar når vi bruker flere punkter, som i Prøv selv i fane 5.4. Der løser vi u_xx = -π² sin(πx) med u(0) = -1 og u(1) = 1. Den kjente løsningen er u(x) = sin(πx) + 2x - 1. Programmet under løser problemet med m indre punkter og regner ut den største absolutte feilen i de indre punktene. Nå gjør det dette bare for den første verdien ms[0] i listen ms. Endre feiltabell(ms) slik at den regner ut feilen for hver m i ms og returnerer en liste med feilene i samme rekkefølge. Lag en tom liste før løkken. Bytt ut linjen m = ms[0] med en for-løkke over ms, og rykk inn linjene under, slik at hele utregningen av feilen skjer inne i løkken. Legg hver feil til i listen med append, og returner listen etter løkken. Her er ms en liste med heltall som er minst 1. For eksempel gir feiltabell([9, 19]) nå bare feilen for m = 9, omtrent [0.0083], men skal gi omtrent [0.0083, 0.0021]. Den første feilen er den samme som fane 5.4 skriver ut med m = 9. Når h halveres, blir feilen omtrent en firedel så stor, slik vi ventet i fane 5.2."
@@ -291,7 +291,7 @@ Regn ut $1+x^2$ for $x=0$, $0{,}1$ og $0{,}2$ før du kjører med ni indre punkt
 
 Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under $10^{-10}$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson1d-debug
 #| task: Sammenlign den numeriske løsningen med den kjente kurven nær endepunktene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

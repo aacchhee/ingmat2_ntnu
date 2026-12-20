@@ -39,7 +39,7 @@ Her møtes linjene uten hopp. Derfor står det bare ramper igjen når vi samler 
 
 Den stiplede kurven er målingen $t(u_1-u_4)$ fra starten av fanen. Koden tegner den fra en liste med punkter. Lag den heller med funksjonen `u`, på samme måte som `p`. Blir kurven den samme?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-rules-time-window
 import numpy as np
 import matplotlib.pyplot as plt

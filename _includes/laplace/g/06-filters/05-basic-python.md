@@ -4,7 +4,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 Fullfør `desibel(K)`, som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er $K>0$ forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, $20\log_{10}K$. Bruk `math.log10`. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, $10\log_{10}(P_{\mathrm{ut}}/P_{\mathrm{inn}})$. Effekten er proporsjonal med amplituden i andre. For et amplitudeforhold blir det derfor $10\log_{10}(K^2)=20\log_{10}K$. For eksempel skal `desibel(0.1)` gi $-20$, fordi $\log_{10}0{,}1=-1$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-filters-to-decibels
 #| caption: Til desibel
 #| task: "Fullfør desibel(K), som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er K > 0 forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, 20·log10(K). Bruk math.log10. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, 10·log10(P_ut/P_inn). Effekten er proporsjonal med amplituden i andre. For et amplitudeforhold blir det derfor 10·log10(K²) = 20·log10(K). For eksempel skal desibel(0.1) gi -20, fordi log10(0,1) = -1."
@@ -43,7 +43,7 @@ $$
 
 med $\omega_0$ i rad/s. Regn ut $\omega_0$ med `math.sqrt` før løkken. Lag en tom liste, gå gjennom `R` i `motstander` med en `for`-løkke og legg til $\zeta$ med `append`. For eksempel bruker fane 6.3 $L=8\,\mathrm{mH}$ og $C=125\,\mu\mathrm F$, altså `L = 0.008` og `C = 0.000125`. Da er $\omega_0=1000$ rad/s og $\zeta=1/(0{,}25R)=4/R$, så `dempinger(0.008, 0.000125, [2, 4, 8])` skal gi `[2, 1, 0.5]`. Med $R=4\,\Omega$ er filteret kritisk dempet. Større motstand gir mindre demping.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-filters-damping-ratios
 #| caption: Demping for flere motstander
 #| task: "Fullfør dempinger(L, C, motstander), som viser hvordan motstanden bestemmer dempingen i høypassfilteret fra fane 6.2. Spolen har induktans L i henry og kondensatoren kapasitans C i farad. Begge er positive og faste. motstander er en liste med positive motstander R i ohm. Returner en liste med ett tall for hver motstand, i samme rekkefølge: den relative dempingen ζ. Fra fane 6.2 er ω0 = 1/√(LC) og ζ = 1/(2·ω0·R·C), med ω0 i rad/s. Regn ut ω0 med math.sqrt før løkken. Lag en tom liste, gå gjennom R i motstander med en for-løkke og legg til ζ med append. For eksempel bruker fane 6.3 L = 8 mH og C = 125 µF, altså L = 0.008 og C = 0.000125. Da er ω0 = 1000 rad/s og ζ = 1/(0,25·R) = 4/R, så dempinger(0.008, 0.000125, [2, 4, 8]) skal gi [2, 1, 0.5]. Med R = 4 Ω er filteret kritisk dempet. Større motstand gir mindre demping."
@@ -85,7 +85,7 @@ def dempinger(L, C, motstander):
 
 Fullfør `desibelkurve(w, w0)`, som regner ut kurven i det nederste panelet i fane 6.3 for mange vinkelfrekvenser på én gang. Filteret er $H(s)=s^2/(s+\omega_0)^2$, og `w0` er knekkfrekvensen $\omega_0>0$ i rad/s. `w` er en NumPy-array med positive vinkelfrekvenser $\omega$ i rad/s. Returner en NumPy-array med ett tall for hver verdi i `w`: forsterkningen $20\log_{10}K$ i desibel, der $K=|H(j\omega)|$ som i fane 6.1. Sett `s = 1j*w`. Da blir `s` en array med de komplekse tallene $j\omega$. Regn ut $H(s)$ for hele arrayen, finn lengden av hvert komplekst tall med `np.abs` og bruk `np.log10`. Disse funksjonene virker på hele arrayen, så du trenger ingen løkke. For eksempel er $K=1/2$ i knekken. Da skal `desibelkurve(np.array([1000.0]), 1000)` gi en array med ett tall, omtrent $-6{,}02$. Med tre frekvenser skal `desibelkurve(np.array([100.0, 1000.0, 10000.0]), 1000)` gi omtrent `[-40.09, -6.02, -0.09]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-filters-decibel-curve
 #| caption: Hele desibelkurven
 #| task: "Fullfør desibelkurve(w, w0), som regner ut kurven i det nederste panelet i fane 6.3 for mange vinkelfrekvenser på én gang. Filteret er H(s) = s²/(s + ω0)², og w0 er knekkfrekvensen ω0 > 0 i rad/s. w er en NumPy-array med positive vinkelfrekvenser ω i rad/s. Returner en NumPy-array med ett tall for hver verdi i w: forsterkningen 20·log10(K) i desibel, der K = |H(jω)| som i fane 6.1. Sett s = 1j*w. Da blir s en array med de komplekse tallene jω. Regn ut H(s) for hele arrayen, finn lengden av hvert komplekst tall med np.abs og bruk np.log10. Disse funksjonene virker på hele arrayen, så du trenger ingen løkke. For eksempel er K = 1/2 i knekken. Da skal desibelkurve(np.array([1000.0]), 1000) gi en array med ett tall, omtrent -6,02. Med tre frekvenser skal desibelkurve(np.array([100.0, 1000.0, 10000.0]), 1000) gi omtrent [-40.09, -6.02, -0.09]."
@@ -126,7 +126,7 @@ def desibelkurve(w, w0):
 
 Funksjonen `grensefrekvens(w0)` skal finne grensefrekvensen til høypassfilteret $H(s)=s^2/(s+\omega_0)^2$ fra fane 6.3. Her er `w0` knekkfrekvensen $\omega_0>0$ i rad/s. Grensefrekvensen er vinkelfrekvensen der $K=1/\sqrt2$, altså der forsterkningen er $20\log_{10}(1/\sqrt2)\approx-3{,}01$ dB. Den er ikke knekkfrekvensen, der $K=1/2$ og forsterkningen er $-6{,}02$ dB. Programmet lager først en tabell: 9901 vinkelfrekvenser fra $\omega_0/10$ til $10\omega_0$ med `np.linspace`, og forsterkningen `KdB` i desibel for hver av dem, som i oppgave 3. Så skal det velge frekvensen der `KdB` ligger nærmest `grense`, som er $-3{,}01$ dB, og returnere den som ett tall. `np.argmin(a)` gir plassen (indeksen) til det minste tallet i arrayen `a`. Nå returnerer koden alltid den laveste frekvensen i tabellen. For eksempel gir `grensefrekvens(1000)` tallet 100, men svaret skal være omtrent 1554 rad/s, som i fane 6.3. Endre linjen som regner ut indeksen `k`. Tenk på hvilket fortegn `KdB - grense` har når forsterkningen ligger langt under grensen.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-filters-cutoff-frequency
 #| caption: Finn grensefrekvensen
 #| task: "Funksjonen grensefrekvens(w0) skal finne grensefrekvensen til høypassfilteret H(s) = s²/(s + ω0)² fra fane 6.3. Her er w0 knekkfrekvensen ω0 > 0 i rad/s. Grensefrekvensen er vinkelfrekvensen der K = 1/√2, altså der forsterkningen er 20·log10(1/√2) ≈ -3,01 dB. Den er ikke knekkfrekvensen, der K = 1/2 og forsterkningen er -6,02 dB. Programmet lager først en tabell: 9901 vinkelfrekvenser fra ω0/10 til 10·ω0 med np.linspace, og forsterkningen KdB i desibel for hver av dem, som i oppgave 3. Så skal det velge frekvensen der KdB ligger nærmest grense, som er -3,01 dB, og returnere den som ett tall. np.argmin(a) gir plassen (indeksen) til det minste tallet i arrayen a. Nå returnerer koden alltid den laveste frekvensen i tabellen. For eksempel gir grensefrekvens(1000) tallet 100, men svaret skal være omtrent 1554 rad/s, som i fane 6.3. Endre linjen som regner ut indeksen k. Tenk på hvilket fortegn KdB - grense har når forsterkningen ligger langt under grensen."
@@ -178,7 +178,7 @@ $$
 
 der $\omega_0=1/\sqrt{LC}$ er egenvinkelfrekvensen i rad/s. Så legger det forsterkningen $20\log_{10}|H(j\omega_0)|$ i desibel til i en liste, og til slutt returnerer det listen. Fane 6.4 viser at $H(j\omega_0)=j/(2\zeta)$. Svaret skal derfor bli $20\log_{10}(1/(2\zeta))$, der $\zeta$ er dempingen fra oppgave 2. Stor $R$ gir liten demping og stor forsterkning. For eksempel er $\omega_0=1000$ rad/s med `L = 0.008` og `C = 0.000125` fra fane 6.3. Da skal `resonansforsterkning(0.008, 0.000125, [8, 80, 800])` gi `[0, 20, 40]`. Dempingen er da $\zeta=0{,}5$, $0{,}05$ og $0{,}005$, så $|H(j\omega_0)|=1/(2\zeta)$ er 1, 10 og 100. Startkoden gir i stedet omtrent `[-31.8, -31.7, -31.7]`, nesten det samme for alle motstandene. Da kan ikke $s$ være $j\omega_0$. Regn ut $\omega_0=1/\sqrt{LC}$ for eksempelet selv, og sammenlign med tallet som linjen for `w0` gir. Hvilken størrelse fra fane 6.1 regner den linjen ut?
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-filters-resonance-gain
 #| caption: Forsterkning ved resonans
 #| task: "Funksjonen resonansforsterkning(L, C, motstander) skal vise hva som skjer med filteret fra fane 6.2 når vi gjør dempingen mindre og mindre. Spolen L (i henry) og kondensatoren C (i farad) er faste, og motstander er en liste med motstander R i ohm. For hver R setter programmet s = jω0 inn i H(s) = s²/(s² + s/(RC) + 1/(LC)), der ω0 = 1/√(LC) er egenvinkelfrekvensen i rad/s. Så legger det forsterkningen 20·log10|H(jω0)| i desibel til i en liste, og til slutt returnerer det listen. Fane 6.4 viser at H(jω0) = j/(2ζ). Svaret skal derfor bli 20·log10(1/(2ζ)), der ζ er dempingen fra oppgave 2. Stor R gir liten demping og stor forsterkning. For eksempel er ω0 = 1000 rad/s med L = 0.008 og C = 0.000125 fra fane 6.3. Da skal resonansforsterkning(0.008, 0.000125, [8, 80, 800]) gi [0, 20, 40]. Dempingen er da ζ = 0,5, 0,05 og 0,005, så |H(jω0)| = 1/(2ζ) er 1, 10 og 100. Startkoden gir i stedet omtrent [-31.8, -31.7, -31.7], nesten det samme for alle motstandene. Da kan ikke s være jω0. Regn ut ω0 = 1/√(LC) for eksempelet selv, og sammenlign med tallet som linjen for w0 gir. Hvilken størrelse fra fane 6.1 regner den linjen ut?"
@@ -229,7 +229,7 @@ def resonansforsterkning(L, C, motstander):
 
 Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-filters-debug
 #| task: "Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

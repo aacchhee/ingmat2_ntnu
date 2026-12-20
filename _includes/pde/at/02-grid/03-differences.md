@@ -60,7 +60,7 @@ NumPy trekker fra tall på samme plass. Dermed gir `f[1:] - f[:-1]` differansene
 
 Hvilken differanse får vi når vi tegner resultatet ved venstre endepunkt i hvert intervall? Bytt bare `x[:-1]` med `x[1:]` i `plt.plot`. Hvilken metode får vi nå?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-grid-difference-formulas
 import numpy as np
 import matplotlib.pyplot as plt

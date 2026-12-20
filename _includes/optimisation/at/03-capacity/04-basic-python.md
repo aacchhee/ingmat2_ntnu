@@ -2,7 +2,7 @@
 
 Fullfør `ledig(n)`. Returner antall ledige plasser når n av 10 plasser er brukt. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-capacity-free-places
 #| caption: Kapasitet
 #| task: Fullfør ledig(n). Returner antall ledige plasser når n av 10 plasser er brukt.

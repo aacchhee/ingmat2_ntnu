@@ -38,7 +38,7 @@ I Python gir `x % 1` den delen som ligger i intervallet $[0,1)$. Prøv også med
 
 Løkken gjentar de tre innrykkede linjene for hver verdi av `start`. Først tegner vi kurven og endepunktene fra $-1$ til 0, så fra 0 til 1 og til slutt fra 1 til 2.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-series-periodic-extension
 import numpy as np
 import matplotlib.pyplot as plt

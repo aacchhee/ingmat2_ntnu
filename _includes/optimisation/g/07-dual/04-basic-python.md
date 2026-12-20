@@ -4,7 +4,7 @@ I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilba
 
 I fane 7.1 vil en annen bedrift leie alle de 120 kasseplassene til $u$ kr per plass og kjøpe hele plastlageret på 1800 kg til $v$ kr per kg. Fullfør `tilbud(u, v)` så den returnerer hva hele tilbudet er verdt i kroner, som et tall. Returner $120u+1800v$. For eksempel skal `tilbud(15, 0.5)` gi $120\cdot 15+1800\cdot 0{,}5=2700$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-dual-offer-total
 #| caption: Tilbud på alle ressursene
 #| task: "I fane 7.1 vil en annen bedrift leie alle de 120 kasseplassene til u kr per plass og kjøpe hele plastlageret på 1800 kg til v kr per kg. Fullfør tilbud(u, v) så den returnerer hva hele tilbudet er verdt i kroner, som et tall. Returner 120*u + 1800*v. For eksempel skal tilbud(15, 0.5) gi 120*15 + 1800*0,5 = 2700."
@@ -30,7 +30,7 @@ def tilbud(u, v):
 
 Et pristilbud gir bare en øvre grense hvis ingen pris er negativ og prisene dekker begge kassetypene, som i fane 7.1 og 7.2. Fullfør `priser(u, v)` så den returnerer `True` når prisene er tillatt, og ellers `False`. Prisene er tillatt når alle fire kravene gjelder: $u\ge 0$, $v\ge 0$, $u+20v\ge 25$ for ølglass og $u+12v\ge 20$ for champagneglass. Sjekk hvert krav for seg og koble dem med `and`. Det holder ikke å se på hele tilbudet $120u+1800v$. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal `priser(12.5, 0.625)` gi `True`, fordi $12{,}5+20\cdot 0{,}625=25$ og $12{,}5+12\cdot 0{,}625=20$. Likhet er tillatt.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-dual-feasible-prices
 #| caption: Er prisene tillatt?
 #| task: "Et pristilbud gir bare en øvre grense hvis ingen pris er negativ og prisene dekker begge kassetypene, som i fane 7.1 og 7.2. Fullfør priser(u, v) så den returnerer True når prisene er tillatt, og ellers False. Prisene er tillatt når alle fire kravene gjelder: u >= 0, v >= 0, u + 20*v >= 25 for ølglass og u + 12*v >= 20 for champagneglass. Sjekk hvert krav for seg og koble dem med and. Det holder ikke å se på hele tilbudet 120*u + 1800*v. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal priser(12.5, 0.625) gi True, fordi 12,5 + 20*0,625 = 25 og 12,5 + 12*0,625 = 20. Likhet er tillatt."
@@ -58,7 +58,7 @@ def priser(u, v):
 
 I fane 7.3 velger vi først antall partier $x$ av type 1. Så fyller vi opp med så mange hele partier $y$ av type 2 som alle tre maskinene rekker. Fullfør `storste_y(x, tid)` så den returnerer denne største $y$ som et helt tall. Argumentet `tid` er en NumPy-array med ledige minutter på maskinene A, B og C, for eksempel `np.array([30, 60, 150])`. Et parti av type 1 bruker 10, 30 og 50 minutter på A, B og C, og et parti av type 2 bruker 10, 10 og 30 minutter. Lag disse to arrayene med `np.array`. Trekk $x$ ganger minuttene for type 1 fra `tid`. Da har du tiden som er igjen på hver maskin. Del på minuttene for type 2 og rund ned med `//` (for eksempel gir `100 // 30` tallet 3). Det gir antall hele partier hver maskin rekker. Returner det minste av de tre tallene med `np.min`. Du kan anta at $x$ partier av type 1 får plass. For eksempel skal `storste_y(1, np.array([30, 60, 150]))` gi 2. Det er igjen 20, 30 og 100 minutter, og det rekker til 2, 3 og 3 hele partier.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-dual-max-batches
 #| caption: Flest hele partier av type 2
 #| task: "I fane 7.3 velger vi først antall partier x av type 1. Så fyller vi opp med så mange hele partier y av type 2 som alle tre maskinene rekker. Fullfør storste_y(x, tid) så den returnerer denne største y som et helt tall. Argumentet tid er en NumPy-array med ledige minutter på maskinene A, B og C, for eksempel np.array([30, 60, 150]). Et parti av type 1 bruker 10, 30 og 50 minutter på A, B og C, og et parti av type 2 bruker 10, 10 og 30 minutter. Lag disse to arrayene med np.array. Trekk x ganger minuttene for type 1 fra tid. Da har du tiden som er igjen på hver maskin. Del på minuttene for type 2 og rund ned med // (for eksempel gir 100 // 30 tallet 3). Det gir antall hele partier hver maskin rekker. Returner det minste av de tre tallene med np.min. Du kan anta at x partier av type 1 får plass. For eksempel skal storste_y(1, np.array([30, 60, 150])) gi 2. Det er igjen 20, 30 og 100 minutter, og det rekker til 2, 3 og 3 hele partier."
@@ -100,7 +100,7 @@ I fane 7.2 er det laveste tillatte tilbudet like stort som den største inntekte
 
 Endre linjen som lager `u`. Plassprisen må være minst $25-20v$ for ølglass og minst $20-12v$ for champagneglass. Den laveste plassprisen som dekker begge, er den største av de to tallene. Bruk `np.maximum(a, b)`, som velger det største tallet på hver plass i to arrays. Den virker som `np.minimum` i fane 6.2, bare motsatt. Den vanlige `max` virker ikke på hele arrays. Etterpå skal `laveste_tilbud(1800)` gi 2625. Du kan anta at `plast` er mellom 1500 og 3000 kg.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-dual-lowest-offer
 #| caption: Det billigste tillatte tilbudet
 #| task: "I fane 7.2 er det laveste tillatte tilbudet like stort som den største inntekten, 2625 kr. Startkoden leter etter dette tilbudet på et gitter, som i fane 1.3. Argumentet plast er plastlageret i kg. Koden prøver 13 kilopriser v fra 0 til 1,5 kr. For hver v velger den en plasspris u og regner ut tilbudet 120*u + plast*v. Så returnerer den det laveste tilbudet som et tall. Men startkoden velger u = 25 - 20*v, som bare dekker ølglassene. Derfor gir laveste_tilbud(1800) nå 2100. Det kan ikke stemme. Planen (45, 75) gir 2625 kr, og et tillatt tilbud er aldri lavere enn inntekten fra en tillatt plan (svak dualitet). Ved v = 1,5 blir u = -5, og ressursene til én kasse champagneglass er bare verdt 13 kr. Endre linjen som lager u. Plassprisen må være minst 25 - 20*v for ølglass og minst 20 - 12*v for champagneglass. Den laveste plassprisen som dekker begge, er den største av de to tallene. Bruk np.maximum(a, b), som velger det største tallet på hver plass i to arrays. Den virker som np.minimum i fane 6.2, bare motsatt. Den vanlige max virker ikke på hele arrays. Etterpå skal laveste_tilbud(1800) gi 2625. Du kan anta at plast er mellom 1500 og 3000 kg."
@@ -148,7 +148,7 @@ I fane 7.3 prøver vi alle hele planer for skruefabrikken, og to planer er best.
 
 Endre koden så den returnerer en liste med alle planene $(x, y)$ som gir den høyeste inntekten. Hver plan skal stå én gang. Legg til en `elif`-gren (ellers hvis) som legger planen bakerst i listen med `append` når inntekten er lik `best`. Rekkefølgen i listen spiller ingen rolle.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-dual-best-plans
 #| caption: Alle de beste hele planene
 #| task: "I fane 7.3 prøver vi alle hele planer for skruefabrikken, og to planer er best. Både (1, 2) og (2, 0) gir 800 kr. Startkoden går gjennom de samme 16 planene. Argumentene pris1 og pris2 er inntekten i kroner per parti av type 1 og type 2. For hver tillatt plan sammenligner koden inntekten med best, den høyeste inntekten så langt. Når en plan gir mer, lager den en ny liste med bare denne planen. Derfor gir beste_planer(400, 200) nå [(1, 2)], men den skal gi [(1, 2), (2, 0)]. Endre koden så den returnerer en liste med alle planene (x, y) som gir den høyeste inntekten. Hver plan skal stå én gang. Legg til en elif-gren (ellers hvis) som legger planen bakerst i listen med append når inntekten er lik best. Rekkefølgen i listen spiller ingen rolle."
@@ -222,7 +222,7 @@ def beste_planer(pris1, pris2):
 
 Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, så begge priskravene skal gjelde med likhet: $u+20v=25$ og $u+12v=20$. Ligningene løses med `lstsq` som i kapittel 3. Tilbudet for alle ressursene skal da bli 2625 kr, like mye som den største inntekten. I stedet blir prisen per plass negativ. Sett prisene fra utskriften inn i de to ligningene. Hvilke ligninger har programmet egentlig løst? Kjør også med 1808 kg plast. Da skal tilbudet øke med 5 kr, som inntekten i kapittel 6.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-dual-debug
 #| task: "Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, så begge priskravene skal gjelde med likhet: $u+20v=25$ og $u+12v=20$. Ligningene løses med `lstsq` som i kapittel 3. Tilbudet for alle ressursene skal da bli 2625 kr, like mye som den største inntekten. I stedet blir prisen per plass negativ. Sett prisene fra utskriften inn i de to ligningene. Hvilke ligninger har programmet egentlig løst? Kjør også med 1808 kg plast. Da skal tilbudet øke med 5 kr, som inntekten i kapittel 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

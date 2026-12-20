@@ -35,7 +35,7 @@ Tallet $\lambda$ forteller i tillegg hvor raskt den minste verdien av $f$ endrer
 
 Husk at $\lambda$ er ukjent, akkurat som $x$ og $y$. Endre `x` og `y` til et annet punkt på veien, for eksempel $(0,2)$. Prøv så flere verdier av `lam`. Finnes det en verdi som gir avvik null i begge gradientligningene?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-constraints-lagrange-check
 x, y = 1, 1
 lam = 2

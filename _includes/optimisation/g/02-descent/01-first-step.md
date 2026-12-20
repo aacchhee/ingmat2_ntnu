@@ -14,7 +14,7 @@ Steget har lengde $\alpha|f'(x)|$. Prøv først $\alpha=1$. Da får vi $x_{\text
 
 Hva skjer hvis vi bruker $\alpha=0{,}5$ eller $\alpha=1{,}25$? Skriv `alfa = 0.5` og deretter `alfa = 1.25` i Python.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-first-step
 alfa = 1
 x = 3
@@ -25,7 +25,7 @@ print("Høyde:", (ny-2)**2 + 5)
 
 Sett `alfa` til samme verdi i vinduet under. `ax.plot` tegner parabelen, og de to linjene med `ax.scatter` markerer startpunktet og det nye punktet.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-step-on-parabola
 import numpy as np
 import matplotlib.pyplot as plt
@@ -75,7 +75,7 @@ $$
 
 Regn ut neste punkt for hånd. I løkken gir `range(4)` tallene 0, 1, 2 og 3. Derfor skriver vi `k+1` for å nummerere stegene fra 1 til 4. Kjør alle fire stegene og sammenlign med svaret ditt. Prøv også `alfa = 1`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-descent-four-steps
 x, y = 3, 2
 alfa = 0.25

@@ -32,7 +32,7 @@ $$
 
 ### Finn leddene som mangler
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-modes-triangle-series
 import numpy as np
 import matplotlib.pyplot as plt

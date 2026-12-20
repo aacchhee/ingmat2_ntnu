@@ -50,7 +50,7 @@ $$
 
 Tenk deg at du legger den andre raden rett etter den første. Hvilken indeks får tallet 5 i vektoren når vi teller fra null? Kjør koden og sjekk svaret ditt.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-reshape-grid
 import numpy as np
 import matplotlib.pyplot as plt

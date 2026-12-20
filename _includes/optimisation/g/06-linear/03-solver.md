@@ -8,7 +8,7 @@ Når vi får flere produkter, blir det vanskelig å tegne alle planene. Funksjon
 
 `linprog` **minimerer**. For å få størst mulig $25x+20y$ ber vi om minst mulig $-25x-20y$. Hvilket fortegn venter du da på verdien i `svar.fun`?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-linear-linprog-solve
 from scipy.optimize import linprog
 

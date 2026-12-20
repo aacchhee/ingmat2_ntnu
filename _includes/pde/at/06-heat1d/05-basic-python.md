@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Tallet $r$ fra fane 6.3 forteller om forlengs Euler er stabil for staven. Fullfør `r_verdi(c, dt, h)` slik at den returnerer $r=c^2\Delta t/h^2$ som et tall. Her er $c^2$ diffusjonskoeffisienten, `dt` er tidssteget $\Delta t$ og `h` er avstanden mellom nabopunktene på staven. Funksjonen får `c`, så du må selv kvadrere den. Alle tre tallene er positive. Måler vi $c^2$ i $\mathrm{m}^2/\mathrm{s}$, `dt` i sekunder og `h` i meter, er $r$ et rent tall uten enhet. For eksempel skal `r_verdi(1, 0.001, 0.05)` gi 0,4, siden $0{,}001/0{,}05^2=0{,}001/0{,}0025=0{,}4$. Forlengs Euler er stabil når $r\le 0{,}5$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-heat1d-stability-number
 #| caption: Tallet r og tidssteget
 #| task: "Tallet r fra fane 6.3 forteller om forlengs Euler er stabil for staven. Fullfør r_verdi(c, dt, h) slik at den returnerer r = c^2*dt/h^2 som et tall. Her er c^2 diffusjonskoeffisienten, dt er tidssteget Δt og h er avstanden mellom nabopunktene på staven. Funksjonen får c, så du må selv kvadrere den. Alle tre tallene er positive. Måler vi c^2 i m^2/s, dt i sekunder og h i meter, er r et rent tall uten enhet. For eksempel skal r_verdi(1, 0.001, 0.05) gi 0,4, siden 0,001/0,05^2 = 0,001/0,0025 = 0,4. Forlengs Euler er stabil når r <= 0,5."
@@ -37,7 +37,7 @@ def r_verdi(c, dt, h):
 
 I fane 6.3 starter staven med temperaturen $\sin(\pi x)$, og vi kjenner den eksakte løsningen $u(x,t)=e^{-\pi^2 t}\sin(\pi x)$. Fullfør `avvik(u, t)` slik at den måler hvor langt en numerisk løsning ligger fra den eksakte. Her er `u` en NumPy-array med temperaturene i de $m$ indre punktene ved tiden $t\ge 0$, slik som en rad `u[i]` i fane 6.3. Da er `m = len(u)`, og punktene er `x[1:-1]` med `x = np.linspace(0, 1, m + 2)`. Regn ut $e^{-\pi^2 t}\sin(\pi x)$ i de samme punktene med `np.exp`, `np.sin` og `np.pi`. Returner det største absolutte avviket som et tall, med `np.max(np.abs(...))` som i fane 5.4. For eksempel skal `avvik(np.array([0.5, 0.7, 0.5]), 0)` gi 0,3. Ved $t=0$ er den eksakte verdien 1 i midtpunktet $x=0{,}5$, og der er avviket størst.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-heat1d-exact-deviation
 #| caption: Avvik fra den eksakte løsningen
 #| task: "I fane 6.3 starter staven med temperaturen sin(pi*x), og vi kjenner den eksakte løsningen u(x,t) = e^(-pi^2*t)*sin(pi*x). Fullfør avvik(u, t) slik at den måler hvor langt en numerisk løsning ligger fra den eksakte. Her er u en NumPy-array med temperaturene i de m indre punktene ved tiden t >= 0, slik som en rad u[i] i fane 6.3. Da er m = len(u), og punktene er x[1:-1] med x = np.linspace(0, 1, m + 2). Regn ut e^(-pi^2*t)*sin(pi*x) i de samme punktene med np.exp, np.sin og np.pi. Returner det største absolutte avviket som et tall, med np.max(np.abs(...)) som i fane 5.4. For eksempel skal avvik(np.array([0.5, 0.7, 0.5]), 0) gi 0,3. Ved t = 0 er den eksakte verdien 1 i midtpunktet x = 0,5, og der er avviket størst."
@@ -77,7 +77,7 @@ def avvik(u, t):
 
 I fane 6.3 skriver vi ett steg med forlengs Euler i et indre punkt som $u_i^{n+1}=r\,u_{i-1}^n+(1-2r)\,u_i^n+r\,u_{i+1}^n$, der $r$ er tallet fra oppgave 1. Fullfør `varmesteg(u, r)` slik at den tar ett slikt steg for hele staven på én gang. Her er `u` en NumPy-array med temperaturene langs staven, også i endene `u[0]` og `u[-1]`, og $r\ge 0$. Endene holdes på fast temperatur. Returner en ny NumPy-array med like mange tall som `u`. Endene skal ha samme verdi som i `u`, og de indre punktene får verdien fra formelen. Bruk utsnittene `u[:-2]` for venstre nabo, `u[1:-1]` for punktet selv og `u[2:]` for høyre nabo. Kall arrayen med de nye indre verdiene `indre`, og sett endene på plass med `np.concatenate(([u[0]], indre, [u[-1]]))`, slik `profil` gjør i fane 6.3. For eksempel skal `varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25)` gi `[0, 0.75, 1, 0.75, 0]`. Det første indre punktet får $0{,}25\cdot 0+0{,}5\cdot 1+0{,}25\cdot 1=0{,}75$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-heat1d-euler-step
 #| caption: Ett Euler-steg for hele staven
 #| task: "I fane 6.3 skriver vi ett steg med forlengs Euler i et indre punkt som u_i^(n+1) = r*u_(i-1)^n + (1-2r)*u_i^n + r*u_(i+1)^n, der r er tallet fra oppgave 1. Fullfør varmesteg(u, r) slik at den tar ett slikt steg for hele staven på én gang. Her er u en NumPy-array med temperaturene langs staven, også i endene u[0] og u[-1], og r >= 0. Endene holdes på fast temperatur. Returner en ny NumPy-array med like mange tall som u. Endene skal ha samme verdi som i u, og de indre punktene får verdien fra formelen. Bruk utsnittene u[:-2] for venstre nabo, u[1:-1] for punktet selv og u[2:] for høyre nabo. Kall arrayen med de nye indre verdiene indre, og sett endene på plass med np.concatenate(([u[0]], indre, [u[-1]])), slik profil gjør i fane 6.3. For eksempel skal varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25) gi [0, 0.75, 1, 0.75, 0]. Det første indre punktet får 0,25*0 + 0,5*1 + 0,25*1 = 0,75."
@@ -116,7 +116,7 @@ def varmesteg(u, r):
 
 Programmet under kjøler ned staven med forlengs Euler. Det bruker formelen fra fane 6.3 og oppgave 3: $u_i^{n+1}=r\,u_{i-1}^n+(1-2r)\,u_i^n+r\,u_{i+1}^n$. Her er `u0` en NumPy-array med starttemperaturen langs hele staven, også i endene. Tallet $r$ er ikke negativt, og `antall` er antall steg, et heltall $\ge 0$. Endene holdes fast. Funksjonen `avkjol(u0, r, antall)` skal returnere en NumPy-array med temperaturene etter `antall` steg. Nå skriver den indre løkken den nye verdien rett inn i `u[i]`. Når løkken kommer til punkt `i`, er `u[i-1]` derfor allerede ny. Forlengs Euler skal bare bruke temperaturene fra forrige tidspunkt. Endre innholdet i den ytre løkken slik at alle nye verdier regnes ut fra de gamle. Du kan for eksempel lage en ny array `ny = np.zeros(len(u))` i hvert steg, slik som `unext` i `laxfrid` i fane 3.3. Sett endene og de indre verdiene i `ny`, og sett `u = ny` til slutt i steget. Du kan også bruke utsnittene fra oppgave 3. For eksempel gir `avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1)` nå `[0, 0.75, 0.9375, 0.734375, 0]`. Det skal gi `[0, 0.75, 1, 0.75, 0]`, som er symmetrisk slik som staven.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-heat1d-many-steps
 #| caption: Mange Euler-steg etter hverandre
 #| task: "Programmet under kjøler ned staven med forlengs Euler. Det bruker formelen fra fane 6.3 og oppgave 3: u_i^(n+1) = r*u_(i-1)^n + (1-2r)*u_i^n + r*u_(i+1)^n. Her er u0 en NumPy-array med starttemperaturen langs hele staven, også i endene. Tallet r er ikke negativt, og antall er antall steg, et heltall >= 0. Endene holdes fast. Funksjonen avkjol(u0, r, antall) skal returnere en NumPy-array med temperaturene etter antall steg. Nå skriver den indre løkken den nye verdien rett inn i u[i]. Når løkken kommer til punkt i, er u[i-1] derfor allerede ny. Forlengs Euler skal bare bruke temperaturene fra forrige tidspunkt. Endre innholdet i den ytre løkken slik at alle nye verdier regnes ut fra de gamle. Du kan for eksempel lage en ny array ny = np.zeros(len(u)) i hvert steg, slik som unext i laxfrid i fane 3.3. Sett endene og de indre verdiene i ny, og sett u = ny til slutt i steget. Du kan også bruke utsnittene fra oppgave 3. For eksempel gir avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1) nå [0, 0.75, 0.9375, 0.734375, 0]. Det skal gi [0, 0.75, 1, 0.75, 0], som er symmetrisk slik som staven."
@@ -171,7 +171,7 @@ def avkjol(u0, r, antall):
 
 Programmet under løser $u_t=u_{xx}$ for en stav med `m` indre punkter, slik som i fane 6.2 og 6.3 med $c=1$. Endene holdes på temperaturene `a` og `b`. Programmet bygger matrisen $A$ og vektoren $\vec F$ fra fane 6.2 og tar `antall` tidssteg. Tidssteget `dt` er $\Delta t$ i formlene og er positivt. Her er `u0` en NumPy-array med starttemperaturen i de `m` indre punktene. Funksjonen `baklengs(u0, a, b, dt, antall)` skal returnere en NumPy-array med de `m` temperaturene etter `antall` steg. Nå bruker løkken forlengs Euler, $\vec u_{n+1}=\vec u_n+\Delta t\,(A\vec u_n-\vec F)$, som blir ustabil når tidssteget er for stort. Endre linjen i løkken slik at hvert steg bruker baklengs Euler fra fane 6.3. Da finner vi de nye temperaturene ved å løse det lineære systemet $(I-\Delta t\,A)\,\vec u_{n+1}=\vec u_n-\Delta t\,\vec F$. Bruk `np.eye(m)` for $I$ og `np.linalg.solve(M, v)` for å løse et system $M\vec u=\vec v$. Begge brukes i fane 5.3, der `np.linalg.solve` heter `la.solve`. For eksempel gir `baklengs(np.array([1.0]), 0, 0, 0.5, 1)` nå `[-3]`, altså kaldere enn begge endene. Det skal gi `[0.2]`. Med ett indre punkt er $h=0{,}5$ og $A=-2/h^2=-8$, så vi løser $(1+0{,}5\cdot 8)\,u=1$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-heat1d-backward-euler
 #| caption: Baklengs Euler med store tidssteg
 #| task: "Programmet under løser u_t = u_xx for en stav med m indre punkter, slik som i fane 6.2 og 6.3 med c = 1. Endene holdes på temperaturene a og b. Programmet bygger matrisen A og vektoren F fra fane 6.2 og tar antall tidssteg. Tidssteget dt er Δt i formlene og er positivt. Her er u0 en NumPy-array med starttemperaturen i de m indre punktene. Funksjonen baklengs(u0, a, b, dt, antall) skal returnere en NumPy-array med de m temperaturene etter antall steg. Nå bruker løkken forlengs Euler, u_(n+1) = u_n + dt*(A u_n - F), som blir ustabil når tidssteget er for stort. Endre linjen i løkken slik at hvert steg bruker baklengs Euler fra fane 6.3. Da finner vi de nye temperaturene ved å løse det lineære systemet (I - dt*A) u_(n+1) = u_n - dt*F. Bruk np.eye(m) for I og np.linalg.solve(M, v) for å løse et system M u = v. Begge brukes i fane 5.3, der np.linalg.solve heter la.solve. For eksempel gir baklengs(np.array([1.0]), 0, 0, 0.5, 1) nå [-3], altså kaldere enn begge endene. Det skal gi [0.2]. Med ett indre punkt er h = 0,5 og A = -2/h^2 = -8, så vi løser (1 + 0,5*8)*u = 1."
@@ -257,7 +257,7 @@ Se på `u[10]` før du kjører med 20 delintervaller. Verdien er 1, og begge nab
 
 Kjør koden. Ved $t=0{,}1$ skal temperaturen i midten være omtrent 0,373. Programmet gir et annet svar selv om tidssteget er lite. Finn faktoren som er feil i Euler-steget. Kontroller at feilen er under 0,002 med både 20 og 40 delintervaller.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat1d-debug
 #| task: Sammenlign temperaturen i midten med den eksakte løsningen på begge rutenettene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

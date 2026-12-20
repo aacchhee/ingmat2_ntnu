@@ -2,7 +2,7 @@
 
 Fullfør `midten(a, b)`. Returner gjennomsnittet av temperaturene a og b i endene. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-diffusion-midpoint-temperature
 #| caption: Varmefordeling
 #| task: Fullfør midten(a, b). Returner gjennomsnittet av temperaturene a og b i endene.

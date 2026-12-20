@@ -18,7 +18,7 @@ $$
 
 Vi legger inn kildeleddet i hvert indre punkt og trekker fra randbidragene. Sammenlign deretter den numeriske og den analytiske løsningen i de samme punktene.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson1d-exact-solution
 import numpy as np
 import matplotlib.pyplot as plt

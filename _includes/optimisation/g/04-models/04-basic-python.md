@@ -10,7 +10,7 @@ $$
 
 Returner $k$ som et tall. Bruk `math.log` for den naturlige logaritmen $\ln$. Tiden `t` er positiv, og `maalt` ligger mellom 20 og 80. For eksempel skal `rate_fra_maaling(10, 42)` gi omtrent 0,1003, som i fane 4.2.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-models-rate-from-reading
 #| caption: Rate fra én måling
 #| task: "Funksjonen rate_fra_maaling(t, maalt) skal gi et første anslag på avkjølingsraten k fra én måling, slik vi gjør med kalkulator i fane 4.2. Målingen maalt er temperaturen i °C etter t minutter. Modellen er T(t) = 20 + 60e^(-kt). Løser vi maalt = 20 + 60e^(-kt) for k, får vi k = -ln((maalt - 20)/60)/t. Returner k som et tall. Bruk math.log for den naturlige logaritmen ln. Tiden t er positiv, og maalt ligger mellom 20 og 80. For eksempel skal rate_fra_maaling(10, 42) gi omtrent 0,1003, som i fane 4.2."
@@ -49,7 +49,7 @@ $$
 
 Måling nummer 0 gir ingen rate, fordi vi ikke kan dele på $t=0$. Returner en liste med ett anslag for hver av de andre målingene, i samme rekkefølge. Med fem målinger får du altså fire tall. Bruk en `for`-løkke over `range(1, len(t))`. Den gir tallene 1, 2, …, `len(t) - 1`. Legg til hvert anslag med `append`, og bruk `np.log` for $\ln$. Du kan også returnere en NumPy-array. For eksempel skal `alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42]))` gi omtrent `[0.0967, 0.1003]`. Det er de to anslagene fra fane 4.2.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-models-rate-per-reading
 #| caption: Én rate for hver måling
 #| task: "Funksjonen alle_rater(t, maalt) skal regne ut ett anslag på k fra hver måling. Da ser vi hvor mye anslagene varierer, som i fane 4.2. t og maalt er NumPy-arrayer med tider i minutter og temperaturer i °C, og den første målingen er ved t = 0. Måling nummer i gir anslaget -ln((maalt[i] - 20)/60)/t[i]. Måling nummer 0 gir ingen rate, fordi vi ikke kan dele på t = 0. Returner en liste med ett anslag for hver av de andre målingene, i samme rekkefølge. Med fem målinger får du altså fire tall. Bruk en for-løkke over range(1, len(t)). Den gir tallene 1, 2, ..., len(t) - 1. Legg til hvert anslag med append, og bruk np.log for ln. Du kan også returnere en NumPy-array. For eksempel skal alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42])) gi omtrent [0.0967, 0.1003]. Det er de to anslagene fra fane 4.2."
@@ -90,7 +90,7 @@ def alle_rater(t, maalt):
 
 Funksjonen `sum_kvadrater(t, maalt, k)` skal regne ut kvadratsummen som viser hvor godt raten $k$ passer til alle målingene, som i det første kodevinduet i fane 4.2. `t` og `maalt` er NumPy-arrayer med tider i minutter og målte temperaturer i °C, og raten `k` er null eller positiv. Regn først ut modellens temperatur $20+60e^{-kt}$ ved alle tidene i `t`. Avviket for hver måling er modell minus måling. Returner summen av de kvadrerte avvikene som ett tall. Bruk `np.exp`, som regner ut eksponentialfunksjonen for hele arrayen på én gang, og `sum`. For eksempel skal `sum_kvadrater(np.array([0, 5, 10]), np.array([80, 77, 76]), 0)` gi 25. Med $k=0$ er modellen 80 grader hele tiden. Avvikene blir 0, 3 og 4, og $0+9+16=25$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-models-rate-square-sum
 #| caption: Kvadratsum for en rate
 #| task: "Funksjonen sum_kvadrater(t, maalt, k) skal regne ut kvadratsummen som viser hvor godt raten k passer til alle målingene, som i det første kodevinduet i fane 4.2. t og maalt er NumPy-arrayer med tider i minutter og målte temperaturer i °C, og raten k er null eller positiv. Regn først ut modellens temperatur 20 + 60e^(-kt) ved alle tidene i t. Avviket for hver måling er modell minus måling. Returner summen av de kvadrerte avvikene som ett tall. Bruk np.exp, som regner ut eksponentialfunksjonen for hele arrayen på én gang, og sum. For eksempel skal sum_kvadrater(np.array([0, 5, 10]), np.array([80, 77, 76]), 0) gi 25. Med k = 0 er modellen 80 grader hele tiden. Avvikene blir 0, 3 og 4, og 0 + 9 + 16 = 25."
@@ -130,7 +130,7 @@ Funksjonen `parabel_anslag(t, maalt, t_ny)` skal tilpasse en parabel til måling
 
 Endre koden slik at den tilpasser parabelen $at^2+bt+c$ og returnerer tallet $a\cdot t_\text{ny}^2+b\cdot t_\text{ny}+c$. For parabelen blir raden $[t_i^2, t_i, 1]$, som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. `t` og `maalt` er NumPy-arrayer med minst tre målinger. Målingene 1, 2 og 5 ved $t=0, 1, 2$ ligger nøyaktig på parabelen $t^2+1$. For dem gir `parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3)` nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi $3^2+1=10$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-models-parabola-estimate
 #| caption: Parabel i stedet for linje
 #| task: "Funksjonen parabel_anslag(t, maalt, t_ny) skal tilpasse en parabel til målingene og bruke den til å anslå temperaturen ved en ny tid t_ny, som i fane 4.1. Nå gjør koden dette med en rett linje i stedet. Den lager én rad [t_i, 1] for hver måling, finner a og b i linjen at + b med np.linalg.lstsq og returnerer a*t_ny + b. Endre koden slik at den tilpasser parabelen at^2 + bt + c og returnerer tallet a*t_ny^2 + b*t_ny + c. For parabelen blir raden [t_i^2, t_i, 1], som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. t og maalt er NumPy-arrayer med minst tre målinger. Målingene 1, 2 og 5 ved t = 0, 1, 2 ligger nøyaktig på parabelen t^2 + 1. For dem gir parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi 3^2 + 1 = 10."
@@ -184,7 +184,7 @@ $$
 
 Resten av programmet kan stå som det er. `t` og `maalt` er NumPy-arrayer. En kopp med målingene 90, 58, 41, 32 og 26 ved $t=0, 5, 10, 15, 20$ starter på 90 °C i et rom på 20 °C. For den gir `gittersok_rate(np.array([0, 5, 10, 15, 20]), np.array([90, 58, 41, 32, 26]), 20)` nå 0,10. Den skal gi 0,12.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-models-rate-grid-search
 #| caption: Gittersøk for en ny kopp
 #| task: "Funksjonen gittersok_rate(t, maalt, rom) skal finne avkjølingsraten for en kopp kaffe med gittersøk, som i fane 4.3. Koden prøver de 30 ratene 0,01, 0,02, ..., 0,30. For hver rate legger den kvadratsummen i listen summer. np.argmin(summer) gir plassen til den minste kvadratsummen, og koden returnerer raten på den plassen. Modellen 20 + 60e^(-kt) i koden passer bare for koppen i fane 4.2, som starter på 80 °C i et rom på 20 °C. Tallet 60 er forskjellen mellom kaffen og rommet ved start. Endre modellen slik at den passer for en kopp som starter på den første målingen maalt[0] ved t = 0, i et rom med temperatur rom i °C: T(t) = rom + (maalt[0] - rom)e^(-kt). Resten av programmet kan stå som det er. t og maalt er NumPy-arrayer. En kopp med målingene 90, 58, 41, 32 og 26 ved t = 0, 5, 10, 15, 20 starter på 90 °C i et rom på 20 °C. For den gir gittersok_rate(np.array([0, 5, 10, 15, 20]), np.array([90, 58, 41, 32, 26]), 20) nå 0,10. Den skal gi 0,12."
@@ -236,7 +236,7 @@ def gittersok_rate(t, maalt, rom):
 
 Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-models-debug
 #| task: "Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

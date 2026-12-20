@@ -2,7 +2,7 @@
 
 Fullfør `neste(n)`. Returner tallet etter n i en følge som øker med 3 i hvert steg. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: discrete-sequence-next-term
 #| caption: Tallfølger
 #| task: Fullfør neste(n). Returner tallet etter n i en følge som øker med 3 i hvert steg.

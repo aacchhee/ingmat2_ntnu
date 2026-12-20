@@ -31,7 +31,7 @@ $$
 
 `np.ones_like(x)` gir oss én ener for hvert punkt i `x`. `range(1, N+1)` gir heltallene fra 1 til og med `N`. Hver runde oppdaterer `s` i alle punktene samtidig. Prøv `N = 1`, `2`, `10` og `60`. Hva skjer ved $x=2$?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-series-sawtooth-sum
 import numpy as np
 import matplotlib.pyplot as plt

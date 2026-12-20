@@ -4,7 +4,7 @@ Her er $u_L=-1$ og $u_R=0$. Vi fortsetter med disse verdiene på hver sin side a
 
 Hvor bred bør viften være ved $t=0{,}8$? Sammenlign startprofilen `u0` med den i 4.4. Kjør vinduet og bytt deretter bare `T = 1.6` med `T = 0.8`. Se etter de to endene av viften i siste bilde. I den numeriske løsningen er overgangene gradvise, så det er vanskelig å lese av endepunktene nøyaktig.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-waves-rarefaction-fan
 import numpy as np
 import matplotlib.pyplot as plt

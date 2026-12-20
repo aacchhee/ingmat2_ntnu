@@ -2,7 +2,7 @@
 
 Fullfør `endring(a, b)`. Returner endringen i spenning fra a volt til b volt. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: laplace-step-voltage-change
 #| caption: Sprang i et signal
 #| task: Fullfør endring(a, b). Returner endringen i spenning fra a volt til b volt.

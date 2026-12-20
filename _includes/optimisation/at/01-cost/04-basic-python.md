@@ -2,7 +2,7 @@
 
 Fullfør `kostnad(n)`. Returner kostnaden for n deler med 10 kroner i oppstart og 2 kroner per del. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-cost-startup-fee
 #| caption: Kostnad
 #| task: Fullfør kostnad(n). Returner kostnaden for n deler med 10 kroner i oppstart og 2 kroner per del.

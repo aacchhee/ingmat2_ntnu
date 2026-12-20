@@ -11,7 +11,7 @@ En puls med høyde 2 fra 2 til 4 er $2p(t-3)$. Vi flytter **midten** av pulsen t
 
 ### Se på to deler av samme svar
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-convolution-delay-magnitude-phase
 import numpy as np
 import matplotlib.pyplot as plt

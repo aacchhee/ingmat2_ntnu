@@ -33,7 +33,7 @@ La $c=2$ m/s og se på $x=3$ m etter 2 s. Regner vi oss helt tilbake til start, 
 
 Et instrument ved $x=8$ m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-flow-fixed-sensor
 import numpy as np
 import matplotlib.pyplot as plt

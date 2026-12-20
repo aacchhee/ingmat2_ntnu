@@ -2,7 +2,7 @@
 
 Fullfør `temperatur(x)`. Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-field-linear-temperature
 #| caption: Temperaturfelt
 #| task: Fullfør temperatur(x). Returner starttemperaturen x meter fra venstre ende når den er 10 grader ved enden og stiger med 2 grader per meter.

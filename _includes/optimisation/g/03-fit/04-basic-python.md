@@ -4,7 +4,7 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 Funksjonen `linje(a, b, t)` skal gi temperaturen fra modellen $T(t)=at+b$ i fane 3.1. Her er $t$ tiden i minutter, $a$ stigningstallet i grader per minutt og $b$ starttemperaturen i grader. Fullfør funksjonen slik at den returnerer $at+b$. For eksempel skal `linje(0.5, 0, 3)` gi 1,5, som i fane 3.1. Funksjonen skal også virke når `t` er en NumPy-array med flere tider. Da gir den en array med én temperatur for hver tid, på samme måte som `modell` i kodevinduet i fane 3.1. Det skjer av seg selv når du bare bruker `*` og `+`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-fit-line-model
 #| caption: Temperatur ved tiden t
 #| task: "Funksjonen linje(a, b, t) skal gi temperaturen fra modellen T(t) = a*t + b i fane 3.1. Her er t tiden i minutter, a stigningstallet i grader per minutt og b starttemperaturen i grader. Fullfør funksjonen slik at den returnerer a*t + b. For eksempel skal linje(0.5, 0, 3) gi 1,5, som i fane 3.1. Funksjonen skal også virke når t er en NumPy-array med flere tider. Da gir den en array med én temperatur for hver tid, på samme måte som modell i kodevinduet i fane 3.1. Det skjer av seg selv når du bare bruker * og +."
@@ -30,7 +30,7 @@ def linje(a, b, t):
 
 Funksjonen `kvadratsum_linje(a, b, t, maalt)` skal måle hvor godt linjen $T(t)=at+b$ passer til målingene. Som mål bruker vi kvadratsummen $S(a,b)$ fra minste kvadraters metode i fane 3.1. Fullfør funksjonen slik at den returnerer $S(a,b)$ som et tall. Listen `t` inneholder måletidene $t_i$ i minutter. Listen `maalt` inneholder de målte temperaturene $T_i$ i samme rekkefølge. Avviket for måling nummer $i$ er modell minus måling, $at_i+b-T_i$. Kvadratsummen er summen av de kvadrerte avvikene, $S(a,b)=\sum_i (at_i+b-T_i)^2$. Gjør listene om til NumPy-arrays med `np.array`. Da regner `*`, `+` og `-` med alle målingene på én gang, som i kodevinduet i fane 3.1. Bruk `sum` til slutt. For eksempel skal `kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])` gi 2,75, som i tabellen i fane 3.1.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-fit-line-square-sum
 #| caption: Kvadratsummen for en linje
 #| task: "Funksjonen kvadratsum_linje(a, b, t, maalt) skal måle hvor godt linjen T(t) = a*t + b passer til målingene. Som mål bruker vi kvadratsummen S(a,b) fra minste kvadraters metode i fane 3.1. Fullfør funksjonen slik at den returnerer S(a,b) som et tall. Listen t inneholder måletidene t_i i minutter. Listen maalt inneholder de målte temperaturene T_i i samme rekkefølge. Avviket for måling nummer i er modell minus måling, a*t_i + b - T_i. Kvadratsummen er summen av de kvadrerte avvikene, S(a,b) = summen over i av (a*t_i + b - T_i)^2. Gjør listene om til NumPy-arrays med np.array. Da regner *, + og - med alle målingene på én gang, som i kodevinduet i fane 3.1. Bruk sum til slutt. For eksempel skal kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) gi 2,75, som i tabellen i fane 3.1."
@@ -71,7 +71,7 @@ def kvadratsum_linje(a, b, t, maalt):
 
 Funksjonen `kvadratsummer(a, b_verdier, t, maalt)` skal lage en tabell med kvadratsummer for flere verdier av starttemperaturen $b$. I fane 3.1 gjør vi det samme for hånd når vi flytter linjen opp en halv grad. Stigningstallet $a$ er det samme hele tiden. Fullfør funksjonen slik at den returnerer en liste med kvadratsummen $S(a,b)=\sum_i (at_i+b-T_i)^2$ for hver $b$ i `b_verdier`, i samme rekkefølge. `b_verdier` er en liste eller en NumPy-array, for eksempel fra `np.linspace`. `t` og `maalt` er lister med måletider og målte temperaturer, som i oppgave 2. Lag en tom liste. Gå gjennom `b_verdier` med en `for`-løkke. For hver $b$ regner du ut kvadratsummen på samme måte som i oppgave 2 og legger den til i listen med `append`. Skriv beregningen inne i løkken. Funksjonen fra oppgave 2 finnes ikke her, fordi hver oppgave kjøres for seg. For eksempel skal `kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])` gi `[2.75, 1.5, 2.75]`. Kvadratsummen faller fra 2,75 til 1,5 når vi flytter linjen opp en halv grad. Den stiger igjen når vi flytter linjen en halv grad til.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-fit-square-sum-table
 #| caption: Flytt linjen opp og ned
 #| task: "Funksjonen kvadratsummer(a, b_verdier, t, maalt) skal lage en tabell med kvadratsummer for flere verdier av starttemperaturen b. I fane 3.1 gjør vi det samme for hånd når vi flytter linjen opp en halv grad. Stigningstallet a er det samme hele tiden. Fullfør funksjonen slik at den returnerer en liste med kvadratsummen S(a,b) = summen over i av (a*t_i + b - T_i)^2 for hver b i b_verdier, i samme rekkefølge. b_verdier er en liste eller en NumPy-array, for eksempel fra np.linspace. t og maalt er lister med måletider og målte temperaturer, som i oppgave 2. Lag en tom liste. Gå gjennom b_verdier med en for-løkke. For hver b regner du ut kvadratsummen på samme måte som i oppgave 2 og legger den til i listen med append. Skriv beregningen inne i løkken. Funksjonen fra oppgave 2 finnes ikke her, fordi hver oppgave kjøres for seg. For eksempel skal kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) gi [2.75, 1.5, 2.75]. Kvadratsummen faller fra 2,75 til 1,5 når vi flytter linjen opp en halv grad. Den stiger igjen når vi flytter linjen en halv grad til."
@@ -118,7 +118,7 @@ def kvadratsummer(a, b_verdier, t, maalt):
 
 Funksjonen `avvik_krav(A, b)` skal vise hvor godt hver ligning stemmer etter at `np.linalg.lstsq` har funnet verdiene av $x$ og $y$ som gir minst kvadratsum, som i fane 3.2. Der har vi tre ligninger, men bare to ukjente. `A` er en liste med rader, og `b` er en liste med høyresidene, som i kodevinduet i fane 3.2. Hvis rad nummer $i$ i `A` er $[p, q]$ og høyresiden er $b_i$, er avviket i ligning $i$ venstre side minus høyre side, $px+qy-b_i$. Funksjonen skal returnere en liste med ett avvik for hver ligning, i samme rekkefølge som radene i `A`. Startkoden finner $x$ og $y$ riktig, men returnerer alltid bare to avvik, like mange som det er ukjente. For eksempel skal `avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2])` gi tre avvik, omtrent −1/3, 1/3 og −1/3, som i fane 3.2. Startkoden gir bare de to første. Endre koden slik at den virker for et hvilket som helst antall ligninger. Bruk `len` for å finne antallet.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-fit-equation-residuals
 #| caption: Avvik i alle ligningene
 #| task: "Funksjonen avvik_krav(A, b) skal vise hvor godt hver ligning stemmer etter at np.linalg.lstsq har funnet verdiene av x og y som gir minst kvadratsum, som i fane 3.2. Der har vi tre ligninger, men bare to ukjente. A er en liste med rader, og b er en liste med høyresidene, som i kodevinduet i fane 3.2. Hvis rad nummer i i A er [p, q] og høyresiden er b_i, er avviket i ligning i venstre side minus høyre side, p*x + q*y - b_i. Funksjonen skal returnere en liste med ett avvik for hver ligning, i samme rekkefølge som radene i A. Startkoden finner x og y riktig, men returnerer alltid bare to avvik, like mange som det er ukjente. For eksempel skal avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2]) gi tre avvik, omtrent -1/3, 1/3 og -1/3, som i fane 3.2. Startkoden gir bare de to første. Endre koden slik at den virker for et hvilket som helst antall ligninger. Bruk len for å finne antallet."
@@ -165,7 +165,7 @@ def avvik_krav(A, b):
 
 Funksjonen `anslag_linje(t, maalt, t_ny)` skal tilpasse linjen $T(t)=at+b$ til en måleserie og bruke linjen til å anslå temperaturen ved tiden `t_ny`. I fane 3.3 gjør vi det samme for seks minutter. Funksjonen skal returnere anslaget $at_{ny}+b$ som et tall. Listen `t` inneholder måletidene i minutter, og `maalt` inneholder de målte temperaturene i grader. Hver måling gir én rad i matrisen `A`. Raden skal være $[t_i, 1]$, der $t_i$ er tiden for måling nummer $i$, som i tabellen i fane 3.3. Startkoden lager `A` med en løkke, finner $a$ og $b$ med `np.linalg.lstsq` og returnerer anslaget. Men radene blir feil, så både linjen og anslaget blir feil. For eksempel skal `anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6)` gi 3,5, som i fane 3.3, men startkoden gir omtrent 4. Rett løkken som lager radene. Funksjonen skal virke for alle måletider, ikke bare for 1, 2, 3, 4 og 5.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-fit-line-forecast
 #| caption: Tilpass linjen og gi et anslag
 #| task: "Funksjonen anslag_linje(t, maalt, t_ny) skal tilpasse linjen T(t) = a*t + b til en måleserie og bruke linjen til å anslå temperaturen ved tiden t_ny. I fane 3.3 gjør vi det samme for seks minutter. Funksjonen skal returnere anslaget a*t_ny + b som et tall. Listen t inneholder måletidene i minutter, og maalt inneholder de målte temperaturene i grader. Hver måling gir én rad i matrisen A. Raden skal være [t_i, 1], der t_i er tiden for måling nummer i, som i tabellen i fane 3.3. Startkoden lager A med en løkke, finner a og b med np.linalg.lstsq og returnerer anslaget. Men radene blir feil, så både linjen og anslaget blir feil. For eksempel skal anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6) gi 3,5, som i fane 3.3, men startkoden gir omtrent 4. Rett løkken som lager radene. Funksjonen skal virke for alle måletider, ikke bare for 1, 2, 3, 4 og 5."
@@ -211,7 +211,7 @@ def anslag_linje(t, maalt, t_ny):
 
 Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er $a=0{,}5$ og $b=0{,}5$ med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli $T(t)=0{,}7t+0{,}1$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-fit-debug
 #| task: "Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er $a=0{,}5$ og $b=0{,}5$ med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli $T(t)=0{,}7t+0{,}1$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

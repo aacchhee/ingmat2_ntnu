@@ -136,7 +136,7 @@ Begge egenverdiene er negative. Vi har altså et lokalt maksimum i $(2,3)$, med 
 
 I Python bruker vi `np.linalg.eigh` for en reell symmetrisk matrise. Egenverdiene kommer i stigende rekkefølge. Kolonne nummer $i$ hører til egenverdi nummer $i$. En egenvektor kan ha motsatt fortegn av den som står i $P$ og likevel beskrive samme akse.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-hessian-eigenvalues
 import numpy as np
 
@@ -148,7 +148,7 @@ print(f"Egenverdiene er {egenverdier}\n\nEgenvektorene er\n{egenvektorer}")
 
 Figuren viser grafen over rektangelet $[1,3]\times[2,4]$ med toppen markert.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-quadratic-peak
 import numpy as np
 import matplotlib.pyplot as plt
@@ -210,7 +210,7 @@ $$
 
 Vi kan likevel klassifisere punktene ved å se på selve funksjonen. Siden $f(x,y)=(-1)^n$ langs kurven, gir partall $n$ globalt maksimum $1$ og oddetall $n$ globalt minimum $-1$. Hver av disse verdiene oppnås langs hele kurven.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-sine-product
 import numpy as np
 import matplotlib.pyplot as plt

@@ -52,7 +52,7 @@ Hvordan fikk vi $B_1$? Her er $D=(s-z)(s-\bar z)$. Gang leddet $(-s+4)/D$ med $s
 
 `t[::20]` velger hvert tjuende tidspunkt fra det første. Vi velger de samme plassene i `par.real` for å tegne punktene oppå kurven.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-inverse-complex-poles
 import numpy as np
 import matplotlib.pyplot as plt

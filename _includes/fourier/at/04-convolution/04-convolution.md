@@ -18,7 +18,7 @@ Velg en puls med høyde 1 fra $-1$ til 1. La $h(t)=u(t)e^{-t}$, der $u$ er [enhe
 
 I koden inneholder NumPy-tabellen `lam` verdiene av $\lambda$. Funksjonen `np.where` velger i hvert punkt. Der `lam <= t` er sann, får vi $e^{\lambda-t}$, ellers får vi 0.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-convolution-pulse-overlap
 import numpy as np
 import matplotlib.pyplot as plt
@@ -57,7 +57,7 @@ Begge uttrykkene ved $t=1$ gir $1-e^{-2}$. Mens pulsen er på, vokser avlesninge
 
 Vi deler pulsen i korte intervaller og bruker verdien midt i hvert. Nå inneholder `lam` midtpunktene. Faktoren `bredde` gjør summen av høyder til en sum av arealer. For hver tid `t` legger `anslag.append` ett nytt areal sist i listen.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-convolution-riemann-sum
 import numpy as np
 import matplotlib.pyplot as plt

@@ -18,7 +18,7 @@ $$
 
 For en hel sinusrekke langs kanten er løsningen $\sum_{n=1}^\infty b_n X_n(x)\sin(n\pi y)$. Prøv den samme blandingen som for strengen, denne gangen langs høyre kant.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-modes-plate-equilibrium
 import numpy as np
 import matplotlib.pyplot as plt

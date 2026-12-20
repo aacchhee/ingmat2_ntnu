@@ -23,7 +23,7 @@ For $r>1/2$ er $|1-4r|>1$. I et langt, vekslende mønster kan små feil dermed v
 
 Bruk $h=1$ cm og $\kappa=0{,}25$ cm²/s. Prøv `dt` lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-rod-stability-limit
 dt = 1
 r = 0.25*dt

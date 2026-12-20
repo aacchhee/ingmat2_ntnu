@@ -21,7 +21,7 @@ v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t).
 $$
 Gjennomsnittseffekten i watt er $\tfrac12(1+1/9+1/4)=49/72$. Kontroller med jevnt fordelte målinger. Vi utelater endepunktet for å unngå å telle starten to ganger.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-series-average-power
 import numpy as np
 

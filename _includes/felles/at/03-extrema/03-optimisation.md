@@ -51,7 +51,7 @@ $$
 
 De globale ekstremalverdiene ligger begge i endepunktene. I figuren tegner vi alle fire kandidatene som røde punkter. Minimumsverdien er $-9$ ved $x=-2$, og maksimumsverdien er $3$ ved $x=2$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-interval-extremes
 import numpy as np
 import matplotlib.pyplot as plt
@@ -160,7 +160,7 @@ $$
 
 Den største verdien er $10$ i hjørnet $(3,0)$. Den minste verdien er $0$ i $(1,1)$. Vi kan også se hvorfor dette er minimumspunktet ved å skrive $f(x,y)=(x-y)^2+(y-1)^2$. Begge kvadratene er null akkurat når $x=y=1$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-rectangle-extremes
 import numpy as np
 import matplotlib.pyplot as plt
@@ -206,7 +206,7 @@ På hele skiven er altså minimumsverdien $0$ i origo og maksimumsverdien $\sqrt
 
 Vi tegner skiven ved å variere avstanden $r$ fra origo mellom 0 og 2 og vinkelen $v$ mellom 0 og $2\pi$. Den mørke kurven viser funksjonsverdiene langs randen.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-extrema-disk-extremes
 import numpy as np
 import matplotlib.pyplot as plt

@@ -4,7 +4,7 @@ I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilba
 
 Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør `inntekt(x, y)` så den returnerer inntekten i kroner for en plan med $x$ kasser ølglass og $y$ kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er $25x+20y$. Deler av en kasse er tillatt. Når `x` og `y` er tall, skal du returnere et tall. Funksjonen skal også virke når `x` og `y` er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle $x$ på en gang. Du trenger ingen løkke. For eksempel skal `inntekt(45, 75)` gi 2625.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-glass-revenue
 #| caption: Inntekt fra glass
 #| task: "Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør inntekt(x, y) så den returnerer inntekten i kroner for en plan med x kasser ølglass og y kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er 25x + 20y. Deler av en kasse er tillatt. Når x og y er tall, skal du returnere et tall. Funksjonen skal også virke når x og y er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle x på en gang. Du trenger ingen løkke. For eksempel skal inntekt(45, 75) gi 2625."
@@ -30,7 +30,7 @@ def inntekt(x, y):
 
 Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i `A` gir venstresiden i én ulikhet, og `b` gir grensene i samme rekkefølge. Raden `[20, 12]` med grensen 1800 betyr $20x+12y\le 1800$. Fullfør `slakker(A, b, x, y)` så den returnerer en liste med én slakk per rad. For rad nummer `i` er slakken `b[i] - (A[i][0]*x + A[i][1]*y)`, altså grensen minus det planen $(x, y)$ bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med `for i in range(len(b)):` og legg til hver slakk med `append`. For eksempel skal `slakker([[1, 1], [20, 12]], [120, 1800], 60, 60)` gi `[0, -120]`. Planen bruker alle de 120 plassene, og det mangler 120 kg plast.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-slack-list
 #| caption: Slakk for hvert krav
 #| task: "Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i A gir venstresiden i én ulikhet, og b gir grensene i samme rekkefølge. Raden [20, 12] med grensen 1800 betyr 20x + 12y ≤ 1800. Fullfør slakker(A, b, x, y) så den returnerer en liste med én slakk per rad. For rad nummer i er slakken b[i] - (A[i][0]*x + A[i][1]*y), altså grensen minus det planen (x, y) bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med for i in range(len(b)): og legg til hver slakk med append. For eksempel skal slakker([[1, 1], [20, 12]], [120, 1800], 60, 60) gi [0, -120]. Planen bruker alle de 120 plassene, og det mangler 120 kg plast."
@@ -64,7 +64,7 @@ def slakker(A, b, x, y):
 
 I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør `beste_plan(planer)` så den returnerer den tillatte planen med høyest inntekt $25x+20y$, som et par `(x, y)`. Her er `planer` en liste med par, og minst én av planene er tillatt. En plan er tillatt når $x\ge 0$, $y\ge 0$, $x+y\le 120$ og $20x+12y\le 1800$. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med `for x, y in planer:`. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på $-1$, som er lavere enn alle tillatte inntekter. For eksempel skal `beste_plan([(60, 60), (45, 75), (0, 120)])` gi `(45, 75)`. Planen $(60, 60)$ gir mest inntekt, men bruker 1920 kg plast.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-best-plan
 #| caption: Den beste tillatte planen
 #| task: "I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør beste_plan(planer) så den returnerer den tillatte planen med høyest inntekt 25x + 20y, som et par (x, y). Her er planer en liste med par, og minst én av planene er tillatt. En plan er tillatt når x ≥ 0, y ≥ 0, x + y ≤ 120 og 20x + 12y ≤ 1800. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med for x, y in planer:. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på -1, som er lavere enn alle tillatte inntekter. For eksempel skal beste_plan([(60, 60), (45, 75), (0, 120)]) gi (45, 75). Planen (60, 60) gir mest inntekt, men bruker 1920 kg plast."
@@ -110,7 +110,7 @@ def beste_plan(planer):
 
 Figuren i fane 6.2 viser den høyeste tillatte verdien av $y$ for hver $x$. Programmet `beste_paa_gitter(n)` bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par `(x, y)`. Her er `n` et heltall, minst 2. Programmet lager `n` verdier av $x$ fra 0 til 90 med `np.linspace`, velger størst mulig $y$ for hver $x$ og regner ut inntekten $25x+20y$ for alle planene på en gang. Så finner det plassen til den største inntekten med `np.argmax`. Den virker som `np.argmin` i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen $120-x$. Derfor gir `beste_paa_gitter(91)` planen `(90, 30)`, som bruker 2160 kg plast. Endre linjen som lager `y`, så `y` blir den laveste av de to grensene $120-x$ og $(1800-20x)/12$ for hver $x$. Bruk `np.minimum`, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal `beste_paa_gitter(91)` gi `(45, 75)`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-grid-plan
 #| caption: Beste plan på et gitter
 #| task: "Figuren i fane 6.2 viser den høyeste tillatte verdien av y for hver x. Programmet beste_paa_gitter(n) bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par (x, y). Her er n et heltall, minst 2. Programmet lager n verdier av x fra 0 til 90 med np.linspace, velger størst mulig y for hver x og regner ut inntekten 25x + 20y for alle planene på en gang. Så finner det plassen til den største inntekten med np.argmax. Den virker som np.argmin i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen 120 - x. Derfor gir beste_paa_gitter(91) planen (90, 30), som bruker 2160 kg plast. Endre linjen som lager y, så y blir den laveste av de to grensene 120 - x og (1800 - 20x)/12 for hver x. Bruk np.minimum, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal beste_paa_gitter(91) gi (45, 75)."
@@ -157,7 +157,7 @@ def beste_paa_gitter(n):
 
 Programmet skal løse modellen fra fane 6.1 med `linprog`, som i fane 6.3. En kasse ølglass gir `a` kr og en kasse champagneglass `b` kr. Fabrikken har 120 plasser og `plast` kg plast. Tallene `a`, `b` og `plast` er positive. `planlegg(a, b, plast)` skal returnere tre tall `(x, y, inntekt)`: planen som gir størst inntekt $ax+by$, og denne inntekten i kr. Nå gir `planlegg(25, 20, 1800)` svaret `(0, 0, 0)`. Grunnen er at `linprog` alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig $ax+by$ ber vi om minst mulig $-ax-by$, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal `planlegg(25, 20, 1800)` gi `(45, 75, 2625)`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-linprog-plan
 #| caption: Størst inntekt med linprog
 #| task: "Programmet skal løse modellen fra fane 6.1 med linprog, som i fane 6.3. En kasse ølglass gir a kr og en kasse champagneglass b kr. Fabrikken har 120 plasser og plast kg plast. Tallene a, b og plast er positive. planlegg(a, b, plast) skal returnere tre tall (x, y, inntekt): planen som gir størst inntekt ax + by, og denne inntekten i kr. Nå gir planlegg(25, 20, 1800) svaret (0, 0, 0). Grunnen er at linprog alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig ax + by ber vi om minst mulig -ax - by, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal planlegg(25, 20, 1800) gi (45, 75, 2625)."
@@ -205,7 +205,7 @@ def planlegg(a, b, plast):
 
 Programmet skal løse modellen for glassfabrikken fra fane 6.1 med `linprog`. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-linear-debug
 #| task: "Programmet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

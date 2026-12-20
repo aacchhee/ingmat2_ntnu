@@ -4,7 +4,7 @@ Vi tar en 10 cm lang stav. Endene holdes på 20 °C. I midten er temperaturen 80
 
 Kjør animasjonen. Det er nok å følge de første linjene ned til `bilder.append`. Resten av koden viser temperaturene som en film. Prøv også `r = 0.1`. Her beholder vi tidssteget på ett sekund og endrer materialet slik at varmen sprer seg saktere.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-rod-hot-spot-animation
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation

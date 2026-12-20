@@ -21,7 +21,7 @@ Endre `slutt` fra 4 til 6 i koden. Hvor ender kurven nå? Hvilket stigningstall 
 
 `np.maximum(x, 0)` velger det største av `x` og 0 i hvert punkt. Da er `rampekurve(t-1)` null før $t=1$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-transform-triangle-pulse
 import numpy as np
 import matplotlib.pyplot as plt

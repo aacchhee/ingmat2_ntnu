@@ -21,7 +21,7 @@ Regelen binder punktene sammen. Uten en kilde kan et indre punkt ikke være varm
 
 ### Endre den varme kanten
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-neighbour-average
 venstre_kant = 20
 hoyre = 20

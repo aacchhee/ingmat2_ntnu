@@ -33,7 +33,7 @@ $$
 
 Den ytre løkken beregner ett tall per runde. Ved `k = 0` løper `n` gjennom 0, 1 og 2 i den indre løkken. Da går `verdi` fra 0 via $-1$ og 3 til 5. `F.append(verdi)` legger 5 i listen. Ved `k = 1` starter summen på 0 igjen.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-fft-dft-loop
 import numpy as np
 
@@ -60,7 +60,7 @@ $$
 
 For første prøve fra eksemplet over får vi $(5-4-4)/3=-1$. Bruk `ifft` for å kontrollere de to andre.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-fft-inverse-dft
 import numpy as np
 

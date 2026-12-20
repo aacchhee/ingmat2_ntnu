@@ -37,7 +37,7 @@ Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perio
 
 Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Med $A=1$ og $\zeta=0{,}1$ nærmer den dempede kurven seg amplituden 5. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene med og uten demping nesten like ut?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-filters-resonance-damping
 import numpy as np
 import matplotlib.pyplot as plt

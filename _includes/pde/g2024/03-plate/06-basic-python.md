@@ -10,7 +10,7 @@ $$
 
 Fullfør `likevekt(V, H, O, U)` slik at den returnerer $M$ som et tall. Her er `V`, `H`, `O` og `U` temperaturene til venstre, til høyre, over og under punktet, i °C. For eksempel skal `likevekt(20, 20, 80, 20)` gi 35, som i eksemplet i fane 3.1.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-plate-equilibrium-average
 #| caption: Likevekt
 #| task: "Med denne funksjonen regner du ut temperaturen i et indre punkt av platen fra de fire naboene, som i fane 3.1. Når platen er i likevekt og det ikke er noen varmekilde, er midtverdien gjennomsnittet av de fire naboene: M = (V+H+O+U)/4. Fullfør likevekt(V, H, O, U) slik at den returnerer M som et tall. Her er V, H, O og U temperaturene til venstre, til høyre, over og under punktet, i °C. For eksempel skal likevekt(20, 20, 80, 20) gi 35, som i eksemplet i fane 3.1."
@@ -42,7 +42,7 @@ Regelen fra fane 3.4 er: Skriv 4 på punktets egen plass `i`, −1 på plassen t
 
 Lag en array med nuller med `np.zeros(n)`. Sett inn 4 på plass `i`, og bruk en `for`-løkke over listen `ukjente` for å sette inn −1. For eksempel skal `matriserad(0, [1, 2], 4)` gi `[4, -1, -1, 0]`. Det er første rad i matrisen i fane 3.4.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-plate-matrix-row
 #| caption: Én rad i matrisen
 #| task: "I fane 3.4 og 3.5 får matrisen A én rad for hvert indre punkt. Med denne funksjonen lager du raden for ett punkt. Punktene har numrene 0, 1, ..., n - 1, der n er antall ukjente. Fullfør matriserad(i, ukjente, n) slik at den returnerer raden for punkt nummer i som en NumPy-array med n tall. Listen ukjente inneholder numrene til de naboene som også er ukjente. Regelen fra fane 3.4 er: Skriv 4 på punktets egen plass i, −1 på plassen til hver ukjent nabo og 0 ellers. Det står alltid 4 på plass i, fordi punktet har fire naboer. Naboer på kanten har kjent temperatur og hører til høyre side, ikke til matrisen. Lag en array med nuller med np.zeros(n). Sett inn 4 på plass i, og bruk en for-løkke over listen ukjente for å sette inn −1. For eksempel skal matriserad(0, [1, 2], 4) gi [4, -1, -1, 0]. Det er første rad i matrisen i fane 3.4."
@@ -93,7 +93,7 @@ $$
 
 der $n_i$ er antall ukjente naboer, altså `len(naboer[i])`. Lag en array med nuller med `np.zeros(len(naboer))`. Fyll den med en `for`-løkke over alle punktene. For eksempel skal `hoyreside_vektor([[1], [0]], 20, [15, 0], 1)` gi `[75, 60]`. Her har hvert av de to punktene én ukjent nabo og tre naboer på kanten. Punkt 0 gir $3\cdot 20+15\cdot 1^2=75$, og punkt 1 gir $3\cdot 20=60$.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-plate-right-hand-side
 #| caption: Høyresiden med varmekilde
 #| task: "Høyresiden b i fane 3.4 og 3.5 har ett tall for hvert indre punkt. Med denne funksjonen lager du hele b for en plate der hele kanten holder samme temperatur. Fullfør hoyreside_vektor(naboer, kant, q, h) slik at den returnerer b som en NumPy-array med ett tall for hvert indre punkt. Listen naboer har én liste for hvert indre punkt, som i fane 3.5. Listen naboer[i] inneholder numrene til de ukjente naboene til punkt i. Resten av de fire naboene ligger på kanten og holder temperaturen kant i °C. Listen q gir varmetilførselen q_i i hvert indre punkt i °C/cm², og h er avstanden mellom punktene i cm. Som i fane 3.3 og 3.4 er b_i = (4 − n_i)·kant + q_i·h², der n_i er antall ukjente naboer, altså len(naboer[i]). Lag en array med nuller med np.zeros(len(naboer)). Fyll den med en for-løkke over alle punktene. For eksempel skal hoyreside_vektor([[1], [0]], 20, [15, 0], 1) gi [75, 60]. Her har hvert av de to punktene én ukjent nabo og tre naboer på kanten. Punkt 0 gir 3·20 + 15·1² = 75, og punkt 1 gir 3·20 = 60."
@@ -138,7 +138,7 @@ Startkoden regner også ut et avvik i første rad og første kolonne, som ligger
 
 For eksempel har `T = np.array([[20, 80, 20], [20, 50, 20], [20, 20, 20]])` bare ett indre punkt, i midten. Gjennomsnittet av naboene er $(20+20+80+20)/4=35$, så `avvik(T)` skal gi 15 i midten og 0 ellers. Startkoden gir i tillegg −15 øverst til venstre, 52,5 øverst i midten og −7,5 midt i første kolonne.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-plate-average-deviation
 #| caption: Kontroller kartet
 #| task: "I fane 3.1 så vi at temperaturen i et indre punkt skal være gjennomsnittet av de fire naboene når det ikke er noen varmekilde. Funksjonen avvik(T) bruker denne regelen til å kontrollere et helt temperaturkart. T er en NumPy-array med temperaturene i alle punktene i rutenettet, også punktene på kanten. Funksjonen skal returnere en NumPy-array D med samme form som T. I et indre punkt (i, j) skal D[i, j] være T[i, j] minus gjennomsnittet av de fire naboene T[i, j-1], T[i, j+1], T[i-1, j] og T[i+1, j]. Et punkt på kanten har ikke fire naboer, så der skal D være 0. Når kartet er riktig løst, blir hele D null. Startkoden regner også ut et avvik i første rad og første kolonne, som ligger på kanten. Når i = 0, blir T[i-1, j] til T[-1, j], altså et tall fra siste rad. Python gir derfor ingen feilmelding, men svaret blir feil. Endre løkkene slik at bare de indre punktene blir med. For eksempel har T = np.array([[20, 80, 20], [20, 50, 20], [20, 20, 20]]) bare ett indre punkt, i midten. Gjennomsnittet av naboene er (20+20+80+20)/4 = 35, så avvik(T) skal gi 15 i midten og 0 ellers. Startkoden gir i tillegg −15 øverst til venstre, 52,5 øverst i midten og −7,5 midt i første kolonne."
@@ -197,7 +197,7 @@ Programmet nummererer de indre punktene fra venstre mot høyre, én rad om gange
 
 Programmet gir riktig svar når platen bare har én rad med indre punkter, men feil svar når den har flere rader. For eksempel skal `rektangelkart(2, 2, 80, 20)` gi 42,5 i begge punktene i øverste rad og 27,5 i nederste rad, som i fane 3.4. Startkoden gir blant annet omtrent 16 °C nederst til høyre. Det er kaldere enn hele kanten, og det er umulig etter maksimumsprinsippet i fane 3.1. Feilen ligger i delen for naboene over og under: Programmet setter −1 på plassen til feil punkt. Se på tabellen i fane 3.5, der `n = 3`. Hvilke nummer har punktene rett over og rett under punkt 4?
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-plate-rectangle-map
 #| caption: Et helt temperaturkart
 #| task: "Funksjonen rektangelkart(m, n, over, kant) gjør hele beregningen fra fane 3.4 for en rektangulær plate uten varmekilde. Platen har m rader og n kolonner med indre punkter. Avstanden mellom punktene er den samme i begge retninger. Øvre kant holder temperaturen over, og de tre andre kantene holder kant, i °C. Funksjonen skal returnere de indre temperaturene som en NumPy-array med m rader og n kolonner. Rad 0 er nærmest den øvre kanten. Programmet nummererer de indre punktene fra venstre mot høyre, én rad om gangen, som i fane 3.4 og 3.5. Punktet i rad r og kolonne c får nummeret p = r*n + c. For hvert punkt skriver programmet 4 på diagonalen. En nabo som er ukjent, gir −1 i matrisen. En nabo på kanten gir et bidrag til høyresiden b. Til slutt løser programmet systemet med np.linalg.solve og legger svaret i m rader med reshape. Programmet gir riktig svar når platen bare har én rad med indre punkter, men feil svar når den har flere rader. For eksempel skal rektangelkart(2, 2, 80, 20) gi 42,5 i begge punktene i øverste rad og 27,5 i nederste rad, som i fane 3.4. Startkoden gir blant annet omtrent 16 °C nederst til høyre. Det er kaldere enn hele kanten, og det er umulig etter maksimumsprinsippet i fane 3.1. Feilen ligger i delen for naboene over og under: Programmet setter −1 på plassen til feil punkt. Se på tabellen i fane 3.5, der n = 3. Hvilke nummer har punktene rett over og rett under punkt 4?"
@@ -344,7 +344,7 @@ Utgangspunktet er platen i fane 3.4 med $h=1$ cm, 80 °C på øvre kant, 20 °C 
 
 Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-debug
 #| task: "Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

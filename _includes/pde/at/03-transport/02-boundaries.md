@@ -26,7 +26,7 @@ I forsøket under er $f(x)=\sin x$ og $h(t)=2+\sin t$. I koden kaller vi $h$ for
 
 Når merker vi endringen midt på strekningen? Sett $x=1/2$ i $x=at$. Signalet når midten ved $t=1/(2a)$, altså $t=0{,}5$ når $a=1$. Finn punktet i figuren. Hvilken av de to funksjonene bestemmer verdien like før og like etter dette tidspunktet?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-transport-boundary-values
 import numpy as np
 import matplotlib.pyplot as plt

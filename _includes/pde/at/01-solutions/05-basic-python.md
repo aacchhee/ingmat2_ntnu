@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Her finner du hvor en verdi på profilen startet, som i fane 1.2. Løsningen av transportligningen $u_t=c\,u_x$ er $u(x,t)=g(x+ct)$. Verdien i posisjon $x$ ved tiden $t$ er altså startprofilen $g$ i punktet $x+ct$. Fullfør `startpunkt(x, t, c)` slik at den returnerer dette punktet, $x+ct$, som et tall. Her er $x$, $t$ og $c$ vanlige tall. For eksempel skal `startpunkt(1, 2, 3)` gi 7. Verdien som ligger i $x=1$ ved $t=2$, startet altså i $x=7$. Når $c>0$, flytter profilen seg mot venstre.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-solutions-start-position
 #| caption: Hvor startet signalet?
 #| task: "Her finner du hvor en verdi på profilen startet, som i fane 1.2. Løsningen av transportligningen u_t = c u_x er u(x,t) = g(x + ct). Verdien i posisjon x ved tiden t er altså startprofilen g i punktet x + ct. Fullfør startpunkt(x, t, c) slik at den returnerer dette punktet, x + ct, som et tall. Her er x, t og c vanlige tall. For eksempel skal startpunkt(1, 2, 3) gi 7. Verdien som ligger i x = 1 ved t = 2, startet altså i x = 7. Når c > 0, flytter profilen seg mot venstre."
@@ -38,7 +38,7 @@ Her lager du én rad i tabellen fra animasjonen i fane 1.2, altså hele profilen
 
 For eksempel gir `np.linspace(0, 2*np.pi, 5)` punktene $0$, $\pi/2$, $\pi$, $3\pi/2$ og $2\pi$. Derfor skal `profil(0, 1, 5)` gi 0, 1, 0, −1, 0, og `profil(np.pi/2, 1, 5)` skal gi 1, 0, −1, 0, 1. Profilen har flyttet seg $\pi/2$ mot venstre. Små avrundingsfeil, som `1.2e-16` i stedet for 0, er greit.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-solutions-profile-row
 #| caption: Profilen ved én tid
 #| task: "Her lager du én rad i tabellen fra animasjonen i fane 1.2, altså hele profilen ved én tid. Som der bruker vi startprofilen g(s) = sin s. Fullfør profil(t, c, n) slik at den returnerer en NumPy-array med verdiene u(x,t) = sin(x + ct) i n punkter x fra 0 til 2π. Lag punktene med np.linspace(0, 2*np.pi, n). Bruk så np.sin på hele arrayen. Da trenger du ingen løkke. Her er n ≥ 2 et helt tall. For eksempel gir np.linspace(0, 2*np.pi, 5) punktene 0, π/2, π, 3π/2 og 2π. Derfor skal profil(0, 1, 5) gi 0, 1, 0, −1, 0, og profil(np.pi/2, 1, 5) skal gi 1, 0, −1, 0, 1. Profilen har flyttet seg π/2 mot venstre. Små avrundingsfeil, som 1.2e-16 i stedet for 0, er greit."
@@ -83,7 +83,7 @@ Fullfør `euler_liste(y0, h, n)` slik at den starter med `y0`, tar $n$ steg og r
 
 For eksempel skal `euler_liste(1, 0.1, 3)` gi `[1, -9.0, 81.0, -729.0]`. Hvert steg ganger med $1-0{,}1\cdot 100=-9$, som i fane 1.1. Med et mindre steg avtar tallene: `euler_liste(2, 0.001, 2)` skal gi `[2, 1.8, 1.62]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-solutions-euler-list
 #| caption: Eulers metode steg for steg
 #| task: "Her regner du ut tallene fra Eulers metode i fane 1.1. Der ser vi at tallene kan vokse, selv om løsningen av y' = -100y avtar. Med tidssteg h gir ett steg y_(k+1) = y_k - h*100*y_k. Fullfør euler_liste(y0, h, n) slik at den starter med y0, tar n steg og returnerer en liste med alle de n + 1 tallene y_0, y_1, ..., y_n. Bruk en for-løkke med range(n). Med liste.append(y) legger du tallet y bakerst i listen liste. Her er h > 0, og n ≥ 0 er et helt tall. For eksempel skal euler_liste(1, 0.1, 3) gi [1, -9.0, 81.0, -729.0]. Hvert steg ganger med 1 - 0,1*100 = -9, som i fane 1.1. Med et mindre steg avtar tallene. euler_liste(2, 0.001, 2) skal gi [2, 1.8, 1.62]."
@@ -125,7 +125,7 @@ Programmet lager bildene til en animasjon som i fane 1.2. Bilde nummer $i$ skal 
 
 Nå kommer hvert bilde ett tidssteg for sent. Det første bildet viser profilen ved $t=dt$ i stedet for ved $t=0$. Følg verdien av `t` gjennom de to første rundene i løkken. Endre så programmet slik at bilde nummer $i$ hører til tiden $i\cdot dt$. For eksempel skal `bilder(1, np.pi/2, 3)` gi bildene ved $t=0$, $\pi/2$ og $\pi$. Det første tallet i hvert bilde er $\sin(0+ct)$, så det skal være 0, 1 og 0. Startkoden gir 1, 0 og −1.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-solutions-animation-frames
 #| caption: Bilder til animasjonen
 #| task: "Programmet lager bildene til en animasjon som i fane 1.2. Bilde nummer i skal være profilen u(x, t_i) = sin(x + c t_i) ved tiden t_i = i*dt, for i = 0, 1, ..., n - 1. Punktene x er de 9 tallene fra np.linspace(0, 2*np.pi, 9). bilder(c, dt, n) returnerer en liste med n NumPy-arrayer, én for hvert bilde. Her er dt > 0, og n ≥ 1 er et helt tall. Bilde nummer 0 skal altså være startprofilen sin x. Nå kommer hvert bilde ett tidssteg for sent. Det første bildet viser profilen ved t = dt i stedet for ved t = 0. Følg verdien av t gjennom de to første rundene i løkken. Endre så programmet slik at bilde nummer i hører til tiden i*dt. For eksempel skal bilder(1, np.pi/2, 3) gi bildene ved t = 0, π/2 og π. Det første tallet i hvert bilde er sin(0 + ct), så det skal være 0, 1 og 0. Startkoden gir 1, 0 og −1."
@@ -180,7 +180,7 @@ Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen $u(x,t)=\sin(x+
 
 Startkoden har glemt den indre deriverte i én av linjene for `ut` og `ux`. Nå blir resten null når $c=1$, uansett hva $k$ er. Deriver $\sin(x+kt)$ med hensyn på $t$ og med hensyn på $x$, slik vi deriverer i eksempel 2 i fane 1.1, og rett linjen som er feil. Da blir resten null akkurat når $k=c$. Behold rutenettet. For eksempel skal `rest(2, 2)` gi bare nuller, fordi $\sin(x+2t)$ løser $u_t=2u_x$. `rest(2, 1)[0, 0]` er resten i punktet $(x,t)=(0,0)$. Den skal være 1, men startkoden gir 0.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-solutions-transport-residual
 #| caption: Er det en løsning?
 #| task: "Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen u(x,t) = sin(x + kt) løser transportligningen u_t = c u_x fra fane 1.2. Her er k og c vanlige tall. Rutenettet lages med np.linspace og np.meshgrid, som i fane 1.1 og 1.2. X og T er tabeller med 5 rader, én for hver tid t fra 0 til 1, og 9 kolonner, én for hvert punkt x fra 0 til 2π. Programmet regner ut u_t og u_x i alle punktene og returnerer resten u_t - c u_x som en NumPy-array. Er resten null i alle punktene, løser u ligningen. Startkoden har glemt den indre deriverte i én av linjene for ut og ux. Nå blir resten null når c = 1, uansett hva k er. Deriver sin(x + kt) med hensyn på t og med hensyn på x, slik vi deriverer i eksempel 2 i fane 1.1, og rett linjen som er feil. Da blir resten null akkurat når k = c. Behold rutenettet. For eksempel skal rest(2, 2) gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x. rest(2, 1)[0, 0] er resten i punktet (x,t) = (0,0). Den skal være 1, men startkoden gir 0."
@@ -233,7 +233,7 @@ Se på `x` og `start` før du kjører programmet. Hvilken $x$-verdi gir størst 
 
 Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsningen og kjør på nytt. Kontroller også ved $t=0{,}25$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-solutions-debug
 #| task: Undersøk om bølgetoppen beveger seg slik transportligningen krever. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

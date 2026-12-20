@@ -10,7 +10,7 @@ For å se bevegelsen bedre bruker vi nå $h=0{,}25$ m og $\Delta t=0{,}25$ s. B�
 
 Se på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med `topp = 3` for å flytte starttoppen til venstre.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-string-reflection-animation
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation

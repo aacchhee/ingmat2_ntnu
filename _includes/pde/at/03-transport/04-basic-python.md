@@ -10,7 +10,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 Når vi kjenner startprofilen, finner vi løsningen ved å følge signalet tilbake til start, som i fane 3.1. Et signal som startet ved $x_0$, er ved $x=x_0+at$ etter tiden $t$. Fullfør `fot(x, t, a)` som returnerer startposisjonen $x_0$ som et tall. Løs ligningen $x=x_0+at$ for $x_0$. Hastigheten `a` kan være negativ, og da går signalet mot venstre. For eksempel skal `fot(3, 2, 1)` gi 1, fordi signalet har flyttet seg 2 mot høyre siden start.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-transport-trace-back
 #| caption: Følg signalet bakover
 #| task: Når vi kjenner startprofilen, finner vi løsningen ved å følge signalet tilbake til start, som i fane 3.1. Et signal som startet ved x0, er ved x = x0 + a*t etter tiden t. Fullfør fot(x, t, a) som returnerer startposisjonen x0 som et tall. Løs ligningen x = x0 + a*t for x0. Hastigheten a kan være negativ, og da går signalet mot venstre. For eksempel skal fot(3, 2, 1) gi 1, fordi signalet har flyttet seg 2 mot høyre siden start.
@@ -39,7 +39,7 @@ def fot(x, t, a):
 
 I første kodevindu i fane 3.1 regner vi ut løsningen $u(x,t)=f(x-at)$ i mange punkter på én gang. Her er startprofilen $f(x)=x^2$, så løsningen er $u(x,t)=(x-at)^2$. Fullfør `flyttet_profil(n, t, a)` som returnerer $u$ ved tiden `t` i `n` punkter fra 0 til 1. Skriv `import numpy as np` som første linje inne i funksjonen. Lag så punktene `x` med `np.linspace(0, 1, n)`, og regn ut $(x-at)^2$ for hele arrayen på én gang, slik eksemplet regner ut `f(X - a*T)`. Returner en NumPy-array med `n` tall. Her er `n` et heltall og $n\ge 2$. For eksempel gir `np.linspace(0, 1, 3)` punktene 0; 0,5 og 1. Med $t=0{,}25$ og $a=2$ er $at=0{,}5$, så $x-at$ blir $-0{,}5$; 0 og 0,5. Derfor skal `flyttet_profil(3, 0.25, 2)` gi `[0.25, 0, 0.25]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-transport-shifted-profile
 #| caption: Profilen på et rutenett
 #| task: I første kodevindu i fane 3.1 regner vi ut løsningen u(x,t) = f(x - a*t) i mange punkter på én gang. Her er startprofilen f(x) = x^2, så løsningen er u(x,t) = (x - a*t)^2. Fullfør flyttet_profil(n, t, a) som returnerer u ved tiden t i n punkter fra 0 til 1. Skriv import numpy as np som første linje inne i funksjonen. Lag så punktene x med np.linspace(0, 1, n), og regn ut (x - a*t)^2 for hele arrayen på én gang, slik eksemplet regner ut f(X - a*T). Returner en NumPy-array med n tall. Her er n et heltall og n ≥ 2. For eksempel gir np.linspace(0, 1, 3) punktene 0; 0,5 og 1. Med t = 0,25 og a = 2 er a*t = 0,5, så x - a*t blir -0,5; 0 og 0,5. Derfor skal flyttet_profil(3, 0.25, 2) gi [0.25, 0, 0.25].
@@ -83,7 +83,7 @@ $$
 
 Fullfør `innstromning(x, t, a)` som returnerer $u$ i alle punktene i NumPy-arrayen `x`, som en liste eller en NumPy-array med like mange tall som `x`. Start med en tom liste `u = []`. Gå gjennom punktene i `x` med en `for`-løkke, og velg formel med `if` og `else`. Med `u.append(verdi)` legger du tallet `verdi` bakerst i listen `u`. Du trenger ikke å importere NumPy i funksjonen. For eksempel er $at=0{,}4$ når $t=0{,}2$ og $a=2$. Punktene fra `np.linspace(0, 1, 5)` er 0; 0,25; 0,5; 0,75 og 1. Bare 0 og 0,25 ligger til venstre for 0,4. De får $1{,}2-x/2$, altså 1,2 og 1,075. Derfor skal `innstromning(np.linspace(0, 1, 5), 0.2, 2)` gi `[1.2, 1.075, 0, 0, 0]`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-transport-inflow-values
 #| caption: Signalet kommer inn fra venstre
 #| task: I fane 3.2 kommer et signal inn ved venstre ende. Her er a > 0. Ved start er u = 0 for 0 < x ≤ 1, og ved x = 0 kommer signalet 1 + t inn. Når x ≤ a*t, har signalet i x kommet inn fra randen. Det forlot randen ved tiden t - x/a, og da var randverdien 1 + (t - x/a). Når x > a*t, kommer signalet fra startprofilen, og der er u = 0. Formelen i fane 3.2 gir derfor u(x,t) = 1 + t - x/a når x ≤ a*t, og u(x,t) = 0 når x > a*t. Fullfør innstromning(x, t, a) som returnerer u i alle punktene i NumPy-arrayen x, som en liste eller en NumPy-array med like mange tall som x. Start med en tom liste u = []. Gå gjennom punktene i x med en for-løkke, og velg formel med if og else. Med u.append(verdi) legger du tallet verdi bakerst i listen u. Du trenger ikke å importere NumPy i funksjonen. For eksempel er a*t = 0,4 når t = 0,2 og a = 2. Punktene fra np.linspace(0, 1, 5) er 0; 0,25; 0,5; 0,75 og 1. Bare 0 og 0,25 ligger til venstre for 0,4. De får 1,2 - x/2, altså 1,2 og 1,075. Derfor skal innstromning(np.linspace(0, 1, 5), 0.2, 2) gi [1.2, 1.075, 0, 0, 0].
@@ -131,7 +131,7 @@ $$
 
 der $r=ak/h$ med tidssteget $k$ og romsteget $h$ fra fane 3.3. Her er $-1\le r\le 1$. I koden er $u_{j+1}$ lik `u[j+1]` og $u_{j-1}$ lik `u[j-1]`. Startkoden går gjennom de indre punktene, men regner bare ut gjennomsnittet av de to naboene. Da flyter signalet utover, men det flytter seg ikke. Legg til transportleddet $-\frac{r}{2}(u_{j+1}-u_{j-1})$ i linjen inne i løkken. Endepunktene skal beholde verdiene sine i denne oppgaven. Funksjonen returnerer en NumPy-array med like mange tall som `u`. For eksempel gir `lf_steg(np.array([0, 0, 4, 0, 0]), 0.5)` nå `[0, 2, 0, 2, 0]`, men svaret skal være `[0, 1, 0, 3, 0]`. Med $r>0$ går mer av toppen mot høyre.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-transport-lax-friedrichs-loop
 #| caption: Ett steg med Lax–Friedrichs
 #| task: Funksjonen laxfrid i fane 3.3 tar ett tidssteg med Lax–Friedrichs. I hvert indre punkt j er den nye verdien (u[j+1] + u[j-1])/2 - r*(u[j+1] - u[j-1])/2, der r = a*k/h med tidssteget k og romsteget h fra fane 3.3. Her er -1 ≤ r ≤ 1. Startkoden går gjennom de indre punktene, men regner bare ut gjennomsnittet av de to naboene. Da flyter signalet utover, men det flytter seg ikke. Legg til transportleddet -r*(u[j+1] - u[j-1])/2 i linjen inne i løkken. Endepunktene skal beholde verdiene sine i denne oppgaven. Funksjonen returnerer en NumPy-array med like mange tall som u. For eksempel gir lf_steg(np.array([0, 0, 4, 0, 0]), 0.5) nå [0, 2, 0, 2, 0], men svaret skal være [0, 1, 0, 3, 0]. Med r > 0 går mer av toppen mot høyre.
@@ -182,7 +182,7 @@ Programmet følger et signal gjennom intervallet $[0,1]$ med Lax–Friedrichs, s
 
 Nå setter koden `ny[-1] = 0` i hvert steg. Men ved høyre ende går signalet ut, så der kjenner vi ikke verdien. Den påtvungne nullen gir et kunstig fall helt til høyre. Bytt ut denne linjen med bakoverdifferansen fra `laxfrid` i fane 3.3. Den nye siste verdien er den gamle siste verdien minus $r$ ganger forskjellen mellom den siste og den nest siste verdien. Bruk verdiene fra forrige steg, altså `u[-1]` og `u[-2]`. Med $r=1$ flytter hvert steg signalet ett punkt mot høyre. Etter 11 steg skal derfor alle verdiene være 1. Nå gir `lf_utstromning(11, 1)` 0 i siste punkt, men svaret skal være 11 enere.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: pde-transport-outflow-boundary
 #| caption: Signalet går ut til høyre
 #| task: Programmet følger et signal gjennom intervallet [0, 1] med Lax–Friedrichs, som i fane 3.3. Det bruker 11 punkter, og ved start er u = 0 i alle. Hastigheten er positiv. Signalet med verdien 1 kommer derfor inn ved venstre ende og går ut ved høyre ende. Funksjonen tar steg tidssteg og returnerer u som en NumPy-array med 11 tall. Her er steg et heltall, og tallet r = a*k/h fra fane 3.3 oppfyller 0 < r ≤ 1. Linjen med ny[1:-1] gjør det samme som løkken i oppgave 4, for alle indre punkter på én gang. Nå setter koden ny[-1] = 0 i hvert steg. Men ved høyre ende går signalet ut, så der kjenner vi ikke verdien. Den påtvungne nullen gir et kunstig fall helt til høyre. Bytt ut denne linjen med bakoverdifferansen fra laxfrid i fane 3.3. Den nye siste verdien er den gamle siste verdien minus r ganger forskjellen mellom den siste og den nest siste verdien. Bruk verdiene fra forrige steg, altså u[-1] og u[-2]. Med r = 1 flytter hvert steg signalet ett punkt mot høyre. Etter 11 steg skal derfor alle verdiene være 1. Nå gir lf_utstromning(11, 1) 0 i siste punkt, men svaret skal være 11 enere.
@@ -240,7 +240,7 @@ Se på endene `ny[0]` og `ny[-1]` før du kjører koden. Hvilken av dem skal ha 
 
 Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av randverdien. Etter 60 steg skal signalet ha nådd midtpunktet, der verdien skal være 0,1. Venstre ende skal fortsatt være 0, fordi signalet ikke har nådd $x=0$ ennå. Behold tidssteget og formelen for de indre punktene.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-transport-debug
 #| task: Undersøk hvilken rand som skal gi verdien til signalet som kommer inn. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python

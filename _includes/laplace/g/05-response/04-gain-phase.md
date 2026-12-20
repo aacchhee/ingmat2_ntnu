@@ -55,7 +55,7 @@ $$
 
 Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-response-sine-steady-state
 import numpy as np
 import matplotlib.pyplot as plt
