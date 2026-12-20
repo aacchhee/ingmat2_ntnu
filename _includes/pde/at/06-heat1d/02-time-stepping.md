@@ -31,7 +31,7 @@ $$
 
 Har vi bare ett indre punkt, trekker vi begge bidragene fra samme komponent. I likevekt står vi igjen med det lineære systemet $A\vec u=\vec F$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat1d-rod-matrix
 import numpy as np
 import matplotlib.pyplot as plt

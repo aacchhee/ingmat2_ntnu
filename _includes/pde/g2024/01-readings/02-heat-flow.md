@@ -30,7 +30,7 @@ Del på $h$ og la $h$ gå mot null. Da får vi $C u_t=-J_x=K u_{xx}$. Det er alt
 
 Koden tegner to rader fra tabellen. Pek på stedet der endringen fra første til andre kurve er størst.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-readings-two-profiles
 import matplotlib.pyplot as plt
 

@@ -34,7 +34,7 @@ Vi kjenner igjen kondensatorens impedans $Z_C=1/(sC)$. Startspenningen kommer me
 
 La en konstant kilde på $5$ V lade en kondensator gjennom en motstand på $2$ ohm. Hvor stor er startstrømmen dersom kondensatoren allerede holder $3$ V? Regn først på spenningsfallet i motstanden. Undersøk så hva som skjer hvis startspenningen er større enn kildespenningen.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-rules-capacitor-charging
 import numpy as np
 import matplotlib.pyplot as plt

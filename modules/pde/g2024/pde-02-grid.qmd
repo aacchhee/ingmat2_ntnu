@@ -11,10 +11,10 @@ Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tet
 ## 2.1 Gitter {#grid}
 {{< include /_includes/pde/g2024/02-grid/01-mesh.md >}}
 
-## 2.2 Førstederivert {#derivatives}
+## 2.2 Førstederivert {#first-derivative}
 {{< include /_includes/pde/g2024/02-grid/02-first-derivative.md >}}
 
-## 2.3 Andrederivert {#differences}
+## 2.3 Andrederivert {#second-derivative}
 {{< include /_includes/pde/g2024/02-grid/03-second-derivative.md >}}
 
 ## 2.4 Poisson i én dimensjon {#poisson}

@@ -9,7 +9,7 @@ En annen bedrift vil leie alle de 120 plassene og kjøpe hele plastlageret på 1
 
 Vi vil ha $u+20v\ge 25$ og $u+12v\ge 20$. Begge prisene skal være minst null. Prøv først tilbudet $u=15$ og $v=0{,}50$. Er det godt nok for begge kassetypene?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-dual-price-offer
 u = 15
 v = 0.50

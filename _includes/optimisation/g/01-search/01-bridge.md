@@ -18,7 +18,7 @@ Det korte spennet øker fra 10 til 15 meter. Kostnaden øker med $15^2-10^2=125$
 
 I løkken `for x in [10, 15, 20]:` får `x` én verdi om gangen. Første gang er `x` lik 10. Da regner `kostnad(10)` ut 500, og den innrykkede linjen skriver ut 10 og 500. Hva vil den skrive ut når `x` blir 15?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-span-cost
 def kostnad(x):
     return x**2 + (30-x)**2

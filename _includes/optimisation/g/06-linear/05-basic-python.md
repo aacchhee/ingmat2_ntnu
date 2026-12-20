@@ -4,7 +4,7 @@ I oppgave 1–3 erstatter du `pass` med egen kode. Bruk `return` for å gi tilba
 
 Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør `inntekt(x, y)` så den returnerer inntekten i kroner for en plan med $x$ kasser ølglass og $y$ kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er $25x+20y$. Deler av en kasse er tillatt. Når `x` og `y` er tall, skal du returnere et tall. Funksjonen skal også virke når `x` og `y` er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle $x$ på en gang. Du trenger ingen løkke. For eksempel skal `inntekt(45, 75)` gi 2625.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-glass-revenue
 #| caption: Inntekt fra glass
 #| task: "Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør inntekt(x, y) så den returnerer inntekten i kroner for en plan med x kasser ølglass og y kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er 25x + 20y. Deler av en kasse er tillatt. Når x og y er tall, skal du returnere et tall. Funksjonen skal også virke når x og y er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle x på en gang. Du trenger ingen løkke. For eksempel skal inntekt(45, 75) gi 2625."
@@ -13,10 +13,10 @@ def inntekt(x, y):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2625)) < 1e-8)(inntekt(45, 75)), "Inntekten er 25 kr per kasse ølglass pluss 20 kr per kasse champagneglass. `inntekt(45, 75)` skal gi 25·45 + 20·75 = 2625."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(inntekt(0, 2)), "`inntekt(0, 2)` skal gi 40. To kasser champagneglass gir 2·20 kr."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (32.5)) < 1e-8)(inntekt(0.5, 1)), "`inntekt(0.5, 1)` skal gi 32.5. En halv kasse gir halv inntekt, så ikke rund av."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 4 and all(isinstance(t, __import__("numbers").Real) and not isinstance(t, bool) and abs(t - s) < 1e-8 for t, s in zip(v, (0, 2250, 2625, 2400))))(inntekt(__import__("numpy").array([0, 90, 45, 0]), __import__("numpy").array([0, 0, 75, 120]))), "Med arrayene x = [0, 90, 45, 0] og y = [0, 0, 75, 120] for hjørnene i fane 6.2 skal du få en array med fire inntekter: [0, 2250, 2625, 2400]."
+check(inntekt(45, 75), 2625, 'Inntekten er 25 kr per kasse ølglass pluss 20 kr per kasse champagneglass.')
+check(inntekt(0, 2), 40, 'To kasser champagneglass gir 2·20 kr.')
+check(inntekt(0.5, 1), 32.5, 'En halv kasse gir halv inntekt, så ikke rund av.')
+check(inntekt(__import__('numpy').array([0, 90, 45, 0]), __import__('numpy').array([0, 0, 75, 120])), (0, 2250, 2625, 2400), 'Med arrayene x = [0, 90, 45, 0] og y = [0, 0, 75, 120] for hjørnene i fane 6.2 skal du få en array med fire inntekter: [0, 2250, 2625, 2400].')
 
 ## RIGHT ##
 def inntekt(x, y):
@@ -30,7 +30,7 @@ def inntekt(x, y):
 
 Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i `A` gir venstresiden i én ulikhet, og `b` gir grensene i samme rekkefølge. Raden `[20, 12]` med grensen 1800 betyr $20x+12y\le 1800$. Fullfør `slakker(A, b, x, y)` så den returnerer en liste med én slakk per rad. For rad nummer `i` er slakken `b[i] - (A[i][0]*x + A[i][1]*y)`, altså grensen minus det planen $(x, y)$ bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med `for i in range(len(b)):` og legg til hver slakk med `append`. For eksempel skal `slakker([[1, 1], [20, 12]], [120, 1800], 60, 60)` gi `[0, -120]`. Planen bruker alle de 120 plassene, og det mangler 120 kg plast.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-slack-list
 #| caption: Slakk for hvert krav
 #| task: "Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i A gir venstresiden i én ulikhet, og b gir grensene i samme rekkefølge. Raden [20, 12] med grensen 1800 betyr 20x + 12y ≤ 1800. Fullfør slakker(A, b, x, y) så den returnerer en liste med én slakk per rad. For rad nummer i er slakken b[i] - (A[i][0]*x + A[i][1]*y), altså grensen minus det planen (x, y) bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med for i in range(len(b)): og legg til hver slakk med append. For eksempel skal slakker([[1, 1], [20, 12]], [120, 1800], 60, 60) gi [0, -120]. Planen bruker alle de 120 plassene, og det mangler 120 kg plast."
@@ -41,10 +41,10 @@ def slakker(A, b, x, y):
     pass
 
 ## TESTS ##
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (0, -120))))(slakker([[1, 1], [20, 12]], [120, 1800], 60, 60)), "Slakken er grensen minus det planen bruker. `slakker([[1, 1], [20, 12]], [120, 1800], 60, 60)` skal gi [0, -120]."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (50, 720, 20))))(slakker([[1, 1], [20, 12], [1, 0]], [120, 1800, 50], 30, 40)), "Med tre rader skal listen ha tre slakker. `slakker([[1, 1], [20, 12], [1, 0]], [120, 1800, 50], 30, 40)` skal gi [50, 720, 20]."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 1 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (3,))))(slakker([[2, 3]], [12], 1.5, 2)), "Med én rad skal listen ha én slakk. `slakker([[2, 3]], [12], 1.5, 2)` skal gi [3.0]."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 4 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (0, -4, 54.5, -4.5))))(slakker([[1, 1], [20, 12], [1, 0], [0, 1]], [120, 1800, 100, 70], 45.5, 74.5)), "Gå gjennom alle radene før du returnerer listen. `slakker([[1, 1], [20, 12], [1, 0], [0, 1]], [120, 1800, 100, 70], 45.5, 74.5)` skal gi [0, -4, 54.5, -4.5]."
+check(slakker([[1, 1], [20, 12]], [120, 1800], 60, 60), (0, -120), 'Slakken er grensen minus det planen bruker.')
+check(slakker([[1, 1], [20, 12], [1, 0]], [120, 1800, 50], 30, 40), (50, 720, 20), 'Med tre rader skal listen ha tre slakker.')
+check(slakker([[2, 3]], [12], 1.5, 2), (3,), 'Med én rad skal listen ha én slakk.')
+check(slakker([[1, 1], [20, 12], [1, 0], [0, 1]], [120, 1800, 100, 70], 45.5, 74.5), (0, -4, 54.5, -4.5), 'Gå gjennom alle radene før du returnerer listen.')
 
 ## RIGHT ##
 def slakker(A, b, x, y):
@@ -64,7 +64,7 @@ def slakker(A, b, x, y):
 
 I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør `beste_plan(planer)` så den returnerer den tillatte planen med høyest inntekt $25x+20y$, som et par `(x, y)`. Her er `planer` en liste med par, og minst én av planene er tillatt. En plan er tillatt når $x\ge 0$, $y\ge 0$, $x+y\le 120$ og $20x+12y\le 1800$. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med `for x, y in planer:`. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på $-1$, som er lavere enn alle tillatte inntekter. For eksempel skal `beste_plan([(60, 60), (45, 75), (0, 120)])` gi `(45, 75)`. Planen $(60, 60)$ gir mest inntekt, men bruker 1920 kg plast.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-best-plan
 #| caption: Den beste tillatte planen
 #| task: "I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør beste_plan(planer) så den returnerer den tillatte planen med høyest inntekt 25x + 20y, som et par (x, y). Her er planer en liste med par, og minst én av planene er tillatt. En plan er tillatt når x ≥ 0, y ≥ 0, x + y ≤ 120 og 20x + 12y ≤ 1800. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med for x, y in planer:. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på -1, som er lavere enn alle tillatte inntekter. For eksempel skal beste_plan([(60, 60), (45, 75), (0, 120)]) gi (45, 75). Planen (60, 60) gir mest inntekt, men bruker 1920 kg plast."
@@ -75,12 +75,12 @@ def beste_plan(planer):
     pass
 
 ## TESTS ##
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (45, 75))))(beste_plan([(60, 60), (45, 75), (0, 120)])), "Sjekk alle fire kravene før du sammenligner inntektene. `beste_plan([(60, 60), (45, 75), (0, 120)])` skal gi `(45, 75)`, fordi `(60, 60)` bruker 1920 kg plast."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (45, 75))))(beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)])), "Sammenlign alle de tillatte planene, ikke bare den første eller den siste. `beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)])` skal gi `(45, 75)`, som i tabellen over hjørnene i fane 6.2."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (0, 120))))(beste_plan([(10, 115), (0, 120), (30, 100)])), "Grensen på 120 plasser gjelder summen x + y. `beste_plan([(10, 115), (0, 120), (30, 100)])` skal gi `(0, 120)`, fordi de to andre planene bruker 125 og 130 plasser."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (30, 60))))(beste_plan([(60, 60), (30, 20), (-10, 130), (30, 60), (10, 115), (92, -5), (20, 40)])), "`beste_plan([(60, 60), (30, 20), (-10, 130), (30, 60), (10, 115), (92, -5), (20, 40)])` skal gi `(30, 60)`. Planene som gir mer inntekt, bryter hver sitt krav: plast, x ≥ 0, plass eller y ≥ 0."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (80, 0))))(beste_plan([(30, 100), (10, 30), (95, -10), (80, 0), (-5, 120), (80, 20), (50, 30)])), "Kravet er y ≥ 0, så y = 0 er tillatt. `beste_plan([(30, 100), (10, 30), (95, -10), (80, 0), (-5, 120), (80, 20), (50, 30)])` skal gi `(80, 0)`. Planene som gir mer inntekt, bryter hver sitt krav: plass, y ≥ 0, x ≥ 0 eller plast."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (0, 0))))(beste_plan([(45.5, 74.5), (0, 0), (5, 118), (-20, 140), (91, -2)])), "Også en plan med inntekt 0 kan være den beste tillatte. `beste_plan([(45.5, 74.5), (0, 0), (5, 118), (-20, 140), (91, -2)])` skal gi `(0, 0)`. Planen `(45.5, 74.5)` bruker 1804 kg plast."
+check(beste_plan([(60, 60), (45, 75), (0, 120)]), (45, 75), 'Sjekk alle fire kravene før du sammenligner inntektene. `beste_plan([(60, 60), (45, 75), (0, 120)])` skal gi `(45, 75)`, fordi `(60, 60)` bruker 1920 kg plast.')
+check(beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)]), (45, 75), 'Sammenlign alle de tillatte planene, ikke bare den første eller den siste. `beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)])` skal gi `(45, 75)`, som i tabellen over hjørnene i fane 6.2.')
+check(beste_plan([(10, 115), (0, 120), (30, 100)]), (0, 120), 'Grensen på 120 plasser gjelder summen x + y. `beste_plan([(10, 115), (0, 120), (30, 100)])` skal gi `(0, 120)`, fordi de to andre planene bruker 125 og 130 plasser.')
+check(beste_plan([(60, 60), (30, 20), (-10, 130), (30, 60), (10, 115), (92, -5), (20, 40)]), (30, 60), 'Planene som gir mer inntekt, bryter hver sitt krav: plast, x ≥ 0, plass eller y ≥ 0.')
+check(beste_plan([(30, 100), (10, 30), (95, -10), (80, 0), (-5, 120), (80, 20), (50, 30)]), (80, 0), 'Kravet er y ≥ 0, så y = 0 er tillatt. Planene som gir mer inntekt, bryter hver sitt krav: plass, y ≥ 0, x ≥ 0 eller plast.')
+check(beste_plan([(45.5, 74.5), (0, 0), (5, 118), (-20, 140), (91, -2)]), (0, 0), 'Også en plan med inntekt 0 kan være den beste tillatte. Planen `(45.5, 74.5)` bruker 1804 kg plast.')
 
 ## RIGHT ##
 def beste_plan(planer):
@@ -110,7 +110,7 @@ def beste_plan(planer):
 
 Figuren i fane 6.2 viser den høyeste tillatte verdien av $y$ for hver $x$. Programmet `beste_paa_gitter(n)` bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par `(x, y)`. Her er `n` et heltall, minst 2. Programmet lager `n` verdier av $x$ fra 0 til 90 med `np.linspace`, velger størst mulig $y$ for hver $x$ og regner ut inntekten $25x+20y$ for alle planene på en gang. Så finner det plassen til den største inntekten med `np.argmax`. Den virker som `np.argmin` i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen $120-x$. Derfor gir `beste_paa_gitter(91)` planen `(90, 30)`, som bruker 2160 kg plast. Endre linjen som lager `y`, så `y` blir den laveste av de to grensene $120-x$ og $(1800-20x)/12$ for hver $x$. Bruk `np.minimum`, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal `beste_paa_gitter(91)` gi `(45, 75)`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-grid-plan
 #| caption: Beste plan på et gitter
 #| task: "Figuren i fane 6.2 viser den høyeste tillatte verdien av y for hver x. Programmet beste_paa_gitter(n) bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par (x, y). Her er n et heltall, minst 2. Programmet lager n verdier av x fra 0 til 90 med np.linspace, velger størst mulig y for hver x og regner ut inntekten 25x + 20y for alle planene på en gang. Så finner det plassen til den største inntekten med np.argmax. Den virker som np.argmin i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen 120 - x. Derfor gir beste_paa_gitter(91) planen (90, 30), som bruker 2160 kg plast. Endre linjen som lager y, så y blir den laveste av de to grensene 120 - x og (1800 - 20x)/12 for hver x. Bruk np.minimum, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal beste_paa_gitter(91) gi (45, 75)."
@@ -127,11 +127,11 @@ def beste_paa_gitter(n):
     return x[i], y[i]
 
 ## TESTS ##
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (45, 75))))(beste_paa_gitter(91)), "For hver x må y være den laveste av plassgrensen 120 − x og plastgrensen (1800 − 20x)/12, som i fane 6.2. `beste_paa_gitter(91)` skal gi `(45, 75)`."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (30, 90))))(beste_paa_gitter(4)), "Gitteret er x = 0, 30, 60, 90. `beste_paa_gitter(4)` skal gi `(30, 90)`. Ved x = 30 er plassgrensen 90 lavere enn plastgrensen 100."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (40, 80))))(beste_paa_gitter(10)), "Gitteret er x = 0, 10, ..., 90, så x = 45 er ikke med. `beste_paa_gitter(10)` skal gi `(40, 80)`."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, (0, 120))))(beste_paa_gitter(2)), "Gitteret er bare x = 0 og x = 90. `beste_paa_gitter(2)` skal gi `(0, 120)`. Ved x = 90 er all plasten brukt opp, så da blir y = 0."
-assert all((lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8 for v, s in zip(p, fasit)))(beste_paa_gitter(n)) for n, fasit in ((101, (45, 75)), (40, (570/13, 990/13)))), "Ikke rund av grensene, for deler av en kasse er tillatt. `beste_paa_gitter(101)` skal gi `(45, 75)`, og `beste_paa_gitter(40)` skal gi omtrent `(43.85, 76.15)`."
+check(beste_paa_gitter(91), (45, 75), 'For hver x må y være den laveste av plassgrensen 120 − x og plastgrensen (1800 − 20x)/12, som i fane 6.2.')
+check(beste_paa_gitter(4), (30, 90), 'Gitteret er x = 0, 30, 60, 90. Ved x = 30 er plassgrensen 90 lavere enn plastgrensen 100.')
+check(beste_paa_gitter(10), (40, 80), 'Gitteret er x = 0, 10, ..., 90, så x = 45 er ikke med.')
+check(beste_paa_gitter(2), (0, 120), 'Gitteret er bare x = 0 og x = 90. Ved x = 90 er all plasten brukt opp, så da blir y = 0.')
+all((check(beste_paa_gitter(n), fasit, 'Ikke rund av grensene, for deler av en kasse er tillatt.') for n, fasit in ((101, (45, 75)), (40, (570 / 13, 990 / 13)))))
 
 ## RIGHT ##
 import numpy as np
@@ -157,7 +157,7 @@ def beste_paa_gitter(n):
 
 Programmet skal løse modellen fra fane 6.1 med `linprog`, som i fane 6.3. En kasse ølglass gir `a` kr og en kasse champagneglass `b` kr. Fabrikken har 120 plasser og `plast` kg plast. Tallene `a`, `b` og `plast` er positive. `planlegg(a, b, plast)` skal returnere tre tall `(x, y, inntekt)`: planen som gir størst inntekt $ax+by$, og denne inntekten i kr. Nå gir `planlegg(25, 20, 1800)` svaret `(0, 0, 0)`. Grunnen er at `linprog` alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig $ax+by$ ber vi om minst mulig $-ax-by$, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal `planlegg(25, 20, 1800)` gi `(45, 75, 2625)`.
 
-```{py-exercise}
+```{.py-exercise}
 #| label: optimisation-linear-linprog-plan
 #| caption: Størst inntekt med linprog
 #| task: "Programmet skal løse modellen fra fane 6.1 med linprog, som i fane 6.3. En kasse ølglass gir a kr og en kasse champagneglass b kr. Fabrikken har 120 plasser og plast kg plast. Tallene a, b og plast er positive. planlegg(a, b, plast) skal returnere tre tall (x, y, inntekt): planen som gir størst inntekt ax + by, og denne inntekten i kr. Nå gir planlegg(25, 20, 1800) svaret (0, 0, 0). Grunnen er at linprog alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig ax + by ber vi om minst mulig -ax - by, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal planlegg(25, 20, 1800) gi (45, 75, 2625)."
@@ -172,10 +172,10 @@ def planlegg(a, b, plast):
     return x, y, svar.fun
 
 ## TESTS ##
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-6 for v, s in zip(p, (45, 75, 2625))))(planlegg(25, 20, 1800)), "linprog minimerer. Be om minst mulig −ax − by, og husk at svar.fun da blir minus inntekten. `planlegg(25, 20, 1800)` skal gi `(45, 75, 2625)`."
-assert all((lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-6 for v, s in zip(p, fasit)))(planlegg(25, 20, plast)) for plast, fasit in ((1808, (46, 74, 2630)), (2500, (120, 0, 3000)))), "Med mer plast endrer planen seg, som i fane 6.3. `planlegg(25, 20, 1808)` skal gi `(46, 74, 2630)`, og `planlegg(25, 20, 2500)` skal gi `(120, 0, 3000)`."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-6 for v, s in zip(p, (90, 0, 2700))))(planlegg(30, 10, 1800)), "Bruk prisene a og b, ikke 25 og 20. `planlegg(30, 10, 1800)` skal gi `(90, 0, 2700)`."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-6 for v, s in zip(p, (70, 50, 2960))))(planlegg(28, 20, 2000)), "Både prisene og plastmengden kan endres. `planlegg(28, 20, 2000)` skal gi `(70, 50, 2960)`."
+check(planlegg(25, 20, 1800), (45, 75, 2625), 'linprog minimerer. Be om minst mulig −ax − by, og husk at svar.fun da blir minus inntekten.')
+all((check(planlegg(25, 20, plast), fasit, 'Med mer plast endrer planen seg, som i fane 6.3.') for plast, fasit in ((1808, (46, 74, 2630)), (2500, (120, 0, 3000)))))
+check(planlegg(30, 10, 1800), (90, 0, 2700), 'Bruk prisene a og b, ikke 25 og 20.')
+check(planlegg(28, 20, 2000), (70, 50, 2960), 'Både prisene og plastmengden kan endres.')
 
 ## RIGHT ##
 from scipy.optimize import linprog
@@ -205,7 +205,7 @@ def planlegg(a, b, plast):
 
 Programmet skal løse modellen for glassfabrikken fra fane 6.1 med `linprog`. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-linear-debug
 #| task: "Programmet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python

@@ -42,7 +42,7 @@ Alle tre animasjonene kan kjøres direkte. Vi bruker et stort intervall $[-4,4]$
 
 **Se først på startprofilen.** Finn linjen med `u0` i hver av fanene 4.3–4.5. Sammenlign den røde startprofilen med den blå kurven. Hva skjer når vi bytter om venstre og høyre verdi i de to siste forsøkene? Du kan la funksjonen som regner ut ett steg, stå uendret.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-waves-burgers-flux
 import numpy as np
 import matplotlib.pyplot as plt

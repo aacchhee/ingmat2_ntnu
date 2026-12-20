@@ -172,7 +172,7 @@ I fysikken møter vi den samme avhengigheten av avstanden i Newtons gravitasjons
 
 Vi tegner brønnen med sirkler rundt origo. Hvert punkt er bestemt av avstanden $r$ og vinkelen $v$. Vi starter med $r=0{,}1$ fordi vi ikke kan dele på null.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-partials-potential-well
 import numpy as np
 import matplotlib.pyplot as plt
@@ -191,7 +191,7 @@ plt.show()
 
 Nå vil vi se hvilken vei gradienten peker. Med `quiver` tegner vi en pil i hvert punkt. Pilene har lik lengde, og fargen viser hvor bratt det er. Hvor finner du de største verdiene på fargeskalaen?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-partials-gradient-field
 import numpy as np
 import matplotlib.pyplot as plt

@@ -21,7 +21,7 @@ import re
 import sys
 
 from chapters import GUIDE, SITE_INCLUDES, chapter_folder, include, prose
-from fences import ROOT, Unclosed, relative
+from chapters import ROOT, Unclosed, fenced, relative
 from overview import MODULES
 
 FIGURE = re.compile(r"/(_includes/[\w/-]+\.(?:svg|html|webp))\b")
@@ -168,6 +168,19 @@ def main():
         count += tabs_in_chapter
         seen |= shown
     problems += unshown(chapters, seen)
+    if not problems:
+        totals = {"{.py-exercise}": 0, "{.pyodide-python}": 0}
+        for path in seen.union(chapters):
+            if path.suffix not in (".md", ".qmd"):
+                continue
+            for _, _, info in fenced(path.read_text(encoding="utf-8"), relative(path)):
+                if info.strip() in totals:
+                    totals[info.strip()] += 1
+                elif info.strip() in ("{py-exercise}", "{pyodide-python}"):
+                    problems.append(f"{relative(path)}: bruk punktum foran navnet i {info}")
+        for kind, minimum in (("{.py-exercise}", 200), ("{.pyodide-python}", 222)):
+            if totals[kind] < minimum:
+                problems.append(f"{kind}: fant {totals[kind]} kodeblokker, ventet minst {minimum}")
     if problems:
         print("\n".join(dict.fromkeys(problems)))  # the same message from two chapters is printed once
         sys.exit(1)

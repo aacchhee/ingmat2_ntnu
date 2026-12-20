@@ -17,7 +17,7 @@ Kartet viser nivåkurver. De innerste kurvene omgir områder med små funksjonsv
 
 Her lager `plt.subplots()` en figur (`fig`) med et tegneområde (`ax`). `ax.contour` tegner kurvene i dette området. Tallene i `levels` er høydene vi har valgt. Siden høydeforskjellene varierer, kan vi ikke lese av hvor bratt det er bare ved å se på avstanden mellom kurvene. Prøv å tegne bare de to laveste nivåene ved å sette `levels=[1, 10]` i `ax.contour` og `levels=[10]` i `ax.clabel`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-contour-map
 import numpy as np
 import matplotlib.pyplot as plt
@@ -35,7 +35,7 @@ plt.show()
 
 Vi bruker `minimize` fra SciPy til et **lokalt søk**. Vi gir den et startpunkt og en funksjon som tar imot koordinatene som et par. I `x, y = punkt` går første tall til `x` og andre tall til `y`. Hvis du kjører notatboken i Jupyter, trenger du SciPy i tillegg til NumPy og Matplotlib. Før du kjører koden, velg hvilken dal du tror søket finner fra $(4,4)$. Prøv så $(-4,4)$, $(-4,-4)$ og $(4,-4)$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-scipy-minimize
 from scipy.optimize import minimize
 
@@ -69,7 +69,7 @@ De fire startpunktene er markert med firkanter. De små prikkene viser punktene 
 
 Hva skjer hvis det første søket starter i $(0,0)$? Velg en dal før du prøver. Kjør først det korte søket i forrige vindu med `start = [0, 0]`. I illustrasjonen under kan du gjøre samme forsøk ved å bytte ut bare det første punktet i `starter`. Resten av koden er klar til bruk. Den tegner kartet og legger én bane oppå kartet for hvert startpunkt.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-valley-paths
 import numpy as np
 import matplotlib.pyplot as plt

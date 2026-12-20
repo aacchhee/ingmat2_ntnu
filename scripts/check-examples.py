@@ -25,7 +25,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from chapters import GUIDE, chapter_folder, include, prose
-from fences import ROOT, Unclosed, blocks, relative
+from chapters import ROOT, Unclosed, relative, windows
 from overview import MODULES, module
 
 # Animations are built but not played here.
@@ -50,14 +50,14 @@ def page(chapter):
     come from the chapter file and the files it includes there, in page order: (file, window) pairs.
     The text before the first tab counts as a tab of its own. `files` are the files the tab includes,
     `problems` an included file that is missing or has a code block that never closes.
-    Raises fences.Unclosed for the chapter file itself.
+    Raises Unclosed for the chapter file itself.
     """
     tabs = [([], [], [])]
     depth = [0]  # ::: divs open on the page so far; Quarto starts a tab only at the tabset's own level
 
     def read(path, text, inside):
         file = relative(path)
-        own = {block.line: block for block in blocks(text, "pyodide-python", file)}
+        own = {block.line: block for block in windows(text, file)}
         for number, line in enumerate(prose(text, file), 1):  # an include or ## inside a code block does nothing
             found = include(line, chapter)
             if re.fullmatch(r":{3,}\s*", line):

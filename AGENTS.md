@@ -1,0 +1,60 @@
+# Arbeid med Matematikk for ingeniørfag 2
+
+## Kursdesign
+
+«Se det, se det i kode» er utgangspunktet. Vis ideen først som matematikk
+og deretter i et kodevindu som forklarer regnestykket. Sett formelen og
+vinduet ved siden av hverandre der plassen tillater det. Spør hva studenten
+venter å se før studenten kjører koden. Be studenten endre én størrelse og
+forklare forskjellen med ord, enheter og fortegn.
+
+I kapitlet om varmeledning kan studenten først lese av temperaturen til
+venstre, i midten og til høyre. Skriv deretter Euler-steget med de samme
+tre størrelsene i Python. Les alle tre fra den gamle raden, og skriv
+resultatet i en ny rad. La studenten undersøke hva som skjer hvis naboene
+er like varme som midtpunktet. Slik viser koden både hva formelen betyr
+og hvordan vi kan kontrollere den.
+
+## Skrivestil og filer
+
+- Skriv norsk bokmål. Bruk korte setninger og forklar nye fagord. Følg
+  skrivemåten i nabofanene. Bruk desimalkomma i løpende tekst og punktum i Python.
+- Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
+  for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
+  som eier filene. IMAG2024 har egne PDE-kapitler i `pde/g2024`.
+- Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
+  `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,
+  andre tall er fanens plass i kapitlet. Bruk én Markdown-fil per fane i
+  `_includes/<fag>/<sted>/<nn-kapittel>/`. Ta den inn med en egen
+  `{{< include /_includes/… >}}`-linje under overskriften.
+- Bruk engelske ankre og entydige engelske etiketter på formen
+  `<subject>-<chapter>-<what>`, for eksempel `pde-rod-euler-step`.
+  Behold etablerte etiketter når du redigerer. Lagret arbeid er knyttet til dem.
+- Bruk `{.pyodide-python}` for kodevinduer og `{.py-exercise}` for vurderte
+  oppgaver. Gi hvert vindu en `#| label:`. Vinduer i en fane kjøres ovenfra
+  og ned. Hver vurdert oppgave må virke for seg selv.
+- Skriv én test per linje etter `## TESTS ##`, for eksempel `check(dobbel(3), 6)`.
+  Bruk et tredje argument når et hint lærer studenten noe. Velg `tol=` ut fra
+  nøyaktigheten i oppgaven. Ta med en modelløsning etter `## RIGHT ##`
+  og en vanlig feil etter `## WRONG ##`. Bygget prøver begge mot testene.
+- Legg interaktive figurer i egne filer og skriptene i `figures/`. Følg
+  eksemplet i README. Kontroller at figuren virker med tastaturet og at
+  aksene viser riktig størrelse og enhet.
+- Installer med `python scripts/setup.py`. Kjør `python scripts/check-setup.py`
+  for versjonene, `python scripts/check-chapters.py` for fanenumre, filer,
+  kodeblokker og antall vinduer, og `python scripts/check-examples.py` for
+  Python-koden. Bygg berørte emner med `python scripts/build_courses.py`
+  fulgt av emnekodene i små bokstaver. Uten emnekoder bygges alle tolv.
+
+## Valgfri fane med Python-oppgaver
+
+En fane med **Basic python** passer når studentene kan øve på ideen i
+kapitlet. Den er ikke nødvendig i alle kapitler. Bruk tre oppgaver der
+studenten fyller inn kode, og to der studenten endrer et program som
+allerede virker. I `g2024` kommer så en Parsons-oppgave som teller som
+nummer 6 i framdriftslinjen 1–6. Avslutt med feilsøking i et vanlig
+kodevindu uten poeng. Beskriv symptomet, og hold rettingen utenfor fanen.
+
+Begynn med løkker. Gå videre til arrayer når de gjør sammenhengen mellom
+punkter eller tidssteg tydelig. NumPy er særlig nyttig i PDE og optimering.
+Bruk komplekse tall bare i Laplace og Fourier.

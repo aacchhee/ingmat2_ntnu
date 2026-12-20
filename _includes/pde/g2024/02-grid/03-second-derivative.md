@@ -30,7 +30,7 @@ Det første leddet vi utelater når vi bruker differansen som anslag for $u''$, 
 
 La $u(x)=x^4$. Vi vet at $u''(x)=12x^2$, så den nøyaktige verdien ved $x=1$ er 12. Hvilket av de tre anslagene kommer nærmest?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-grid-curvature-check
 def fjerdegrad(x):
     return x**4

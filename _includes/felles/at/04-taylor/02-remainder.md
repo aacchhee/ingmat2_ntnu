@@ -72,7 +72,7 @@ $$
 
 ligger i intervallet $(1,3)$. Hver tangent har ligningen $y=f(a)+(x-a)$.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-mean-value
 import numpy as np
 import matplotlib.pyplot as plt

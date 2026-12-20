@@ -29,7 +29,7 @@ Da må vi løse et lineært system i hvert steg. I koden under bruker vi forleng
 
 I `U0[i, j]` kommer $x$ først og $y$ sist, som i kapittel 7. `imshow` tegner `U0.T` med første bilderad nederst, slik at $x$ øker mot høyre og $y$ oppover. Vi viser bare de indre punktene. I `u` lagrer vi alle de indre verdiene i én vektor per tidspunkt. Med `m = n = 20` får vi derfor 10 000 rader med 400 temperaturer i hver.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat2d-euler-plate
 import numpy as np
 import matplotlib.pyplot as plt
@@ -144,7 +144,7 @@ plt.show()
 
 Kjør først Euler-metoden øverst i [denne fanen](#temperature-map). Hver rad i `u` inneholder temperaturene ved ett tidspunkt. Rad 0 er starttilstanden. Bruk `step` til å velge en rad mellom 0 og `N - 1`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat2d-temperature-snapshot
 # Kjør først Euler-metoden i vinduet over.
 import numpy as np

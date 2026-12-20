@@ -28,7 +28,7 @@ f(x,y) = \sin(\pi y),
 $$
 som er én av mange løsninger av ligningen. Som i [fellesmodulen](felles-01-surfaces.qmd#plotting) lager `meshgrid` koordinatene. Her er `fig` hele figuren og `ax` koordinatsystemet der `ax.plot_surface` tegner flaten.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-solutions-constant-direction
 import numpy as np
 import matplotlib.pyplot as plt
@@ -97,7 +97,7 @@ $$
 
 løser ligningen når $g$ er deriverbar. I figuren bruker vi $g(q)=\sin(\pi q)$. Følg pilen for $p$ i kartet til høyre. Hva skjer med høyden på flaten?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-solutions-equal-partials
 import numpy as np
 import matplotlib.pyplot as plt

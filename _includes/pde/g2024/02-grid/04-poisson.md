@@ -10,7 +10,7 @@ $$
 
 Her er $q$ tilført effekt per lengdeenhet delt på $K$. Enheten er °C/cm². En positiv kilde gir negativ andrederivert. Temperaturen kan da få en topp inne i staven.
 
-Bruk $h=1$ cm og $q=2$ overalt. Vi kaller den ukjente temperaturen i punkt $x_i=ih$ for $u_i$. Med [andre differanser](#differences) får vi
+Bruk $h=1$ cm og $q=2$ overalt. Vi kaller den ukjente temperaturen i punkt $x_i=ih$ for $u_i$. Med [andre differanser](#second-derivative) får vi
 
 $$
 -u_{i-1}+2u_i-u_{i+1}=h^2q_i.
@@ -30,7 +30,7 @@ $$
 
 Vi skriver koeffisientene i rekkefølgen $u_1,u_2,u_3$. I første ligning er det ikke noe ledd med $u_3$, så den første raden blir `[2, -1, 0]`. Samlingen av rader kalles en **matrise**. Vi skriver systemet kort som $A\mathbf u=\mathbf b$. Python løser alle ligningene samtidig med `np.linalg.solve`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-grid-poisson-system
 import numpy as np
 

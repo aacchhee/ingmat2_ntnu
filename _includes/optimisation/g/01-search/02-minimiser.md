@@ -8,7 +8,7 @@ Tenk deg en profil som består av rette linjestykker mellom målepunktene i tabe
 
 Vi tegner profilen med `"o-"` for å se både punktene og linjestykkene. Med `np.argmin` finner vi plassen til den minste verdien i listen. Python teller fra null. Hva skjer med det røde punktet hvis første høyde endres fra 2 til $-2$?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-profile-argmin
 import numpy as np
 import matplotlib.pyplot as plt

@@ -57,7 +57,7 @@ $$
 
 Vi kan kontrollere stigningstallet med to punkter som ligger tett på hver sin side av $t=0$. Kjør med `h = 0.1` og deretter med `h = 0.01`. Hvilke sifre stemmer med regnestykket over?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-partials-slope-estimate
 from math import sin, sqrt
 
@@ -70,7 +70,7 @@ print((g(h) - g(-h))/(2*h))
 
 La oss sammenligne flaten $z=f(x,y)$ med grafen til $g(t)$. Vi velger $-1\leq t\leq 1$ slik at hele den viste delen av linjen ligger innenfor rutenettet. Vi tegner først flaten og deretter snittet i det samme koordinatsystemet. Med `alpha=0.5` blir flaten delvis gjennomsiktig. Med `"r"` blir snittet rødt, og `zorder=5` tegner det oppå flaten.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-partials-surface-with-section
 import numpy as np
 import matplotlib.pyplot as plt
@@ -90,7 +90,7 @@ plt.show()
 
 Vi kan også tegne snittet alene. Nå bruker vi `plt.plot` to ganger før `plt.show()`. Den andre grafen er tangenten. Med `"--"` får vi en stiplet linje. Navnene i `label` kommer fram når vi bruker `plt.legend()`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-partials-section-tangent
 import numpy as np
 import matplotlib.pyplot as plt

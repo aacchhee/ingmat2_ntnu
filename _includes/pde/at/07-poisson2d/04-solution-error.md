@@ -8,7 +8,7 @@ Vi løser $L\vec{u}=\vec{F}$ og bruker `reshape` for å få tilbake tabellen med
 
 **Første gjennomgang.** På hvilken kant venter du de største verdiene? Kjør først de tre vinduene for løsning og feil uendret. Du kan hoppe over oppsettet når du leser koden. Finn `u = la.solve(L, F)` og følg løsningen fram til `ax.plot_surface`. I neste forsøk skal du bare endre `m` og `n` øverst i første vindu.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-numerical-solution
 import numpy as np
 import matplotlib.pyplot as plt
@@ -144,7 +144,7 @@ plt.show()
 
 Nå tegner vi den eksakte løsningen på det samme rutenettet. Ser du noen forskjell mellom flatene?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-exact-solution
 # Bruk rutenettet fra den numeriske løsningen.
 import numpy as np
@@ -180,7 +180,7 @@ $$
 
 Randverdiene er gitt, så vi setter feilen der til null. Hvor på kvadratet er feilen størst?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-error-surface
 import numpy as np
 import matplotlib.pyplot as plt
@@ -213,7 +213,7 @@ Med $m=n=20$ er den største absolutte feilen omtrent $0{,}00064$. Prøv $m=n=9$
 
 Figuren under viser veien fra Poissonligningen med randverdier til en beregnet løsning.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-workflow-diagram
 import matplotlib.pyplot as plt
 

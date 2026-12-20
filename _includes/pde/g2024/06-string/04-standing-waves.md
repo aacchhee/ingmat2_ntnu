@@ -22,7 +22,7 @@ For A-strengen på en gitar er $L\approx0{,}65$ m og $c\approx143$ m/s. Med $p=1
 
 Vi velger $L=10$ m, $c=1$ m/s, $A=2$ cm og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-string-standing-patterns
 import numpy as np
 import matplotlib.pyplot as plt

@@ -16,7 +16,7 @@ Eksemplene på én side deler variabler og funksjoner. Du kan starte i hvilken s
 
 ### Eksempel – grafen til sinusfunksjonen
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: guide-python-sine-graph
 import numpy as np
 import matplotlib.pyplot as plt

@@ -4,7 +4,7 @@ Startprofilen $u(x,0)=\exp(-x^2)$ har en topp som beveger seg raskere enn bølge
 
 Kjør vinduet først. Hva skjer med fronten hvis toppen er smalere, men like høy? Bytt bare `u0 = np.exp(-(x_grid**2))` med `u0 = np.exp(-2*x_grid**2)`. Sammenlign høyresiden ved samme tid.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-waves-shock-formation
 import numpy as np
 import matplotlib.pyplot as plt

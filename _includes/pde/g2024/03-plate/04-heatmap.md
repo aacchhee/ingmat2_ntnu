@@ -15,7 +15,7 @@ I hvert punkt gjør vi det samme. Skriv 4 på punktets egen plass i raden, $-1$ 
 
 Denne gangen viser `imshow` bare de fire indre punktene. Rad 0 i kartet viser derfor $u_0$ og $u_1$, like under den varme kanten. Vi beholder samme fargeskala som før.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-temperature-map
 import numpy as np
 import matplotlib.pyplot as plt
@@ -51,7 +51,7 @@ Selv en riktig løsning av ligningssystemet er en tilnærming til temperaturen i
 
 Med $n$ intervaller langs hver kant er $h=3/n$ cm, og det er $m=n-1$ indre punkter i hver retning. Vi nummererer dem som før, én rad om gangen. Punktet i rad `i` og kolonne `j` får nummer `p = i*m + j`. For hver av de fire naboene setter vi enten inn $-1$ i matrisen eller legger kantverdien til høyre side.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-finer-grid
 import numpy as np
 
@@ -81,4 +81,4 @@ for n in [3, 6, 12, 24]:
     print("h =", 3/n, "cm:", round(verdi, 3), "°C. Feil:", round(eksakt - verdi, 3))
 ```
 
-Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#differences).
+Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#second-derivative).

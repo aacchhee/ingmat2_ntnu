@@ -4,7 +4,7 @@ Kodevinduet setter opp beregningen på nytt med de opprinnelige verdiene fra 8.2
 
 Vi viser starttemperaturen og deretter hvert hundrede tidssteg. `range(0, len(t), stride)` starter på 0 og øker med `stride` så lenge indeksen er mindre enn antall tidspunkter. Bytt bare `stride = 100` med `stride = 200`. Hvor mange bilder får vi nå? Har tidssteget i selve beregningen endret seg?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat2d-cooling-animation
 import numpy as np
 import matplotlib.pyplot as plt

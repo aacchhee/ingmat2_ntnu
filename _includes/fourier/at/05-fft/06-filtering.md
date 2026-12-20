@@ -4,7 +4,7 @@ Et **lavpassfilter** slipper gjennom lave frekvenser. Et **høypassfilter** slip
 
 Vi bruker `abs(hz)` slik at vi alltid behandler de to toppene fra én tone likt. Hvis bare den ene forsvinner, kan inversen bli kompleks. Før du kjører, bestem hvilken av knappene i fane 5.5 som svarer til hver av de to kurvene.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: fourier-fft-low-pass-filter
 import numpy as np
 import matplotlib.pyplot as plt

@@ -22,7 +22,7 @@ Vi tar bare med en nabo i $L$ hvis den er et indre punkt. Når `j == n - 1`, vil
 
 I figuren under har vi to indre $x$-verdier og tre indre $y$-verdier. Finn naboene til punkt 1 i figuren og sammenlign med `L_for[1]`. Steglengdene $h$ og $k$ heter `dx` og `dy` i koden.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-poisson2d-matrix-loop
 import numpy as np
 import matplotlib.pyplot as plt

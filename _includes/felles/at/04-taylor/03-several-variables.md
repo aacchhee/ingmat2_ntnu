@@ -75,7 +75,7 @@ $$
 
 I punktet $(a,a)$ er høyden $z_0=\sqrt{9-2a^2}$, og begge de partiellderiverte er $-a/z_0$. Vi tegner et lite utsnitt av halvkulen i blått. `plot_wireframe` legger et oransje nett over flaten for å vise tangentplanet. Kjør først med `a = 0` og så med `a = 2`. Hvorfor må vi velge et lite utsnitt for å holde oss innenfor sirkelen når vi er nær kanten?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-tangent-plane
 import numpy as np
 import matplotlib.pyplot as plt
@@ -156,7 +156,7 @@ Ved $(1,1)$ er $f(1,1)=\sqrt7\approx2{,}646$. Tangentplanet gir høyden $3$, men
 
 Hvor mye mindre blir feilen når vi tar med andregradsleddene? Prøv med `x = 1` og `y = 1`. Halver deretter begge koordinatene.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-approximation-error
 from math import sqrt
 
@@ -169,7 +169,7 @@ print("Feil med andre grad:", abs(p2-hoyde))
 
 Vi bruker det samme oransje nettet for $P_2$. Det ligger så nær halvkulen at det er vanskelig å se forskjellen. Derfor tegner vi også den absolutte feilen $|R_3|=|f-P_2|$ i en egen figur. Hvor er feilen størst?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: felles-taylor-quadratic-surface
 import numpy as np
 import matplotlib.pyplot as plt

@@ -1,5 +1,7 @@
 # Matematikk for ingeniørfag 2
 
+Se [veiledningen for bidragsytere](AGENTS.md) for kursdesign, språk og Python-oppgaver.
+
 På [forsiden](https://aacchhee.github.io/ingmat2_ntnu/) velger du studiested
 og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 [IMAG2012](https://aacchhee.github.io/ingmat2_ntnu/imag2012/).
@@ -42,6 +44,9 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 ## Rediger på GitHub
 
 Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
+
+I forhåndsvisningen har hver fane lenken **Rediger fanen på GitHub**.
+Den åpner fanens Markdown-fil i `dev`. Lenken er bare med i forhåndsvisningen.
 
 1. Velg grenen [`dev`](https://github.com/aacchhee/ingmat2_ntnu/tree/dev).
    [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
@@ -159,7 +164,9 @@ sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
 har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
-**Basic python** har fem vurderte oppgaver og én feilsøkingsoppgave per uke.
+**Basic python** har vanligvis fem vurderte oppgaver. I IMAG2024 er det
+seks. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å dra dem på plass.
+Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 Endringer her påvirker bare IMAG2024. Bygg den med
 `python scripts/build_courses.py imag2024`.
 
@@ -211,7 +218,7 @@ kommer med i Jupyter.
 Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
 Etiketten har formen fag-kapittel-hva, med små engelske ord og bindestrek:
 modulmappen, for eksempel `optimisation` (`guide` i Python-veiledningen),
-kapittelmappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
+fanemappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
 `pde-transport-characteristic-lines`. Feilsøkingsoppgaven i et kapittel heter
 fag-kapittel-debug, for eksempel `fourier-series-debug`. Har to varianter av et
 kapittel ulike feilsøkingsoppgaver, får den ene et ord eller to om oppgaven foran
@@ -238,9 +245,10 @@ den er fane nummer fem, heter filen `05-basic-python.md`. Behold
 framdrift og delpoeng. Studenten kan trykke på et nummer for å gå til oppgaven.
 
 Et ferdig kapittel har vanligvis fem vurderte oppgaver og et prøvekapittel én.
+I IMAG2024 er en Parsons-oppgave nummer 6 i framdriftslinjen.
 Bruk `py-exercise`. Hver oppgave kjøres for seg og har et ferdig funksjonshode.
 I de tre første oppgavene erstatter studenten `pass` med egen kode.
-I de to siste endrer studenten et program som allerede kan kjøres.
+I oppgave 4 og 5 endrer studenten et program som allerede kan kjøres.
 Forklar hva studenten skal endre og hva funksjonen skal returnere.
 
 I fellesmodulen sperrer `py-exercise.forbidden-imports` import av SymPy
@@ -248,33 +256,30 @@ i de vurderte oppgavene. Studentene kan fortsatt bruke SymPy i kodevinduene.
 
 ### Kodeblokker
 
-Skriv åpningen som i de eksisterende kapitlene: ` ```{py-exercise} ` for en
-vurdert oppgave og ` ```{pyodide-python} ` for et kodevindu. Bruk
-` ```{pyodide-python} ` (uten punktum) for kodevinduer; punktumformen
-` ```{.pyodide-python} ` virker først når CTM-pinnen er oppdatert. Før det blir
-et slikt vindu vist som vanlig kode, og `python scripts/check-fences.py` sier fra.
-
-Kontrollskriptene leser blokkene med [`scripts/fences.py`](scripts/fences.py),
-så de godtar begge formene. `python scripts/check-fences.py` kontrollerer at
-formene gir samme blokker, og at den installerte `pyodide-interaktiv` leser
-formen som kapitlene bruker. `python scripts/fences.py` teller blokkene av
-hver form. `python scripts/fences.py --migrate` skriver om
-åpningene til punktumformen. Den er bare for dem som vedlikeholder oppsettet,
-og først når pinnen er oppdatert.
+Skriv ` ```{.py-exercise} ` for en vurdert oppgave og
+` ```{.pyodide-python} ` for et kodevindu. Punktumet gjør at Quarto
+leser blokken som kode som tillegget skal behandle.
+`python scripts/check-chapters.py` kontrollerer at det fortsatt er minst
+200 vurderte Python-oppgaver og 222 kodevinduer i kapitlene.
 
 Behold oppgavens etikett når du redigerer. Legg testene etter `## TESTS ##`,
 en modelløsning etter `## RIGHT ##` og en vanlig feil etter `## WRONG ##`.
 Quarto kjører modelløsningen og hver vanlig feil mot testene når siden bygges,
 også i `quarto preview`, og stopper med oppgavens etikett hvis de ikke stemmer.
 
-Under `## TESTS ##` skal det bare stå `assert`-linjer. Hver setning der teller
+Skriv én test per linje under `## TESTS ##`, for eksempel
+`check(dobbel(3), 6)`. Legg til et hint når det forklarer fremgangsmåten:
+`check(dobbel(3), 6, "Legg tallet til seg selv.")`. Uten hint viser
+oppgaven forventet verdi og hva funksjonen ga. Bruk `tol=` for å
+endre toleransen. Den er vanligvis `1e-8` ganger den største av 1 og
+absoluttverdien av fasiten. Hver setning der teller
 som en test i poengsummen. En `import` eller en hjelpefunksjon gir derfor
 gratis delpoeng og flytter numrene i meldingene om tester som feiler.
 
 ### Feilsøking
 
 I hvert ferdige kapittel i PDE, fourieranalyse, Laplace på Gjøvik og optimering
-på Gjøvik får studentene også en sjette oppgave. De retter en feil i et vanlig
+på Gjøvik får studentene også en feilsøkingsoppgave. De retter en feil i et vanlig
 kodevindu uten automatisk vurdering. Opplys om feilen i oppgaveteksten og i en
 kodekommentar. La studenten finne rettingen. Hold statiske hint og løsningen
 utenfor studentens side.
@@ -320,7 +325,7 @@ undersøke ved å endre én verdi. Her er to eksempler du kan bruke som mal.
   `ani = FuncAnimation(...)` når du kopierer eksemplet. Den viser filmen
   både i nettleseren og i en Jupyter-notatbok.
 
-Legg koden i et ` ```{pyodide-python} `-vindu i fanens Markdown-fil. Gi en ny kopi
+Legg koden i et ` ```{.pyodide-python} `-vindu i fanens Markdown-fil. Gi en ny kopi
 en egen, stabil `#| label:`. Ta med importene i vinduet, og prøv eksemplet
 fra en nyåpnet fane. Last også ned notatboken og kjør den fra starten.
 Kontroller vinduene med `python scripts/check-examples.py`.
@@ -436,7 +441,6 @@ CI kjører alle `scripts/check-*.py`. Du kan kjøre dem lokalt:
 ```sh
 python scripts/check-examples.py   # alle kodevinduene, fane for fane
 python scripts/check-chapters.py   # fanenumrene, include-linjene, filene og kodeblokkene
-python scripts/check-fences.py     # begge formene av kodeblokkene
 python scripts/check-setup.py      # tilleggene og Python-pakkene
 ```
 

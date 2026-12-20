@@ -36,7 +36,7 @@ $$
 
 Hva betyr det? Punktet som startet ved $x_0$, ligger ved $x=x_0+at$ etter tiden $t$. Profilen flytter seg mot høyre når $a>0$ og mot venstre når $a<0$. Kjør de to første vinduene med $a=1$. Hvor langt vil en topp flytte seg på én tidsenhet?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-transport-initial-profile
 import numpy as np
 import matplotlib.pyplot as plt
@@ -69,7 +69,7 @@ plt.show()
 
 Den røde kurven viser startprofilen. Hvilken vei går den blå kurven hvis du endrer bare `a = 1` til `a = -1` i det første vinduet? Kjør begge vinduene igjen. Sett så `a = 1` tilbake og kjør det første vinduet før du tegner nivåkurvene. Du kan også prøve å doble utslaget med `return 2*np.sin(x)`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-transport-exact-animation
 # Kjør først vinduet som beregner u fra startprofilen f.
 import matplotlib.pyplot as plt
@@ -126,7 +126,7 @@ Følg linjen $x-at=x_0$ i $(x,t)$-planet. Langs denne linjen er $u(x,t)=f(x_0)$ 
 
 Følg den svarte, stiplede linjen i konturplottet ned til $t=0$. Hvor startet signalet? Noen linjer fortsetter ut av figuren. Her kjenner vi startprofilen på hele tallinjen. Hva må vi vite hvis vi bare kjenner den på et intervall?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-transport-characteristic-lines
 # Bruk rutenettet og løsningen fra det første kodevinduet.
 import matplotlib.pyplot as plt

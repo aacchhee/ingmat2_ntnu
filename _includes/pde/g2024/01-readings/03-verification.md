@@ -18,7 +18,7 @@ $$
 
 Begge sider i varmeligningen er 2 for alle $x$ og $t$. Dette er en løsning. Koden regner ut forslaget i noen punkter tett ved $x=1$ og $t=1$. Slik anslår den $u_t$ og $u_{xx}$, som i [1.2](#heat-flow), men med et mye kortere steg `d`. Hva skjer hvis vi erstatter $2t$ med $3t$? Prøv å endre `a`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-readings-solution-check
 a = 2
 kappa = 1

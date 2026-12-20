@@ -17,7 +17,7 @@ $$
 - `range(3)` gir 0, 1 og 2. På rad `j` regner vi med $x=(j+1)h$. `A[1, 0]` er tallet i andre rad og første kolonne. De to `if`-setningene tar bare med ukjente naboer.
 - `b[0]` er første plass og `b[-1]` er siste. Med fire intervaller ligger midten i `u[1]` siden venstre endepunkt er utelatt. For et partall `n` gir heltallsdivisjonen `n//2` nummeret til midtpunktet på hele gitteret, regnet fra 0. I listen over ukjente bruker vi derfor `u[n//2-1]`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-grid-mesh-refinement
 #| task: "Løs −u″(x) = 12x² på [0,1] med 20 °C i begge ender. Legg kilden inn i høyresiden. Sammenlign midtverdien for 2, 4, 8 og 16 intervaller med u=20+x-x⁴."
 #| feedback-policy: basic-python

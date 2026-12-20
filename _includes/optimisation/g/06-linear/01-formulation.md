@@ -26,7 +26,7 @@ Dette er **lineær programmering**. Både målfunksjonen og uttrykkene i kravene
 
 Vi får akkurat plass til 120 kasser. Holder plasten også? **Slakk** er det vi har tilgjengelig minus det vi bruker. Regn ut slakken for plasten før du kjører koden.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-linear-slack-check
 x = 60
 y = 60

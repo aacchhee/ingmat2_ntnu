@@ -19,7 +19,7 @@ Før du regner videre, se på symmetrien i figuren. Kan den ene ukjente verdien 
 
 Dette er et **lineært ligningssystem**. I `A` setter vi tallene foran $a$ og $b$ i hver ligning. Raden `[4, -1]` betyr $4a-b$. Python finner tallene som oppfyller begge ligningene samtidig.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-plate-two-unknowns
 import numpy as np
 

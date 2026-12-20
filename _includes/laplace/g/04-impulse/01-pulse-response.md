@@ -40,8 +40,8 @@ $$
 
 Tegn kurvene sammen. I `trekant(rampe, t)` gir vi Python selve funksjonen `rampe` og tidspunktene `t`. Bytter vi ut `rampe` med `g`, får vi responsen. Legg merke til tidspunktet for hver topp og hva som skjer med $y$ etter fire sekunder.
 
-```{pyodide-python}
-#| label: laplace-impulse-ramp-response
+```{.pyodide-python}
+#| label: laplace-impulse-triangle-response
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -75,7 +75,7 @@ I `g` setter vi negative argumenter til null fordi $g(0)=0$. For en funksjon med
 
 SymPy kan regne med selve uttrykkene. Her kontrollerer vi transformen av pulsen og ber om invers transform av $R_y$. Forenkle svaret for $t>0$ og sammenlign med $g$ ovenfor. Den første kjøringen kan ta litt tid.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: laplace-impulse-sympy-check
 import sympy as sp
 

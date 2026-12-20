@@ -31,7 +31,7 @@ Her er diffusjonskoeffisienten 1, så matrisen $A$ fra kapittel 6 er nå $L$. N�
 
 **Finn kantene.** Kjør hele vinduet. Finn så `f1` og `f2` i koden. Hvilken funksjon gir den buede linjen i figuren? Endre bare `return np.sin(np.pi * x)` til `return 0.5*np.sin(np.pi * x)` og sjekk hvor høy toppen blir. Toppen ligger ved $x=1/2$, mellom to av punktene våre. Hvorfor blir den største verdien i `topp` litt mindre enn $0{,}5$? Neste fane bruker den opprinnelige sinuskurven.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: pde-heat2d-boundary-edges
 import numpy as np
 import matplotlib.pyplot as plt

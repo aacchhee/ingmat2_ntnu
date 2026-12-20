@@ -14,7 +14,7 @@ Hold $x=-1/3$ fast og prøv de fire verdiene av $y$ på papir. Ved $y=-1$ får v
 
 Nå legger vi én løkke inni en annen. Den ytre velger først $x=-1$. Den indre prøver alle fire $y$-verdiene før $x$ går videre til $-1/3$. Vi starter med `best = 2` fra hjørnet $(-1,-1)$. For hvert nytt punkt beholder `min` det minste av det gamle og det nye tallet. Prøv `n = 4` og så `n = 5`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-grid-loops
 import numpy as np
 
@@ -29,7 +29,7 @@ print("Minste verdi:", best)
 
 `meshgrid` gir oss de samme kombinasjonene av $x$ og $y$ som løkkene. `np.min` velger den minste av alle høydene på gitteret. Vi tegner et punkt for hver kombinasjon og et rødt kryss i bunnen. Hvilke av punktene er nærmest krysset? Prøv så `n = 5`.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-meshgrid-search
 import numpy as np
 import matplotlib.pyplot as plt
@@ -58,7 +58,7 @@ Hva om vi bruker de 16 forsøkene på tilfeldige punkt i det samme kvadratet? N�
 
 `range(16)` gir heltallene 0 til 15. Det gir 16 runder i løkken. I hver runde trekker vi to koordinater. `uniform(-1, 1)` trekker et tall jevnt fordelt mellom $-1$ og $1$. Tallet i `seed` gjør at vi kan gjenta forsøket. Bytt 7 med 8 og sammenlign med gittersøket.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-random-minimum
 import random
 
@@ -73,7 +73,7 @@ print("Minste verdi:", best)
 
 Vi kan tegne hvert punkt med `plt.plot` med en gang vi har trukket det. Bruk samme tall i `seed` i de to kodevinduene hvis du vil sammenligne.
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-search-random-points-plot
 import random
 import matplotlib.pyplot as plt

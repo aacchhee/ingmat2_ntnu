@@ -28,7 +28,7 @@ La oss prøve $k=0{,}10$ på målingen etter fem minutter. Modellen gir $20+60e^
 
 Prøv $k=0{,}05$, så $0{,}10$ og $0{,}15$. Hvilken rate gir minst kvadratsum når alle målingene teller med?
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-models-cooling-rate
 import numpy as np
 
@@ -44,7 +44,7 @@ Figuren viser det første forsøket, med $k=0{,}05$. Hvorfor ligger kurven for h
 
 ![](/_includes/optimisation/g/04-models/kopp.webp){width=400 fig-alt="Med k lik 0,05 ligger modellens temperatur over alle målingene etter start."}
 
-```{pyodide-python}
+```{.pyodide-python}
 #| label: optimisation-models-coffee-curve
 import numpy as np
 import matplotlib.pyplot as plt

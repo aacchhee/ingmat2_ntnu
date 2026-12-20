@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 
 import yaml
-from chapters import GUIDE, chapter_folder
+from chapters import GUIDE, chapter_folder, include
 from course_links import Links, verify
 from overview import ROOT, module, read_yaml, tables
 
@@ -112,6 +112,9 @@ def prepare(code, work, modules, pages, preview=False):
 
     selected = {p.stem for p in pages}
 
+    # The shared chapters link to a different pair of tabs in the Gjøvik grid lesson.
+    gjovik_grid = ROOT / "modules/pde/g2024/pde-02-grid.qmd" in pages
+
     def related(match):
         # Omit optional sister links to chapters excluded from the course.
         parts = match[0].split(" · ")
@@ -119,6 +122,9 @@ def prepare(code, work, modules, pages, preview=False):
         for part in parts[1:]:
             target = re.search(r"\(([^()]+)\.qmd", part)
             if not target or target[1] in selected:
+                if gjovik_grid:
+                    part = part.replace("pde-02-grid.qmd#derivatives", "pde-02-grid.qmd#first-derivative")
+                    part = part.replace("pde-02-grid.qmd#differences", "pde-02-grid.qmd#second-derivative")
                 keep.append(part)
         return " · ".join([parts[0], *keep]) if keep else ""
 
@@ -131,6 +137,15 @@ def prepare(code, work, modules, pages, preview=False):
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if source in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)
+        if preview:
+            lines = []
+            for line in text.splitlines(keepends=True):
+                lines.append(line)
+                target = include(line, source)
+                if target and target[1].suffix == ".md":
+                    path = target[1].relative_to(ROOT).as_posix()
+                    lines.append(f"\n[Rediger fanen på GitHub](https://github.com/aacchhee/ingmat2_ntnu/edit/dev/{path})\n\n")
+            text = "".join(lines)
         (work / "pages" / source.name).write_text(text, encoding="utf-8")
 
 
@@ -268,6 +283,11 @@ def check(output, code, modules, pages, preview=False):
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
+        links = re.findall(r'href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/([^"]+)"', text)
+        expected = [item[1].relative_to(ROOT).as_posix() for line in source.read_text(encoding="utf-8").splitlines()
+                    if (item := include(line, source)) and item[1].suffix == ".md"] if preview else []
+        if links != expected:
+            raise ValueError(f"{code}: kontroller redigeringslenkene i {source.name}")
         check_storage(code, slug, manifest, preview)
         marker = "globalThis.qpyodideCellDetails = "
         cells = json.JSONDecoder().raw_decode(text.split(marker, 1)[1])[0] if marker in text else []
