@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 avgjør du for seks valg av $\kappa$, $h$ og $\Delta t$ om tidssteget er trygt, ved å dra hvert valg til riktig kolonne. Hver oppgave kjøres for seg.
 
 #### 1. Vekten til en nabo
 
@@ -249,8 +249,46 @@ def storste_feil(n, m):
     eksakt = 20 + 40*np.exp(-kappa*k**2*T)*np.sin(k*x)
     return max(abs(u - eksakt))
 ```
+#### 6. Trygt eller for stort tidssteg
 
-### 6. Feilsøking – En skjev temperaturprofil {#feilsoking}
+Vi bruker eksplisitt Euler for varmeligningen. Bruk stabilitetsregelen fra fane 4.3, og avgjør for hvert valg av $\kappa$, $h$ og $\Delta t$ om tidssteget er trygt.
+
+```{.math-exercise}
+#| label: pde-rod-safe-steps
+#| partial-credit: true
+#| tests: |
+#|   - name: every choice in the right column
+#|     answers: {steg: {"Trygt tidssteg": [a, c, f], "For stort tidssteg": [b, d, e]}}
+#|     expect: correct
+#|   - name: the same columns in another order inside
+#|     answers: {steg: {"Trygt tidssteg": [f, a, c], "For stort tidssteg": [e, b, d]}}
+#|     expect: correct
+#|   - name: the finer grid with the same step taken as safe
+#|     answers: {steg: {"Trygt tidssteg": [a, b, c, f], "For stort tidssteg": [d, e]}}
+#|     expect: partial
+#|   - name: the limit r = 1/2 taken as too large
+#|     answers: {steg: {"Trygt tidssteg": [c, f], "For stort tidssteg": [a, b, d, e]}}
+#|     expect: partial
+#|   - name: h not squared in r
+#|     answers: {steg: {"Trygt tidssteg": [a, b, c, e], "For stort tidssteg": [d, f]}}
+#|     expect: wrong
+#|   - name: r up to 1 taken as safe
+#|     answers: {steg: {"Trygt tidssteg": [a, b, c, d, e, f], "For stort tidssteg": []}}
+#|     expect: wrong
+Dra hvert valg til riktig kolonne.
+
+::: {.parsons #steg columns="Trygt tidssteg|For stort tidssteg"}
+- a: $\kappa=0{,}25$ cm²/s, $h=1$ cm, $\Delta t=2$ s
+- b: $\kappa=0{,}25$ cm²/s, $h=0{,}5$ cm, $\Delta t=1$ s
+- c: $\kappa=0{,}10$ cm²/s, $h=0{,}5$ cm, $\Delta t=1$ s
+- d: $\kappa=0{,}25$ cm²/s, $h=1$ cm, $\Delta t=3$ s
+- e: $\kappa=0{,}40$ cm²/s, $h=0{,}5$ cm, $\Delta t=0{,}5$ s
+- f: $\kappa=0{,}40$ cm²/s, $h=2$ cm, $\Delta t=4$ s
+:::
+#| answer: {"Trygt tidssteg": [a, c, f], "For stort tidssteg": [b, d, e]}
+```
+
+### 7. Feilsøking – En skjev temperaturprofil {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

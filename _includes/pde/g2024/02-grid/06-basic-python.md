@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du uttrykk på plass etter hva de anslår og hvor nøyaktige de er. Hver oppgave kjøres for seg.
 
 #### 1. Avstand mellom naboer
 
@@ -241,8 +241,47 @@ def stavtemperatur(L, n, venstre, hoyre, q):
         T[j] = u[j]
     return T
 ```
+#### 6. Differanser og nøyaktighet
 
-### 6. Feilsøking – Samme kurve på tre gitter {#feilsoking}
+Uttrykkene nedenfor ligner dem du har programmert denne uken. Sorter dem etter hva de anslår og hvor nøyaktige de er.
+
+```{.math-exercise}
+#| label: pde-grid-difference-orders
+#| partial-credit: true
+#| tests: |
+#|   - name: alle uttrykkene i riktig kolonne
+#|     answers: {anslag: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral], "$u''$, andre orden": [andre, nestet]}}
+#|     expect: correct
+#|   - name: samme uttrykk i en annen rekkefølge i kolonnene
+#|     answers: {anslag: {"$u'$, første orden": [bak, fram], "$u'$, andre orden": [sentral], "$u''$, andre orden": [nestet, andre]}}
+#|     expect: correct
+#|   - name: den sentrale differansen regnet som første orden
+#|     answers: {anslag: {"$u'$, første orden": [fram, bak, sentral], "$u'$, andre orden": [], "$u''$, andre orden": [andre, nestet]}}
+#|     expect: partial
+#|   - name: nevneren h i stedet for 2h, som i startkoden til oppgave 4
+#|     answers: {anslag: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral, dobbel], "$u''$, andre orden": [andre, nestet]}}
+#|     expect: partial
+#|   - name: delt på h bare én gang, som i startkoden til oppgave 5
+#|     answers: {anslag: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral], "$u''$, andre orden": [andre, nestet, liten]}}
+#|     expect: partial
+#|   - name: forover og bakover byttet med sentral
+#|     answers: {anslag: {"$u'$, første orden": [sentral], "$u'$, andre orden": [fram, bak], "$u''$, andre orden": [andre, nestet]}}
+#|     expect: wrong
+$V$, $M$ og $H$ er verdiene i tre nabopunkter, fra venstre mot høyre. Avstanden mellom naboene er $h$. Fem av uttrykkene anslår $u'$ eller $u''$ i punktet med verdien $M$. Dra hvert av dem til kolonnen som viser hva det anslår og hvilken orden nøyaktigheten har. De to andre anslår verken $u'$ eller $u''$. La dem ligge igjen i listen.
+
+::: {.parsons #anslag columns="$u'$, første orden|$u'$, andre orden|$u''$, andre orden"}
+- sentral: $(H-V)/(2h)$
+- liten: $(V-2M+H)/h$
+- fram: $(H-M)/h$
+- nestet: $\bigl((H-M)/h-(M-V)/h\bigr)/h$
+- dobbel: $(H-V)/h$
+- andre: $(V-2M+H)/h^2$
+- bak: $(M-V)/h$
+:::
+#| answer: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral], "$u''$, andre orden": [andre, nestet]}
+```
+
+### 7. Feilsøking – Samme kurve på tre gitter {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

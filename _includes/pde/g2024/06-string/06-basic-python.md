@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du riktig beskrivelse av strengen til hvert tidspunkt. Hver oppgave kjøres for seg.
 
 #### 1. Slipp fra ro
 
@@ -254,8 +254,47 @@ def slipp_streng(start, nu, steg):
         u = ny
     return u
 ```
+#### 6. Følg toppene
 
-### 6. Feilsøking – En streng som ikke svinger tilbake {#feilsoking}
+Tenk deg animasjonen fra fane 6.3 med `topp = 3`. Finn ut hvordan strengen ser ut etter 2, 5, 10 og 20 sekunder.
+
+```{.math-exercise}
+#| label: pde-string-pulse-snapshots
+#| partial-credit: true
+#| tests: |
+#|   - name: the right description at each time
+#|     answers: {bilde: {Strengen: [split, daltopp, dal7, topp3]}}
+#|     expect: correct
+#|   - name: no change of sign at the fixed ends at 10 s
+#|     answers: {bilde: {Strengen: [split, daltopp, topp7, topp3]}}
+#|     expect: partial
+#|   - name: the two troughs meet in the middle
+#|     answers: {bilde: {Strengen: [split, daltopp, dal5, topp3]}}
+#|     expect: partial
+#|   - name: both tops reflected after 5 s
+#|     answers: {bilde: {Strengen: [split, daler, dal7, topp3]}}
+#|     expect: partial
+#|   - name: the times mixed up
+#|     answers: {bilde: {Strengen: [dal7, split, topp3, daltopp]}}
+#|     expect: wrong
+#|   - name: the first four items dragged in list order
+#|     answers: {bilde: {Strengen: [dal5, topp3, daltopp, topp7]}}
+#|     expect: wrong
+Strengen er 10 m lang, endene står fast og $c=1$ m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m, med toppen ved $x=3$ m. Vi slipper strengen fra ro. Dra riktig beskrivelse til hvert tidspunkt. Tre beskrivelser blir til overs.
+
+::: {.parsons #bilde columns="Strengen" rows="4" index="Tid|$t=2$ s|$t=5$ s|$t=10$ s|$t=20$ s"}
+- dal5: En bølgedal på 2 cm ved $x=5$ m
+- topp3: En topp på 2 cm ved $x=3$ m
+- daltopp: En bølgedal på 1 cm ved $x=2$ m og en topp på 1 cm ved $x=8$ m
+- topp7: En topp på 2 cm ved $x=7$ m
+- split: To topper på 1 cm ved $x=1$ m og $x=5$ m
+- daler: To bølgedaler på 1 cm ved $x=2$ m og $x=8$ m
+- dal7: En bølgedal på 2 cm ved $x=7$ m
+:::
+#| answer: {Strengen: [split, daltopp, dal7, topp3]}
+```
+
+### 7. Feilsøking – En streng som ikke svinger tilbake {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

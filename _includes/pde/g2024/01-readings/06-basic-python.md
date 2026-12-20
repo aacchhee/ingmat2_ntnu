@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du hvert sted til riktig kolonne etter om det blir varmere, blir kaldere eller har uendret temperatur. Hver oppgave kjøres for seg.
 
 #### 1. Sjekk varmeligningen
 
@@ -245,8 +245,41 @@ def tid_til(grense, L):
         if midten <= grense:
             return t
 ```
+#### 6. Varmere, kaldere eller uendret
 
-### 6. Feilsøking – Et punkt som flytter seg {#feilsoking}
+Varmeligningen $u_t=\kappa u_{xx}$ med $\kappa>0$ gjelder i det indre av en stav. Avgjør om hvert sted blir varmere, blir kaldere eller har uendret temperatur i øyeblikket.
+
+```{.math-exercise}
+#| label: pde-readings-warm-or-cool
+#| partial-credit: true
+#| tests: |
+#|   - name: every place in the right column
+#|     answers: {steder: {Varmere: [krum-opp, formel, tabell], Kaldere: [midten, krum-ned], Uendret: [ende, rett]}}
+#|     expect: correct
+#|   - name: sign of u_x read instead of u_xx
+#|     answers: {steder: {Varmere: [krum-ned, formel, tabell], Kaldere: [midten, krum-opp], Uendret: [ende, rett]}}
+#|     expect: partial
+#|   - name: heat flow and a hot end taken as cooling
+#|     answers: {steder: {Varmere: [krum-opp, formel, tabell], Kaldere: [midten, krum-ned, ende, rett], Uendret: []}}
+#|     expect: partial
+#|   - name: both mistakes together
+#|     answers: {steder: {Varmere: [krum-ned, formel, tabell], Kaldere: [midten, krum-opp, ende, rett], Uendret: []}}
+#|     expect: wrong
+Dra hvert sted til riktig kolonne.
+
+::: {.parsons #steder columns="Varmere|Kaldere|Uendret"}
+- midten: Midten av staven fra 1.4, med $u(x,0)=20+40\sin(\pi x/4)$
+- krum-opp: Et indre punkt der $u_x<0$ og $u_{xx}>0$
+- ende: Venstre ende, som holdes på 60 °C
+- formel: Stedet $x=1$ i eksemplet $u(x,t)=20+x^2+2t$ fra 1.3
+- krum-ned: Et indre punkt der $u_x>0$ og $u_{xx}<0$
+- rett: Et indre punkt når temperaturprofilen er rett, fra 60 °C til 20 °C
+- tabell: $x=1$ cm ved $t=1$ s i tabellen fra 1.1
+:::
+#| answer: {Varmere: [krum-opp, formel, tabell], Kaldere: [midten, krum-ned], Uendret: [ende, rett]}
+```
+
+### 7. Feilsøking – Et punkt som flytter seg {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

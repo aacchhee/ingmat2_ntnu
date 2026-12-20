@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 sorterer du sju kombinasjoner av hastighet, avstand og tidssteg ved å dra dem på plass. Hver oppgave kjøres for seg.
 
 #### 1. Tid til måleren
 
@@ -251,8 +251,47 @@ def maalinger(n, m):
         verdier.append(u[maaler])
     return verdier
 ```
+#### 6. Tidssteget og flekkens form
 
-### 6. Feilsøking – Fargen går mot strømmen {#feilsoking}
+Hver linje gir hastighet $c$, avstand $h$ mellom punktene og tidssteg $\Delta t$. Avgjør hva oppstrømsmetoden gjør med en fargeflekk for hver linje.
+
+```{.math-exercise}
+#| label: pde-flow-courant-regimes
+#| partial-credit: true
+#| tests: |
+#|   - name: alle sju i riktig kolonne
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v3, v5, v7], "Numerisk diffusjon": [v1, v4], Ustabil: [v2, v6]}}
+#|     expect: correct
+#|   - name: en annen rekkefølge inne i kolonnene
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v7, v3, v5], "Numerisk diffusjon": [v4, v1], Ustabil: [v6, v2]}}
+#|     expect: correct
+#|   - name: fortegnet til c er tatt med i couranttallet
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v3, v5], "Numerisk diffusjon": [v1, v2, v4, v7], Ustabil: [v6]}}
+#|     expect: partial
+#|   - name: et mindre tidssteg antas å være mer nøyaktig
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v1, v3, v5, v7], "Numerisk diffusjon": [v4], Ustabil: [v2, v6]}}
+#|     expect: partial
+#|   - name: et langt tidssteg antas å være ustabilt
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v3, v7], "Numerisk diffusjon": [v1, v4], Ustabil: [v2, v5, v6]}}
+#|     expect: partial
+#|   - name: alle linjer i feil kolonne
+#|     answers: {courant: {"Nøyaktig i gitterpunktene": [v2, v6], "Numerisk diffusjon": [v3, v5, v7], Ustabil: [v1, v4]}}
+#|     expect: wrong
+Hver linje gir $c$, $h$ og $\Delta t$ for oppstrømsmetoden, der naboen hentes fra siden vannet kommer fra. Dra hver linje til kolonnen som beskriver den beregnede fargeflekken.
+
+::: {.parsons #courant columns="Nøyaktig i gitterpunktene|Numerisk diffusjon|Ustabil"}
+- v1: $c=2$ m/s, $h=0{,}5$ m og $\Delta t=0{,}125$ s
+- v2: $c=-3$ m/s, $h=0{,}5$ m og $\Delta t=0{,}25$ s
+- v3: $c=2$ m/s, $h=0{,}5$ m og $\Delta t=0{,}25$ s
+- v4: $c=-1{,}5$ m/s, $h=0{,}5$ m og $\Delta t=0{,}2$ s
+- v5: $c=0{,}5$ m/s, $h=0{,}5$ m og $\Delta t=1$ s
+- v6: $c=2$ m/s, $h=0{,}25$ m og $\Delta t=0{,}25$ s
+- v7: $c=-4$ m/s, $h=0{,}5$ m og $\Delta t=0{,}125$ s
+:::
+#| answer: {"Nøyaktig i gitterpunktene": [v3, v5, v7], "Numerisk diffusjon": [v1, v4], Ustabil: [v2, v6]}
+```
+
+### 7. Feilsøking – Fargen går mot strømmen {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

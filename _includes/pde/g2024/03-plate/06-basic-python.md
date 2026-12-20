@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 sorterer du endringer etter hva de gjør med ligningssystemet ved å dra dem på plass. Hver oppgave kjøres for seg.
 
 #### 1. Likevekt
 
@@ -304,8 +304,41 @@ def rektangelkart(m, n, over, kant):
     u = np.linalg.solve(A, b)
     return u.reshape(m, n)
 ```
+#### 6. Matrise eller høyreside
 
-### 6. Feilsøking – Varmest på feil side {#feilsoking}
+Koden i fane 3.4 lager matrisen `A` og høyresidene i listen `side`. Sorter endringene etter hva de gjør med disse to.
+
+```{.math-exercise}
+#| label: pde-plate-matrix-or-rhs
+#| partial-credit: true
+#| tests: |
+#|   - name: alle endringene i riktig kolonne
+#|     answers: {endringer: {"Ny matrise A": [bredere, finere], "Bare ny høyreside": [ovre, kilde], "Ingen av dem": [hjorne, skala, farge]}}
+#|     expect: correct
+#|   - name: samme kolonner i en annen rekkefølge
+#|     answers: {endringer: {"Ny matrise A": [finere, bredere], "Bare ny høyreside": [kilde, ovre], "Ingen av dem": [farge, skala, hjorne]}}
+#|     expect: correct
+#|   - name: kanttemperaturen og kilden lagt i matrisen
+#|     answers: {endringer: {"Ny matrise A": [bredere, finere, ovre, kilde], "Bare ny høyreside": [], "Ingen av dem": [hjorne, skala, farge]}}
+#|     expect: partial
+#|   - name: h og hjørnet tatt med på høyresiden
+#|     answers: {endringer: {"Ny matrise A": [bredere, finere], "Bare ny høyreside": [ovre, kilde, skala, hjorne], "Ingen av dem": [farge]}}
+#|     expect: partial
+Utgangspunktet er platen i fane 3.4 med $h=1$ cm, 80 °C på øvre kant, 20 °C på de andre kantene og ingen varmekilde. Hver endring gjøres for seg. Dra den til riktig kolonne. Gir endringen en ny matrise, hører den til i første kolonne selv om høyresiden også endres.
+
+::: {.parsons #endringer columns="Ny matrise A|Bare ny høyreside|Ingen av dem"}
+- ovre: Øvre kant holder 60 °C i stedet for 80 °C.
+- kilde: Vi legger inn en varmekilde med $q=15$ °C/cm² ved $u_3$.
+- bredere: Platen blir 4 cm bred og 3 cm høy. Det gir seks indre punkter.
+- finere: Vi bruker $h=0{,}5$ cm på den samme platen.
+- hjorne: Hjørnet øverst til venstre holder 50 °C.
+- skala: Platen blir 6 cm × 6 cm med $h=2$ cm. Det er fortsatt fire indre punkter.
+- farge: Fargeskalaen i kartet går opp til 90 °C.
+:::
+#| answer: {"Ny matrise A": [bredere, finere], "Bare ny høyreside": [ovre, kilde], "Ingen av dem": [hjorne, skala, farge]}
+```
+
+### 7. Feilsøking – Varmest på feil side {#feilsoking}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
