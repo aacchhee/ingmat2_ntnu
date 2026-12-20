@@ -248,19 +248,11 @@ i de vurderte oppgavene. Studentene kan fortsatt bruke SymPy i kodevinduene.
 
 ### Kodeblokker
 
-Skriv åpningen som i de eksisterende kapitlene: ` ```{py-exercise} ` for en
-vurdert oppgave og ` ```{pyodide-python} ` for et kodevindu. Bruk
-` ```{pyodide-python} ` (uten punktum) for kodevinduer; punktumformen
-` ```{.pyodide-python} ` virker først når CTM-pinnen er oppdatert. Før det blir
-et slikt vindu vist som vanlig kode, og `python scripts/check-fences.py` sier fra.
-
-Kontrollskriptene leser blokkene med [`scripts/fences.py`](scripts/fences.py),
-så de godtar begge formene. `python scripts/check-fences.py` kontrollerer at
-formene gir samme blokker, og at den installerte `pyodide-interaktiv` leser
-formen som kapitlene bruker. `python scripts/fences.py` teller blokkene av
-hver form. `python scripts/fences.py --migrate` skriver om
-åpningene til punktumformen. Den er bare for dem som vedlikeholder oppsettet,
-og først når pinnen er oppdatert.
+Skriv ` ```{.py-exercise} ` for en vurdert oppgave og
+` ```{.pyodide-python} ` for et kodevindu. Punktumet gjør at Quarto
+leser blokken som kode som tillegget skal behandle.
+`python scripts/check-chapters.py` kontrollerer at det fortsatt er minst
+200 vurderte Python-oppgaver og 222 kodevinduer i kapitlene.
 
 Behold oppgavens etikett når du redigerer. Legg testene etter `## TESTS ##`,
 en modelløsning etter `## RIGHT ##` og en vanlig feil etter `## WRONG ##`.
@@ -320,7 +312,7 @@ undersøke ved å endre én verdi. Her er to eksempler du kan bruke som mal.
   `ani = FuncAnimation(...)` når du kopierer eksemplet. Den viser filmen
   både i nettleseren og i en Jupyter-notatbok.
 
-Legg koden i et ` ```{pyodide-python} `-vindu i fanens Markdown-fil. Gi en ny kopi
+Legg koden i et ` ```{.pyodide-python} `-vindu i fanens Markdown-fil. Gi en ny kopi
 en egen, stabil `#| label:`. Ta med importene i vinduet, og prøv eksemplet
 fra en nyåpnet fane. Last også ned notatboken og kjør den fra starten.
 Kontroller vinduene med `python scripts/check-examples.py`.
@@ -436,7 +428,6 @@ CI kjører alle `scripts/check-*.py`. Du kan kjøre dem lokalt:
 ```sh
 python scripts/check-examples.py   # alle kodevinduene, fane for fane
 python scripts/check-chapters.py   # fanenumrene, include-linjene, filene og kodeblokkene
-python scripts/check-fences.py     # begge formene av kodeblokkene
 python scripts/check-setup.py      # tilleggene og Python-pakkene
 ```
 
