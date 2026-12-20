@@ -43,6 +43,9 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 
 Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
 
+I forhåndsvisningen har hver fane lenken **Rediger fanen på GitHub**.
+Den åpner fanens Markdown-fil i `dev`. Lenken er bare med i forhåndsvisningen.
+
 1. Velg grenen [`dev`](https://github.com/aacchhee/ingmat2_ntnu/tree/dev).
    [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
 2. Åpne Markdown-filen, velg blyanten og gjør endringen. Har du skrivetilgang,
