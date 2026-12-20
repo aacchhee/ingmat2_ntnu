@@ -6,8 +6,9 @@ file and line:
 - a tab title in a subject chapter starts with the chapter and tab number, for example
   «## 4.3 Fra hopp til impulser» for the third tab of chapter 4 (the guide has no numbers);
 - a tab file has no ## heading, since Quarto would show it as an extra tab without a number;
-- Quarto reads every include line, and every file a tab includes, and every figure under
-  /_includes/ (.svg, .html, .webp), exists, also when the chapter is built in a course;
+- Quarto reads every include line, and every file the chapter includes (in a tab or above or below
+  the tabs) and every figure under /_includes/ (.svg, .html, .webp) exists, also when the chapter is
+  built in a course;
 - those files lie in the chapter's own tab folder or in _includes/site/, the only folders of
   _includes/ a course build copies for the chapter (a chapter copied from at/ to g/ must point to g/);
 - every tab file (.md) in a tab folder _includes/<fag>/<sted>/<kapittel>/ is shown by a chapter, so
@@ -89,7 +90,7 @@ def elsewhere(found, source, name, tab):
 
 
 def check(source):
-    """The problems of one chapter, its number of tabs and the files its tabs show."""
+    """The problems of one chapter, its number of tabs and the files it shows."""
     chapter = relative(source)
     try:
         folder = chapter_folder(source)
@@ -100,21 +101,26 @@ def check(source):
     except Unclosed as error:  # its tab files are not reported as unshown as well
         return [str(error)], 0, set(folder.rglob("*.md"))
     number = re.match(r"\d+", folder.name)
-    problems, found, seen = [], tabs(lines), set()
+    problems, found, seen, parts = [], tabs(lines), set(), []
     for position, (line, title, body) in enumerate(found, 1):
         label = re.sub(r"\s*\{[^{}]*\}$", "", title)  # without {#mål quiz=...}
         if source != GUIDE and number and not title.startswith(f"{int(number[0])}.{position} "):
             problems.append(f"{chapter}:{line}: fanetittelen «{label}» må begynne med «{int(number[0])}.{position} »")
-        files, wrong = references(body, source, chapter)
-        problems += wrong + elsewhere(files, source, chapter, f"fanen «{label}»")
+        parts.append((f"fanen «{label}»", body, True))
+    # The chapter file can also include a file above or below the tabs, for example an introduction.
+    inside = {at for _, body, _ in parts for at, _ in body}
+    parts.append(("utenfor fanene", [(at, line) for at, line in enumerate(lines, 1) if at not in inside], False))
+    for where, numbered, tab in parts:
+        files, wrong = references(numbered, source, chapter)
+        problems += wrong + elsewhere(files, source, chapter, where)
         seen.update(path for _, _, path in files)
         for at, written, path in files:
             if not path.is_file():
-                problems.append(f"{chapter}:{at}: {written} finnes ikke (fanen «{label}»)")
+                problems.append(f"{chapter}:{at}: {written} finnes ikke ({where})")
                 continue
             if path.suffix != ".md":
                 continue
-            name = relative(path)  # a tab file: its headings, figures and code blocks
+            name = relative(path)  # an included file: its headings, figures and code blocks
             try:
                 content = prose(path.read_text(encoding="utf-8"), name)
             except Unclosed as error:
@@ -122,11 +128,11 @@ def check(source):
                 continue
             problems += [f"{name}:{inner}: «{text.strip()}» blir en egen fane uten nummer – "
                          "bruk ### for overskrifter i en fane"
-                         for inner, text in top_level(content) if text.startswith("## ")]
+                         for inner, text in top_level(content) if tab and text.startswith("## ")]
             shown, wrong = references(enumerate(content, 1), source, name)
             seen.update(figure for _, _, figure in shown)
-            problems += wrong + elsewhere(shown, source, name, f"fanen «{label}» i {chapter}")
-            problems += [f"{name}:{inner}: {written} finnes ikke (fanen «{label}» i {chapter})"
+            problems += wrong + elsewhere(shown, source, name, f"{where} i {chapter}")
+            problems += [f"{name}:{inner}: {written} finnes ikke ({where} i {chapter})"
                          for inner, written, figure in shown if not figure.is_file()]
     return problems, len(found), seen
 

@@ -78,7 +78,7 @@ kjøre dem selv (se [Forhåndsvis kapitlene](#forhåndsvis-kapitlene)).
 - **Fanenumrene.** En fanetittel i et fagkapittel begynner med kapittel- og
   fanenummer, for eksempel `## 4.3 Fra hopp til impulser`. En `##`-overskrift
   i en fanefil blir en ekstra fane uten nummer, så kontrollen melder fra om den.
-- **Filer og lenker.** Filene og figurene fanene viser, finnes og ligger i
+- **Filer og lenker.** Filene og figurene et kapittel viser, finnes og ligger i
   kapitlets egen fanemappe eller i `_includes/site/`, og Quarto kan lese hver
   `include`-linje. Hver fanefil i en fanemappe vises i et kapittel. Lenkene på
   de ferdige sidene virker.
@@ -151,13 +151,16 @@ og fanemappen til `_includes/<fag>/g/`. Bytt så `/_includes/<fag>/at/` med
 `/_includes/<fag>/g/` overalt i de kopierte filene. Et emne tar bare med
 kapitlets egen fanemappe, så hvert kapittel i `g` trenger sin egen mappe i
 `_includes/<fag>/g/`. `python scripts/check-chapters.py` melder fra om en sti
-som peker utenfor, og om en fanefil som ingen kapitler viser. De andre
-kapitlene kommer fortsatt fra `at`.
+som peker utenfor, og om en fanefil som ingen kapitler viser. Får
+`modules/<fag>/g/` sitt første kapittel, legger du også til en seksjon for
+`modules/<fag>/g/*.qmd` i sidemenyen i `_quarto.yml`. Ellers mangler kapitlet i
+sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
-har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har
-fem vurderte oppgaver og én feilsøkingsoppgave per uke. Endringer her påvirker
-bare IMAG2024. Bygg den med `python scripts/build_courses.py imag2024`.
+har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
+**Basic python** har fem vurderte oppgaver og én feilsøkingsoppgave per uke.
+Endringer her påvirker bare IMAG2024. Bygg den med
+`python scripts/build_courses.py imag2024`.
 
 ### Endre innhold og oversikt
 
@@ -431,8 +434,8 @@ python scripts/check-setup.py      # tilleggene og Python-pakkene
 Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
 `modules/fourier/at/`. IMAG2012 og IMAG2022 henter dem med `extends` i
 `modules/fourier/g/module.yml`, bortsett fra kapitler som har en egen
-kapittelfil i `modules/fourier/g/`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
-Bygg alle seks med
+kapittelfil i `modules/fourier/g/`. Hvert av de fem ukekapitlene samler to
+forelesninger fra Ålesund. Bygg alle seks med
 `python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Lydforsøket lager tonene i nettleseren.
 
