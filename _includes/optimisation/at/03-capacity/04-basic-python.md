@@ -23,5 +23,5 @@ def ledig(n):
 
 ## WRONG ##
 def ledig(n):
-    return -1
+    return n-10
 ```

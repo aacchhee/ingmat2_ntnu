@@ -11,7 +11,7 @@ def kostnad(n):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 14) < 1e-8)(kostnad(2)), "Sjekk verdien av kostnad(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 14) < 1e-8)(kostnad(2)), "Skill mellom det du betaler én gang, og det du betaler for hver del."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 20) < 1e-8)(kostnad(5)), "Sjekk verdien av kostnad(5)."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 18) < 1e-8)(kostnad(4)), "Sjekk verdien av kostnad(4)."
 
@@ -21,5 +21,5 @@ def kostnad(n):
 
 ## WRONG ##
 def kostnad(n):
-    return -1
+    return 10*n+2
 ```

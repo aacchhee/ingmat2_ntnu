@@ -11,7 +11,7 @@ def temperatur(x):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 14) < 1e-8)(temperatur(2)), "Sjekk verdien av temperatur(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 14) < 1e-8)(temperatur(2)), "Hva er temperaturen i venstre ende, der x = 0?"
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 20) < 1e-8)(temperatur(5)), "Sjekk verdien av temperatur(5)."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 18) < 1e-8)(temperatur(4)), "Sjekk verdien av temperatur(4)."
 
@@ -21,5 +21,5 @@ def temperatur(x):
 
 ## WRONG ##
 def temperatur(x):
-    return -1
+    return 2*x
 ```

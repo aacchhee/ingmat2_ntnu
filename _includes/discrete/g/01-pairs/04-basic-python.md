@@ -11,7 +11,7 @@ def til_overs(n):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(2)), "Sjekk verdien av til_overs(2)."
+assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(2)), "Finn hvor mange som blir til overs, ikke hvor mange par du kan lage."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(5)), "Sjekk verdien av til_overs(5)."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0) < 1e-8)(til_overs(4)), "Sjekk verdien av til_overs(4)."
 assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(til_overs(9)), "Lag par av de ni målepunktene. Hvor mange mangler en partner?"
@@ -22,5 +22,5 @@ def til_overs(n):
 
 ## WRONG ##
 def til_overs(n):
-    return -1
+    return n//2
 ```

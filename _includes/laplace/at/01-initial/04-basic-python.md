@@ -11,7 +11,7 @@ def volum(v):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 4) < 1e-8)(volum(2)), "Sjekk verdien av volum(2)."
+assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 4) < 1e-8)(volum(2)), "Startverdien gjelder ved tid null. Hva har endret seg etter ett minutt?"
 assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 7) < 1e-8)(volum(5)), "Sjekk verdien av volum(5)."
 assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 6) < 1e-8)(volum(4)), "Sjekk verdien av volum(4)."
 assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.5)) < 1e-8)(volum(0.5)), "Hvor mye har du etter ett minutt hvis du starter med en halv liter?"
@@ -22,5 +22,5 @@ def volum(v):
 
 ## WRONG ##
 def volum(v):
-    return -1
+    return v
 ```
