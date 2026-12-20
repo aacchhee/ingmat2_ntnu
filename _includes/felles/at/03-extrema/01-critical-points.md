@@ -198,7 +198,7 @@ $$
 
 [**Se på ett snitt om gangen.**]{#snitt-i-sadelen} Drei linjen gjennom origo fra $x$-aksen mot $y$-aksen. I figuren er $t$ avstanden langs linjen med fortegn. Prøv $0^\circ$, $45^\circ$ og $90^\circ$. Kan du finne en retning der høyden er null langs hele linjen?
 
-{{< include /_includes/felles/all/03-extrema/saddle.html >}}
+{{< include /_includes/felles/at/03-extrema/saddle.html >}}
 
 Det eneste kritiske punktet er $(0,0)$. De blandede andrederiverte er null, og $A=2>0$ og $B=-2<0$. Vi er i tilfelle 3 og har et sadelpunkt i origo.
 

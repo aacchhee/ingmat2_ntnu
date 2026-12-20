@@ -7,19 +7,19 @@ py-exercise:
 ::: {.panel-tabset}
 
 ## 3.1 Kritiske punkter {#kritiske-punkt}
-{{< include /_includes/felles/all/03-extrema/01-critical-points.md >}}
+{{< include /_includes/felles/at/03-extrema/01-critical-points.md >}}
 
 ## 3.2 Andrederivertstesten {#kritiske-punkt-fortsettelse}
-{{< include /_includes/felles/all/03-extrema/02-hessian.md >}}
+{{< include /_includes/felles/at/03-extrema/02-hessian.md >}}
 
 ## 3.3 Optimering {#optimering}
-{{< include /_includes/felles/all/03-extrema/03-optimisation.md >}}
+{{< include /_includes/felles/at/03-extrema/03-optimisation.md >}}
 
 ## 3.4 Tre variabler {#med-tre-variabler}
-{{< include /_includes/felles/all/03-extrema/04-three-variables.md >}}
+{{< include /_includes/felles/at/03-extrema/04-three-variables.md >}}
 
 ## 3.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/felles/all/03-extrema/05-basic-python.md >}}
+{{< include /_includes/felles/at/03-extrema/05-basic-python.md >}}
 
 :::
 

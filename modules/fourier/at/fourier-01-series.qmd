@@ -9,25 +9,25 @@ Lyden fra en stemmegaffel følger nesten en ren sinuskurve. Lyden fra en gitar e
 ::: {.panel-tabset}
 
 ## 1.1 Periode og fase {#periode}
-{{< include /_includes/fourier/all/01-series/01-period-phase.md >}}
+{{< include /_includes/fourier/at/01-series/01-period-phase.md >}}
 
 ## 1.2 Symmetri og gjentakelse {#symmetri}
-{{< include /_includes/fourier/all/01-series/02-symmetry.md >}}
+{{< include /_includes/fourier/at/01-series/02-symmetry.md >}}
 
 ## 1.3 Fourierkoeffisienter {#koeffisienter}
-{{< include /_includes/fourier/all/01-series/03-coefficients.md >}}
+{{< include /_includes/fourier/at/01-series/03-coefficients.md >}}
 
 ## 1.4 Sagtann {#sagtann}
-{{< include /_includes/fourier/all/01-series/04-sawtooth.md >}}
+{{< include /_includes/fourier/at/01-series/04-sawtooth.md >}}
 
 ## 1.5 Summen ved et sprang {#grense}
-{{< include /_includes/fourier/all/01-series/05-jumps.md >}}
+{{< include /_includes/fourier/at/01-series/05-jumps.md >}}
 
 ## 1.6 Effekt {#effekt}
-{{< include /_includes/fourier/all/01-series/06-power.md >}}
+{{< include /_includes/fourier/at/01-series/06-power.md >}}
 
 ## 1.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/01-series/07-basic-python.md >}}
+{{< include /_includes/fourier/at/01-series/07-basic-python.md >}}
 
 :::
 

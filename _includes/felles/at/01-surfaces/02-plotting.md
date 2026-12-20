@@ -187,7 +187,7 @@ nivåkurven $x^2+y^2=1$ når $c=1$. Det er en sirkel med sentrum i origo og radi
 
 [**Fra flate til kart.**]{#vannkant} Tenk deg at skålen fylles med vann. Vannkanten har samme høyde hele veien rundt. Endre høyden $c$ og se hvor kanten havner på kartet. Hva skjer med radien når høyden øker fra $0{,}5$ til $2$?
 
-{{< include /_includes/felles/all/01-surfaces/level.html >}}
+{{< include /_includes/felles/at/01-surfaces/level.html >}}
 
 Vi tegner tre sirkler på $[-2,2]\times[-2,2]$. Her bruker vi samme tall langs begge aksene. Med `plt.contour` velger vi hvilke høyder vi vil tegne. Prøv å bytte ut `2` i listen over høyder med `3`. Hvilken sirkel endrer seg?
 

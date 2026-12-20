@@ -33,15 +33,15 @@ Det er 32 feilsøkingsoppgaver i alt.
 | [pde/g2024/05-flow/06-basic-python.md:156](../_includes/pde/g2024/05-flow/06-basic-python.md) | `u = [0] + u[:-1]` | `u = u[1:] + [0]` | «Steg 3 [1, 0, 0, 0, 0] / Steg 4 [0, 0, 0, 0, 0]» |
 | [pde/g2024/06-string/06-basic-python.md:157](../_includes/pde/g2024/06-string/06-basic-python.md) | `ny[i] = u[i-1] + u[i+1] + forrige[i]` | `ny[i] = u[i-1] + u[i+1] - forrige[i]` | «Steg 4 [0, 0, -2, 0, 0]» |
 
-## Fourieranalyse, alle studiesteder (`fourier`)
+## Fourieranalyse, alle studiesteder (`fourier/at`)
 
 | Fane (fil:linje) | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |
-| [fourier/all/01-series/07-basic-python.md:167](../_includes/fourier/all/01-series/07-basic-python.md) | `return np.mean(spenning*bolge)` | `return 2*np.mean(spenning*bolge)` | «Fra bølgene: 0.6805» |
-| [fourier/all/02-modes/07-basic-python.md:181](../_includes/fourier/all/02-modes/07-basic-python.md) | `integral = a*np.mean(g*np.cos(k*x))` | `integral = a*np.mean(g*np.sin(k*x))` | «1 -3.0» |
-| [fourier/all/03-spectrum/07-basic-python.md:182](../_includes/fourier/all/03-spectrum/07-basic-python.md) | `hoyde = 2*grense*np.mean(spekter*np.exp(1j*omega*tidspunkt))` | `hoyde = 2*grense*np.mean(spekter*np.exp(1j*omega*tidspunkt))/(2*np.pi)` | «Tid 0   Verdi 1.0 / Tid 0.5   Verdi 1.0 / Tid 1   Verdi 0.5 / Tid 2   Verdi 0.0» |
-| [fourier/all/04-convolution/07-basic-python.md:166](../_includes/fourier/all/04-convolution/07-basic-python.md) | `bidragene = impulsrespons(stottider - lesetid)` | `bidragene = impulsrespons(lesetid - stottider)` | «Tid 1   Avlesning 0.865 / Tid 2   Avlesning 0.318» |
-| [fourier/all/05-fft/07-basic-python.md:166](../_includes/fourier/all/05-fft/07-basic-python.md) | `hz = np.fft.fftfreq(N, d=1/N)` | `hz = np.fft.fftfreq(N, d=1/rate)` | «Topp ved 440 Hz med høyde 0.5» |
+| [fourier/at/01-series/07-basic-python.md:167](../_includes/fourier/at/01-series/07-basic-python.md) | `return np.mean(spenning*bolge)` | `return 2*np.mean(spenning*bolge)` | «Fra bølgene: 0.6805» |
+| [fourier/at/02-modes/07-basic-python.md:181](../_includes/fourier/at/02-modes/07-basic-python.md) | `integral = a*np.mean(g*np.cos(k*x))` | `integral = a*np.mean(g*np.sin(k*x))` | «1 -3.0» |
+| [fourier/at/03-spectrum/07-basic-python.md:182](../_includes/fourier/at/03-spectrum/07-basic-python.md) | `hoyde = 2*grense*np.mean(spekter*np.exp(1j*omega*tidspunkt))` | `hoyde = 2*grense*np.mean(spekter*np.exp(1j*omega*tidspunkt))/(2*np.pi)` | «Tid 0   Verdi 1.0 / Tid 0.5   Verdi 1.0 / Tid 1   Verdi 0.5 / Tid 2   Verdi 0.0» |
+| [fourier/at/04-convolution/07-basic-python.md:166](../_includes/fourier/at/04-convolution/07-basic-python.md) | `bidragene = impulsrespons(stottider - lesetid)` | `bidragene = impulsrespons(lesetid - stottider)` | «Tid 1   Avlesning 0.865 / Tid 2   Avlesning 0.318» |
+| [fourier/at/05-fft/07-basic-python.md:166](../_includes/fourier/at/05-fft/07-basic-python.md) | `hz = np.fft.fftfreq(N, d=1/N)` | `hz = np.fft.fftfreq(N, d=1/rate)` | «Topp ved 440 Hz med høyde 0.5» |
 
 ## Laplace · Gjøvik (`laplace/g`)
 

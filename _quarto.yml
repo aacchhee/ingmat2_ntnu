@@ -47,8 +47,10 @@ website:
       - text: "Python i nettleseren"
         file: pages/guide-00-python.qmd
 
+      # One section per module folder that holds chapters. modules/felles/g and modules/fourier/g
+      # only extend at, so Gjøvik reads the chapters listed here. Add a section when they get their own.
       - section: "Fellesmodul"
-        contents: "modules/felles/*.qmd"
+        contents: "modules/felles/at/*.qmd"
       - section: "PDE · Ålesund og Trondheim"
         contents: "modules/pde/at/*.qmd"
       - section: "PDE · Gjøvik"
@@ -56,7 +58,7 @@ website:
       - section: "PDE · IMAG2024"
         contents: "modules/pde/g2024/*.qmd"
       - section: "Fourieranalyse"
-        contents: "modules/fourier/*.qmd"
+        contents: "modules/fourier/at/*.qmd"
       - section: "Laplace · Ålesund og Trondheim"
         contents: "modules/laplace/at/*.qmd"
       - section: "Laplace · Gjøvik"

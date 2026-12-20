@@ -2,7 +2,7 @@
 
 Vi lager selv 8000 prøver på ett sekund. Da er nyquistfrekvensen 4000 Hz, godt over tonene på 440 og 1200 Hz. Den høye tonen har halvparten så stor amplitude som den lave. Lytt gjerne på lavt volum. Knappene spiller de faste eksemplene, også før Python er klar.
 
-{{< include /_includes/fourier/all/05-fft/tones.html >}}
+{{< include /_includes/fourier/at/05-fft/tones.html >}}
 
 Ved halv fart bruker vi de samme prøvene over to sekunder. Tonene blir 220 og 600 Hz. Her endrer vi farten ved avspilling. Å gjøre et nytt opptak med lavere prøvingsrate er et annet forsøk.
 

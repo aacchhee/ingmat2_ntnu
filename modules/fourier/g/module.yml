@@ -1,0 +1,3 @@
+# Gjøvik bruker kapitlene fra Ålesund og Trondheim. Legg en kapittelfil her, med fanene
+# i _includes/fourier/g/, bare når Gjøvik trenger sin egen versjon av kapitlet.
+extends: fourier/at

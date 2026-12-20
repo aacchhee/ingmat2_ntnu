@@ -7,25 +7,25 @@ title: "5 – Diskret fouriertransform og lyd"
 ::: {.panel-tabset}
 
 ## 5.1 Prøvetaking {#prover}
-{{< include /_includes/fourier/all/05-fft/01-sampling.md >}}
+{{< include /_includes/fourier/at/05-fft/01-sampling.md >}}
 
 ## 5.2 DFT og invers {#liste}
-{{< include /_includes/fourier/all/05-fft/02-dft.md >}}
+{{< include /_includes/fourier/at/05-fft/02-dft.md >}}
 
 ## 5.3 Fra sum til integral {#anslag}
-{{< include /_includes/fourier/all/05-fft/03-integral.md >}}
+{{< include /_includes/fourier/at/05-fft/03-integral.md >}}
 
 ## 5.4 Energi og konvolusjon {#syklisk}
-{{< include /_includes/fourier/all/05-fft/04-energy.md >}}
+{{< include /_includes/fourier/at/05-fft/04-energy.md >}}
 
 ## 5.5 Lytt til tonene {#toner}
-{{< include /_includes/fourier/all/05-fft/05-listening.md >}}
+{{< include /_includes/fourier/at/05-fft/05-listening.md >}}
 
 ## 5.6 Filtrering {#lyd}
-{{< include /_includes/fourier/all/05-fft/06-filtering.md >}}
+{{< include /_includes/fourier/at/05-fft/06-filtering.md >}}
 
 ## 5.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/05-fft/07-basic-python.md >}}
+{{< include /_includes/fourier/at/05-fft/07-basic-python.md >}}
 
 :::
 

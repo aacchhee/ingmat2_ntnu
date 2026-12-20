@@ -7,25 +7,25 @@ title: "3 – Fouriertransformen og pulser"
 ::: {.panel-tabset}
 
 ## 3.1 Komplekse tall {#euler}
-{{< include /_includes/fourier/all/03-spectrum/01-complex-numbers.md >}}
+{{< include /_includes/fourier/at/03-spectrum/01-complex-numbers.md >}}
 
 ## 3.2 Komplekse rekker {#kompleks}
-{{< include /_includes/fourier/all/03-spectrum/02-complex-series.md >}}
+{{< include /_includes/fourier/at/03-spectrum/02-complex-series.md >}}
 
 ## 3.3 Én puls {#puls}
-{{< include /_includes/fourier/all/03-spectrum/03-pulse.md >}}
+{{< include /_includes/fourier/at/03-spectrum/03-pulse.md >}}
 
 ## 3.4 Invers transform {#invers}
-{{< include /_includes/fourier/all/03-spectrum/04-inverse.md >}}
+{{< include /_includes/fourier/at/03-spectrum/04-inverse.md >}}
 
 ## 3.5 Transformpar {#par}
-{{< include /_includes/fourier/all/03-spectrum/05-pairs.md >}}
+{{< include /_includes/fourier/at/03-spectrum/05-pairs.md >}}
 
 ## 3.6 Impuls og sprang {#tabell}
-{{< include /_includes/fourier/all/03-spectrum/06-impulse-step.md >}}
+{{< include /_includes/fourier/at/03-spectrum/06-impulse-step.md >}}
 
 ## 3.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/03-spectrum/07-basic-python.md >}}
+{{< include /_includes/fourier/at/03-spectrum/07-basic-python.md >}}
 
 :::
 

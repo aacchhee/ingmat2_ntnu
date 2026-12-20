@@ -53,7 +53,7 @@ $$
 
 [**Snu retningen.**]{#snu-retningen} Vi blir stående i $(2,-1)$. Vinkelen måles fra positiv $x$-akse, mot klokka. Retningen i regnestykket svarer til $-45^\circ$. Følg den heltrukne kurven i retning av økende $t$. Hva skjer med stigningstallet til den stiplede tangenten når du snur deg $180^\circ$?
 
-{{< include /_includes/felles/all/02-partials/slope.html >}}
+{{< include /_includes/felles/at/02-partials/slope.html >}}
 
 Vi kan kontrollere stigningstallet med to punkter som ligger tett på hver sin side av $t=0$. Kjør med `h = 0.1` og deretter med `h = 0.01`. Hvilke sifre stemmer med regnestykket over?
 

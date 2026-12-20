@@ -19,8 +19,7 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 4. **Forhåndsvis ett kapittel** fra det aktiverte miljøet:
    `quarto preview modules/<fag>/<sted>/<kapittel>.qmd`, for eksempel
    `modules/laplace/g/laplace-04-impulse.qmd` eller
-   `modules/felles/felles-01-surfaces.qmd` (fellesmodulen og fourieranalyse har
-   ingen `<sted>`-mappe). Første gang bygger `quarto preview` alle kapitlene
+   `modules/felles/at/felles-01-surfaces.qmd`. Første gang bygger `quarto preview` alle kapitlene
    (noen minutter), og den stopper hvis ett av dem feiler. Etterpå tar et
    kapittel omtrent ti sekunder. `quarto render` med samme fil bygger bare ditt
    kapittel, på omtrent ti sekunder. Har du endret en fanefil under `_includes`,
@@ -108,10 +107,9 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
-| `all` | Alle studiesteder som bruker modulen | [Fellesmodul · Visualisering](_includes/felles/all/01-surfaces/02-plotting.md) |
-| `at` | Ålesund og Trondheim | [PDE · Numerisk transport](_includes/pde/at/03-transport/03-numerical-transport.md) |
-| `g` | Gjøvik | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
-| `g2024` | Bare IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
+| `at` | Ålesund og Trondheim (IMAA og IMAT). Også Gjøvik (IMAG) når `g/module.yml` bare har `extends` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
+| `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
+| `g2024` | Bare PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
 For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
 Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
@@ -129,7 +127,7 @@ står modulene i den rekkefølgen studentene møter dem.
 
 ```yaml
 modules:
-  - felles
+  - felles/g
   - pde/g2024
   - discrete/g
 ```
@@ -141,10 +139,14 @@ modules:
 | 2023 | Partielle differensialligninger og optimering | PDE på Gjøvik, optimering i Ålesund og Trondheim |
 | 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
 
-For moduler med campusvarianter deler Ålesund og Trondheim `at`. Gjøvik
-bruker `g`. Velg én variant av hvert fag i et emne. IMAG2024 har en egen
-PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene har en innledning,
-fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har
+Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
+fag i et emne. I fellesmodulen og fourieranalyse har `g/module.yml` bare
+`extends`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
+av et kapittel, legger du kapittelfilen med samme navn i `modules/<fag>/g/` og
+fanene i `_includes/<fag>/g/`. De andre kapitlene kommer fortsatt fra `at`.
+
+IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
+har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har
 fem vurderte oppgaver og én feilsøkingsoppgave per uke. Endringer her påvirker
 bare IMAG2024. Bygg den med `python scripts/build_courses.py imag2024`.
 
@@ -284,7 +286,7 @@ uten å gi fasiten eller den rettede koden.
 La studentene se koden som tegner figuren. Start med et spørsmål de kan
 undersøke ved å endre én verdi. Her er to eksempler du kan bruke som mal.
 
-- **En kurve.** I [fellesmodulen, fane 1.2](_includes/felles/all/01-surfaces/02-plotting.md#fra-punkter-til-en-kurve)
+- **En kurve.** I [fellesmodulen, fane 1.2](_includes/felles/at/01-surfaces/02-plotting.md#fra-punkter-til-en-kurve)
   tegner studentene en parabel med fire punkter. Hvorfor blir det tre rette
   linjestykker? La dem bytte fra 4 til 40 punkter i `np.linspace` og kjøre
   på nytt. Til den første kurven holder det med `plt.plot(x, y)` og `plt.show()`.
@@ -383,9 +385,11 @@ tar et kapittel omtrent ti sekunder. Kjør gjerne `quarto render` én gang etter
 bygger bare dette kapitlet, på omtrent ti sekunder, og er den raske kontrollen
 som ikke avhenger av de andre kapitlene.
 
-Sidemenyen viser alle modulene, med én seksjon per modulmappe i `_quarto.yml`.
-Lager du en ny modulmappe, legger du til en seksjon der. Ellers mangler
-kapitlene i sidemenyen i forhåndsvisningen. Emnebyggene lager sin egen meny.
+Sidemenyen viser alle modulene, med én seksjon per modulmappe med kapitler i
+`_quarto.yml`. `modules/felles/g/` og `modules/fourier/g/` har ingen egne
+kapitler og derfor ingen seksjon. Får en modulmappe sine første kapitler,
+legger du til en seksjon der. Ellers mangler kapitlene i sidemenyen i
+forhåndsvisningen. Emnebyggene lager sin egen meny.
 Lenker til kapitler i andre moduler virker bare i emnebyggene. I
 forhåndsvisningen gir de linjer som `WARN: Unable to resolve link target`.
 Emnebyggingen sjekker alle lenkene.
@@ -416,7 +420,8 @@ python scripts/check-setup.py      # tilleggene og Python-pakkene
 ### Fourieranalyse på alle tre studiesteder
 
 Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
-`modules/fourier/`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
+`modules/fourier/at/`. IMAG2012 og IMAG2022 henter dem med `extends` i
+`modules/fourier/g/module.yml`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
 Bygg alle seks med
 `python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Lydforsøket lager tonene i nettleseren.

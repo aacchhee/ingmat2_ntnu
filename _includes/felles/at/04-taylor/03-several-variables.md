@@ -71,7 +71,7 @@ $$
 
 [**Flytt tangeringspunktet.**]{#flytt-tangentplanet} La punktet $(a,a)$ følge diagonalen fra $(0,0)$ til $(2,2)$. Det oransje nettet er en liten del av tangentplanet. I snittet ser vi halvkulen og tangenten langs linjen $(x,y)=(t,t)$. Hva er stigningstallet med hensyn på $t$ når $a=2$? Husk at både $x$ og $y$ øker når vi går fra $(a,a)$ til $(a+h,a+h)$.
 
-{{< include /_includes/felles/all/04-taylor/plane.html >}}
+{{< include /_includes/felles/at/04-taylor/plane.html >}}
 
 I punktet $(a,a)$ er høyden $z_0=\sqrt{9-2a^2}$, og begge de partiellderiverte er $-a/z_0$. Vi tegner et lite utsnitt av halvkulen i blått. `plot_wireframe` legger et oransje nett over flaten for å vise tangentplanet. Kjør først med `a = 0` og så med `a = 2`. Hvorfor må vi velge et lite utsnitt for å holde oss innenfor sirkelen når vi er nær kanten?
 

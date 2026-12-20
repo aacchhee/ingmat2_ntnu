@@ -48,7 +48,7 @@ Tenk deg at lysstråler treffer en samlelinse parallelt med den optiske aksen. S
 
 I en linse med sfærisk overflate kan strålene lenger fra aksen krysse den i andre punkter. Da får vi [sfærisk aberrasjon](https://no.wikipedia.org/wiki/Sfærisk_aberrasjon).
 
-![Lys gjennom en samlelinse med én plan og én sfærisk flate.](/_includes/felles/all/04-taylor/lens.svg){fig-alt="Stråler nær den optiske aksen møtes lenger fra linsen enn stråler som treffer linsen nær kanten."}
+![Lys gjennom en samlelinse med én plan og én sfærisk flate.](/_includes/felles/at/04-taylor/lens.svg){fig-alt="Stråler nær den optiske aksen møtes lenger fra linsen enn stråler som treffer linsen nær kanten."}
 
 ### Eksempel 2 – en tangent til logaritmefunksjonen
 

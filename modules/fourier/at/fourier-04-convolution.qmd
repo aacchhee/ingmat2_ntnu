@@ -7,25 +7,25 @@ title: "4 – Forskyvning og konvolusjon"
 ::: {.panel-tabset}
 
 ## 4.1 Modulasjon {#modulasjon}
-{{< include /_includes/fourier/all/04-convolution/01-modulation.md >}}
+{{< include /_includes/fourier/at/04-convolution/01-modulation.md >}}
 
 ## 4.2 Forsinkelse {#forsinkelse}
-{{< include /_includes/fourier/all/04-convolution/02-delay.md >}}
+{{< include /_includes/fourier/at/04-convolution/02-delay.md >}}
 
 ## 4.3 Fase og dualitet {#kombinere}
-{{< include /_includes/fourier/all/04-convolution/03-phase-duality.md >}}
+{{< include /_includes/fourier/at/04-convolution/03-phase-duality.md >}}
 
 ## 4.4 Konvolusjon {#overlapp}
-{{< include /_includes/fourier/all/04-convolution/04-convolution.md >}}
+{{< include /_includes/fourier/at/04-convolution/04-convolution.md >}}
 
 ## 4.5 Konvolusjonsteoremet {#produkt}
-{{< include /_includes/fourier/all/04-convolution/05-theorem.md >}}
+{{< include /_includes/fourier/at/04-convolution/05-theorem.md >}}
 
 ## 4.6 Derivasjon {#derivert}
-{{< include /_includes/fourier/all/04-convolution/06-differentiation.md >}}
+{{< include /_includes/fourier/at/04-convolution/06-differentiation.md >}}
 
 ## 4.7 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/fourier/all/04-convolution/07-basic-python.md >}}
+{{< include /_includes/fourier/at/04-convolution/07-basic-python.md >}}
 
 :::
 
