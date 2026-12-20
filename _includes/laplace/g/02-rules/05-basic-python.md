@@ -14,10 +14,10 @@ def maaling(t):
     pass
 
 ## TESTS ##
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(maaling(2.5), 2.5), (maaling(1), 1), (maaling(4), 0)]), "Vinduet går fra og med t = 1 til rett før t = 4, og der skal du returnere selve målingen t. `maaling(2.5)` skal gi 2.5, `maaling(1)` skal gi 1 og `maaling(4)` skal gi 0."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(maaling(3.999), 3.999), (maaling(4), 0), (maaling(4.5), 0)]), "Målingen slutter rett før t = 4. `maaling(3.999)` skal gi 3.999, mens `maaling(4)` og `maaling(4.5)` skal gi 0."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(maaling(0.999), 0), (maaling(1), 1), (maaling(1.001), 1.001)]), "Målingen starter ved t = 1 og viser da allerede 1. `maaling(0.999)` skal gi 0, `maaling(1)` skal gi 1 og `maaling(1.001)` skal gi 1.001."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(maaling(-1), 0), (maaling(0), 0), (maaling(0.5), 0), (maaling(5), 0), (maaling(3.14159), 3.14159)]), "Utenfor vinduet skal svaret være 0, og inne i vinduet skal du ikke runde av. `maaling(-1)`, `maaling(0)`, `maaling(0.5)` og `maaling(5)` skal gi 0, og `maaling(3.14159)` skal gi 3.14159."
+all((check(v, w, 'Vinduet går fra og med t = 1 til rett før t = 4, og der skal du returnere selve målingen t.') for v, w in [(maaling(2.5), 2.5), (maaling(1), 1), (maaling(4), 0)]))
+all((check(v, w, 'Målingen slutter rett før t = 4.') for v, w in [(maaling(3.999), 3.999), (maaling(4), 0), (maaling(4.5), 0)]))
+all((check(v, w, 'Målingen starter ved t = 1 og viser da allerede 1.') for v, w in [(maaling(0.999), 0), (maaling(1), 1), (maaling(1.001), 1.001)]))
+all((check(v, w, 'Utenfor vinduet skal svaret være 0, og inne i vinduet skal du ikke runde av.') for v, w in [(maaling(-1), 0), (maaling(0), 0), (maaling(0.5), 0), (maaling(5), 0), (maaling(3.14159), 3.14159)]))
 
 ## RIGHT ##
 def maaling(t):
@@ -50,10 +50,10 @@ def maalinger(t, fra, til):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 5 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 1, 2.5, 0, 0])))(maalinger(__import__("numpy").array([0, 1, 2.5, 4, 5]), 1, 4)), "Vinduet u_fra - u_til er 1 fra og med t = fra til rett før t = til og 0 ellers. Der skal du få selve tiden t. `maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4)` skal gi [0, 1, 2.5, 0, 0]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 13 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 0, 0, 0, 2, 2.5, 3, 3.5, 4, 4.5, 0, 0, 0])))(maalinger(__import__("numpy").linspace(0, 6, 13), 2, 5)), "Vinduet skal følge tallene fra og til. `maalinger(np.linspace(0, 6, 13), 2, 5)` skal gi 13 tall: 0 for t < 2, selve tiden t for 2 ≤ t < 5 og 0 fra t = 5."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 4 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 0.5, 2.999, 0])))(maalinger(__import__("numpy").array([0.499, 0.5, 2.999, 3]), 0.5, 3)), "Sjekk endene av vinduet. `maalinger(np.array([0.499, 0.5, 2.999, 3]), 0.5, 3)` skal gi [0, 0.5, 2.999, 0]. Det andre argumentet i np.heaviside gir verdien akkurat i skiftet."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 1.2345, 0])))(maalinger(__import__("numpy").array([-2, 1.2345, 6]), 1, 4)), "Utenfor vinduet skal svaret være 0, også for negative tider, og du skal ikke runde av. `maalinger(np.array([-2, 1.2345, 6]), 1, 4)` skal gi [0, 1.2345, 0]."
+check(maalinger(__import__('numpy').array([0, 1, 2.5, 4, 5]), 1, 4), [0, 1, 2.5, 0, 0], 'Vinduet u_fra - u_til er 1 fra og med t = fra til rett før t = til og 0 ellers. Der skal du få selve tiden t.')
+check(maalinger(__import__('numpy').linspace(0, 6, 13), 2, 5), [0, 0, 0, 0, 2, 2.5, 3, 3.5, 4, 4.5, 0, 0, 0], 'Vinduet skal følge tallene fra og til. `maalinger(np.linspace(0, 6, 13), 2, 5)` skal gi 13 tall: 0 for t < 2, selve tiden t for 2 ≤ t < 5 og 0 fra t = 5.')
+check(maalinger(__import__('numpy').array([0.499, 0.5, 2.999, 3]), 0.5, 3), [0, 0.5, 2.999, 0], 'Sjekk endene av vinduet. Det andre argumentet i np.heaviside gir verdien akkurat i skiftet.')
+check(maalinger(__import__('numpy').array([-2, 1.2345, 6]), 1, 4), [0, 1.2345, 0], 'Utenfor vinduet skal svaret være 0, også for negative tider, og du skal ikke runde av.')
 
 ## RIGHT ##
 import numpy as np
@@ -88,10 +88,10 @@ def potenser(s, n):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 4 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.5, 0.25, 0.25, 0.375])))(potenser(2, 4)), "Listen starter med k = 0, altså transformen 1/s av konstanten 1, og tall nummer k er k!/s^(k+1). `potenser(2, 4)` skal gi [0.5, 0.25, 0.25, 0.375]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 1 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [1.0])))(potenser(1, 1)) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 6)(potenser(3, 6)), "Listen skal ha n tall. `potenser(1, 1)` skal gi [1.0], og `potenser(3, 6)` skal gi 6 tall."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 5 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [2, 4, 16, 96, 768])))(potenser(0.5, 5)), "`potenser(0.5, 5)` skal gi [2, 4, 16, 96, 768]. Telleren er k! og nevneren er s opphøyd i k + 1."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.3333333333333333, 0.1111111111111111, 0.07407407407407407])))(potenser(3, 3)), "Ikke rund av tallene. `potenser(3, 3)` skal gi omtrent [0.333333, 0.111111, 0.074074]."
+check(potenser(2, 4), [0.5, 0.25, 0.25, 0.375], 'Listen starter med k = 0, altså transformen 1/s av konstanten 1, og tall nummer k er k!/s^(k+1).')
+check(potenser(1, 1), [1.0], 'Listen skal ha n tall.') and check(__import__('numpy').shape(potenser(3, 6)), (6,), 'Listen skal ha n tall.')
+check(potenser(0.5, 5), [2, 4, 16, 96, 768], 'Telleren er k! og nevneren er s opphøyd i k + 1.')
+check(potenser(3, 3), [0.3333333333333333, 0.1111111111111111, 0.07407407407407407], 'Ikke rund av tallene.')
 
 ## RIGHT ##
 import math
@@ -134,10 +134,10 @@ def hoyere_derivert(s, F, startverdier):
     return G
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(hoyere_derivert(3, 0.25, [1, -1])), "For n = 2 er formelen s²F - s·f(0) - f'(0). Hvilken potens av s skal startverdier[k] ganges med? `hoyere_derivert(3, 0.25, [1, -1])` skal gi 0.25."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(hoyere_derivert(2, 4, [1]), 7), (hoyere_derivert(0.5, 1, [4]), -3.5), (hoyere_derivert(3, 0, [-2]), 2)]), "For n = 1 er regelen sF - f(0). `hoyere_derivert(2, 4, [1])` skal gi 7, `hoyere_derivert(0.5, 1, [4])` skal gi -3.5 og `hoyere_derivert(3, 0, [-2])` skal gi 2."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.3076923076923077)) < 1e-8)(hoyere_derivert(1.5, 1.5/3.25, [1, 0, -1])), "For f(t) = cos t er F(s) = s/(s²+1) og startverdiene [1, 0, -1]. Den tredje deriverte er sin t, så `hoyere_derivert(1.5, 1.5/3.25, [1, 0, -1])` skal gi 1/3.25 ≈ 0.307692."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in [(hoyere_derivert(1.7, 0.35, [0.25, -1.1]), 1.6865), (hoyere_derivert(2, 0.2, [0, 1]), -0.2), (hoyere_derivert(3, 0.25, [1, -1, 1, -1]), 0.25)]), "Ikke rund av svaret. `hoyere_derivert(1.7, 0.35, [0.25, -1.1])` skal gi 1.6865. For f(t) = sin t skal `hoyere_derivert(2, 0.2, [0, 1])` gi -0.2, og for f(t) = e^(-t) skal `hoyere_derivert(3, 0.25, [1, -1, 1, -1])` gi 0.25."
+check(hoyere_derivert(3, 0.25, [1, -1]), 0.25, "For n = 2 er formelen s²F - s·f(0) - f'(0). Hvilken potens av s skal startverdier[k] ganges med?")
+all((check(v, w, 'For n = 1 er regelen sF - f(0).') for v, w in [(hoyere_derivert(2, 4, [1]), 7), (hoyere_derivert(0.5, 1, [4]), -3.5), (hoyere_derivert(3, 0, [-2]), 2)]))
+check(hoyere_derivert(1.5, 1.5 / 3.25, [1, 0, -1]), 0.3076923076923077, 'For f(t) = cos t er F(s) = s/(s²+1) og startverdiene [1, 0, -1]. Den tredje deriverte er sin t, så `hoyere_derivert(1.5, 1.5/3.25, [1, 0, -1])` skal gi 1/3.25 ≈ 0.307692.')
+all((check(v, w, 'Ikke rund av svaret. For f(t) = sin t skal `hoyere_derivert(2, 0.2, [0, 1])` gi -0.2, og for f(t) = e^(-t) skal `hoyere_derivert(3, 0.25, [1, -1, 1, -1])` gi 0.25.') for v, w in [(hoyere_derivert(1.7, 0.35, [0.25, -1.1]), 1.6865), (hoyere_derivert(2, 0.2, [0, 1]), -0.2), (hoyere_derivert(3, 0.25, [1, -1, 1, -1]), 0.25)]))
 
 ## RIGHT ##
 def hoyere_derivert(s, F, startverdier):
@@ -180,10 +180,10 @@ def strom_tabell(kilde, start, s_verdier):
     return tabell
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.5, 0.25])))(strom_tabell(5, 3, [1, 3])), "Startspenningen er en ekstra kilde start/s i serie, så V(s) = Z·I(s) + start/s. Løs denne ligningen for I(s). `strom_tabell(5, 3, [1, 3])` skal gi [0.5, 0.25]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.6666666666666666, 0.3333333333333333, 0.2])))(strom_tabell(5, 3, [0.5, 2, 4])), "`strom_tabell(5, 3, [0.5, 2, 4])` skal gi omtrent [0.666667, 0.333333, 0.2], ett tall for hver s i listen."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [-0.75, -0.375])))(strom_tabell(2, 5, [1, 3])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 0])))(strom_tabell(4, 4, [1, 2])), "Holder kondensatoren mer enn kildespenningen, går strømmen motsatt vei. Holder den akkurat kildespenningen, går det ingen strøm. `strom_tabell(2, 5, [1, 3])` skal gi [-0.75, -0.375], og `strom_tabell(4, 4, [1, 2])` skal gi [0, 0]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [2.5, 1.6666666666666667, 1.0])))(strom_tabell(10, 0, [1, 2, 4])), "For en uladet kondensator er I(s) = V(s)/Z. `strom_tabell(10, 0, [1, 2, 4])` skal gi omtrent [2.5, 1.666667, 1.0]."
+check(strom_tabell(5, 3, [1, 3]), [0.5, 0.25], 'Startspenningen er en ekstra kilde start/s i serie, så V(s) = Z·I(s) + start/s. Løs denne ligningen for I(s).')
+check(strom_tabell(5, 3, [0.5, 2, 4]), [0.6666666666666666, 0.3333333333333333, 0.2], '`strom_tabell(5, 3, [0.5, 2, 4])` skal gi omtrent [0.666667, 0.333333, 0.2], ett tall for hver s i listen.')
+check(strom_tabell(2, 5, [1, 3]), [-0.75, -0.375], 'Holder kondensatoren mer enn kildespenningen, går strømmen motsatt vei. Holder den akkurat kildespenningen, går det ingen strøm.') and check(strom_tabell(4, 4, [1, 2]), [0, 0], 'Holder kondensatoren mer enn kildespenningen, går strømmen motsatt vei. Holder den akkurat kildespenningen, går det ingen strøm.')
+check(strom_tabell(10, 0, [1, 2, 4]), [2.5, 1.6666666666666667, 1.0], 'For en uladet kondensator er I(s) = V(s)/Z.')
 
 ## RIGHT ##
 def strom_tabell(kilde, start, s_verdier):

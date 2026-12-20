@@ -13,10 +13,10 @@ def linje(a, b, t):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(linje(0.5, 0, 3)), "linje(0.5, 0, 3) skal gi 0.5*3 + 0 = 1.5, som i fane 3.1. Det er stigningstallet a som skal ganges med tiden t."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (7)) < 1e-8)(linje(2, 1, 3)), "linje(2, 1, 3) skal gi 2*3 + 1 = 7. Husk å legge til starttemperaturen b."
-assert all((lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - svar) < 1e-8)(linje(a, b, t)) for a, b, t, svar in ((0.5, 0.5, 6, 3.5), (-1, 2, 3, -1), (0, 3, 2, 3))), "linje(0.5, 0.5, 6) skal gi 3.5, som anslaget ved seks minutter i fane 3.3. linje(-1, 2, 3) skal gi -1, og linje(0, 3, 2) skal gi 3."
-assert (lambda v: getattr(v, "shape", None) == (5,) and __import__("numpy").allclose(v, [1, 1.5, 2, 2.5, 3]))(linje(0.5, 0.5, __import__("numpy").array([1, 2, 3, 4, 5]))), "Med t = np.array([1, 2, 3, 4, 5]) skal linje(0.5, 0.5, t) gi en array med de fem temperaturene 1, 1.5, 2, 2.5 og 3. Bruk bare * og + på t, ikke int, float eller math."
+check(linje(0.5, 0, 3), 1.5, 'linje(0.5, 0, 3) skal gi 0.5*3 + 0 = 1.5, som i fane 3.1. Det er stigningstallet a som skal ganges med tiden t.')
+check(linje(2, 1, 3), 7, 'linje(2, 1, 3) skal gi 2*3 + 1 = 7. Husk å legge til starttemperaturen b.')
+all((check(linje(a, b, t), svar, 'linje(0.5, 0.5, 6) skal gi 3.5, som anslaget ved seks minutter i fane 3.3. linje(-1, 2, 3) skal gi -1, og linje(0, 3, 2) skal gi 3.') for a, b, t, svar in ((0.5, 0.5, 6, 3.5), (-1, 2, 3, -1), (0, 3, 2, 3))))
+check(linje(0.5, 0.5, __import__('numpy').array([1, 2, 3, 4, 5])), [1, 1.5, 2, 2.5, 3], 'Med t = np.array([1, 2, 3, 4, 5]) skal linje(0.5, 0.5, t) gi en array med de fem temperaturene 1, 1.5, 2, 2.5 og 3. Bruk bare * og + på t, ikke int, float eller math.')
 
 ## RIGHT ##
 def linje(a, b, t):
@@ -43,11 +43,11 @@ def kvadratsum_linje(a, b, t, maalt):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (2.75)) < 1e-8)(kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])), "kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi 0.25 + 0 + 2.25 + 0 + 0.25 = 2.75, som i tabellen i fane 3.1. Kvadrer hvert avvik før du legger sammen."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(kvadratsum_linje(0.5, 0.5, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])), "kvadratsum_linje(0.5, 0.5, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi 1.5. Avvikene er 0, 0.5, -1, 0.5 og 0. Summen av avvikene er 0, men summen av kvadratene er det ikke."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.9)) < 1e-8)(kvadratsum_linje(0.7, 0.1, [1, 2, 3, 4, 5], [1, 1, 3, 2, 4])), "kvadratsum_linje(0.7, 0.1, [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]) skal gi 1.9. Det er linjen fra fane 3.3 når siste måling er 4."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(kvadratsum_linje(0.5, 20, [0, 10, 20], [20, 27, 29])), "kvadratsum_linje(0.5, 20, [0, 10, 20], [20, 27, 29]) skal gi 5, fordi avvikene er 0, -2 og 1. Bruk målingene i t og maalt, uansett hvor mange de er."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (9)) < 1e-8)(kvadratsum_linje(2, 1, [3], [4])), "kvadratsum_linje(2, 1, [3], [4]) skal gi 9. Med én måling er avviket 2*3 + 1 - 4 = 3, og kvadratet er 9."
+check(kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]), 2.75, 'kvadratsum_linje(0.5, 0, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi 0.25 + 0 + 2.25 + 0 + 0.25 = 2.75, som i tabellen i fane 3.1. Kvadrer hvert avvik før du legger sammen.')
+check(kvadratsum_linje(0.5, 0.5, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]), 1.5, 'kvadratsum_linje(0.5, 0.5, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi 1.5. Avvikene er 0, 0.5, -1, 0.5 og 0. Summen av avvikene er 0, men summen av kvadratene er det ikke.')
+check(kvadratsum_linje(0.7, 0.1, [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]), 1.9, 'kvadratsum_linje(0.7, 0.1, [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]) skal gi 1.9. Det er linjen fra fane 3.3 når siste måling er 4.')
+check(kvadratsum_linje(0.5, 20, [0, 10, 20], [20, 27, 29]), 5, 'kvadratsum_linje(0.5, 20, [0, 10, 20], [20, 27, 29]) skal gi 5, fordi avvikene er 0, -2 og 1. Bruk målingene i t og maalt, uansett hvor mange de er.')
+check(kvadratsum_linje(2, 1, [3], [4]), 9, 'kvadratsum_linje(2, 1, [3], [4]) skal gi 9. Med én måling er avviket 2*3 + 1 - 4 = 3, og kvadratet er 9.')
 
 ## RIGHT ##
 import numpy as np
@@ -84,11 +84,11 @@ def kvadratsummer(a, b_verdier, t, maalt):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (2.75, 1.5, 2.75))))(kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])), "kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi [2.75, 1.5, 2.75], én kvadratsum for hver b. Kvadrer hvert avvik før du legger sammen."
-assert all((lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == n)(kvadratsummer(0.5, bv, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])) for bv, n in (([0, 0.5, 1, 1.5], 4), ([1], 1))), "Listen skal ha ett tall for hver verdi i b_verdier: fire tall for fire b-verdier og ett tall for én. Står return inne i løkken, stopper funksjonen etter første b."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (2.1, 1.95, 1.9, 1.95, 2.1))))(kvadratsummer(0.7, __import__("numpy").linspace(-0.1, 0.3, 5), [1, 2, 3, 4, 5], [1, 1, 3, 2, 4])), "Med 4 som siste måling skal kvadratsummer(0.7, np.linspace(-0.1, 0.3, 5), [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]) gi [2.1, 1.95, 1.9, 1.95, 2.1]. Den minste verdien 1.9 hører til linjen fra fane 3.3. Løkken skal virke også når b_verdier er en NumPy-array."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (10, 5, 6))))(kvadratsummer(0.5, [19, 20, 21], [0, 10, 20], [20, 27, 29])), "kvadratsummer(0.5, [19, 20, 21], [0, 10, 20], [20, 27, 29]) skal gi [10, 5, 6]. Bruk t og maalt fra argumentene, ikke målingene fra fane 3.1."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (10, 2, 1))))(kvadratsummer(1, [0, 1, 1.5], [0, 1, 2, 3], [1, 3, 3, 5])), "kvadratsummer(1, [0, 1, 1.5], [0, 1, 2, 3], [1, 3, 3, 5]) skal gi [10, 2, 1]. Her er det fire målinger, så hver kvadratsum har fire ledd."
+check(kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]), (2.75, 1.5, 2.75), 'kvadratsummer(0.5, [0, 0.5, 1], [1, 2, 3, 4, 5], [1, 1, 3, 2, 3]) skal gi [2.75, 1.5, 2.75], én kvadratsum for hver b. Kvadrer hvert avvik før du legger sammen.')
+all((check(__import__('numpy').shape(kvadratsummer(0.5, bv, [1, 2, 3, 4, 5], [1, 1, 3, 2, 3])), (n,), 'Listen skal ha ett tall for hver verdi i b_verdier: fire tall for fire b-verdier og ett tall for én. Står return inne i løkken, stopper funksjonen etter første b.') for bv, n in (([0, 0.5, 1, 1.5], 4), ([1], 1))))
+check(kvadratsummer(0.7, __import__('numpy').linspace(-0.1, 0.3, 5), [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]), (2.1, 1.95, 1.9, 1.95, 2.1), 'Med 4 som siste måling skal kvadratsummer(0.7, np.linspace(-0.1, 0.3, 5), [1, 2, 3, 4, 5], [1, 1, 3, 2, 4]) gi [2.1, 1.95, 1.9, 1.95, 2.1]. Den minste verdien 1.9 hører til linjen fra fane 3.3. Løkken skal virke også når b_verdier er en NumPy-array.')
+check(kvadratsummer(0.5, [19, 20, 21], [0, 10, 20], [20, 27, 29]), (10, 5, 6), 'kvadratsummer(0.5, [19, 20, 21], [0, 10, 20], [20, 27, 29]) skal gi [10, 5, 6]. Bruk t og maalt fra argumentene, ikke målingene fra fane 3.1.')
+check(kvadratsummer(1, [0, 1, 1.5], [0, 1, 2, 3], [1, 3, 3, 5]), (10, 2, 1), 'kvadratsummer(1, [0, 1, 1.5], [0, 1, 2, 3], [1, 3, 3, 5]) skal gi [10, 2, 1]. Her er det fire målinger, så hver kvadratsum har fire ledd.')
 
 ## RIGHT ##
 import numpy as np
@@ -133,11 +133,11 @@ def avvik_krav(A, b):
     return avvik
 
 ## TESTS ##
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (-1/3, 1/3, -1/3))))(avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2])), "avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2]) skal gi tre avvik, omtrent -0.333, 0.333 og -0.333, som i fane 3.2. Listen skal ha ett avvik for hver ligning, ikke ett for hver ukjent."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0, 0.5, -1, 0.5, 0))))(avvik_krav([[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], [1, 1, 3, 2, 3])), "Med radene [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]] og b = [1, 1, 3, 2, 3] fra fane 3.3 skal avvik_krav gi fem avvik: 0, 0.5, -1, 0.5 og 0. Går løkken gjennom alle radene, også når det er fem?"
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 4 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (1/3, 1/3, -1/3, 0))))(avvik_krav([[1, 0], [0, 1], [1, 1], [1, -1]], [1, 1, 3, 0])), "avvik_krav([[1, 0], [0, 1], [1, 1], [1, -1]], [1, 1, 3, 0]) skal gi fire avvik, omtrent 0.333, 0.333, -0.333 og 0. Avviket er venstre side minus høyre side."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x) < 1e-8 for x in v))(avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 1])), "Når siste tall i b er 1, stemmer alle tre ligningene i fane 3.2. Da skal avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 1]) gi tre avvik som alle er 0."
-assert (lambda v: isinstance(v, (list, tuple, __import__("numpy").ndarray)) and len(v) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x) < 1e-8 for x in v))(avvik_krav([[1, 1], [1, -1]], [3, 1])), "Med like mange ligninger som ukjente stemmer begge ligningene. avvik_krav([[1, 1], [1, -1]], [3, 1]) skal gi to avvik som begge er 0."
+check(avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2]), (-1 / 3, 1 / 3, -1 / 3), 'avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 2]) skal gi tre avvik, omtrent -0.333, 0.333 og -0.333, som i fane 3.2. Listen skal ha ett avvik for hver ligning, ikke ett for hver ukjent.')
+check(avvik_krav([[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], [1, 1, 3, 2, 3]), (0, 0.5, -1, 0.5, 0), 'Med radene [[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]] og b = [1, 1, 3, 2, 3] fra fane 3.3 skal avvik_krav gi fem avvik: 0, 0.5, -1, 0.5 og 0. Går løkken gjennom alle radene, også når det er fem?')
+check(avvik_krav([[1, 0], [0, 1], [1, 1], [1, -1]], [1, 1, 3, 0]), (1 / 3, 1 / 3, -1 / 3, 0), 'avvik_krav([[1, 0], [0, 1], [1, 1], [1, -1]], [1, 1, 3, 0]) skal gi fire avvik, omtrent 0.333, 0.333, -0.333 og 0. Avviket er venstre side minus høyre side.')
+check(avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 1]), [0] * 3, 'Når siste tall i b er 1, stemmer alle tre ligningene i fane 3.2. Da skal avvik_krav([[1, 1], [1, 2], [0, 1]], [1, 2, 1]) gi tre avvik som alle er 0.')
+check(avvik_krav([[1, 1], [1, -1]], [3, 1]), [0] * 2, 'Med like mange ligninger som ukjente stemmer begge ligningene. avvik_krav([[1, 1], [1, -1]], [3, 1]) skal gi to avvik som begge er 0.')
 
 ## RIGHT ##
 import numpy as np
@@ -179,11 +179,11 @@ def anslag_linje(t, maalt, t_ny):
     return a*t_ny + b
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6)), "anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6) skal gi 3.5, som i fane 3.3. Hvilke tall står først i radene i A? Sammenlign med tidene i tabellen i fane 3.3."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4.3)) < 1e-8)(anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 4], 6)), "Med 4 som siste måling skal anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 4], 6) gi 4.3, som i fane 3.3. Linjen er da T = 0.7t + 0.1. Tallet foran a står først i hver rad."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(anslag_linje([2, 4, 6, 8, 10], [1, 1, 3, 2, 3], 12)), "Med målinger hvert andre minutt skal anslag_linje([2, 4, 6, 8, 10], [1, 1, 3, 2, 3], 12) gi 3.5. Stigningstallet blir 0.25 fordi tidene er doblet. Bruker radene tidene i t?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(anslag_linje([0, 10, 20, 30], [20, 25, 30, 35], 40)), "Målingene 20, 25, 30 og 35 ved 0, 10, 20 og 30 minutter ligger nøyaktig på linjen T = 0.5t + 20. Da skal anslag_linje([0, 10, 20, 30], [20, 25, 30, 35], 40) gi 40."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (6.5)) < 1e-8)(anslag_linje([0, 1, 2, 3], [1, 2, 4, 5], 4)), "anslag_linje([0, 1, 2, 3], [1, 2, 4, 5], 4) skal gi 6.5. Her starter måletidene på 0, og linjen er T = 1.4t + 0.9."
+check(anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6), 3.5, 'anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 3], 6) skal gi 3.5, som i fane 3.3. Hvilke tall står først i radene i A? Sammenlign med tidene i tabellen i fane 3.3.')
+check(anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 4], 6), 4.3, 'Med 4 som siste måling skal anslag_linje([1, 2, 3, 4, 5], [1, 1, 3, 2, 4], 6) gi 4.3, som i fane 3.3. Linjen er da T = 0.7t + 0.1. Tallet foran a står først i hver rad.')
+check(anslag_linje([2, 4, 6, 8, 10], [1, 1, 3, 2, 3], 12), 3.5, 'Med målinger hvert andre minutt skal anslag_linje([2, 4, 6, 8, 10], [1, 1, 3, 2, 3], 12) gi 3.5. Stigningstallet blir 0.25 fordi tidene er doblet. Bruker radene tidene i t?')
+check(anslag_linje([0, 10, 20, 30], [20, 25, 30, 35], 40), 40, 'Målingene 20, 25, 30 og 35 ved 0, 10, 20 og 30 minutter ligger nøyaktig på linjen T = 0.5t + 20. Da skal anslag_linje([0, 10, 20, 30], [20, 25, 30, 35], 40) gi 40.')
+check(anslag_linje([0, 1, 2, 3], [1, 2, 4, 5], 4), 6.5, 'anslag_linje([0, 1, 2, 3], [1, 2, 4, 5], 4) skal gi 6.5. Her starter måletidene på 0, og linjen er T = 1.4t + 0.9.')
 
 ## RIGHT ##
 import numpy as np

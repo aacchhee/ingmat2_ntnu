@@ -22,10 +22,10 @@ def rate_fra_maaling(t, maalt):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.10033021088637847) < 1e-8)(rate_fra_maaling(10, 42)), "rate_fra_maaling(10, 42) skal gi omtrent 0,1003, som i fane 4.2. Hvor mange grader varmere enn rommet er kaffen ved målingen?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.09668532991557524) < 1e-8)(rate_fra_maaling(5, 57)), "rate_fra_maaling(5, 57) skal gi omtrent 0,0967. Raten skal være positiv når kaffen blir kaldere."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.17328679513998632) < 1e-8)(rate_fra_maaling(4, 50)), "rate_fra_maaling(4, 50) skal gi ln(2)/4 ≈ 0,1733. Etter 4 minutter er halvparten av forskjellen på 60 grader igjen."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.05268025782891314) < 1e-8)(rate_fra_maaling(2, 74)), "rate_fra_maaling(2, 74) skal gi omtrent 0,0527. Deler du logaritmen på tiden t?"
+check(rate_fra_maaling(10, 42), 0.10033021088637847, 'rate_fra_maaling(10, 42) skal gi omtrent 0,1003, som i fane 4.2. Hvor mange grader varmere enn rommet er kaffen ved målingen?')
+check(rate_fra_maaling(5, 57), 0.09668532991557524, 'rate_fra_maaling(5, 57) skal gi omtrent 0,0967. Raten skal være positiv når kaffen blir kaldere.')
+check(rate_fra_maaling(4, 50), 0.17328679513998632, 'rate_fra_maaling(4, 50) skal gi ln(2)/4 ≈ 0,1733. Etter 4 minutter er halvparten av forskjellen på 60 grader igjen.')
+check(rate_fra_maaling(2, 74), 0.05268025782891314, 'rate_fra_maaling(2, 74) skal gi omtrent 0,0527. Deler du logaritmen på tiden t?')
 
 ## RIGHT ##
 import math
@@ -62,10 +62,10 @@ def alle_rater(t, maalt):
     pass
 
 ## TESTS ##
-assert (lambda r: hasattr(r, "__len__") and len(r) == 2)(alle_rater(__import__("numpy").array([0, 5, 10]), __import__("numpy").array([80, 57, 42]))), "Med tre målinger skal alle_rater gi to anslag, fordi måling nummer 0 ved t = 0 ikke gir noen rate. Starter løkken på 1, og legger du til ett tall for hver måling?"
-assert (lambda r: hasattr(r, "__len__") and len(r) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(r, (0.09668532991557524, 0.10033021088637847))))(alle_rater(__import__("numpy").array([0, 5, 10]), __import__("numpy").array([80, 57, 42]))), "alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42])) skal gi omtrent [0.0967, 0.1003], som i fane 4.2. Hvor mange grader varmere enn rommet er kaffen ved hver måling?"
-assert (lambda r: hasattr(r, "__len__") and len(r) == 4 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(r, (0.09668532991557524, 0.10033021088637847, 0.10195968031737093, 0.10074515102711323))))(alle_rater(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([80, 57, 42, 33, 28]))), "alle_rater(np.array([0, 5, 10, 15, 20]), np.array([80, 57, 42, 33, 28])) skal gi fire anslag, omtrent [0.0967, 0.1003, 0.1020, 0.1007]. Det er de fem målingene fra fane 4.1."
-assert (lambda r: hasattr(r, "__len__") and len(r) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(r, (0.17328679513998632, 0.17328679513998632))))(alle_rater(__import__("numpy").array([0, 4, 8]), __import__("numpy").array([80, 50, 35]))), "alle_rater(np.array([0, 4, 8]), np.array([80, 50, 35])) skal gi to like anslag, ln(2)/4 ≈ 0,1733. Henter du tiden og temperaturen fra samme måling?"
+all(check(np.shape(alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42]))), (2,), 'Med tre målinger skal alle_rater gi to anslag, fordi måling nummer 0 ved t = 0 ikke gir noen rate. Starter løkken på 1, og legger du til ett tall for hver måling?') for np in [__import__('numpy')])
+check(alle_rater(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42])), (0.09668532991557524, 0.10033021088637847), 'alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42])) skal gi omtrent [0.0967, 0.1003], som i fane 4.2. Hvor mange grader varmere enn rommet er kaffen ved hver måling?')
+check(alle_rater(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28])), (0.09668532991557524, 0.10033021088637847, 0.10195968031737093, 0.10074515102711323), 'alle_rater(np.array([0, 5, 10, 15, 20]), np.array([80, 57, 42, 33, 28])) skal gi fire anslag, omtrent [0.0967, 0.1003, 0.1020, 0.1007]. Det er de fem målingene fra fane 4.1.')
+check(alle_rater(__import__('numpy').array([0, 4, 8]), __import__('numpy').array([80, 50, 35])), (0.17328679513998632, 0.17328679513998632), 'alle_rater(np.array([0, 4, 8]), np.array([80, 50, 35])) skal gi to like anslag, ln(2)/4 ≈ 0,1733. Henter du tiden og temperaturen fra samme måling?')
 
 ## RIGHT ##
 import numpy as np
@@ -103,10 +103,10 @@ def sum_kvadrater(t, maalt, k):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 25) < 1e-8)(sum_kvadrater(__import__("numpy").array([0, 5, 10]), __import__("numpy").array([80, 77, 76]), 0)), "Med k = 0 er modellen 80 grader hele tiden, så sum_kvadrater(np.array([0, 5, 10]), np.array([80, 77, 76]), 0) skal gi 0 + 9 + 16 = 25. Kvadrerer du hvert avvik før du summerer?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.3698590930999601) < 1e-8)(sum_kvadrater(__import__("numpy").array([5]), __import__("numpy").array([57]), 0.1)), "Fane 4.2 regner ut bidraget fra målingen 57 °C etter fem minutter med k = 0,10. sum_kvadrater(np.array([5]), np.array([57]), 0.1) skal gi omtrent 0,37."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.5399784373524493) < 1e-8)(sum_kvadrater(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([80, 57, 42, 33, 28]), 0.1)), "Med de fem målingene fra fane 4.2 skal sum_kvadrater(t, maalt, 0.1) gi omtrent 0,54."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 735.179455089868) < 1e-8)(sum_kvadrater(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([80, 57, 42, 33, 28]), 0.05)), "Med de fem målingene fra fane 4.2 skal sum_kvadrater(t, maalt, 0.05) gi omtrent 735,18, som kodevinduet i fane 4.2 skriver ut."
+check(sum_kvadrater(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 77, 76]), 0), 25, 'Med k = 0 er modellen 80 grader hele tiden, så sum_kvadrater(np.array([0, 5, 10]), np.array([80, 77, 76]), 0) skal gi 0 + 9 + 16 = 25. Kvadrerer du hvert avvik før du summerer?')
+check(sum_kvadrater(__import__('numpy').array([5]), __import__('numpy').array([57]), 0.1), 0.3698590930999601, 'Fane 4.2 regner ut bidraget fra målingen 57 °C etter fem minutter med k = 0,10. sum_kvadrater(np.array([5]), np.array([57]), 0.1) skal gi omtrent 0,37.')
+check(sum_kvadrater(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 0.1), 0.5399784373524493, 'Med de fem målingene fra fane 4.2 skal sum_kvadrater(t, maalt, 0.1) gi omtrent 0,54.')
+check(sum_kvadrater(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 0.05), 735.179455089868, 'Med de fem målingene fra fane 4.2 skal sum_kvadrater(t, maalt, 0.05) gi omtrent 735,18, som kodevinduet i fane 4.2 skriver ut.')
 
 ## RIGHT ##
 import numpy as np
@@ -147,10 +147,10 @@ def parabel_anslag(t, maalt, t_ny):
     return a*t_ny + b
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 10) < 1e-6)(parabel_anslag(__import__("numpy").array([0, 1, 2]), __import__("numpy").array([1, 2, 5]), 3)), "Målingene 1, 2 og 5 ligger på parabelen t² + 1, så parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) skal gi 10. Har hver rad tre tall, og bruker du alle tre koeffisientene?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 57) < 1e-6)(parabel_anslag(__import__("numpy").array([0, 5, 10]), __import__("numpy").array([80, 57, 42]), 5)), "Gjennom tre målinger går det nøyaktig én parabel. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 53) < 1e-6)(parabel_anslag(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([80, 57, 42, 33, 28]), 35)), "Med de fem målingene fra fane 4.1 skal parabelens anslag ved t_ny = 35 bli 53 grader. Linjen gir −16 grader."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 70) < 1e-6)(parabel_anslag(__import__("numpy").array([0, 2, 4, 6]), __import__("numpy").array([80, 70, 64, 62]), 10)), "Målingene 80, 70, 64 og 62 ved t = 0, 2, 4, 6 ligger på parabelen 0,5t² − 6t + 80, så anslaget ved t_ny = 10 skal bli 70. Står koeffisientene i samme rekkefølge som tallene i raden?"
+check(parabel_anslag(__import__('numpy').array([0, 1, 2]), __import__('numpy').array([1, 2, 5]), 3), 10, 'Målingene 1, 2 og 5 ligger på parabelen t² + 1, så parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) skal gi 10. Har hver rad tre tall, og bruker du alle tre koeffisientene?', tol=1e-06)
+check(parabel_anslag(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42]), 5), 57, 'Gjennom tre målinger går det nøyaktig én parabel. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57.', tol=1e-06)
+check(parabel_anslag(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 35), 53, 'Med de fem målingene fra fane 4.1 skal parabelens anslag ved t_ny = 35 bli 53 grader. Linjen gir −16 grader.', tol=1e-06)
+check(parabel_anslag(__import__('numpy').array([0, 2, 4, 6]), __import__('numpy').array([80, 70, 64, 62]), 10), 70, 'Målingene 80, 70, 64 og 62 ved t = 0, 2, 4, 6 ligger på parabelen 0,5t² − 6t + 80, så anslaget ved t_ny = 10 skal bli 70. Står koeffisientene i samme rekkefølge som tallene i raden?', tol=1e-06)
 
 ## RIGHT ##
 import numpy as np
@@ -200,11 +200,11 @@ def gittersok_rate(t, maalt, rom):
     return rater[i]
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.12) < 1e-8)(gittersok_rate(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([90, 58, 41, 32, 26]), 20)), "Koppen som starter på 90 °C i et rom på 20 °C, skal gi 0,12. Hvor mange grader varmere enn rommet er denne kaffen ved start?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.08) < 1e-8)(gittersok_rate(__import__("numpy").array([0, 5, 10, 15, 20]), __import__("numpy").array([80, 62, 50, 42, 36]), 25)), "gittersok_rate(np.array([0, 5, 10, 15, 20]), np.array([80, 62, 50, 42, 36]), 25) skal gi 0,08. Her er rommet 25 °C. Bruker du rom begge stedene i modellen?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.15) < 1e-8)(gittersok_rate(__import__("numpy").array([0, 2, 4, 6, 8, 10]), __import__("numpy").array([60, 46, 35, 27, 22, 17]), 5)), "En kopp som starter på 60 °C ute i 5 °C, med målinger annethvert minutt, skal gi 0,15: gittersok_rate(np.array([0, 2, 4, 6, 8, 10]), np.array([60, 46, 35, 27, 22, 17]), 5)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.09) < 1e-8)(gittersok_rate(__import__("numpy").array([0, 3, 6, 9, 12]), __import__("numpy").array([95, 75, 60, 48, 39]), 10)), "gittersok_rate(np.array([0, 3, 6, 9, 12]), np.array([95, 75, 60, 48, 39]), 10) skal gi 0,09. Her starter kaffen på 95 °C i et rom på 10 °C. Bruker du den første målingen som starttemperatur, og rom begge stedene i modellen?"
-assert all((lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - svar) < 1e-8)(gittersok_rate(__import__("numpy").array(tider), __import__("numpy").array(temperaturer), 20)) for tider, temperaturer, svar in (([0, 5, 10, 15, 20], [80, 57, 42, 33, 28], 0.1), ([0, 10, 20, 30], [80, 56, 42, 33], 0.05))), "Koppen fra fane 4.2 i et rom på 20 °C skal fortsatt gi 0,10. Målingene 80, 56, 42 og 33 ved t = 0, 10, 20, 30 i samme rom skal gi 0,05."
+check(gittersok_rate(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([90, 58, 41, 32, 26]), 20), 0.12, 'Koppen som starter på 90 °C i et rom på 20 °C, skal gi 0,12. Hvor mange grader varmere enn rommet er denne kaffen ved start?')
+check(gittersok_rate(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 62, 50, 42, 36]), 25), 0.08, 'gittersok_rate(np.array([0, 5, 10, 15, 20]), np.array([80, 62, 50, 42, 36]), 25) skal gi 0,08. Her er rommet 25 °C. Bruker du rom begge stedene i modellen?')
+check(gittersok_rate(__import__('numpy').array([0, 2, 4, 6, 8, 10]), __import__('numpy').array([60, 46, 35, 27, 22, 17]), 5), 0.15, 'En kopp som starter på 60 °C ute i 5 °C, med målinger annethvert minutt, skal gi 0,15: gittersok_rate(np.array([0, 2, 4, 6, 8, 10]), np.array([60, 46, 35, 27, 22, 17]), 5).')
+check(gittersok_rate(__import__('numpy').array([0, 3, 6, 9, 12]), __import__('numpy').array([95, 75, 60, 48, 39]), 10), 0.09, 'gittersok_rate(np.array([0, 3, 6, 9, 12]), np.array([95, 75, 60, 48, 39]), 10) skal gi 0,09. Her starter kaffen på 95 °C i et rom på 10 °C. Bruker du den første målingen som starttemperatur, og rom begge stedene i modellen?')
+all((check(gittersok_rate(__import__('numpy').array(tider), __import__('numpy').array(temperaturer), 20), svar, 'Koppen fra fane 4.2 i et rom på 20 °C skal fortsatt gi 0,10. Målingene 80, 56, 42 og 33 ved t = 0, 10, 20, 30 i samme rom skal gi 0,05.') for tider, temperaturer, svar in (([0, 5, 10, 15, 20], [80, 57, 42, 33, 28], 0.1), ([0, 10, 20, 30], [80, 56, 42, 33], 0.05))))
 
 ## RIGHT ##
 import numpy as np

@@ -10,9 +10,9 @@ def rest(m):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 1.0) < 1e-8)(rest(2)), "Ved eksponentiell nedgang forsvinner en fast andel av massen, ikke et fast antall gram."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 2.5) < 1e-8)(rest(5)), "Sjekk verdien av rest(5)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 2.0) < 1e-8)(rest(4)), "Sjekk verdien av rest(4)."
+check(rest(2), 1.0, 'Ved eksponentiell nedgang forsvinner en fast andel av massen, ikke et fast antall gram.')
+check(rest(5), 2.5)
+check(rest(4), 2.0)
 
 ## RIGHT ##
 def rest(m):

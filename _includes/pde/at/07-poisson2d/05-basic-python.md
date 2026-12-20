@@ -18,11 +18,11 @@ def indeks(i, j, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 5)(indeks(1, 2, 3)), "Før rad 1 ligger hele rad 0 med 3 verdier. Derfor skal `indeks(1, 2, 3)` gi 3 + 2 = 5."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 3)(indeks(0, 3, 4)), "`indeks(0, 3, 4)` skal gi 3. I rad 0 er plassen lik kolonneindeksen j."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 4)(indeks(1, 0, 4)), "`indeks(1, 0, 4)` skal gi 4. Den første verdien i rad 1 kommer rett etter de fire verdiene i rad 0."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 7)(indeks(3, 1, 2)), "`indeks(3, 1, 2)` skal gi 7. Før rad 3 ligger tre rader med to verdier i hver."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Integral) and not isinstance(resultat, bool) and resultat == 7)(indeks(2, 1, 3)), "`indeks(2, 1, 3)` skal gi 7."
+check(indeks(1, 2, 3), 5, 'Før rad 1 ligger hele rad 0 med 3 verdier. Derfor skal `indeks(1, 2, 3)` gi 3 + 2 = 5.', tol=0)
+check(indeks(0, 3, 4), 3, 'I rad 0 er plassen lik kolonneindeksen j.', tol=0)
+check(indeks(1, 0, 4), 4, 'Den første verdien i rad 1 kommer rett etter de fire verdiene i rad 0.', tol=0)
+check(indeks(3, 1, 2), 7, 'Før rad 3 ligger tre rader med to verdier i hver.', tol=0)
+check(indeks(2, 1, 3), 7, tol=0)
 
 ## RIGHT ##
 def indeks(i, j, n):
@@ -49,10 +49,10 @@ def indekstabell(m, n):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (2, 3) and np.allclose(r, [[0, 1, 2], [3, 4, 5]]))(indekstabell(2, 3)))(__import__("numpy")), "Fyll tabellen rad for rad. Hver rad har n verdier, så `indekstabell(2, 3)` skal gi radene [0, 1, 2] og [3, 4, 5]."
-assert (lambda np: np.shape(indekstabell(3, 2)) == (3, 2))(__import__("numpy")), "`indekstabell(3, 2)` skal ha 3 rader og 2 kolonner. Lag tabellen med np.zeros((m, n))."
-assert (lambda np: (lambda r: np.shape(r) == (3, 2) and np.allclose(r, [[0, 1], [2, 3], [4, 5]]))(indekstabell(3, 2)))(__import__("numpy")), "`indekstabell(3, 2)` skal gi radene [0, 1], [2, 3] og [4, 5]. Gang radnummeret i med antall kolonner n."
-assert (lambda np: (lambda r: np.shape(r) == (3, 4) and np.allclose(r, [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]]))(indekstabell(3, 4)))(__import__("numpy")), "`indekstabell(3, 4)` skal gi radene [0, 1, 2, 3], [4, 5, 6, 7] og [8, 9, 10, 11]."
+check(indekstabell(2, 3), [[0, 1, 2], [3, 4, 5]], 'Fyll tabellen rad for rad. Hver rad har n verdier, så `indekstabell(2, 3)` skal gi radene [0, 1, 2] og [3, 4, 5].')
+check(np.shape(indekstabell(3, 2)), (3, 2), '`indekstabell(3, 2)` skal ha 3 rader og 2 kolonner. Lag tabellen med np.zeros((m, n)).')
+check(indekstabell(3, 2), [[0, 1], [2, 3], [4, 5]], 'Gang radnummeret i med antall kolonner n.')
+check(indekstabell(3, 4), [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]])
 
 ## RIGHT ##
 import numpy as np
@@ -97,10 +97,10 @@ def fempunkt(U, h):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (3, 3) and np.allclose(r, [[0, 0, 0], [0, -16, 0], [0, 0, 0]]))(fempunkt(np.array([[0.0, 0, 0], [0, 1, 0], [0, 0, 0]]), 0.5)))(__import__("numpy")), "Midtpunktet er med i begge retningene og får vekten −4. Del så på h². For tabellen med 1 i midten og h = 0,5 skal svaret ha −16 i midten og 0 ellers."
-assert (lambda np: (lambda r: np.shape(r) == (5, 4) and np.allclose(r, np.zeros((5, 4))))(fempunkt(np.ones((5, 4)), 0.25)))(__import__("numpy")), "Svaret skal ha samme form som U og være 0 på randen. `fempunkt(np.ones((5, 4)), 0.25)` skal gi en tabell med 5 rader og 4 kolonner med bare nuller, fordi U er konstant."
-assert (lambda np: (lambda r: np.shape(r) == (5, 4) and np.allclose(r, np.pad(np.full((3, 2), 4.0), 1)))(fempunkt(np.add.outer(np.linspace(0, 1, 5)**2, np.linspace(0, 0.75, 4)**2), 0.25)))(__import__("numpy")), "Når U har verdiene x² + y² og h = 0,25, skal svaret være 4 i alle de indre punktene, fordi u_xx + u_yy = 2 + 2 = 4. På randen skal svaret være 0."
-assert (lambda np: (lambda r: np.shape(r) == (4, 5) and np.allclose(r, [[0, 0, 0, 0, 0], [0, -192, 80, 128, 0], [0, -48, -128, 0, 0], [0, 0, 0, 0, 0]]))(fempunkt(np.array([[1.0, 2, 0, 3, 1], [2, 5, 1, 0, 2], [0, 3, 4, 2, 1], [1, 0, 2, 3, 0]]), 0.25)))(__import__("numpy")), "For U = [[1, 2, 0, 3, 1], [2, 5, 1, 0, 2], [0, 3, 4, 2, 1], [1, 0, 2, 3, 0]] og h = 0,25 skal de indre verdiene være −192, 80 og 128 i rad 1 og −48, −128 og 0 i rad 2."
+check(fempunkt(__import__('numpy').array([[0.0, 0, 0], [0, 1, 0], [0, 0, 0]]), 0.5), [[0, 0, 0], [0, -16, 0], [0, 0, 0]], 'Midtpunktet er med i begge retningene og får vekten −4. Del så på h². For tabellen med 1 i midten og h = 0,5 skal svaret ha −16 i midten og 0 ellers.')
+check(fempunkt(__import__('numpy').ones((5, 4)), 0.25), __import__('numpy').zeros((5, 4)), 'Svaret skal ha samme form som U og være 0 på randen. `fempunkt(np.ones((5, 4)), 0.25)` skal gi en tabell med 5 rader og 4 kolonner med bare nuller, fordi U er konstant.')
+all(check(fempunkt(np.add.outer(np.linspace(0, 1, 5) ** 2, np.linspace(0, 0.75, 4) ** 2), 0.25), np.pad(np.full((3, 2), 4.0), 1), 'Når U har verdiene x² + y² og h = 0,25, skal svaret være 4 i alle de indre punktene, fordi u_xx + u_yy = 2 + 2 = 4. På randen skal svaret være 0.') for np in [__import__('numpy')])
+check(fempunkt(__import__('numpy').array([[1.0, 2, 0, 3, 1], [2, 5, 1, 0, 2], [0, 3, 4, 2, 1], [1, 0, 2, 3, 0]]), 0.25), [[0, 0, 0, 0, 0], [0, -192, 80, 128, 0], [0, -48, -128, 0, 0], [0, 0, 0, 0, 0]], 'For U = [[1, 2, 0, 3, 1], [2, 5, 1, 0, 2], [0, 3, 4, 2, 1], [1, 0, 2, 3, 0]] og h = 0,25 skal de indre verdiene være −192, 80 og 128 i rad 1 og −48, −128 og 0 i rad 2.')
 
 ## RIGHT ##
 import numpy as np
@@ -156,10 +156,10 @@ def maksfeil(U):
     return np.max(E)
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 0.19926840766919338) < 1e-8)(maksfeil(__import__("numpy").zeros((1, 1)))), "Med m = n = 1 ligger det eneste indre punktet i (0,5; 0,5), ikke i (0, 0). `maksfeil(np.zeros((1, 1)))` skal gi u(0,5; 0,5) ≈ 0,1993."
-assert (lambda np: (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat) < 1e-8)(maksfeil(np.outer(np.sin(np.pi*np.arange(1, 4)/4), np.sinh(np.pi*np.arange(1, 5)/5)) / np.sinh(np.pi))))(__import__("numpy")), "Når U er lik den eksakte løsningen i de indre punktene, skal svaret være 0. Med m = 3 og n = 4 skal x være 0,25, 0,5 og 0,75, og y skal være 0,2, 0,4, 0,6 og 0,8."
-assert (lambda np: (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 0.03) < 1e-8)(maksfeil(np.outer(np.sin(np.pi*np.arange(1, 5)/5), np.sinh(np.pi*np.arange(1, 3)/3)) / np.sinh(np.pi) + np.array([[0, 0.01], [0, 0], [0, 0], [-0.03, 0]]))))(__import__("numpy")), "Med m = 4 og n = 2 er U lik den eksakte løsningen, bortsett fra +0,01 i ett punkt og −0,03 i et annet. Da skal svaret være 0,03."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 0.3920390232200957) < 1e-8)(maksfeil(__import__("numpy").zeros((2, 3)))), "`maksfeil(np.zeros((2, 3)))` skal gi den største verdien av u i de seks indre punktene, omtrent 0,3920."
+check(maksfeil(__import__('numpy').zeros((1, 1))), 0.19926840766919338, 'Med m = n = 1 ligger det eneste indre punktet i (0,5; 0,5), ikke i (0, 0).')
+all(check(maksfeil(np.outer(np.sin(np.pi * np.arange(1, 4) / 4), np.sinh(np.pi * np.arange(1, 5) / 5)) / np.sinh(np.pi)), 0, 'Når U er lik den eksakte løsningen i de indre punktene, skal svaret være 0. Med m = 3 og n = 4 skal x være 0,25, 0,5 og 0,75, og y skal være 0,2, 0,4, 0,6 og 0,8.') for np in [__import__('numpy')])
+all(check(maksfeil(np.outer(np.sin(np.pi * np.arange(1, 5) / 5), np.sinh(np.pi * np.arange(1, 3) / 3)) / np.sinh(np.pi) + np.array([[0, 0.01], [0, 0], [0, 0], [-0.03, 0]])), 0.03, 'Med m = 4 og n = 2 er U lik den eksakte løsningen, bortsett fra +0,01 i ett punkt og −0,03 i et annet. Da skal svaret være 0,03.') for np in [__import__('numpy')])
+check(maksfeil(__import__('numpy').zeros((2, 3))), 0.3920390232200957)
 
 ## RIGHT ##
 import numpy as np
@@ -224,10 +224,10 @@ def laplacematrise(m, n, h, k):
     return L
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (4, 4) and np.allclose(r, [[-4, 1, 1, 0], [1, -4, 0, 1], [1, 0, -4, 1], [0, 1, 1, -4]]))(laplacematrise(2, 2, 1, 1)))(__import__("numpy")), "Punkt 1 står sist i rad 0 og punkt 2 først i rad 1. De er ikke naboer, så `laplacematrise(2, 2, 1, 1)` skal ha 0 på plassene [1, 2] og [2, 1]."
-assert (lambda np: (lambda T: (lambda r: np.shape(r) == (6, 6) and np.allclose(r, np.kron(T(2)/0.5**2, np.eye(3)) + np.kron(np.eye(2), T(3)/0.25**2)))(laplacematrise(2, 3, 0.5, 0.25)))(lambda q: np.diag(q*[-2.0]) + np.diag((q-1)*[1.0], 1) + np.diag((q-1)*[1.0], -1)))(__import__("numpy")), "`laplacematrise(2, 3, 0.5, 0.25)` skal være en 6×6-matrise med −40 på diagonalen, 4 for naboene i x-retningen og 16 for naboene i y-retningen. Punkt 2 og punkt 3 er ikke naboer."
-assert (lambda np: (lambda r: np.shape(r) == (3, 3) and np.allclose(r, [[-40, 4, 0], [4, -40, 4], [0, 4, -40]]))(laplacematrise(3, 1, 0.5, 0.25)))(__import__("numpy")), "Med n = 1 har hver rad i tabellen bare ett punkt, så ingen punkter har indre naboer i y-retningen. `laplacematrise(3, 1, 0.5, 0.25)` skal ha −40 på diagonalen og 4 = 1/h² rett ved siden av."
-assert (lambda np: (lambda T: all((lambda r: np.shape(r) == (m*n, m*n) and np.allclose(r, np.kron(T(m)/h**2, np.eye(n)) + np.kron(np.eye(m), T(n)/k**2)))(laplacematrise(m, n, h, k)) for m, n, h, k in ((3, 4, 0.25, 0.5), (1, 3, 1, 0.5))))(lambda q: np.diag(q*[-2.0]) + np.diag((q-1)*[1.0], 1) + np.diag((q-1)*[1.0], -1)))(__import__("numpy")), "`laplacematrise(3, 4, 0.25, 0.5)` og `laplacematrise(1, 3, 1, 0.5)` skal være lik matrisen L = Lx ⊗ I_n + I_m ⊗ Ly fra fane 7.3. Med n = 4 er for eksempel punkt 3 og punkt 4 ikke naboer."
+check(laplacematrise(2, 2, 1, 1), [[-4, 1, 1, 0], [1, -4, 0, 1], [1, 0, -4, 1], [0, 1, 1, -4]], 'Punkt 1 står sist i rad 0 og punkt 2 først i rad 1. De er ikke naboer, så `laplacematrise(2, 2, 1, 1)` skal ha 0 på plassene [1, 2] og [2, 1].')
+all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(2, 3, 0.5, 0.25)` skal være en 6×6-matrise med −40 på diagonalen, 4 for naboene i x-retningen og 16 for naboene i y-retningen. Punkt 2 og punkt 3 er ikke naboer.') for m, n, h, k in [(2, 3, 0.5, 0.25)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)]))
+check(laplacematrise(3, 1, 0.5, 0.25), [[-40, 4, 0], [4, -40, 4], [0, 4, -40]], 'Med n = 1 har hver rad i tabellen bare ett punkt, så ingen punkter har indre naboer i y-retningen. `laplacematrise(3, 1, 0.5, 0.25)` skal ha −40 på diagonalen og 4 = 1/h² rett ved siden av.')
+all((check(laplacematrise(m, n, h, k), np.kron(T(m) / h ** 2, np.eye(n)) + np.kron(np.eye(m), T(n) / k ** 2), '`laplacematrise(3, 4, 0.25, 0.5)` og `laplacematrise(1, 3, 1, 0.5)` skal være lik matrisen L = Lx ⊗ I_n + I_m ⊗ Ly fra fane 7.3. Med n = 4 er for eksempel punkt 3 og punkt 4 ikke naboer.') for m, n, h, k in [(3, 4, 0.25, 0.5), (1, 3, 1, 0.5)] for T in [lambda q: np.diag([-2.0] * q) + np.diag([1.0] * (q - 1), 1) + np.diag([1.0] * (q - 1), -1)]))
 
 ## RIGHT ##
 import numpy as np

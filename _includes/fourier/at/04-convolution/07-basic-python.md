@@ -13,11 +13,11 @@ def fase(w, d):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(fase(3, 2)), "Et signal som kommer senere, får faseendringen -ω·d, altså et negativt tall. `fase(3, 2)` skal gi -6."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-7.875)) < 1e-8)(fase(4.5, 1.75)), "`fase(4.5, 1.75)` skal gi -7.875. Behold hele faseendringen, også når den er større enn 2π i absoluttverdi."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - r) < 1e-8)(fase(w, d)) for w, d, r in ((0.35, 1.5, -0.525), (-2, 2, 4))), "`fase(0.35, 1.5)` skal gi -0.525, og `fase(-2, 2)` skal gi 4."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v) < 1e-8)(fase(w, d)) for w, d in ((0, 1), (1, 0))), "Uten frekvens eller uten forsinkelse endres ikke fasen. `fase(0, 1)` og `fase(1, 0)` skal gi 0."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3.7035)) < 1e-8)(fase(1.2345, 3)), "`fase(1.2345, 3)` skal gi -3.7035. Ikke rund av svaret inne i funksjonen."
+check(fase(3, 2), -6, 'Et signal som kommer senere, får faseendringen -ω·d, altså et negativt tall.')
+check(fase(4.5, 1.75), -7.875, 'Behold hele faseendringen, også når den er større enn 2π i absoluttverdi.')
+all((check(fase(w, d), r) for w, d, r in ((0.35, 1.5, -0.525), (-2, 2, 4))))
+all((check(fase(w, d), 0, 'Uten frekvens eller uten forsinkelse endres ikke fasen.') for w, d in ((0, 1), (1, 0))))
+check(fase(1.2345, 3), -3.7035, 'Ikke rund av svaret inne i funksjonen.')
 
 ## RIGHT ##
 def fase(w, d):
@@ -48,11 +48,11 @@ def modulert(w, a):
     pass
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.4, 1.0588235294117647))))(modulert(__import__('numpy').array([0, 2]), 2)), "Cosinus gir to kopier, flyttet a mot høyre og a mot venstre, og hver har vekten 1/2. `modulert(np.array([0, 2]), 2)` skal gi omtrent [0.4, 1.0588]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 1201)(modulert(__import__('numpy').linspace(-12, 12, 1201), 6)), "`modulert(np.linspace(-12, 12, 1201), 6)` skal gi 1201 tall, ett for hver vinkelfrekvens i `w`. Regn med hele arrayen på én gang."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 3 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (1.006896551724138, 1.006896551724138, 0.05405405405405406))))(modulert(__import__('numpy').array([6, -6, 0]), 6)), "Toppene skal ligge ved a og ved -a. `modulert(np.array([6, -6, 0]), 6)` skal gi omtrent [1.0069, 1.0069, 0.0541]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 1 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.8601784955376116,))))(modulert(__import__('numpy').array([0.3]), 1.2)), "`modulert(np.array([0.3]), 1.2)` skal gi omtrent [0.860178]. Ikke rund av svaret."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (1, 0.2))))(modulert(__import__('numpy').array([1, 3]), 0)), "Med a = 0 flyttes ingenting, og du skal få F(w) tilbake. `modulert(np.array([1, 3]), 0)` skal gi [1, 0.2]."
+check(modulert(__import__('numpy').array([0, 2]), 2), (0.4, 1.0588235294117647), 'Cosinus gir to kopier, flyttet a mot høyre og a mot venstre, og hver har vekten 1/2.')
+check(__import__('numpy').shape(modulert(__import__('numpy').linspace(-12, 12, 1201), 6)), (1201,), '`modulert(np.linspace(-12, 12, 1201), 6)` skal gi 1201 tall, ett for hver vinkelfrekvens i `w`. Regn med hele arrayen på én gang.')
+check(modulert(__import__('numpy').array([6, -6, 0]), 6), (1.006896551724138, 1.006896551724138, 0.05405405405405406), 'Toppene skal ligge ved a og ved -a.')
+check(modulert(__import__('numpy').array([0.3]), 1.2), (0.8601784955376116,), 'Ikke rund av svaret.')
+check(modulert(__import__('numpy').array([1, 3]), 0), (1, 0.2), 'Med a = 0 flyttes ingenting, og du skal få F(w) tilbake.')
 
 ## RIGHT ##
 import numpy as np
@@ -83,11 +83,11 @@ def derivasjoner(w, F, n):
     pass
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 3 and all(isinstance(x, __import__('numbers').Number) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (3, 6j, -12))))(derivasjoner(2, 3, 2)), "Hver derivasjon ganger med jω, og j·j = -1. `derivasjoner(2, 3, 2)` skal gi [3, 6j, -12]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 5)(derivasjoner(1, 1, 4)), "`derivasjoner(1, 1, 4)` skal gi en liste med 5 tall: transformen til f og til de fire første deriverte."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 4 and all(isinstance(x, __import__('numbers').Number) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (2.5, -3.75j, -5.625, 8.4375j))))(derivasjoner(-1.5, 2.5, 3)), "Her er jw = -1.5j. `derivasjoner(-1.5, 2.5, 3)` skal gi [2.5, -3.75j, -5.625, 8.4375j]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 1 and all(isinstance(x, __import__('numbers').Number) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (1.2345,))))(derivasjoner(3, 1.2345, 0)), "Med n = 0 deriverer vi ikke, så listen skal bare inneholde F. `derivasjoner(3, 1.2345, 0)` skal gi [1.2345]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 4 and all(isinstance(x, __import__('numbers').Number) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.25, 0.275j, -0.3025, -0.33275j))))(derivasjoner(1.1, 0.25, 3)), "`derivasjoner(1.1, 0.25, 3)` skal gi [0.25, 0.275j, -0.3025, -0.33275j]. Ikke rund av tallene."
+check(derivasjoner(2, 3, 2), (3 + 0j, 6j, -12 + 0j), 'Hver derivasjon ganger med jω, og j·j = -1.')
+check(__import__('numpy').shape(derivasjoner(1, 1, 4)), (5,), '`derivasjoner(1, 1, 4)` skal gi en liste med 5 tall: transformen til f og til de fire første deriverte.')
+check(derivasjoner(-1.5, 2.5, 3), (2.5 + 0j, -3.75j, -5.625 + 0j, 8.4375j), 'Her er jw = -1.5j.')
+check(derivasjoner(3, 1.2345, 0), (1.2345 + 0j,), 'Med n = 0 deriverer vi ikke, så listen skal bare inneholde F.')
+check(derivasjoner(1.1, 0.25, 3), (0.25 + 0j, 0.275j, -0.3025 + 0j, -0.33275j), 'Ikke rund av tallene.')
 
 ## RIGHT ##
 def derivasjoner(w, F, n):
@@ -129,11 +129,11 @@ def avlesning(t, start, slutt):
 print(avlesning(2, -1, 1))
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.3180923728035784) < 1e-8)(avlesning(2, -1, 1)), "Etter at pulsen er over, kommer det ingen nye bidrag, så integralet skal stoppe ved λ = slutt. `avlesning(2, -1, 1)` skal gi omtrent 0.3181."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - r) < 1e-8)(avlesning(t, -1, 1)) for t, r in ((-2, 0), (0, 0.6321205588285577), (1, 0.8646647167633873))), "Før pulsen skal avlesningen være 0, og under pulsen 1 - e^(start - t). For eksempel skal `avlesning(0, -1, 1)` gi omtrent 0.6321."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - r) < 1e-8)(avlesning(t, 2, 4)) for t, r in ((3, 0.6321205588285577), (5, 0.3180923728035784))), "En puls fra 2 til 4 er pulsen fra -1 til 1 forsinket 3 sekunder, så avlesningene kommer også 3 sekunder senere. `avlesning(3, 2, 4)` skal gi omtrent 0.6321, og `avlesning(5, 2, 4)` omtrent 0.3181."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - r) < 1e-8)(avlesning(t, 0, 1.5)) for t, r in ((0.4, 0.3296799539643607), (2.7, 0.23398869917245227))), "For en puls fra 0 til 1,5 skal `avlesning(0.4, 0, 1.5)` gi omtrent 0.329680, og `avlesning(2.7, 0, 1.5)` omtrent 0.233989. Ikke rund av svaret."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - r) < 1e-8)(avlesning(t, 0, 0.5)) for t, r in ((0.25, 0.22119921692859512), (1.5, 0.14474928102301252))), "For en kortere puls fra 0 til 0,5 skal `avlesning(0.25, 0, 0.5)` gi 1 - e^(-0.25), omtrent 0.2212, og `avlesning(1.5, 0, 0.5)` skal gi e^(-1) - e^(-1.5), omtrent 0.1447."
+check(avlesning(2, -1, 1), 0.3180923728035784, 'Etter at pulsen er over, kommer det ingen nye bidrag, så integralet skal stoppe ved λ = slutt.')
+all((check(avlesning(t, -1, 1), r, 'Før pulsen skal avlesningen være 0, og under pulsen 1 - e^(start - t). For eksempel skal `avlesning(0, -1, 1)` gi omtrent 0.6321.') for t, r in ((-2, 0), (0, 0.6321205588285577), (1, 0.8646647167633873))))
+all((check(avlesning(t, 2, 4), r, 'En puls fra 2 til 4 er pulsen fra -1 til 1 forsinket 3 sekunder, så avlesningene kommer også 3 sekunder senere.') for t, r in ((3, 0.6321205588285577), (5, 0.3180923728035784))))
+all((check(avlesning(t, 0, 1.5), r, 'For en puls fra 0 til 1,5 skal `avlesning(0.4, 0, 1.5)` gi omtrent 0.329680, og `avlesning(2.7, 0, 1.5)` omtrent 0.233989. Ikke rund av svaret.') for t, r in ((0.4, 0.3296799539643607), (2.7, 0.23398869917245227))))
+all((check(avlesning(t, 0, 0.5), r, 'For en kortere puls fra 0 til 0,5 skal `avlesning(0.25, 0, 0.5)` gi 1 - e^(-0.25), omtrent 0.2212, og `avlesning(1.5, 0, 0.5)` skal gi e^(-1) - e^(-1.5), omtrent 0.1447.') for t, r in ((0.25, 0.22119921692859512), (1.5, 0.14474928102301252))))
 
 ## RIGHT ##
 import math
@@ -184,12 +184,12 @@ def maalerkurve(tider, N):
 print(np.round(maalerkurve([1, 2], 40), 4))
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.864574654089174, 0.3180592405973183))))(maalerkurve([1, 2], 40)), "Hver avlesning er en egen sum over midtpunktene λ, og den summen skal starte på 0 for hver ny tid. `maalerkurve([1, 2], 40)` skal gi omtrent [0.8646, 0.3181]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 5)(maalerkurve([-2, 0, 1, 2, 3], 40)), "`maalerkurve([-2, 0, 1, 2, 3], 40)` skal gi en liste med 5 avlesninger, én for hver tid i `tider`."
-assert all((lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == len(r) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, r)))(maalerkurve(tider, 40)) for tider, r in (([-2, -1.5], (0, 0)), ([0.5], (0.7767889218102343,)))), "Før pulsen skal avlesningen være 0, og `maalerkurve([0.5], 40)` skal gi omtrent [0.7768]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.7767889218102343, 0.7767889218102343))))(maalerkurve([0.5, 0.5], 40)), "Samme tid to ganger skal gi samme avlesning to ganger. `maalerkurve([0.5, 0.5], 40)` skal gi omtrent [0.7768, 0.7768]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 3 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.39330544253376637, 0.6318572520623409, 0.7765462384713497))))(maalerkurve([-0.5, 0, 0.5], 20)), "Under pulsen vokser avlesningen. `maalerkurve([-0.5, 0, 0.5], 20)` skal gi omtrent [0.3933, 0.6319, 0.7765]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", None) == 1) and len(v) == 3 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.3180592405973183, 0.11700745569035481, 0.04304463741226003))))(maalerkurve([2, 3, 4], 40)), "Etter pulsen blir avlesningen omtrent e^(-1) ≈ 0,37 ganger så stor for hvert sekund. `maalerkurve([2, 3, 4], 40)` skal gi omtrent [0.3181, 0.1170, 0.0430]."
+check(maalerkurve([1, 2], 40), (0.864574654089174, 0.3180592405973183), 'Hver avlesning er en egen sum over midtpunktene λ, og den summen skal starte på 0 for hver ny tid.')
+check(__import__('numpy').shape(maalerkurve([-2, 0, 1, 2, 3], 40)), (5,), '`maalerkurve([-2, 0, 1, 2, 3], 40)` skal gi en liste med 5 avlesninger, én for hver tid i `tider`.')
+all((check(maalerkurve(tider, 40), r, 'Før pulsen skal avlesningen være 0, og `maalerkurve([0.5], 40)` skal gi omtrent [0.7768].') for tider, r in (([-2, -1.5], (0, 0)), ([0.5], (0.7767889218102343,)))))
+check(maalerkurve([0.5, 0.5], 40), (0.7767889218102343, 0.7767889218102343), 'Samme tid to ganger skal gi samme avlesning to ganger.')
+check(maalerkurve([-0.5, 0, 0.5], 20), (0.39330544253376637, 0.6318572520623409, 0.7765462384713497), 'Under pulsen vokser avlesningen.')
+check(maalerkurve([2, 3, 4], 40), (0.3180592405973183, 0.11700745569035481, 0.04304463741226003), 'Etter pulsen blir avlesningen omtrent e^(-1) ≈ 0,37 ganger så stor for hvert sekund.')
 
 ## RIGHT ##
 import numpy as np

@@ -20,11 +20,11 @@ def avstand(m):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(avstand(3)), "m indre punkter og de to endepunktene gir m + 1 mellomrom. avstand(3) skal gi 0.25."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) < 1e-8)(avstand(2)), "To indre punkter gir tre mellomrom. avstand(2) skal gi 1/3, omtrent 0.3333. Ikke rund av svaret."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/6)) < 1e-8)(avstand(5)), "avstand(5) skal gi 1/6, omtrent 0.1667, som avstanden mellom punktene i np.linspace(0, 1, 7)."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - svar) < 1e-8)(avstand(m)) for m, svar in ((0, 1), (1, 0.5), (9, 0.1))), "Uten indre punkter er det ett mellomrom, så avstand(0) skal gi 1. avstand(1) skal gi 0.5, og avstand(9) skal gi 0.1."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/7)) < 1e-8)(avstand(6)), "avstand(6) skal gi 1/7, omtrent 0.1429. Del 1 på antall mellomrom uten å runde av."
+check(avstand(3), 0.25, 'm indre punkter og de to endepunktene gir m + 1 mellomrom. avstand(3) skal gi 0.25.')
+check(avstand(2), 1 / 3, 'To indre punkter gir tre mellomrom. avstand(2) skal gi 1/3, omtrent 0.3333. Ikke rund av svaret.')
+check(avstand(5), 1 / 6, 'avstand(5) skal gi 1/6, omtrent 0.1667, som avstanden mellom punktene i np.linspace(0, 1, 7).')
+all((check(avstand(m), svar, 'Uten indre punkter er det ett mellomrom, så avstand(0) skal gi 1. avstand(1) skal gi 0.5, og avstand(9) skal gi 0.1.') for m, svar in ((0, 1), (1, 0.5), (9, 0.1))))
+check(avstand(6), 1 / 7, 'avstand(6) skal gi 1/7, omtrent 0.1429. Del 1 på antall mellomrom uten å runde av.')
 
 ## RIGHT ##
 def avstand(m):
@@ -51,11 +51,11 @@ def andrederivert(u, h):
     pass
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(resultat, [-8, 12]))(andrederivert(__import__("numpy").array([0, 1, 0, 2]), 0.5)), "Ta verdien til venstre minus to ganger verdien i midten pluss verdien til høyre, og del på h². andrederivert(np.array([0, 1, 0, 2]), 0.5) skal gi [-8, 12]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, 0))(andrederivert(__import__("numpy").linspace(0, 1, 7), 1/6)), "Svaret skal ha ett tall for hvert indre punkt, altså to tall mindre enn u. Med u = np.linspace(0, 1, 7) og h = 1/6 skal du få fem tall, og alle skal være 0, siden en rett linje ikke krummer."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 4 and np.allclose(resultat, 2))(andrederivert(__import__("numpy").linspace(0, 2, 6)**2, 0.4)), "Formelen er eksakt for andregradspolynomer. Med u = x**2 for x = np.linspace(0, 2, 6) og h = 0.4 skal du få fire tall som alle er 2."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 199 and np.allclose(resultat, -np.pi**2*np.sin(np.pi*np.linspace(0, 2, 201)[1:-1]), rtol=0, atol=1e-2))(andrederivert(__import__("numpy").sin(__import__("numpy").pi*__import__("numpy").linspace(0, 2, 201)), 0.01)), "Med u = np.sin(np.pi*x) for x = np.linspace(0, 2, 201) og h = 0.01 skal svaret ligge nær den andrederiverte -π² sin(πx) i de 199 indre punktene."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 1 and np.allclose(resultat, [0.5]))(andrederivert(__import__("numpy").array([1, 0, 1]), 2)), "En kurve som bøyer seg oppover, har positiv andrederivert. andrederivert(np.array([1, 0, 1]), 2) skal gi [0.5]."
+check(andrederivert(__import__('numpy').array([0, 1, 0, 2]), 0.5), [-8, 12], 'Ta verdien til venstre minus to ganger verdien i midten pluss verdien til høyre, og del på h². andrederivert(np.array([0, 1, 0, 2]), 0.5) skal gi [-8, 12].')
+check(andrederivert(__import__('numpy').linspace(0, 1, 7), 1 / 6), __import__('numpy').full(5, 0), 'Svaret skal ha ett tall for hvert indre punkt, altså to tall mindre enn u. Med u = np.linspace(0, 1, 7) og h = 1/6 skal du få fem tall, og alle skal være 0, siden en rett linje ikke krummer.')
+check(andrederivert(__import__('numpy').linspace(0, 2, 6) ** 2, 0.4), __import__('numpy').full(4, 2), 'Formelen er eksakt for andregradspolynomer. Med u = x**2 for x = np.linspace(0, 2, 6) og h = 0.4 skal du få fire tall som alle er 2.')
+all(check(andrederivert(np.sin(np.pi * np.linspace(0, 2, 201)), 0.01), -np.pi ** 2 * np.sin(np.pi * np.linspace(0, 2, 201)[1:-1]), 'Med u = np.sin(np.pi*x) for x = np.linspace(0, 2, 201) og h = 0.01 skal svaret ligge nær den andrederiverte -π² sin(πx) i de 199 indre punktene.', tol=0.01) for np in [__import__('numpy')])
+check(andrederivert(__import__('numpy').array([1, 0, 1]), 2), [0.5], 'En kurve som bøyer seg oppover, har positiv andrederivert. andrederivert(np.array([1, 0, 1]), 2) skal gi [0.5].')
 
 ## RIGHT ##
 import numpy as np
@@ -92,11 +92,11 @@ def poissonmatrise(m):
     pass
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (3, 3) and np.allclose(resultat, [[-32, 16, 0], [16, -32, 16], [0, 16, -32]]))(poissonmatrise(3)), "Husk faktoren 1/h² med h = 1/(m+1). Med m = 3 er 1/h² = 16, så poissonmatrise(3) skal gi [[-32, 16, 0], [16, -32, 16], [0, 16, -32]]."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (5, 5))(poissonmatrise(5)), "Matrisen skal ha én rad og én kolonne for hvert indre punkt. poissonmatrise(5) skal ha formen (5, 5)."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (1, 1) and np.allclose(resultat, [[-8]]))(poissonmatrise(1)), "Med m = 1 er h = 0.5, og poissonmatrise(1) skal gi [[-8]]. Pass på at løkken også fyller det siste tallet på hoveddiagonalen."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (4, 4) and np.allclose(resultat, 25*np.array([[-2, 1, 0, 0], [1, -2, 1, 0], [0, 1, -2, 1], [0, 0, 1, -2]])))(poissonmatrise(4)), "Sammenlign med matrisen for m = 4 i fane 5.2. Med h = 0.2 er 1/h² = 25, så poissonmatrise(4) skal ha -50 på hele hoveddiagonalen, også nederst til høyre, og 25 rett over og rett under."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (9, 9) and np.allclose(resultat, 100*(np.diag(8*[1], -1) - 2*np.eye(9) + np.diag(8*[1], 1))))(poissonmatrise(9)), "Med m = 9 er h = 0.1. poissonmatrise(9) skal ha -200 på hoveddiagonalen, 100 rett over og rett under og 0 ellers."
+check(poissonmatrise(3), [[-32, 16, 0], [16, -32, 16], [0, 16, -32]], 'Husk faktoren 1/h² med h = 1/(m+1). Med m = 3 er 1/h² = 16, så poissonmatrise(3) skal gi [[-32, 16, 0], [16, -32, 16], [0, 16, -32]].')
+check(__import__('numpy').shape(poissonmatrise(5)), (5, 5), 'Matrisen skal ha én rad og én kolonne for hvert indre punkt. poissonmatrise(5) skal ha formen (5, 5).')
+check(poissonmatrise(1), [[-8]], 'Med m = 1 er h = 0.5, og poissonmatrise(1) skal gi [[-8]]. Pass på at løkken også fyller det siste tallet på hoveddiagonalen.')
+check(poissonmatrise(4), 25 * __import__('numpy').array([[-2, 1, 0, 0], [1, -2, 1, 0], [0, 1, -2, 1], [0, 0, 1, -2]]), 'Sammenlign med matrisen for m = 4 i fane 5.2. Med h = 0.2 er 1/h² = 25, så poissonmatrise(4) skal ha -50 på hele hoveddiagonalen, også nederst til høyre, og 25 rett over og rett under.')
+all(check(poissonmatrise(9), 100 * (np.diag(8 * [1], -1) - 2 * np.eye(9) + np.diag(8 * [1], 1)), 'Med m = 9 er h = 0.1. poissonmatrise(9) skal ha -200 på hoveddiagonalen, 100 rett over og rett under og 0 ellers.') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -150,11 +150,11 @@ def poisson_rand(a, b, m):
     return u
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [1, 1.125, 2]))(poisson_rand(1, 2, 1)), "Når et kjent ledd flyttes over på høyre side, skifter det fortegn. poisson_rand(1, 2, 1) skal gi [1, 1.125, 2]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 6 and np.allclose(resultat, [1, 0.808, 0.664, 0.616, 0.712, 1]))(poisson_rand(1, 1, 4)), "Svaret skal ha m + 2 tall og begynne med a og slutte med b, men randverdiene skal også brukes i ligningene. poisson_rand(1, 1, 4) skal gi [1, 0.808, 0.664, 0.616, 0.712, 1], altså x**3 - x + 1."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [2, 1.265625, 0.625, 0.171875, 0]))(poisson_rand(2, 0, 3)), "Leddet a/h² hører til den første ligningen, F[0]. poisson_rand(2, 0, 3) skal gi [2, 1.265625, 0.625, 0.171875, 0], altså x**3 - 3*x + 2."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [0, 0.265625, 0.625, 1.171875, 2]))(poisson_rand(0, 2, 3)), "Leddet b/h² hører til den siste ligningen, F[-1]. poisson_rand(0, 2, 3) skal gi [0, 0.265625, 0.625, 1.171875, 2], altså x**3 + x."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 11 and np.allclose(resultat, np.linspace(0, 1, 11)**3 + np.linspace(0, 1, 11) - 1))(poisson_rand(-1, 1, 9)), "poisson_rand(-1, 1, 9) skal treffe u(x) = x**3 + x - 1 i alle punktene np.linspace(0, 1, 11)."
+check(poisson_rand(1, 2, 1), [1, 1.125, 2], 'Når et kjent ledd flyttes over på høyre side, skifter det fortegn. poisson_rand(1, 2, 1) skal gi [1, 1.125, 2].')
+check(poisson_rand(1, 1, 4), [1, 0.808, 0.664, 0.616, 0.712, 1], 'Svaret skal ha m + 2 tall og begynne med a og slutte med b, men randverdiene skal også brukes i ligningene. poisson_rand(1, 1, 4) skal gi [1, 0.808, 0.664, 0.616, 0.712, 1], altså x**3 - x + 1.')
+check(poisson_rand(2, 0, 3), [2, 1.265625, 0.625, 0.171875, 0], 'Leddet a/h² hører til den første ligningen, F[0]. poisson_rand(2, 0, 3) skal gi [2, 1.265625, 0.625, 0.171875, 0], altså x**3 - 3*x + 2.')
+check(poisson_rand(0, 2, 3), [0, 0.265625, 0.625, 1.171875, 2], 'Leddet b/h² hører til den siste ligningen, F[-1]. poisson_rand(0, 2, 3) skal gi [0, 0.265625, 0.625, 1.171875, 2], altså x**3 + x.')
+check(poisson_rand(-1, 1, 9), __import__('numpy').linspace(0, 1, 11) ** 3 + __import__('numpy').linspace(0, 1, 11) - 1, 'poisson_rand(-1, 1, 9) skal treffe u(x) = x**3 + x - 1 i alle punktene np.linspace(0, 1, 11).')
 
 ## RIGHT ##
 import numpy as np
@@ -225,11 +225,11 @@ def feiltabell(ms):
     return [feil]
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(resultat, [0.0082654170, 0.0020587068], rtol=1e-6, atol=0))(feiltabell([9, 19])), "Lag listen før løkken, og legg til én feil for hver m inne i løkken. feiltabell([9, 19]) skal gi omtrent [0.0083, 0.0021]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 1 and np.allclose(resultat, [0.0082654170], rtol=1e-6, atol=0))(feiltabell([9])), "Med bare én m i listen skal du få én feil. feiltabell([9]) skal gi omtrent [0.0083], som fane 5.4 med m = 9."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 4 and np.allclose(resultat, [0.031915927, 0.0082654170, 0.0020587068, 0.00051420048], rtol=1e-6, atol=0))(feiltabell([4, 9, 19, 39])), "Du skal få én feil for hver m i ms, regnet ut med sin egen m. feiltabell([4, 9, 19, 39]) skal gi omtrent [0.032, 0.0083, 0.0021, 0.00051]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 3 and 3.5 < resultat[0]/resultat[1] < 4.5 and 3.5 < resultat[1]/resultat[2] < 4.5)(feiltabell([9, 19, 39])), "Med ms = [9, 19, 39] halveres h hver gang. Da skal hver feil være omtrent en firedel av den forrige."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(resultat, [0.00051420048, 0.0082654170], rtol=1e-6, atol=0))(feiltabell([39, 9])), "Feilene skal komme i samme rekkefølge som m-verdiene i ms. feiltabell([39, 9]) skal gi omtrent [0.00051, 0.0083]."
+check(feiltabell([9, 19]), [0.008265417, 0.0020587068], 'Lag listen før løkken, og legg til én feil for hver m inne i løkken. feiltabell([9, 19]) skal gi omtrent [0.0083, 0.0021].', tol=1e-06)
+check(feiltabell([9]), [0.008265417], 'Med bare én m i listen skal du få én feil. feiltabell([9]) skal gi omtrent [0.0083], som fane 5.4 med m = 9.', tol=1e-06)
+check(feiltabell([4, 9, 19, 39]), [0.031915927, 0.008265417, 0.0020587068, 0.00051420048], 'Du skal få én feil for hver m i ms, regnet ut med sin egen m. feiltabell([4, 9, 19, 39]) skal gi omtrent [0.032, 0.0083, 0.0021, 0.00051].', tol=1e-06)
+all((check(len(r), 3, 'Med ms = [9, 19, 39] halveres h hver gang. Da skal hver feil være omtrent en firedel av den forrige.') and check(3.5 < r[0] / r[1] < 4.5 and 3.5 < r[1] / r[2] < 4.5, True) for r in [feiltabell([9, 19, 39])]))
+check(feiltabell([39, 9]), [0.00051420048, 0.008265417], 'Feilene skal komme i samme rekkefølge som m-verdiene i ms. feiltabell([39, 9]) skal gi omtrent [0.00051, 0.0083].', tol=1e-06)
 
 ## RIGHT ##
 import numpy as np

@@ -20,10 +20,10 @@ def steg(a, b, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(steg(0, 1, 4)), "n er antall deler, ikke antall punkter. steg(0, 1, 4) skal gi 0.25, som avstanden mellom punktene i np.linspace(0, 1, 5)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(steg(-2, 4, 3)), "Lengden av intervallet er b - a. steg(-2, 4, 3) skal gi 6/3 = 2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2.5)) < 1e-8)(steg(2, 7, 2)), "steg(2, 7, 2) skal gi 2.5. Bruk vanlig divisjon /, ikke //."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1/3)) < 1e-8)(steg(1, 2, 3)), "steg(1, 2, 3) skal gi 1/3, omtrent 0.3333. Ikke rund av svaret."
+check(steg(0, 1, 4), 0.25, 'n er antall deler, ikke antall punkter. steg(0, 1, 4) skal gi 0.25, som avstanden mellom punktene i np.linspace(0, 1, 5).')
+check(steg(-2, 4, 3), 2, 'Lengden av intervallet er b - a. steg(-2, 4, 3) skal gi 6/3 = 2.')
+check(steg(2, 7, 2), 2.5, 'steg(2, 7, 2) skal gi 2.5. Bruk vanlig divisjon /, ikke //.')
+check(steg(1, 2, 3), 1 / 3, 'steg(1, 2, 3) skal gi 1/3, omtrent 0.3333. Ikke rund av svaret.')
 
 ## RIGHT ##
 def steg(a, b, n):
@@ -48,10 +48,10 @@ def forlengs(f, h):
     pass
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [6, 8, 2]))(forlengs(__import__("numpy").array([2, 5, 9, 10]), 0.5)), "Ta neste verdi minus denne verdien og del på h. forlengs(np.array([2, 5, 9, 10]), 0.5) skal gi [6, 8, 2]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 4)(forlengs(__import__("numpy").array([1.0, 2.0, 4.0, 7.0, 11.0]), 1)), "Svaret skal ha ett tall mindre enn f, ett for hvert par av naboer. Med fem verdier i f skal du få fire tall."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(resultat, [-1, 0.5]))(forlengs(__import__("numpy").array([5, 3, 4]), 2)), "Ta verdien til høyre minus verdien til venstre. forlengs(np.array([5, 3, 4]), 2) skal gi [-1, 0.5]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [2, 6, 10]))(forlengs(__import__("numpy").array([0, 0.5, 2, 4.5]), 0.25)), "forlengs(np.array([0, 0.5, 2, 4.5]), 0.25) skal gi [2, 6, 10]. Del hver differanse på h, ikke på et fast tall."
+check(forlengs(__import__('numpy').array([2, 5, 9, 10]), 0.5), [6, 8, 2], 'Ta neste verdi minus denne verdien og del på h. forlengs(np.array([2, 5, 9, 10]), 0.5) skal gi [6, 8, 2].')
+check(__import__('numpy').shape(forlengs(__import__('numpy').array([1.0, 2.0, 4.0, 7.0, 11.0]), 1)), (4,), 'Svaret skal ha ett tall mindre enn f, ett for hvert par av naboer. Med fem verdier i f skal du få fire tall.')
+check(forlengs(__import__('numpy').array([5, 3, 4]), 2), [-1, 0.5], 'Ta verdien til høyre minus verdien til venstre. forlengs(np.array([5, 3, 4]), 2) skal gi [-1, 0.5].')
+check(forlengs(__import__('numpy').array([0, 0.5, 2, 4.5]), 0.25), [2, 6, 10], 'forlengs(np.array([0, 0.5, 2, 4.5]), 0.25) skal gi [2, 6, 10]. Del hver differanse på h, ikke på et fast tall.')
 
 ## RIGHT ##
 def forlengs(f, h):
@@ -77,10 +77,10 @@ def tabell(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (2, 3) and np.allclose(resultat, [[0, 1, 4], [10, 11, 14]]))(tabell(__import__("numpy").array([0, 1, 2]), __import__("numpy").array([0, 10]))), "Rad i hører til y[i], og kolonne j hører til x[j]. tabell(np.array([0, 1, 2]), np.array([0, 10])) skal gi [[0, 1, 4], [10, 11, 14]]."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (3, 5))(tabell(__import__("numpy").linspace(0, 1, 5), __import__("numpy").linspace(0, 2, 3))), "Tabellen skal ha én rad for hver y-verdi og én kolonne for hver x-verdi. Med 5 x-verdier og 3 y-verdier skal formen være (3, 5)."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (3, 5) and abs(resultat[2][1] - 2.0625) < 1e-8 and abs(resultat[1][4] - 2) < 1e-8)(tabell(__import__("numpy").linspace(0, 1, 5), __import__("numpy").linspace(0, 2, 3))), "Med x = np.linspace(0, 1, 5) og y = np.linspace(0, 2, 3) skal F[2, 1] være f(0.25, 2) = 2.0625 og F[1, 4] være f(1, 1) = 2."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (2, 2) and np.allclose(resultat, [[6, 9], [8, 11]]))(tabell(__import__("numpy").array([1, 2]), __import__("numpy").array([5, 7]))), "tabell(np.array([1, 2]), np.array([5, 7])) skal gi [[6, 9], [8, 11]]. Den første raden hører til y = 5."
+check(tabell(__import__('numpy').array([0, 1, 2]), __import__('numpy').array([0, 10])), [[0, 1, 4], [10, 11, 14]], 'Rad i hører til y[i], og kolonne j hører til x[j]. tabell(np.array([0, 1, 2]), np.array([0, 10])) skal gi [[0, 1, 4], [10, 11, 14]].')
+all(check(np.shape(tabell(np.linspace(0, 1, 5), np.linspace(0, 2, 3))), (3, 5), 'Tabellen skal ha én rad for hver y-verdi og én kolonne for hver x-verdi. Med 5 x-verdier og 3 y-verdier skal formen være (3, 5).') for np in [__import__('numpy')])
+all((check(np.shape(r), (3, 5), 'Med x = np.linspace(0, 1, 5) og y = np.linspace(0, 2, 3) skal F[2, 1] være f(0.25, 2) = 2.0625 og F[1, 4] være f(1, 1) = 2.') and check([r[2][1], r[1][4]], [2.0625, 2]) for np in [__import__('numpy')] for r in [tabell(np.linspace(0, 1, 5), np.linspace(0, 2, 3))]))
+check(tabell(__import__('numpy').array([1, 2]), __import__('numpy').array([5, 7])), [[6, 9], [8, 11]], 'tabell(np.array([1, 2]), np.array([5, 7])) skal gi [[6, 9], [8, 11]]. Den første raden hører til y = 5.')
 
 ## RIGHT ##
 def tabell(x, y):
@@ -117,10 +117,10 @@ def derivert_indre(f, a, b, n):
     return (hoyre - midt)/h
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [0.5, 1, 1.5]))(derivert_indre(lambda x: x**2, 0, 1, 4)), "Bruk naboen til venstre og naboen til høyre. Avstanden mellom dem er 2h. derivert_indre(lambda x: x**2, 0, 1, 4) skal gi [0.5, 1, 1.5]."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 9)(derivert_indre(__import__("numpy").sin, 0, 1, 10)), "Det er n - 1 indre punkter. derivert_indre(np.sin, 0, 1, 10) skal gi 9 tall."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 1 and abs(resultat[0] - 16) < 1e-8)(derivert_indre(lambda x: x**3, 0, 4, 2)), "derivert_indre(lambda x: x**3, 0, 4, 2) har bare det indre punktet x = 2, og h = 2. Svaret skal være [16.0], altså (64 - 0)/(2*2)."
-assert (lambda resultat, np=__import__("numpy"): np.ndim(resultat) == 1 and len(resultat) == 99 and np.allclose(resultat, np.cos(np.linspace(0, np.pi, 101)[1:-1]), rtol=0, atol=1e-3))(derivert_indre(__import__("numpy").sin, 0, __import__("numpy").pi, 100)), "Med np.sin på [0, π] og n = 100 skal svaret ligge nær cos(x) i de indre punktene, med feil under 0,001. En sentral differanse er mer nøyaktig enn en forlengs."
+check(derivert_indre(lambda x: x ** 2, 0, 1, 4), [0.5, 1, 1.5], 'Bruk naboen til venstre og naboen til høyre. Avstanden mellom dem er 2h. derivert_indre(lambda x: x**2, 0, 1, 4) skal gi [0.5, 1, 1.5].')
+check(__import__('numpy').shape(derivert_indre(__import__('numpy').sin, 0, 1, 10)), (9,), 'Det er n - 1 indre punkter. derivert_indre(np.sin, 0, 1, 10) skal gi 9 tall.')
+check(derivert_indre(lambda x: x ** 3, 0, 4, 2), [16], 'derivert_indre(lambda x: x**3, 0, 4, 2) har bare det indre punktet x = 2, og h = 2. Svaret skal være [16.0], altså (64 - 0)/(2*2).')
+all(check(derivert_indre(np.sin, 0, np.pi, 100), np.cos(np.linspace(0, np.pi, 101)[1:-1]), 'Med np.sin på [0, π] og n = 100 skal svaret ligge nær cos(x) i de indre punktene, med feil under 0,001. En sentral differanse er mer nøyaktig enn en forlengs.', tol=0.001) for np in [__import__('numpy')])
 
 ## RIGHT ##
 def derivert_indre(f, a, b, n):
@@ -164,10 +164,10 @@ def partiell_y(f, nx, ny):
     return (Z[:, 1:] - Z[:, :-1])/h
 
 ## TESTS ##
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (2, 2) and np.allclose(resultat, 3))(partiell_y(lambda x, y: x + 3*y, 2, 3)), "I y-retningen går vi fra én rad til neste og deler på k. partiell_y(lambda x, y: x + 3*y, 2, 3) skal gi [[3, 3], [3, 3]]."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (2, 5))(partiell_y(lambda x, y: x*y, 5, 3)), "Vi mister den siste raden, ikke den siste kolonnen. Med nx = 5 og ny = 3 skal svaret ha formen (2, 5)."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (2, 5) and np.allclose(resultat, [[0, 0.25, 0.5, 0.75, 1]]*2))(partiell_y(lambda x, y: x*y, 5, 3)), "For f(x, y) = x*y er f_y = x. Med nx = 5 og ny = 3 skal begge radene være [0, 0.25, 0.5, 0.75, 1]."
-assert (lambda resultat, np=__import__("numpy"): np.shape(resultat) == (4, 3) and np.allclose(resultat, [[0.25]*3, [0.75]*3, [1.25]*3, [1.75]*3]))(partiell_y(lambda x, y: y**2, 3, 5)), "For f(x, y) = y**2 med nx = 3 og ny = 5 er k = 0.25. Svaret skal ha 4 rader, og den første raden skal være [0.25, 0.25, 0.25]."
+check(partiell_y(lambda x, y: x + 3 * y, 2, 3), __import__('numpy').full((2, 2), 3), 'I y-retningen går vi fra én rad til neste og deler på k. partiell_y(lambda x, y: x + 3*y, 2, 3) skal gi [[3, 3], [3, 3]].')
+check(__import__('numpy').shape(partiell_y(lambda x, y: x * y, 5, 3)), (2, 5), 'Vi mister den siste raden, ikke den siste kolonnen. Med nx = 5 og ny = 3 skal svaret ha formen (2, 5).')
+check(partiell_y(lambda x, y: x * y, 5, 3), [[0, 0.25, 0.5, 0.75, 1]] * 2, 'For f(x, y) = x*y er f_y = x. Med nx = 5 og ny = 3 skal begge radene være [0, 0.25, 0.5, 0.75, 1].')
+check(partiell_y(lambda x, y: y ** 2, 3, 5), [[0.25] * 3, [0.75] * 3, [1.25] * 3, [1.75] * 3], 'For f(x, y) = y**2 med nx = 3 og ny = 5 er k = 0.25. Svaret skal ha 4 rader, og den første raden skal være [0.25, 0.25, 0.25].')
 
 ## RIGHT ##
 def partiell_y(f, nx, ny):

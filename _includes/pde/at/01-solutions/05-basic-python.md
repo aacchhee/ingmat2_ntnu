@@ -19,10 +19,10 @@ def startpunkt(x, t, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (7)) < 1e-8)(startpunkt(1, 2, 3)), "Løsningen er u(x,t) = g(x + ct). Tallet inni g er startpunktet. startpunkt(1, 2, 3) skal gi 7."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - forventet) < 1e-8)(startpunkt(*argumenter)) for argumenter, forventet in (((3, 0, 2), 3), ((4, 2, 0), 4))), "Når t = 0 eller c = 0, har ingenting flyttet seg. startpunkt(3, 0, 2) skal gi 3, og startpunkt(4, 2, 0) skal gi 4."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(startpunkt(-1, 0.5, -2)), "Med c < 0 går profilen mot høyre, så verdien kom fra venstre. startpunkt(-1, 0.5, -2) skal gi -2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.5)) < 1e-8)(startpunkt(0, 0.5, 3)), "startpunkt(0, 0.5, 3) skal gi 1.5."
+check(startpunkt(1, 2, 3), 7, 'Løsningen er u(x,t) = g(x + ct). Tallet inni g er startpunktet. startpunkt(1, 2, 3) skal gi 7.')
+all((check(startpunkt(*argumenter), forventet, 'Når t = 0 eller c = 0, har ingenting flyttet seg. startpunkt(3, 0, 2) skal gi 3, og startpunkt(4, 2, 0) skal gi 4.') for argumenter, forventet in (((3, 0, 2), 3), ((4, 2, 0), 4))))
+check(startpunkt(-1, 0.5, -2), -2, 'Med c < 0 går profilen mot høyre, så verdien kom fra venstre. startpunkt(-1, 0.5, -2) skal gi -2.')
+check(startpunkt(0, 0.5, 3), 1.5, 'startpunkt(0, 0.5, 3) skal gi 1.5.')
 
 ## RIGHT ##
 def startpunkt(x, t, c):
@@ -51,11 +51,11 @@ def profil(t, c, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(__import__("math").pi/2, 1, 5), (1, 0, -1, 0, 1)), "Regn ut sin(x + ct) i hvert punkt x. profil(np.pi/2, 1, 5) skal gi fem tall, 1, 0, -1, 0, 1: profilen har flyttet seg π/2 mot venstre."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(0, c, n), [__import__("math").sin(2*__import__("math").pi*j/(n - 1)) for j in range(n)]) for c, n in ((1, 5), (2, 9), (-1, 2))), "Du skal ha n tall, ett for hvert punkt fra np.linspace(0, 2*np.pi, n). Ved t = 0 er profilen sin x, så profil(0, 1, 5) skal gi 0, 1, 0, -1, 0."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(__import__("math").pi/4, 2, 3), (1, -1, 1)), "Husk faktoren c foran t. profil(np.pi/4, 2, 3) skal gi 1, -1, 1."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(1, -1, 9), [__import__("math").sin(2*__import__("math").pi*j/8 - 1) for j in range(9)]), "Med c < 0 går profilen mot høyre. profil(1, -1, 9) skal gi sin(x - 1) i de 9 punktene."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(0.5, 3, 4), [__import__("math").sin(2*__import__("math").pi*j/3 + 1.5) for j in range(4)]), "profil(0.5, 3, 4) skal gi sin(x + 1.5) i de 4 punktene 0, 2π/3, 4π/3 og 2π."
+check(profil(__import__('math').pi / 2, 1, 5), (1, 0, -1, 0, 1), 'Regn ut sin(x + ct) i hvert punkt x. profil(np.pi/2, 1, 5) skal gi fem tall, 1, 0, -1, 0, 1: profilen har flyttet seg π/2 mot venstre.')
+all((check(profil(0, c, n), [__import__('math').sin(2 * __import__('math').pi * j / (n - 1)) for j in range(n)], 'Du skal ha n tall, ett for hvert punkt fra np.linspace(0, 2*np.pi, n). Ved t = 0 er profilen sin x, så profil(0, 1, 5) skal gi 0, 1, 0, -1, 0.') for c, n in ((1, 5), (2, 9), (-1, 2))))
+check(profil(__import__('math').pi / 4, 2, 3), (1, -1, 1), 'Husk faktoren c foran t. profil(np.pi/4, 2, 3) skal gi 1, -1, 1.')
+check(profil(1, -1, 9), [__import__('math').sin(2 * __import__('math').pi * j / 8 - 1) for j in range(9)], 'Med c < 0 går profilen mot høyre. profil(1, -1, 9) skal gi sin(x - 1) i de 9 punktene.')
+check(profil(0.5, 3, 4), [__import__('math').sin(2 * __import__('math').pi * j / 3 + 1.5) for j in range(4)], 'profil(0.5, 3, 4) skal gi sin(x + 1.5) i de 4 punktene 0, 2π/3, 4π/3 og 2π.')
 
 ## RIGHT ##
 import numpy as np
@@ -94,10 +94,10 @@ def euler_liste(y0, h, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(euler_liste(1, 0.1, 3), (1, -9, 81, -729)), "Hvert nytt tall regnes ut fra det forrige med y_(k+1) = y_k - h*100*y_k. euler_liste(1, 0.1, 3) skal gi [1, -9, 81, -729]."
-assert (lambda lang, tom: (isinstance(lang, (list, tuple)) or getattr(lang, "shape", None) == (5,)) and len(lang) == 5 and (isinstance(tom, (list, tuple)) or getattr(tom, "shape", None) == (1,)) and len(tom) == 1 and isinstance(tom[0], __import__("numbers").Real) and abs(tom[0] - 5) < 1e-8)(euler_liste(2, 0.01, 4), euler_liste(5, 0.02, 0)), "Listen skal ha n + 1 tall og begynne med y0. euler_liste(2, 0.01, 4) skal gi 5 tall, og euler_liste(5, 0.02, 0) skal gi [5]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(euler_liste(2, 0.001, 2), (2, 1.8, 1.62)), "Med et lite steg avtar tallene. euler_liste(2, 0.001, 2) skal gi [2, 1.8, 1.62]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(euler_liste(3, 0.02, 4), (3, -3, 3, -3, 3)), "Med h = 0.02 ganger hvert steg med 1 - 0.02*100 = -1. euler_liste(3, 0.02, 4) skal gi [3, -3, 3, -3, 3]."
+check(euler_liste(1, 0.1, 3), (1, -9, 81, -729), 'Hvert nytt tall regnes ut fra det forrige med y_(k+1) = y_k - h*100*y_k. euler_liste(1, 0.1, 3) skal gi [1, -9, 81, -729].')
+check(__import__('numpy').shape(euler_liste(2, 0.01, 4)), (5,), 'Listen skal ha n + 1 tall og begynne med y0. euler_liste(2, 0.01, 4) skal gi 5 tall, og euler_liste(5, 0.02, 0) skal gi [5].') and check(euler_liste(5, 0.02, 0), [5])
+check(euler_liste(2, 0.001, 2), (2, 1.8, 1.62), 'Med et lite steg avtar tallene. euler_liste(2, 0.001, 2) skal gi [2, 1.8, 1.62].')
+check(euler_liste(3, 0.02, 4), (3, -3, 3, -3, 3), 'Med h = 0.02 ganger hvert steg med 1 - 0.02*100 = -1. euler_liste(3, 0.02, 4) skal gi [3, -3, 3, -3, 3].')
 
 ## RIGHT ##
 def euler_liste(y0, h, n):
@@ -142,11 +142,11 @@ def bilder(c, dt, n):
     return liste
 
 ## TESTS ##
-assert (lambda resultat, tider: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 2) and len(resultat) == len(tider) and all((isinstance(rad, (list, tuple)) or getattr(rad, "shape", None) == (9,)) and len(rad) == 9 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - __import__("math").sin(2*__import__("math").pi*j/8 + 1*t)) < 1e-8 for j, a in enumerate(rad)) for rad, t in zip(resultat, tider)))(bilder(1, __import__("math").pi/2, 3), (0, __import__("math").pi/2, __import__("math").pi)), "Bilde nummer 0 skal være startprofilen ved t = 0. bilder(1, np.pi/2, 3) skal gi bildene ved t = 0, π/2 og π. Det første tallet i bildene skal være 0, 1 og 0."
-assert all((lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 2) and len(resultat) == n and all((isinstance(rad, (list, tuple)) or getattr(rad, "shape", None) == (9,)) and len(rad) == 9 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and (c != 0 or abs(a - __import__("math").sin(2*__import__("math").pi*j/8)) < 1e-8) for j, a in enumerate(rad)) for rad in resultat))(bilder(c, dt, n)) for c, dt, n in ((2, 0.1, 4), (0, 0.3, 2), (1, 0.5, 1))), "Listen skal ha n bilder med 9 tall i hvert. bilder(2, 0.1, 4) skal gi 4 bilder. Med c = 0 står profilen stille, så alle bildene i bilder(0, 0.3, 2) skal være sin x."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 2) and len(resultat) == 4 and (isinstance(resultat[0], (list, tuple)) or getattr(resultat[0], "shape", None) == (9,)) and len(resultat[0]) == 9 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - __import__("math").sin(2*__import__("math").pi*j/8)) < 1e-8 for j, a in enumerate(resultat[0])))(bilder(2, 0.1, 4)), "Det første bildet skal være startprofilen. bilder(2, 0.1, 4)[0] skal gi sin x i de 9 punktene."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 2) and len(resultat) == 4 and (isinstance(resultat[3], (list, tuple)) or getattr(resultat[3], "shape", None) == (9,)) and len(resultat[3]) == 9 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - __import__("math").sin(2*__import__("math").pi*j/8 + 2*0.3)) < 1e-8 for j, a in enumerate(resultat[3])))(bilder(2, 0.1, 4)), "Bilde nummer 3 hører til tiden t = 3*0.1 = 0.3. bilder(2, 0.1, 4)[3] skal gi sin(x + 0.6)."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 2) and len(resultat) == 5 and all((isinstance(rad, (list, tuple)) or getattr(rad, "shape", None) == (9,)) and len(rad) == 9 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - __import__("math").sin(2*__import__("math").pi*j/8 - 0.5*i)) < 1e-8 for j, a in enumerate(rad)) for i, rad in enumerate(resultat)))(bilder(-1, 0.5, 5)), "Med c < 0 går profilen mot høyre. I bilder(-1, 0.5, 5) skal bilde nummer i være sin(x - 0.5*i)."
+check(bilder(1, np.pi / 2, 3), [[np.sin(2 * np.pi * j / 8 + t) for j in range(9)] for t in (0, np.pi / 2, np.pi)], 'Bilde nummer 0 skal være startprofilen ved t = 0. bilder(1, np.pi/2, 3) skal gi bildene ved t = 0, π/2 og π. Det første tallet i bildene skal være 0, 1 og 0.')
+all((check(np.shape(r), (n, 9), 'Listen skal ha n bilder med 9 tall i hvert. bilder(2, 0.1, 4) skal gi 4 bilder. Med c = 0 står profilen stille, så alle bildene i bilder(0, 0.3, 2) skal være sin x.') and (c != 0 or check(r, [np.sin(np.pi * np.arange(9) / 4)] * n)) for c, dt, n in ((2, 0.1, 4), (0, 0.3, 2), (1, 0.5, 1)) for r in [bilder(c, dt, n)]))
+all((check(len(r), 4, 'Det første bildet skal være startprofilen. bilder(2, 0.1, 4)[0] skal gi sin x i de 9 punktene.') and check(r[0], np.sin(np.pi * np.arange(9) / 4)) for r in [bilder(2, 0.1, 4)]))
+all((check(len(r), 4, 'Bilde nummer 3 hører til tiden t = 3*0.1 = 0.3. bilder(2, 0.1, 4)[3] skal gi sin(x + 0.6).') and check(r[3], np.sin(np.pi * np.arange(9) / 4 + 0.6)) for r in [bilder(2, 0.1, 4)]))
+check(bilder(-1, 0.5, 5), [np.sin(2 * np.pi * np.arange(9) / 8 - 0.5 * i) for i in range(5)], 'Med c < 0 går profilen mot høyre. I bilder(-1, 0.5, 5) skal bilde nummer i være sin(x - 0.5*i).')
 
 ## RIGHT ##
 import numpy as np
@@ -195,11 +195,11 @@ def rest(k, c):
     return ut - c*ux
 
 ## TESTS ##
-assert (lambda np: (lambda X, T, resultat: np.shape(resultat) == (5, 9) and np.allclose(resultat, 0*X, rtol=0, atol=1e-8))(*np.meshgrid(np.linspace(0, 2*np.pi, 9), np.linspace(0, 1, 5)), rest(2, 2)))(__import__("numpy")), "Deriver sin(x + kt) med hensyn på t, og husk den indre deriverte. rest(2, 2) skal gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x."
-assert (lambda np: (lambda X, T: np.shape(rest(1, 1)) == (5, 9) and np.allclose(rest(1, 1), 0*X, rtol=0, atol=1e-8) and np.shape(rest(1, 3)) == (5, 9) and np.allclose(rest(1, 3), -2*np.cos(X + T), rtol=0, atol=1e-8))(*np.meshgrid(np.linspace(0, 2*np.pi, 9), np.linspace(0, 1, 5))))(__import__("numpy")), "Behold rutenettet med 5 rader og 9 kolonner. rest(1, 1) skal gi bare nuller, og rest(1, 3) skal gi -2 i punktet (0, 0)."
-assert (lambda np: (lambda X, T, resultat: np.shape(resultat) == (5, 9) and np.allclose(resultat, np.cos(X + 2*T), rtol=0, atol=1e-8))(*np.meshgrid(np.linspace(0, 2*np.pi, 9), np.linspace(0, 1, 5)), rest(2, 1)))(__import__("numpy")), "sin(x + 2t) løser ikke u_t = u_x. rest(2, 1) skal gi 1 i punktet (0, 0), ikke 0."
-assert (lambda np: (lambda X, T, resultat: np.shape(resultat) == (5, 9) and np.allclose(resultat, 0*X, rtol=0, atol=1e-8))(*np.meshgrid(np.linspace(0, 2*np.pi, 9), np.linspace(0, 1, 5)), rest(-2, -2)))(__import__("numpy")), "Med k = c = -2 er u en løsning. rest(-2, -2) skal gi bare nuller."
-assert (lambda np: (lambda X, T, resultat: np.shape(resultat) == (5, 9) and np.allclose(resultat, 3*np.cos(X + 3*T), rtol=0, atol=1e-8))(*np.meshgrid(np.linspace(0, 2*np.pi, 9), np.linspace(0, 1, 5)), rest(3, 0)))(__import__("numpy")), "Med c = 0 er resten bare u_t. rest(3, 0) skal gi 3 i punktet (0, 0)."
+check(rest(2, 2), np.zeros((5, 9)), 'Deriver sin(x + kt) med hensyn på t, og husk den indre deriverte. rest(2, 2) skal gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x.')
+check(rest(1, 1), np.zeros((5, 9)), 'Behold rutenettet med 5 rader og 9 kolonner. rest(1, 1) skal gi bare nuller, og rest(1, 3) skal gi -2 i punktet (0, 0).') and check(rest(1, 3), -2 * np.cos(np.add.outer(np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))))
+check(rest(2, 1), np.cos(np.add.outer(2 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'sin(x + 2t) løser ikke u_t = u_x. rest(2, 1) skal gi 1 i punktet (0, 0), ikke 0.')
+check(rest(-2, -2), np.zeros((5, 9)), 'Med k = c = -2 er u en løsning. rest(-2, -2) skal gi bare nuller.')
+check(rest(3, 0), 3 * np.cos(np.add.outer(3 * np.linspace(0, 1, 5), np.linspace(0, 2 * np.pi, 9))), 'Med c = 0 er resten bare u_t. rest(3, 0) skal gi 3 i punktet (0, 0).')
 
 ## RIGHT ##
 import numpy as np

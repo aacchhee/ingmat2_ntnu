@@ -20,10 +20,10 @@ def tid(start, sted, c):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(tid(2, 8, 2)), "Toppen må flytte seg sted − start meter, og den flytter seg c meter hvert sekund. `tid(2, 8, 2)` skal gi 3, som i fane 5.1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(tid(1, 7, 4)), "`tid(1, 7, 4)` skal gi 1,5, fordi toppen flytter seg 6 m med 4 m/s."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(tid(0, 3, 2)), "Vann fra innløpet ved 0 m bruker 1,5 s på 3 m med 2 m/s, som i fane 5.2. `tid(0, 3, 2)` skal gi 1,5."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.25)) < 1e-8)(tid(2.5, 5, 2)), "Ikke rund av svaret. `tid(2.5, 5, 2)` skal gi 1,25."
+check(tid(2, 8, 2), 3, 'Toppen må flytte seg sted − start meter, og den flytter seg c meter hvert sekund. `tid(2, 8, 2)` skal gi 3, som i fane 5.1.')
+check(tid(1, 7, 4), 1.5, '`tid(1, 7, 4)` skal gi 1,5, fordi toppen flytter seg 6 m med 4 m/s.')
+check(tid(0, 3, 2), 1.5, 'Vann fra innløpet ved 0 m bruker 1,5 s på 3 m med 2 m/s, som i fane 5.2.')
+check(tid(2.5, 5, 2), 1.25, 'Ikke rund av svaret.')
 
 ## RIGHT ##
 def tid(start, sted, c):
@@ -56,10 +56,10 @@ def profil(x, c, t):
     pass
 
 ## TESTS ##
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(profil(__import__("numpy").array([7.5, 8, 8.5]), 2, 3), [0.5, 1, 0.5]), "Spor vannet bakover: bruk x − ct, ikke x + ct. Svaret skal ha like mange tall som x. `profil(np.array([7.5, 8, 8.5]), 2, 3)` skal gi [0.5, 1, 0.5]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(profil(__import__("numpy").linspace(0, 4, 9), -1, 1), [0, 0.5, 1, 0.5, 0, 0, 0, 0, 0]), "Med negativ c flytter flekken seg mot venstre, og fargestyrken er aldri negativ. `profil(np.linspace(0, 4, 9), -1, 1)` skal gi [0, 0.5, 1, 0.5, 0, 0, 0, 0, 0]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(profil(__import__("numpy").linspace(0, 10, 21), 2, 1.2), [0]*7 + [0.1, 0.6, 0.9, 0.4] + [0]*10), "Etter 1,2 s med c = 2 m/s er toppen ved 4,4 m, mellom to punkter. `profil(np.linspace(0, 10, 21), 2, 1.2)` skal gi 0 overalt unntatt i de fire punktene fra 3,5 m til 5 m, der svaret er `[0.1, 0.6, 0.9, 0.4]`."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(profil(__import__("numpy").linspace(0, 10, 21), -1.5, 0.4), [0, 0.1, 0.6, 0.9, 0.4] + [0]*16), "Med c = −1,5 m/s er toppen ved 1,4 m etter 0,4 s, mellom to punkter. `profil(np.linspace(0, 10, 21), -1.5, 0.4)` skal gi 0 overalt unntatt i de fire punktene fra 0,5 m til 2 m, der svaret er `[0.1, 0.6, 0.9, 0.4]`."
+check(profil(__import__('numpy').array([7.5, 8, 8.5]), 2, 3), [0.5, 1, 0.5], 'Spor vannet bakover: bruk x − ct, ikke x + ct. Svaret skal ha like mange tall som x.')
+check(profil(__import__('numpy').linspace(0, 4, 9), -1, 1), [0, 0.5, 1, 0.5, 0, 0, 0, 0, 0], 'Med negativ c flytter flekken seg mot venstre, og fargestyrken er aldri negativ.')
+check(profil(__import__('numpy').linspace(0, 10, 21), 2, 1.2), [0] * 7 + [0.1, 0.6, 0.9, 0.4] + [0] * 10, 'Etter 1,2 s med c = 2 m/s er toppen ved 4,4 m, mellom to punkter. `profil(np.linspace(0, 10, 21), 2, 1.2)` skal gi 0 overalt unntatt i de fire punktene fra 3,5 m til 5 m, der svaret er `[0.1, 0.6, 0.9, 0.4]`.')
+check(profil(__import__('numpy').linspace(0, 10, 21), -1.5, 0.4), [0, 0.1, 0.6, 0.9, 0.4] + [0] * 16, 'Med c = −1,5 m/s er toppen ved 1,4 m etter 0,4 s, mellom to punkter. `profil(np.linspace(0, 10, 21), -1.5, 0.4)` skal gi 0 overalt unntatt i de fire punktene fra 0,5 m til 2 m, der svaret er `[0.1, 0.6, 0.9, 0.4]`.')
 
 ## RIGHT ##
 import numpy as np
@@ -92,10 +92,10 @@ def kopier_steg(u, inn):
     pass
 
 ## TESTS ##
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(kopier_steg(__import__("numpy").array([0, 1, 0.5, 0]), 0.3), [0.3, 0, 1, 0.5]), "Plass 0 skal få inn, og plass i skal få den gamle verdien på plass i − 1. Svaret skal ha like mange tall som u. `kopier_steg(np.array([0, 1, 0.5, 0]), 0.3)` skal gi [0.3, 0, 1, 0.5]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(kopier_steg(__import__("numpy").array([0.2, 0.4, 0.6, 0.8, 1.0]), 0), [0, 0.2, 0.4, 0.6, 0.8]), "Alle verdiene flytter seg én plass mot høyre, og den siste gamle verdien renner ut. `kopier_steg(np.array([0.2, 0.4, 0.6, 0.8, 1.0]), 0)` skal gi [0, 0.2, 0.4, 0.6, 0.8]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(kopier_steg(kopier_steg(kopier_steg(__import__("numpy").array([0, 1.0, 0, 0, 0]), 0.3), 0.3), 0.3), [0.3, 0.3, 0.3, 0, 1]), "Med `inn = 0.3` kommer farget vann inn bak flekken, som i fane 5.3. Tre steg fra [0, 1, 0, 0, 0] skal gi [0.3, 0.3, 0.3, 0, 1], og da har toppen nådd utløpet."
-assert (lambda u: (lambda r: hasattr(r, "__len__") and len(r) == 3 and list(u) == [0, 1, 0])(kopier_steg(u, 0.5)))(__import__("numpy").array([0, 1.0, 0])), "Funksjonen skal ikke endre u. I fane 5.3 lagrer vi hver rad i bilder, og da må den gamle raden være uendret. Lag en kopi med u.copy() før du endrer noe."
+check(kopier_steg(__import__('numpy').array([0, 1, 0.5, 0]), 0.3), [0.3, 0, 1, 0.5], 'Plass 0 skal få inn, og plass i skal få den gamle verdien på plass i − 1. Svaret skal ha like mange tall som u.')
+check(kopier_steg(__import__('numpy').array([0.2, 0.4, 0.6, 0.8, 1.0]), 0), [0, 0.2, 0.4, 0.6, 0.8], 'Alle verdiene flytter seg én plass mot høyre, og den siste gamle verdien renner ut.')
+check(kopier_steg(kopier_steg(kopier_steg(__import__('numpy').array([0, 1.0, 0, 0, 0]), 0.3), 0.3), 0.3), [0.3, 0.3, 0.3, 0, 1], 'Med `inn = 0.3` kommer farget vann inn bak flekken, som i fane 5.3. Tre steg fra [0, 1, 0, 0, 0] skal gi [0.3, 0.3, 0.3, 0, 1], og da har toppen nådd utløpet.')
+all((check(len(kopier_steg(u, 0.5)), 3, 'Funksjonen skal ikke endre u. I fane 5.3 lagrer vi hver rad i bilder, og da må den gamle raden være uendret. Lag en kopi med u.copy() før du endrer noe.') and check(u, [0, 1, 0]) for u in [np.array([0, 1.0, 0])]))
 
 ## RIGHT ##
 import numpy as np
@@ -143,11 +143,11 @@ def oppstrom(u, nu, m):
     return u
 
 ## TESTS ##
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 0, 1, 0.0]), 0.5, 1), [0, 0, 0.5, 0.5]), "Vannet skal renne fritt ut, så også det siste punktet skal få ny verdi med formelen. Bare plass 0 er fast. `oppstrom(np.array([0, 0, 1, 0.0]), 0.5, 1)` skal gi [0, 0, 0.5, 0.5]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 0.5, 0.5, 1.0]), 0.5, 2), [0, 0.125, 0.375, 0.625]), "Alle punktene fra plass 1 til og med det siste skal få ny verdi med formelen. Da renner også fargen ved utløpet ut. `oppstrom(np.array([0, 0.5, 0.5, 1.0]), 0.5, 2)` skal gi [0, 0.125, 0.375, 0.625]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").maximum(0, 1-abs(__import__("numpy").linspace(0, 10, 21)-2)), 1, 16), [0]*19 + [0.5, 1]), "Start med trekanten fra fane 5.4 på 21 punkter, med h = 0,5 m. Med ν = 1 og c = 2 m/s er Δt = 0,25 s, så 16 steg tar oss til 4 s. Da skal toppen 1 være ved utløpet, som i fane 5.1. Svaret skal slutte med `0.5, 1` og være 0 ellers."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 0.5, 1, 0.5, 0]), 0.8, 3), [0, 0.004, 0.056, 0.292, 0.688]), "`oppstrom(np.array([0, 0.5, 1, 0.5, 0]), 0.8, 3)` skal gi [0, 0.004, 0.056, 0.292, 0.688]."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 1.0, 0, 0, 0]), 1, 2), [0, 0, 0, 1, 0]) and (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 1.0, 0, 0, 0, 0]), 0.5, 2), [0, 0.25, 0.5, 0.25, 0, 0]) and (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(oppstrom(__import__("numpy").array([0, 1.0, 0, 0, 0]), 0.5, 0), [0, 1, 0, 0, 0]), "Innløpet og formelen skal virke som før. `oppstrom(np.array([0, 1.0, 0, 0, 0]), 1, 2)` skal gi [0, 0, 0, 1, 0], `oppstrom(np.array([0, 1.0, 0, 0, 0, 0]), 0.5, 2)` skal gi [0, 0.25, 0.5, 0.25, 0, 0], og med m = 0 skal du få tilbake u."
+check(oppstrom(__import__('numpy').array([0, 0, 1, 0.0]), 0.5, 1), [0, 0, 0.5, 0.5], 'Vannet skal renne fritt ut, så også det siste punktet skal få ny verdi med formelen. Bare plass 0 er fast.')
+check(oppstrom(__import__('numpy').array([0, 0.5, 0.5, 1.0]), 0.5, 2), [0, 0.125, 0.375, 0.625], 'Alle punktene fra plass 1 til og med det siste skal få ny verdi med formelen. Da renner også fargen ved utløpet ut.')
+check(oppstrom(__import__('numpy').maximum(0, 1 - abs(__import__('numpy').linspace(0, 10, 21) - 2)), 1, 16), [0] * 19 + [0.5, 1], 'Start med trekanten fra fane 5.4 på 21 punkter, med h = 0,5 m. Med ν = 1 og c = 2 m/s er Δt = 0,25 s, så 16 steg tar oss til 4 s. Da skal toppen 1 være ved utløpet, som i fane 5.1. Svaret skal slutte med `0.5, 1` og være 0 ellers.')
+check(oppstrom(__import__('numpy').array([0, 0.5, 1, 0.5, 0]), 0.8, 3), [0, 0.004, 0.056, 0.292, 0.688])
+all(check(oppstrom(np.array([0, 1.0, 0, 0, 0]), 1, 2), [0, 0, 0, 1, 0], 'Innløpet og formelen skal virke som før. `oppstrom(np.array([0, 1.0, 0, 0, 0]), 1, 2)` skal gi [0, 0, 0, 1, 0], `oppstrom(np.array([0, 1.0, 0, 0, 0, 0]), 0.5, 2)` skal gi [0, 0.25, 0.5, 0.25, 0, 0], og med m = 0 skal du få tilbake u.') and check(oppstrom(np.array([0, 1.0, 0, 0, 0, 0]), 0.5, 2), [0, 0.25, 0.5, 0.25, 0, 0], 'Innløpet og formelen skal virke som før. `oppstrom(np.array([0, 1.0, 0, 0, 0]), 1, 2)` skal gi [0, 0, 0, 1, 0], `oppstrom(np.array([0, 1.0, 0, 0, 0, 0]), 0.5, 2)` skal gi [0, 0.25, 0.5, 0.25, 0, 0], og med m = 0 skal du få tilbake u.') and check(oppstrom(np.array([0, 1.0, 0, 0, 0]), 0.5, 0), [0, 1, 0, 0, 0], 'Innløpet og formelen skal virke som før. `oppstrom(np.array([0, 1.0, 0, 0, 0]), 1, 2)` skal gi [0, 0, 0, 1, 0], `oppstrom(np.array([0, 1.0, 0, 0, 0, 0]), 0.5, 2)` skal gi [0, 0.25, 0.5, 0.25, 0, 0], og med m = 0 skal du få tilbake u.') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -203,11 +203,11 @@ def maalinger(n, m):
     return verdier
 
 ## TESTS ##
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(maalinger(20, 20), [0]*11 + [0.5, 1, 0.5] + [0]*7), "Måleren står ved 8 m, og plass nummer i ligger ved x = i·h. Med n = 20 er h = 0,5 m. `maalinger(20, 20)` skal gi 21 tall, og toppen 1 skal komme i måling nummer 12, ved 3 s."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(maalinger(40, 40), [0]*21 + [0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25] + [0]*13), "Koden skal virke for alle n. Med n = 40 er h = 0,25 m. `maalinger(40, 40)` skal gi 41 tall, og toppen 1 skal komme i måling nummer 24, ved 3 s."
-assert (lambda v: hasattr(v, "__len__") and len(v) == 41 and abs(v[20] - 0.237188339) < 1e-6 and abs(v[24] - 0.309962034) < 1e-6 and abs(v[32] - 0.108031528) < 1e-6)(maalinger(20, 40)), "Med n = 20 og m = 40 er ν = 0,5. Da blir toppen ved måleren lavere og bredere (numerisk diffusjon, fane 5.4). `maalinger(20, 40)` skal gi 41 tall, og målingen ved 3 s (nummer 24) skal være omtrent 0,310."
-assert (lambda v: hasattr(v, "__len__") and len(v) == 81 and abs(v[40] - 0.239827294) < 1e-6 and abs(v[48] - 0.416473717) < 1e-6 and abs(v[64] - 0.066372580) < 1e-6)(maalinger(40, 80)), "Med n = 40 og m = 80 er også ν = 0,5, men h er bare 0,25 m. `maalinger(40, 80)` skal gi 81 tall, og målingen ved 3 s (nummer 48) skal være omtrent 0,416."
-assert (lambda r, y: hasattr(r, "__len__") and len(r) == len(y) and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, y)))(maalinger(10, 10), [0]*6 + [1] + [0]*4), "Med n = 10 er h = 1 m, og da ligger plass nummer 8 ved 8 m. `maalinger(10, 10)` skal gi 11 tall med toppen 1 i måling nummer 6, ved 3 s."
+check(maalinger(20, 20), [0] * 11 + [0.5, 1, 0.5] + [0] * 7, 'Måleren står ved 8 m, og plass nummer i ligger ved x = i·h. Med n = 20 er h = 0,5 m.')
+check(maalinger(40, 40), [0] * 21 + [0.25, 0.5, 0.75, 1, 0.75, 0.5, 0.25] + [0] * 13, 'Koden skal virke for alle n. Med n = 40 er h = 0,25 m.')
+all((check(len(r), 41, 'Med n = 20 og m = 40 er ν = 0,5. Da blir toppen ved måleren lavere og bredere (numerisk diffusjon, fane 5.4). skal være omtrent 0,310.') and check([r[20], r[24], r[32]], [0.237188339, 0.309962034, 0.108031528], tol=1e-06) for r in [maalinger(20, 40)]))
+all((check(len(r), 81, 'Med n = 40 og m = 80 er også ν = 0,5, men h er bare 0,25 m. skal være omtrent 0,416.') and check([r[40], r[48], r[64]], [0.239827294, 0.416473717, 0.06637258], tol=1e-06) for r in [maalinger(40, 80)]))
+check(maalinger(10, 10), [0] * 6 + [1] + [0] * 4, 'Med n = 10 er h = 1 m, og da ligger plass nummer 8 ved 8 m. `maalinger(10, 10)` skal gi 11 tall med toppen 1 i måling nummer 6, ved 3 s.')
 
 ## RIGHT ##
 import numpy as np

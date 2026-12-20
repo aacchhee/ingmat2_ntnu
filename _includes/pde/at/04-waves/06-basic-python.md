@@ -19,10 +19,10 @@ def fluks(u):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(fluks(-2)), "Fluksen er halvparten av kvadratet: `fluks(-2)` skal gi (-2)**2/2 = 2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-8)(fluks(3)), "`fluks(3)` skal gi 4.5. Del kvadratet på 2."
-assert all(isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - fasit) < 1e-8 for resultat, fasit in ((fluks(0.5), 0.125), (fluks(0), 0))), "`fluks(0.5)` skal gi 0.125, og `fluks(0)` skal gi 0."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(fluks(__import__("numpy").array([-1.0, 0.0, 2.0])), [0.5, 0, 2]), "`fluks(np.array([-1.0, 0.0, 2.0]))` skal gi en array med verdiene 0.5, 0 og 2. Bruk `**`, så virker koden for hele arrayen."
+check(fluks(-2), 2, 'Fluksen er halvparten av kvadratet: `fluks(-2)` skal gi (-2)**2/2 = 2.')
+check(fluks(3), 4.5, 'Del kvadratet på 2.')
+all((check(resultat, fasit) for resultat, fasit in ((fluks(0.5), 0.125), (fluks(0), 0))))
+check(fluks(__import__('numpy').array([-1.0, 0.0, 2.0])), [0.5, 0, 2], '`fluks(np.array([-1.0, 0.0, 2.0]))` skal gi en array med verdiene 0.5, 0 og 2. Bruk `**`, så virker koden for hele arrayen.')
 
 ## RIGHT ##
 def fluks(u):
@@ -47,10 +47,10 @@ def mengde(M0, inn, ut, dt):
     pass
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(mengde(10, [3, 3], [1, 2], 2), [10, 14, 16]), "Hver ny mengde er forrige mengde pluss (inn[k] - ut[k])*dt. `mengde(10, [3, 3], [1, 2], 2)` skal gi [10, 14, 16]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(mengde(0, [1, 1, 1, 1], [0, 0, 0, 0], 0.5), [0, 0.5, 1, 1.5, 2]), "Med fire tidssteg skal listen ha fem tall, og det første tallet er M0. `mengde(0, [1, 1, 1, 1], [0, 0, 0, 0], 0.5)` skal gi [0, 0.5, 1, 1.5, 2]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(mengde(5, [1, 0], [4, 2], 0.5), [5, 3.5, 2.5]), "Mengden minker når mer strømmer ut enn inn. `mengde(5, [1, 0], [4, 2], 0.5)` skal gi [5, 3.5, 2.5]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(mengde(2, [1, 2, 0], [1, 1, 3], 1), [2, 2, 3, 0]), "Når fluksen inn og ut er like, endrer ikke mengden seg. `mengde(2, [1, 2, 0], [1, 1, 3], 1)` skal gi [2, 2, 3, 0]."
+check(mengde(10, [3, 3], [1, 2], 2), [10, 14, 16], 'Hver ny mengde er forrige mengde pluss (inn[k] - ut[k])*dt.')
+check(mengde(0, [1, 1, 1, 1], [0, 0, 0, 0], 0.5), [0, 0.5, 1, 1.5, 2], 'Med fire tidssteg skal listen ha fem tall, og det første tallet er M0.')
+check(mengde(5, [1, 0], [4, 2], 0.5), [5, 3.5, 2.5], 'Mengden minker når mer strømmer ut enn inn.')
+check(mengde(2, [1, 2, 0], [1, 1, 3], 1), [2, 2, 3, 0], 'Når fluksen inn og ut er like, endrer ikke mengden seg.')
 
 ## RIGHT ##
 def mengde(M0, inn, ut, dt):
@@ -85,10 +85,10 @@ def startprofil(v, h, n):
     pass
 
 ## TESTS ##
-assert (lambda par, sjekk: isinstance(par, (tuple, list)) and len(par) == 2 and sjekk(par[0], [-1, -0.5, 0, 0.5, 1]) and sjekk(par[1], [0, 0, -1, -1, -1]))(startprofil(0, -1, 5), (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))), "`startprofil(0, -1, 5)` skal gi paret (x, u) med x = [-1, -0.5, 0, 0.5, 1] og u = [0, 0, -1, -1, -1]. Bruk v der x < 0 og h der x >= 0."
-assert (lambda par, sjekk: isinstance(par, (tuple, list)) and len(par) == 2 and sjekk(par[0], list(__import__("numpy").linspace(-1, 1, 8))) and sjekk(par[1], [2, 2, 2, 2, 1, 1, 1, 1]))(startprofil(2, 1, 8), (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))), "`startprofil(2, 1, 8)` skal gi 8 jevnt fordelte punkter fra -1 til 1 i x og u = [2, 2, 2, 2, 1, 1, 1, 1]."
-assert (lambda par, sjekk: isinstance(par, (tuple, list)) and len(par) == 2 and sjekk(par[0], [-1, 0, 1]) and sjekk(par[1], [-1, 0, 0]))(startprofil(-1, 0, 3), (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))), "Ved x = 0 skal du bruke h. `startprofil(-1, 0, 3)` skal gi x = [-1, 0, 1] og u = [-1, 0, 0]."
-assert (lambda par, sjekk: isinstance(par, (tuple, list)) and len(par) == 2 and sjekk(par[0], [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]) and sjekk(par[1], [1, 1, 1, 1, 3, 3, 3, 3, 3]))(startprofil(1, 3, 9), (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))), "`startprofil(1, 3, 9)` skal gi u = [1, 1, 1, 1, 3, 3, 3, 3, 3], med verdien h også ved x = 0."
+check(startprofil(0, -1, 5), ([-1, -0.5, 0, 0.5, 1], [0, 0, -1, -1, -1]), 'med x = [-1, -0.5, 0, 0.5, 1] og u = [0, 0, -1, -1, -1]. Bruk v der x < 0 og h der x >= 0.')
+check(startprofil(2, 1, 8), (list(__import__('numpy').linspace(-1, 1, 8)), [2, 2, 2, 2, 1, 1, 1, 1]), '`startprofil(2, 1, 8)` skal gi 8 jevnt fordelte punkter fra -1 til 1 i x og u = [2, 2, 2, 2, 1, 1, 1, 1].')
+check(startprofil(-1, 0, 3), ([-1, 0, 1], [-1, 0, 0]), 'Ved x = 0 skal du bruke h.')
+check(startprofil(1, 3, 9), ([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1], [1, 1, 1, 1, 3, 3, 3, 3, 3]), '`startprofil(1, 3, 9)` skal gi u = [1, 1, 1, 1, 3, 3, 3, 3, 3], med verdien h også ved x = 0.')
 
 ## RIGHT ##
 def startprofil(v, h, n):
@@ -135,10 +135,10 @@ def eksakt(x, t, v, h):
     return u
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(eksakt(__import__("numpy").array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1), [-1, -0.5, 0, 0.5, 1]), "Når v < h, får vi en fortynningsbølge med u = x/t mellom x = v*t og x = h*t. `eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1)` skal gi [-1, -0.5, 0, 0.5, 1]."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(resultat, fasit) for resultat, fasit in ((eksakt(__import__("numpy").array([-2.0, -1.0, -0.6, -0.4, 0.0, 1.0]), 1, 0, -1), [0, 0, 0, -1, -1, -1]), (eksakt(__import__("numpy").array([0.0, 1.9, 2.1, 3.0]), 2, 2, 0), [2, 2, 0, 0]), (eksakt(__import__("numpy").array([-1.0, 1.0]), 1, 2, 2), [2, 2]))), "Når v > h, skal sjokket med farten (v + h)/2 stå uendret, og når v = h, er u lik v overalt. `eksakt(np.array([-0.6, -0.4]), 1, 0, -1)` skal fortsatt gi [0, -1], og `eksakt(np.array([-1.0, 1.0]), 1, 2, 2)` skal gi [2, 2]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(eksakt(__import__("numpy").array([-2.0, -1.2, -0.8, 0.0, 1.0]), 1.6, -1, 0), [-1, -0.75, -0.5, 0, 0]), "Fortynningsbølgen fra fane 4.5 ved t = 1,6 går fra x = -1,6 til x = 0. `eksakt(np.array([-2.0, -1.2, -0.8, 0.0, 1.0]), 1.6, -1, 0)` skal gi [-1, -0.75, -0.5, 0, 0]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(eksakt(__import__("numpy").array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0]), 2, 0.5, 2), [0.5, 0.5, 1, 1.5, 2, 2]), "Viften går fra x = v*t til x = h*t. `eksakt(np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0]), 2, 0.5, 2)` skal gi [0.5, 0.5, 1, 1.5, 2, 2]."
+check(eksakt(__import__('numpy').array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1), [-1, -0.5, 0, 0.5, 1], 'Når v < h, får vi en fortynningsbølge med u = x/t mellom x = v*t og x = h*t.')
+all((check(resultat, fasit, 'Når v > h, skal sjokket med farten (v + h)/2 stå uendret, og når v = h, er u lik v overalt.') for resultat, fasit in ((eksakt(__import__('numpy').array([-2.0, -1.0, -0.6, -0.4, 0.0, 1.0]), 1, 0, -1), [0, 0, 0, -1, -1, -1]), (eksakt(__import__('numpy').array([0.0, 1.9, 2.1, 3.0]), 2, 2, 0), [2, 2, 0, 0]), (eksakt(__import__('numpy').array([-1.0, 1.0]), 1, 2, 2), [2, 2]))))
+check(eksakt(__import__('numpy').array([-2.0, -1.2, -0.8, 0.0, 1.0]), 1.6, -1, 0), [-1, -0.75, -0.5, 0, 0], 'Fortynningsbølgen fra fane 4.5 ved t = 1,6 går fra x = -1,6 til x = 0.')
+check(eksakt(__import__('numpy').array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0]), 2, 0.5, 2), [0.5, 0.5, 1, 1.5, 2, 2], 'Viften går fra x = v*t til x = h*t.')
 
 ## RIGHT ##
 def eksakt(x, t, v, h):
@@ -212,11 +212,11 @@ def burgers(u0, r, steg):
     return u
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(burgers([1, 1, 0, 0], 0.5, 1), [1, 0.625, 0.625, 0]), "Begge naboene skal være verdier fra forrige tidssteg. `burgers([1, 1, 0, 0], 0.5, 1)` skal gi [1, 0.625, 0.625, 0]."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(resultat, fasit) for resultat, fasit in ((burgers([2, 2, 2, 2, 2], 0.4, 3), [2, 2, 2, 2, 2]), (burgers([0, 0, 0], 1, 1), [0, 0, 0]))), "En konstant profil skal ikke endre seg, og endeverdiene står fast. `burgers([2, 2, 2, 2, 2], 0.4, 3)` skal gi fem verdier lik 2."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(burgers([1, 1, 1, 0, 0, 0], 0.5, 2), [1, 0.888671875, 0.888671875, 0.361328125, 0.361328125, 0]), "Hvert nytt tidssteg skal starte fra resultatet av forrige steg. `burgers([1, 1, 1, 0, 0, 0], 0.5, 2)` skal gi [1, 0.888671875, 0.888671875, 0.361328125, 0.361328125, 0]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(burgers([0, 0, 1, 1, 1], 0.5, 2), [0, 0.169921875, 0.580078125, 0.580078125, 1]), "Fortynningsbølge over to tidssteg: `burgers([0, 0, 1, 1, 1], 0.5, 2)` skal gi [0, 0.169921875, 0.580078125, 0.580078125, 1]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or (isinstance(resultat, __import__("numpy").ndarray) and resultat.ndim == 1)) and len(resultat) == len(fasit) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - f) < 1e-8 for e, f in zip(resultat, fasit)))(burgers([0, 0, 0, -1, -1, -1], 1, 3), [0, -0.32427978515625, -0.92578125, -0.92578125, -0.99993896484375, -1]), "Hvert av de tre tidsstegene skal bruke verdiene fra steget før. `burgers([0, 0, 0, -1, -1, -1], 1, 3)` skal gi omtrent [0, -0.3243, -0.9258, -0.9258, -0.9999, -1]."
+check(burgers([1, 1, 0, 0], 0.5, 1), [1, 0.625, 0.625, 0], 'Begge naboene skal være verdier fra forrige tidssteg.')
+all((check(resultat, fasit, 'En konstant profil skal ikke endre seg, og endeverdiene står fast.') for resultat, fasit in ((burgers([2, 2, 2, 2, 2], 0.4, 3), [2, 2, 2, 2, 2]), (burgers([0, 0, 0], 1, 1), [0, 0, 0]))))
+check(burgers([1, 1, 1, 0, 0, 0], 0.5, 2), [1, 0.888671875, 0.888671875, 0.361328125, 0.361328125, 0], 'Hvert nytt tidssteg skal starte fra resultatet av forrige steg.')
+check(burgers([0, 0, 1, 1, 1], 0.5, 2), [0, 0.169921875, 0.580078125, 0.580078125, 1], 'Fortynningsbølge over to tidssteg: `burgers([0, 0, 1, 1, 1], 0.5, 2)` skal gi [0, 0.169921875, 0.580078125, 0.580078125, 1].')
+check(burgers([0, 0, 0, -1, -1, -1], 1, 3), [0, -0.32427978515625, -0.92578125, -0.92578125, -0.99993896484375, -1], 'Hvert av de tre tidsstegene skal bruke verdiene fra steget før.')
 
 ## RIGHT ##
 def burgers(u0, r, steg):

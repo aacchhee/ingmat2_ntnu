@@ -13,10 +13,10 @@ def rest(ut, uxx, kappa):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(rest(3, 2, 1)), "Venstre side er ut, og høyre side er kappa ganger uxx. Trekk høyre side fra venstre side. `rest(3, 2, 1)` skal gi 1, som forslaget med 3t i fane 1.3."
-assert all((lambda resultat, fasit: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - fasit) < 1e-8)(rest(ut, uxx, kappa), 0) for ut, uxx, kappa in ((2, 2, 1), (0.5, 2, 0.25), (0, 0, 1))), "Når forslaget er en løsning, er de to sidene like, og resten skal bli 0. For eksempel skal `rest(2, 2, 1)` og `rest(0.5, 2, 0.25)` gi 0."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(rest(1, 2, 0.25)), "Husk å gange uxx med kappa. `rest(1, 2, 0.25)` skal gi 1 - 0.25*2 = 0.5. Venstre side er størst, så resten er positiv."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-5)) < 1e-8)(rest(-1, 2, 2)), "Når høyre side er størst, er resten negativ. `rest(-1, 2, 2)` skal gi -1 - 2*2 = -5."
+check(rest(3, 2, 1), 1, 'Venstre side er ut, og høyre side er kappa ganger uxx. Trekk høyre side fra venstre side. `rest(3, 2, 1)` skal gi 1, som forslaget med 3t i fane 1.3.')
+all((check(rest(ut, uxx, kappa), 0, 'Når forslaget er en løsning, er de to sidene like, og resten skal bli 0. For eksempel skal `rest(2, 2, 1)` og `rest(0.5, 2, 0.25)` gi 0.') for ut, uxx, kappa in ((2, 2, 1), (0.5, 2, 0.25), (0, 0, 1))))
+check(rest(1, 2, 0.25), 0.5, 'Husk å gange uxx med kappa. Venstre side er størst, så resten er positiv.')
+check(rest(-1, 2, 2), -5, 'Når høyre side er størst, er resten negativ.')
 
 ## RIGHT ##
 def rest(ut, uxx, kappa):
@@ -49,11 +49,11 @@ def profil(t, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(0, 3), (20, 60, 20)), "Punktene er 0, 2 og 4 cm. Der er sin(kx) lik 0, 1 og 0, og ved t = 0 er e^0 = 1. `profil(0, 3)` skal gi [20, 60, 20]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(64*__import__("math").log(2)/__import__("math").pi**2, 3), (20, 40, 20)), "Etter halveringstiden ln(2)/(κk²) ≈ 4,49 s fra fane 1.4 er midten 40 °C. Har du med både kappa og k**2 i eksponenten? `profil(64*np.log(2)/np.pi**2, 3)` skal gi [20, 40, 20]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(2, 5), [20 + 40*__import__("math").exp(-__import__("math").pi**2*2/64)*__import__("math").sin(__import__("math").pi*j/4) for j in range(5)]), "`profil(2, 5)` skal gi omtrent [20, 40.78, 49.38, 40.78, 20]. Punktene er 0, 1, 2, 3 og 4 cm."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(t, n), [20 + 40*__import__("math").exp(-__import__("math").pi**2*t/64)*__import__("math").sin(__import__("math").pi*j/(n - 1)) for j in range(n)]) for t, n in ((0, 2), (1, 7), (10, 11))), "`profil(t, n)` skal gi n tall, med første punkt i 0 cm og siste i 4 cm. Endene skal alltid ha 20 °C. For eksempel skal `profil(1, 7)` gi 7 tall som begynner og slutter med 20."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(profil(8, 9), [20 + 40*__import__("math").exp(-__import__("math").pi**2*8/64)*__import__("math").sin(__import__("math").pi*j/8) for j in range(9)]), "`profil(8, 9)` skal gi 9 temperaturer med omtrent 31,65 °C i midten. Midten har kjølt seg ned fra 60 °C."
+check(profil(0, 3), (20, 60, 20), 'Punktene er 0, 2 og 4 cm. Der er sin(kx) lik 0, 1 og 0, og ved t = 0 er e^0 = 1.')
+check(profil(64 * __import__('math').log(2) / __import__('math').pi ** 2, 3), (20, 40, 20), 'Etter halveringstiden ln(2)/(κk²) ≈ 4,49 s fra fane 1.4 er midten 40 °C. Har du med både kappa og k**2 i eksponenten?')
+check(profil(2, 5), [20 + 40 * __import__('math').exp(-__import__('math').pi ** 2 * 2 / 64) * __import__('math').sin(__import__('math').pi * j / 4) for j in range(5)], 'Punktene er 0, 1, 2, 3 og 4 cm.')
+all((check(profil(t, n), [20 + 40 * __import__('math').exp(-__import__('math').pi ** 2 * t / 64) * __import__('math').sin(__import__('math').pi * j / (n - 1)) for j in range(n)], '`profil(t, n)` skal gi n tall, med første punkt i 0 cm og siste i 4 cm. Endene skal alltid ha 20 °C. For eksempel skal `profil(1, 7)` gi 7 tall som begynner og slutter med 20.') for t, n in ((0, 2), (1, 7), (10, 11))))
+check(profil(8, 9), [20 + 40 * __import__('math').exp(-__import__('math').pi ** 2 * 8 / 64) * __import__('math').sin(__import__('math').pi * j / 8) for j in range(9)], '`profil(8, 9)` skal gi 9 temperaturer med omtrent 31,65 °C i midten. Midten har kjølt seg ned fra 60 °C.')
 
 ## RIGHT ##
 import numpy as np
@@ -98,10 +98,10 @@ def varmestrom(rad, h, K):
     pass
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(varmestrom([60, 35, 22.5, 20, 20], 1, 1), (25, 12.5, 2.5, 0)), "Fouriers lov har et minus foran K. Temperaturen faller mot høyre, så varmestrømmen skal være positiv eller 0. `varmestrom([60, 35, 22.5, 20, 20], 1, 1)` skal gi fire tall: [25, 12.5, 2.5, 0]."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(varmestrom(rad, h, K), fasit) for rad, h, K, fasit in (([60, 20, 20], 2, 0.5, (10, 0)), ([60, 20], 1, 1, (40,)))), "Med n punkter er det n - 1 mellomrom. `varmestrom([60, 20, 20], 2, 0.5)` skal gi to tall, [10, 0], og `varmestrom([60, 20], 1, 1)` skal gi ett tall, [40]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(varmestrom([20, 30, 50], 0.5, 2), (-40, -80)), "Del forskjellen på avstanden h, og gang med K. Her stiger temperaturen mot høyre, så varmen strømmer mot venstre og J er negativ. `varmestrom([20, 30, 50], 0.5, 2)` skal gi [-40, -80]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(varmestrom([10, 10, 16, 22], 2, 3), (0, -9, -9)), "`varmestrom([10, 10, 16, 22], 2, 3)` skal gi [0, -9, -9]. Der temperaturen er lik på begge sider av et mellomrom, er varmestrømmen 0."
+check(varmestrom([60, 35, 22.5, 20, 20], 1, 1), (25, 12.5, 2.5, 0), 'Fouriers lov har et minus foran K. Temperaturen faller mot høyre, så varmestrømmen skal være positiv eller 0.')
+all((check(varmestrom(rad, h, K), fasit, 'Med n punkter er det n - 1 mellomrom.') for rad, h, K, fasit in (([60, 20, 20], 2, 0.5, (10, 0)), ([60, 20], 1, 1, (40,)))))
+check(varmestrom([20, 30, 50], 0.5, 2), (-40, -80), 'Del forskjellen på avstanden h, og gang med K. Her stiger temperaturen mot høyre, så varmen strømmer mot venstre og J er negativ.')
+check(varmestrom([10, 10, 16, 22], 2, 3), (0, -9, -9), 'Der temperaturen er lik på begge sider av et mellomrom, er varmestrømmen 0.')
 
 ## RIGHT ##
 import numpy as np
@@ -150,11 +150,11 @@ def endring_per_sekund(rad, h):
     return endring
 
 ## TESTS ##
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(endring_per_sekund([60, 30, 20, 20, 20], 1), (0, 5, 2.5, 0, 0)), "Energibalansen er C*h*u_t = J_inn - J_ut. Ved 1 cm strømmer 15 W inn fra venstre og 5 W ut til høyre. `endring_per_sekund([60, 30, 20, 20, 20], 1)` skal gi [0, 5, 2.5, 0, 0], som endringen fra 1 s til 2 s i tabellen."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(endring_per_sekund([60, 50, 40, 30, 20], 1), (0, 0, 0, 0, 0)), "Når profilen er en rett linje, strømmer like mye varme ut av hvert punkt som inn, så ingen punkter endrer temperatur. `endring_per_sekund([60, 50, 40, 30, 20], 1)` skal gi [0, 0, 0, 0, 0]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(endring_per_sekund([20, 40, 20], 2), (0, -2.5, 0)), "Et varmt punkt mister varme til begge sider og blir kaldere. `endring_per_sekund([20, 40, 20], 2)` skal gi [0, -2.5, 0]."
-assert (lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(endring_per_sekund([20, 10, 10, 20], 0.5), (0, 10, 10, 0)), "Avstanden h er med både i Fouriers lov og i C*h. `endring_per_sekund([20, 10, 10, 20], 0.5)` skal gi [0, 10, 10, 0]: begge de kalde punktene får varme fra en varmere nabo."
-assert all((lambda resultat, fasit: (isinstance(resultat, (list, tuple)) or getattr(resultat, "shape", None) == (len(fasit),)) and len(resultat) == len(fasit) and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(resultat, fasit)))(endring_per_sekund(rad, h), fasit) for rad, h, fasit in (([60, 20, 20, 20, 20], 1, (0, 10, 0, 0, 0)), ([60, 20, 20], 2, (0, 2.5, 0)), ([20, 20, 20], 1, (0, 0, 0)))), "I endene skal svaret alltid være 0. `endring_per_sekund([60, 20, 20, 20, 20], 1)` skal gi [0, 10, 0, 0, 0], som endringen fra 0 s til 1 s i tabellen, og `endring_per_sekund([60, 20, 20], 2)` skal gi [0, 2.5, 0]."
+check(endring_per_sekund([60, 30, 20, 20, 20], 1), (0, 5, 2.5, 0, 0), 'Energibalansen er C*h*u_t = J_inn - J_ut. Ved 1 cm strømmer 15 W inn fra venstre og 5 W ut til høyre. `endring_per_sekund([60, 30, 20, 20, 20], 1)` skal gi [0, 5, 2.5, 0, 0], som endringen fra 1 s til 2 s i tabellen.')
+check(endring_per_sekund([60, 50, 40, 30, 20], 1), (0, 0, 0, 0, 0), 'Når profilen er en rett linje, strømmer like mye varme ut av hvert punkt som inn, så ingen punkter endrer temperatur.')
+check(endring_per_sekund([20, 40, 20], 2), (0, -2.5, 0), 'Et varmt punkt mister varme til begge sider og blir kaldere.')
+check(endring_per_sekund([20, 10, 10, 20], 0.5), (0, 10, 10, 0), 'Avstanden h er med både i Fouriers lov og i C*h. `endring_per_sekund([20, 10, 10, 20], 0.5)` skal gi [0, 10, 10, 0]: begge de kalde punktene får varme fra en varmere nabo.')
+all((check(endring_per_sekund(rad, h), fasit, 'I endene skal svaret alltid være 0. `endring_per_sekund([60, 20, 20, 20, 20], 1)` skal gi [0, 10, 0, 0, 0], som endringen fra 0 s til 1 s i tabellen, og `endring_per_sekund([60, 20, 20], 2)` skal gi [0, 2.5, 0].') for rad, h, fasit in (([60, 20, 20, 20, 20], 1, (0, 10, 0, 0, 0)), ([60, 20, 20], 2, (0, 2.5, 0)), ([20, 20, 20], 1, (0, 0, 0)))))
 
 ## RIGHT ##
 import numpy as np
@@ -213,11 +213,11 @@ def tid_til(grense, L):
         t = t + 0.1
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4.5)) < 1e-6)(tid_til(40, 4)), "Temperaturen i midten må regnes ut på nytt hver gang t har fått en ny verdi. `tid_til(40, 4)` skal gi 4.5, like etter halveringstiden 4,49 s fra fane 1.4."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2.3)) < 1e-6)(tid_til(30, 2)), "Fra 60 til 30 grader halveres forskjellen fra 20 grader to ganger. `tid_til(30, 2)` skal gi 2.3."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.2)) < 1e-6)(tid_til(40, 2)), "En kortere stav kjøles raskere ned. `tid_til(40, 2)` skal gi 1.2. Kommer svaret ett steg for sent, må du sjekke rekkefølgen av linjene i løkken."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (10.2)) < 1e-6)(tid_til(40, 6)), "`tid_til(40, 6)` skal gi 10.2. Svaret skal være en av tidene 0; 0,1; 0,2; ... i sekunder, ikke nummeret på runden."
-assert all((lambda resultat, fasit: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - fasit) < 1e-6)(tid_til(60, L), 0) for L in (4, 6)), "Ved t = 0 er midten 60 °C. Da er grensen 60 nådd med en gang, og `tid_til(60, 4)` skal gi 0."
+check(tid_til(40, 4), 4.5, 'Temperaturen i midten må regnes ut på nytt hver gang t har fått en ny verdi. `tid_til(40, 4)` skal gi 4.5, like etter halveringstiden 4,49 s fra fane 1.4.', tol=1e-06)
+check(tid_til(30, 2), 2.3, 'Fra 60 til 30 grader halveres forskjellen fra 20 grader to ganger.', tol=1e-06)
+check(tid_til(40, 2), 1.2, 'En kortere stav kjøles raskere ned. Kommer svaret ett steg for sent, må du sjekke rekkefølgen av linjene i løkken.', tol=1e-06)
+check(tid_til(40, 6), 10.2, 'i sekunder, ikke nummeret på runden.', tol=1e-06)
+all((check(tid_til(60, L), 0, 'Ved t = 0 er midten 60 °C. Da er grensen 60 nådd med en gang, og `tid_til(60, 4)` skal gi 0.', tol=1e-06) for L in (4, 6)))
 
 ## RIGHT ##
 import numpy as np

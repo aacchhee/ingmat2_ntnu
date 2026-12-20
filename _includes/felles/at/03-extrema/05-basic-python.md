@@ -19,11 +19,11 @@ def determinant(a, b, c):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-7)) < 1e-8)(determinant(1, 3, 2)), "determinant(1, 3, 2) skal gi 1*2 - 3**2 = -7. Har du trukket fra b**2? Tallet b står to ganger i matrisen."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(determinant(-2, 1, -2)), "determinant(-2, 1, -2) skal gi (-2)*(-2) - 1**2 = 3. Det er matrisen fra eksempel 1 i fane 3.2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(determinant(-2, -3, -4)), "determinant(-2, -3, -4) skal gi 8 - 9 = -1. Kvadratet av b = -3 er 9, og det skal trekkes fra."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(determinant(0.5, 0.5, 1)), "determinant(0.5, 0.5, 1) skal gi 0.5*1 - 0.5**2 = 0.25."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - a*c) < 1e-8)(determinant(a, 0, c)) for a, c in ((2, 3), (-1, 4), (0.5, -2))), "Når b = 0, er matrisen diagonal, og determinanten er a*c. For eksempel skal determinant(2, 0, 3) gi 6."
+check(determinant(1, 3, 2), -7, 'determinant(1, 3, 2) skal gi 1*2 - 3**2 = -7. Har du trukket fra b**2? Tallet b står to ganger i matrisen.')
+check(determinant(-2, 1, -2), 3, 'determinant(-2, 1, -2) skal gi (-2)*(-2) - 1**2 = 3. Det er matrisen fra eksempel 1 i fane 3.2.')
+check(determinant(-2, -3, -4), -1, 'determinant(-2, -3, -4) skal gi 8 - 9 = -1. Kvadratet av b = -3 er 9, og det skal trekkes fra.')
+check(determinant(0.5, 0.5, 1), 0.25, 'determinant(0.5, 0.5, 1) skal gi 0.5*1 - 0.5**2 = 0.25.')
+all((check(determinant(a, 0, c), a * c, 'Når b = 0, er matrisen diagonal, og determinanten er a*c. For eksempel skal determinant(2, 0, 3) gi 6.') for a, c in ((2, 3), (-1, 4), (0.5, -2))))
 
 ## RIGHT ##
 def determinant(a, b, c):
@@ -48,12 +48,12 @@ def type_punkt(a, c):
     pass
 
 ## TESTS ##
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(type_punkt(a, c)) for a, c, svar in ((2, -2, 'sadel'), (-1, 3, 'sadel'))), "type_punkt(2, -2) og type_punkt(-1, 3) skal gi 'sadel'. Når a og c har ulikt fortegn, krummer flaten opp langs én akse og ned langs den andre. Ser koden din på både a og c?"
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(type_punkt(a, c)) for a, c, svar in ((-3, 2, 'sadel'), (3, -2, 'sadel'))), "type_punkt(-3, 2) og type_punkt(3, -2) skal gi 'sadel'. Ulikt fortegn gir et sadelpunkt, uansett om det er a eller c som er negativ."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(type_punkt(a, c)) for a, c, svar in ((2, -0.5, 'sadel'), (-0.2, 3, 'sadel'))), "type_punkt(2, -0.5) og type_punkt(-0.2, 3) skal gi 'sadel'. Det er fortegnene som avgjør, ikke hvor store tallene er."
-assert (lambda resultat: isinstance(resultat, str) and resultat == 'maks')(type_punkt(-1, -2)), "type_punkt(-1, -2) skal gi 'maks'. To negative verdier gir et maksimum. Legg merke til at produktet a*c er positivt også her."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(type_punkt(a, c)) for a, c, svar in ((2, 3, 'min'), (-3, -1, 'maks'))), "type_punkt(2, 3) skal gi 'min', og type_punkt(-3, -1) skal gi 'maks'."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(type_punkt(a, c)) for a, c, svar in ((0.2, 0.3, 'min'), (3, 1, 'min'), (-0.5, -4, 'maks'))), "type_punkt(0.2, 0.3) og type_punkt(3, 1) skal gi 'min', og type_punkt(-0.5, -4) skal gi 'maks'."
+all((check(type_punkt(a, c), svar, "type_punkt(2, -2) og type_punkt(-1, 3) skal gi 'sadel'. Når a og c har ulikt fortegn, krummer flaten opp langs én akse og ned langs den andre. Ser koden din på både a og c?") for a, c, svar in ((2, -2, 'sadel'), (-1, 3, 'sadel'))))
+all((check(type_punkt(a, c), svar, "type_punkt(-3, 2) og type_punkt(3, -2) skal gi 'sadel'. Ulikt fortegn gir et sadelpunkt, uansett om det er a eller c som er negativ.") for a, c, svar in ((-3, 2, 'sadel'), (3, -2, 'sadel'))))
+all((check(type_punkt(a, c), svar, "type_punkt(2, -0.5) og type_punkt(-0.2, 3) skal gi 'sadel'. Det er fortegnene som avgjør, ikke hvor store tallene er.") for a, c, svar in ((2, -0.5, 'sadel'), (-0.2, 3, 'sadel'))))
+check(type_punkt(-1, -2), 'maks', "type_punkt(-1, -2) skal gi 'maks'. To negative verdier gir et maksimum. Legg merke til at produktet a*c er positivt også her.")
+all((check(type_punkt(a, c), svar, "type_punkt(2, 3) skal gi 'min', og type_punkt(-3, -1) skal gi 'maks'.") for a, c, svar in ((2, 3, 'min'), (-3, -1, 'maks'))))
+all((check(type_punkt(a, c), svar, "type_punkt(0.2, 0.3) og type_punkt(3, 1) skal gi 'min', og type_punkt(-0.5, -4) skal gi 'maks'.") for a, c, svar in ((0.2, 0.3, 'min'), (3, 1, 'min'), (-0.5, -4, 'maks'))))
 
 ## RIGHT ##
 def type_punkt(a, c):
@@ -88,11 +88,11 @@ def paa_intervall(a, b):
     pass
 
 ## TESTS ##
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-16, 16))))(paa_intervall(-3, 3)), "paa_intervall(-3, 3) skal gi (-16, 16). Verdiene er f(-3) = 9, f(-2) = 16, f(2) = -16 og f(3) = -9. Har du tatt med både endepunktene og de kritiske punktene -2 og 2, og satt den minste verdien først?"
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-65, 16))))(paa_intervall(-5, 3.5)), "paa_intervall(-5, 3.5) skal gi (-65, 16). Den minste verdien er f(-5) = -65 i et endepunkt, og den største er f(-2) = 16."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-16, 65))))(paa_intervall(-3.5, 5)), "paa_intervall(-3.5, 5) skal gi (-16, 65). Den minste verdien er f(2) = -16, og den største er f(5) = 65 i et endepunkt."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-16, 16))))(paa_intervall(-2.2, 2.5)), "paa_intervall(-2.2, 2.5) skal gi (-16, 16). Endepunktene gir bare f(-2.2) = 15.752 og f(2.5) = -14.375."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-144, 144))))(paa_intervall(-6, 6)), "paa_intervall(-6, 6) skal gi (-144, 144). Her ligger begge ekstremalverdiene i endepunktene."
+check(paa_intervall(-3, 3), (-16, 16), 'paa_intervall(-3, 3) skal gi (-16, 16). Verdiene er f(-3) = 9, f(-2) = 16, f(2) = -16 og f(3) = -9. Har du tatt med både endepunktene og de kritiske punktene -2 og 2, og satt den minste verdien først?')
+check(paa_intervall(-5, 3.5), (-65, 16), 'paa_intervall(-5, 3.5) skal gi (-65, 16). Den minste verdien er f(-5) = -65 i et endepunkt, og den største er f(-2) = 16.')
+check(paa_intervall(-3.5, 5), (-16, 65), 'paa_intervall(-3.5, 5) skal gi (-16, 65). Den minste verdien er f(2) = -16, og den største er f(5) = 65 i et endepunkt.')
+check(paa_intervall(-2.2, 2.5), (-16, 16), 'paa_intervall(-2.2, 2.5) skal gi (-16, 16). Endepunktene gir bare f(-2.2) = 15.752 og f(2.5) = -14.375.')
+check(paa_intervall(-6, 6), (-144, 144), 'paa_intervall(-6, 6) skal gi (-144, 144). Her ligger begge ekstremalverdiene i endepunktene.')
 
 ## RIGHT ##
 import numpy as np
@@ -131,12 +131,12 @@ def hesse_type(H):
         return "maks"
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, str) and resultat == 'sadel')(hesse_type(__import__("numpy").array([[0, 0, 1], [0, 0, 1], [1, 1, 0]]))), "Matrisen [[0, 0, 1], [0, 0, 1], [1, 1, 0]] fra fane 3.4 har egenverdiene -1.41, 0 og 1.41 og skal gi 'sadel'. Én egenverdi er negativ og én er positiv. Ser koden din også på den største egenverdien, egenverdier[-1]?"
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(hesse_type(__import__("numpy").array(H))) for H, svar in (([[0, 1], [1, 0]], 'sadel'), ([[-2, 1], [1, -2]], 'maks'))), "Matrisen [[0, 1], [1, 0]] fra eksempel 2 i fane 3.2 har egenverdiene -1 og 1 og skal gi 'sadel'. Matrisen [[-2, 1], [1, -2]] fra eksempel 1 har egenverdiene -3 og -1 og skal gi 'maks'. Begge egenverdiene er negative der."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(hesse_type(__import__("numpy").array(H))) for H, svar in (([[-3, 0, 0], [0, 2, 0], [0, 0, -1]], 'sadel'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -1]], 'maks'))), "Diagonalmatrisen med -3, 2 og -1 på diagonalen har egenverdiene -3, -1 og 2 og skal gi 'sadel'. Matrisen [[-2, -1, 0], [-1, -2, 0], [0, 0, -1]] har egenverdiene -3, -1 og -1 og skal gi 'maks'. Den største egenverdien er egenverdier[-1], både med to og med tre egenverdier."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(hesse_type(__import__("numpy").array(H))) for H, svar in (([[-2, 1, 0], [1, -2, 0], [0, 0, 1]], 'sadel'), ([[1, 2], [2, 1]], 'sadel'))), "Matrisen [[-2, 1, 0], [1, -2, 0], [0, 0, 1]] har egenverdiene -3, -1 og 1, og matrisen [[1, 2], [2, 1]] har egenverdiene -1 og 3. Begge skal gi 'sadel'."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(hesse_type(__import__("numpy").array(H))) for H, svar in (([[1, 2, 0], [2, 1, 0], [0, 0, -2]], 'sadel'), ([[-1, 0, 0], [0, -3, 1], [0, 1, -3]], 'maks'))), "Matrisen [[1, 2, 0], [2, 1, 0], [0, 0, -2]] har egenverdiene -2, -1 og 3 og skal gi 'sadel'. Matrisen [[-1, 0, 0], [0, -3, 1], [0, 1, -3]] har egenverdiene -4, -2 og -1 og skal gi 'maks'."
-assert all((lambda resultat: isinstance(resultat, str) and resultat == svar)(hesse_type(__import__("numpy").array(H))) for H, svar in (([[2, 0], [0, 3]], 'min'), ([[2, 1, 0], [1, 2, 0], [0, 0, 1]], 'min'), ([[-3, 0], [0, -1]], 'maks'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -3]], 'maks'))), "Når alle egenverdiene er positive, skal svaret være 'min', og når alle er negative, 'maks'. For eksempel skal [[2, 0], [0, 3]] gi 'min', og [[-3, 0], [0, -1]] skal gi 'maks'."
+check(hesse_type(__import__('numpy').array([[0, 0, 1], [0, 0, 1], [1, 1, 0]])), 'sadel', "Matrisen [[0, 0, 1], [0, 0, 1], [1, 1, 0]] fra fane 3.4 har egenverdiene -1.41, 0 og 1.41 og skal gi 'sadel'. Én egenverdi er negativ og én er positiv. Ser koden din også på den største egenverdien, egenverdier[-1]?")
+all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[0, 1], [1, 0]] fra eksempel 2 i fane 3.2 har egenverdiene -1 og 1 og skal gi 'sadel'. Matrisen [[-2, 1], [1, -2]] fra eksempel 1 har egenverdiene -3 og -1 og skal gi 'maks'. Begge egenverdiene er negative der.") for H, svar in (([[0, 1], [1, 0]], 'sadel'), ([[-2, 1], [1, -2]], 'maks'))))
+all((check(hesse_type(__import__('numpy').array(H)), svar, "Diagonalmatrisen med -3, 2 og -1 på diagonalen har egenverdiene -3, -1 og 2 og skal gi 'sadel'. Matrisen [[-2, -1, 0], [-1, -2, 0], [0, 0, -1]] har egenverdiene -3, -1 og -1 og skal gi 'maks'. Den største egenverdien er egenverdier[-1], både med to og med tre egenverdier.") for H, svar in (([[-3, 0, 0], [0, 2, 0], [0, 0, -1]], 'sadel'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -1]], 'maks'))))
+all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[-2, 1, 0], [1, -2, 0], [0, 0, 1]] har egenverdiene -3, -1 og 1, og matrisen [[1, 2], [2, 1]] har egenverdiene -1 og 3. Begge skal gi 'sadel'.") for H, svar in (([[-2, 1, 0], [1, -2, 0], [0, 0, 1]], 'sadel'), ([[1, 2], [2, 1]], 'sadel'))))
+all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[1, 2, 0], [2, 1, 0], [0, 0, -2]] har egenverdiene -2, -1 og 3 og skal gi 'sadel'. Matrisen [[-1, 0, 0], [0, -3, 1], [0, 1, -3]] har egenverdiene -4, -2 og -1 og skal gi 'maks'.") for H, svar in (([[1, 2, 0], [2, 1, 0], [0, 0, -2]], 'sadel'), ([[-1, 0, 0], [0, -3, 1], [0, 1, -3]], 'maks'))))
+all((check(hesse_type(__import__('numpy').array(H)), svar, "Når alle egenverdiene er positive, skal svaret være 'min', og når alle er negative, 'maks'. For eksempel skal [[2, 0], [0, 3]] gi 'min', og [[-3, 0], [0, -1]] skal gi 'maks'.") for H, svar in (([[2, 0], [0, 3]], 'min'), ([[2, 1, 0], [1, 2, 0], [0, 0, 1]], 'min'), ([[-3, 0], [0, -1]], 'maks'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -3]], 'maks'))))
 
 ## RIGHT ##
 import numpy as np
@@ -181,11 +181,11 @@ def paa_rektangel(a, b):
     return (verdier.min(), verdier.max())
 
 ## TESTS ##
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 1))))(paa_rektangel(2, 2)), "paa_rektangel(2, 2) skal gi (-1, 1). Den minste verdien er f(1, 0) = -1 og den største er f(0, 1) = 1. Begge punktene ligger på en side, ikke i et hjørne. Har du tatt med kandidatene på alle fire sidene?"
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-16, 9))))(paa_rektangel(4, 5)), "paa_rektangel(4, 5) skal gi (-16, 9). Den minste verdien er f(1, 5) = -16 på siden y = b, og den største er f(4, 1) = 9 på siden x = a. Har du tatt med punktene (1, b) og (a, 1)?"
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 1))))(paa_rektangel(1.5, 1.5)), "paa_rektangel(1.5, 1.5) skal gi (-1, 1). Den minste verdien er f(1, 0) = -1 på siden y = 0, og den største er f(0, 1) = 1 på siden x = 0. Har du tatt med punktene (1, 0) og (0, 1)?"
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-1, 4))))(paa_rektangel(3, 1.5)), "paa_rektangel(3, 1.5) skal gi (-1, 4). Den minste verdien er f(1, 0) = -1 på siden y = 0, og den største er f(3, 1) = 4 på siden x = a."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-9, 1))))(paa_rektangel(1.5, 4)), "paa_rektangel(1.5, 4) skal gi (-9, 1). Den minste verdien er f(1, 4) = -9 på siden y = b, og den største er f(0, 1) = 1 på siden x = 0."
+check(paa_rektangel(2, 2), (-1, 1), 'paa_rektangel(2, 2) skal gi (-1, 1). Den minste verdien er f(1, 0) = -1 og den største er f(0, 1) = 1. Begge punktene ligger på en side, ikke i et hjørne. Har du tatt med kandidatene på alle fire sidene?')
+check(paa_rektangel(4, 5), (-16, 9), 'paa_rektangel(4, 5) skal gi (-16, 9). Den minste verdien er f(1, 5) = -16 på siden y = b, og den største er f(4, 1) = 9 på siden x = a. Har du tatt med punktene (1, b) og (a, 1)?')
+check(paa_rektangel(1.5, 1.5), (-1, 1), 'paa_rektangel(1.5, 1.5) skal gi (-1, 1). Den minste verdien er f(1, 0) = -1 på siden y = 0, og den største er f(0, 1) = 1 på siden x = 0. Har du tatt med punktene (1, 0) og (0, 1)?')
+check(paa_rektangel(3, 1.5), (-1, 4), 'paa_rektangel(3, 1.5) skal gi (-1, 4). Den minste verdien er f(1, 0) = -1 på siden y = 0, og den største er f(3, 1) = 4 på siden x = a.')
+check(paa_rektangel(1.5, 4), (-9, 1), 'paa_rektangel(1.5, 4) skal gi (-9, 1). Den minste verdien er f(1, 4) = -9 på siden y = b, og den største er f(0, 1) = 1 på siden x = 0.')
 
 ## RIGHT ##
 import numpy as np

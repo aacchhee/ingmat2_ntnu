@@ -14,10 +14,10 @@ def odde(x):
     pass
 
 ## TESTS ##
-assert (lambda p: all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in p))([(odde(-0.5), -0.25), (odde(0.5), 0.25)]), "For negative x er verdien -f(-x), så den blir negativ. `odde(-0.5)` skal gi -0.25, og `odde(0.5)` skal gi 0.25."
-assert (lambda p: all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in p))([(odde(x), x**2) for x in (0, 0.2, 0.9)]), "For 0 ≤ x < 1 skal du beholde f(x) = x². `odde(0.2)` skal gi 0.04, og `odde(0)` skal gi 0."
-assert (lambda p: all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and isinstance(w, __import__('numbers').Real) and not isinstance(w, bool) and abs(v + w) < 1e-8 for v, w in p))([(odde(-x), odde(x)) for x in (0.1, 0.3, 0.8)]), "En odde funksjon har odde(-x) = -odde(x). `odde(-0.3)` skal gi -0.09 når `odde(0.3)` gir 0.09."
-assert (lambda p: all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in p))([(odde(-0.75), -0.5625), (odde(-0.1), -0.01)]), "Sjekk den negative siden: `odde(-0.75)` skal gi -0.5625, og `odde(-0.1)` skal gi -0.01."
+all((check(v, w, 'For negative x er verdien -f(-x), så den blir negativ.') for v, w in [(odde(-0.5), -0.25), (odde(0.5), 0.25)]))
+all((check(v, w, 'For 0 ≤ x < 1 skal du beholde f(x) = x².') for v, w in [(odde(x), x ** 2) for x in (0, 0.2, 0.9)]))
+all((check(odde(-x), -odde(x), 'En odde funksjon har odde(-x) = -odde(x). `odde(-0.3)` skal gi -0.09 når `odde(0.3)` gir 0.09.') for x in (0.1, 0.3, 0.8)))
+all((check(v, w, 'Sjekk den negative siden: `odde(-0.75)` skal gi -0.5625, og `odde(-0.1)` skal gi -0.01.') for v, w in [(odde(-0.75), -0.5625), (odde(-0.1), -0.01)]))
 
 ## RIGHT ##
 def odde(x):
@@ -51,10 +51,10 @@ def firkantsum(x, N):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.8488263631567752)) < 1e-8)(firkantsum(0.5, 2)), "Med N = 2 er leddene n = 1 og n = 3. Legg hvert ledd til summen inne i løkken. `firkantsum(0.5, 2)` skal gi 8/(3π) ≈ 0.8488."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.2004217548761416)) < 1e-8)(firkantsum(0.25, 2)), "Bare odde n skal være med. `firkantsum(0.25, 2)` skal gi omtrent 1.2004."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.0203584916447201)) < 1e-8)(firkantsum(0.25, 3)), "N er antall ledd, så N = 3 gir n = 1, 3 og 5. `firkantsum(0.25, 3)` skal gi omtrent 1.0204."
-assert (lambda p: all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in p))([(firkantsum(0.5, 1), 1.2732395447351628), (firkantsum(-0.3, 10), -0.9608509078354212)]), "`firkantsum(0.5, 1)` skal gi 4/π ≈ 1.2732, og `firkantsum(-0.3, 10)` skal gi omtrent -0.9609."
+check(firkantsum(0.5, 2), 0.8488263631567752, 'Med N = 2 er leddene n = 1 og n = 3. Legg hvert ledd til summen inne i løkken.')
+check(firkantsum(0.25, 2), 1.2004217548761416, 'Bare odde n skal være med.')
+check(firkantsum(0.25, 3), 1.0203584916447201, 'N er antall ledd, så N = 3 gir n = 1, 3 og 5.')
+all((check(v, w) for v, w in [(firkantsum(0.5, 1), 1.2732395447351628), (firkantsum(-0.3, 10), -0.9608509078354212)]))
 
 ## RIGHT ##
 import numpy as np
@@ -94,10 +94,10 @@ def trekant(N):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 4 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.6002108774380707, 0.2122065907891938, 0.06669009749311898, 0])))(trekant(4)), "Koeffisientene starter på n = 1, ikke på n = 0. `trekant(4)` skal gi fire tall, omtrent [0.6002, 0.2122, 0.0667, 0]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 1 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.6002108774380707])))(trekant(1)), "`trekant(1)` skal gi bare b_1, altså én verdi omtrent 0.6002. Husk at `np.arange(start, stopp)` ikke tar med `stopp`."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 8 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.6002108774380707, 0.2122065907891938, 0.06669009749311898, 0, -0.024008435097522828, -0.0235785100876882, -0.012249201580368792, 0])))(trekant(8)), "`trekant(8)` skal gi 8 tall. De fire siste er omtrent [-0.0240, -0.0236, -0.0122, 0]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 20 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 8*__import__('math').sin(k*__import__('math').pi/4)/(3*__import__('math').pi*k**2)) < 1e-8 for k, v in zip(range(1, 21), r)))(trekant(20)), "`trekant(20)` skal gi 20 tall, der tall nummer n er 8 sin(nπ/4)/(3πn²). Husk n² i nevneren. Tall nummer 9 er omtrent 0.0074."
+check(trekant(4), [0.6002108774380707, 0.2122065907891938, 0.06669009749311898, 0], 'Koeffisientene starter på n = 1, ikke på n = 0.')
+check(trekant(1), [0.6002108774380707], '`trekant(1)` skal gi bare b_1, altså én verdi omtrent 0.6002. Husk at `np.arange(start, stopp)` ikke tar med `stopp`.')
+check(trekant(8), [0.6002108774380707, 0.2122065907891938, 0.06669009749311898, 0, -0.024008435097522828, -0.0235785100876882, -0.012249201580368792, 0], 'De fire siste er omtrent [-0.0240, -0.0236, -0.0122, 0].')
+check(trekant(20), [8 * __import__('math').sin(k * __import__('math').pi / 4) / (3 * __import__('math').pi * k ** 2) for k in range(1, 21)], '`trekant(20)` skal gi 20 tall, der tall nummer n er 8 sin(nπ/4)/(3πn²). Husk n² i nevneren. Tall nummer 9 er omtrent 0.0074.')
 
 ## RIGHT ##
 import numpy as np
@@ -134,11 +134,11 @@ def streng(b, x, t):
     return u
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(streng([-3, 0, 0, 1], 0.5, 0)), "`b[0]` er b_1 og hører til sin(πx). Ved t = 0 skal du få startformen: `streng([-3, 0, 0, 1], 0.5, 0)` skal gi -3."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.6464466094067258)) < 1e-8)(streng([1, 2], 0.25, 1/3)), "Hvert ledd har sin egen n: b_1 hører til sin(πx) cos(πt) og b_2 til sin(2πx) cos(2πt). `streng([1, 2], 0.25, 1/3)` skal gi omtrent -0.6464."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(streng([-3, 0, 0, 1], 0.125, 0.5)), "Ved t = 0,5 er bare den korte bølgen igjen, som i fane 2.4. `streng([-3, 0, 0, 1], 0.125, 0.5)` skal gi 1."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.7775819345574605)) < 1e-8)(streng([1, 0.5, 0.25], 0.3, 0.2)), "Alle tallene i listen skal være med, også det siste. `streng([1, 0.5, 0.25], 0.3, 0.2)` skal gi omtrent 0.7776."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(streng([2], 0.5, 1/3)), "Listen kan ha bare ett tall. Da er u = b_1 sin(πx) cos(πt), og `streng([2], 0.5, 1/3)` skal gi 2·sin(π/2)·cos(π/3) = 1."
+check(streng([-3, 0, 0, 1], 0.5, 0), -3, '`b[0]` er b_1 og hører til sin(πx). Ved t = 0 skal du få startformen: `streng([-3, 0, 0, 1], 0.5, 0)` skal gi -3.')
+check(streng([1, 2], 0.25, 1 / 3), -0.6464466094067258, 'Hvert ledd har sin egen n: b_1 hører til sin(πx) cos(πt) og b_2 til sin(2πx) cos(2πt).')
+check(streng([-3, 0, 0, 1], 0.125, 0.5), 1, 'Ved t = 0,5 er bare den korte bølgen igjen, som i fane 2.4.')
+check(streng([1, 0.5, 0.25], 0.3, 0.2), 0.7775819345574605, 'Alle tallene i listen skal være med, også det siste.')
+check(streng([2], 0.5, 1 / 3), 1, 'Listen kan ha bare ett tall. Da er u = b_1 sin(πx)')
 
 ## RIGHT ##
 import numpy as np
@@ -181,10 +181,10 @@ def stav(x, t, N):
     return u
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 2 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.0966830582453171, 0.2883945042186314])))(stav(__import__('numpy').array([0.25, 0.5]), 0.01, 2)), "Hvert ledd skal ha sin egen tidsfaktor e^(-(nπ)²t). Regn den ut inne i løkken. `stav(np.array([0.25, 0.5]), 0.01, 2)` skal gi omtrent [0.0967, 0.2884]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 5 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 0.12519384838543596, 0.24333534639334384, 0.26971950425250957, 0])))(stav(__import__('numpy').linspace(0, 1, 5), 0.02, 3)), "Hele nπ står i andre potens i eksponenten, så leddet for n = 3 får faktoren e^(-9π²t). `stav(np.linspace(0, 1, 5), 0.02, 3)` skal gi omtrent [0, 0.1252, 0.2433, 0.2697, 0]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0.03752826175550741, 0.16313440528648887, 0.36916153515622935])))(stav(__import__('numpy').array([0.1, 0.3, 0.7]), 0.005, 4)), "Ta med alle leddene n = 1, 2, ..., N. `stav(np.array([0.1, 0.3, 0.7]), 0.005, 4)` skal gi omtrent [0.0375, 0.1631, 0.3692]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 5 and all(isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, [0, 0.14095049562714002, 0.21220659078919382, 0.4592603818109306, 0])))(stav(__import__('numpy').linspace(0, 1, 5), 0, 4)), "Ved t = 0 er alle tidsfaktorene 1, og svaret skal ha like mange tall som x. `stav(np.linspace(0, 1, 5), 0, 4)` skal gi omtrent [0, 0.1410, 0.2122, 0.4593, 0]."
+check(stav(__import__('numpy').array([0.25, 0.5]), 0.01, 2), [0.0966830582453171, 0.2883945042186314], 'Hvert ledd skal ha sin egen tidsfaktor e^(-(nπ)²t). Regn den ut inne i løkken.')
+check(stav(__import__('numpy').linspace(0, 1, 5), 0.02, 3), [0, 0.12519384838543596, 0.24333534639334384, 0.26971950425250957, 0], 'Hele nπ står i andre potens i eksponenten, så leddet for n = 3 får faktoren e^(-9π²t).')
+check(stav(__import__('numpy').array([0.1, 0.3, 0.7]), 0.005, 4), [0.03752826175550741, 0.16313440528648887, 0.36916153515622935], 'Ta med alle leddene n = 1, 2, ..., N.')
+check(stav(__import__('numpy').linspace(0, 1, 5), 0, 4), [0, 0.14095049562714002, 0.21220659078919382, 0.4592603818109306, 0], 'Ved t = 0 er alle tidsfaktorene 1, og svaret skal ha like mange tall som x.')
 
 ## RIGHT ##
 import numpy as np

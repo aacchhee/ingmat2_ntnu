@@ -10,10 +10,10 @@ def billigst(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 2) < 1e-8)(billigst(2, 3)), "Skill mellom den laveste prisen og valget som gir den."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(billigst(1.5, 2)), "Ta med ørene når du returnerer prisen."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1) < 1e-8)(billigst(5, 1)), "Sjekk verdien av billigst(5, 1)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 4) < 1e-8)(billigst(4, 4)), "Sjekk verdien av billigst(4, 4)."
+check(billigst(2, 3), 2, 'Skill mellom den laveste prisen og valget som gir den.')
+check(billigst(1.5, 2), 1.5, 'Ta med ørene når du returnerer prisen.')
+check(billigst(5, 1), 1)
+check(billigst(4, 4), 4)
 
 ## RIGHT ##
 def billigst(a, b):

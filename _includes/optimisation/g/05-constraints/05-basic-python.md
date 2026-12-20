@@ -13,10 +13,10 @@ def vei(x):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(vei(0.5)), "Punktet skal ligge på veien, så x + y skal bli 2. vei(0.5) skal gi 1,5."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(vei(-2)), "Når x er negativ, blir y større enn 2. vei(-2) skal gi 4."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-1)) < 1e-8)(vei(3)), "Til høyre for x = 2 ligger veien under x-aksen. vei(3) skal gi −1."
-assert (lambda v: getattr(v, "shape", None) == (3,) and all(abs(a - b) < 1e-8 for a, b in zip(v, (2, 1, -1))))(vei(__import__("numpy").array([0, 1, 3]))), "Med x-verdiene 0, 1 og 3 i en NumPy-array skal du få en array med y-verdiene 2, 1 og −1."
+check(vei(0.5), 1.5, 'Punktet skal ligge på veien, så x + y skal bli 2. vei(0.5) skal gi 1,5.')
+check(vei(-2), 4, 'Når x er negativ, blir y større enn 2. vei(-2) skal gi 4.')
+check(vei(3), -1, 'Til høyre for x = 2 ligger veien under x-aksen. vei(3) skal gi −1.')
+check(vei(__import__('numpy').array([0, 1, 3])), (2, 1, -1), 'Med x-verdiene 0, 1 og 3 i en NumPy-array skal du få en array med y-verdiene 2, 1 og −1.')
 
 ## RIGHT ##
 def vei(x):
@@ -43,10 +43,10 @@ def veisok(a, b, n):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (1, 1))))(veisok(0, 2, 5)), "Med x = 0; 0,5; 1; 1,5; 2 ligger (1, 1) nærmest hytta, som i fane 5.1. Returner punktet som et par (x, y), ikke selve avstanden."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (2, 0))))(veisok(2, 4, 3)), "Hele gitteret ligger til høyre for x = 1, så det første punktet er nærmest. veisok(2, 4, 3) skal gi (2, 0)."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (1.2, 0.8))))(veisok(-0.6, 2.4, 6)), "veisok(-0.6, 2.4, 6) skal gi punktet med x = 1,2 og y = 0,8. Avstanden avhenger av både x og y."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (0.9, 1.1))))(veisok(0, 0.9, 4)), "Hele gitteret ligger til venstre for x = 1, så det siste punktet er nærmest. veisok(0, 0.9, 4) skal gi punktet med x = 0,9 og y = 1,1."
+check(veisok(0, 2, 5), (1, 1), 'Med x = 0; 0,5; 1; 1,5; 2 ligger (1, 1) nærmest hytta, som i fane 5.1. Returner punktet som et par (x, y), ikke selve avstanden.')
+check(veisok(2, 4, 3), (2, 0), 'Hele gitteret ligger til høyre for x = 1, så det første punktet er nærmest. veisok(2, 4, 3) skal gi (2, 0).')
+check(veisok(-0.6, 2.4, 6), (1.2, 0.8), 'veisok(-0.6, 2.4, 6) skal gi punktet med x = 1,2 og y = 0,8. Avstanden avhenger av både x og y.')
+check(veisok(0, 0.9, 4), (0.9, 1.1), 'Hele gitteret ligger til venstre for x = 1, så det siste punktet er nærmest. veisok(0, 0.9, 4) skal gi punktet med x = 0,9 og y = 1,1.')
 
 ## RIGHT ##
 import numpy as np
@@ -84,10 +84,10 @@ def lagrange_avvik(x, y, lam):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (3,)) and len(r) == 3 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (-2, -2, 0))))(lagrange_avvik(0, 1, 0)), "Med lam = 0 er de to første tallene bare gradienten til f, og (0, 1) ligger på sirkelen. lagrange_avvik(0, 1, 0) skal gi [−2, −2, 0]."
-assert all((lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (3,)) and len(r) == 3 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a) < 1e-8 for a in r))(lagrange_avvik(x, y, lam)) for x, y, lam in [(5**-0.5, 2*5**-0.5, 1 - 5**0.5), (-5**-0.5, -2*5**-0.5, 1 + 5**0.5)]), "I de to kandidatene fra fane 5.3 skal alle tre tallene være null. I punktet (1, 2)/√5 er lam = 1 − √5. Har du riktig fortegn foran lam?"
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (3,)) and len(r) == 3 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (-2, -2, 3))))(lagrange_avvik(0, 2, 0.5)), "lagrange_avvik(0, 2, 0.5) skal gi [−2, −2, 3]. Gang lam med hele gradienten til g, (2x, 2y). Punktet ligger utenfor sirkelen, så g er ikke null her."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (3,)) and len(r) == 3 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (6, 8, 12))))(lagrange_avvik(2, 3, -1)), "lagrange_avvik(2, 3, -1) skal gi [6, 8, 12]. Det siste tallet er g(2, 3) = 4 + 9 − 1."
+check(lagrange_avvik(0, 1, 0), (-2, -2, 0), 'Med lam = 0 er de to første tallene bare gradienten til f, og (0, 1) ligger på sirkelen. lagrange_avvik(0, 1, 0) skal gi [−2, −2, 0].')
+all((check(lagrange_avvik(x, y, lam), [0] * 3, 'I de to kandidatene fra fane 5.3 skal alle tre tallene være null. I punktet (1, 2)/√5 er lam = 1 − √5. Har du riktig fortegn foran lam?') for x, y, lam in [(5 ** (-0.5), 2 * 5 ** (-0.5), 1 - 5 ** 0.5), (-5 ** (-0.5), -2 * 5 ** (-0.5), 1 + 5 ** 0.5)]))
+check(lagrange_avvik(0, 2, 0.5), (-2, -2, 3), 'lagrange_avvik(0, 2, 0.5) skal gi [−2, −2, 3]. Gang lam med hele gradienten til g, (2x, 2y). Punktet ligger utenfor sirkelen, så g er ikke null her.')
+check(lagrange_avvik(2, 3, -1), (6, 8, 12), 'lagrange_avvik(2, 3, -1) skal gi [6, 8, 12]. Det siste tallet er g(2, 3) = 4 + 9 − 1.')
 
 ## RIGHT ##
 import numpy as np
@@ -127,10 +127,10 @@ def naermest_vei(p, q, c):
     return x, y
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (0.5, 1.5))))(naermest_vei(1, 2, 2)), "Med hytta i (1, 2) og veien x + y = 2 skal du få punktet med x = 0,5 og y = 1,5. Hvor havner p og q når du ganger ut 2(x − p) og 2(y − q)?"
-assert all((lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, svar)))(naermest_vei(p, q, c)) for p, q, c, svar in [(0, 0, 2, (1, 1)), (3, 3, 4, (2, 2))]), "Med hytta i origo skal du fortsatt få (1, 1), som i fane 5.2. naermest_vei(3, 3, 4) skal gi (2, 2)."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (2, 0))))(naermest_vei(2, 0, 2)), "Hytta i (2, 0) står på veien x + y = 2. Da er hytta selv det nærmeste punktet, så naermest_vei(2, 0, 2) skal gi (2, 0)."
-assert (lambda r: (isinstance(r, (tuple, list)) or getattr(r, "shape", None) == (2,)) and len(r) == 2 and all(isinstance(a, __import__("numbers").Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(r, (-1, 2))))(naermest_vei(0, 3, 1)), "naermest_vei(0, 3, 1) skal gi (−1, 2). Sjekk at høyresidene bruker både p, q og c."
+check(naermest_vei(1, 2, 2), (0.5, 1.5), 'Med hytta i (1, 2) og veien x + y = 2 skal du få punktet med x = 0,5 og y = 1,5. Hvor havner p og q når du ganger ut 2(x − p) og 2(y − q)?')
+all((check(naermest_vei(p, q, c), svar, 'Med hytta i origo skal du fortsatt få (1, 1), som i fane 5.2. naermest_vei(3, 3, 4) skal gi (2, 2).') for p, q, c, svar in [(0, 0, 2, (1, 1)), (3, 3, 4, (2, 2))]))
+check(naermest_vei(2, 0, 2), (2, 0), 'Hytta i (2, 0) står på veien x + y = 2. Da er hytta selv det nærmeste punktet, så naermest_vei(2, 0, 2) skal gi (2, 0).')
+check(naermest_vei(0, 3, 1), (-1, 2), 'naermest_vei(0, 3, 1) skal gi (−1, 2). Sjekk at høyresidene bruker både p, q og c.')
 
 ## RIGHT ##
 import numpy as np
@@ -174,11 +174,11 @@ def kravstatus(x, y):
     return status
 
 ## TESTS ##
-assert (lambda r: isinstance(r, (list, tuple)) and list(r) == ["brutt", "aktiv", "aktiv"])(kravstatus(1, 0)), "Punktet (1, 0) har x > 0, så slakken −x er negativ og det første kravet er brutt. Negativ slakk betyr brutt, ikke aktiv."
-assert all((lambda r: isinstance(r, (list, tuple)) and list(r) == svar)(kravstatus(x, y)) for x, y, svar in [(0, 1, ["aktiv", "inaktiv", "aktiv"]), (-0.5, 0.5, ["inaktiv", "inaktiv", "inaktiv"]), (-1, 0, ["inaktiv", "aktiv", "aktiv"]), (1e-12, 1, ["aktiv", "inaktiv", "aktiv"])]), "Punkter i området har bare aktive og inaktive krav. kravstatus(0, 1) skal gi ['aktiv', 'inaktiv', 'aktiv'], som i fane 5.4. Slakk med abs(s) < 1e-9 regnes som null."
-assert all((lambda r: isinstance(r, (list, tuple)) and list(r) == svar)(kravstatus(x, y)) for x, y, svar in [(0, 2, ["aktiv", "inaktiv", "brutt"]), (-0.5, -0.5, ["inaktiv", "brutt", "inaktiv"])]), "Negativ slakk betyr at kravet er brutt. Punktet (0, 2) ligger utenfor sirkelen, så kravstatus(0, 2) skal gi ['aktiv', 'inaktiv', 'brutt']. Punktet (−0,5; −0,5) ligger under x-aksen, så kravstatus(-0.5, -0.5) skal gi ['inaktiv', 'brutt', 'inaktiv']."
-assert (lambda r: isinstance(r, (list, tuple)) and list(r) == ["brutt", "inaktiv", "aktiv"])(kravstatus(0.6, 0.8)), "Punktet (0,6; 0,8) ligger på sirkelen, men Python får en slakk på omtrent −1e-16 der. Regn slakken som null når abs(s) < 1e-9. kravstatus(0.6, 0.8) skal gi ['brutt', 'inaktiv', 'aktiv']."
-assert (lambda r: isinstance(r, (list, tuple)) and list(r) == ["brutt", "brutt", "aktiv"])(kravstatus(0.6, -0.8)), "Punktet (0,6; −0,8) ligger også på sirkelen, så slakken 1 − x² − y² regnes som null her. De to andre kravene er brutt. kravstatus(0.6, -0.8) skal gi ['brutt', 'brutt', 'aktiv']."
+check(kravstatus(1, 0), ['brutt', 'aktiv', 'aktiv'], 'Punktet (1, 0) har x > 0, så slakken −x er negativ og det første kravet er brutt. Negativ slakk betyr brutt, ikke aktiv.')
+all((check(kravstatus(x, y), svar, "Punkter i området har bare aktive og inaktive krav. kravstatus(0, 1) skal gi ['aktiv', 'inaktiv', 'aktiv'], som i fane 5.4. Slakk med abs(s) < 1e-9 regnes som null.") for x, y, svar in [(0, 1, ['aktiv', 'inaktiv', 'aktiv']), (-0.5, 0.5, ['inaktiv', 'inaktiv', 'inaktiv']), (-1, 0, ['inaktiv', 'aktiv', 'aktiv']), (1e-12, 1, ['aktiv', 'inaktiv', 'aktiv'])]))
+all((check(kravstatus(x, y), svar, "Negativ slakk betyr at kravet er brutt. Punktet (0, 2) ligger utenfor sirkelen, så kravstatus(0, 2) skal gi ['aktiv', 'inaktiv', 'brutt']. Punktet (−0,5; −0,5) ligger under x-aksen, så kravstatus(-0.5, -0.5) skal gi ['inaktiv', 'brutt', 'inaktiv'].") for x, y, svar in [(0, 2, ['aktiv', 'inaktiv', 'brutt']), (-0.5, -0.5, ['inaktiv', 'brutt', 'inaktiv'])]))
+check(kravstatus(0.6, 0.8), ['brutt', 'inaktiv', 'aktiv'], "Punktet (0,6; 0,8) ligger på sirkelen, men Python får en slakk på omtrent −1e-16 der. Regn slakken som null når abs(s) < 1e-9. kravstatus(0.6, 0.8) skal gi ['brutt', 'inaktiv', 'aktiv'].")
+check(kravstatus(0.6, -0.8), ['brutt', 'brutt', 'aktiv'], "Punktet (0,6; −0,8) ligger også på sirkelen, så slakken 1 − x² − y² regnes som null her. De to andre kravene er brutt. kravstatus(0.6, -0.8) skal gi ['brutt', 'brutt', 'aktiv'].")
 
 ## RIGHT ##
 def kravstatus(x, y):

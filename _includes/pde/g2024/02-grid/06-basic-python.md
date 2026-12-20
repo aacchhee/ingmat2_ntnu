@@ -14,11 +14,11 @@ def avstand(L, antall_punkter):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(avstand(4, 5)), "Fem punkter gir fire mellomrom, ikke fem. `avstand(4, 5)` skal gi 1, som i fane 2.1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(avstand(4, 9)), "Ni punkter gir åtte mellomrom. `avstand(4, 9)` skal gi 0.5."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(avstand(1, 2)), "Med bare de to endepunktene er det ett mellomrom. `avstand(1, 2)` skal gi 1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1/3)) < 1e-8)(avstand(1, 4)), "`avstand(1, 4)` skal gi 1/3, omtrent 0.3333. Behold alle desimalene."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(avstand(3, 5)), "`avstand(3, 5)` skal gi 0.75: fire mellomrom på 3 cm."
+check(avstand(4, 5), 1, 'Fem punkter gir fire mellomrom, ikke fem. `avstand(4, 5)` skal gi 1, som i fane 2.1.')
+check(avstand(4, 9), 0.5, 'Ni punkter gir åtte mellomrom.')
+check(avstand(1, 2), 1, 'Med bare de to endepunktene er det ett mellomrom.')
+check(avstand(1, 4), 1 / 3, 'Behold alle desimalene.')
+check(avstand(3, 5), 0.75)
 
 ## RIGHT ##
 def avstand(L, antall_punkter):
@@ -45,11 +45,11 @@ def stigningstall(u, h):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3)(stigningstall(np.array([60, 30, 20]), 1)))(__import__("numpy")), "Det skal være ett anslag i hvert punkt, også i de to endene. `stigningstall(np.array([60, 30, 20]), 1)` skal gi tre tall."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [-30, -20, -10], rtol=0, atol=1e-8))(stigningstall(np.array([60, 30, 20]), 1)))(__import__("numpy")), "I endene har vi bare én nabo og deler på h. I et indre punkt går vi fra naboen til venstre til naboen til høyre og deler på 2h. `stigningstall(np.array([60, 30, 20]), 1)` skal gi `[-30, -20, -10]`, som i fane 2.2."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 4 and np.allclose(np.asarray(r, dtype=float), [2, 4, 8, 10], rtol=0, atol=1e-8))(stigningstall(np.array([0, 4, 16, 36]), 2)))(__import__("numpy")), "Verdiene er x² for x = 0, 2, 4, 6. Med h = 2 deler du på 2 i endene og på 4 i de indre punktene. `stigningstall(np.array([0, 4, 16, 36]), 2)` skal gi `[2, 4, 8, 10]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 4 and np.allclose(np.asarray(r, dtype=float), [3, 3, 3, 3], rtol=0, atol=1e-8))(stigningstall(np.array([20, 21.5, 23, 24.5]), 0.5)))(__import__("numpy")), "Langs en rett linje gir alle tre differansene samme stigning. `stigningstall(np.array([20, 21.5, 23, 24.5]), 0.5)` skal gi `[3, 3, 3, 3]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 4 and np.allclose(np.asarray(r, dtype=float), [0.5, 0.75, 1.25, 1.5], rtol=0, atol=1e-8))(stigningstall(np.array([1, 2, 4, 7]), 2)))(__import__("numpy")), "`stigningstall(np.array([1, 2, 4, 7]), 2)` skal gi `[0.5, 0.75, 1.25, 1.5]`. Lag arrayen med `np.zeros(len(u))`, så kan den holde desimaltall."
+check(__import__('numpy').shape(stigningstall(__import__('numpy').array([60, 30, 20]), 1)), (3,), 'Det skal være ett anslag i hvert punkt, også i de to endene.')
+check(__import__('numpy').asarray(stigningstall(__import__('numpy').array([60, 30, 20]), 1), dtype=float), [-30, -20, -10], 'I endene har vi bare én nabo og deler på h. I et indre punkt går vi fra naboen til venstre til naboen til høyre og deler på 2h. `stigningstall(np.array([60, 30, 20]), 1)` skal gi `[-30, -20, -10]`, som i fane 2.2.')
+check(__import__('numpy').asarray(stigningstall(__import__('numpy').array([0, 4, 16, 36]), 2), dtype=float), [2, 4, 8, 10], 'Verdiene er x² for x = 0, 2, 4, 6. Med h = 2 deler du på 2 i endene og på 4 i de indre punktene.')
+check(__import__('numpy').asarray(stigningstall(__import__('numpy').array([20, 21.5, 23, 24.5]), 0.5), dtype=float), [3, 3, 3, 3], 'Langs en rett linje gir alle tre differansene samme stigning.')
+check(__import__('numpy').asarray(stigningstall(__import__('numpy').array([1, 2, 4, 7]), 2), dtype=float), [0.5, 0.75, 1.25, 1.5], 'Lag arrayen med `np.zeros(len(u))`, så kan den holde desimaltall.')
 
 ## RIGHT ##
 import numpy as np
@@ -90,11 +90,11 @@ def hoyreside(L, n, venstre, hoyre, q):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3)(hoyreside(4, 4, 20, 24, 2)))(__import__("numpy")), "n intervaller gir n - 1 indre punkter med ukjent temperatur. `hoyreside(4, 4, 20, 24, 2)` skal gi tre tall."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [22, 2, 26], rtol=0, atol=1e-8))(hoyreside(4, 4, 20, 24, 2)))(__import__("numpy")), "Hver plass får h²q, og en kjent endetemperatur legges til plassen for nabopunktet. `hoyreside(4, 4, 20, 24, 2)` skal gi `[22, 2, 26]`, som i fane 2.4."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [1, 1, 11], rtol=0, atol=1e-8))(hoyreside(1, 4, 0, 10, 16)))(__import__("numpy")), "Husk faktoren h². Med L = 1 og n = 4 er h = 0,25 og h²q = 1. `hoyreside(1, 4, 0, 10, 16)` skal gi `[1, 1, 11]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 1 and np.allclose(np.asarray(r, dtype=float), [53], rtol=0, atol=1e-8))(hoyreside(1, 2, 20, 30, 12)))(__import__("numpy")), "Med n = 2 er det bare én ukjent, og begge endetemperaturene skal legges til den ene plassen. `hoyreside(1, 2, 20, 30, 12)` skal gi `[53]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 4 and np.allclose(np.asarray(r, dtype=float), [14, 4, 4, 34], rtol=0, atol=1e-8))(hoyreside(2, 5, 10, 30, 25)))(__import__("numpy")), "Venstre ende hører til første plass og høyre ende til siste. `hoyreside(2, 5, 10, 30, 25)` har h = 0,4 og skal gi `[14, 4, 4, 34]`."
+check(__import__('numpy').shape(hoyreside(4, 4, 20, 24, 2)), (3,), 'n intervaller gir n - 1 indre punkter med ukjent temperatur.')
+check(__import__('numpy').asarray(hoyreside(4, 4, 20, 24, 2), dtype=float), [22, 2, 26], 'Hver plass får h²q, og en kjent endetemperatur legges til plassen for nabopunktet. `hoyreside(4, 4, 20, 24, 2)` skal gi `[22, 2, 26]`, som i fane 2.4.')
+check(__import__('numpy').asarray(hoyreside(1, 4, 0, 10, 16), dtype=float), [1, 1, 11], 'Husk faktoren h². Med L = 1 og n = 4 er h = 0,25 og h²q = 1.')
+check(__import__('numpy').asarray(hoyreside(1, 2, 20, 30, 12), dtype=float), [53], 'Med n = 2 er det bare én ukjent, og begge endetemperaturene skal legges til den ene plassen.')
+check(__import__('numpy').asarray(hoyreside(2, 5, 10, 30, 25), dtype=float), [14, 4, 4, 34], 'Venstre ende hører til første plass og høyre ende til siste. `hoyreside(2, 5, 10, 30, 25)` har h = 0,4 og skal gi `[14, 4, 4, 34]`.')
 
 ## RIGHT ##
 import numpy as np
@@ -134,11 +134,11 @@ def krumning(u, h):
     return d
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3)(krumning(np.array([0, 1, 8, 27, 64]), 1)))(__import__("numpy")), "Det skal være ett anslag for hvert indre punkt. Med fem verdier skal `krumning(np.array([0, 1, 8, 27, 64]), 1)` gi tre tall."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [6, 12, 18], rtol=0, atol=1e-8))(krumning(np.array([0, 1, 8, 27, 64]), 1)))(__import__("numpy")), "Plass 0 i svaret skal være anslaget i det første indre punktet, `u[1]`, med naboene på hver side. For x³ er u_xx = 6x, så `krumning(np.array([0, 1, 8, 27, 64]), 1)` skal gi `[6, 12, 18]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [3, 6, 9], rtol=0, atol=1e-8))(krumning(np.array([0, 0.125, 1, 3.375, 8]), 0.5)))(__import__("numpy")), "Verdiene er x³ for x = 0; 0,5; 1; 1,5; 2. Del på h². `krumning(np.array([0, 0.125, 1, 3.375, 8]), 0.5)` skal gi `[3, 6, 9]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 1 and np.allclose(np.asarray(r, dtype=float), [5], rtol=0, atol=1e-8))(krumning(np.array([60, 30, 20]), 2)))(__import__("numpy")), "Med tre punkter er det bare ett indre punkt. `krumning(np.array([60, 30, 20]), 2)` skal gi `[5]`: stigningen øker fra -15 til -5 over 2 cm."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 1 and np.allclose(np.asarray(r, dtype=float), [-12], rtol=0, atol=1e-8))(krumning(np.array([20, 26.5, 30]), 0.5)))(__import__("numpy")), "Med h = 0,5 deler du på h² = 0,25. `krumning(np.array([20, 26.5, 30]), 0.5)` skal gi `[-12]`. Det passer med Poissons ligning -u'' = q for en stav med kilde q = 12."
+check(__import__('numpy').shape(krumning(__import__('numpy').array([0, 1, 8, 27, 64]), 1)), (3,), 'Det skal være ett anslag for hvert indre punkt. Med fem verdier skal `krumning(np.array([0, 1, 8, 27, 64]), 1)` gi tre tall.')
+check(__import__('numpy').asarray(krumning(__import__('numpy').array([0, 1, 8, 27, 64]), 1), dtype=float), [6, 12, 18], 'Plass 0 i svaret skal være anslaget i det første indre punktet, `u[1]`, med naboene på hver side. For x³ er u_xx = 6x, så `krumning(np.array([0, 1, 8, 27, 64]), 1)` skal gi `[6, 12, 18]`.')
+check(__import__('numpy').asarray(krumning(__import__('numpy').array([0, 0.125, 1, 3.375, 8]), 0.5), dtype=float), [3, 6, 9], 'Verdiene er x³ for x = 0; 0,5; 1; 1,5; 2. Del på h².')
+check(__import__('numpy').asarray(krumning(__import__('numpy').array([60, 30, 20]), 2), dtype=float), [5], 'Med tre punkter er det bare ett indre punkt. `krumning(np.array([60, 30, 20]), 2)` skal gi `[5]`: stigningen øker fra -15 til -5 over 2 cm.')
+check(__import__('numpy').asarray(krumning(__import__('numpy').array([20, 26.5, 30]), 0.5), dtype=float), [-12], "Med h = 0,5 deler du på h² = 0,25. Det passer med Poissons ligning -u'' = q for en stav med kilde q = 12.")
 
 ## RIGHT ##
 import numpy as np
@@ -187,11 +187,11 @@ def stavtemperatur(L, n, venstre, hoyre, q):
     return u
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 5)(stavtemperatur(4, 4, 20, 24, 2)))(__import__("numpy")), "Fire intervaller gir fem gitterpunkter, og begge endene skal være med. `stavtemperatur(4, 4, 20, 24, 2)` skal gi fem tall."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 5 and np.allclose(np.asarray(r, dtype=float), [20, 24, 26, 26, 24], rtol=0, atol=1e-8))(stavtemperatur(4, 4, 20, 24, 2)))(__import__("numpy")), "Endetemperaturene står først og sist. De indre temperaturene fra np.linalg.solve står i midten i samme rekkefølge. `stavtemperatur(4, 4, 20, 24, 2)` skal gi `[20, 24, 26, 26, 24]`, som i fane 2.4."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 3 and np.allclose(np.asarray(r, dtype=float), [20, 26.5, 30], rtol=0, atol=1e-8))(stavtemperatur(1, 2, 20, 30, 12)))(__import__("numpy")), "Med n = 2 er det én ukjent mellom endene. `stavtemperatur(1, 2, 20, 30, 12)` skal gi `[20, 26.5, 30]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 4 and np.allclose(np.asarray(r, dtype=float), [10, 20, 30, 40], rtol=0, atol=1e-8))(stavtemperatur(3, 3, 10, 40, 0)))(__import__("numpy")), "Uten kilde ligger alle temperaturene på den rette linjen mellom endeverdiene. `stavtemperatur(3, 3, 10, 40, 0)` skal gi `[10, 20, 30, 40]`."
-assert (lambda np: (lambda r: np.ndim(r) == 1 and len(r) == 11 and np.allclose(np.asarray(r, dtype=float), [20 + 10*x + 6*x*(1-x) for x in np.linspace(0, 1, 11)], rtol=0, atol=1e-8))(stavtemperatur(1, 10, 20, 30, 12)))(__import__("numpy")), "`stavtemperatur(1, 10, 20, 30, 12)` skal gi elleve tall som begynner med 20, har 26,5 i midten og slutter med 30. Med konstant kilde gir metoden nøyaktig 20 + 10x + 6x(1 - x) i punktene x = 0; 0,1; ...; 1."
+check(__import__('numpy').shape(stavtemperatur(4, 4, 20, 24, 2)), (5,), 'Fire intervaller gir fem gitterpunkter, og begge endene skal være med.')
+check(__import__('numpy').asarray(stavtemperatur(4, 4, 20, 24, 2), dtype=float), [20, 24, 26, 26, 24], 'Endetemperaturene står først og sist. De indre temperaturene fra np.linalg.solve står i midten i samme rekkefølge. `stavtemperatur(4, 4, 20, 24, 2)` skal gi `[20, 24, 26, 26, 24]`, som i fane 2.4.')
+check(__import__('numpy').asarray(stavtemperatur(1, 2, 20, 30, 12), dtype=float), [20, 26.5, 30], 'Med n = 2 er det én ukjent mellom endene.')
+check(__import__('numpy').asarray(stavtemperatur(3, 3, 10, 40, 0), dtype=float), [10, 20, 30, 40], 'Uten kilde ligger alle temperaturene på den rette linjen mellom endeverdiene.')
+check(__import__('numpy').asarray(stavtemperatur(1, 10, 20, 30, 12), dtype=float), [20 + 10 * x + 6 * x * (1 - x) for x in __import__('numpy').linspace(0, 1, 11)], '`stavtemperatur(1, 10, 20, 30, 12)` skal gi elleve tall som begynner med 20, har 26,5 i midten og slutter med 30. Med konstant kilde gir metoden nøyaktig 20 + 10x + 6x(1 - x) i punktene x = 0; 0,1; ...; 1.')
 
 ## RIGHT ##
 import numpy as np

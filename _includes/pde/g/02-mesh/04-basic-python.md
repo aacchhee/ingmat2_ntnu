@@ -10,9 +10,9 @@ def steg(l):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(steg(2)), "Steget er avstanden mellom to nabopunkter. Hvor mange slike avstander er det?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1.25) < 1e-8)(steg(5)), "Sjekk verdien av steg(5)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 1.0) < 1e-8)(steg(4)), "Sjekk verdien av steg(4)."
+check(steg(2), 0.5, 'Steget er avstanden mellom to nabopunkter. Hvor mange slike avstander er det?')
+check(steg(5), 1.25)
+check(steg(4), 1.0)
 
 ## RIGHT ##
 def steg(l):

@@ -13,10 +13,10 @@ def forste(prover):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(forste([-1, 4, 2])), "Når k = 0, er alle vektene 1. Da er F[0] summen av alle prøvene. `forste([-1, 4, 2])` skal gi 5."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.75)) < 1e-8)(forste([-1, 0.25])), "Summen kan være negativ og ha desimaler. `forste([-1, 0.25])` skal gi −0,75."
-assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(forste(p)) for p, y in (([2, -2], 0), ([3], 3), ([1, 2, 3, 4], 10))), "Legg sammen alle tallene i listen. `forste([2, -2])` skal gi 0, `forste([3])` skal gi 3 og `forste([1, 2, 3, 4])` skal gi 10."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-0.40785)) < 1e-8)(forste([0.1234, -0.5, -0.03125])), "Ikke rund av svaret. `forste([0.1234, -0.5, -0.03125])` skal gi −0,40785."
+check(forste([-1, 4, 2]), complex(5), 'Når k = 0, er alle vektene 1. Da er F[0] summen av alle prøvene.')
+check(forste([-1, 0.25]), complex(-0.75), 'Summen kan være negativ og ha desimaler.')
+all((check(forste(p), complex(y), 'Legg sammen alle tallene i listen.') for p, y in (([2, -2], 0), ([3], 3), ([1, 2, 3, 4], 10))))
+check(forste([0.1234, -0.5, -0.03125]), complex(-0.40785), 'Ikke rund av svaret.')
 
 ## RIGHT ##
 def forste(prover):
@@ -45,12 +45,12 @@ def dft_verdi(f, k):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-3)) < 1e-8)(dft_verdi([-1, 2], 1)), "Gang hver prøve med vekten sin og legg sammen alle produktene. Med N = 2 og k = 1 er vektene 1 og −1, så `dft_verdi([-1, 2], 1)` skal gi −3."
-assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(dft_verdi(f, 0)) for f, y in (([-1, 4, 2], 5), ([3], 3), ([0.5, -1.25, 2, 1], 2.25))), "Når k = 0, er alle vektene 1, og svaret er summen av prøvene. `dft_verdi([-1, 4, 2], 0)` skal gi 5."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-4-1.7320508075688772j)) < 1e-8)(dft_verdi([-1, 4, 2], 1)), "Husk minustegnet i eksponenten. `dft_verdi([-1, 4, 2], 1)` skal gi −4 − j√3 ≈ −4 − 1,7321j, som i fane 5.2."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-4+1.7320508075688772j)) < 1e-8)(dft_verdi([-1, 4, 2], 2)) and (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (3+1.7320508075688772j)) < 1e-8)(dft_verdi([3, -1, 1], 1)), "`dft_verdi([-1, 4, 2], 2)` skal gi −4 + j√3, og `dft_verdi([3, -1, 1], 1)` skal gi 3 + j√3, som i fane 5.2."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (-1j)) < 1e-8)(dft_verdi([0, 1, 0, 0], 1)) and (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1j)) < 1e-8)(dft_verdi([0, 1, 0, 0], 3)), "Med f = [0, 1, 0, 0] er svaret vekten til n = 1. `dft_verdi([0, 1, 0, 0], 1)` skal gi −j, altså `-1j`, og `dft_verdi([0, 1, 0, 0], 3)` skal gi j."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (__import__('numpy').fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2])) < 1e-8)(dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2)), "Bruk lengden av listen som N. `dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2)` skal gi det samme som `np.fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2]`, omtrent 2,5833 − 1,2417j."
+check(dft_verdi([-1, 2], 1), complex(-3), 'Gang hver prøve med vekten sin og legg sammen alle produktene. Med N = 2 og k = 1 er vektene 1 og −1, så `dft_verdi([-1, 2], 1)` skal gi −3.')
+all((check(dft_verdi(f, 0), complex(y), 'Når k = 0, er alle vektene 1, og svaret er summen av prøvene.') for f, y in (([-1, 4, 2], 5), ([3], 3), ([0.5, -1.25, 2, 1], 2.25))))
+check(dft_verdi([-1, 4, 2], 1), -4 - 1.7320508075688772j, 'Husk minustegnet i eksponenten. `dft_verdi([-1, 4, 2], 1)` skal gi −4 − j√3 ≈ −4 − 1,7321j, som i fane 5.2.')
+check(dft_verdi([-1, 4, 2], 2), -4 + 1.7320508075688772j, '`dft_verdi([-1, 4, 2], 2)` skal gi −4 + j√3, og `dft_verdi([3, -1, 1], 1)` skal gi 3 + j√3, som i fane 5.2.') and check(dft_verdi([3, -1, 1], 1), 3 + 1.7320508075688772j, '`dft_verdi([-1, 4, 2], 2)` skal gi −4 + j√3, og `dft_verdi([3, -1, 1], 1)` skal gi 3 + j√3, som i fane 5.2.')
+check(dft_verdi([0, 1, 0, 0], 1), -1j, 'Med f = [0, 1, 0, 0] er svaret vekten til n = 1. `dft_verdi([0, 1, 0, 0], 1)` skal gi −j, altså `-1j`, og `dft_verdi([0, 1, 0, 0], 3)` skal gi j.') and check(dft_verdi([0, 1, 0, 0], 3), 1j, 'Med f = [0, 1, 0, 0] er svaret vekten til n = 1. `dft_verdi([0, 1, 0, 0], 1)` skal gi −j, altså `-1j`, og `dft_verdi([0, 1, 0, 0], 3)` skal gi j.')
+check(dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2), complex(__import__('numpy').fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2]), 'Bruk lengden av listen som N. `dft_verdi([0.3, -1.2, 0.7, 2.5, -0.4], 2)` skal gi det samme som `np.fft.fft([0.3, -1.2, 0.7, 2.5, -0.4])[2]`, omtrent 2,5833 − 1,2417j.')
 
 ## RIGHT ##
 import numpy as np
@@ -89,11 +89,11 @@ def energi_spekter(F):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(energi_spekter([1, -1j, -1, 1j])), "Bruk kvadratet av absoluttverdien, |z|², ikke z². For eksempel er |−j|² = 1, mens (−j)² = −1. `energi_spekter([1, -1j, -1, 1j])` skal gi 1."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (21)) < 1e-8)(energi_spekter(__import__('numpy').fft.fft([-1, 4, 2]))), "Fra fane 5.4: |F[k]|² er 25, 19 og 19, og (25 + 19 + 19)/3 = 21. `energi_spekter(np.fft.fft([-1, 4, 2]))` skal gi 21."
-assert all((lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - y) < 1e-8)(energi_spekter(F)) for F, y in (([9, 1], 41), ([2], 4), ([3, 3], 9))), "Husk å dele på antallet tall i F. `energi_spekter([9, 1])` skal gi (81 + 1)/2 = 41, og `energi_spekter([2])` skal gi 4."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (5)) < 1e-8)(energi_spekter([3+4j, 0, 0, 0, 0])), "|3 + 4j| = 5, så |3 + 4j|² = 25. `energi_spekter([3+4j, 0, 0, 0, 0])` skal gi 25/5 = 5."
-assert (lambda v: isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - (1.945129)) < 1e-8)(energi_spekter(__import__('numpy').fft.fft([0.123, -1.2, 0.7]))), "Svaret skal være summen av kvadratene av prøvene, som i fane 5.4. `energi_spekter(np.fft.fft([0.123, -1.2, 0.7]))` skal gi 0,123² + (−1,2)² + 0,7² = 1,945129. Ikke rund av svaret."
+check(energi_spekter([1, -1j, -1, 1j]), complex(1), 'Bruk kvadratet av absoluttverdien, |z|², ikke z². For eksempel er |−j|² = 1, mens (−j)² = −1.')
+check(energi_spekter(__import__('numpy').fft.fft([-1, 4, 2])), complex(21), 'Fra fane 5.4: |F[k]|² er 25, 19 og 19, og (25 + 19 + 19)/3 = 21.')
+all((check(energi_spekter(F), complex(y), 'Husk å dele på antallet tall i F.') for F, y in (([9, 1], 41), ([2], 4), ([3, 3], 9))))
+check(energi_spekter([3 + 4j, 0, 0, 0, 0]), complex(5), '|3 + 4j| = 5, så |3 + 4j|² = 25.')
+check(energi_spekter(__import__('numpy').fft.fft([0.123, -1.2, 0.7])), complex(1.945129), 'Svaret skal være summen av kvadratene av prøvene, som i fane 5.4. Ikke rund av svaret.')
 
 ## RIGHT ##
 def energi_spekter(F):
@@ -130,11 +130,11 @@ def syklisk(f, g):
     return h
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (-4, 13, -9))))(syklisk([2, -1, 4], [-3, 1, 2])), "Summen skal gå over alle m = 0, ..., N−1, også leddene som går rundt ringen. `syklisk([2, -1, 4], [-3, 1, 2])` skal gi [-4, 13, -9], som i fane 5.4."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 4)(syklisk([1, 2, 3, 4], [1, 1, 1, 1])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 1 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (6,))))(syklisk([2], [3])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (-3, 1, 2))))(syklisk([1, 0, 0], [-3, 1, 2])), "Listen skal ha N tall. `syklisk([2], [3])` skal gi [6], og `syklisk([1, 0, 0], [-3, 1, 2])` skal gi [-3, 1, 2]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 2 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (7, 11))))(syklisk([5, 4], [-1, 3])), "`syklisk([5, 4], [-1, 3])` skal gi [7, 11], som i fane 5.4. Her er h[0] = 5·(−1) + 4·3 = 7."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 4 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (4, 1, 2, 3))))(syklisk([0, 1, 0, 0], [1, 2, 3, 4])), "Med f = [0, 1, 0, 0] flyttes g ett steg rundt ringen, og det siste tallet kommer først. `syklisk([0, 1, 0, 0], [1, 2, 3, 4])` skal gi [4, 1, 2, 3]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, 'ndim', None) == 1) and len(r) == 3 and all(isinstance(v, __import__('numbers').Number) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (0.6666666666666666, 0.3333333333333333, 1.0416666666666667))))(syklisk([0.5, 0.25, 0.125], [1/3, 0, 2])), "Ikke rund av. `syklisk([0.5, 0.25, 0.125], [1/3, 0, 2])` skal gi omtrent [0.666667, 0.333333, 1.041667]."
+check(syklisk([2, -1, 4], [-3, 1, 2]), (-4 + 0j, 13 + 0j, -9 + 0j), 'Summen skal gå over alle m = 0, ..., N−1, også leddene som går rundt ringen. `syklisk([2, -1, 4], [-3, 1, 2])` skal gi [-4, 13, -9], som i fane 5.4.')
+check(__import__('numpy').shape(syklisk([1, 2, 3, 4], [1, 1, 1, 1])), (4,), 'Listen skal ha N tall.') and check(syklisk([2], [3]), (6 + 0j,), 'Listen skal ha N tall.') and check(syklisk([1, 0, 0], [-3, 1, 2]), (-3 + 0j, 1 + 0j, 2 + 0j), 'Listen skal ha N tall.')
+check(syklisk([5, 4], [-1, 3]), (7 + 0j, 11 + 0j), '`syklisk([5, 4], [-1, 3])` skal gi [7, 11], som i fane 5.4. Her er h[0] = 5·(−1) + 4·3 = 7.')
+check(syklisk([0, 1, 0, 0], [1, 2, 3, 4]), (4 + 0j, 1 + 0j, 2 + 0j, 3 + 0j), 'Med f = [0, 1, 0, 0] flyttes g ett steg rundt ringen, og det siste tallet kommer først.')
+check(syklisk([0.5, 0.25, 0.125], [1 / 3, 0, 2]), (0.6666666666666666 + 0j, 0.3333333333333333 + 0j, 1.0416666666666667 + 0j), 'Ikke rund av.')
 
 ## RIGHT ##
 def syklisk(f, g):
@@ -177,11 +177,11 @@ def filtrer(lyd, rate, grense):
     return np.fft.ifft(F).real
 
 ## TESTS ##
-assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (np.cos(2*np.pi*t)))) < 1e-8)(filtrer(np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t), 8, 2)))(np.arange(8)/8))(__import__('numpy')), "Hver tone gir to topper, ved +3 Hz og −3 Hz. Begge må settes til null, ellers blir tonen bare halvert. Med tonene på 1 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, `np.cos(2*np.pi*t)`."
-assert (lambda np: (lambda t: all(np.shape(r) == np.shape(y) and np.max(np.abs(np.asarray(r) - y)) < 1e-8 for r, y in ((filtrer(np.array([1, 2, 3, 4]), 4, 2), np.array([1, 2, 3, 4])), (filtrer(np.sin(2*np.pi*t), 8, 3), np.sin(2*np.pi*t)))))(np.arange(8)/8))(__import__('numpy')), "Svaret skal ha like mange tall som `lyd`, og lyd uten frekvenser over grensen skal komme uendret tilbake. `filtrer(np.array([1, 2, 3, 4]), 4, 2)` skal gi [1, 2, 3, 4]."
-assert (lambda np: (lambda t: (lambda r: np.shape(r) == (80,) and np.max(np.abs(np.asarray(r) - (np.sin(2*np.pi*4*t)))) < 1e-8)(filtrer(np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t), 80, 20)))(np.arange(80)/80))(__import__('numpy')), "Som i fane 5.6 skal den høye tonen forsvinne helt. Med `t = np.arange(80)/80` og `lyd = np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t)` skal `filtrer(lyd, 80, 20)` gi `np.sin(2*np.pi*4*t)`."
-assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (3))) < 1e-8)(filtrer(3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t), 8, 0)))(np.arange(8)/8))(__import__('numpy')), "Med `grense = 0` blir bare gjennomsnittet igjen. For `lyd = 3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t)` med `t = np.arange(8)/8` skal `filtrer(lyd, 8, 0)` gi 3 i alle punktene."
-assert (lambda np: (lambda t: (lambda r: np.shape(r) == (8,) and np.max(np.abs(np.asarray(r) - (np.cos(2*np.pi*2*t)))) < 1e-8)(filtrer(np.cos(2*np.pi*2*t) + np.cos(2*np.pi*3*t), 8, 2)))(np.arange(8)/8))(__import__('numpy')), "Bare frekvenser over grensen skal fjernes, så en tone akkurat på grensen blir igjen. Med tonene på 2 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 2 Hz, `np.cos(2*np.pi*2*t)`."
+all((check(filtrer(np.cos(2 * np.pi * t) + np.cos(2 * np.pi * 3 * t), 8, 2), np.cos(2 * np.pi * t), 'Hver tone gir to topper, ved +3 Hz og −3 Hz. Begge må settes til null, ellers blir tonen bare halvert. Med tonene på 1 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, `np.cos(2*np.pi*t)`.') for t in [np.arange(8) / 8]))
+check(filtrer(np.array([1, 2, 3, 4]), 4, 2), [1, 2, 3, 4], 'Svaret skal ha like mange tall som `lyd`, og lyd uten frekvenser over grensen skal komme uendret tilbake.') and check(filtrer(np.sin(2 * np.pi * np.arange(8) / 8), 8, 3), np.sin(2 * np.pi * np.arange(8) / 8))
+all((check(filtrer(np.sin(2 * np.pi * 4 * t) + 0.5 * np.sin(2 * np.pi * 30 * t), 80, 20), np.sin(2 * np.pi * 4 * t), 'Som i fane 5.6 skal den høye tonen forsvinne helt. Med `t = np.arange(80)/80` og `lyd = np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t)` skal `filtrer(lyd, 80, 20)` gi `np.sin(2*np.pi*4*t)`.') for t in [np.arange(80) / 80]))
+check(filtrer(3 + 2 * np.cos(2 * np.pi * np.arange(8) / 8) + np.sin(4 * np.pi * np.arange(8) / 8), 8, 0), [3] * 8, 'Med `grense = 0` blir bare gjennomsnittet igjen. For `lyd = 3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t)` med `t = np.arange(8)/8` skal `filtrer(lyd, 8, 0)` gi 3 i alle punktene.')
+all((check(filtrer(np.cos(2 * np.pi * 2 * t) + np.cos(2 * np.pi * 3 * t), 8, 2), np.cos(2 * np.pi * 2 * t), 'Bare frekvenser over grensen skal fjernes, så en tone akkurat på grensen blir igjen. Med tonene på 2 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 2 Hz, `np.cos(2*np.pi*2*t)`.') for t in [np.arange(8) / 8]))
 
 ## RIGHT ##
 import numpy as np

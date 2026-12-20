@@ -10,10 +10,10 @@ def transform(s):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.5) < 1e-8)(transform(2)), "Signalet og vekten e^(-st) er begge positive. Hvilket fortegn må arealet da få?"
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.2) < 1e-8)(transform(5)), "Sjekk verdien av transform(5)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.25) < 1e-8)(transform(4)), "Sjekk verdien av transform(4)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1/3)) < 1e-8)(transform(3)), "Bruk brøken uten å runde av."
+check(transform(2), 0.5, 'Signalet og vekten e^(-st) er begge positive. Hvilket fortegn må arealet da få?')
+check(transform(5), 0.2)
+check(transform(4), 0.25)
+check(transform(3), 1 / 3, 'Bruk brøken uten å runde av.')
 
 ## RIGHT ##
 def transform(s):

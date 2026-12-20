@@ -13,10 +13,10 @@ def dempet(a, s):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1/3)) < 1e-8)(dempet(1, 2)), "Transformen er 1 delt på summen s + a. Sett parentes rundt summen. `dempet(1, 2)` skal gi 1/3 ≈ 0.3333."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2)) < 1e-8)(dempet(3, 2)), "`dempet(3, 2)` skal gi 1/(2 + 3) = 0.2."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(dempet(0.5, 1.5)), "`dempet(0.5, 1.5)` skal gi 1/(1.5 + 0.5) = 0.5."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(dempet(0, 4)), "Med a = 0 er signalet konstant lik 1. `dempet(0, 4)` skal gi 1/4 = 0.25."
+check(dempet(1, 2), 1 / 3, 'Transformen er 1 delt på summen s + a. Sett parentes rundt summen.')
+check(dempet(3, 2), 0.2)
+check(dempet(0.5, 1.5), 0.5)
+check(dempet(0, 4), 0.25, 'Med a = 0 er signalet konstant lik 1.')
 
 ## RIGHT ##
 def dempet(a, s):
@@ -40,12 +40,12 @@ def cos_sin_par(b, s):
     pass
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.2, 0.4))))(cos_sin_par(2, 1)), "Realdelen av z = 1/(s - jb) er transformen av cos(bt), og imaginærdelen er transformen av sin(bt). `cos_sin_par(2, 1)` skal gi (0.2, 0.4), fordi 1/(1 - 2j) = (1 + 2j)/5."
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) for x in v))(cos_sin_par(3, 4)), "Returner et par med to reelle tall, ikke det komplekse tallet z selv. `z.real` og `z.imag` gir de to delene."
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.16, 0.12))))(cos_sin_par(3, 4)), "`cos_sin_par(3, 4)` skal gi (0.16, 0.12). Realdelen (cosinus) kommer først, og begge tallene er positive her."
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.47058823529411764, 0.11764705882352941))))(cos_sin_par(0.5, 2)), "`cos_sin_par(0.5, 2)` skal gi omtrent (0.4706, 0.1176). Nevneren er s - jb, med minus."
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.16, -0.12))))(cos_sin_par(-3, 4)), "`cos_sin_par(-3, 4)` skal gi (0.16, -0.12). Med negativ b blir imaginærdelen negativ, fordi sin(-3t) = -sin(3t)."
-assert (lambda v: (isinstance(v, (tuple, list)) or getattr(v, 'ndim', None) == 1) and len(v) == 2 and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, (0.5, 0))))(cos_sin_par(0, 2)), "Med b = 0 er cos(0t) = 1 og sin(0t) = 0. `cos_sin_par(0, 2)` skal gi (0.5, 0)."
+check(cos_sin_par(2, 1), (0.2, 0.4), 'Realdelen av z = 1/(s - jb) er transformen av cos(bt), og imaginærdelen er transformen av sin(bt). `cos_sin_par(2, 1)` skal gi (0.2, 0.4), fordi 1/(1 - 2j) = (1 + 2j)/5.')
+all((check(len(p), 2, 'Returner et par med to reelle tall, ikke det komplekse tallet z selv. `z.real` og `z.imag` gir de to delene.') and check(all((isinstance(v, __import__('numbers').Real) and (not isinstance(v, bool)) for v in p)), True) for p in [cos_sin_par(3, 4)]))
+check(cos_sin_par(3, 4), (0.16, 0.12), 'Realdelen (cosinus) kommer først, og begge tallene er positive her.')
+check(cos_sin_par(0.5, 2), (0.47058823529411764, 0.11764705882352941), 'Nevneren er s - jb, med minus.')
+check(cos_sin_par(-3, 4), (0.16, -0.12), 'Med negativ b blir imaginærdelen negativ, fordi sin(-3t) = -sin(3t).')
+check(cos_sin_par(0, 2), (0.5, 0), 'Med b = 0 er cos(0t) = 1 og sin(0t) = 0.')
 
 ## RIGHT ##
 def cos_sin_par(b, s):
@@ -72,10 +72,10 @@ def ledd_for_ledd(c, a, s):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3.5)) < 1e-8)(ledd_for_ledd([2, 3], [0, 1], 1)), "Legg sammen brøken c[k]/(s + a[k]) for alle k. `ledd_for_ledd([2, 3], [0, 1], 1)` skal gi 2/1 + 3/2 = 3.5."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.05)) < 1e-8)(ledd_for_ledd([1, -1, 2], [0, 2, 0.5], 2)), "`ledd_for_ledd([1, -1, 2], [0, 2, 0.5], 2)` skal gi 1/2 - 1/4 + 2/2.5 = 1.05. Ta med alle leddene, også det første og det siste."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(ledd_for_ledd([4], [1], 3)), "Med bare ett ledd skal `ledd_for_ledd([4], [1], 3)` gi 4/(3 + 1) = 1."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.6063492063492064)) < 1e-8)(ledd_for_ledd([0.5, 1, 1.5, 2], [1, 2, 3, 4], 0.5)), "`ledd_for_ledd([0.5, 1, 1.5, 2], [1, 2, 3, 4], 0.5)` skal gi omtrent 1.6063. Summen skal vokse med ett ledd for hver k, ikke begynne på nytt."
+check(ledd_for_ledd([2, 3], [0, 1], 1), 3.5, 'Legg sammen brøken c[k]/(s + a[k]) for alle k.')
+check(ledd_for_ledd([1, -1, 2], [0, 2, 0.5], 2), 1.05, 'Ta med alle leddene, også det første og det siste.')
+check(ledd_for_ledd([4], [1], 3), 1, 'Med bare ett ledd skal `ledd_for_ledd([4], [1], 3)` gi 4/(3 + 1) = 1.')
+check(ledd_for_ledd([0.5, 1, 1.5, 2], [1, 2, 3, 4], 0.5), 1.6063492063492064, 'Summen skal vokse med ett ledd for hver k, ikke begynne på nytt.')
 
 ## RIGHT ##
 def ledd_for_ledd(c, a, s):
@@ -109,10 +109,10 @@ def numerisk_transform(a, s):
     return np.sum(vekt * f) * dt    # høyde ganger bredde, summert
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 2e-3)(numerisk_transform(1, 1)), "Vekten e^(-st) skal bli mindre jo senere tidspunktet er. `numerisk_transform(1, 1)` skal gi omtrent 0.5 = 1/(1 + 1)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1/3)) < 2e-3)(numerisk_transform(1, 2)), "`numerisk_transform(1, 2)` skal gi omtrent 0.3333 = 1/(2 + 1). Et enormt svar betyr at det vektede signalet vokser med tiden."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1/3.5)) < 2e-3)(numerisk_transform(3, 0.5)), "`numerisk_transform(3, 0.5)` skal gi omtrent 0.2857 = 1/(0.5 + 3)."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 2e-3)(numerisk_transform(0, 2)), "Med a = 0 er signalet konstant lik 1. `numerisk_transform(0, 2)` skal gi omtrent 1/s = 0.5."
+check(numerisk_transform(1, 1), 0.5, 'Vekten e^(-st) skal bli mindre jo senere tidspunktet er.', tol=0.002)
+check(numerisk_transform(1, 2), 1 / 3, 'Et enormt svar betyr at det vektede signalet vokser med tiden.', tol=0.002)
+check(numerisk_transform(3, 0.5), 1 / 3.5, tol=0.002)
+check(numerisk_transform(0, 2), 0.5, 'Med a = 0 er signalet konstant lik 1.', tol=0.002)
 
 ## RIGHT ##
 import numpy as np
@@ -150,13 +150,13 @@ def stykkevis(t, stigning, start):
     return verdi
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(stykkevis(2, [3, -1, 0], [0, 1, 4])), "Tallet foran rampen ved start[k] skal være endringen i stigningstall: stigning[k] minus det forrige stigningstallet. `stykkevis(2, [3, -1, 0], [0, 1, 4])` skal gi 2."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8)(stykkevis(t, [3, -1, 0], [0, 1, 4])) for t, w in ((-1, 0), (0, 0), (0.5, 1.5), (1, 3))), "Før t = 1 er bare den første rampen i gang, og der er endringen 3 - 0 = 3. `stykkevis(0.5, [3, -1, 0], [0, 1, 4])` skal gi 1.5, og verdien før start skal være 0."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v) < 1e-8)(stykkevis(t, [3, -1, 0], [0, 1, 4])) for t in (4, 5, 7)), "Trekantpulsen er 0 fra t = 4. `stykkevis(5, [3, -1, 0], [0, 1, 4])` skal gi 0."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(stykkevis(3, [1, 2], [0, 2])), "`stykkevis(3, [1, 2], [0, 2])` skal gi 4: signalet når 2 ved t = 2 og stiger så med 2 per sekund. Den første endringen er stigning[0] - 0."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - w) < 1e-8)(stykkevis(t, [2, 0, 1], [1, 2, 4])) for t, w in ((0.5, 0), (1.5, 1), (3, 2), (5, 3))), "Dette signalet starter ved t = 1, er flatt fra t = 2 og stiger igjen fra t = 4. `stykkevis(5, [2, 0, 1], [1, 2, 4])` skal gi 3."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(stykkevis(6, [-1, 1, 2], [0, 3, 5])), "Stigningstallene kan være negative. Dette signalet synker til -3 ved t = 3, stiger til -1 ved t = 5 og så med 2 per sekund. `stykkevis(6, [-1, 1, 2], [0, 3, 5])` skal gi 1."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (3)) < 1e-8)(stykkevis(3, [1, 3, -1], [0, 1, 2])), "Dette signalet stiger med 1 per sekund til t = 1, med 3 per sekund til t = 2 og synker så med 1 per sekund. `stykkevis(3, [1, 3, -1], [0, 1, 2])` skal gi 3."
+check(stykkevis(2, [3, -1, 0], [0, 1, 4]), 2, 'Tallet foran rampen ved start[k] skal være endringen i stigningstall: stigning[k] minus det forrige stigningstallet.')
+all((check(stykkevis(t, [3, -1, 0], [0, 1, 4]), w, 'Før t = 1 er bare den første rampen i gang, og der er endringen 3 - 0 = 3.') for t, w in ((-1, 0), (0, 0), (0.5, 1.5), (1, 3))))
+all((check(stykkevis(t, [3, -1, 0], [0, 1, 4]), 0, 'Trekantpulsen er 0 fra t = 4.') for t in (4, 5, 7)))
+check(stykkevis(3, [1, 2], [0, 2]), 4, '`stykkevis(3, [1, 2], [0, 2])` skal gi 4: signalet når 2 ved t = 2 og stiger så med 2 per sekund. Den første endringen er stigning[0] - 0.')
+all((check(stykkevis(t, [2, 0, 1], [1, 2, 4]), w, 'Dette signalet starter ved t = 1, er flatt fra t = 2 og stiger igjen fra t = 4.') for t, w in ((0.5, 0), (1.5, 1), (3, 2), (5, 3))))
+check(stykkevis(6, [-1, 1, 2], [0, 3, 5]), 1, 'Stigningstallene kan være negative. Dette signalet synker til -3 ved t = 3, stiger til -1 ved t = 5 og så med 2 per sekund.')
+check(stykkevis(3, [1, 3, -1], [0, 1, 2]), 3, 'Dette signalet stiger med 1 per sekund til t = 1, med 3 per sekund til t = 2 og synker så med 1 per sekund.')
 
 ## RIGHT ##
 def stykkevis(t, stigning, start):

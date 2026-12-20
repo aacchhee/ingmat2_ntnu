@@ -15,10 +15,10 @@ def desibel(K):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-20.0)) < 1e-8)(desibel(0.1)), "desibel(0.1) skal gi -20, fordi log10(0.1) = -1 og faktoren er 20 for et forhold mellom amplituder. Bruk titallslogaritmen math.log10, ikke math.log."
-assert all((lambda v, svar: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - svar) < 1e-8)(desibel(K), svar) for K, svar in ((1, 0.0), (10, 20.0), (100, 40.0))), "desibel(1) skal gi 0, desibel(10) skal gi 20 og desibel(100) skal gi 40. Like amplituder gir 0 dB, og hver tidobling av K legger til 20 dB."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-16.02059991327962)) < 1e-8)(desibel(1/(2*10**0.5))), "desibel(1/(2*10**0.5)) skal gi omtrent -16.02. Det er forsterkningen K = 1/(2√10) ≈ 0.158 fra fane 6.1."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-6.020599913279624)) < 1e-8)(desibel(0.5)), "desibel(0.5) skal gi omtrent -6.02. Det er forsterkningen i knekken i fane 6.3."
+check(desibel(0.1), -20.0, 'desibel(0.1) skal gi -20, fordi log10(0.1) = -1 og faktoren er 20 for et forhold mellom amplituder. Bruk titallslogaritmen math.log10, ikke math.log.')
+all((check(desibel(K), svar, 'desibel(1) skal gi 0, desibel(10) skal gi 20 og desibel(100) skal gi 40. Like amplituder gir 0 dB, og hver tidobling av K legger til 20 dB.') for K, svar in ((1, 0.0), (10, 20.0), (100, 40.0))))
+check(desibel(1 / (2 * 10 ** 0.5)), -16.02059991327962, 'desibel(1/(2*10**0.5)) skal gi omtrent -16.02. Det er forsterkningen K = 1/(2√10) ≈ 0.158 fra fane 6.1.')
+check(desibel(0.5), -6.020599913279624, 'desibel(0.5) skal gi omtrent -6.02. Det er forsterkningen i knekken i fane 6.3.')
 
 ## RIGHT ##
 import math
@@ -56,10 +56,10 @@ def dempinger(L, C, motstander):
     pass
 
 ## TESTS ##
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(dempinger(0.008, 0.000125, [2, 4, 8]), [2, 1, 0.5]), "dempinger(0.008, 0.000125, [2, 4, 8]) skal gi [2, 1, 0.5]. Her er ω0 = 1/√(LC) = 1000 rad/s, uten noen 2π, og ζ = 1/(2·ω0·R·C) for hver R. Pass på parentesene rundt hele nevneren."
-assert all((lambda v, n: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == n)(dempinger(1, 1, m), len(m)) for m in ([3], [1, 2, 3, 4, 5])), "Svaret skal være en liste med ett tall for hver motstand. dempinger(1, 1, [3]) skal gi en liste med ett tall, og fem motstander skal gi fem tall. Bruk append inne i løkken og return etter løkken."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(dempinger(0.1, 0.001, [5, 50]), [1, 0.1]), "dempinger(0.1, 0.001, [5, 50]) skal gi [1, 0.1]. Her er ω0 = 1/√(0.1·0.001) = 100 rad/s. Ti ganger så stor motstand gir en tidel av dempingen."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(dempinger(1, 4, [0.25, 10]), [1, 0.025]), "dempinger(1, 4, [0.25, 10]) skal gi [1, 0.025]. Her er ω0 = 1/√(1·4) = 0.5 rad/s. Bruk både L og C, og ta kvadratroten av hele produktet LC."
+check(dempinger(0.008, 0.000125, [2, 4, 8]), [2, 1, 0.5], 'dempinger(0.008, 0.000125, [2, 4, 8]) skal gi [2, 1, 0.5]. Her er ω0 = 1/√(LC) = 1000 rad/s, uten noen 2π, og ζ = 1/(2·ω0·R·C) for hver R. Pass på parentesene rundt hele nevneren.')
+all((check(__import__('numpy').shape(dempinger(1, 1, m)), (len(m),), 'Svaret skal være en liste med ett tall for hver motstand. dempinger(1, 1, [3]) skal gi en liste med ett tall, og fem motstander skal gi fem tall. Bruk append inne i løkken og return etter løkken.') for m in ([3], [1, 2, 3, 4, 5])))
+check(dempinger(0.1, 0.001, [5, 50]), [1, 0.1], 'dempinger(0.1, 0.001, [5, 50]) skal gi [1, 0.1]. Her er ω0 = 1/√(0.1·0.001) = 100 rad/s. Ti ganger så stor motstand gir en tidel av dempingen.')
+check(dempinger(1, 4, [0.25, 10]), [1, 0.025], 'dempinger(1, 4, [0.25, 10]) skal gi [1, 0.025]. Her er ω0 = 1/√(1·4) = 0.5 rad/s. Bruk både L og C, og ta kvadratroten av hele produktet LC.')
 
 ## RIGHT ##
 import math
@@ -98,11 +98,11 @@ def desibelkurve(w, w0):
     pass
 
 ## TESTS ##
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(desibelkurve(__import__('numpy').array([1000.0]), 1000), [-6.020599913279624]), "desibelkurve(np.array([1000.0]), 1000) skal gi en array med ett tall, omtrent -6.02. I knekken er K = |H(1000j)| = 1/2. Sett s = 1j*w, regn ut H, bruk np.abs(H) for K og returner 20*np.log10(K)."
-assert all((lambda v, n: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == n)(desibelkurve(__import__('numpy').linspace(10.0, 100000.0, n), 1000), n) for n in (1, 5, 50)), "Svaret skal ha ett tall for hver vinkelfrekvens i w. Med 50 frekvenser i w skal du returnere 50 tall. Regn med hele arrayen w, ikke bare ett tall fra den."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(desibelkurve(__import__('numpy').array([1.0, 10.0, 100.0]), 10), [-40.08642748040246, -6.020599913279624, -0.08642748040246]), "desibelkurve(np.array([1.0, 10.0, 100.0]), 10) skal gi omtrent [-40.09, -6.02, -0.09]. Det er det samme som for w0 = 1000 ved 100, 1000 og 10000 rad/s. Bruk w0 fra parameteren."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(desibelkurve(__import__('numpy').array([1.0, 2.0, 4.0]), 2), [-13.979400086720377, -6.020599913279624, -1.9382002601611281]), "desibelkurve(np.array([1.0, 2.0, 4.0]), 2) skal gi omtrent [-13.98, -6.02, -1.94], altså K = 0.2, 0.5 og 0.8. Uten j i s blir K for liten. Svarene skal være reelle tall, så ta np.abs før logaritmen."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(v, svar)))(desibelkurve(__import__('numpy').logspace(0, 4, 9), 50), list(40*__import__('numpy').log10(__import__('numpy').logspace(0, 4, 9)/__import__('numpy').sqrt(50**2 + __import__('numpy').logspace(0, 4, 9)**2)))), "desibelkurve(np.logspace(0, 4, 9), 50) skal stemme med 40·log10(ω/√(50² + ω²)), formelen fra fane 6.3 med knekken ved 50 rad/s."
+check(desibelkurve(__import__('numpy').array([1000.0]), 1000), [-6.020599913279624], 'desibelkurve(np.array([1000.0]), 1000) skal gi en array med ett tall, omtrent -6.02. I knekken er K = |H(1000j)| = 1/2. Sett s = 1j*w, regn ut H, bruk np.abs(H) for K og returner 20*np.log10(K).')
+all((check(__import__('numpy').shape(desibelkurve(__import__('numpy').linspace(10.0, 100000.0, n), 1000)), (n,), 'Svaret skal ha ett tall for hver vinkelfrekvens i w. Med 50 frekvenser i w skal du returnere 50 tall. Regn med hele arrayen w, ikke bare ett tall fra den.') for n in (1, 5, 50)))
+check(desibelkurve(__import__('numpy').array([1.0, 10.0, 100.0]), 10), [-40.08642748040246, -6.020599913279624, -0.08642748040246], 'desibelkurve(np.array([1.0, 10.0, 100.0]), 10) skal gi omtrent [-40.09, -6.02, -0.09]. Det er det samme som for w0 = 1000 ved 100, 1000 og 10000 rad/s. Bruk w0 fra parameteren.')
+check(desibelkurve(__import__('numpy').array([1.0, 2.0, 4.0]), 2), [-13.979400086720377, -6.020599913279624, -1.9382002601611281], 'desibelkurve(np.array([1.0, 2.0, 4.0]), 2) skal gi omtrent [-13.98, -6.02, -1.94], altså K = 0.2, 0.5 og 0.8. Uten j i s blir K for liten. Svarene skal være reelle tall, så ta np.abs før logaritmen.')
+all(check(desibelkurve(np.logspace(0, 4, 9), 50), list(40 * np.log10(np.logspace(0, 4, 9) / np.sqrt(50 ** 2 + np.logspace(0, 4, 9) ** 2))), 'desibelkurve(np.logspace(0, 4, 9), 50) skal stemme med 40·log10(ω/√(50² + ω²)), formelen fra fane 6.3 med knekken ved 50 rad/s.') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -141,10 +141,10 @@ def grensefrekvens(w0):
     return w[k]
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5537739740300374*1000)) < 5)(grensefrekvens(1000)), "grensefrekvens(1000) skal gi omtrent 1554, som i fane 6.3. Langt under grensen er KdB - grense et stort negativt tall, så np.argmin(KdB - grense) velger den laveste frekvensen. Du vil ha frekvensen der avstanden mellom KdB og grensen er minst, uansett om KdB ligger over eller under."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (1.5537739740300374)) < 0.005)(grensefrekvens(1)), "grensefrekvens(1) skal gi omtrent 1.554. Grensefrekvensen er √(1+√2)·w0 ≈ 1.554·w0, litt over knekken w0."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 1.5537739740300374*w0) < 0.005*w0)(grensefrekvens(w0)) for w0 in (2, 50, 20000)), "grensefrekvens(w0) skal gi omtrent 1.554·w0 for alle w0 > 0, for eksempel 77.7 for w0 = 50 og 31075 for w0 = 20000. Returner ett tall, w[k], ikke hele arrayen."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and 1.3*w0 < v < 1.8*w0)(grensefrekvens(w0)) for w0 in (10, 300)), "Grensefrekvensen ligger over knekken. I knekken w0 er forsterkningen -6.02 dB, og først ved omtrent 1.554·w0 har den steget til -3.01 dB. grensefrekvens(10) skal ligge mellom 13 og 18."
+check(grensefrekvens(1000), 1553.7739740300374, 'grensefrekvens(1000) skal gi omtrent 1554, som i fane 6.3. Langt under grensen er KdB - grense et stort negativt tall, så np.argmin(KdB - grense) velger den laveste frekvensen. Du vil ha frekvensen der avstanden mellom KdB og grensen er minst, uansett om KdB ligger over eller under.', tol=5 / 1553.7739740300374)
+check(grensefrekvens(1), 1.5537739740300374, 'grensefrekvens(1) skal gi omtrent 1.554. Grensefrekvensen er √(1+√2)·w0 ≈ 1.554·w0, litt over knekken w0.', tol=0.005 / 1.5537739740300374)
+all((check(grensefrekvens(w0), 1.5537739740300374 * w0, 'grensefrekvens(w0) skal gi omtrent 1.554·w0 for alle w0 > 0, for eksempel 77.7 for w0 = 50 og 31075 for w0 = 20000. Returner ett tall, w[k], ikke hele arrayen.', tol=0.005 / 1.5537739740300374) for w0 in (2, 50, 20000)))
+all((check(1.3 * w0 < grensefrekvens(w0) < 1.8 * w0, True, 'Grensefrekvensen ligger over knekken. I knekken w0 er forsterkningen -6.02 dB, og først ved omtrent 1.554·w0 har den steget til -3.01 dB. grensefrekvens(10) skal ligge mellom 13 og 18.') for w0 in (10, 300)))
 
 ## RIGHT ##
 import numpy as np
@@ -194,10 +194,10 @@ def resonansforsterkning(L, C, motstander):
     return forsterkning
 
 ## TESTS ##
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-6 for x, y in zip(v, svar)))(resonansforsterkning(0.008, 0.000125, [8, 80, 800]), [0, 20, 40]), "resonansforsterkning(0.008, 0.000125, [8, 80, 800]) skal gi [0, 20, 40]. Her er ω0 = 1/√(LC) = 1000 rad/s. Tallet 1/(2π√(LC)) ≈ 159 er frekvensen i hertz, ikke vinkelfrekvensen. Med s = jω0 blir H(jω0) = j/(2ζ), og |H| blir 1, 10 og 100."
-assert all((lambda v, n: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == n)(resonansforsterkning(1, 1, m), len(m)) for m in ([2], [1, 2, 3, 4])), "Svaret skal være en liste med ett tall for hver motstand. resonansforsterkning(1, 1, [2]) skal gi ett tall, og fire motstander skal gi fire tall."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-6 for x, y in zip(v, svar)))(resonansforsterkning(0.1, 0.001, [5, 100]), [-6.020599913279624, 20.0]), "resonansforsterkning(0.1, 0.001, [5, 100]) skal gi omtrent [-6.02, 20]. Her er ω0 = 1/√(LC) = 100 rad/s. R = 5 Ω gir ζ = 1, og da er |H(jω0)| = 1/(2ζ) = 1/2. Regn ut w0 fra L og C."
-assert (lambda v, svar: (isinstance(v, (list, tuple)) or getattr(v, 'ndim', 0) == 1) and len(v) == len(svar) and all(isinstance(x, __import__('numbers').Real) and not isinstance(x, bool) and abs(x - y) < 1e-6 for x, y in zip(v, svar)))(resonansforsterkning(1, 0.25, [1, 10, 100]), [-6.020599913279624, 13.979400086720377, 33.979400086720375]), "Med L = 1 og C = 0.25 er ω0 = 1/√(LC) = 2 rad/s og ζ = 1/R. resonansforsterkning(1, 0.25, [1, 10, 100]) skal derfor gi omtrent [-6.02, 13.98, 33.98], altså 20·log10(R/2)."
+check(resonansforsterkning(0.008, 0.000125, [8, 80, 800]), [0, 20, 40], 'resonansforsterkning(0.008, 0.000125, [8, 80, 800]) skal gi [0, 20, 40]. Her er ω0 = 1/√(LC) = 1000 rad/s. Tallet 1/(2π√(LC)) ≈ 159 er frekvensen i hertz, ikke vinkelfrekvensen. Med s = jω0 blir H(jω0) = j/(2ζ), og |H| blir 1, 10 og 100.')
+all((check(__import__('numpy').shape(resonansforsterkning(1, 1, m)), (len(m),), 'Svaret skal være en liste med ett tall for hver motstand. resonansforsterkning(1, 1, [2]) skal gi ett tall, og fire motstander skal gi fire tall.') for m in ([2], [1, 2, 3, 4])))
+check(resonansforsterkning(0.1, 0.001, [5, 100]), [-6.020599913279624, 20.0], 'resonansforsterkning(0.1, 0.001, [5, 100]) skal gi omtrent [-6.02, 20]. Her er ω0 = 1/√(LC) = 100 rad/s. R = 5 Ω gir ζ = 1, og da er |H(jω0)| = 1/(2ζ) = 1/2. Regn ut w0 fra L og C.')
+check(resonansforsterkning(1, 0.25, [1, 10, 100]), [-6.020599913279624, 13.979400086720377, 33.979400086720375], 'Med L = 1 og C = 0.25 er ω0 = 1/√(LC) = 2 rad/s og ζ = 1/R. resonansforsterkning(1, 0.25, [1, 10, 100]) skal derfor gi omtrent [-6.02, 13.98, 33.98], altså 20·log10(R/2).')
 
 ## RIGHT ##
 import numpy as np

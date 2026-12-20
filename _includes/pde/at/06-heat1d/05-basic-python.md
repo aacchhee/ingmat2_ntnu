@@ -20,10 +20,10 @@ def r_verdi(c, dt, h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.4)) < 1e-8)(r_verdi(1, 0.001, 0.05)), "r er c**2 ganger dt delt på h**2. Husk å kvadrere h. r_verdi(1, 0.001, 0.05) skal gi 0.4."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.4)) < 1e-8)(r_verdi(3, 0.001, 0.15)), "Diffusjonskoeffisienten er c**2, ikke c. r_verdi(3, 0.001, 0.15) skal gi 9*0.001/0.0225 = 0.4."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25*0.004/0.0036)) < 1e-8)(r_verdi(0.5, 0.004, 0.06)), "r_verdi(0.5, 0.004, 0.06) skal gi 0.25*0.004/0.0036, omtrent 0.2778, siden c**2 = 0.25 og h**2 = 0.0036. Ikke rund av svaret."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (9*0.001/0.0049)) < 1e-8)(r_verdi(3, 0.001, 0.07)), "r_verdi(3, 0.001, 0.07) skal gi 9*0.001/0.0049, omtrent 1.837. Da er r større enn 0,5, og forlengs Euler er ikke stabil."
+check(r_verdi(1, 0.001, 0.05), 0.4, 'r er c**2 ganger dt delt på h**2. Husk å kvadrere h. r_verdi(1, 0.001, 0.05) skal gi 0.4.')
+check(r_verdi(3, 0.001, 0.15), 0.4, 'Diffusjonskoeffisienten er c**2, ikke c. r_verdi(3, 0.001, 0.15) skal gi 9*0.001/0.0225 = 0.4.')
+check(r_verdi(0.5, 0.004, 0.06), 0.25 * 0.004 / 0.0036, 'r_verdi(0.5, 0.004, 0.06) skal gi 0.25*0.004/0.0036, omtrent 0.2778, siden c**2 = 0.25 og h**2 = 0.0036. Ikke rund av svaret.')
+check(r_verdi(3, 0.001, 0.07), 9 * 0.001 / 0.0049, 'r_verdi(3, 0.001, 0.07) skal gi 9*0.001/0.0049, omtrent 1.837. Da er r større enn 0,5, og forlengs Euler er ikke stabil.')
 
 ## RIGHT ##
 def r_verdi(c, dt, h):
@@ -50,10 +50,10 @@ def avvik(u, t):
     pass
 
 ## TESTS ##
-assert (lambda np=__import__("numpy"): (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.3)) < 1e-8)(avvik(np.array([0.5, 0.7, 0.5]), 0)))(), "Med m indre punkter har gitteret m + 2 punkter, og du skal bare bruke de indre. avvik(np.array([0.5, 0.7, 0.5]), 0) skal gi 0.3, for i x = 0,5 er den eksakte verdien sin(π/2) = 1."
-assert (lambda np=__import__("numpy"): (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.02)) < 1e-8)(avvik(np.exp(-np.pi**2*0.1)*np.sin(np.pi*np.linspace(0, 1, 6)[1:-1]) + np.array([0, 0.01, -0.02, 0]), 0.1)))(), "Ta med faktoren e^(-π²t), og bruk absoluttverdien. Når u er den eksakte løsningen ved t = 0,1 pluss [0, 0.01, -0.02, 0], skal avvik(u, 0.1) gi 0.02."
-assert (lambda np=__import__("numpy"): (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5 - np.exp(-np.pi**2*0.1))) < 1e-8)(avvik(np.array([0.5]), 0.1)))(), "Med ett indre punkt ligger det i x = 0,5. avvik(np.array([0.5]), 0.1) skal gi 0.5 - e^(-π²·0,1), omtrent 0.1273."
-assert (lambda np=__import__("numpy"): (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (np.exp(-np.pi**2*0.05))) < 1e-8)(avvik(np.zeros(9), 0.05)))(), "Avviket skal være positivt også når u ligger under den eksakte løsningen. avvik(np.zeros(9), 0.05) skal gi e^(-π²·0,05), omtrent 0.6105."
+check(avvik(__import__('numpy').array([0.5, 0.7, 0.5]), 0), 0.3, 'Med m indre punkter har gitteret m + 2 punkter, og du skal bare bruke de indre. avvik(np.array([0.5, 0.7, 0.5]), 0) skal gi 0.3, for i x = 0,5 er den eksakte verdien sin(π/2) = 1.')
+all(check(avvik(np.exp(-np.pi ** 2 * 0.1) * np.sin(np.pi * np.linspace(0, 1, 6)[1:-1]) + np.array([0, 0.01, -0.02, 0]), 0.1), 0.02, 'Ta med faktoren e^(-π²t), og bruk absoluttverdien. Når u er den eksakte løsningen ved t = 0,1 pluss [0, 0.01, -0.02, 0], skal avvik(u, 0.1) gi 0.02.') for np in [__import__('numpy')])
+all(check(avvik(np.array([0.5]), 0.1), 0.5 - np.exp(-np.pi ** 2 * 0.1), 'Med ett indre punkt ligger det i x = 0,5. avvik(np.array([0.5]), 0.1) skal gi 0.5 - e^(-π²·0,1), omtrent 0.1273.') for np in [__import__('numpy')])
+all(check(avvik(np.zeros(9), 0.05), np.exp(-np.pi ** 2 * 0.05), 'Avviket skal være positivt også når u ligger under den eksakte løsningen. avvik(np.zeros(9), 0.05) skal gi e^(-π²·0,05), omtrent 0.6105.') for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -90,10 +90,10 @@ def varmesteg(u, r):
     pass
 
 ## TESTS ##
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [0, 0.75, 1, 0.75, 0]))(varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25)))(), "Hvert indre punkt får r ganger hver nabo pluss (1 - 2r) ganger sin egen verdi, og endene beholder verdien sin. varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25) skal gi [0, 0.75, 1, 0.75, 0]."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 6 and np.allclose(resultat, np.linspace(1, 2, 6)))(varmesteg(np.linspace(1, 2, 6), 0.3)))(), "Svaret skal ha like mange tall som u, med endene på plass. En rett linje fra 1 til 2 er en likevekt, så varmesteg(np.linspace(1, 2, 6), 0.3) skal gi den samme linjen tilbake."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 4 and np.allclose(resultat, [2, 1, 2, 4]))(varmesteg(np.array([2.0, 0.0, 0.0, 4.0]), 0.5)))(), "Endene beholder temperaturen sin også når den ikke er null. Med r = 0,5 blir hvert indre punkt gjennomsnittet av naboene, så varmesteg(np.array([2.0, 0.0, 0.0, 4.0]), 0.5) skal gi [2, 1, 2, 4]."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [1, 2.7, 2.4, 4.2, 0]))(varmesteg(np.array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1)))(), "varmesteg(np.array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1) skal gi [1, 2.7, 2.4, 4.2, 0]. Punktet i midten får 0.1*3 + 0.8*2 + 0.1*5 = 2.4."
+check(varmesteg(__import__('numpy').array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25), [0, 0.75, 1, 0.75, 0], 'Hvert indre punkt får r ganger hver nabo pluss (1 - 2r) ganger sin egen verdi, og endene beholder verdien sin. varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25) skal gi [0, 0.75, 1, 0.75, 0].')
+check(varmesteg(__import__('numpy').linspace(1, 2, 6), 0.3), __import__('numpy').linspace(1, 2, 6), 'Svaret skal ha like mange tall som u, med endene på plass. En rett linje fra 1 til 2 er en likevekt, så varmesteg(np.linspace(1, 2, 6), 0.3) skal gi den samme linjen tilbake.')
+check(varmesteg(__import__('numpy').array([2.0, 0.0, 0.0, 4.0]), 0.5), [2, 1, 2, 4], 'Endene beholder temperaturen sin også når den ikke er null. Med r = 0,5 blir hvert indre punkt gjennomsnittet av naboene, så varmesteg(np.array([2.0, 0.0, 0.0, 4.0]), 0.5) skal gi [2, 1, 2, 4].')
+check(varmesteg(__import__('numpy').array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1), [1, 2.7, 2.4, 4.2, 0], 'varmesteg(np.array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1) skal gi [1, 2.7, 2.4, 4.2, 0]. Punktet i midten får 0.1*3 + 0.8*2 + 0.1*5 = 2.4.')
 
 ## RIGHT ##
 import numpy as np
@@ -132,11 +132,11 @@ def avkjol(u0, r, antall):
     return u
 
 ## TESTS ##
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [0, 0.75, 1, 0.75, 0]))(avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1)))(), "Forlengs Euler bruker bare verdiene fra forrige steg, også for naboen til venstre. Staven er symmetrisk, så avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1) skal gi [0, 0.75, 1, 0.75, 0]."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [1, 0.5, 1, 1.5, 3]))(avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2)))(), "Med r = 0,5 blir hvert indre punkt gjennomsnittet av de gamle verdiene til naboene. Første steg gir [1, 0.5, 0, 1.5, 3], så avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2) skal gi [1, 0.5, 1, 1.5, 3]."
-assert (lambda np=__import__("numpy"): all(np.ndim(resultat) == 1 and len(resultat) == len(start) and np.allclose(resultat, start) for start, resultat in [(np.array([0.0, 1.0, 0.5, 0.0]), avkjol(np.array([0.0, 1.0, 0.5, 0.0]), 0.3, 0)), (np.array([2.0, 2.0, 2.0, 2.0]), avkjol(np.array([2.0, 2.0, 2.0, 2.0]), 0.4, 5)), (np.linspace(1, 3, 6), avkjol(np.linspace(1, 3, 6), 0.25, 4))]))(), "Svaret skal ha like mange tall som u0. Med antall = 0 skal du få starttemperaturen tilbake, og en konstant temperatur eller en rett linje mellom endene skal ikke endre seg."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(resultat, [1, 0.375, 0.25, 1.125, 3]))(avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2)))(), "Det andre steget skal starte fra resultatet av det første. avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2) skal gi [1, 0.375, 0.25, 1.125, 3]."
-assert (lambda np=__import__("numpy"): (lambda resultat, x=np.linspace(0, 1, 11): np.ndim(resultat) == 1 and len(resultat) == 11 and np.allclose(resultat, resultat[::-1], rtol=0, atol=1e-10) and np.max(np.abs(np.array(resultat) - np.exp(-np.pi**2*0.2)*np.sin(np.pi*x))) < 0.005)(avkjol(np.sin(np.pi*np.linspace(0, 1, 11)), 0.4, 50)))(), "Med u0 = sin(πx) i 11 punkter, r = 0,4 og 50 steg er t = 50·0,4·0,1² = 0,2. Svaret skal være symmetrisk og ligge nær den eksakte løsningen e^(-π²·0,2)·sin(πx) fra fane 6.3, med avvik under 0,005."
+check(avkjol(__import__('numpy').array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1), [0, 0.75, 1, 0.75, 0], 'Forlengs Euler bruker bare verdiene fra forrige steg, også for naboen til venstre. Staven er symmetrisk, så avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1) skal gi [0, 0.75, 1, 0.75, 0].')
+check(avkjol(__import__('numpy').array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2), [1, 0.5, 1, 1.5, 3], 'Med r = 0,5 blir hvert indre punkt gjennomsnittet av de gamle verdiene til naboene. Første steg gir [1, 0.5, 0, 1.5, 3], så avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2) skal gi [1, 0.5, 1, 1.5, 3].')
+all((check(resultat, start, 'Svaret skal ha like mange tall som u0. Med antall = 0 skal du få starttemperaturen tilbake, og en konstant temperatur eller en rett linje mellom endene skal ikke endre seg.') for start, resultat in [(np.array([0.0, 1.0, 0.5, 0.0]), avkjol(np.array([0.0, 1.0, 0.5, 0.0]), 0.3, 0)), (np.array([2.0, 2.0, 2.0, 2.0]), avkjol(np.array([2.0, 2.0, 2.0, 2.0]), 0.4, 5)), (np.linspace(1, 3, 6), avkjol(np.linspace(1, 3, 6), 0.25, 4))]))
+check(avkjol(__import__('numpy').array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2), [1, 0.375, 0.25, 1.125, 3], 'Det andre steget skal starte fra resultatet av det første. avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2) skal gi [1, 0.375, 0.25, 1.125, 3].')
+all((check(r, r[::-1], 'Med u0 = sin(πx) i 11 punkter, r = 0,4 og 50 steg er t = 50·0,4·0,1² = 0,2. fra fane 6.3, med avvik under 0,005.', tol=1e-10) and check(r, np.exp(-np.pi ** 2 * 0.2) * np.sin(np.pi * x), tol=0.005) for x in [np.linspace(0, 1, 11)] for r in [avkjol(np.sin(np.pi * x), 0.4, 50)]))
 
 ## RIGHT ##
 import numpy as np
@@ -197,11 +197,11 @@ def baklengs(u0, a, b, dt, antall):
     return u
 
 ## TESTS ##
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 1 and np.allclose(resultat, [0.2]))(baklengs(np.array([1.0]), 0, 0, 0.5, 1)))(), "Løs (I - dt*A) u_ny = u - dt*F med np.linalg.solve i hvert steg. baklengs(np.array([1.0]), 0, 0, 0.5, 1) skal gi [0.2]."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 1 and np.allclose(resultat, [1.92]))(baklengs(np.array([0.0]), 1, 3, 0.5, 2)))(), "Høyresiden er u - dt*F, og F inneholder randtemperaturene. baklengs(np.array([0.0]), 1, 3, 0.5, 2) skal gi [1.92]. Det første steget gir (0 + 8)/5 = 1.6, og det andre steget starter derfra."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [1, 2, 1]))(baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1)))(), "Svaret skal ha m tall. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1) skal gi [1, 2, 1]."
-assert (lambda np=__import__("numpy"): (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 3 and np.allclose(resultat, [8/7, 10/7, 8/7]))(baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2)))(), "Hvert steg skal starte fra resultatet av forrige steg. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2) skal gi [8/7, 10/7, 8/7], omtrent [1.143, 1.429, 1.143]."
-assert (lambda np=__import__("numpy"): (lambda resultat, x=np.linspace(0, 1, 11)[1:-1]: np.ndim(resultat) == 1 and len(resultat) == 9 and np.max(np.abs(np.array(resultat) - (1 + x))) < 1e-6)(baklengs(np.sin(np.pi*np.linspace(0, 1, 11)[1:-1]), 1, 2, 1.0, 20)))(), "Baklengs Euler er stabil for alle tidssteg. Med 9 indre punkter, u0 = sin(πx), a = 1, b = 2, dt = 1 og 20 steg skal temperaturene ligge nær likevekten, den rette linjen 1 + x, med avvik under 1e-6."
+check(baklengs(__import__('numpy').array([1.0]), 0, 0, 0.5, 1), [0.2], 'Løs (I - dt*A) u_ny = u - dt*F med np.linalg.solve i hvert steg. baklengs(np.array([1.0]), 0, 0, 0.5, 1) skal gi [0.2].')
+check(baklengs(__import__('numpy').array([0.0]), 1, 3, 0.5, 2), [1.92], 'Høyresiden er u - dt*F, og F inneholder randtemperaturene. baklengs(np.array([0.0]), 1, 3, 0.5, 2) skal gi [1.92]. Det første steget gir (0 + 8)/5 = 1.6, og det andre steget starter derfra.')
+check(baklengs(__import__('numpy').array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1), [1, 2, 1], 'Svaret skal ha m tall. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1) skal gi [1, 2, 1].')
+check(baklengs(__import__('numpy').array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2), [8 / 7, 10 / 7, 8 / 7], 'Hvert steg skal starte fra resultatet av forrige steg. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2) skal gi [8/7, 10/7, 8/7], omtrent [1.143, 1.429, 1.143].')
+all((check(baklengs(np.sin(np.pi * x), 1, 2, 1.0, 20), 1 + x, 'Baklengs Euler er stabil for alle tidssteg. Med 9 indre punkter, u0 = sin(πx), a = 1, b = 2, dt = 1 og 20 steg skal temperaturene ligge nær likevekten, den rette linjen 1 + x, med avvik under 1e-6.', tol=1e-06) for x in [np.linspace(0, 1, 11)[1:-1]]))
 
 ## RIGHT ##
 import numpy as np

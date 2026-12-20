@@ -13,10 +13,10 @@ def vekt(forverdi, etterverdi):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-8)) < 1e-8)(vekt(8, 0)), "Signalet i fane 4.3 hopper fra 8 til 0 ved t = 4. Da skal vekt(8, 0) gi 0 - 8 = -8: verdien etter minus verdien før, så et hopp nedover gir negativ vekt."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(vekt(2, 1.5)), "vekt(2, 1.5) skal gi 1.5 - 2 = -0.5. Behold både fortegn og desimaler."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (-6)) < 1e-8)(vekt(5, -1)), "vekt(5, -1) skal gi -1 - 5 = -6."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (b - a)) < 1e-8)(vekt(a, b)) for a, b in ((0, 1), (1, 4), (-2, 1), (0, 0))), "Hopp oppover gir positiv vekt: vekt(0, 1) skal gi 1, vekt(1, 4) skal gi 3 og vekt(-2, 1) skal gi 3. Uten hopp er vekten null, så vekt(0, 0) skal gi 0."
+check(vekt(8, 0), -8, 'Signalet i fane 4.3 hopper fra 8 til 0 ved t = 4. Da skal vekt(8, 0) gi 0 - 8 = -8: verdien etter minus verdien før, så et hopp nedover gir negativ vekt.')
+check(vekt(2, 1.5), -0.5, 'vekt(2, 1.5) skal gi 1.5 - 2 = -0.5. Behold både fortegn og desimaler.')
+check(vekt(5, -1), -6, 'vekt(5, -1) skal gi -1 - 5 = -6.')
+all((check(vekt(a, b), b - a, 'Hopp oppover gir positiv vekt: vekt(0, 1) skal gi 1, vekt(1, 4) skal gi 3 og vekt(-2, 1) skal gi 3. Uten hopp er vekten null, så vekt(0, 0) skal gi 0.') for a, b in ((0, 1), (1, 4), (-2, 1), (0, 0))))
 
 ## RIGHT ##
 def vekt(forverdi, etterverdi):
@@ -41,11 +41,11 @@ def knekkvekter(stigninger):
     pass
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (3,)) and len(v) == 3 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(v, (3, -4, 1))))(knekkvekter([0, 3, -1, 0])), "Trekanten i fane 4.3 har stigningstallene 0, 3, -1 og 0. Da skal knekkvekter([0, 3, -1, 0]) gi [3, -4, 1]: nytt minus gammelt stigningstall i hver av de tre knekkene."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "ndim", 0) == 1) and len(v) == 4)(knekkvekter([0, 2, 0, 1, 0])), "Med n stigningstall er det n - 1 knekker. knekkvekter([0, 2, 0, 1, 0]) skal gi en liste med 4 tall. Returnerer du listen etter løkken?"
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (2,)) and len(v) == 2 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(v, (2, -2))))(knekkvekter([0, 2, 0])), "En rampe med stigning 2 som flater ut: knekkvekter([0, 2, 0]) skal gi [2, -2]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (4,)) and len(v) == 4 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) and abs(a - b) < 1e-8 for a, b in zip(v, (0.5, -2, 3.5, -2))))(knekkvekter([0, 0.5, -1.5, 2, 0])), "knekkvekter([0, 0.5, -1.5, 2, 0]) skal gi [0.5, -2.0, 3.5, -2.0]."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (1,)) and len(v) == 1 and isinstance(v[0], __import__('numbers').Real) and not isinstance(v[0], bool) and abs(v[0] - 1) < 1e-8)(knekkvekter([0, 1])), "Én rampe r(t) har én knekk ved start. knekkvekter([0, 1]) skal gi [1]."
+check(knekkvekter([0, 3, -1, 0]), (3, -4, 1), 'Trekanten i fane 4.3 har stigningstallene 0, 3, -1 og 0. Da skal knekkvekter([0, 3, -1, 0]) gi [3, -4, 1]: nytt minus gammelt stigningstall i hver av de tre knekkene.')
+check(__import__('numpy').shape(knekkvekter([0, 2, 0, 1, 0])), (4,), 'Med n stigningstall er det n - 1 knekker. knekkvekter([0, 2, 0, 1, 0]) skal gi en liste med 4 tall. Returnerer du listen etter løkken?')
+check(knekkvekter([0, 2, 0]), (2, -2), 'En rampe med stigning 2 som flater ut: knekkvekter([0, 2, 0]) skal gi [2, -2].')
+check(knekkvekter([0, 0.5, -1.5, 2, 0]), (0.5, -2, 3.5, -2), 'knekkvekter([0, 0.5, -1.5, 2, 0]) skal gi [0.5, -2.0, 3.5, -2.0].')
+check(knekkvekter([0, 1]), [1], 'Én rampe r(t) har én knekk ved start. knekkvekter([0, 1]) skal gi [1].')
 
 ## RIGHT ##
 def knekkvekter(stigninger):
@@ -78,11 +78,11 @@ def knekktransform(knekker, s):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.6147485824203629)) < 1e-8)(knekktransform([(0, 3), (1, -4), (4, 1)], 2)), "For trekanten skal knekktransform([(0, 3), (1, -4), (4, 1)], 2) gi (3 - 4e^(-2) + e^(-8))/4, omtrent 0.615. Legger du sammen w*e^(-s*d) for alle parene og deler summen på s**2?"
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.0625)) < 1e-8)(knekktransform([(0, 1)], 4)), "Rampen r(t) har én knekk med vekt 1 ved t = 0 og transform 1/s**2. knekktransform([(0, 1)], 4) skal gi 1/16 = 0.0625."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (4.414553294057308)) < 1e-8)(knekktransform([(2, 3)], 0.5)), "En rampe med stigning 3 som starter ved t = 2: knekktransform([(2, 3)], 0.5) skal gi 3e^(-1)/0.25, omtrent 4.415. I hvert par kommer tiden d først og vekten w etterpå."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2.836850577544316)) < 1e-8)(knekktransform([(0, 3), (1, -4), (4, 1)], 0.5)), "knekktransform([(0, 3), (1, -4), (4, 1)], 0.5) skal gi (3 - 4e^(-0.5) + e^(-2))/0.25, omtrent 2.837."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.2111584292515858)) < 1e-8)(knekktransform([(0, 2), (1, -2)], 3)), "En rampe som flater ut ved t = 1: knekktransform([(0, 2), (1, -2)], 3) skal gi (2 - 2e^(-3))/9, omtrent 0.211."
+check(knekktransform([(0, 3), (1, -4), (4, 1)], 2), 0.6147485824203629, 'For trekanten skal knekktransform([(0, 3), (1, -4), (4, 1)], 2) gi (3 - 4e^(-2) + e^(-8))/4, omtrent 0.615. Legger du sammen w*e^(-s*d) for alle parene og deler summen på s**2?')
+check(knekktransform([(0, 1)], 4), 0.0625, 'Rampen r(t) har én knekk med vekt 1 ved t = 0 og transform 1/s**2. knekktransform([(0, 1)], 4) skal gi 1/16 = 0.0625.')
+check(knekktransform([(2, 3)], 0.5), 4.414553294057308, 'En rampe med stigning 3 som starter ved t = 2: knekktransform([(2, 3)], 0.5) skal gi 3e^(-1)/0.25, omtrent 4.415. I hvert par kommer tiden d først og vekten w etterpå.')
+check(knekktransform([(0, 3), (1, -4), (4, 1)], 0.5), 2.836850577544316, 'knekktransform([(0, 3), (1, -4), (4, 1)], 0.5) skal gi (3 - 4e^(-0.5) + e^(-2))/0.25, omtrent 2.837.')
+check(knekktransform([(0, 2), (1, -2)], 3), 0.2111584292515858, 'En rampe som flater ut ved t = 1: knekktransform([(0, 2), (1, -2)], 3) skal gi (2 - 2e^(-3))/9, omtrent 0.211.')
 
 ## RIGHT ##
 import math
@@ -117,10 +117,10 @@ def kondensatorspenning(R1, L, R2, C, s):
     return Zp/(Z1 + Zp)*V     # spenningsdeling
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (2)) < 1e-8)(kondensatorspenning(1, 1, 1, 1, 1)), "Med verdiene fra fane 4.4 skal kondensatorspenning(1, 1, 1, 1, 1) gi 10/(1*(1 + 2 + 2)) = 2. Hva er 1/Zp, og hva er da Zp, når R2 og C står i parallell?"
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(kondensatorspenning(1, 1, 1, 1, 2)), "kondensatorspenning(1, 1, 1, 1, 2) skal gi 10/(2*(4 + 4 + 2)) = 0.5."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (0.5)) < 1e-8)(kondensatorspenning(2, 1, 4, 1, 2)), "Med R1 = 2, L = 1, R2 = 4, C = 1 og s = 2 er Z1 = 4 og 1/Zp = 1/4 + 2 = 9/4, så Zp = 4/9. Da skal kondensatorspenning(2, 1, 4, 1, 2) gi (4/9)/(4 + 4/9) * 10/2 = 0.5."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - (5/44)) < 1e-8)(kondensatorspenning(1, 2, 3, 0.5, 4)), "Med R1 = 1, L = 2, R2 = 3, C = 0.5 og s = 4 er Z1 = 9 og Zp = 3/7. Da skal kondensatorspenning(1, 2, 3, 0.5, 4) gi 5/44, omtrent 0.114."
+check(kondensatorspenning(1, 1, 1, 1, 1), 2, 'Med verdiene fra fane 4.4 skal kondensatorspenning(1, 1, 1, 1, 1) gi 10/(1*(1 + 2 + 2)) = 2. Hva er 1/Zp, og hva er da Zp, når R2 og C står i parallell?')
+check(kondensatorspenning(1, 1, 1, 1, 2), 0.5, 'kondensatorspenning(1, 1, 1, 1, 2) skal gi 10/(2*(4 + 4 + 2)) = 0.5.')
+check(kondensatorspenning(2, 1, 4, 1, 2), 0.5, 'Med R1 = 2, L = 1, R2 = 4, C = 1 og s = 2 er Z1 = 4 og 1/Zp = 1/4 + 2 = 9/4, så Zp = 4/9. Da skal kondensatorspenning(2, 1, 4, 1, 2) gi (4/9)/(4 + 4/9) * 10/2 = 0.5.')
+check(kondensatorspenning(1, 2, 3, 0.5, 4), 5 / 44, 'Med R1 = 1, L = 2, R2 = 3, C = 0.5 og s = 4 er Z1 = 9 og Zp = 3/7. Da skal kondensatorspenning(1, 2, 3, 0.5, 4) gi 5/44, omtrent 0.114.')
 
 ## RIGHT ##
 def kondensatorspenning(R1, L, R2, C, s):
@@ -157,10 +157,10 @@ def toppunkt(knekker):
     return t[k], y[k]
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (2,)) and len(v) == 2 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) for a in v) and abs(v[0] - 2.63) < 0.02 and abs(v[1] - 0.90201) < 1e-3)(toppunkt([(0, 3), (1, -4), (4, 1)])), "For trekanten i fane 4.1 skal toppunkt([(0, 3), (1, -4), (4, 1)]) gi omtrent (2.63, 0.902), som i figuren der. Hva skal en forsinket kopi g(t - d) være før tiden d?"
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (2,)) and len(v) == 2 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) for a in v) and abs(v[0] - 4.63) < 0.02 and abs(v[1] - 0.90201) < 1e-3)(toppunkt([(2, 3), (3, -4), (6, 1)])), "toppunkt([(2, 3), (3, -4), (6, 1)]) er den samme trekanten to sekunder senere. Den skal gi omtrent (4.63, 0.902)."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (2,)) and len(v) == 2 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) for a in v) and abs(v[0] - 3.40) < 0.02 and abs(v[1] - 0.43645) < 1e-3)(toppunkt([(0, 1), (1, -1), (3, -1), (4, 1)])), "toppunkt([(0, 1), (1, -1), (3, -1), (4, 1)]) skal gi omtrent (3.40, 0.436). Denne pulsen stiger til 1, ligger flat fra 1 til 3 s og går ned til 0 ved 4 s."
-assert (lambda v: (isinstance(v, (list, tuple)) or getattr(v, "shape", None) == (2,)) and len(v) == 2 and all(isinstance(a, __import__('numbers').Real) and not isinstance(a, bool) for a in v) and abs(v[0] - 4.19) < 0.02 and abs(v[1] - 1.10792) < 1e-3)(toppunkt([(0, 1), (3, -2), (6, 1)])), "En langsom trekant med topp 3 ved t = 3 og slutt ved t = 6: toppunkt([(0, 1), (3, -2), (6, 1)]) skal gi omtrent (4.19, 1.108)."
+all((check(len(r), 2, 'For trekanten i fane 4.1 skal toppunkt([(0, 3), (1, -4), (4, 1)]) gi omtrent (2.63, 0.902), som i figuren der. Hva skal en forsinket kopi g(t - d) være før tiden d?') and check(r[0], 2.63, tol=0.02 / 2.63) and check(r[1], 0.90201, tol=0.001 / max(1, 0.90201)) for r in [toppunkt([(0, 3), (1, -4), (4, 1)])]))
+all((check(len(r), 2, 'toppunkt([(2, 3), (3, -4), (6, 1)]) er den samme trekanten to sekunder senere. Den skal gi omtrent (4.63, 0.902).') and check(r[0], 4.63, tol=0.02 / 4.63) and check(r[1], 0.90201, tol=0.001 / max(1, 0.90201)) for r in [toppunkt([(2, 3), (3, -4), (6, 1)])]))
+all((check(len(r), 2, 'toppunkt([(0, 1), (1, -1), (3, -1), (4, 1)]) skal gi omtrent (3.40, 0.436). Denne pulsen stiger til 1, ligger flat fra 1 til 3 s og går ned til 0 ved 4 s.') and check(r[0], 3.4, tol=0.02 / 3.4) and check(r[1], 0.43645, tol=0.001 / max(1, 0.43645)) for r in [toppunkt([(0, 1), (1, -1), (3, -1), (4, 1)])]))
+all((check(len(r), 2, 'En langsom trekant med topp 3 ved t = 3 og slutt ved t = 6: toppunkt([(0, 1), (3, -2), (6, 1)]) skal gi omtrent (4.19, 1.108).') and check(r[0], 4.19, tol=0.02 / 4.19) and check(r[1], 1.10792, tol=0.001 / max(1, 1.10792)) for r in [toppunkt([(0, 1), (3, -2), (6, 1)])]))
 
 ## RIGHT ##
 import numpy as np

@@ -19,10 +19,10 @@ def lineaer(h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.05)) < 1e-8)(lineaer(0.1)), "Tangentlinjen gir f(1) + f'(1)·h med f(1) = 1 og f'(1) = 1/2. lineaer(0.1) skal gi 1.05."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(lineaer(0)), "Ved h = 0 er du i utviklingspunktet. Da skal svaret være f(1) = 1."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.815)) < 1e-8)(lineaer(-0.37)), "h kan være negativ. lineaer(-0.37) skal gi 0.815."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.0615)) < 1e-8)(lineaer(0.123)), "lineaer(0.123) skal gi 1.0615. Ikke rund av svaret inne i funksjonen."
+check(lineaer(0.1), 1.05, "Tangentlinjen gir f(1) + f'(1)·h med f(1) = 1 og f'(1) = 1/2. lineaer(0.1) skal gi 1.05.")
+check(lineaer(0), 1, 'Ved h = 0 er du i utviklingspunktet. Da skal svaret være f(1) = 1.')
+check(lineaer(-0.37), 0.815, 'h kan være negativ. lineaer(-0.37) skal gi 0.815.')
+check(lineaer(0.123), 1.0615, 'lineaer(0.123) skal gi 1.0615. Ikke rund av svaret inne i funksjonen.')
 
 ## RIGHT ##
 def lineaer(h):
@@ -49,10 +49,10 @@ def andre_feil(a, n):
     pass
 
 ## TESTS ##
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 1) and len(resultat) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(resultat, [0.13212055882855767, 0, 0.2182818284590451])))(andre_feil(1, 3)), "Husk faktoren 1/2 foran x² i P_2, og bruk absoluttverdien. andre_feil(1, 3) skal gi tre feil, omtrent [0.1321, 0, 0.2183]."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 1) and len(resultat) == 11)(andre_feil(0.5, 11)), "andre_feil(0.5, 11) skal gi 11 tall, ett for hvert punkt fra np.linspace(-a, a, n)."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 1) and len(resultat) == 5 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(resultat, [0.018469340287366576, 0.0024492169285951215, 0, 0.0027754166877413944, 0.023721270700128194])))(andre_feil(0.5, 5)), "andre_feil(0.5, 5) skal gi omtrent [0.01847, 0.00245, 0, 0.00278, 0.02372]. Ikke rund av feilene."
-assert (lambda resultat: (isinstance(resultat, (list, tuple)) or getattr(resultat, "ndim", None) == 1) and len(resultat) == 5 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(resultat, [0.8646647167633873, 0.13212055882855767, 0, 0.2182818284590451, 2.3890560989306504])))(andre_feil(2, 5)), "andre_feil(2, 5) skal gi omtrent [0.8647, 0.1321, 0, 0.2183, 2.3891]. Punktene går fra -a til a."
+check(andre_feil(1, 3), [0.13212055882855767, 0, 0.2182818284590451], 'Husk faktoren 1/2 foran x² i P_2, og bruk absoluttverdien. andre_feil(1, 3) skal gi tre feil, omtrent [0.1321, 0, 0.2183].')
+check(__import__('numpy').shape(andre_feil(0.5, 11)), (11,), 'andre_feil(0.5, 11) skal gi 11 tall, ett for hvert punkt fra np.linspace(-a, a, n).')
+check(andre_feil(0.5, 5), [0.018469340287366576, 0.0024492169285951215, 0, 0.0027754166877413944, 0.023721270700128194], 'andre_feil(0.5, 5) skal gi omtrent [0.01847, 0.00245, 0, 0.00278, 0.02372]. Ikke rund av feilene.')
+check(andre_feil(2, 5), [0.8646647167633873, 0.13212055882855767, 0, 0.2182818284590451, 2.3890560989306504], 'andre_feil(2, 5) skal gi omtrent [0.8647, 0.1321, 0, 0.2183, 2.3891]. Punktene går fra -a til a.')
 
 ## RIGHT ##
 import numpy as np
@@ -91,11 +91,11 @@ def feilgrense(h):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.00125)) < 1e-8)(feilgrense(0.1)), "Feilgrensen er h²/2 ganget med den største verdien av |f''(t)| for t mellom 1 og 1 + h. feilgrense(0.1) skal gi 0.00125."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.006189986282578874)) < 1e-8)(feilgrense(-0.19)), "h kan være negativ. Da ligger t mellom 1 + h og 1, og |f''(t)| er størst i t = 1 + h. feilgrense(-0.19) skal gi omtrent 0.00619."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.03125)) < 1e-8)(feilgrense(0.5)), "feilgrense(0.5) skal gi 0.03125."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.031640625)) < 1e-8)(feilgrense(-0.36)), "feilgrense(-0.36) skal gi 0.031640625."
-assert (lambda grenser: all(isinstance(g, __import__("numbers").Real) and not isinstance(g, bool) and g >= abs(__import__("math").sqrt(1 + h) - (1 + h/2)) for h, g in grenser))([(h, feilgrense(h)) for h in (-0.5, 0.6)]), "Feilgrensen skal være minst like stor som den faktiske feilen |√(1 + h) − (1 + h/2)|. Det svikter for h = -0.5 eller h = 0.6. Ta den største verdien av |f''(t)| over hele intervallet."
+check(feilgrense(0.1), 0.00125, "Feilgrensen er h²/2 ganget med den største verdien av |f''(t)| for t mellom 1 og 1 + h. feilgrense(0.1) skal gi 0.00125.")
+check(feilgrense(-0.19), 0.006189986282578874, "h kan være negativ. Da ligger t mellom 1 + h og 1, og |f''(t)| er størst i t = 1 + h. feilgrense(-0.19) skal gi omtrent 0.00619.")
+check(feilgrense(0.5), 0.03125, 'feilgrense(0.5) skal gi 0.03125.')
+check(feilgrense(-0.36), 0.031640625, 'feilgrense(-0.36) skal gi 0.031640625.')
+all((check(isinstance(g, __import__('numbers').Real) and (not isinstance(g, bool)) and (g >= abs(__import__('math').sqrt(1 + h) - (1 + h / 2))), True, "Feilgrensen skal være minst like stor som den faktiske feilen |√(1 + h) − (1 + h/2)|. Det svikter for h = -0.5 eller h = 0.6. Ta den største verdien av |f''(t)| over hele intervallet.") for h in (-0.5, 0.6) for g in [feilgrense(h)]))
 
 ## RIGHT ##
 import numpy as np
@@ -130,10 +130,10 @@ def tangentplan(verdi, gradient, steg):
     return anslag
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(tangentplan(4, [2, -3], [0.5, 1])), "Hvert ledd skal bruke sin egen partiellderiverte, gradient[i] ganget med steg[i]. tangentplan(4, [2, -3], [0.5, 1]) skal gi 2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.8542)) < 1e-8)(tangentplan(2, [-1, -0.5], [0.123, 0.0456])), "tangentplan(2, [-1, -0.5], [0.123, 0.0456]) skal gi 1.8542. Det er tangentplanet til halvkulen i fane 4.3 ved punktet (2, 1)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1.1)) < 1e-8)(tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4])), "Funksjonen skal virke for alle lengder. tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4]) skal gi 1.1."
-assert (lambda a, b: all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in (a, b)) and abs(a - 4) < 1e-8 and abs(b - 1.0615) < 1e-8)(tangentplan(4, [2, -3], [0, 0]), tangentplan(1, [0.5], [0.123])), "Uten forflytning skal anslaget være verdi, og med én variabel får du tangentlinjen. tangentplan(4, [2, -3], [0, 0]) skal gi 4, og tangentplan(1, [0.5], [0.123]) skal gi 1.0615."
+check(tangentplan(4, [2, -3], [0.5, 1]), 2, 'Hvert ledd skal bruke sin egen partiellderiverte, gradient[i] ganget med steg[i]. tangentplan(4, [2, -3], [0.5, 1]) skal gi 2.')
+check(tangentplan(2, [-1, -0.5], [0.123, 0.0456]), 1.8542, 'tangentplan(2, [-1, -0.5], [0.123, 0.0456]) skal gi 1.8542. Det er tangentplanet til halvkulen i fane 4.3 ved punktet (2, 1).')
+check(tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4]), 1.1, 'Funksjonen skal virke for alle lengder. tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4]) skal gi 1.1.')
+check([tangentplan(4, [2, -3], [0, 0]), tangentplan(1, [0.5], [0.123])], [4, 1.0615], 'Uten forflytning skal anslaget være verdi, og med én variabel får du tangentlinjen. tangentplan(4, [2, -3], [0, 0]) skal gi 4, og tangentplan(1, [0.5], [0.123]) skal gi 1.0615.')
 
 ## RIGHT ##
 def tangentplan(verdi, gradient, steg):
@@ -171,11 +171,11 @@ def sinus_taylor(x, k):
     return summen
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.8333333333333334)) < 1e-8)(sinus_taylor(1, 2)), "Ledd nummer j skal ha potensen 2*j + 1 og (2*j + 1)! i nevneren. sinus_taylor(1, 2) skal gi 1 − 1/6 ≈ 0.8333."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.841468253968254)) < 1e-8)(sinus_taylor(1, 4)), "sinus_taylor(1, 4) skal gi 0.8414682540, som P_8(1) i fane 4.2."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(sinus_taylor(0.5, 1)), "Med k = 1 er bare leddet x med, så sinus_taylor(0.5, 1) skal gi 0.5."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.9333333333333333)) < 1e-8)(sinus_taylor(-2, 3)), "x kan være negativ. sinus_taylor(-2, 3) skal gi −2 + 8/6 − 32/120 ≈ −0.9333."
-assert (lambda par: all(isinstance(s, __import__("numbers").Real) and not isinstance(s, bool) and abs(s - __import__("math").sin(x)) <= abs(x)**(2*k + 1)/__import__("math").factorial(2*k + 1) for x, k, s in par))([(x, k, sinus_taylor(x, k)) for x, k in ((1, 3), (2, 6), (-3, 5), (0.7, 2))]), "Feilen |sinus_taylor(x, k) − sin(x)| skal være høyst |x|^(2k+1)/(2k+1)!, feilgrensen fra fane 4.2. Det svikter for minst ett av parene (x, k) = (1, 3), (2, 6), (-3, 5) og (0.7, 2)."
+check(sinus_taylor(1, 2), 0.8333333333333334, 'Ledd nummer j skal ha potensen 2*j + 1 og (2*j + 1)! i nevneren. sinus_taylor(1, 2) skal gi 1 − 1/6 ≈ 0.8333.')
+check(sinus_taylor(1, 4), 0.841468253968254, 'sinus_taylor(1, 4) skal gi 0.8414682540, som P_8(1) i fane 4.2.')
+check(sinus_taylor(0.5, 1), 0.5, 'Med k = 1 er bare leddet x med, så sinus_taylor(0.5, 1) skal gi 0.5.')
+check(sinus_taylor(-2, 3), -0.9333333333333333, 'x kan være negativ. sinus_taylor(-2, 3) skal gi −2 + 8/6 − 32/120 ≈ −0.9333.')
+all((check(s, __import__('math').sin(x), 'Feilen |sinus_taylor(x, k) − sin(x)| skal være høyst |x|^(2k+1)/(2k+1)!, feilgrensen fra fane 4.2. Det svikter for minst ett av parene (x, k) = (1, 3), (2, 6), (-3, 5) og (0.7, 2).', tol=abs(x) ** (2 * k + 1) / __import__('math').factorial(2 * k + 1)) for x, k, s in [(x, k, sinus_taylor(x, k)) for x, k in ((1, 3), (2, 6), (-3, 5), (0.7, 2))]))
 
 ## RIGHT ##
 import math

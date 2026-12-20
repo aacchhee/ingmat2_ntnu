@@ -20,10 +20,10 @@ def fot(x, t, a):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(3, 2, 1)), "Signalet har flyttet seg a*t siden start. Trekk denne forflytningen fra x. `fot(3, 2, 1)` skal gi 1."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(fot(-2, 1, -3)), "`fot(-2, 1, -3)` skal gi 1. Med a = -3 går signalet mot venstre, så det startet til høyre for x."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.5)) < 1e-8)(fot(1, 0.5, 3)), "`fot(1, 0.5, 3)` skal gi -0.5."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - x) < 1e-8)(fot(x, 0, a)) for x, a in ((4, 3), (-2.5, -1))), "Ved t = 0 har signalet ikke flyttet seg: `fot(4, 0, 3)` skal gi 4."
+check(fot(3, 2, 1), 1, 'Signalet har flyttet seg a*t siden start. Trekk denne forflytningen fra x.')
+check(fot(-2, 1, -3), 1, 'Med a = -3 går signalet mot venstre, så det startet til høyre for x.')
+check(fot(1, 0.5, 3), -0.5)
+all((check(fot(x, 0, a), x, 'Ved t = 0 har signalet ikke flyttet seg: `fot(4, 0, 3)` skal gi 4.') for x, a in ((4, 3), (-2.5, -1))))
 
 ## RIGHT ##
 def fot(x, t, a):
@@ -50,10 +50,10 @@ def flyttet_profil(n, t, a):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (0.25, 0, 0.25))))(flyttet_profil(3, 0.25, 2)), "Startprofilen skal brukes i x - a*t, ikke i x. `flyttet_profil(3, 0.25, 2)` skal gi [0.25, 0, 0.25]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (0, 0.0625, 0.25, 0.5625, 1))))(flyttet_profil(5, 0, 2)), "Ved t = 0 er u lik x**2 i punktene fra np.linspace(0, 1, n). `flyttet_profil(5, 0, 2)` skal gi 5 tall, [0, 0.0625, 0.25, 0.5625, 1]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (4, 6.25, 9))))(flyttet_profil(3, 1, -2)), "`flyttet_profil(3, 1, -2)` skal gi [4, 6.25, 9]. Med negativ a flytter profilen seg mot venstre."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 6 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (0.01, 0.01, 0.09, 0.25, 0.49, 0.81))))(flyttet_profil(6, 0.05, 2)), "`flyttet_profil(6, 0.05, 2)` skal gi 6 tall, [0.01, 0.01, 0.09, 0.25, 0.49, 0.81]."
+check(flyttet_profil(3, 0.25, 2), (0.25, 0, 0.25), 'Startprofilen skal brukes i x - a*t, ikke i x.')
+check(flyttet_profil(5, 0, 2), (0, 0.0625, 0.25, 0.5625, 1), 'Ved t = 0 er u lik x**2 i punktene fra np.linspace(0, 1, n).')
+check(flyttet_profil(3, 1, -2), (4, 6.25, 9), 'Med negativ a flytter profilen seg mot venstre.')
+check(flyttet_profil(6, 0.05, 2), (0.01, 0.01, 0.09, 0.25, 0.49, 0.81))
 
 ## RIGHT ##
 def flyttet_profil(n, t, a):
@@ -94,10 +94,10 @@ def innstromning(x, t, a):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1.2, 1.075, 0, 0, 0))))(innstromning(__import__("numpy").linspace(0, 1, 5), 0.2, 2)), "Signalet i x forlot randen ved tiden t - x/a. Bruk 1 + t - x/a når x <= a*t og 0 ellers. `innstromning(np.linspace(0, 1, 5), 0.2, 2)` skal gi [1.2, 1.075, 0, 0, 0]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 0, 0))))(innstromning(__import__("numpy").linspace(0, 1, 3), 0, 1)), "Ved t = 0 har bare punktet x = 0 fått randverdien. Punktet på linjen x = a*t bruker den første formelen. `innstromning(np.linspace(0, 1, 3), 0, 1)` skal gi [1, 0, 0]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (2.2, 1.7, 1.2, 0, 0))))(innstromning(__import__("numpy").linspace(0, 1, 5), 1.2, 0.5)), "`innstromning(np.linspace(0, 1, 5), 1.2, 0.5)` skal gi [2.2, 1.7, 1.2, 0, 0]. Signalet bruker tiden x/a fra randen til x."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 3 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (4, 3, 2))))(innstromning(__import__("numpy").linspace(0, 1, 3), 3, 0.5)), "Når a*t > 1, har signalet fra randen nådd hele intervallet. `innstromning(np.linspace(0, 1, 3), 3, 0.5)` skal gi [4, 3, 2]."
+check(innstromning(__import__('numpy').linspace(0, 1, 5), 0.2, 2), (1.2, 1.075, 0, 0, 0), 'Signalet i x forlot randen ved tiden t - x/a. Bruk 1 + t - x/a når x <= a*t og 0 ellers.')
+check(innstromning(__import__('numpy').linspace(0, 1, 3), 0, 1), (1, 0, 0), 'Ved t = 0 har bare punktet x = 0 fått randverdien. Punktet på linjen x = a*t bruker den første formelen.')
+check(innstromning(__import__('numpy').linspace(0, 1, 5), 1.2, 0.5), (2.2, 1.7, 1.2, 0, 0), 'Signalet bruker tiden x/a fra randen til x.')
+check(innstromning(__import__('numpy').linspace(0, 1, 3), 3, 0.5), (4, 3, 2), 'Når a*t > 1, har signalet fra randen nådd hele intervallet.')
 
 ## RIGHT ##
 def innstromning(x, t, a):
@@ -147,10 +147,10 @@ def lf_steg(u, r):
     return ny
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (0, 1, 0, 3, 0))))(lf_steg(__import__("numpy").array([0, 0, 4, 0, 0], dtype=float), 0.5)), "Gjennomsnittet alene flytter ikke signalet. Trekk fra transportleddet r*(u[j+1] - u[j-1])/2 i hvert indre punkt. `lf_steg(np.array([0, 0, 4, 0, 0]), 0.5)` skal gi [0, 1, 0, 3, 0]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 1, 2, 3, 5))))(lf_steg(__import__("numpy").array([1, 2, 3, 4, 5], dtype=float), 1)), "Med r = 1 skal hvert indre punkt få verdien til venstre nabo. `lf_steg(np.array([1, 2, 3, 4, 5]), 1)` skal gi [1, 1, 2, 3, 5]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (0, 3, 0, 1, 0))))(lf_steg(__import__("numpy").array([0, 0, 4, 0, 0], dtype=float), -0.5)), "Med negativ r går signalet mot venstre. `lf_steg(np.array([0, 0, 4, 0, 0]), -0.5)` skal gi [0, 3, 0, 1, 0]."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 4 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (2, 1.5, 6, 7))))(lf_steg(__import__("numpy").array([2, 5, 1, 7], dtype=float), 0)) and (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 5 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (3, 3, 1, 3, 3))))(lf_steg(__import__("numpy").array([3, 1, 3, 1, 3], dtype=float), 0.8)), "Når r = 0 eller de to naboene er like, er transportleddet 0. Endepunktene skal være uendret. `lf_steg(np.array([2, 5, 1, 7]), 0)` skal gi [2, 1.5, 6, 7]."
+check(lf_steg(__import__('numpy').array([0, 0, 4, 0, 0], dtype=float), 0.5), (0, 1, 0, 3, 0), 'Gjennomsnittet alene flytter ikke signalet. Trekk fra transportleddet r*(u[j+1] - u[j-1])/2 i hvert indre punkt.')
+check(lf_steg(__import__('numpy').array([1, 2, 3, 4, 5], dtype=float), 1), (1, 1, 2, 3, 5), 'Med r = 1 skal hvert indre punkt få verdien til venstre nabo.')
+check(lf_steg(__import__('numpy').array([0, 0, 4, 0, 0], dtype=float), -0.5), (0, 3, 0, 1, 0), 'Med negativ r går signalet mot venstre.')
+check(lf_steg(__import__('numpy').array([2, 5, 1, 7], dtype=float), 0), (2, 1.5, 6, 7), 'Når r = 0 eller de to naboene er like, er transportleddet 0. Endepunktene skal være uendret.') and check(lf_steg(__import__('numpy').array([3, 1, 3, 1, 3], dtype=float), 0.8), (3, 3, 1, 3, 3), 'Når r = 0 eller de to naboene er like, er transportleddet 0. Endepunktene skal være uendret.')
 
 ## RIGHT ##
 def lf_steg(u, r):
@@ -199,10 +199,10 @@ def lf_utstromning(steg, r):
     return u
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 11 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1))))(lf_utstromning(11, 1)), "Ved høyre ende går signalet ut. Der skal du ikke sette en fast verdi, men bruke bakoverdifferansen med u[-1] og u[-2] fra forrige steg. `lf_utstromning(11, 1)` skal gi 11 enere."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 11 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0))))(lf_utstromning(10, 1)) and (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 11 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 0.890625, 0.5625, 0.421875, 0, 0, 0, 0, 0, 0, 0))))(lf_utstromning(4, 0.5)), "Før signalet når høyre ende, skal siste verdi være 0. Bruk verdiene fra forrige steg, ikke de nye i ny. `lf_utstromning(10, 1)` skal gi ti enere og en null."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 11 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 0.9997065571, 0.9988307598, 0.9976335678, 0.9941045488, 0.990495655, 0.9802251185, 0.9712716349, 0.9484099068, 0.92925096, 0.8952991842))))(lf_utstromning(30, 0.5)), "Med r = 0,5 har signalet nådd høyre ende etter 30 steg, så siste verdi skal ikke være 0. `lf_utstromning(30, 0.5)` skal gi ca. 0.9293 og 0.8953 i de to siste punktene."
-assert (lambda resultat: isinstance(resultat, (list, tuple, __import__("numpy").ndarray)) and len(resultat) == 11 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x - y) < 1e-8 for x, y in zip(resultat, (1, 0.9999735264, 0.9999199345, 0.9994376077, 0.9989747454, 0.9948089842, 0.9922159714, 0.9689408432, 0.9587227952, 0.8735789638, 0.8317143058))))(lf_utstromning(15, 0.8)), "`lf_utstromning(15, 0.8)` skal gi ca. 0.8736 og 0.8317 i de to siste punktene."
+check(lf_utstromning(11, 1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), 'Ved høyre ende går signalet ut. Der skal du ikke sette en fast verdi, men bruke bakoverdifferansen med u[-1] og u[-2] fra forrige steg.')
+check(lf_utstromning(10, 1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0), 'Før signalet når høyre ende, skal siste verdi være 0. Bruk verdiene fra forrige steg, ikke de nye i ny.') and check(lf_utstromning(4, 0.5), (1, 0.890625, 0.5625, 0.421875, 0, 0, 0, 0, 0, 0, 0), 'Før signalet når høyre ende, skal siste verdi være 0. Bruk verdiene fra forrige steg, ikke de nye i ny.')
+check(lf_utstromning(30, 0.5), (1, 0.9997065571, 0.9988307598, 0.9976335678, 0.9941045488, 0.990495655, 0.9802251185, 0.9712716349, 0.9484099068, 0.92925096, 0.8952991842), 'Med r = 0,5 har signalet nådd høyre ende etter 30 steg, så siste verdi skal ikke være 0.')
+check(lf_utstromning(15, 0.8), (1, 0.9999735264, 0.9999199345, 0.9994376077, 0.9989747454, 0.9948089842, 0.9922159714, 0.9689408432, 0.9587227952, 0.8735789638, 0.8317143058))
 
 ## RIGHT ##
 def lf_utstromning(steg, r):

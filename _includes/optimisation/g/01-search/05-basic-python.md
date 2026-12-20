@@ -20,10 +20,10 @@ def brukost(bredde, x):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (500)) < 1e-8)(brukost(30, 10)), "Legg sammen kvadratene av de to spennlengdene. `brukost(30, 10)` skal gi 10² + 20² = 500."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (208)) < 1e-8)(brukost(20, 12)), "Bruk bredden som kommer inn i funksjonen, ikke tallet 30 fra fane 1.1. `brukost(20, 12)` skal gi 12² + 8² = 208."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (312.5)) < 1e-8)(brukost(25, 12.5)), "Lengdene kan ha desimaler. `brukost(25, 12.5)` skal gi 12.5² + 12.5² = 312.5."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (40)) < 1e-8)(brukost(8, 2)) and (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (900)) < 1e-8)(brukost(30, 0)), "Det høyre spennet er bredde − x meter. `brukost(8, 2)` skal gi 2² + 6² = 40, og `brukost(30, 0)` skal gi 0² + 30² = 900."
+check(brukost(30, 10), 500, 'Legg sammen kvadratene av de to spennlengdene.')
+check(brukost(20, 12), 208, 'Bruk bredden som kommer inn i funksjonen, ikke tallet 30 fra fane 1.1.')
+check(brukost(25, 12.5), 312.5, 'Lengdene kan ha desimaler.')
+check(brukost(8, 2), 40, 'Det høyre spennet er bredde − x meter.') and check(brukost(30, 0), 900, 'Det høyre spennet er bredde − x meter.')
 
 ## RIGHT ##
 def brukost(bredde, x):
@@ -59,10 +59,10 @@ def kostnadstabell(bredde, n):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 4 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (900, 500, 500, 900))))(kostnadstabell(30, 4)), "Regn ut kostnaden i hver av de n plasseringene fra 0 til bredde. `kostnadstabell(30, 4)` skal gi [900, 500, 500, 900] for plasseringene 0, 10, 20 og 30."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 7)(kostnadstabell(20, 7)), "Tabellen skal ha n tall, ett for hver plassering. `kostnadstabell(20, 7)` skal gi 7 tall. Har du gitt n til np.linspace?"
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 5 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (400, 250, 200, 250, 400))))(kostnadstabell(20, 5)), "Plasseringene går fra 0 til og med bredde. `kostnadstabell(20, 5)` skal gi [400, 250, 200, 250, 400] for plasseringene 0, 5, 10, 15 og 20."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 4 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (144, 80, 80, 144))))(kostnadstabell(12, 4)) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 7 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (900, 650, 500, 450, 500, 650, 900))))(kostnadstabell(30, 7)), "`kostnadstabell(12, 4)` skal gi [144, 80, 80, 144], og `kostnadstabell(30, 7)` skal gi [900, 650, 500, 450, 500, 650, 900]. Med sju plasseringer er midten x = 15 med."
+check(kostnadstabell(30, 4), (900, 500, 500, 900), 'Regn ut kostnaden i hver av de n plasseringene fra 0 til bredde. `kostnadstabell(30, 4)` skal gi [900, 500, 500, 900] for plasseringene 0, 10, 20 og 30.')
+check(__import__('numpy').shape(kostnadstabell(20, 7)), (7,), 'Tabellen skal ha n tall, ett for hver plassering. Har du gitt n til np.linspace?')
+check(kostnadstabell(20, 5), (400, 250, 200, 250, 400), 'Plasseringene går fra 0 til og med bredde. `kostnadstabell(20, 5)` skal gi [400, 250, 200, 250, 400] for plasseringene 0, 5, 10, 15 og 20.')
+check(kostnadstabell(12, 4), (144, 80, 80, 144), 'Med sju plasseringer er midten x = 15 med.') and check(kostnadstabell(30, 7), (900, 650, 500, 450, 500, 650, 900), 'Med sju plasseringer er midten x = 15 med.')
 
 ## RIGHT ##
 import numpy as np
@@ -101,11 +101,11 @@ def lokale_bunner(x, hoyde):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1, 4))))(lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0])), "Et lokalt minimumspunkt er lavere enn begge naboene, men trenger ikke være lavest av alle. `lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0])` skal gi [1, 4], som i fane 1.2."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 1 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (4,))))(lokale_bunner([1, 2, 3, 4, 5, 6], [-2, 0, 1, 0, 1, -1])), "Det første og det siste punktet skal ikke være med, selv om de ligger lavest. `lokale_bunner([1, 2, 3, 4, 5, 6], [-2, 0, 1, 0, 1, -1])` skal gi [4]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 0 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, ())))(lokale_bunner([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 0 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, ())))(lokale_bunner([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])), "Sammenlign med begge naboene. En profil som bare stiger eller bare synker, har ingen indre bunn, så `lokale_bunner([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])` og `lokale_bunner([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])` skal begge gi en tom liste []."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (0.5, 2.5))))(lokale_bunner([0, 0.5, 1, 1.5, 2, 2.5, 3], [3, 1, 2, 2.5, 1.5, 0, 5])), "Returner x-verdiene, ikke plassene i, og ta med alle de indre punktene. `lokale_bunner([0, 0.5, 1, 1.5, 2, 2.5, 3], [3, 1, 2, 2.5, 1.5, 0, 5])` skal gi [0.5, 2.5]."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1, 2.5))))(lokale_bunner(__import__("numpy").linspace(0, 3, 7), __import__("numpy").array([0, 1, -1, 2, 3, -2, 4]))), "Funksjonen skal også virke med NumPy-arrayer. Det første punktet skal ikke være med, men det siste indre punktet skal være med. `lokale_bunner(np.linspace(0, 3, 7), np.array([0, 1, -1, 2, 3, -2, 4]))` skal gi [1.0, 2.5]."
+check(lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0]), (1, 4), 'Et lokalt minimumspunkt er lavere enn begge naboene, men trenger ikke være lavest av alle. `lokale_bunner([0, 1, 2, 3, 4, 5], [2, 0, 1, 0, -1, 0])` skal gi [1, 4], som i fane 1.2.')
+check(lokale_bunner([1, 2, 3, 4, 5, 6], [-2, 0, 1, 0, 1, -1]), (4,), 'Det første og det siste punktet skal ikke være med, selv om de ligger lavest.')
+check(lokale_bunner([1, 2, 3, 4, 5], [1, 2, 3, 4, 5]), (), 'Sammenlign med begge naboene. En profil som bare stiger eller bare synker, har ingen indre bunn, så `lokale_bunner([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])` og `lokale_bunner([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])` skal begge gi en tom liste [].') and check(lokale_bunner([1, 2, 3, 4, 5], [5, 4, 3, 2, 1]), (), 'Sammenlign med begge naboene. En profil som bare stiger eller bare synker, har ingen indre bunn, så `lokale_bunner([1, 2, 3, 4, 5], [1, 2, 3, 4, 5])` og `lokale_bunner([1, 2, 3, 4, 5], [5, 4, 3, 2, 1])` skal begge gi en tom liste [].')
+check(lokale_bunner([0, 0.5, 1, 1.5, 2, 2.5, 3], [3, 1, 2, 2.5, 1.5, 0, 5]), (0.5, 2.5), 'Returner x-verdiene, ikke plassene i, og ta med alle de indre punktene.')
+check(lokale_bunner(__import__('numpy').linspace(0, 3, 7), __import__('numpy').array([0, 1, -1, 2, 3, -2, 4])), (1, 2.5), 'Funksjonen skal også virke med NumPy-arrayer. Det første punktet skal ikke være med, men det siste indre punktet skal være med.')
 
 ## RIGHT ##
 def lokale_bunner(x, hoyde):
@@ -152,10 +152,10 @@ def beste_pilar(bredde, fri):
     return x[i], K[i]
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (12, 468))))(beste_pilar(30, 18)), "Bare plasseringer som oppfyller begge kravene, skal være med i x. `beste_pilar(30, 18)` skal gi (12, 468), som i fane 1.1."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (15, 850))))(beste_pilar(40, 25)) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (20, 800))))(beste_pilar(40, 12)), "Kravet bredde − x ≥ fri gir en øvre grense for x, men np.argmin skal fortsatt velge den billigste av de tillatte plasseringene. `beste_pilar(40, 25)` skal gi (15, 850), og `beste_pilar(40, 12)` skal gi (20, 800)."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (8, 208))))(beste_pilar(20, 12)), "np.arange stopper før det andre tallet. Når bredde − fri er 8, er x = 8 den eneste tillatte plasseringen, så `beste_pilar(20, 12)` skal gi (8, 208)."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (15, 450))))(beste_pilar(30, 10)) and (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (13, 338))))(beste_pilar(26, 8)), "Når midten av elva er tillatt, er den fortsatt best. `beste_pilar(30, 10)` skal gi (15, 450), og `beste_pilar(26, 8)` skal gi (13, 338)."
+check(beste_pilar(30, 18), (12, 468), 'Bare plasseringer som oppfyller begge kravene, skal være med i x. `beste_pilar(30, 18)` skal gi (12, 468), som i fane 1.1.')
+check(beste_pilar(40, 25), (15, 850), 'Kravet bredde − x ≥ fri gir en øvre grense for x, men np.argmin skal fortsatt velge den billigste av de tillatte plasseringene.') and check(beste_pilar(40, 12), (20, 800), 'Kravet bredde − x ≥ fri gir en øvre grense for x, men np.argmin skal fortsatt velge den billigste av de tillatte plasseringene.')
+check(beste_pilar(20, 12), (8, 208), 'np.arange stopper før det andre tallet. Når bredde − fri er 8, er x = 8 den eneste tillatte plasseringen, så `beste_pilar(20, 12)` skal gi (8, 208).')
+check(beste_pilar(30, 10), (15, 450), 'Når midten av elva er tillatt, er den fortsatt best.') and check(beste_pilar(26, 8), (13, 338), 'Når midten av elva er tillatt, er den fortsatt best.')
 
 ## RIGHT ##
 import numpy as np
@@ -209,10 +209,10 @@ def skalbunn(a, b, n):
     return np.min(hoyder)
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1, 2, 4))))(skalbunn(-1, 3, 5)), "Returner tre tall: x og y i gitterpunktet med lavest høyde, og høyden der. `skalbunn(-1, 3, 5)` skal gi (1.0, 2.0, 4.0)."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1.5, 1.5, 4.5))))(skalbunn(0, 3, 3)), "Når bunnen ligger mellom gitterpunktene, skal du gi gitterpunktet med lavest høyde, ikke selve bunnen. `skalbunn(0, 3, 3)` skal gi (1.5, 1.5, 4.5)."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1.2, 1.8, 4.08))))(skalbunn(1.2, 3, 4)), "x skal stå først og y som nummer to. Står samme gitterpunkt på samme plass i alle tre listene? `skalbunn(1.2, 3, 4)` skal gi (1.2, 1.8, 4.08)."
-assert (lambda r: (isinstance(r, (list, tuple)) or getattr(r, "ndim", None) == 1) and len(r) == 3 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - w) < 1e-8 for v, w in zip(r, (1, 1.5, 4.25))))(skalbunn(-1, 1.5, 6)), "Bunnen kan ligge utenfor gitteret. Da ligger det laveste gitterpunktet på kanten. `skalbunn(-1, 1.5, 6)` skal gi (1.0, 1.5, 4.25)."
+check(skalbunn(-1, 3, 5), (1, 2, 4), 'Returner tre tall: x og y i gitterpunktet med lavest høyde, og høyden der.')
+check(skalbunn(0, 3, 3), (1.5, 1.5, 4.5), 'Når bunnen ligger mellom gitterpunktene, skal du gi gitterpunktet med lavest høyde, ikke selve bunnen.')
+check(skalbunn(1.2, 3, 4), (1.2, 1.8, 4.08), 'x skal stå først og y som nummer to. Står samme gitterpunkt på samme plass i alle tre listene?')
+check(skalbunn(-1, 1.5, 6), (1, 1.5, 4.25), 'Bunnen kan ligge utenfor gitteret. Da ligger det laveste gitterpunktet på kanten.')
 
 ## RIGHT ##
 import numpy as np

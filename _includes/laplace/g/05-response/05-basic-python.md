@@ -14,10 +14,10 @@ def system(s):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 1/6) < 1e-8)(system(1)), "`system(1)` skal gi 1/6 ≈ 0,1667. Hele nevneren s² + 3s + 2 må stå i parentes."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - e) < 1e-8)(system(s)) for s, e in ((0, 0.5), (0.5, 1/3.75))), "`system(0)` skal gi 0,5 og `system(0.5)` skal gi 0,2667."
-assert (lambda v: isinstance(v, __import__('numbers').Complex) and not isinstance(v, bool) and abs(v - (-0.05-0.15j)) < 1e-8)(system(2j)), "`system(2j)` skal gi -0,05-0,15j som i fane 5.4. Bruk bare +, * og ** i formelen, ikke abs eller math, så virker den også for komplekse s."
-assert (lambda v: isinstance(v, __import__('numbers').Complex) and not isinstance(v, bool) and abs(v - (0.1-0.3j)) < 1e-8)(system(1j)), "`system(1j)` skal gi 0,1-0,3j, fordi (1j)**2 = -1 og H(j) = 1/(1+3j)."
+check(system(1), 1 / 6, 'Hele nevneren s² + 3s + 2 må stå i parentes.')
+all((check(system(s), e) for s, e in ((0, 0.5), (0.5, 1 / 3.75))))
+check(system(2j), -0.05 - 0.15j, '`system(2j)` skal gi -0,05-0,15j som i fane 5.4. Bruk bare +, * og ** i formelen, ikke abs eller math, så virker den også for komplekse s.')
+check(system(1j), 0.1 - 0.3j, '`system(1j)` skal gi 0,1-0,3j, fordi (1j)**2 = -1 og H(j) = 1/(1+3j).')
 
 ## RIGHT ##
 def system(s):
@@ -45,10 +45,10 @@ def forsterkning(w):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 2 and np.isrealobj(v) and np.allclose(v, [0.5, 0.15811388300841897], rtol=0, atol=1e-6))(forsterkning(np.array([0, 2]))))(__import__('numpy')), "`forsterkning(np.array([0, 2]))` skal gi omtrent 0,5 og 0,158. Sett s = 1j*w, slik at s² = -ω², og ta lengden med np.abs."
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 1 and np.isrealobj(v) and np.allclose(v, [0.31622776601683794], rtol=0, atol=1e-6))(forsterkning(np.array([1.0]))))(__import__('numpy')), "`forsterkning(np.array([1.0]))` skal gi én verdi, omtrent 0,316, fordi H(j) = 1/(1+3j)."
-assert (lambda np: (lambda x: (lambda v: np.ndim(v) == 1 and len(v) == 5 and np.isrealobj(v) and np.allclose(v, 1/np.sqrt((2 - x**2)**2 + 9*x**2), rtol=0, atol=1e-6))(forsterkning(x)))(np.linspace(0, 10, 5)))(__import__('numpy')), "`forsterkning(np.linspace(0, 10, 5))` skal gi 5 reelle tall, omtrent 0,5, 0,116, 0,0364, 0,0170 og 0,00976. Forsterkningen blir mindre når ω øker."
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 2 and np.isrealobj(v) and np.allclose(v, [0.43386092, 0.0877058], rtol=0, atol=1e-6))(forsterkning(np.array([0.5, 3.0]))))(__import__('numpy')), "`forsterkning(np.array([0.5, 3.0]))` skal gi omtrent 0,434 og 0,0877."
+check(forsterkning(__import__('numpy').array([0, 2])), [0.5, 0.15811388300841897], 'Sett s = 1j*w, slik at s² = -ω², og ta lengden med np.abs.', tol=1e-06)
+check(forsterkning(__import__('numpy').array([1.0])), [0.31622776601683794], '`forsterkning(np.array([1.0]))` skal gi én verdi, omtrent 0,316, fordi H(j) = 1/(1+3j).', tol=1e-06)
+all(check(forsterkning(np.linspace(0, 10, 5)), 1 / np.sqrt((2 - np.linspace(0, 10, 5) ** 2) ** 2 + 9 * np.linspace(0, 10, 5) ** 2), 'Forsterkningen blir mindre når ω øker.', tol=1e-06) for np in [__import__('numpy')])
+check(forsterkning(__import__('numpy').array([0.5, 3.0])), [0.43386092, 0.0877058], tol=1e-06)
 
 ## RIGHT ##
 import numpy as np
@@ -89,10 +89,10 @@ def stasjonaer(A, w, t):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 1 and np.isrealobj(v) and np.allclose(v, [-3.0], rtol=0, atol=1e-6))(stasjonaer(20, 2, np.array([0.0]))))(__import__('numpy')), "`stasjonaer(20, 2, np.array([0.0]))` skal gi -3,0, som -3cos(0) - sin(0) i fane 5.3. Husk fasen φ inne i sinus, målt i radianer."
-assert (lambda np: (lambda t: (lambda v: np.ndim(v) == 1 and len(v) == 7 and np.isrealobj(v) and np.allclose(v, -3*np.cos(2*t) - np.sin(2*t), rtol=0, atol=1e-6))(stasjonaer(20, 2, t)))(np.linspace(0, 3, 7)))(__import__('numpy')), "`stasjonaer(20, 2, np.linspace(0, 3, 7))` skal gi -3cos(2t) - sin(2t) fra fane 5.3, med én reell verdi for hver av de 7 tidene."
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 3 and np.isrealobj(v) and np.allclose(v, [-0.3, -0.07794359, 0.21577379], rtol=0, atol=1e-6))(stasjonaer(1, 1, np.array([0.0, 1.0, 2.0]))))(__import__('numpy')), "`stasjonaer(1, 1, np.array([0.0, 1.0, 2.0]))` skal gi omtrent -0,300, -0,078 og 0,216. Her er H(j) = (1-3j)/10."
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 2 and np.isrealobj(v) and np.allclose(v, [-0.17647059, -0.11377062], rtol=0, atol=1e-6))(stasjonaer(5, 4, np.array([0.0, 0.5]))))(__import__('numpy')), "`stasjonaer(5, 4, np.array([0.0, 0.5]))` skal gi omtrent -0,176 og -0,114."
+check(stasjonaer(20, 2, __import__('numpy').array([0.0])), [-3.0], '`stasjonaer(20, 2, np.array([0.0]))` skal gi -3,0, som -3cos(0) - sin(0) i fane 5.3. Husk fasen φ inne i sinus, målt i radianer.', tol=1e-06)
+all(check(stasjonaer(20, 2, np.linspace(0, 3, 7)), -3 * np.cos(2 * np.linspace(0, 3, 7)) - np.sin(2 * np.linspace(0, 3, 7)), 'fra fane 5.3, med én reell verdi for hver av de 7 tidene.', tol=1e-06) for np in [__import__('numpy')])
+check(stasjonaer(1, 1, __import__('numpy').array([0.0, 1.0, 2.0])), [-0.3, -0.07794359, 0.21577379], 'Her er H(j) = (1-3j)/10.', tol=1e-06)
+check(stasjonaer(5, 4, __import__('numpy').array([0.0, 0.5])), [-0.17647059, -0.11377062], tol=1e-06)
 
 ## RIGHT ##
 import numpy as np
@@ -140,10 +140,10 @@ def pulsrespons(t):
     return np.sum(h*f) * dv
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.2521368610868675) < 1e-3)(pulsrespons(1)), "`pulsrespons(1)` skal gi omtrent 0,252, som er 3g(1) fra fane 4.1. Pådraget ved tiden v skal ha vekten h(t - v). Se hvilken vekt koden bruker nå."
-assert all((lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - e) < 1e-3)(pulsrespons(t)) for t, e in ((2, 0.8060866390941309), (2.63, 0.902009009687184))), "`pulsrespons(2)` skal gi omtrent 0,806 og `pulsrespons(2.63)` omtrent 0,902, toppen av kurven i fane 4.1."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.2812983184851897) < 1e-3)(pulsrespons(5)), "`pulsrespons(5)` skal gi omtrent 0,281. Pulsen er over ved t = 4, og etter det skal responsen avta."
-assert (lambda v: isinstance(v, __import__('numbers').Real) and not isinstance(v, bool) and abs(v - 0.015591380380586939) < 1e-3)(pulsrespons(8)), "`pulsrespons(8)` skal gi omtrent 0,016. Responsen skal dø ut når pulsen er over."
+check(pulsrespons(1), 0.2521368610868675, '`pulsrespons(1)` skal gi omtrent 0,252, som er 3g(1) fra fane 4.1. Pådraget ved tiden v skal ha vekten h(t - v). Se hvilken vekt koden bruker nå.', tol=0.001)
+all((check(pulsrespons(t), e, tol=0.001) for t, e in ((2, 0.8060866390941309), (2.63, 0.902009009687184))))
+check(pulsrespons(5), 0.2812983184851897, 'Pulsen er over ved t = 4, og etter det skal responsen avta.', tol=0.001)
+check(pulsrespons(8), 0.015591380380586939, 'Responsen skal dø ut når pulsen er over.', tol=0.001)
 
 ## RIGHT ##
 import numpy as np
@@ -197,10 +197,10 @@ def flere_frekvenser(ledd, t):
     return y
 
 ## TESTS ##
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 1 and np.isrealobj(v) and np.allclose(v, [-6.6], rtol=0, atol=1e-6))(flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))))(__import__('numpy')), "`flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` skal gi -6,6, altså -1,6 fra det første leddet og -5 fra det andre. Begge bidragene skal være med i svaret."
-assert (lambda np: (lambda t: (lambda v: np.ndim(v) == 1 and len(v) == 13 and np.isrealobj(v) and np.allclose(v, 1.2*np.sin(t) - 1.6*np.cos(t) - 5*np.cos(2*t), rtol=0, atol=1e-6))(flere_frekvenser([(1, 1), (4, 2)], t)))(np.linspace(0, 6, 13)))(__import__('numpy')), "`flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13))` skal gi 1,2sin(t) - 1,6cos(t) - 5cos(2t), med én reell verdi for hver av de 13 tidene."
-assert (lambda np: (lambda v: np.ndim(v) == 1 and len(v) == 2 and np.isrealobj(v) and np.allclose(v, [-5.01453287, 1.65803493], rtol=0, atol=1e-6))(flere_frekvenser([(2, 0.5), (1, 1), (3, 4)], np.array([0.0, 1.0]))))(__import__('numpy')), "`flere_frekvenser([(2, 0.5), (1, 1), (3, 4)], np.array([0.0, 1.0]))` skal gi omtrent -5,015 og 1,658, summen av tre bidrag."
-assert (lambda np: all((lambda v: np.ndim(v) == 1 and len(v) == 2 and np.isrealobj(v) and np.allclose(v, e, rtol=0, atol=1e-6))(flere_frekvenser(ledd, np.array([0.0, 1.0]))) for ledd, e in (([(1, 1)], [-1.6, 0.14528149]), ([(4, 2)], [-5.0, 2.08073418]))))(__import__('numpy')), "Med bare ett ledd skal du få bidraget A K sin(ωt + φ) fra det leddet. `flere_frekvenser([(1, 1)], np.array([0.0, 1.0]))` skal gi omtrent -1,6 og 0,145."
+check(flere_frekvenser([(1, 1), (4, 2)], __import__('numpy').array([0.0])), [-6.6], '`flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` skal gi -6,6, altså -1,6 fra det første leddet og -5 fra det andre. Begge bidragene skal være med i svaret.', tol=1e-06)
+all(check(flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13)), 1.2 * np.sin(np.linspace(0, 6, 13)) - 1.6 * np.cos(np.linspace(0, 6, 13)) - 5 * np.cos(2 * np.linspace(0, 6, 13)), '`flere_frekvenser([(1, 1), (4, 2)], np.linspace(0, 6, 13))` skal gi 1,2sin(t) - 1,6cos(t) - 5cos(2t), med én reell verdi for hver av de 13 tidene.', tol=1e-06) for np in [__import__('numpy')])
+check(flere_frekvenser([(2, 0.5), (1, 1), (3, 4)], __import__('numpy').array([0.0, 1.0])), [-5.01453287, 1.65803493], tol=1e-06)
+all((check(flere_frekvenser(ledd, np.array([0.0, 1.0])), e, 'Med bare ett ledd skal du få bidraget A K sin(ωt + φ) fra det leddet.', tol=1e-06) for ledd, e in (([(1, 1)], [-1.6, 0.14528149]), ([(4, 2)], [-5.0, 2.08073418]))))
 
 ## RIGHT ##
 import numpy as np

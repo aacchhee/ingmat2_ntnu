@@ -16,12 +16,12 @@ def stopp(gx, gy, tol):
     pass
 
 ## TESTS ##
-assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(stopp(3, 4, 6)), "Lengden av gradienten er kvadratroten av gx² + gy², som hos Pytagoras. Gradienten (3, 4) har lengde 5, så `stopp(3, 4, 6)` skal gi True."
-assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(3, 4, 5)), "`stopp(3, 4, 5)` skal gi False. Lengden 5 er ikke strengt mindre enn 5."
-assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(0.3, 0.4, 0.45)), "`stopp(0.3, 0.4, 0.45)` skal gi False. Gradienten har lengde 0,5, selv om hver komponent er mindre enn 0,45. Husk kvadratroten."
-assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(-4, -4, 5)), "`stopp(-4, -4, 5)` skal gi False. Lengden er kvadratroten av 16 + 16, omtrent 5,66, selv om begge komponentene er negative."
-assert (lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is False)(stopp(4, 0, 3)), "`stopp(4, 0, 3)` skal gi False. Gradienten (4, 0) har lengde 4. Bruk begge komponentene."
-assert all((lambda v: (isinstance(v, bool) or (getattr(v, "ndim", None) == 0 and getattr(v.dtype, "kind", None) == "b" and not hasattr(v, "__len__"))) and bool(v) is True)(stopp(*a)) for a in [(0, -2, 3), (0, 0, 0.01), (-0.006, 0.008, 0.012)]), "Korte gradienter skal gi True. `stopp(0, -2, 3)` skal gi True fordi lengden er 2, og `stopp(0, 0, 0.01)` skal gi True."
+check(stopp(3, 4, 6), True, 'Lengden av gradienten er kvadratroten av gx² + gy², som hos Pytagoras. Gradienten (3, 4) har lengde 5, så `stopp(3, 4, 6)` skal gi True.')
+check(stopp(3, 4, 5), False, 'Lengden 5 er ikke strengt mindre enn 5.')
+check(stopp(0.3, 0.4, 0.45), False, 'Gradienten har lengde 0,5, selv om hver komponent er mindre enn 0,45. Husk kvadratroten.')
+check(stopp(-4, -4, 5), False, 'Lengden er kvadratroten av 16 + 16, omtrent 5,66, selv om begge komponentene er negative.')
+check(stopp(4, 0, 3), False, 'Gradienten (4, 0) har lengde 4. Bruk begge komponentene.')
+all((check(stopp(*a), True, 'Korte gradienter skal gi True. `stopp(0, -2, 3)` skal gi True fordi lengden er 2, og `stopp(0, 0, 0.01)` skal gi True.') for a in [(0, -2, 3), (0, 0, 0.01), (-0.006, 0.008, 0.012)]))
 
 ## RIGHT ##
 from math import sqrt
@@ -55,10 +55,10 @@ def etter_n_steg(punkt, alfa, n):
     pass
 
 ## TESTS ##
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and abs(p[0] - (2.25)) < 1e-8 and abs(p[1] - (-0.25)) < 1e-8)(etter_n_steg(__import__("numpy").array([3.0, 2.0]), 0.25, 2)), "Ta n steg, og regn ut gradienten på nytt i punktet der du står før hvert steg. Returner det siste punktet som en NumPy-array med to tall. `etter_n_steg(np.array([3.0, 2.0]), 0.25, 2)` skal gi `[2.25, -0.25]`."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and abs(p[0] - (1)) < 1e-8 and abs(p[1] - (-4)) < 1e-8)(etter_n_steg(__import__("numpy").array([3.0, 2.0]), 1, 3)), "Med alfa = 1 hopper punktet mellom (3, 2) og (1, −4), som i fane 2.1. `etter_n_steg(np.array([3.0, 2.0]), 1, 3)` skal gi `[1, -4]`. Sjekk at løkken tar nøyaktig n steg."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and abs(p[0] - (2.0625)) < 1e-8 and abs(p[1] - (-0.8125)) < 1e-8)(etter_n_steg(__import__("numpy").array([3.0, 2.0]), 0.25, 4)), "`etter_n_steg(np.array([3.0, 2.0]), 0.25, 4)` skal gi `[2.0625, -0.8125]`. Med alfa = 0,25 halveres avstanden til bunnen (2, −1) i hvert steg."
-assert (lambda p: (isinstance(p, (list, tuple)) or getattr(p, "ndim", None) == 1) and len(p) == 2 and all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) for v in p) and abs(p[0] - (0.976)) < 1e-8 and abs(p[1] - (-0.488)) < 1e-8)(etter_n_steg(__import__("numpy").array([0.0, 0.0]), 0.1, 3)), "`etter_n_steg(np.array([0.0, 0.0]), 0.1, 3)` skal gi `[0.976, -0.488]`. Gradienten i (0, 0) er (−4, 2), så det første steget går til (0,4; −0,2)."
+check(etter_n_steg(__import__('numpy').array([3.0, 2.0]), 0.25, 2), (2.25, -0.25), 'Ta n steg, og regn ut gradienten på nytt i punktet der du står før hvert steg. Returner det siste punktet som en NumPy-array med to tall.')
+check(etter_n_steg(__import__('numpy').array([3.0, 2.0]), 1, 3), (1, -4), 'Med alfa = 1 hopper punktet mellom (3, 2) og (1, −4), som i fane 2.1. Sjekk at løkken tar nøyaktig n steg.')
+check(etter_n_steg(__import__('numpy').array([3.0, 2.0]), 0.25, 4), (2.0625, -0.8125), 'Med alfa = 0,25 halveres avstanden til bunnen (2, −1) i hvert steg.')
+check(etter_n_steg(__import__('numpy').array([0.0, 0.0]), 0.1, 3), (0.976, -0.488), 'Gradienten i (0, 0) er (−4, 2), så det første steget går til (0,4; −0,2).')
 
 ## RIGHT ##
 import numpy as np
@@ -99,10 +99,10 @@ def beste_alfa(x, y, n):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.125)) < 1e-8)(beste_alfa(3, 2, 5)), "Finn plassen med np.argmin, men returner skrittfaktoren på den plassen, ikke selve plassen eller høyden. `beste_alfa(3, 2, 5)` skal gi 0,125."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.25)) < 1e-8)(beste_alfa(3, 2, 3)), "`beste_alfa(3, 2, 3)` skal gi 0,25. Med n = 3 prøver vi bare 0; 0,25 og 0,5, og 0,25 er den samme skrittfaktoren som halveringen i fane 2.3 godtar."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.175)) < 1e-8)(beste_alfa(5, 0, 41)), "`beste_alfa(5, 0, 41)` skal gi 0,175. Gradienten i (5, 0) er (6, 8). Husk faktoren 4 foran (y + 1)² i høyden."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.15)) < 1e-8)(beste_alfa(0, 0, 21)), "`beste_alfa(0, 0, 21)` skal gi 0,15. Gradienten i (0, 0) er (−4, 8), og prøvepunktene ligger i retningen minus gradienten."
+check(beste_alfa(3, 2, 5), 0.125, 'Finn plassen med np.argmin, men returner skrittfaktoren på den plassen, ikke selve plassen eller høyden.')
+check(beste_alfa(3, 2, 3), 0.25, 'Med n = 3 prøver vi bare 0; 0,25 og 0,5, og 0,25 er den samme skrittfaktoren som halveringen i fane 2.3 godtar.')
+check(beste_alfa(5, 0, 41), 0.175, 'Gradienten i (5, 0) er (6, 8). Husk faktoren 4 foran (y + 1)² i høyden.')
+check(beste_alfa(0, 0, 21), 0.15, 'Gradienten i (0, 0) er (−4, 8), og prøvepunktene ligger i retningen minus gradienten.')
 
 ## RIGHT ##
 import numpy as np
@@ -148,10 +148,10 @@ def newton_iterasjon(x, n):
     return x
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.0952978056426332)) < 1e-6)(newton_iterasjon(2, 2)), "Regn ut den førstederiverte og den andrederiverte på nytt i hvert nytt punkt. `newton_iterasjon(2, 2)` skal gi omtrent 1,0953."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(newton_iterasjon(2, 6)), "Etter seks steg fra x = 2 skal vi være i bunnen x = 1 med mange desimaler. `newton_iterasjon(2, 6)` skal gi 1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.8030369035797604)) < 1e-6)(newton_iterasjon(-1, 3)), "`newton_iterasjon(-1, 3)` skal gi omtrent 1,8030. Fra x = −1 går det første steget til omtrent −0,1429, og det andre går forbi bunnen til omtrent 2,6623."
-assert all((lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - s) < 1e-8)(newton_iterasjon(x, n)) for x, n, s in [(2, 1, 1.4), (1, 3, 1), (0.5, 0, 0.5)]), "Ett steg fra x = 2 skal gi 1,4, og i bunnen x = 1 er f'(1) = 0, så der blir vi stående. `newton_iterasjon(2, 1)` skal gi 1,4, og `newton_iterasjon(1, 3)` skal gi 1."
+check(newton_iterasjon(2, 2), 1.0952978056426332, 'Regn ut den førstederiverte og den andrederiverte på nytt i hvert nytt punkt.', tol=1e-06)
+check(newton_iterasjon(2, 6), 1, 'Etter seks steg fra x = 2 skal vi være i bunnen x = 1 med mange desimaler.')
+check(newton_iterasjon(-1, 3), 1.8030369035797604, 'Fra x = −1 går det første steget til omtrent −0,1429, og det andre går forbi bunnen til omtrent 2,6623.', tol=1e-06)
+all((check(newton_iterasjon(x, n), s, "Ett steg fra x = 2 skal gi 1,4, og i bunnen x = 1 er f'(1) = 0, så der blir vi stående.") for x, n, s in [(2, 1, 1.4), (1, 3, 1), (0.5, 0, 0.5)]))
 
 ## RIGHT ##
 def newton_iterasjon(x, n):
@@ -199,11 +199,11 @@ def gradientmetoden(x, y, b, tol):
     return maks_steg
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and v == 2)(gradientmetoden(3, 2, 2, 0.01)), "Halver alfa til høyden i prøvepunktet blir strengt lavere, og start hvert forsøk fra det samme punktet. `gradientmetoden(3, 2, 2, 0.01)` skal gi 2."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and v == 10)(gradientmetoden(5, 0, 3, 0.01)), "`gradientmetoden(5, 0, 3, 0.01)` skal gi 10. Fra (5, 0) gir alfa = 0,5 punktet (2, −3), som har samme høyde 17 som startpunktet. Samme høyde er ikke nedgang."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and v == 17)(gradientmetoden(5, 0, 9, 0.01)), "`gradientmetoden(5, 0, 9, 0.01)` skal gi 17. Hvert nytt steg skal prøve `alfa = 0.5` først, også etter at alfa er halvert i forrige steg."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and v == 14)(gradientmetoden(5, 0, 3, 0.001)), "`gradientmetoden(5, 0, 3, 0.001)` skal gi 14. Med den strengere toleransen trenger vi fire steg mer enn med `tol = 0.01`."
-assert all((lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and v == s)(gradientmetoden(*a)) for a, s in [((3, 2, 1, 0.01), 1), ((5, 0, 0.5, 0.01), 7), ((2, -1, 3, 0.01), 0)]), "Når b = 1, treffer alfa = 0,5 bunnen på ett steg, og fra bunnen (2, −1) skal svaret være 0. `gradientmetoden(3, 2, 1, 0.01)` skal gi 1, og `gradientmetoden(5, 0, 0.5, 0.01)` skal gi 7."
+check(gradientmetoden(3, 2, 2, 0.01), 2, 'Halver alfa til høyden i prøvepunktet blir strengt lavere, og start hvert forsøk fra det samme punktet.', tol=0)
+check(gradientmetoden(5, 0, 3, 0.01), 10, 'Fra (5, 0) gir alfa = 0,5 punktet (2, −3), som har samme høyde 17 som startpunktet. Samme høyde er ikke nedgang.', tol=0)
+check(gradientmetoden(5, 0, 9, 0.01), 17, 'Hvert nytt steg skal prøve `alfa = 0.5` først, også etter at alfa er halvert i forrige steg.', tol=0)
+check(gradientmetoden(5, 0, 3, 0.001), 14, 'Med den strengere toleransen trenger vi fire steg mer enn med `tol = 0.01`.', tol=0)
+all((check(gradientmetoden(*a), s, 'Når b = 1, treffer alfa = 0,5 bunnen på ett steg, og fra bunnen (2, −1) skal svaret være 0.', tol=0) for a, s in [((3, 2, 1, 0.01), 1), ((5, 0, 0.5, 0.01), 7), ((2, -1, 3, 0.01), 0)]))
 
 ## RIGHT ##
 import numpy as np

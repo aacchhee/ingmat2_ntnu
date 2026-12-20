@@ -13,10 +13,10 @@ def tilbud(u, v):
     pass
 
 ## TESTS ##
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2700)) < 1e-8)(tilbud(15, 0.5)), "Gang hver pris med hele mengden og legg sammen: 120 plasser til 15 kr og 1800 kg plast til 0,50 kr gir 1800 + 900 = 2700 kr."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (120)) < 1e-8)(tilbud(1, 0)), "`tilbud(1, 0)` skal gi 120. Når plasten er gratis, betaler du bare for de 120 plassene."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (1800)) < 1e-8)(tilbud(0, 1)), "`tilbud(0, 1)` skal gi 1800. Gang kiloprisen med hele lageret på 1800 kg."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2625)) < 1e-8)(tilbud(12.5, 0.625)), "`tilbud(12.5, 0.625)` skal gi 2625, like mye som den største inntekten i fane 7.2."
+check(tilbud(15, 0.5), 2700, 'Gang hver pris med hele mengden og legg sammen: 120 plasser til 15 kr og 1800 kg plast til 0,50 kr gir 1800 + 900 = 2700 kr.')
+check(tilbud(1, 0), 120, 'Når plasten er gratis, betaler du bare for de 120 plassene.')
+check(tilbud(0, 1), 1800, 'Gang kiloprisen med hele lageret på 1800 kg.')
+check(tilbud(12.5, 0.625), 2625, '`tilbud(12.5, 0.625)` skal gi 2625, like mye som den største inntekten i fane 7.2.')
 
 ## RIGHT ##
 def tilbud(u, v):
@@ -41,10 +41,10 @@ def priser(u, v):
     pass
 
 ## TESTS ##
-assert (lambda r: (isinstance(r, bool) or (getattr(r, "ndim", None) == 0 and getattr(r.dtype, "kind", None) == "b" and not hasattr(r, "__len__"))) and bool(r) is True)(priser(12.5, 0.625)), "Med prisene fra fane 7.2 er ressursene til én kasse verdt akkurat 25 og 20 kr, like mye som inntektene. Likhet er tillatt, så `priser(12.5, 0.625)` skal gi True."
-assert all((lambda r: (isinstance(r, bool) or (getattr(r, "ndim", None) == 0 and getattr(r.dtype, "kind", None) == "b" and not hasattr(r, "__len__"))) and bool(r) is False)(priser(a, b)) for a, b in [(5, 1), (20, 0.2), (-1, 2)]), "`priser(5, 1)`, `priser(20, 0.2)` og `priser(-1, 2)` skal gi False. Her er ett krav brutt hver gang: champagneglass (17 < 20), ølglass (24 < 25) og en negativ plasspris."
-assert all((lambda r: (isinstance(r, bool) or (getattr(r, "ndim", None) == 0 and getattr(r.dtype, "kind", None) == "b" and not hasattr(r, "__len__"))) and bool(r) is False)(priser(a, b)) for a, b in [(0, 1.5), (20, 0), (50, -1)]), "`priser(0, 1.5)`, `priser(20, 0)` og `priser(50, -1)` skal gi False. Her er også ett krav brutt hver gang: champagneglass (18 < 20), ølglass (20 < 25) og en negativ kilopris. For (0, 1.5) er hele tilbudet 2700 kr, mer enn 2625, men det dekker ikke champagneglassene."
-assert all((lambda r: (isinstance(r, bool) or (getattr(r, "ndim", None) == 0 and getattr(r.dtype, "kind", None) == "b" and not hasattr(r, "__len__"))) and bool(r) is True)(priser(a, b)) for a, b in [(15, 0.5), (0, 2), (25, 0)]), "`priser(15, 0.5)`, `priser(0, 2)` og `priser(25, 0)` skal gi True. En pris kan være null, og ressursene kan være verdt mer enn inntekten."
+check(priser(12.5, 0.625), True, 'Med prisene fra fane 7.2 er ressursene til én kasse verdt akkurat 25 og 20 kr, like mye som inntektene. Likhet er tillatt, så `priser(12.5, 0.625)` skal gi True.')
+all((check(priser(a, b), False, 'Her er ett krav brutt hver gang: champagneglass (17 < 20), ølglass (24 < 25) og en negativ plasspris.') for a, b in [(5, 1), (20, 0.2), (-1, 2)]))
+all((check(priser(a, b), False, 'Her er også ett krav brutt hver gang: champagneglass (18 < 20), ølglass (20 < 25) og en negativ kilopris. For (0, 1.5) er hele tilbudet 2700 kr, mer enn 2625, men det dekker ikke champagneglassene.') for a, b in [(0, 1.5), (20, 0), (50, -1)]))
+all((check(priser(a, b), True, 'En pris kan være null, og ressursene kan være verdt mer enn inntekten.') for a, b in [(15, 0.5), (0, 2), (25, 0)]))
 
 ## RIGHT ##
 def priser(u, v):
@@ -71,10 +71,10 @@ def storste_y(x, tid):
     pass
 
 ## TESTS ##
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2)) < 1e-8)(storste_y(1, __import__("numpy").array([30, 60, 150]))), "Etter ett parti av type 1 er det igjen 20, 30 og 100 minutter. Det rekker til 2, 3 og 3 hele partier av type 2. Alle maskinene må rekke jobben, så svaret er det minste tallet, 2."
-assert all((lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - y) < 1e-8)(storste_y(*a)) for a, y in [((0, __import__("numpy").array([30, 60, 150])), 3), ((2, __import__("numpy").array([30, 60, 150])), 0)]), "Som i tabellen i fane 7.3 skal `storste_y(0, np.array([30, 60, 150]))` gi 3 og `storste_y(2, np.array([30, 60, 150]))` gi 0."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (1)) < 1e-8)(storste_y(1, __import__("numpy").array([30, 60, 100]))), "`storste_y(1, np.array([30, 60, 100]))` skal gi 1. Maskin C har 50 minutter igjen. Det rekker til 50/30 ≈ 1,67 partier, altså bare ett helt parti."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (4)) < 1e-8)(storste_y(0, __import__("numpy").array([50, 90, 140]))), "`storste_y(0, np.array([50, 90, 140]))` skal gi 4. Bruk tidene i `tid`. Maskin C rekker 140/30 ≈ 4,67 partier, og bare hele partier teller."
+check(storste_y(1, __import__('numpy').array([30, 60, 150])), 2, 'Etter ett parti av type 1 er det igjen 20, 30 og 100 minutter. Det rekker til 2, 3 og 3 hele partier av type 2. Alle maskinene må rekke jobben, så svaret er det minste tallet, 2.')
+all((check(storste_y(*a), y, 'Som i tabellen i fane 7.3 skal `storste_y(0, np.array([30, 60, 150]))` gi 3 og `storste_y(2, np.array([30, 60, 150]))` gi 0.') for a, y in [((0, __import__('numpy').array([30, 60, 150])), 3), ((2, __import__('numpy').array([30, 60, 150])), 0)]))
+check(storste_y(1, __import__('numpy').array([30, 60, 100])), 1, 'Maskin C har 50 minutter igjen. Det rekker til 50/30 ≈ 1,67 partier, altså bare ett helt parti.')
+check(storste_y(0, __import__('numpy').array([50, 90, 140])), 4, 'Bruk tidene i `tid`. Maskin C rekker 140/30 ≈ 4,67 partier, og bare hele partier teller.')
 
 ## RIGHT ##
 import numpy as np
@@ -115,10 +115,10 @@ def laveste_tilbud(plast):
     return np.min(samlet)
 
 ## TESTS ##
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2625)) < 1e-6)(laveste_tilbud(1800)), "Det laveste tillatte tilbudet skal være 2625 kr, like mye som den største inntekten. Får du mindre, dekker u ikke begge kassetypene."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2630)) < 1e-6)(laveste_tilbud(1808)), "`laveste_tilbud(1808)` skal gi 2630. Med 8 kg mer plast øker tilbudet med 8 · 0,625 = 5 kr, som i fane 7.2."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (2437.5)) < 1e-6)(laveste_tilbud(1500)), "`laveste_tilbud(1500)` skal gi 2437,5. Da er det billigste tilbudet u = 12,5 og v = 0,625."
-assert (lambda r: isinstance(r, __import__("numbers").Real) and not isinstance(r, bool) and abs(r - (3000)) < 1e-6)(laveste_tilbud(3000)), "`laveste_tilbud(3000)` skal gi 3000. Med så mye plast er det billigste tilbudet v = 0 og u = 25."
+check(laveste_tilbud(1800), 2625, 'Det laveste tillatte tilbudet skal være 2625 kr, like mye som den største inntekten. Får du mindre, dekker u ikke begge kassetypene.', tol=1e-06)
+check(laveste_tilbud(1808), 2630, 'Med 8 kg mer plast øker tilbudet med 8 · 0,625 = 5 kr, som i fane 7.2.', tol=1e-06)
+check(laveste_tilbud(1500), 2437.5, 'Da er det billigste tilbudet u = 12,5 og v = 0,625.', tol=1e-06)
+check(laveste_tilbud(3000), 3000, 'Med så mye plast er det billigste tilbudet v = 0 og u = 25.', tol=1e-06)
 
 ## RIGHT ##
 import numpy as np
@@ -171,10 +171,10 @@ def beste_planer(pris1, pris2):
     return planer
 
 ## TESTS ##
-assert (lambda r: isinstance(r, (list, tuple)) and sorted(tuple(int(t) for t in p) for p in r) == [(1, 2), (2, 0)])(beste_planer(400, 200)), "Både (1, 2) og (2, 0) gir 800 kr, så `beste_planer(400, 200)` skal gi begge. En plan som gir like mye som `best`, skal legges til i listen."
-assert (lambda r: isinstance(r, (list, tuple)) and sorted(tuple(int(t) for t in p) for p in r) == [(0, 3), (1, 2)])(beste_planer(200, 200)), "`beste_planer(200, 200)` skal gi (0, 3) og (1, 2), som begge gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt."
-assert all((lambda r: isinstance(r, (list, tuple)) and sorted(tuple(int(t) for t in p) for p in r) == e)(beste_planer(*a)) for a, e in [((500, 200), [(2, 0)]), ((100, 300), [(0, 3)]), ((300, 200), [(1, 2)])]), "Når én plan er best, skal listen bare ha den: `beste_planer(500, 200)` skal gi [(2, 0)], `beste_planer(100, 300)` [(0, 3)] og `beste_planer(300, 200)` [(1, 2)]."
-assert (lambda r: isinstance(r, (list, tuple)) and sorted(tuple(int(t) for t in p) for p in r) == [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0)])(beste_planer(0, 0)), "`beste_planer(0, 0)` skal gi alle de 8 tillatte planene, fordi alle gir 0 kr. Hver plan skal stå én gang."
+check(sorted((tuple((int(t) for t in p)) for p in beste_planer(400, 200))), [(1, 2), (2, 0)], 'Både (1, 2) og (2, 0) gir 800 kr, så `beste_planer(400, 200)` skal gi begge. En plan som gir like mye som `best`, skal legges til i listen.')
+check(sorted((tuple((int(t) for t in p)) for p in beste_planer(200, 200))), [(0, 3), (1, 2)], 'og (1, 2), som begge gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt.')
+all((check(sorted((tuple((int(t) for t in p)) for p in beste_planer(*a))), e, 'Når én plan er best, skal listen bare ha den: `beste_planer(500, 200)` skal gi [(2, 0)], `beste_planer(100, 300)` [(0, 3)] og `beste_planer(300, 200)` [(1, 2)].') for a, e in [((500, 200), [(2, 0)]), ((100, 300), [(0, 3)]), ((300, 200), [(1, 2)])]))
+check(sorted((tuple((int(t) for t in p)) for p in beste_planer(0, 0))), [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0)], '`beste_planer(0, 0)` skal gi alle de 8 tillatte planene, fordi alle gir 0 kr. Hver plan skal stå én gang.')
 
 ## RIGHT ##
 import numpy as np

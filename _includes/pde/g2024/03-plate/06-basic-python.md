@@ -20,11 +20,11 @@ def likevekt(V, H, O, U):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (35)) < 1e-8)(likevekt(20, 20, 80, 20)), "Hele summen av de fire naboene skal deles på 4. Sett parentes rundt summen. `likevekt(20, 20, 80, 20)` skal gi 35, som i fane 3.1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (4)) < 1e-8)(likevekt(4, 4, 4, 4)), "Når alle fire naboene har samme temperatur, skal midten få den samme temperaturen. `likevekt(4, 4, 4, 4)` skal gi 4."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(likevekt(1, 3, 0, 2)), "`likevekt(1, 3, 0, 2)` skal gi 1,5. Bruk vanlig divisjon slik at desimalene blir med."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0.75)) < 1e-8)(likevekt(-2, 1, 3, 1)), "`likevekt(-2, 1, 3, 1)` skal gi 0,75."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.75)) < 1e-8)(likevekt(-2, -1, -1, 1)), "`likevekt(-2, -1, -1, 1)` skal gi −0,75. Temperaturer under 0 °C skal også være med i summen."
+check(likevekt(20, 20, 80, 20), 35, 'Hele summen av de fire naboene skal deles på 4. Sett parentes rundt summen. `likevekt(20, 20, 80, 20)` skal gi 35, som i fane 3.1.')
+check(likevekt(4, 4, 4, 4), 4, 'Når alle fire naboene har samme temperatur, skal midten få den samme temperaturen.')
+check(likevekt(1, 3, 0, 2), 1.5, 'Bruk vanlig divisjon slik at desimalene blir med.')
+check(likevekt(-2, 1, 3, 1), 0.75)
+check(likevekt(-2, -1, -1, 1), -0.75, 'Temperaturer under 0 °C skal også være med i summen.')
 
 ## RIGHT ##
 def likevekt(V, H, O, U):
@@ -55,11 +55,11 @@ def matriserad(i, ukjente, n):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (4,) and np.allclose(r, [4, -1, -1, 0]))(matriserad(0, [1, 2], 4)))(__import__("numpy")), "Punkt 0 i fane 3.4 har de ukjente naboene 1 og 2. Derfor skal `matriserad(0, [1, 2], 4)` gi `[4, -1, -1, 0]`: 4 på plass 0, −1 på plass 1 og 2 og 0 ellers."
-assert (lambda np: np.shape(matriserad(1, [0, 2, 4], 9)) == (9,))(__import__("numpy")), "`matriserad(1, [0, 2, 4], 9)` skal ha 9 tall, ett for hver ukjent. Lag arrayen med `np.zeros(n)`."
-assert (lambda np: all((lambda r: np.shape(r) == (4,) and np.allclose(r, svar))(matriserad(i, ukjente, 4)) for i, ukjente, svar in ((3, [1, 2], [0, -1, -1, 4]), (1, [0, 3], [-1, 4, 0, -1]))))(__import__("numpy")), "Tallet 4 skal stå på plass i, og −1 på plassene som står i listen ukjente. `matriserad(3, [1, 2], 4)` skal gi `[0, -1, -1, 4]`, og `matriserad(1, [0, 3], 4)` skal gi `[-1, 4, 0, -1]`."
-assert (lambda np: (lambda r: np.shape(r) == (9,) and np.allclose(r, [0, -1, 0, -1, 4, -1, 0, -1, 0]))(matriserad(4, [1, 3, 5, 7], 9)))(__import__("numpy")), "`matriserad(4, [1, 3, 5, 7], 9)` er raden for midtpunktet i fane 3.5 og skal gi `[0, -1, 0, -1, 4, -1, 0, -1, 0]`."
-assert (lambda np: all((lambda r: np.shape(r) == (n,) and np.allclose(r, svar))(matriserad(i, ukjente, n)) for i, ukjente, n, svar in ((1, [0], 2, [-1, 4]), (2, [], 3, [0, 0, 4]))))(__import__("numpy")), "Det står alltid 4 på plass i, også når punktet har færre enn fire ukjente naboer. `matriserad(1, [0], 2)` skal gi `[-1, 4]`, og `matriserad(2, [], 3)` skal gi `[0, 0, 4]`."
+check(matriserad(0, [1, 2], 4), [4, -1, -1, 0], 'Punkt 0 i fane 3.4 har de ukjente naboene 1 og 2. Derfor skal `matriserad(0, [1, 2], 4)` gi `[4, -1, -1, 0]`: 4 på plass 0, −1 på plass 1 og 2 og 0 ellers.')
+check(np.shape(matriserad(1, [0, 2, 4], 9)), (9,), '`matriserad(1, [0, 2, 4], 9)` skal ha 9 tall, ett for hver ukjent. Lag arrayen med `np.zeros(n)`.')
+all((check(matriserad(i, ukjente, 4), svar, 'Tallet 4 skal stå på plass i, og −1 på plassene som står i listen ukjente.') for i, ukjente, svar in ((3, [1, 2], [0, -1, -1, 4]), (1, [0, 3], [-1, 4, 0, -1]))))
+check(matriserad(4, [1, 3, 5, 7], 9), [0, -1, 0, -1, 4, -1, 0, -1, 0], '`matriserad(4, [1, 3, 5, 7], 9)` er raden for midtpunktet i fane 3.5 og skal gi `[0, -1, 0, -1, 4, -1, 0, -1, 0]`.')
+all((check(matriserad(i, ukjente, n), svar, 'Det står alltid 4 på plass i, også når punktet har færre enn fire ukjente naboer.') for i, ukjente, n, svar in ((1, [0], 2, [-1, 4]), (2, [], 3, [0, 0, 4]))))
 
 ## RIGHT ##
 import numpy as np
@@ -106,11 +106,11 @@ def hoyreside_vektor(naboer, kant, q, h):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (2,) and np.allclose(r, [75, 60]))(hoyreside_vektor([[1], [0]], 20, [15, 0], 1)))(__import__("numpy")), "Hvert punkt har én ukjent nabo og derfor tre naboer på kanten. `hoyreside_vektor([[1], [0]], 20, [15, 0], 1)` skal gi `[75, 60]`, fordi 3·20 + 15·1² = 75 og 3·20 = 60."
-assert (lambda np: np.shape(hoyreside_vektor([[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]], 20, [0]*9, 1)) == (9,))(__import__("numpy")), "For de ni punktene i fane 3.5 skal svaret ha ni tall, ett for hvert indre punkt. Lag arrayen med `np.zeros(len(naboer))`."
-assert (lambda np: (lambda r: np.shape(r) == (9,) and np.allclose(r, [40, 20, 40, 20, 2, 20, 40, 20, 40]))(hoyreside_vektor([[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]], 20, [0, 0, 0, 0, 8, 0, 0, 0, 0], 0.5)))(__import__("numpy")), "Med listen naboer fra fane 3.5, kant = 20, q = 8 bare i punkt 4 og h = 0,5 skal svaret være `[40, 20, 40, 20, 2, 20, 40, 20, 40]`. Hjørnepunktene har to naboer på kanten, og punkt 4 har ingen."
-assert (lambda np: (lambda r: np.shape(r) == (2,) and np.allclose(r, [32, 31]))(hoyreside_vektor([[1], [0]], 10, [8, 4], 0.5)))(__import__("numpy")), "Varmetilførselen skal ganges med h². `hoyreside_vektor([[1], [0]], 10, [8, 4], 0.5)` skal gi `[32, 31]`, fordi 3·10 + 8·0,25 = 32 og 3·10 + 4·0,25 = 31."
-assert (lambda np: (lambda r: np.shape(r) == (3,) and np.allclose(r, [60, 41.5, 60]))(hoyreside_vektor([[1], [0, 2], [1]], 20, [0, 6, 0], 0.5)))(__import__("numpy")), "`hoyreside_vektor([[1], [0, 2], [1]], 20, [0, 6, 0], 0.5)` skal gi `[60, 41.5, 60]`. Punktet i midten har to ukjente naboer og to naboer på kanten."
+check(hoyreside_vektor([[1], [0]], 20, [15, 0], 1), [75, 60], 'Hvert punkt har én ukjent nabo og derfor tre naboer på kanten. `hoyreside_vektor([[1], [0]], 20, [15, 0], 1)` skal gi `[75, 60]`, fordi 3·20 + 15·1² = 75 og 3·20 = 60.')
+check(np.shape(hoyreside_vektor([[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]], 20, [0] * 9, 1)), (9,), 'For de ni punktene i fane 3.5 skal svaret ha ni tall, ett for hvert indre punkt. Lag arrayen med `np.zeros(len(naboer))`.')
+check(hoyreside_vektor([[1, 3], [0, 2, 4], [1, 5], [0, 4, 6], [1, 3, 5, 7], [2, 4, 8], [3, 7], [4, 6, 8], [5, 7]], 20, [0, 0, 0, 0, 8, 0, 0, 0, 0], 0.5), [40, 20, 40, 20, 2, 20, 40, 20, 40], 'Med listen naboer fra fane 3.5, kant = 20, q = 8 bare i punkt 4 og h = 0,5 skal svaret være `[40, 20, 40, 20, 2, 20, 40, 20, 40]`. Hjørnepunktene har to naboer på kanten, og punkt 4 har ingen.')
+check(hoyreside_vektor([[1], [0]], 10, [8, 4], 0.5), [32, 31], 'Varmetilførselen skal ganges med h². `hoyreside_vektor([[1], [0]], 10, [8, 4], 0.5)` skal gi `[32, 31]`, fordi 3·10 + 8·0,25 = 32 og 3·10 + 4·0,25 = 31.')
+check(hoyreside_vektor([[1], [0, 2], [1]], 20, [0, 6, 0], 0.5), [60, 41.5, 60], 'Punktet i midten har to ukjente naboer og to naboer på kanten.')
 
 ## RIGHT ##
 import numpy as np
@@ -156,10 +156,10 @@ def avvik(T):
     return D
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (3, 3) and np.allclose(r, [[0, 0, 0], [0, 15, 0], [0, 0, 0]]))(avvik(np.array([[20.0, 80, 20], [20, 50, 20], [20, 20, 20]]))))(__import__("numpy")), "Bare midtpunktet er et indre punkt. For `T = [[20, 80, 20], [20, 50, 20], [20, 20, 20]]` skal `avvik(T)` ha samme form som T, 15 i midten og 0 i alle punktene på kanten."
-assert (lambda np: all((lambda r: np.shape(r) == np.shape(T) and np.allclose(r, 0))(avvik(T)) for T in (np.array([[20.0, 80, 80, 20], [20, 42.5, 42.5, 20], [20, 27.5, 27.5, 20], [20, 20, 20, 20]]), np.array([[20.0, 80, 80, 20], [20, 40, 40, 20], [20, 20, 20, 20]]))))(__import__("numpy")), "Et riktig løst kart uten varmekilde skal gi 0 overalt, også i første rad og første kolonne. Det gjelder kartet fra fane 3.4 med 42,5 og 27,5 i de indre punktene og kartet fra fane 3.2 med 40 i begge de indre punktene. Det siste kartet har 3 rader og 4 kolonner."
-assert (lambda np: (lambda r: np.shape(r) == (4, 5) and np.allclose(r, [[0, 0, 0, 0, 0], [0, 12.5, -23.75, 10, 0], [0, -25, 12.5, -20, 0], [0, 0, 0, 0, 0]]))(avvik(np.array([[10.0, 20, 30, 40, 50], [15, 25, 10, 45, 60], [20, 5, 35, 30, 70], [25, 40, 45, 50, 80]]))))(__import__("numpy")), "For et kart med 4 rader og 5 kolonner skal D være 0 i hele første og siste rad og i hele første og siste kolonne. For `T = [[10, 20, 30, 40, 50], [15, 25, 10, 45, 60], [20, 5, 35, 30, 70], [25, 40, 45, 50, 80]]` skal D[1, 1] være 25 − (15 + 10 + 20 + 5)/4 = 12,5."
-assert (lambda np: (lambda r: np.shape(r) == (4, 4) and np.allclose(r, [[0, 0, 0, 0], [0, -15, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]))(avvik(np.array([[20.0, 80, 80, 20], [20, 25, 37.5, 20], [20, 22.5, 25, 20], [20, 20, 20, 20]]))))(__import__("numpy")), "Dette kartet er løst med 40 i stedet for 100 i første ligning, slik du kan prøve i fane 3.4. Da skal `avvik(T)` gi −15 i punktet (1, 1) og 0 i alle andre punkter. Avviket viser hvilken ligning som er feil."
+check(avvik(__import__('numpy').array([[20.0, 80, 20], [20, 50, 20], [20, 20, 20]])), [[0, 0, 0], [0, 15, 0], [0, 0, 0]], 'Bare midtpunktet er et indre punkt. For `T = [[20, 80, 20], [20, 50, 20], [20, 20, 20]]` skal `avvik(T)` ha samme form som T, 15 i midten og 0 i alle punktene på kanten.')
+all((check(avvik(T), np.full(np.shape(T), 0), 'Et riktig løst kart uten varmekilde skal gi 0 overalt, også i første rad og første kolonne. Det gjelder kartet fra fane 3.4 med 42,5 og 27,5 i de indre punktene og kartet fra fane 3.2 med 40 i begge de indre punktene. Det siste kartet har 3 rader og 4 kolonner.') for T in (np.array([[20.0, 80, 80, 20], [20, 42.5, 42.5, 20], [20, 27.5, 27.5, 20], [20, 20, 20, 20]]), np.array([[20.0, 80, 80, 20], [20, 40, 40, 20], [20, 20, 20, 20]]))))
+check(avvik(__import__('numpy').array([[10.0, 20, 30, 40, 50], [15, 25, 10, 45, 60], [20, 5, 35, 30, 70], [25, 40, 45, 50, 80]])), [[0, 0, 0, 0, 0], [0, 12.5, -23.75, 10, 0], [0, -25, 12.5, -20, 0], [0, 0, 0, 0, 0]], 'For et kart med 4 rader og 5 kolonner skal D være 0 i hele første og siste rad og i hele første og siste kolonne. For `T = [[10, 20, 30, 40, 50], [15, 25, 10, 45, 60], [20, 5, 35, 30, 70], [25, 40, 45, 50, 80]]` skal D[1, 1] være 25 − (15 + 10 + 20 + 5)/4 = 12,5.')
+check(avvik(__import__('numpy').array([[20.0, 80, 80, 20], [20, 25, 37.5, 20], [20, 22.5, 25, 20], [20, 20, 20, 20]])), [[0, 0, 0, 0], [0, -15, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], 'Dette kartet er løst med 40 i stedet for 100 i første ligning, slik du kan prøve i fane 3.4. Da skal `avvik(T)` gi −15 i punktet (1, 1) og 0 i alle andre punkter. Avviket viser hvilken ligning som er feil.')
 
 ## RIGHT ##
 import numpy as np
@@ -233,12 +233,12 @@ def rektangelkart(m, n, over, kant):
     return u.reshape(m, n)
 
 ## TESTS ##
-assert (lambda np: (lambda r: np.shape(r) == (2, 2) and np.allclose(r, [[42.5, 42.5], [27.5, 27.5]]))(rektangelkart(2, 2, 80, 20)))(__import__("numpy")), "I fane 3.4 ligger u_2 rett under u_0. Sjekk hvilken plass programmet setter −1 på for naboen under. `rektangelkart(2, 2, 80, 20)` skal gi `[[42.5, 42.5], [27.5, 27.5]]`."
-assert (lambda np: all((lambda r: np.shape(r) == (1, n) and np.allclose(r, svar))(rektangelkart(1, n, over, 20)) for n, over, svar in ((2, 80, [[40, 40]]), (3, 60, [[240/7, 260/7, 240/7]]))))(__import__("numpy")), "Med bare én rad indre punkter har ingen punkter ukjente naboer over eller under. `rektangelkart(1, 2, 80, 20)` skal gi `[[40, 40]]` som i fane 3.2, og `rektangelkart(1, 3, 60, 20)` skal gi omtrent `[[34.29, 37.14, 34.29]]`."
-assert (lambda np: (lambda r: np.shape(r) == (3, 4) and np.allclose(r, 20))(rektangelkart(3, 4, 20, 20)))(__import__("numpy")), "Når hele kanten holder 20 °C, skal alle de indre punktene også få 20 °C (maksimumsprinsippet i fane 3.1). `rektangelkart(3, 4, 20, 20)` skal gi 3 rader og 4 kolonner der alle tallene er 20."
-assert (lambda np: (lambda r: np.shape(r) == (2, 3) and np.allclose(r, [[44.96894409937889, 50.55900621118012, 44.96894409937889], [29.316770186335404, 32.29813664596273, 29.316770186335404]]))(rektangelkart(2, 3, 80, 20)))(__import__("numpy")), "`rektangelkart(2, 3, 80, 20)` skal gi omtrent `[[44.97, 50.56, 44.97], [29.32, 32.30, 29.32]]`. Her har hver rad 3 punkter."
-assert (lambda np: (lambda r: np.shape(r) == (3, 4) and np.allclose(r, [[46.96542893725992, 55.18565941101153, 55.18565941101153, 46.96542893725992], [32.67605633802817, 38.59154929577465, 38.59154929577465, 32.67605633802817], [25.147247119078102, 27.912932138284248, 27.912932138284248, 25.147247119078102]]))(rektangelkart(3, 4, 80, 20)))(__import__("numpy")), "`rektangelkart(3, 4, 80, 20)` skal gi omtrent `[[46.97, 55.19, 55.19, 46.97], [32.68, 38.59, 38.59, 32.68], [25.15, 27.91, 27.91, 25.15]]`."
-assert (lambda np: (lambda r: np.shape(r) == (2, 4) and np.allclose(r, [[31.578947368421055, 37.89473684210527, 37.89473684210527, 31.578947368421055], [18.421052631578945, 22.10526315789474, 22.10526315789474, 18.421052631578945]]))(rektangelkart(2, 4, 60, 10)))(__import__("numpy")), "`rektangelkart(2, 4, 60, 10)` skal gi omtrent `[[31.58, 37.89, 37.89, 31.58], [18.42, 22.11, 22.11, 18.42]]`."
+check(rektangelkart(2, 2, 80, 20), [[42.5, 42.5], [27.5, 27.5]], 'I fane 3.4 ligger u_2 rett under u_0. Sjekk hvilken plass programmet setter −1 på for naboen under.')
+all((check(rektangelkart(1, n, over, 20), svar, 'Med bare én rad indre punkter har ingen punkter ukjente naboer over eller under. `rektangelkart(1, 2, 80, 20)` skal gi `[[40, 40]]` som i fane 3.2, og `rektangelkart(1, 3, 60, 20)` skal gi omtrent `[[34.29, 37.14, 34.29]]`.') for n, over, svar in ((2, 80, [[40, 40]]), (3, 60, [[240 / 7, 260 / 7, 240 / 7]]))))
+check(rektangelkart(3, 4, 20, 20), [[20] * 4] * 3, 'Når hele kanten holder 20 °C, skal alle de indre punktene også få 20 °C (maksimumsprinsippet i fane 3.1). `rektangelkart(3, 4, 20, 20)` skal gi 3 rader og 4 kolonner der alle tallene er 20.')
+check(rektangelkart(2, 3, 80, 20), [[44.96894409937889, 50.55900621118012, 44.96894409937889], [29.316770186335404, 32.29813664596273, 29.316770186335404]], 'Her har hver rad 3 punkter.')
+check(rektangelkart(3, 4, 80, 20), [[46.96542893725992, 55.18565941101153, 55.18565941101153, 46.96542893725992], [32.67605633802817, 38.59154929577465, 38.59154929577465, 32.67605633802817], [25.147247119078102, 27.912932138284248, 27.912932138284248, 25.147247119078102]])
+check(rektangelkart(2, 4, 60, 10), [[31.578947368421055, 37.89473684210527, 37.89473684210527, 31.578947368421055], [18.421052631578945, 22.10526315789474, 22.10526315789474, 18.421052631578945]])
 
 ## RIGHT ##
 import numpy as np

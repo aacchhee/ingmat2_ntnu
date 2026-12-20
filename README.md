@@ -259,7 +259,12 @@ en modelløsning etter `## RIGHT ##` og en vanlig feil etter `## WRONG ##`.
 Quarto kjører modelløsningen og hver vanlig feil mot testene når siden bygges,
 også i `quarto preview`, og stopper med oppgavens etikett hvis de ikke stemmer.
 
-Under `## TESTS ##` skal det bare stå `assert`-linjer. Hver setning der teller
+Skriv én test per linje under `## TESTS ##`, for eksempel
+`check(dobbel(3), 6)`. Legg til et hint når det forklarer fremgangsmåten:
+`check(dobbel(3), 6, "Legg tallet til seg selv.")`. Uten hint viser
+oppgaven forventet verdi og hva funksjonen ga. Bruk `tol=` for å
+endre toleransen. Den er vanligvis `1e-8` ganger den største av 1 og
+absoluttverdien av fasiten. Hver setning der teller
 som en test i poengsummen. En `import` eller en hjelpefunksjon gir derfor
 gratis delpoeng og flytter numrene i meldingene om tester som feiler.
 

@@ -20,11 +20,11 @@ def fx(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (12)) < 1e-8)(fx(3, 2)), "Behandle y som en konstant. Leddet 3xy er da en konstant ganger x. `fx(3, 2)` skal gi 12."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-3)) < 1e-8)(fx(0, -1)), "`fx(0, -1)` skal gi -3. Leddet 3xy gir et bidrag også når x = 0."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-8)) < 1e-8)(fx(-1, -2)), "`fx(-1, -2)` skal gi -8."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(fx(0.5, 1)), "`fx(0.5, 1)` skal gi 4."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 2*x) < 1e-8)(fx(x, 0)) for x in (-2, 0.25)), "På x-aksen er y = 0. Der skal `fx(-2, 0)` gi -4 og `fx(0.25, 0)` gi 0.5."
+check(fx(3, 2), 12, 'Behandle y som en konstant. Leddet 3xy er da en konstant ganger x.')
+check(fx(0, -1), -3, 'Leddet 3xy gir et bidrag også når x = 0.')
+check(fx(-1, -2), -8)
+check(fx(0.5, 1), 4)
+all((check(fx(x, 0), 2 * x, 'På x-aksen er y = 0. Der skal `fx(-2, 0)` gi -4 og `fx(0.25, 0)` gi 0.5.') for x in (-2, 0.25)))
 
 ## RIGHT ##
 def fx(x, y):
@@ -48,11 +48,11 @@ def gradient(x, y):
     pass
 
 ## TESTS ##
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (2, 8))))(gradient(1, 2)), "Det første tallet er ∂f/∂x og det andre er ∂f/∂y. Husk faktoren 2 foran y² når du deriverer med hensyn på y. `gradient(1, 2)` skal gi (2, 8)."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (6, 4))))(gradient(3, 1)), "`gradient(3, 1)` skal gi (6, 4). Sjekk at ∂f/∂x kommer først."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0, -4))))(gradient(0, -1)), "`gradient(0, -1)` skal gi (0, -4). På y-aksen er ∂f/∂x lik null."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (-4, 0))))(gradient(-2, 0)), "`gradient(-2, 0)` skal gi (-4, 0). På x-aksen er ∂f/∂y lik null."
-assert (lambda resultat: (isinstance(resultat, (tuple, list)) or getattr(resultat, "shape", None) == (2,)) and len(resultat) == 2 and all(isinstance(x, __import__("numbers").Real) and not isinstance(x, bool) and abs(x-y) < 1e-8 for x, y in zip(resultat, (0.5, 0.5))))(gradient(0.25, 0.125)), "`gradient(0.25, 0.125)` skal gi (0.5, 0.5)."
+check(gradient(1, 2), (2, 8), 'Det første tallet er ∂f/∂x og det andre er ∂f/∂y. Husk faktoren 2 foran y² når du deriverer med hensyn på y.')
+check(gradient(3, 1), (6, 4), 'Sjekk at ∂f/∂x kommer først.')
+check(gradient(0, -1), (0, -4), 'På y-aksen er ∂f/∂x lik null.')
+check(gradient(-2, 0), (-4, 0), 'På x-aksen er ∂f/∂y lik null.')
+check(gradient(0.25, 0.125), (0.5, 0.5))
 
 ## RIGHT ##
 def gradient(x, y):
@@ -81,10 +81,10 @@ def stigninger(gx, gy, v):
     pass
 
 ## TESTS ##
-assert (lambda np: (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(np.asarray(resultat, dtype=float), [3, 4], rtol=0, atol=1e-8))(stigninger(3, 4, np.linspace(0, np.pi/2, 2))))(__import__("numpy")), "Vinkelen 0 er x-retningen og vinkelen π/2 er y-retningen. Der er stigningen gx og gy. `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` skal gi en array med 3 og 4."
-assert (lambda np: (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5)(stigninger(1, -2, np.linspace(0, 2*np.pi, 5))))(__import__("numpy")), "Returner én stigning for hver vinkel i v. Med fem vinkler skal svaret være en array med fem tall."
-assert (lambda np: (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 5 and np.allclose(np.asarray(resultat, dtype=float), [1, -2, -1, 2, 1], rtol=0, atol=1e-8))(stigninger(1, -2, np.linspace(0, 2*np.pi, 5))))(__import__("numpy")), "Med gradienten (1, -2) og vinklene 0, π/2, π, 3π/2 og 2π skal du få 1, -2, -1, 2 og 1. Når du snur deg 180°, skifter stigningen fortegn."
-assert (lambda np: (lambda resultat: np.ndim(resultat) == 1 and len(resultat) == 2 and np.allclose(np.asarray(resultat, dtype=float), [0.88278, -0.88278], rtol=0, atol=1e-5))(stigninger(-np.cos(2), 2*np.cos(2), np.linspace(-np.pi/4, 3*np.pi/4, 2))))(__import__("numpy")), "I fane 2.1 fant vi stigningen 0,8828 for sin(xy) i punktet (2, -1) i retningen -45°. Der er gradienten (-cos 2, 2 cos 2). Med vinklene -π/4 og 3π/4 skal svaret være omtrent `[0.8828, -0.8828]`."
+all(check(np.asarray(stigninger(3, 4, np.linspace(0, np.pi / 2, 2)), dtype=float), [3, 4], 'Vinkelen 0 er x-retningen og vinkelen π/2 er y-retningen. Der er stigningen gx og gy. `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` skal gi en array med 3 og 4.') for np in [__import__('numpy')])
+all(check(np.shape(stigninger(1, -2, np.linspace(0, 2 * np.pi, 5))), (5,), 'Returner én stigning for hver vinkel i v. Med fem vinkler skal svaret være en array med fem tall.') for np in [__import__('numpy')])
+all(check(np.asarray(stigninger(1, -2, np.linspace(0, 2 * np.pi, 5)), dtype=float), [1, -2, -1, 2, 1], 'Med gradienten (1, -2) og vinklene 0, π/2, π, 3π/2 og 2π skal du få 1, -2, -1, 2 og 1. Når du snur deg 180°, skifter stigningen fortegn.') for np in [__import__('numpy')])
+all(check(np.asarray(stigninger(-np.cos(2), 2 * np.cos(2), np.linspace(-np.pi / 4, 3 * np.pi / 4, 2)), dtype=float), [0.88278, -0.88278], 'I fane 2.1 fant vi stigningen 0,8828 for sin(xy) i punktet (2, -1) i retningen -45°. Der er gradienten (-cos 2, 2 cos 2). Med vinklene -π/4 og 3π/4 skal svaret være omtrent `[0.8828, -0.8828]`.', tol=1e-05) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
@@ -123,11 +123,11 @@ def derivert(x, y):
     return (hoyre - venstre)/(2*h)
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (18)) < 1e-6)(derivert(3, 1)), "Sett inn ∂f/∂x = 3x² + y i stedet for f i linjene hoyre og venstre. `derivert(3, 1)` skal gi 18, men startkoden gir omtrent 28."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-6)) < 1e-6)(derivert(-1, 3)), "`derivert(-1, 3)` skal gi -6."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-6)(derivert(0, 5)), "`derivert(0, 5)` skal gi 0. Leddet y i ∂f/∂x er en konstant når y holdes fast, så det blir borte når du deriverer med hensyn på x."
-assert all((lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 6) < 1e-6)(derivert(1, y)) for y in (-7, 0, 7)), "Her avhenger ∂²f/∂x² ikke av y. `derivert(1, -7)`, `derivert(1, 0)` og `derivert(1, 7)` skal alle gi 6."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-6)(derivert(0.5, -2)), "`derivert(0.5, -2)` skal gi 3."
+check(derivert(3, 1), 18, 'Sett inn ∂f/∂x = 3x² + y i stedet for f i linjene hoyre og venstre.', tol=1e-06)
+check(derivert(-1, 3), -6, tol=1e-06)
+check(derivert(0, 5), 0, 'Leddet y i ∂f/∂x er en konstant når y holdes fast, så det blir borte når du deriverer med hensyn på x.', tol=1e-06)
+all((check(derivert(1, y), 6, 'Her avhenger ∂²f/∂x² ikke av y. `derivert(1, -7)`, `derivert(1, 0)` og `derivert(1, 7)` skal alle gi 6.', tol=1e-06) for y in (-7, 0, 7)))
+check(derivert(0.5, -2), 3, tol=1e-06)
 
 ## RIGHT ##
 def derivert(x, y):
@@ -173,11 +173,11 @@ def bratteste(x, y):
     return stigning.max()
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 32**0.5) < 1e-3)(bratteste(2, 1)), "Når du går i retningen (cos v, sin v), skal både x og y flyttes. `bratteste(2, 1)` skal gi ett tall, omtrent 5.657, som er lengden av gradienten (4, 4)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 1) < 1e-3)(bratteste(1, 0)), "`bratteste(1, 0)` skal gi omtrent 1. Her er gradienten (0, 1), så det er brattest i y-retningen."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 17**0.5) < 1e-3)(bratteste(-1, 2)), "`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 20**0.5) < 1e-3)(bratteste(2, -0.5)), "`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - 117**0.5) < 1e-3)(bratteste(-3, 1)), "`bratteste(-3, 1)` skal gi omtrent 10.817, som er lengden av gradienten (-6, 9)."
+check(bratteste(2, 1), 32 ** 0.5, 'Når du går i retningen (cos v, sin v), skal både x og y flyttes. `bratteste(2, 1)` skal gi ett tall, omtrent 5.657, som er lengden av gradienten (4, 4).', tol=0.001)
+check(bratteste(1, 0), 1, 'Her er gradienten (0, 1), så det er brattest i y-retningen.', tol=0.001)
+check(bratteste(-1, 2), 17 ** 0.5, '`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1).', tol=0.001)
+check(bratteste(2, -0.5), 20 ** 0.5, '`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4).', tol=0.001)
+check(bratteste(-3, 1), 117 ** 0.5, '`bratteste(-3, 1)` skal gi omtrent 10.817, som er lengden av gradienten (-6, 9).', tol=0.001 / 117 ** 0.5)
 
 ## RIGHT ##
 import numpy as np

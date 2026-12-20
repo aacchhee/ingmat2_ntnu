@@ -10,11 +10,11 @@ def ledig(n):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (10)) < 1e-8)(ledig(0)), "En tom bil har alle plassene ledige."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (0)) < 1e-8)(ledig(10)), "Hvor mange plasser er ledige når bilen er full?"
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 8) < 1e-8)(ledig(2)), "Sjekk verdien av ledig(2)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 5) < 1e-8)(ledig(5)), "Sjekk verdien av ledig(5)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 6) < 1e-8)(ledig(4)), "Sjekk verdien av ledig(4)."
+check(ledig(0), 10, 'En tom bil har alle plassene ledige.')
+check(ledig(10), 0, 'Hvor mange plasser er ledige når bilen er full?')
+check(ledig(2), 8)
+check(ledig(5), 5)
+check(ledig(4), 6)
 
 ## RIGHT ##
 def ledig(n):

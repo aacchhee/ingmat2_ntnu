@@ -19,10 +19,10 @@ def forste(V, H):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1)) < 1e-8)(forste(2, 0)), "Første utslag er gjennomsnittet av de to naboene. `forste(2, 0)` skal gi (2 + 0)/2 = 1."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (1.5)) < 1e-8)(forste(1, 2)), "`forste(1, 2)` skal gi 1.5. Bruk vanlig divisjon med `/`, ikke `//`."
-assert all(isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - f) < 1e-8 for v, f in ((forste(-2, 4), 1), (forste(-4, 2), -1), (forste(0, 0), 0))), "Gjennomsnittet kan også være negativt. `forste(-2, 4)` skal gi 1, `forste(-4, 2)` skal gi -1 og `forste(0, 0)` skal gi 0."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - (-0.5)) < 1e-8)(forste(-3, 2)), "`forste(-3, 2)` skal gi -0.5. En nabo langt under hvilestillingen trekker punktet ned."
+check(forste(2, 0), 1, 'Første utslag er gjennomsnittet av de to naboene.')
+check(forste(1, 2), 1.5, 'Bruk vanlig divisjon med `/`, ikke `//`.')
+all((check(v, f, 'Gjennomsnittet kan også være negativt.') for v, f in ((forste(-2, 4), 1), (forste(-4, 2), -1), (forste(0, 0), 0))))
+check(forste(-3, 2), -0.5, 'En nabo langt under hvilestillingen trekker punktet ned.')
 
 ## RIGHT ##
 def forste(V, H):
@@ -54,10 +54,10 @@ def forste_rad(start):
     pass
 
 ## TESTS ##
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(forste_rad(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0])), [0, 1, 0, 1, 0]), "Hvert indre punkt får gjennomsnittet av naboene ved start, og endene er 0. `forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0]))` skal gi [0, 1, 0, 1, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(forste_rad(__import__("numpy").array([0.0, 1.0, 2.0, 4.0, 3.0, 1.0, 0.0])), [0, 1, 2.5, 2.5, 2.5, 1.5, 0]), "Bruk vanlig divisjon med `/`. `forste_rad(np.array([0.0, 1.0, 2.0, 4.0, 3.0, 1.0, 0.0]))` skal gi [0, 1, 2.5, 2.5, 2.5, 1.5, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(forste_rad(__import__("numpy").array([0.0, 1.0, 0.0, 0.0, 3.0, 0.0, 0.0])), [0, 0, 0.5, 1.5, 0, 1.5, 0]), "Ta med det siste indre punktet, i = len(start)-2, og la endene være 0. Husk at `range` stopper før det siste tallet. `forste_rad(np.array([0.0, 1.0, 0.0, 0.0, 3.0, 0.0, 0.0]))` skal gi [0, 0, 0.5, 1.5, 0, 1.5, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(forste_rad(__import__("numpy").array([0.0, 1.0, 2.0, 2.0, 1.0, 0.0])), [0, 1, 1.5, 1.5, 1, 0]), "Svaret skal ha like mange tall som `start`, og endene skal være 0. `forste_rad(np.array([0.0, 1.0, 2.0, 2.0, 1.0, 0.0]))` skal gi [0, 1, 1.5, 1.5, 1, 0]."
+check(forste_rad(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0])), [0, 1, 0, 1, 0], 'Hvert indre punkt får gjennomsnittet av naboene ved start, og endene er 0.')
+check(forste_rad(__import__('numpy').array([0.0, 1.0, 2.0, 4.0, 3.0, 1.0, 0.0])), [0, 1, 2.5, 2.5, 2.5, 1.5, 0], 'Bruk vanlig divisjon med `/`.')
+check(forste_rad(__import__('numpy').array([0.0, 1.0, 0.0, 0.0, 3.0, 0.0, 0.0])), [0, 0, 0.5, 1.5, 0, 1.5, 0], 'Ta med det siste indre punktet, i = len(start)-2, og la endene være 0. Husk at `range` stopper før det siste tallet.')
+check(forste_rad(__import__('numpy').array([0.0, 1.0, 2.0, 2.0, 1.0, 0.0])), [0, 1, 1.5, 1.5, 1, 0], 'Svaret skal ha like mange tall som `start`, og endene skal være 0.')
 
 ## RIGHT ##
 import numpy as np
@@ -100,10 +100,10 @@ def staaende(p, t, n):
     pass
 
 ## TESTS ##
-assert all((lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(r, f) for r, f in ((staaende(2, 0, 5), [0, 2, 0, -2, 0]), (staaende(3, 0, 7), [0, 2, 0, -2, 0, 2, 0]))), "Ved t = 0 er cos(ωt) = 1, så utslaget er 2 sin(kx) med k = pπ/10. `staaende(2, 0, 5)` skal gi [0, 2, 0, -2, 0], og `staaende(3, 0, 7)` skal gi [0, 2, 0, -2, 0, 2, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(staaende(2, 2.5, 5), [0, 0, 0, 0, 0]), "Med p = 2 er perioden T = 2L/(pc) = 10 s. Ved t = T/4 = 2,5 s er hele strengen rett. `staaende(2, 2.5, 5)` skal gi fem nuller. Husk ω = ck i cosinusen."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(staaende(1, 10, 3), [0, -2, 0]), "Etter en halv periode har strengen snudd. Med p = 1 er T = 20 s, så `staaende(1, 10, 3)` skal gi [0, -2, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(staaende(3, 10/9, 7), [0, 1, 0, -1, 0, 1, 0]), "`staaende(3, 10/9, 7)` skal gi [0, 1, 0, -1, 0, 1, 0], fordi ωt = π/3 og cos(π/3) = 1/2."
+all((check(r, f, 'Ved t = 0 er cos(ωt) = 1, så utslaget er 2 sin(kx) med k = pπ/10.') for r, f in ((staaende(2, 0, 5), [0, 2, 0, -2, 0]), (staaende(3, 0, 7), [0, 2, 0, -2, 0, 2, 0]))))
+check(staaende(2, 2.5, 5), [0, 0, 0, 0, 0], 'Med p = 2 er perioden T = 2L/(pc) = 10 s. Ved t = T/4 = 2,5 s er hele strengen rett. Husk ω = ck i cosinusen.')
+check(staaende(1, 10, 3), [0, -2, 0], 'Etter en halv periode har strengen snudd. Med p = 1 er T = 20 s, så `staaende(1, 10, 3)` skal gi [0, -2, 0].')
+check(staaende(3, 10 / 9, 7), [0, 1, 0, -1, 0, 1, 0], '`staaende(3, 10/9, 7)` skal gi [0, 1, 0, -1, 0, 1, 0], fordi ωt = π/3 og cos(π/3) = 1/2.')
 
 ## RIGHT ##
 import numpy as np
@@ -150,10 +150,10 @@ def neste_rad(u, forrige, nu):
     return ny
 
 ## TESTS ##
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(neste_rad(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), __import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.5, 1, 0.5, 0]), "Bruk den generelle regelen N = 2M - F + ν²D med D = V - 2M + H. M er utslagene i de indre punktene nå. Med u og forrige lik [0, 0, 2, 0, 0] og nu = 0.5 skal `neste_rad(u, forrige, nu)` gi [0, 0.5, 1, 0.5, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(neste_rad(__import__("numpy").array([0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0]), __import__("numpy").array([0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0]), 1), [0, 1, 0, 0, 0, 1, 0]), "Med ν = 1 skal den generelle regelen gi det samme som den korte. `neste_rad(np.array([0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0]), np.array([0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0]), 1)` skal gi [0, 1, 0, 0, 0, 1, 0]. Toppene går hver sin vei."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(neste_rad(__import__("numpy").array([0.0, 0.25, 1.5, 0.25, 0.0]), __import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.75, 0.375, 0.75, 0]), "`neste_rad(np.array([0.0, 0.25, 1.5, 0.25, 0.0]), np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5)` skal gi [0, 0.75, 0.375, 0.75, 0]. Husk at ν skal opphøyes i andre."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(neste_rad(__import__("numpy").array([0.0, 1.0, 0.0, 0.0, 0.0, 0.0]), __import__("numpy").zeros(6), 0.5), [0, 1.5, 0.25, 0, 0, 0]), "Svaret skal ha like mange tall som `u`. `neste_rad(np.array([0.0, 1.0, 0.0, 0.0, 0.0, 0.0]), np.zeros(6), 0.5)` skal gi [0, 1.5, 0.25, 0, 0, 0]."
+check(neste_rad(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), __import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.5, 1, 0.5, 0], 'Bruk den generelle regelen N = 2M - F + ν²D med D = V - 2M + H. M er utslagene i de indre punktene nå. Med u og forrige lik [0, 0, 2, 0, 0] og nu = 0.5 skal `neste_rad(u, forrige, nu)` gi [0, 0.5, 1, 0.5, 0].')
+check(neste_rad(__import__('numpy').array([0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0]), __import__('numpy').array([0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0]), 1), [0, 1, 0, 0, 0, 1, 0], 'Med ν = 1 skal den generelle regelen gi det samme som den korte. Toppene går hver sin vei.')
+check(neste_rad(__import__('numpy').array([0.0, 0.25, 1.5, 0.25, 0.0]), __import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.75, 0.375, 0.75, 0], 'Husk at ν skal opphøyes i andre.')
+check(neste_rad(__import__('numpy').array([0.0, 1.0, 0.0, 0.0, 0.0, 0.0]), __import__('numpy').zeros(6), 0.5), [0, 1.5, 0.25, 0, 0, 0], 'Svaret skal ha like mange tall som `u`.')
 
 ## RIGHT ##
 import numpy as np
@@ -213,11 +213,11 @@ def slipp_streng(start, nu, steg):
     return u
 
 ## TESTS ##
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(slipp_streng(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1), [0, 0.25, 1.5, 0.25, 0]), "I første steg fra ro gjelder N = M + (ν²/2)D. `slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1)` skal gi [0, 0.25, 1.5, 0.25, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(slipp_streng(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 1, 1), [0, 1, 0, 1, 0]), "Med ν = 1 gir første steg gjennomsnittet av naboene, som i fane 6.1. `slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 1, 1)` skal gi [0, 1, 0, 1, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(slipp_streng(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 2), [0, 0.75, 0.375, 0.75, 0]), "Andre steg bruker den vanlige regelen N = 2M - F + ν²D, med startformen som F. `slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 2)` skal gi [0, 0.75, 0.375, 0.75, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(slipp_streng(__import__("numpy").array([0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0]), 1, 6), [0, -0.5, -1, -0.5, 0, -0.5, -1, -0.5, 0]), "Toppene reflekteres ved de faste endene og kommer tilbake med motsatt fortegn, som i fane 6.3. `slipp_streng(np.array([0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0]), 1, 6)` skal gi [0, -0.5, -1, -0.5, 0, -0.5, -1, -0.5, 0]."
-assert (lambda r, f: (isinstance(r, (list, tuple)) or (isinstance(r, __import__("numpy").ndarray) and r.ndim == 1)) and len(r) == len(f) and all(isinstance(e, __import__("numbers").Real) and not isinstance(e, bool) and abs(e - g) < 1e-8 for e, g in zip(r, f)))(slipp_streng(__import__("numpy").array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 3), [0, 0.96875, -0.5625, 0.96875, 0]), "Fra og med andre steg skal hvert steg bruke den vanlige regelen. `slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 3)` skal gi [0, 0.96875, -0.5625, 0.96875, 0]."
+check(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1), [0, 0.25, 1.5, 0.25, 0], 'I første steg fra ro gjelder N = M + (ν²/2)D.')
+check(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 1, 1), [0, 1, 0, 1, 0], 'Med ν = 1 gir første steg gjennomsnittet av naboene, som i fane 6.1.')
+check(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 2), [0, 0.75, 0.375, 0.75, 0], 'Andre steg bruker den vanlige regelen N = 2M - F + ν²D, med startformen som F.')
+check(slipp_streng(__import__('numpy').array([0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0]), 1, 6), [0, -0.5, -1, -0.5, 0, -0.5, -1, -0.5, 0], 'Toppene reflekteres ved de faste endene og kommer tilbake med motsatt fortegn, som i fane 6.3.')
+check(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 3), [0, 0.96875, -0.5625, 0.96875, 0], 'Fra og med andre steg skal hvert steg bruke den vanlige regelen.')
 
 ## RIGHT ##
 import numpy as np
