@@ -2,26 +2,21 @@
 
 The dot form ```{.py-exercise} / ```{.pyodide-python} and the older ```{py-exercise} /
 ```{pyodide-python} must give the same exercises and Python windows: the same code,
-labels and options, the same setup expansion, and therefore the same saved work.
+labels and options, and therefore the same saved work.
 """
-from pathlib import Path
-import re
-import shutil
-import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
 
 from fences import KINDS, ROOT, Unclosed, blocks, bodies, inventory, labelled, relative, sources, to_dot
 
 F = "```"
 CELLS = [
-    ("pyodide-python", "#| label: oppsett\n# begin: grunnlag\nimport numpy as np\nx = np.linspace(0, 1, 5)\n# end\n"),
-    ("pyodide-python", "#| label: bruk\n#| task: \"Skriv ut x.\"\n# reuse: grunnlag\nprint(x)\n"),
+    ("pyodide-python", "#| label: oppsett\nimport numpy as np\nx = np.linspace(0, 1, 5)\n"),
+    ("pyodide-python", "#| label: bruk\n#| task: \"Skriv ut x.\"\nprint(x)\n"),
     ("py-exercise", "#| label: oppgave\n#| show-test-hints: true\ndef dobbel(x):\n    pass\n\n## TESTS ##\n"
                     "assert dobbel(2) == 4, \"dobbel(2) skal gi 4.\"\n## RIGHT ##\ndef dobbel(x):\n    return 2*x\n"
                     "## WRONG ##\ndef dobbel(x):\n    return x + 2\n"),
-    ("pyodide-python", "#| label: igjen\n# reuse: grunnlag\nprint(x.sum())\n"),
+    ("pyodide-python", "#| label: igjen\nprint(x.sum())\n"),
 ]
 OTHER = (f"{F}python\nprint('vanlig kode')\n{F}\n\n{F}{{.python}}\nprint('også vanlig')\n{F}\n\n"
          f"{F}`markdown\n{F}{{pyodide-python}}\n#| label: bare-et-eksempel\n{F}\n{F}`\n")
@@ -85,35 +80,6 @@ class Reading(unittest.TestCase):
                 self.assertEqual(bodies(dot, kind), bodies(text, kind), path)
         if unclosed:
             self.fail("\n" + "\n".join(unclosed))
-
-
-@unittest.skipUnless(shutil.which("quarto"), "Quarto required")
-class Rendering(unittest.TestCase):
-    def test_setup_expansion_is_the_same_in_both_forms(self):
-        with TemporaryDirectory() as tmp:
-            tmp = Path(tmp)
-            shutil.copy(ROOT / "scripts/tab-examples.lua", tmp)
-            (tmp / "_quarto.yml").write_text("project:\n  type: default\nengine: markdown\nfilters:\n"
-                                             "  - path: tab-examples.lua\n    at: pre-ast\nformat: native\n",
-                                             encoding="utf-8")
-            for name, text in (("older", BARE), ("dot", DOT), ("mixed", MIXED)):
-                (tmp / f"{name}.qmd").write_text(text, encoding="utf-8")
-            done = subprocess.run(["quarto", "render"], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
-            self.assertEqual(done.returncode, 0, done.stderr)
-            native = {name: (tmp / f"{name}.native").read_text(encoding="utf-8") for name in ("older", "dot", "mixed")}
-
-        def windows(text):
-            # (label, code) of every block the Pyodide filter will see, in order.
-            found = re.findall(r'CodeBlock\s*\(\s*""\s*,\s*\[\s*"\{?\.?(?:pyodide-python|py-exercise)\}?"\s*\]'
-                               r'\s*,\s*\[\s*\]\s*\)\s*"((?:[^"\\]|\\.)*)"', text)
-            return [code.encode().decode("unicode_escape") for code in found]
-
-        expected = windows(native["older"])
-        self.assertEqual(len(expected), len(CELLS))
-        self.assertIn("x = np.linspace(0, 1, 5)\nprint(x)", expected[1])
-        self.assertIn("x = np.linspace(0, 1, 5)\nprint(x.sum())", expected[3])
-        self.assertEqual(windows(native["dot"]), expected)
-        self.assertEqual(windows(native["mixed"]), expected)
 
 
 class Installed(unittest.TestCase):

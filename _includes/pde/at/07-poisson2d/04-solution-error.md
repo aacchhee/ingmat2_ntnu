@@ -14,9 +14,101 @@ import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la
 
-# reuse: operator
-# reuse: rand
-# reuse: kilde
+# Antall INDRE punkter i x- og y-retning
+m = 20
+n = 20
+
+# Gitter (inkl. randpunkter)
+x = np.linspace(0, 1, m + 2)
+y = np.linspace(0, 1, n + 2)
+
+dx = x[1] - x[0]
+dy = y[1] - y[0]
+
+print(f"dx = {dx:.4f}, dy = {dy:.4f}")
+
+# Matrisene for de indre punktene er tridiagonale som i kapittel 5.
+
+Lx = (1 / dx**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
+Ix = np.eye(m)
+
+Ly = (1 / dy**2) * (
+    np.diag((n - 1) * [1], -1) +
+    np.diag(n * [-2], 0) +
+    np.diag((n - 1) * [1], 1)
+)
+Iy = np.eye(n)
+
+# 2D Laplace-operator (på formen (m*n)×(m*n))
+L = np.kron(Lx, Iy) + np.kron(Ix, Ly)
+# Plasser bidragene ved første og siste indre punkt i hver retning.
+Zm_l = np.zeros(m)     # x = 0
+Zm_l[0] = -1 / dx**2
+Zm_r = np.zeros(m)     # x = 1
+Zm_r[-1] = -1 / dx**2
+
+Zn_l = np.zeros(n)     # y = 0
+Zn_l[0] = -1 / dy**2
+Zn_r = np.zeros(n)     # y = 1
+Zn_r[-1] = -1 / dy**2
+
+# Dirichlet-randbetingelser (velg gjerne andre funksjoner)
+def f1(x):
+    """u(x,0) (bunnrand)"""
+    return 0 * x
+
+def f2(x):
+    """u(x,1) (topprand)"""
+    return np.sin(np.pi * x)
+
+def f3(y):
+    """u(0,y) (venstre rand)"""
+    return 0 * y
+
+def f4(y):
+    """u(1,y) (høyre rand)"""
+    return 0 * y
+
+# En konstant randverdi skal også gi én verdi per punkt på kanten.
+bunn = np.broadcast_to(f1(x), x.shape)
+topp = np.broadcast_to(f2(x), x.shape)
+venstre = np.broadcast_to(f3(y), y.shape)
+hoyre = np.broadcast_to(f4(y), y.shape)
+
+# Bare punktene mellom hjørnene er naboer til indre punkter.
+F_rand = (
+    np.kron(bunn[1:-1], Zn_l) +
+    np.kron(topp[1:-1], Zn_r) +
+    np.kron(Zm_l, venstre[1:-1]) +
+    np.kron(Zm_r, hoyre[1:-1])
+)
+x_in = x[1:-1]   # m punkter
+y_in = y[1:-1]   # n punkter
+
+# Lager rutenett av indre punkter
+# indexing="ij" betyr:
+#   X[i,j] = x_in[i]  og  Y[i,j] = y_in[j]
+# (dette passer med indeksering u(i,j) der i går i x-retning og j i y-retning)
+X, Y = np.meshgrid(x_in, y_in, indexing="ij")
+
+# Kildeledd f(x,y)
+# Her bruker vi f=0 som standard (bytt gjerne til noe annet)
+def f_source(x, y):
+    """Kildeledd f(x,y) i Δu = f."""
+    return 0 * x * y
+
+# Også et konstant kildeledd gir en tabell med m rader og n kolonner.
+Z = np.broadcast_to(f_source(X, Y), X.shape)
+
+# Vektoriser (må samsvare med samme rekkefølge som vi bruker ellers)
+G = np.reshape(Z, m * n)
+
+# Legg volumleddet til høyresiden (som allerede inneholder randbidrag)
+F = F_rand + G
 
 # Løs systemet for de indre punktene.
 u = la.solve(L, F)

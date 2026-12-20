@@ -1,0 +1,130 @@
+"""Check the chapter files: tab title numbers, the files the tabs show, and code blocks that never close.
+
+Reads every chapter under modules/ and the Python guide in pages/, and lists every problem with
+file and line:
+
+- a tab title in a subject chapter starts with the chapter and tab number, for example
+  «## 4.3 Fra hopp til impulser» for the third tab of chapter 4 (the guide has no numbers);
+- a tab file has no ## heading, since Quarto would show it as an extra tab without a number;
+- Quarto reads every include line, and every file a tab includes, and every figure under
+  /_includes/ (.svg, .html, .webp), exists, also when the chapter is built in a course;
+- every code block is closed.
+
+    python scripts/check-chapters.py
+"""
+import re
+import sys
+
+from chapters import GUIDE, chapter_folder, include, prose
+from fences import ROOT, Unclosed, relative
+from overview import MODULES
+
+FIGURE = re.compile(r"/(_includes/[\w/-]+\.(?:svg|html|webp))\b")
+EXAMPLE = "{{< include /_includes/…/fil.md >}}"
+
+
+def tabs(lines):
+    """(line, title, [(line, text), ...]) for each tab of the chapter's .panel-tabset."""
+    found, depth = [], 0
+    for number, line in enumerate(lines, 1):
+        if depth == 0:
+            if found:  # the tabset has closed
+                break
+            depth = 1 if re.match(r":{3,}\s*\{\.panel-tabset\b", line) else 0
+        elif re.fullmatch(r":{3,}\s*", line):
+            depth -= 1
+        elif line.startswith(":::"):
+            depth += 1
+        elif depth == 1 and line.startswith("## "):
+            found.append((number, line[3:].strip(), []))
+        elif found:
+            found[-1][2].append((number, line))
+    return found
+
+
+def top_level(lines):
+    """(line, text) for the lines of a tab file outside ::: divs: a ## inside a callout is not a tab."""
+    depth = 0
+    for number, line in enumerate(lines, 1):
+        if re.fullmatch(r":{3,}\s*", line):
+            depth -= 1
+        elif line.startswith(":::"):
+            depth += 1
+        elif depth <= 0:
+            yield number, line
+
+
+def references(numbered, chapter, name):
+    """The files the lines show, as (line, path as written, file), and the problems of their include lines.
+
+    `chapter` is the page Quarto builds, `name` the file the lines come from.
+    """
+    found, problems = [], []
+    for number, line in numbered:
+        read = include(line, chapter)
+        if read:
+            found.append((number, *read))
+            # A course copies the chapter to pages/, so only a path from the project root works in both places.
+            if not read[0].startswith("/") and chapter.parent != GUIDE.parent:
+                problems.append(f"{name}:{number}: skriv stien fra prosjektroten, for eksempel {EXAMPLE} – "
+                                f"{read[0]} finnes ikke når kapitlet bygges i et emne")
+        elif "{{<" in line and "include" in line and "{{{<" not in line:
+            problems.append(f"{name}:{number}: Quarto leser ikke denne include-linjen – skriv {EXAMPLE} "
+                            "alene på linjen, med ett mellomrom etter {{< og før >}}")
+        found += [(number, "/" + match[1], ROOT / match[1]) for match in FIGURE.finditer(line)
+                  if not (read and read[0] == "/" + match[1])]
+    return found, problems
+
+
+def check(source):
+    """The problems of one chapter, and its number of tabs."""
+    chapter = relative(source)
+    try:  # a ## line inside a code block is not a tab
+        lines = prose(source.read_text(encoding="utf-8"), chapter)
+    except Unclosed as error:
+        return [str(error)], 0
+    number = re.match(r"\d+", chapter_folder(source).name)
+    problems, found = [], tabs(lines)
+    for position, (line, title, body) in enumerate(found, 1):
+        label = re.sub(r"\s*\{[^{}]*\}$", "", title)  # without {#mål quiz=...}
+        if source != GUIDE and number and not title.startswith(f"{int(number[0])}.{position} "):
+            problems.append(f"{chapter}:{line}: fanetittelen «{label}» må begynne med «{int(number[0])}.{position} »")
+        files, wrong = references(body, source, chapter)
+        problems += wrong
+        for at, written, path in files:
+            if not path.is_file():
+                problems.append(f"{chapter}:{at}: {written} finnes ikke (fanen «{label}»)")
+                continue
+            if path.suffix != ".md":
+                continue
+            name = relative(path)  # a tab file: its headings, figures and code blocks
+            try:
+                content = prose(path.read_text(encoding="utf-8"), name)
+            except Unclosed as error:
+                problems.append(str(error))
+                continue
+            problems += [f"{name}:{inner}: «{text.strip()}» blir en egen fane uten nummer – "
+                         "bruk ### for overskrifter i en fane"
+                         for inner, text in top_level(content) if text.startswith("## ")]
+            shown, wrong = references(enumerate(content, 1), source, name)
+            problems += wrong
+            problems += [f"{name}:{inner}: {written} finnes ikke (fanen «{label}» i {chapter})"
+                         for inner, written, figure in shown if not figure.is_file()]
+    return problems, len(found)
+
+
+def main():
+    chapters = [GUIDE, *sorted(MODULES.rglob("*.qmd"))]
+    problems, count = [], 0
+    for source in chapters:
+        found, tabs_in_chapter = check(source)
+        problems += found
+        count += tabs_in_chapter
+    if problems:
+        print("\n".join(dict.fromkeys(problems)))  # the same message from two chapters is printed once
+        sys.exit(1)
+    print(f"Fanetitlene og filene i {len(chapters)} kapitler ({count} faner) er i orden.")
+
+
+if __name__ == "__main__":
+    main()

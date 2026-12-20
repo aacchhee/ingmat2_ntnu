@@ -49,7 +49,6 @@ import matplotlib.pyplot as plt
 
 plt.figure(figsize=(6, 4))
 
-# begin: burgers
 def flux_burgers(u):
     """Fluksen f(u) for Burgers ligning."""
     return 0.5 * u**2
@@ -79,7 +78,6 @@ t_grid = np.linspace(0.0, T, nt)
 x_grid = np.linspace(xmin, xmax, nx)
 dt = T / (nt - 1)
 dx = (xmax - xmin) / (nx - 1)
-# end
 
 # Vis et utsnitt slik at vi ser punktene på hver side av x = 0.
 plt.plot(x_grid, np.zeros_like(x_grid), "o")

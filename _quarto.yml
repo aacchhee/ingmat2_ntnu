@@ -26,7 +26,7 @@ ai-feedback:
     py-exercise: basic-python
 
 filters:
-  - path: scripts/tab-examples.lua
+  - path: scripts/figure-scripts.lua
     at: pre-ast
   - path: _extensions/ctm-assessment/tab-ids.lua
     at: pre-ast

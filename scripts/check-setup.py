@@ -6,6 +6,7 @@ build_courses.py asks problems() itself. CI runs it with the other checks.
 """
 import importlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -48,5 +49,5 @@ if __name__ == "__main__":
     found = list(problems())
     if found:
         sys.exit("\n".join(found))
-    if sys.stdout.isatty():  # run by hand; Quarto's pre-render stays quiet
+    if "QUARTO_PROJECT_OUTPUT_DIR" not in os.environ:  # run by hand or in CI; quiet before each Quarto render
         print("Oppsettet er i orden.")

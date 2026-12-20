@@ -30,7 +30,11 @@ m = 100                        # antall indre punkter
 x = np.linspace(0, 1, m + 2)   # inkluderer randpunktene
 h = x[1] - x[0]
 
-# reuse: matrise
+L = (1 / h**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
 
 # Poissonligningen u'' = f med kjente randverdier
 x_in = x[1:-1]

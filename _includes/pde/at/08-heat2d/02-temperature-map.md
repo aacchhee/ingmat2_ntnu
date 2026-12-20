@@ -34,9 +34,68 @@ I `U0[i, j]` kommer $x$ først og $y$ sist, som i kapittel 7. `imshow` tegner `U
 import numpy as np
 import matplotlib.pyplot as plt
 
-# reuse: plate
+# Vi har m indre punkter i x-retning og n i y-retning.
+m = 20
+n = 20
+x = np.linspace(0, 1, m + 2)
+y = np.linspace(0, 1, n + 2)
+dx = x[1] - x[0]
+dy = y[1] - y[0]
+x_in = x[1:-1]
+y_in = y[1:-1]
 
-# begin: euler
+# L tilnærmer summen av de to andrederiverte.
+Lx = (1 / dx**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
+Ly = (1 / dy**2) * (
+    np.diag((n - 1) * [1], -1) +
+    np.diag(n * [-2], 0) +
+    np.diag((n - 1) * [1], 1)
+)
+Ix = np.eye(m)
+Iy = np.eye(n)
+L = np.kron(Lx, Iy) + np.kron(Ix, Ly)
+
+# Faste temperaturer på de fire kantene
+def f1(x):  # y = 0
+    return 0 * x
+
+def f2(x):  # y = 1
+    return np.sin(np.pi * x)
+
+def f3(y):  # x = 0
+    return 0 * y
+
+def f4(y):  # x = 1
+    return 0 * y
+
+# Første og siste indre punkt i hver retning har en nabo på randen.
+Zm_l = np.zeros(m)
+Zm_r = np.zeros(m)
+Zn_l = np.zeros(n)
+Zn_r = np.zeros(n)
+Zm_l[0] = -1 / dx**2    # venstre
+Zm_r[-1] = -1 / dx**2   # høyre
+Zn_l[0] = -1 / dy**2    # nederst
+Zn_r[-1] = -1 / dy**2   # øverst
+
+# En konstant temperatur kan også skrives som ett enkelt tall.
+bunn = np.broadcast_to(f1(x), x.shape)
+topp = np.broadcast_to(f2(x), x.shape)
+venstre = np.broadcast_to(f3(y), y.shape)
+hoyre = np.broadcast_to(f4(y), y.shape)
+
+# Randbidraget inngår med minustegn i F siden u' = L @ u - F.
+F = (
+    np.kron(bunn[1:-1], Zn_l) +
+    np.kron(topp[1:-1], Zn_r) +
+    np.kron(Zm_l, venstre[1:-1]) +
+    np.kron(Zm_r, hoyre[1:-1])
+)
+
 def euler(g, u0, t0, t1, N):
     """Løs u' = g(u,t) med forlengs Euler ved N tidspunkter."""
     t = np.linspace(t0, t1, N)
@@ -65,7 +124,6 @@ u, t = euler(g, u0, 0.0, 0.5, N)
 # Hvert gitterpunkt skal ligge i midten av en fargerute.
 extent = [x_in[0] - dx/2, x_in[-1] + dx/2,
           y_in[0] - dy/2, y_in[-1] + dy/2]
-# end
 
 print("dt =", t[1] - t[0])
 print("Største dt etter stabilitetsbetingelsen:", 0.5 / (1/dx**2 + 1/dy**2))

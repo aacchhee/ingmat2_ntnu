@@ -36,7 +36,6 @@ Har vi bare ett indre punkt, trekker vi begge bidragene fra samme komponent. I l
 import numpy as np
 import matplotlib.pyplot as plt
 
-# begin: stav
 # Vi har m indre punkter og to endepunkter.
 m = 20
 x = np.linspace(0, 1, m + 2)
@@ -61,7 +60,6 @@ def f(x):
 F = np.broadcast_to(f(x[1:-1]), (m,)).astype(float)
 F[0] -= c**2 * a / h**2
 F[-1] -= c**2 * b / h**2
-# end
 
 print("Størrelse på A:", A.shape)
 print("F =", F)

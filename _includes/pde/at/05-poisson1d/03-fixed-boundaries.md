@@ -45,8 +45,14 @@ import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la
 
-# reuse: romgitter
-# reuse: matrise
+m = 4                              # antall indre punkter
+x = np.linspace(0, 1, m + 2)       # inkluderer randpunktene
+h = x[1] - x[0]                    # steglengde i rom
+L = (1 / h**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
 
 # Stasjonært randverdiproblem
 #   u''(x) + ω^2 u(x) = f(x),    x ∈ (0,1)

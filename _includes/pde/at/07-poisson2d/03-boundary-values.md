@@ -21,7 +21,6 @@ import matplotlib.pyplot as plt
 
 # Vi kombinerer de to endimensjonale Laplace-matrisene.
 
-# begin: operator
 # Antall INDRE punkter i x- og y-retning
 m = 20
 n = 20
@@ -53,7 +52,6 @@ Iy = np.eye(n)
 
 # 2D Laplace-operator (på formen (m*n)×(m*n))
 L = np.kron(Lx, Iy) + np.kron(Ix, Ly)
-# end
 
 print("Størrelse på L:", L.shape)
 
@@ -118,7 +116,6 @@ import matplotlib.pyplot as plt
 
 # Vi samler bidragene fra de fire sidene i F_rand.
 
-# begin: rand
 # Plasser bidragene ved første og siste indre punkt i hver retning.
 Zm_l = np.zeros(m)     # x = 0
 Zm_l[0] = -1 / dx**2
@@ -160,7 +157,6 @@ F_rand = (
     np.kron(Zm_l, venstre[1:-1]) +
     np.kron(Zm_r, hoyre[1:-1])
 )
-# end
 
 print("Størrelse på F_rand:", F_rand.shape)
 
@@ -186,7 +182,6 @@ import matplotlib.pyplot as plt
 # Kjør først vinduet som beregner F_rand.
 # For Δu = f skal vi legge f(x,y) til høyresiden i hvert indre punkt.
 
-# begin: kilde
 x_in = x[1:-1]   # m punkter
 y_in = y[1:-1]   # n punkter
 
@@ -210,7 +205,6 @@ G = np.reshape(Z, m * n)
 
 # Legg volumleddet til høyresiden (som allerede inneholder randbidrag)
 F = F_rand + G
-# end
 
 print("Størrelse på G:", G.shape)
 print("Størrelse på F:", F.shape)

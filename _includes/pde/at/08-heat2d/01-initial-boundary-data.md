@@ -36,7 +36,6 @@ Her er diffusjonskoeffisienten 1, så matrisen $A$ fra kapittel 6 er nå $L$. N�
 import numpy as np
 import matplotlib.pyplot as plt
 
-# begin: plate
 # Vi har m indre punkter i x-retning og n i y-retning.
 m = 20
 n = 20
@@ -98,7 +97,6 @@ F = (
     np.kron(Zm_l, venstre[1:-1]) +
     np.kron(Zm_r, hoyre[1:-1])
 )
-# end
 
 print(f"dx = {dx:.4f}, dy = {dy:.4f}")
 print("Størrelse på L:", L.shape)

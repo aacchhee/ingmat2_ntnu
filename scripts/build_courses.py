@@ -41,9 +41,16 @@ def storage_key(code, preview):
 def plan(code):
     if not re.fullmatch(r"ima[atg]20\d\d", code):
         raise ValueError(f"Invalid course code: {code}")
-    modules = [module(name) for name in read_yaml(COURSES / f"{code}.yml")["modules"]]
-    if len(modules) < 2 or modules[0]["name"] != "felles" or len({m["key"] for m in modules}) != len(modules):
-        raise ValueError(f"{code}: start with felles and select one variant per subject")
+    config = read_yaml(COURSES / f"{code}.yml")
+    names = config.get("modules") if isinstance(config, dict) else None
+    if not isinstance(names, list) or not names:
+        raise ValueError(f"courses/{code}.yml: skriv modulene til emnet som en liste under modules:")
+    modules = [module(name) for name in names]
+    # Two variants of one subject would give two pages with the same name, such as pages/pde-01-....html.
+    twice = sorted(key for key, count in Counter(m["key"] for m in modules).items() if count > 1)
+    if twice:
+        raise ValueError(f"courses/{code}.yml: {', '.join(twice)} står mer enn én gang. "
+                         "Velg én variant av hvert fag.")
     pages = [GUIDE]
     for m in modules:
         pages.extend(m["paths"].values())
@@ -83,7 +90,7 @@ def prepare(code, work, modules, pages, preview=False):
     for folder in ("_includes/site", "_extensions", "feedback", "figures"):
         shutil.copytree(ROOT / folder, work / folder)
     (work / "scripts").mkdir()
-    shutil.copy2(ROOT / "scripts/tab-examples.lua", work / "scripts")
+    shutil.copy2(ROOT / "scripts/figure-scripts.lua", work / "scripts")
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
     # The root project renders modules/ for quarto preview; a course renders its own pages/ copy.
@@ -245,14 +252,17 @@ def check(output, code, modules, pages, preview=False):
     home = output / "index.html"
     check_publication(home, preview)
     links = Links(home)
-    assert "../" in links.urls, f"{code}: missing link to the catalogue"
-    assert "bidragsytere" in links.ids, code
-    assert "https://creativecommons.org/licenses/by-sa/4.0/deed.en" in links.urls, code
+    assert "../" in links.urls, f"{code}: forsiden mangler lenken til alle emnene"
+    if "https://creativecommons.org/licenses/by-sa/4.0/deed.en" not in links.urls:
+        raise ValueError("_quarto.yml: bunnteksten (page-footer) må lenke til CC BY-SA 4.0, "
+                         "https://creativecommons.org/licenses/by-sa/4.0/deed.en")
     assert links.sidebar == ["./index.html", *["./" + url for url in lessons]], code
     assert links.overview == ["./" + url for url in lessons[1:]], code
     assert all(anchor(m) in links.ids for m in modules), code
-    for filename in ("charts.js", "geometry.js", "signals.js", "tones.js"):
-        assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
+    for script in sorted((ROOT / "figures").glob("*.js")):  # resources in _quarto.yml
+        copy = output / "figures" / script.name
+        if not copy.is_file() or copy.read_bytes() != script.read_bytes():
+            raise ValueError(f"{code}: figures/{script.name} er ikke kopiert til emnet (se resources i _quarto.yml)")
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
@@ -274,7 +284,7 @@ def catalogue(codes, preview=False):
         items = []
         for code in sorted(c for c in codes if c[3] == campus):
             modules, _ = plan(code)
-            subjects = [menu_title(m) for m in modules if m["key"] != "felles"]
+            subjects = [menu_title(m) for m in modules if m["key"] != "felles"] or [menu_title(m) for m in modules]
             label = " og ".join([subjects[0], *[s.lower() for s in subjects[1:]]])
             items.append(f'<li><a href="{code}/"><strong>{code.upper()}</strong>'
                          f'<span>{escape(label)}</span></a></li>')
@@ -307,6 +317,8 @@ def main():
     except (ValueError, AssertionError) as error:
         if os.environ.get("DEBUG") == "1":
             raise
+        if isinstance(error, AssertionError):  # the build script's own checks of a built course
+            stop(f"{error}: en kontroll av det ferdige emnet feilet (kjør med DEBUG=1 for detaljer)")
         stop(str(error) or f"{type(error).__name__} (kjør med DEBUG=1 for detaljer)")
 
 
@@ -315,23 +327,17 @@ def run():
     parser.add_argument("codes", nargs="*")
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--preview", action="store_true", help="Label the development site and separate saved work")
-    parser.add_argument("--check", action="store_true", help="Check an existing build without rendering")
     args = parser.parse_args()
     codes = args.codes or sorted(p.stem for p in COURSES.glob("*.yml"))
     if len(set(codes)) != len(codes):
         parser.error("Duplicate course code")
-    if not args.check:
-        problems = setup_problems()
-        if problems:
-            raise ValueError("\n".join(problems))
+    problems = setup_problems()
+    if problems:
+        raise ValueError("\n".join(problems))
     SITE.mkdir(exist_ok=True)
-    if args.check:
-        for code in codes:
-            check(SITE / code, code, *plan(code), preview=args.preview)
-    else:
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            list(pool.map(partial(build, preview=args.preview), codes))
-        catalogue(codes, args.preview)
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        list(pool.map(partial(build, preview=args.preview), codes))
+    catalogue(codes, args.preview)
     check_publication(SITE / "index.html", args.preview)
     # Name the chapter a teacher edits next to each built page in the list of broken links.
     sources = {f"{code}/pages/{p.stem}.html": p.relative_to(ROOT).as_posix() for code in codes for p in plan(code)[1]}

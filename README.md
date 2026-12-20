@@ -30,8 +30,9 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 5. **Bare Python?** `python scripts/check-examples.py _includes/<fag>/<sted>/<nn-kapittel>`,
    for eksempel `_includes/laplace/g/04-impulse`, kjører kodevinduene i kapitlet
    på noen sekunder uten å bygge sidene. Kapitlets `.qmd`-fil virker også.
-6. **Lagre i `dev`.** GitHub Actions kjører kontrollene og bygger alle tolv emnene.
-   Etter omtrent ti minutter er [forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/)
+6. **Lagre i `dev`.** GitHub Actions kjører [kontrollene](#hva-kontrollene-sjekker)
+   og bygger alle tolv emnene. Etter omtrent ti minutter er
+   [forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/)
    oppdatert. Blir byggingen rød, står fil, etikett eller lenke og hva som er galt,
    i det røde steget.
 7. **Publiser** med en pull request fra `dev` til `main`.
@@ -52,12 +53,36 @@ Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
 4. Når innholdet er klart, velger du **Pull requests → New pull request**
    med **base: main** og **compare: dev**. Se over alle endringene under
    **Files changed**. Forslaget tar med alt som ligger i `dev` siden sist.
-5. Kontroller at testene er bestått før dere slår sammen grenene.
-   Når byggingen på `main` er ferdig, er endringene publisert på forsiden.
-   Behold `dev` til neste runde.
+5. Kontroller at [kontrollene](#hva-kontrollene-sjekker) er grønne før dere
+   slår sammen grenene. Når byggingen på `main` er ferdig, er endringene
+   publisert på forsiden. Behold `dev` til neste runde.
 
 Se [Bygg emnesidene lokalt](#bygg-emnesidene-lokalt) for oppsett og
 kontroller på egen maskin.
+
+## Hva kontrollene sjekker
+
+Kontrollene beskytter studentene. GitHub Actions kjører dem for hver endring
+og stopper med en melding som nevner fil og linje eller etikett. Du kan også
+kjøre dem selv (se [Forhåndsvis kapitlene](#forhåndsvis-kapitlene)).
+
+- **Hvert kodevindu kjører.** Vinduene i hver fane kjøres ovenfra og ned,
+  slik en student gjør. Skal et vindu vise en feil, skriver du linjen
+  `# forventet feil` i vinduet.
+- **Oppgavene stemmer.** Når siden bygges, også i `quarto preview`, kjøres
+  modelløsningen etter `## RIGHT ##` og hver vanlig feil etter `## WRONG ##`
+  mot testene.
+- **Etikettene.** Hvert kodevindu har en `#| label:`, og ingen etikett er brukt
+  to ganger på samme side. Da beholder studentene koden de har lagret.
+- **Fanenumrene.** En fanetittel i et fagkapittel begynner med kapittel- og
+  fanenummer, for eksempel `## 4.3 Fra hopp til impulser`. En `##`-overskrift
+  i en fanefil blir en ekstra fane uten nummer, så kontrollen melder fra om den.
+- **Filer og lenker.** Filene og figurene fanene viser, finnes, og Quarto kan
+  lese hver `include`-linje. Lenkene på de ferdige sidene virker.
+
+GitHub Actions kjører alle `scripts/check-*.py` og bygger deretter alle tolv
+emnene. Byggingen sjekker også lagringen, lenkene og at eksemplene ikke
+overskriver oppgavefunksjonene i Jupyter-notatboken.
 
 ## Finn riktig fane
 
@@ -117,11 +142,11 @@ modules:
 | 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
 
 For moduler med campusvarianter deler Ålesund og Trondheim `at`. Gjøvik
-bruker `g`. IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`.
-Hver av de seks ukene har en innledning, fire fagfaner og en ukesoppgave
-med et eget kodevindu. **Basic python** har fem vurderte oppgaver og én
-feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
-`python scripts/build_courses.py imag2024`.
+bruker `g`. Velg én variant av hvert fag i et emne. IMAG2024 har en egen
+PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene har en innledning,
+fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har
+fem vurderte oppgaver og én feilsøkingsoppgave per uke. Endringer her påvirker
+bare IMAG2024. Bygg den med `python scripts/build_courses.py imag2024`.
 
 ### Endre innhold og oversikt
 
@@ -132,7 +157,7 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
 2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
    kapitlene viser hvordan du legger én `include` under hver fanetittel.
    Fanetittelen i fagkapitlene begynner med kapittel- og fanenummer, for
-   eksempel `## 4.3 Fra hopp til impulser {#hopp}`. `python scripts/test_courses.py`
+   eksempel `## 4.3 Fra hopp til impulser {#hopp}`. `python scripts/check-chapters.py`
    sjekker numrene i titlene. Filnavnene velger du selv. Numrene fra `01`
    holder rekkefølgen i GitHub, men en ny fane kan hete `02b-ny.md` uten at du
    gir de andre filene nye navn. Behold lenkemålet, for eksempel `#hopp`.
@@ -149,10 +174,10 @@ feilsøkingsoppgave per uke. Endringer her påvirker bare IMAG2024. Bygg den med
 ## Navigasjon og kodevinduer
 
 Bruk én `.panel-tabset` per side. Gi nye PDE-faner stabile mål som
-`## 7.3 Matrise og randverdier {#pde-10-3}`. Bruk vanlige underoverskrifter
-og korte lenker i `.lesson-jumps` inne i lange faner. Forrige og neste
-fane hentes fra overskriftene. Legg lenker til beslektede temaer i
-`.lesson-related` etter fanene, for eksempel
+`## 7.3 Matrise og randverdier {#pde-10-3}`. Bruk `###` for underoverskrifter
+i fanefilene (`##` gir en ny fane), og korte lenker i `.lesson-jumps` inne i
+lange faner. Forrige og neste fane hentes fra overskriftene. Legg lenker til
+beslektede temaer i `.lesson-related` etter fanene, for eksempel
 `[Kroneckerprodukt](pde-07-poisson2d.qmd#pde-10-3)`.
 
 Du kan starte i hvilken som helst fane. Kodevinduene på en side bruker
@@ -160,11 +185,9 @@ samme Python-miljø. Ved fanebytte eller omstart kjører du vinduene i den
 valgte fanen fra toppen. Endringer i en annen fane overføres ikke til
 startkoden her.
 
-Legg felles beregninger mellom `# begin: navn` og `# end` i et kodevindu.
-Skriv `# reuse: navn` i senere kodevinduer på samme side som trenger egne kopier.
-`scripts/tab-examples.lua` setter inn koden ved rendering. Studentene
-ser den i kodevinduet og får den med i Jupyter. Hold figurer, animasjoner
-og kode som ber om inndata utenfor slike utdrag.
+Trenger en senere fane de samme beregningene, kopierer du koden inn i
+fanens eget kodevindu. Det studentene ser i vinduet, er det som kjøres og
+kommer med i Jupyter.
 
 Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
 For nye kodevinduer kan du bruke modul, studiested, kapittel og tema,
@@ -184,8 +207,8 @@ vindu vise en feil, for eksempel `ZeroDivisionError`, skriver du linjen
 
 ## Basic python
 
-Hvert fagkapittel slutter med en fane for **Basic python**. Hvis den er
-fane nummer fem, heter filen `05-basic-python.md`. Behold
+Hvert fagkapittel slutter vanligvis med en fane for **Basic python**. Hvis
+den er fane nummer fem, heter filen `05-basic-python.md`. Behold
 `{#basicpython quiz=basic-python}` i fanetittelen. Da viser CTM Assessment
 framdrift og delpoeng. Studenten kan trykke på et nummer for å gå til oppgaven.
 
@@ -208,9 +231,9 @@ et slikt vindu vist som vanlig kode, og `python scripts/check-fences.py` sier fr
 
 Kontrollskriptene leser blokkene med [`scripts/fences.py`](scripts/fences.py),
 så de godtar begge formene. `python scripts/check-fences.py` kontrollerer at
-formene gir samme blokker og samme oppsett med `# reuse:`, og at den installerte
-`pyodide-interaktiv` leser formen som kapitlene bruker. `python scripts/fences.py`
-teller blokkene av hver form. `python scripts/fences.py --migrate` skriver om
+formene gir samme blokker, og at den installerte `pyodide-interaktiv` leser
+formen som kapitlene bruker. `python scripts/fences.py` teller blokkene av
+hver form. `python scripts/fences.py --migrate` skriver om
 åpningene til punktumformen. Den er bare for dem som vedlikeholder oppsettet,
 og først når pinnen er oppdatert.
 
@@ -279,10 +302,10 @@ Kontroller vinduene med `python scripts/check-examples.py`.
 
 ## Interaktive figurer med JavaScript
 
-Hold kapitlene i Quarto og Markdown. Legg hver interaktive figur i en egen
-fil i samme mappe som fanen og JavaScript-koden i `figures/`. Dette gjelder
-også eventuelle JSXGraph-figurer. I kapitlet trenger du bare én linje,
-for eksempel
+Det er enklest å holde fanefilene i Markdown. Legg en interaktiv figur i en
+egen fil, gjerne i samme mappe som fanen, og JavaScript-koden i `figures/`.
+Dette gjelder også eventuelle JSXGraph-figurer. I fanen trenger du bare én
+linje, for eksempel
 
 ```markdown
 {{< include /_includes/optimisation/g/05-constraints/road.html >}}
@@ -297,9 +320,6 @@ i dem eller bruke knappene. Avlesningen i tekst oppdateres samtidig.
 I Jupyter-notatboken kan du bruke de tilhørende Python-eksemplene.
 
 Visningen av en flate og et snitt side om side er inspirert av Paul Seeburgers CalcPlot3D.
-
-Kjør `node scripts/test-figures.mjs` med Node 22.12 eller nyere for å
-kontrollere snittene, tangentene og signalene.
 
 ## Bygg emnesidene lokalt
 
@@ -328,7 +348,6 @@ En annen versjon kan prøves med
 godtar den til `ref` i `quarto-extensions.yml` endres.
 
 ```sh
-python scripts/test_courses.py
 python scripts/build_courses.py --jobs 2
 python -m http.server 8000 --directory site
 ```
@@ -336,8 +355,7 @@ python -m http.server 8000 --directory site
 Åpne [emneoversikten](http://localhost:8000/). For å arbeide med to emner
 kan du kjøre `python scripts/build_courses.py imag2024 imat2022`.
 Oversikten viser da de to emnene. Kjør uten emnekoder for å bygge hele
-oversikten på nytt. Bruk `python scripts/build_courses.py --check` for å
-kontrollere en eksisterende full bygging.
+oversikten på nytt.
 
 Stopper Quarto, skriver skriptet hele loggen for emnet og til slutt én linje
 med emne, side og feil. Lenker som ikke virker, kommer som en liste. Med
@@ -386,13 +404,13 @@ sjekk at den nye koden er med. Bruk Jupyter med NumPy og Matplotlib
 for å kjøre notatboken fra starten. I de enkelte emnene kan du også trenge
 SciPy og SymPy. Se [veiledningen om eksport](pages/guide-00-python.qmd).
 
-CI kjører de samme kontrollene som du kan kjøre lokalt:
+CI kjører alle `scripts/check-*.py`. Du kan kjøre dem lokalt:
 
 ```sh
 python scripts/check-examples.py   # alle kodevinduene, fane for fane
+python scripts/check-chapters.py   # fanenumrene, include-linjene, filene og kodeblokkene
 python scripts/check-fences.py     # begge formene av kodeblokkene
 python scripts/check-setup.py      # tilleggene og Python-pakkene
-python scripts/test_courses.py     # emnevalg, faner og kildene
 ```
 
 ### Fourieranalyse på alle tre studiesteder

@@ -58,11 +58,9 @@ import matplotlib.pyplot as plt
 # Endepunktene x = 0 og x = 1 er randpunkter.
 # De m indre punktene brukes som ukjente i det lineære systemet.
 
-# begin: romgitter
 m = 4                              # antall indre punkter
 x = np.linspace(0, 1, m + 2)       # inkluderer randpunktene
 h = x[1] - x[0]                    # steglengde i rom
-# end
 
 print("Romgitter x:")
 print(x)
@@ -74,13 +72,11 @@ print("Steglengde h =", h)
 #    1 på overdiagonalen og underdiagonalen
 # Matrisen har størrelse m x m, siden vi kun har m indre punkter.
 
-# begin: matrise
 L = (1 / h**2) * (
     np.diag((m - 1) * [1], -1) +
     np.diag(m * [-2], 0) +
     np.diag((m - 1) * [1], 1)
 )
-# end
 
 print("\nDiskret Laplace-matrise L:")
 print(L)

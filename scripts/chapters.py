@@ -1,7 +1,13 @@
-"""Locate the chapter materials: the Python guide and the tab folder of each chapter."""
+"""Locate the chapter materials: the Python guide, the tab folder of each chapter and the files a chapter includes."""
+import re
+
+from fences import fenced
 from overview import MODULES, ROOT
 
 GUIDE = ROOT / "pages/guide-00-python.qmd"
+# Quarto reads an include only when the line holds nothing else and has one space after {{< and before >}}:
+# {{< include /_includes/laplace/g/04-impulse/03-jumps.md >}}
+INCLUDE = re.compile(r"""^\s*\{\{< include\s+("[^"]*"|'[^']*'|[^"'\s]+)\s* >\}\}\s*$""")
 
 
 def chapter_folder(source):
@@ -10,3 +16,24 @@ def chapter_folder(source):
         return ROOT / "_includes/site/all/00-python"
     subject, *scope = source.parent.relative_to(MODULES).parts
     return ROOT / "_includes" / subject / (scope[0] if scope else "all") / source.stem.removeprefix(subject + "-")
+
+
+def prose(text, name=""):
+    """The lines of a file with the inside of every code block left empty. Raises fences.Unclosed."""
+    lines = text.splitlines()
+    for start, end, _ in fenced(text, name):
+        lines[start + 1:end] = [""] * (end - start - 1)
+    return lines
+
+
+def include(line, chapter):
+    """(path as written, file) when Quarto reads the line as an include, otherwise None.
+
+    As in Quarto, a path that starts with / is read from the project root and any other path from the
+    chapter's folder, also when the line is in a tab file.
+    """
+    match = INCLUDE.match(line)
+    if not match:
+        return None
+    written = match[1].strip("\"'")
+    return written, (ROOT / written[1:] if written.startswith("/") else chapter.parent / written).resolve()

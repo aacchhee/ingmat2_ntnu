@@ -18,7 +18,35 @@ import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 
-# reuse: burgers
+def flux_burgers(u):
+    """Fluksen f(u) for Burgers ligning."""
+    return 0.5 * u**2
+
+# Ett steg med Lax–Friedrichs-metoden for Burgers ligning.
+# u: array med løsningen ved tid t (på romgitteret)
+# dx: steglengde i rom
+# dt: steglengde i tid
+# Venstre og høyre er verdiene i ett ekstra punkt på hver side.
+def lax_friedrichs_step(u, dx, dt, venstre, hoyre):
+    if dx <= 0 or dt <= 0:
+        raise ValueError("Velg positive steg i rom og tid.")
+    utvidet = np.pad(np.asarray(u, dtype=float), 1, constant_values=(venstre, hoyre))
+    # For Burgers ligning er f'(u) = u. Ta med begge de ekstra naboene.
+    if dt/dx * np.max(np.abs(utvidet)) > 1 + 1e-12:
+        raise ValueError("Velg et mindre tidssteg for Burgers ligning.")
+    venstre_nabo, hoyre_nabo = utvidet[:-2], utvidet[2:]
+    return ((venstre_nabo + hoyre_nabo)/2
+            - dt/(2*dx) * (flux_burgers(hoyre_nabo) - flux_burgers(venstre_nabo)))
+
+# Partall gir like mange punkter på hver side av spranget ved x = 0.
+T = 1.6
+nt = 201
+xmin, xmax = -4.0, 4.0
+nx = 800
+t_grid = np.linspace(0.0, T, nt)
+x_grid = np.linspace(xmin, xmax, nx)
+dt = T / (nt - 1)
+dx = (xmax - xmin) / (nx - 1)
 
 # Bruk 0 til venstre og −1 fra og med x = 0.
 u0 = np.where(x_grid < 0, 0.0, -1.0)
