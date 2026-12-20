@@ -13,7 +13,7 @@ INCLUDE = re.compile(r"""^\s*\{\{< include\s+("[^"]*"|'[^']*'|[^"'\s]+)\s* >\}\}
 
 
 def chapter_folder(source):
-    """Use the source module's campus even when a course inherits the chapter."""
+    """Use the source module's campus even when a course uses a chapter from another campus."""
     if source == GUIDE:
         return ROOT / "_includes/site/all/00-python"
     try:

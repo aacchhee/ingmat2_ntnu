@@ -19,10 +19,15 @@ def module(name, seen=()):
     if not (directory / "module.yml").is_file():
         raise ValueError(f"Finner ikke modules/{name}/module.yml")
     config = read_yaml(directory / "module.yml")
-    parent = config.pop("extends", None)
-    if parent:
-        base = module(parent, (*seen, name))
-        config = {**base, **config, "overview": {**base["overview"], **config.get("overview", {})}}
+    if not isinstance(config, dict):  # an empty file or one with only comments
+        config = {}
+    origin = config.pop("chapters-from", None)
+    if origin:
+        shared = module(origin, (*seen, name))
+        config = {**shared, **config, "overview": {**shared["overview"], **config.get("overview", {})}}
+    if "chapters" not in config:
+        raise ValueError(f"modules/{name}/module.yml: skriv «chapters» eller «chapters-from», "
+                         f"for eksempel chapters-from: {name.split('/')[0]}/at")
     ids = config["chapters"]
     if not ids or len(set(ids)) != len(ids) or set(ids) != set(config["overview"]):
         raise ValueError(f"{name}: each chapter needs exactly one overview entry")
@@ -36,10 +41,10 @@ def module(name, seen=()):
             if not str(description.get(field) or "").strip():
                 raise ValueError(f"{name}/{chapter}: missing {field}")
         source = directory / f"{subject}-{number:02d}-{chapter}.qmd"
-        if not source.exists() and parent:
-            inherited = base["paths"].get(chapter)
-            if inherited and inherited.name == source.name:
-                source = inherited
+        if not source.exists() and origin:
+            shared_path = shared["paths"].get(chapter)
+            if shared_path and shared_path.name == source.name:
+                source = shared_path
         if not source.is_file():
             raise ValueError(f"modules/{name}/module.yml: kapitlet «{chapter}» trenger filen "
                              f"{source.relative_to(ROOT).as_posix()}")

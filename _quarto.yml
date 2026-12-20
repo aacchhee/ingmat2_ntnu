@@ -48,7 +48,8 @@ website:
         file: pages/guide-00-python.qmd
 
       # One section per module folder that holds chapters. modules/felles/g and modules/fourier/g
-      # only extend at, so Gjøvik reads the chapters listed here. Add a section when they get their own.
+      # take their chapters from at (chapters-from in module.yml), so Gjøvik reads the chapters
+      # listed here. Add a section as soon as one of them gets its first chapter file of its own.
       - section: "Fellesmodul"
         contents: "modules/felles/at/*.qmd"
       - section: "PDE · Ålesund og Trondheim"

@@ -10,8 +10,9 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
    `modules/laplace/g/laplace-04-impulse.qmd`. Modulene til emnet står i
    `courses/imag2012.yml`. Fanene ligger i
    `_includes/laplace/g/04-impulse/`, én Markdown-fil per fane. En modul der
-   `module.yml` bare har `extends`, bruker filene til modulen den utvider for
-   de kapitlene som ikke har en egen kapittelfil i mappen.
+   `module.yml` bare har `chapters-from`, for eksempel `chapters-from: felles/at`,
+   henter kapitlene og beskrivelsene fra den modulen, bortsett fra kapitlene som
+   har en egen kapittelfil med samme navn i mappen.
 2. **Rediger Markdown.** På GitHub bruker du blyanten i grenen `dev`. Lokalt
    bruker du en vanlig editor.
 3. **Sett opp maskinen én gang** (se [Bygg emnesidene lokalt](#bygg-emnesidene-lokalt)):
@@ -145,7 +146,7 @@ modules:
 
 Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
 fag i et emne. I fellesmodulen og fourieranalyse har `g/module.yml` bare
-`extends`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
+`chapters-from`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
 av et kapittel, kopierer du kapittelfilen med samme navn til `modules/<fag>/g/`
 og fanemappen til `_includes/<fag>/g/`. Bytt så `/_includes/<fag>/at/` med
 `/_includes/<fag>/g/` overalt i de kopierte filene. Et emne tar bare med
@@ -432,9 +433,9 @@ python scripts/check-setup.py      # tilleggene og Python-pakkene
 ### Fourieranalyse på alle tre studiesteder
 
 Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
-`modules/fourier/at/`. IMAG2012 og IMAG2022 henter dem med `extends` i
+`modules/fourier/at/`. IMAG2012 og IMAG2022 henter dem med `chapters-from` i
 `modules/fourier/g/module.yml`, bortsett fra kapitler som har en egen
-kapittelfil i `modules/fourier/g/`. Hvert av de fem ukekapitlene samler to
+kapittelfil med samme navn i `modules/fourier/g/`. Hvert av de fem ukekapitlene samler to
 forelesninger fra Ålesund. Bygg alle seks med
 `python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Lydforsøket lager tonene i nettleseren.
