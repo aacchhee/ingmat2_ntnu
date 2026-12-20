@@ -8,19 +8,19 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 
 ::: {.panel-tabset}
 
-## 6.1 Utslag og hastighet {#streng}
+## 6.1 Utslag og hastighet {#displacement}
 {{< include /_includes/pde/g2024/06-string/01-displacement.md >}}
 
-## 6.2 Tidssteg {#tidssteg}
+## 6.2 Tidssteg {#time-stepping}
 {{< include /_includes/pde/g2024/06-string/02-time-stepping.md >}}
 
-## 6.3 Refleksjon {#refleksjon}
+## 6.3 Refleksjon {#reflection}
 {{< include /_includes/pde/g2024/06-string/03-reflection.md >}}
 
-## 6.4 Stående bølger {#staaende}
+## 6.4 Stående bølger {#standing-waves}
 {{< include /_includes/pde/g2024/06-string/04-standing-waves.md >}}
 
-## 6.5 Ukesoppgave {#ukesoppgave}
+## 6.5 Ukesoppgave {#weekly-problem}
 {{< include /_includes/pde/g2024/06-string/05-weekly-problem.md >}}
 
 ## 6.6 Basic python {#basicpython quiz=basic-python}
@@ -29,5 +29,5 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 :::
 
 ::: {.lesson-related}
-**Se også** · [Likevekt](pde-03-plate.qmd#naboer) · [Varmeledning](pde-04-rod.qmd#varme) · [Transport](pde-05-flow.qmd#innlop) · [Fra rutenett til par](discrete-01-pairs.qmd)
+**Se også** · [Likevekt](pde-03-plate.qmd#laplace) · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Transport](pde-05-flow.qmd#inflow-outflow) · [Fra rutenett til par](discrete-01-pairs.qmd)
 :::

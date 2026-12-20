@@ -2,10 +2,10 @@
 
 `signal.lsim` beregner responsen fra verdier av et pådrag på et jevnt tidsnett som starter ved eller etter null. Mellom målepunktene bruker funksjonen som standard rette linjer. Vi tar med knekkene ved 1 og 4 sekunder i tidsnettet.
 
-I `tid, y, _` lagrer vi tidspunktene i `tid` og responsen i `y`. Understreken betyr at vi legger det tredje resultatet til side.
+`np.interp` trekker rette linjer mellom verdiene 0, 3, 0 og 0 ved 0, 1, 4 og 7 sekunder og gir pådraget i hvert tidspunkt i `t`. I `tid, y, _` lagrer vi tidspunktene i `tid` og responsen i `y`. Understreken betyr at vi legger det tredje resultatet til side.
 
 ```{pyodide-python}
-#| label: laplace-lsim
+#| label: laplace-response-lsim-pulse
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal
@@ -17,13 +17,13 @@ tid, y, _ = signal.lsim(modell, U=f, T=t)
 fig, ax = plt.subplots()
 ax.plot(t, f, label="Pådrag")
 ax.plot(tid, y, label="Respons")
-ax.set_xlabel("Tid (s)")
+ax.set(xlabel="Tid (s)", ylabel="Signal")
 ax.legend()
 ax.grid()
 plt.show()
 ```
 
-Sammenlign med [rampesvaret](laplace-04-impulse.qmd#puls). Bytt så ut linjen med `f = np.interp(...)` med `f = 20*np.sin(2*t)`. Hva ser du etter fem sekunder?
+Sammenlign med [responsen på trekantpulsen](laplace-04-impulse.qmd#pulse-response). Bytt så ut linjen med `f = np.interp(...)` med `f = 20*np.sin(2*t)`. Hva ser du etter fem sekunder?
 
 ### Hva blir igjen etter lang tid?
 

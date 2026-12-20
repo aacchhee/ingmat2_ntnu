@@ -48,12 +48,12 @@ f(t)&=2+B_1 e^{zt}+\overline{B_1}e^{\bar zt}.
 \end{aligned}
 $$
 
-Hvordan fikk vi $B_1$? Gang med $s-z$ og sett $s=z$ etter forkorting. Da får vi $B_1=(-z+4)/(z-\bar z)$. I $f(t)$ er de to siste leddene konjugerte for reell tid $t$. Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som `1j`.
+Hvordan fikk vi $B_1$? Her er $D=(s-z)(s-\bar z)$. Gang leddet $(-s+4)/D$ med $s-z$ og sett $s=z$ etter forkorting. Da får vi $B_1=(-z+4)/(z-\bar z)$. I $f(t)$ er de to siste leddene konjugerte for reell tid $t$. Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som `1j`.
 
 `t[::20]` velger hvert tjuende tidspunkt fra det første. Vi velger de samme plassene i `par.real` for å tegne punktene oppå kurven.
 
 ```{pyodide-python}
-#| label: laplace-komplekse
+#| label: laplace-inverse-complex-poles
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -67,7 +67,7 @@ print("Største avvik:", np.max(np.abs(par-reell)))
 fig, ax = plt.subplots()
 ax.plot(t, reell, label="Sinus og cosinus")
 ax.plot(t[::20], par.real[::20], "o", label="Konjugert par")
-ax.set_xlabel("Tid")
+ax.set(xlabel="Tid (s)", ylabel="f(t)")
 ax.legend()
 plt.show()
 ```

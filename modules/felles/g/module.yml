@@ -1,0 +1,6 @@
+# Gjøvik bruker kapitlene fra Ålesund og Trondheim, bortsett fra kapitlene som har en egen
+# kapittelfil med samme navn her. Trenger Gjøvik sin egen versjon av et kapittel, kopierer du kapittelfilen
+# hit og fanemappen til _includes/felles/g/. Bytt så /_includes/felles/at/ med
+# /_includes/felles/g/ overalt i de kopierte filene: et emne tar bare med kapitlets egen
+# fanemappe (se README.md).
+chapters-from: felles/at

@@ -1,6 +1,6 @@
 ### Samme form på et nytt sted
 
-Røret er 10 m langt. Posisjonen $x$ måles fra venstre ende. Fargen er sterkest ved $x=2$ m når vi starter. Vannet beveger seg mot høyre med hastighet $c=2$ m/s. Etter tre sekunder har toppen flyttet seg $2\cdot 3=6$ m og er ved $x=8$ m.
+Røret er 10 m langt. Posisjonen $x$ måles fra venstre ende. Fargen er sterkest ved $x=2$ m når vi starter. Vi antar at alt vannet beveger seg mot høyre med samme hastighet $c=2$ m/s. Etter tre sekunder har toppen flyttet seg $2\cdot 3=6$ m og er ved $x=8$ m.
 
 La $u(x,t)$ være fargestyrken. Skalaen går fra 0 for klart vann til 1 for den sterkeste fargen. Vi kaller fargestyrken ved start $f(x)$. For å finne fargen ved $x$ nå må vi spore vannet **bakover** til stedet det var ved start,
 
@@ -15,7 +15,7 @@ For vann som kommer inn etter start, antar vi her at fargen er null. Vi setter d
 Vi bruker en trekant som er null ved 1 og 3 m og har høyde 1 ved 2 m. `np.maximum` velger det største av to tall i hvert punkt. Slik unngår vi negative verdier utenfor trekanten.
 
 ```{pyodide-python}
-#| label: flow-g-flytt
+#| label: pde-flow-shifted-triangle
 import numpy as np
 import matplotlib.pyplot as plt
 

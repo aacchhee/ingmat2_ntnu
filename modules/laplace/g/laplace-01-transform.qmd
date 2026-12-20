@@ -6,16 +6,16 @@ En spenning stiger fra 0 til 3 volt på ett sekund. Så synker den jevnt til nul
 
 ::: {.panel-tabset}
 
-## 1.1 Fra $t$ til $s$ {#definisjon}
+## 1.1 Fra $t$ til $s$ {#definition}
 {{< include /_includes/laplace/g/01-transform/01-definition.md >}}
 
-## 1.2 Transformpar {#tabell}
+## 1.2 Transformpar {#pairs}
 {{< include /_includes/laplace/g/01-transform/02-pairs.md >}}
 
-## 1.3 Demping og forsinkelse {#skift}
+## 1.3 Demping og forsinkelse {#damping-delay}
 {{< include /_includes/laplace/g/01-transform/03-damping-delay.md >}}
 
-## 1.4 Trekantpulsen {#trekant}
+## 1.4 Trekantpulsen {#triangle-pulse}
 {{< include /_includes/laplace/g/01-transform/04-triangle-pulse.md >}}
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ En spenning stiger fra 0 til 3 volt på ett sekund. Så synker den jevnt til nul
 :::
 
 ::: {.lesson-related}
-**Se også** · [Regneregler](laplace-02-rules.qmd#skalering) · [Respons på en trekantpuls](laplace-04-impulse.qmd#puls)
+**Se også** · [Regneregler](laplace-02-rules.qmd#scaling) · [Respons på en trekantpuls](laplace-04-impulse.qmd#pulse-response)
 :::

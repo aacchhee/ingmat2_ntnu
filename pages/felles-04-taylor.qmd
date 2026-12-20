@@ -1,1 +1,0 @@
-{{< include /modules/felles/felles-04-taylor.qmd >}}

@@ -37,16 +37,22 @@ $$
 
 Her er $I_m$ identitetsmatrisen og $\vec e_i$ kolonne $i$ i denne matrisen. Leddet $\omega^2 I_m$ legger $\omega^2$ til hvert tall på hoveddiagonalen i $L$. Hvis vi bare har ett indre punkt, går begge randbidragene inn i den samme ligningen.
 
-Prøv først $\omega=1$ og $f(x)=0$. Sett så `omega = 0`. Kjenner du igjen den rette linjen fra [5.1](#pde-8-1)?
+Prøv først $\omega=1$ og $f(x)=0$. Sett så `omega = 0`. Kjenner du igjen den rette linjen fra [5.1](#boundary-values)?
 
 ```{pyodide-python}
-#| label: pde-at-poisson1d-fixed-boundaries
+#| label: pde-poisson1d-fixed-boundaries
 import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la
 
-# reuse: romgitter
-# reuse: matrise
+m = 4                              # antall indre punkter
+x = np.linspace(0, 1, m + 2)       # inkluderer randpunktene
+h = x[1] - x[0]                    # steglengde i rom
+L = (1 / h**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
 
 # Stasjonært randverdiproblem
 #   u''(x) + ω^2 u(x) = f(x),    x ∈ (0,1)

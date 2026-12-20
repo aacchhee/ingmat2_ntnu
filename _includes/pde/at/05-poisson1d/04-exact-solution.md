@@ -19,7 +19,7 @@ $$
 Vi legger inn kildeleddet i hvert indre punkt og trekker fra randbidragene. Sammenlign deretter den numeriske og den analytiske løsningen i de samme punktene.
 
 ```{pyodide-python}
-#| label: pde-at-poisson1d-exact-solution
+#| label: pde-poisson1d-exact-solution
 import numpy as np
 import matplotlib.pyplot as plt
 import numpy.linalg as la
@@ -30,7 +30,11 @@ m = 100                        # antall indre punkter
 x = np.linspace(0, 1, m + 2)   # inkluderer randpunktene
 h = x[1] - x[0]
 
-# reuse: matrise
+L = (1 / h**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
 
 # Poissonligningen u'' = f med kjente randverdier
 x_in = x[1:-1]
@@ -55,7 +59,7 @@ plt.legend()
 plt.show()
 ```
 
-**Prøv selv.** Kjør med `m = 9`, deretter `m = 19` og `m = 39`. Hver gang halverer du $h$. Del den forrige maksimalfeilen på den nye. Får du omtrent 4, slik vi ventet i [5.2](#pde-8-2)?
+**Prøv selv.** Kjør med `m = 9`, deretter `m = 19` og `m = 39`. Hver gang halverer du $h$. Del den forrige maksimalfeilen på den nye. Får du omtrent 4, slik vi ventet i [5.2](#matrix)?
 
 **Hvorfor valgte vi $\omega=0$?** For Poissonligningen bestemmer de to randverdiene integrasjonskonstantene entydig. I den mer generelle ligningen kan valget av $\omega$ spille en rolle. Hvis $\omega=\pi$ og $f=0$, oppfyller alle funksjonene
 

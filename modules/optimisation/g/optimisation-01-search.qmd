@@ -2,20 +2,20 @@
 title: "1 – Hvordan finner vi det beste valget?"
 ---
 
-Da vi undersøkte temperaturen i en stav, valgte vi noen få [målepunkter](pde-02-mesh.qmd). Nå skal vi velge ett punkt som gir lavest mulig kostnad. Hvor skal vi plassere en pilar under ei bru? Vi kan prøve noen plasseringer og velge den billigste. Hvordan vet vi om det finnes en bedre plassering mellom dem?
+Vi skal velge ett punkt som gir lavest mulig kostnad. Hvor skal vi plassere en pilar under ei bru? Vi kan prøve noen plasseringer og velge den billigste. Hvordan vet vi om det finnes en bedre plassering mellom dem?
 
 ::: {.panel-tabset}
 
-## 1.1 Hvor skal pilaren stå? {#opti-g-search-bru}
+## 1.1 Hvor skal pilaren stå? {#pillar}
 {{< include /_includes/optimisation/g/01-search/01-bridge.md >}}
 
-## 1.2 Punkt eller verdi? {#opti-g-search-min}
+## 1.2 Punkt eller verdi? {#point-or-value}
 {{< include /_includes/optimisation/g/01-search/02-minimiser.md >}}
 
-## 1.3 Gitter eller tilfeldige punkt? {#opti-g-search-gitter}
+## 1.3 Gitter eller tilfeldige punkt? {#grid-or-random}
 {{< include /_includes/optimisation/g/01-search/03-grid-search.md >}}
 
-## 1.4 Fire like gode løsninger? {#opti-g-search-start}
+## 1.4 Fire like gode løsninger? {#equal-minima}
 {{< include /_includes/optimisation/g/01-search/04-minima.md >}}
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ Da vi undersøkte temperaturen i en stav, valgte vi noen få [målepunkter](pde-
 :::
 
 ::: {.lesson-related}
-**Se også** · [Optimering på et område](felles-03-extrema.qmd#optimering) · [Gradientmetoden](optimisation-02-descent.qmd#opti-g-descent-steg)
+**Se også** · [Optimering på et område](felles-03-extrema.qmd#optimisation) · [Avstand mellom målepunkter](pde-02-mesh.qmd) · [Gradientmetoden](optimisation-02-descent.qmd#first-step)
 :::

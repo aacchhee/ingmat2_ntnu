@@ -6,19 +6,19 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 
 ::: {.panel-tabset}
 
-## 4.1 Strøm og bevaring {#pde-6-1}
+## 4.1 Strøm og bevaring {#conservation}
 {{< include /_includes/pde/at/04-waves/01-conservation.md >}}
 
-## 4.2 Burgers ligning {#pde-6-2}
+## 4.2 Burgers ligning {#burgers}
 {{< include /_includes/pde/at/04-waves/02-burgers.md >}}
 
-## 4.3 Hvordan sjokk oppstår {#pde-6-3}
+## 4.3 Hvordan sjokk oppstår {#shock-formation}
 {{< include /_includes/pde/at/04-waves/03-shock-formation.md >}}
 
-## 4.4 Sjokkets hastighet {#pde-6-4}
+## 4.4 Sjokkets hastighet {#shock-speed}
 {{< include /_includes/pde/at/04-waves/04-shock-speed.md >}}
 
-## 4.5 Fortynningsbølge {#pde-6-5}
+## 4.5 Fortynningsbølge {#rarefaction}
 {{< include /_includes/pde/at/04-waves/05-rarefaction.md >}}
 
 ## 4.6 Basic python {#basicpython quiz=basic-python}
@@ -27,5 +27,5 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 :::
 
 ::: {.lesson-related}
-**Se også** · [Lax–Friedrichs for transport](pde-03-transport.qmd#pde-3-3) · [Varmeligningen](pde-06-heat1d.qmd#pde-9-1)
+**Se også** · [Lax–Friedrichs for transport](pde-03-transport.qmd#numerical-transport) · [Varmeligningen](pde-06-heat1d.qmd#boundary-conditions)
 :::

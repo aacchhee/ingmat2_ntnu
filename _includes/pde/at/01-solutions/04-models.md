@@ -6,7 +6,7 @@ $$
 u_t + a(x,t)u_x = f(x,t)
 $$
 
-er lineær og førsteordens. Hastigheten $a(x,t)$ og kildeleddet $f(x,t)$ er gitt og er uavhengige av $u$. Når $f=0$ og hastigheten er konstant, kan vi sammenligne med [1.2](#pde-1-2). Flytter vi $c u_x$ til venstre i $u_t=c u_x$, får vi $u_t-c u_x=0$. Altså er $a=-c$.
+er lineær og førsteordens. Hastigheten $a(x,t)$ og kildeleddet $f(x,t)$ er gitt og er uavhengige av $u$. Når $f=0$ og hastigheten er konstant, kan vi sammenligne med [1.2](#transport). Flytter vi $c u_x$ til venstre i $u_t=c u_x$, får vi $u_t-c u_x=0$. Altså er $a=-c$.
 
 #### Schrödingers ligning
 

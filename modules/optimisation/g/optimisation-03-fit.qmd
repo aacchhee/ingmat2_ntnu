@@ -6,13 +6,13 @@ I forrige kapittel lette vi etter bunnen av en skål. Nå skal vi velge to tall 
 
 ::: {.panel-tabset}
 
-## 3.1 Avvik fra en linje {#avvik}
+## 3.1 Avvik fra en linje {#residuals}
 {{< include /_includes/optimisation/g/03-fit/01-residuals.md >}}
 
-## 3.2 Tre krav og to ukjente {#krav}
+## 3.2 Tre krav og to ukjente {#equations}
 {{< include /_includes/optimisation/g/03-fit/02-equations.md >}}
 
-## 3.3 Beste tilpasning {#linje}
+## 3.3 Beste tilpasning {#line-fit}
 {{< include /_includes/optimisation/g/03-fit/03-line-fit.md >}}
 
 ## 3.4 Basic python {#basicpython quiz=basic-python}
@@ -21,5 +21,5 @@ I forrige kapittel lette vi etter bunnen av en skål. Nå skal vi velge to tall 
 :::
 
 ::: {.lesson-related}
-**Se også** · [Gradientmetoden](optimisation-02-descent.qmd#opti-g-descent-steg) · [Linje eller parabel](optimisation-04-models.qmd#parabel)
+**Se også** · [Gradientmetoden](optimisation-02-descent.qmd#first-step) · [Linje eller parabel](optimisation-04-models.qmd#parabola)
 :::

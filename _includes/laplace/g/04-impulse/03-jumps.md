@@ -49,25 +49,25 @@ $$
 
 Les av hoppene og arealene til pilene i hver sin figur. Den skrå linjen i den øverste figuren gir i tillegg det konstante bidraget 2 til den deriverte på intervallet $(2,4)$.
 
-I den første løkken får `x` og `y` hver sin liste med koordinater. I den neste får `tid` og `pilvekt` ett tall hver. Det første paret `(0, 1)` gir en pil med vekt 1 ved tid 0.
+I den første løkken får `x` og `y` hver sin liste med koordinater. I den neste får `tid` og `pilvekt` ett tall hver. Det første paret `(0, 1)` gir en pil med vekt 1 ved tid 0. `hopp.annotate` tegner en pil uten tekst fra det andre punktet `(tid, 0)` til det første `(tid, pilvekt)`, og `arrowprops` velger pilspiss og farge.
 
 ```{pyodide-python}
-#| label: laplace-hopp
+#| label: laplace-impulse-jump-impulses
 import numpy as np
 import matplotlib.pyplot as plt
 
-fig, (signal, hopp) = plt.subplots(2, 1, sharex=True, layout="constrained")
+fig, (ax_signal, ax_hopp) = plt.subplots(2, 1, sharex=True, layout="constrained")
 for x, y in [([-1, 0], [0, 0]), ([0, 2], [1, 1]),
              ([2, 4], [4, 8]), ([4, 5], [0, 0])]:
-    signal.plot(x, y, color="tab:blue")
-signal.scatter([0, 2, 4], [1, 4, 0], color="tab:blue", zorder=3)
-signal.scatter([0, 2, 4], [0, 1, 8], facecolor="white", edgecolor="tab:blue", zorder=3)
-signal.set_ylabel("Signal")
-hopp.axhline(0, color="grey")
+    ax_signal.plot(x, y, color="tab:blue")
+ax_signal.scatter([0, 2, 4], [1, 4, 0], color="tab:blue", zorder=3)
+ax_signal.scatter([0, 2, 4], [0, 1, 8], facecolor="white", edgecolor="tab:blue", zorder=3)
+ax_signal.set_ylabel("Signal")
+ax_hopp.axhline(0, color="grey")
 for tid, pilvekt in [(0, 1), (2, 3), (4, -8)]:
-    hopp.annotate("", (tid, pilvekt), (tid, 0),
-                  arrowprops=dict(arrowstyle="->", color="tab:red"))
-    hopp.text(tid+0.1, pilvekt, str(pilvekt))
-hopp.set(xlabel="Tid (s)", ylabel="Impulsvekt", ylim=(-10, 5))
+    ax_hopp.annotate("", (tid, pilvekt), (tid, 0),
+                     arrowprops=dict(arrowstyle="->", color="tab:red"))
+    ax_hopp.text(tid+0.1, pilvekt, str(pilvekt))
+ax_hopp.set(xlabel="Tid (s)", ylabel="Impulsvekt", ylim=(-10, 5))
 plt.show()
 ```

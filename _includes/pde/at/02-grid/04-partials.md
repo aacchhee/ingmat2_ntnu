@@ -45,7 +45,7 @@ $$
 I koden under bruker vi forlengs differanser på flaten fra 2.1. I `Z[:, 1:]` betyr den første `:` alle rader, og `1:` velger alle kolonner fra og med kolonne 1. Derfor bruker `Z[:, 1:] - Z[:, :-1]` naboer i $x$-retningen. I `Z[1:, :] - Z[:-1, :]` tar vi differansen mellom rader, altså i $y$-retningen. Vi mister den siste kolonnen når vi tilnærmer $f_x$, og den siste raden når vi tilnærmer $f_y$.
 
 ```{pyodide-python}
-#| label: pde-at-grid-partials
+#| label: pde-grid-forward-partials
 import numpy as np
 import matplotlib.pyplot as plt
 # vi lager verdiene for x og y

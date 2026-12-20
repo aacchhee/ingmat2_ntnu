@@ -1,6 +1,6 @@
 ### Fra Poissonligningen til varmeligningen
 
-Vi går tilbake til en stav med lengde 1. I [kapittel 5](pde-05-poisson1d.qmd#pde-8-4) erstattet vi den andrederiverte med en differanse. Nå bruker vi den samme differansen ved hvert tidspunkt.
+Vi går tilbake til en stav med lengde 1. I [kapittel 5](pde-05-poisson1d.qmd#fixed-boundaries) erstattet vi den andrederiverte med en differanse. Nå bruker vi den samme differansen ved hvert tidspunkt.
 
 Vi deler staven inn i $m+1$ like lange stykker med lengde $h=1/(m+1)$. La $u_i(t)$ være tilnærmingen til $u(x_i,t)$ i punktet $x_i=ih$. Varmeligningen $u_t=c^2u_{xx}-f(x)$ gir da
 
@@ -32,11 +32,10 @@ $$
 Har vi bare ett indre punkt, trekker vi begge bidragene fra samme komponent. I likevekt står vi igjen med det lineære systemet $A\vec u=\vec F$.
 
 ```{pyodide-python}
-#| label: pde-at-heat1d-matrix
+#| label: pde-heat1d-rod-matrix
 import numpy as np
 import matplotlib.pyplot as plt
 
-# begin: stav
 # Vi har m indre punkter og to endepunkter.
 m = 20
 x = np.linspace(0, 1, m + 2)
@@ -61,7 +60,6 @@ def f(x):
 F = np.broadcast_to(f(x[1:-1]), (m,)).astype(float)
 F[0] -= c**2 * a / h**2
 F[-1] -= c**2 * b / h**2
-# end
 
 print("Størrelse på A:", A.shape)
 print("F =", F)

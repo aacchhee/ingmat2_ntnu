@@ -2,7 +2,7 @@
 
 For $\zeta>0$ kan vi sette $s=j\omega_0$ i standardformen. De to reelle leddene i nevneren opphever hverandre. Da blir $H(j\omega_0)=j/(2\zeta)$. Liten demping kan altså gi stor amplitude ved denne frekvensen.
 
-Hva om vi setter $\zeta=0$ helt nøyaktig? I kretsen svarer det til å fjerne grenen med motstanden, altså la $R$ gå mot uendelig med $L$ og $C$ faste. Med $R=0$ ville vi kortsluttet utgangen. Uten motstandsgrenen ligger polene ved $\pm j\omega_0$. Systemet oppfyller ikke lenger stabilitetskravet for snarveien i [kapittel 5](laplace-05-response.qmd#fase). Vi må finne hele responsen.
+Hva om vi setter $\zeta=0$ helt nøyaktig? I kretsen svarer det til å fjerne grenen med motstanden, altså la $R$ gå mot uendelig med $L$ og $C$ faste. Med $R=0$ ville vi kortsluttet utgangen. Uten motstandsgrenen ligger polene ved $\pm j\omega_0$. Systemet oppfyller ikke lenger stabilitetskravet for snarveien i [kapittel 5](laplace-05-response.qmd#gain-phase). Vi må finne hele responsen.
 
 La inngangen være $x(t)=A\sin(\omega_0t)$ fra $t=0$ og la systemet starte i ro. Det betyr null strøm i spolen og null spenning over kondensatoren ved $0^-$. Utgangsspenningen kan likevel begynne å endre seg umiddelbart. Da blir
 
@@ -31,14 +31,14 @@ $$
 y(t)=\frac A2\bigl(\sin(\omega_0t)+\omega_0t\cos(\omega_0t)\bigr).
 $$
 
-Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perioder $t=2\pi n/\omega_0$ er inngangen null, mens utgangen er $A\pi n$. Denne veksten er et eksempel på **resonans**. Med liten, positiv demping avtar transienten etter hvert, og amplituden holder seg begrenset.
+Deriverer du uttrykket, får du $y'(0^+)=A\omega_0$. Ved hvert helt antall perioder $t=2\pi n/\omega_0$ er inngangen null, mens utgangen er $A\pi n$. Denne veksten er et eksempel på **resonans**. Inngangen dytter i takt med kretsens egen svingning, så kretsen får mer energi for hver periode. Uten motstand går ingen energi tapt, og utslaget vokser. Med liten, positiv demping avtar transienten etter hvert. Til slutt tar motstanden ut like mye energi per periode som inngangen tilfører, og amplituden nærmer seg $|H(j\omega_0)|A=A/(2\zeta)$.
 
 ### Sammenlign med og uten demping
 
-Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene nesten like ut?
+Her velger vi $\omega_0=2$ rad/s for å se periodene tydelig. Med $A=1$ og $\zeta=0{,}1$ nærmer den dempede kurven seg amplituden 5. Prøv å endre `demping` fra `0.1` til `0.02`. Øk også antallet perioder. Hvor lenge ser kurvene med og uten demping nesten like ut?
 
 ```{pyodide-python}
-#| label: laplace-resonans
+#| label: laplace-filters-resonance-damping
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal
@@ -54,7 +54,8 @@ fig, ax = plt.subplots()
 ax.plot(t, uten, label="Uten demping")
 ax.plot(tid, y, label=f"Relativ demping {demping}")
 ax.plot(t[::400], uten[::400], "o", label="Hele perioder uten demping")
-ax.set_xlabel("Tid (s)")
+ax.plot(t, x, ":", label="Inngang")
+ax.set(xlabel="Tid (s)", ylabel="Spenning (V)")
 ax.legend()
 ax.grid()
 plt.show()

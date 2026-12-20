@@ -8,19 +8,19 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 
 ::: {.panel-tabset}
 
-## 3.1 Laplaces ligning {#naboer}
+## 3.1 Laplaces ligning {#laplace}
 {{< include /_includes/pde/g2024/03-plate/01-laplace.md >}}
 
-## 3.2 To ukjente {#system}
+## 3.2 To ukjente {#two-unknowns}
 {{< include /_includes/pde/g2024/03-plate/02-two-unknowns.md >}}
 
-## 3.3 Poissons ligning {#kilde}
+## 3.3 Poissons ligning {#poisson}
 {{< include /_includes/pde/g2024/03-plate/03-poisson.md >}}
 
-## 3.4 Temperaturkart {#temperaturkart}
+## 3.4 Temperaturkart {#heatmap}
 {{< include /_includes/pde/g2024/03-plate/04-heatmap.md >}}
 
-## 3.5 Ukesoppgave {#ukesoppgave}
+## 3.5 Ukesoppgave {#weekly-problem}
 {{< include /_includes/pde/g2024/03-plate/05-weekly-problem.md >}}
 
 ## 3.6 Basic python {#basicpython quiz=basic-python}
@@ -29,5 +29,5 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 :::
 
 ::: {.lesson-related}
-**Se også** · [Endring i stigning](pde-02-grid.qmd#pde-2-3) · [Varme i en stav](pde-04-rod.qmd#oppdater)
+**Se også** · [Endring i stigning](pde-02-grid.qmd#differences) · [Varme i en stav](pde-04-rod.qmd#euler)
 :::

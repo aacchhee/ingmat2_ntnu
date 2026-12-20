@@ -1,12 +1,12 @@
 ### Samme skål fra to vinkler
 
-Vi kan gjøre skålen fra fane 2.3 smalere ved å øke det positive tallet $b$ i
+Vi kan skrive skålene fra fane 2.1 og 2.3 som
 
 $$
 f(x,y)=(x-2)^2+b(y+1)^2+5.
 $$
 
-Vi starter i $(5,0)$. Blir veien ned kortest hvis vi hele tiden velger den retningen som er brattest akkurat der vi står?
+I fane 2.1 er $b=1$. I fane 2.3 er $b=4$, og skålen er smalere. Vi starter i $(5,0)$. Blir veien ned kortest hvis vi hele tiden velger den retningen som er brattest akkurat der vi står?
 
 ### Hvorfor går vi i sikksakk?
 
@@ -28,7 +28,7 @@ Følg den blå streken fra start. Hvor mange ganger krysser den linjen $y=-1$? K
 **Slik leser du tegnekoden.** Løkken tar de samme stegene som i fane 2.1. `xs.append(x)` og `ys.append(y)` legger de nye koordinatene bakerst i hver sin liste. Følg dem ned til `kart.plot`, som tegner punktene med linjestykker mellom. Koden for å vise den samme banen i tre dimensjoner er ferdig og kan stå uendret.
 
 ```{pyodide-python}
-#| label: opti-g-descent-bowl
+#| label: optimisation-descent-bowl-path
 import numpy as np
 import matplotlib.pyplot as plt
 

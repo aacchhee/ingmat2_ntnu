@@ -5,7 +5,7 @@ Sett hytta i origo og la veien følge linjen $x+y=2$. Vi måler begge koordinate
 - Målfunksjonen er $f(x,y)=x^2+y^2$.
 - Kravet $x+y=2$ er en **bibetingelse**. Bare punkter som oppfyller kravet er tillatt.
 
-[**Følg veien i to bilder.**]{#langs-veien} På kartet ser du veien og en sirkel med sentrum ved hytta. I romfiguren er høyden lik kvadratet av avstanden. Flytt punktet langs veien. Hvor er du lavest på den markerte kurven? Hvor mange steder treffer sirkelen veien da?
+[**Følg veien i to bilder.**]{#along-road} På kartet ser du veien og en sirkel med sentrum ved hytta. I romfiguren er høyden lik kvadratet av avstanden. Flytt punktet langs veien. Hvor er du lavest på den markerte kurven? Hvor mange steder treffer sirkelen veien da?
 
 {{< include /_includes/optimisation/g/05-constraints/road.html >}}
 
@@ -33,7 +33,7 @@ Flytter vi oss fra $x=1$ til $x=1{,}5$, må vi samtidig gå fra $y=1$ til $y=0{,
 Velg `x = 1.5` og sjekk radiusen mot tabellen. De tre linjene med `ax.plot` tegner veien, sirkelen og linjestykket fra hytta til veien. `aspect="equal"` gir samme målestokk på begge aksene.
 
 ```{pyodide-python}
-#| label: opti-g-constraints-vei
+#| label: optimisation-constraints-road-distance
 import numpy as np
 import matplotlib.pyplot as plt
 

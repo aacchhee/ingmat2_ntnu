@@ -1,1 +1,0 @@
-{{< include /modules/pde/at/pde-05-poisson1d.qmd >}}

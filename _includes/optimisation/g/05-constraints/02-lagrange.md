@@ -4,7 +4,7 @@ Skriv kravet som $g(x,y)=x+y-2=0$. Øker vi $x$ med 1 km, må vi redusere $y$ me
 
 I punktet $(1,1)$ er $\nabla f=(2,2)^T$. Også her får vi $\nabla f\cdot\vec v=2-2=0$. Veien og sirkelen har felles tangent, og begge gradientene står vinkelrett på denne tangenten.
 
-Hvorfor gjelder dette mer generelt? Langs en glatt nivåkurve er funksjonsverdien konstant. Endringsraten langs kurven er derfor null. I et punkt med tangentvektor $\vec v$ er denne raten [skalarproduktet](felles-02-partials.qmd#tema-2-3-3) av gradienten og $\vec v$. Dermed står en gradient som er ulik null, vinkelrett på nivåkurven.
+Hvorfor gjelder dette mer generelt? Langs en glatt nivåkurve er funksjonsverdien konstant. Endringsraten langs kurven er derfor null. I et punkt med tangentvektor $\vec v$ er denne raten [skalarproduktet](felles-02-partials.qmd#gradient-at-point) av gradienten og $\vec v$. Dermed står en gradient som er ulik null, vinkelrett på nivåkurven.
 
 I et ekstremalpunkt som ikke er et endepunkt på kurven, må også endringsraten til $f$ langs kurven være null. Når $\nabla g\ne 0$, må derfor $\nabla f$ være et multiplum av $\nabla g$, også når $\nabla f$ selv er null.
 
@@ -31,10 +31,12 @@ $$
 
 De to første ligningene gir $x=y$. Den siste gir da $x=y=1$ og $\lambda=2$. Vi kjenner igjen punktet fra forrige fane. Der viste vi også at det faktisk gir den minste avstanden.
 
-Endre `x` og `y` i programmet. Finn et punkt som oppfyller kravet om å ligge på veien, men som ikke oppfyller begge gradientligningene.
+Tallet $\lambda$ forteller i tillegg hvor raskt den minste verdien av $f$ endrer seg når vi endrer høyre side av kravet $x+y=2$. Flytter vi veien til $x+y=2{,}1$, blir det nærmeste punktet $x=y=1{,}05$. Den minste kvadrerte avstanden blir $2\cdot1{,}05^2=2{,}205$ km², omtrent $\lambda\cdot0{,}1=0{,}2$ km² mer enn før.
+
+Husk at $\lambda$ er ukjent, akkurat som $x$ og $y$. Endre `x` og `y` til et annet punkt på veien, for eksempel $(0,2)$. Prøv så flere verdier av `lam`. Finnes det en verdi som gir avvik null i begge gradientligningene?
 
 ```{pyodide-python}
-#| label: opti-g-constraints-lagrange
+#| label: optimisation-constraints-lagrange-check
 x, y = 1, 1
 lam = 2
 print("Avvik fra veikravet:", x+y-2)
@@ -42,4 +44,4 @@ print("Avvik i x-ligningen:", 2*x-lam)
 print("Avvik i y-ligningen:", 2*y-lam)
 ```
 
-Et null i første linje forteller bare at punktet er tillatt. Ved et punkt som $(0,2)$ kan vi fremdeles gå langs veien og komme nærmere hytta.
+Et null i første linje forteller bare at punktet er tillatt. I $(0,2)$ gir `lam = 0` avvik null i $x$-ligningen, og `lam = 4` gir avvik null i $y$-ligningen. Ingen verdi av $\lambda$ gir null i begge, så punktet er ingen kandidat. Fra $(0,2)$ kan vi fremdeles gå langs veien og komme nærmere hytta.

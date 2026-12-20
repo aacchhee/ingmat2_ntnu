@@ -13,7 +13,7 @@ Nå er gradienten $(2x-4,8(y+1))^T$. I $(3,2)$ er den $(2,24)^T$. Med $\alpha=1/
 Vi **halverer** $\alpha$ til vi finner en lavere verdi. Hvert forsøk starter fra det samme punktet. Hva blir den første verdien av $\alpha$ som virker?
 
 ```{pyodide-python}
-#| label: opti-g-descent-halver
+#| label: optimisation-descent-step-halving
 def f(x, y):
     return (x-2)**2 + 4*(y+1)**2 + 5
 

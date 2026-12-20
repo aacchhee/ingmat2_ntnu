@@ -19,7 +19,7 @@ Når $q=0$, får vi tilbake Laplaces ligning. Med $h=1$ cm og $q=15$ ved $a$ øk
 `imshow` gir hver temperatur en farge. Her tar vi med hele kanten. Rad 0 vises øverst, og kolonne 0 er lengst til venstre. Med `vmin=20` og `vmax=80` holder vi fargeskalaen fast fra 20 til 80 °C. Slik kan vi sammenligne kartene direkte når vi flytter varmekilden.
 
 ```{pyodide-python}
-#| label: plate-g-kilde
+#| label: pde-plate-move-source
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -6,19 +6,19 @@ Du står på en skråning. Du kjenner retningen som går brattest nedover der du
 
 ::: {.panel-tabset}
 
-## 2.1 Det første steget {#opti-g-descent-steg}
+## 2.1 Det første steget {#first-step}
 {{< include /_includes/optimisation/g/02-descent/01-first-step.md >}}
 
-## 2.2 Når kan vi stoppe? {#opti-g-descent-stopp}
+## 2.2 Når kan vi stoppe? {#stopping}
 {{< include /_includes/optimisation/g/02-descent/02-stopping.md >}}
 
-## 2.3 Kortere steg {#opti-g-descent-halvering}
+## 2.3 Kortere steg {#shorter-steps}
 {{< include /_includes/optimisation/g/02-descent/03-step-size.md >}}
 
-## 2.4 Newtons metode {#opti-g-descent-newton}
+## 2.4 Newtons metode {#newton}
 {{< include /_includes/optimisation/g/02-descent/04-newton.md >}}
 
-## 2.5 Veien ned i skålen {#opti-g-skaal}
+## 2.5 Veien ned i skålen {#descent-path}
 {{< include /_includes/optimisation/g/02-descent/05-descent-path.md >}}
 
 ## 2.6 Basic python {#basicpython quiz=basic-python}
@@ -27,5 +27,5 @@ Du står på en skråning. Du kjenner retningen som går brattest nedover der du
 :::
 
 ::: {.lesson-related}
-**Se også** · [Ulike startpunkt](optimisation-01-search.qmd#opti-g-search-start) · [Andrederivertstesten](felles-03-extrema.qmd#kritiske-punkt-fortsettelse) · [Minste kvadraters metode](optimisation-03-fit.qmd)
+**Se også** · [Ulike startpunkt](optimisation-01-search.qmd#equal-minima) · [Andrederivertstesten](felles-03-extrema.qmd#hessian) · [Minste kvadraters metode](optimisation-03-fit.qmd)
 :::

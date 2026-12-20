@@ -24,7 +24,7 @@ $$
 
 ### Finn prisene
 
-Den beste planen fra [kapittel 6](optimisation-06-linear.qmd#opti-g-hjorner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
+Den beste planen fra [kapittel 6](optimisation-06-linear.qmd#best-corner) bruker alle ressursene og lager begge produkter. For å treffe inntekten nøyaktig må vi da ha likhet i begge priskravene. Hvis én kassetype var verdsatt høyere, ville første ulikhet i beviset bli streng.
 
 $$
 \begin{gathered}
@@ -58,7 +58,7 @@ Det er ikke nødvendig at enkeltradene stemmer overens. Den første tabellen del
 Hva bør forskjellen mellom tilbudet og inntekten være? Kjør kontrollen. Prøv så å sette `v = 0.50` uten å endre `u`. Kan vi fortsatt bruke tilbudet som en øvre grense?
 
 ```{pyodide-python}
-#| label: opti-g-dual-kontroll
+#| label: optimisation-dual-both-sides
 x, y = 45, 75
 u = 12.50
 v = 0.625
@@ -78,4 +78,26 @@ Med de opprinnelige prisene er begge kontrollene sanne. Fabrikken kan oppnå 262
 
 At en tillatt plan gir høyst verdien av ethvert tillatt pristilbud, kalles **svak dualitet**. For et lineært problem med en endelig optimal løsning har dualproblemet samme optimale **verdi**. Det kalles **sterk dualitet**. Variablene kan måle helt forskjellige ting. Her måler vi kasser på den ene siden og priser på den andre.
 
+### Hva er ekstra kapasitet verdt?
+
 Plastprisen forklarer også resultatet med 8 kg ekstra plast i kapittel 6. Så lenge vi kan bruke opp begge ressursene ved å bytte mellom produktene, øker inntekten med $8\cdot 0{,}625=5$ kr. Når alle 120 plassene brukes til ølglass, gir mer plast ingen økning.
+
+Prisene $u=12{,}50$ og $v=0{,}625$ kalles **skyggepriser**. En skyggepris viser hvor mye den største inntekten øker når vi får én enhet mer av en ressurs. `linprog` finner skyggeprisene sammen med planen. De ligger i `svar.ineqlin.marginals`, i samme rekkefølge som radene i `A_ub`. Koden løser modellen fra [fane 6.3](optimisation-06-linear.qmd#linprog) på nytt. Kjør den og endre så `plasser` til 121. Hvor mye øker inntekten?
+
+```{pyodide-python}
+#| label: optimisation-dual-shadow-prices
+from scipy.optimize import linprog
+
+plasser = 120
+svar = linprog([-25, -20],
+               A_ub=[[1, 1], [20, 12]],
+               b_ub=[plasser, 1800],
+               bounds=(0, None), method="highs-ipm")
+
+x, y = svar.x
+print("Kasser med ølglass og champagneglass", x, y)
+print("Største inntekt i kr", -svar.fun)
+print("Marginalverdier for plass og plast", svar.ineqlin.marginals)
+```
+
+Marginalverdiene er $-12{,}5$ og $-0{,}625$. De har motsatt fortegn av $u$ og $v$ fordi `linprog` minimerer $-25x-20y$. Med 121 plasser lager vi 43,5 kasser ølglass og 77,5 kasser champagneglass. Inntekten blir 2637,50 kr, altså $u=12{,}50$ kr mer. Prisene gjelder bare så lenge den beste planen bruker opp begge ressursene. Med 1800 kg plast skjer det mellom 90 og 150 plasser. Med 120 plasser skjer det mellom 1440 og 2400 kg plast. Prøv også 151 plasser. Hva er en ekstra plass verdt nå? Ressursprisene $u$ og $v$ spiller samme rolle som Lagrange-multiplikatoren $\lambda$ i [kapittel 5](optimisation-05-constraints.qmd#lagrange). Begge forteller hvor raskt den beste verdien endrer seg når vi endrer høyre side av et krav.

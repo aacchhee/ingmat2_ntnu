@@ -24,7 +24,7 @@ For $r>1/2$ er $|1-4r|>1$. I et langt, vekslende mønster kan små feil dermed v
 Bruk $h=1$ cm og $\kappa=0{,}25$ cm²/s. Prøv `dt` lik 1, 2 og 3 sekunder. Se spesielt på vekten i midten.
 
 ```{pyodide-python}
-#| label: rod-g-steg
+#| label: pde-rod-stability-limit
 dt = 1
 r = 0.25*dt
 V, M, H = 20, 80, 20
@@ -35,3 +35,5 @@ print("Ny temperatur:", r*V + (1-2*r)*M + r*H)
 Med tre sekunder blir vekten i midten negativ. Vi får $-10$ grader ved første steg. Det er en feil i den numeriske beregningen. Det finnes ingen kjølekilde som kan forklare denne temperaturen.
 
 For å holde $r\leq 1/2$ må $\Delta t\leq h^2/(2\kappa)$. Hvis vi halverer avstanden mellom punktene, blir det største trygge tidssteget en firedel så stort. Derfor kan et finere gitter også bety mange flere steg i tid.
+
+I **implisitt Euler** bruker vi $V_{\text{ny}}-2M_{\text{ny}}+H_{\text{ny}}$ i stedet for $V-2M+H$. Da må vi løse et ligningssystem i hvert steg, slik vi gjorde i uke 2 og 3. Til gjengjeld har metoden ingen slik grense for tidssteget, men store steg gir fortsatt store feil.

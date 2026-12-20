@@ -6,6 +6,8 @@ on:
 
 jobs:
   reingest:
+    # Skipped unless the repository variable REINGEST is set to true, so no job waits for a runner.
+    if: vars.REINGEST == 'true'
     runs-on: self-hosted
     steps:
       - name: Re-ingest
