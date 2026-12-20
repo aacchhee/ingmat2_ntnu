@@ -218,7 +218,7 @@ kommer med i Jupyter.
 Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
 Etiketten har formen fag-kapittel-hva, med små engelske ord og bindestrek:
 modulmappen, for eksempel `optimisation` (`guide` i Python-veiledningen),
-kapittelmappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
+fanemappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
 `pde-transport-characteristic-lines`. Feilsøkingsoppgaven i et kapittel heter
 fag-kapittel-debug, for eksempel `fourier-series-debug`. Har to varianter av et
 kapittel ulike feilsøkingsoppgaver, får den ene et ord eller to om oppgaven foran

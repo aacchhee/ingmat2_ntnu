@@ -81,4 +81,4 @@ for n in [3, 6, 12, 24]:
     print("h =", 3/n, "cm:", round(verdi, 3), "°C. Feil:", round(eksakt - verdi, 3))
 ```
 
-Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#differences).
+Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#second-derivative).

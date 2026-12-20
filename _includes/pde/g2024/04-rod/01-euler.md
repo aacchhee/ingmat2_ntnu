@@ -9,7 +9,7 @@ $$
 =\kappa\frac{V-2M+H}{h^2}.
 $$
 
-På høyre side kjenner vi igjen [anslaget for den andrederiverte](pde-02-grid.qmd#differences). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
+På høyre side kjenner vi igjen [anslaget for den andrederiverte](pde-02-grid.qmd#second-derivative). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
 
 $$
 \begin{aligned}

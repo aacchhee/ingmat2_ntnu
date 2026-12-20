@@ -41,7 +41,7 @@ $$
 Tegn kurvene sammen. I `trekant(rampe, t)` gir vi Python selve funksjonen `rampe` og tidspunktene `t`. Bytter vi ut `rampe` med `g`, får vi responsen. Legg merke til tidspunktet for hver topp og hva som skjer med $y$ etter fire sekunder.
 
 ```{.pyodide-python}
-#| label: laplace-impulse-ramp-response
+#| label: laplace-impulse-triangle-response
 import numpy as np
 import matplotlib.pyplot as plt
 

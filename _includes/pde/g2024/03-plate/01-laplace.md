@@ -6,7 +6,7 @@ $$
 u_{xx}+u_{yy}=0.
 $$
 
-Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](pde-02-grid.qmd#differences) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
+Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](pde-02-grid.qmd#second-derivative) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
 
 $$
 \begin{aligned}

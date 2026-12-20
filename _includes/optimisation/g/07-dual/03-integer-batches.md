@@ -51,7 +51,7 @@ Sjekk siste rad. Hvilken maskin hindrer oss i å lage et parti av type 2 når $x
 Maskin A har tid til høyst tre partier totalt. Det holder derfor å prøve tallene 0, 1, 2 og 3 for hver variabel. I Python gir `range(4)` akkurat disse fire tallene. For hvert valg av `x` prøver den indre løkken alle fire verdiene av `y`.
 
 ```{.pyodide-python}
-#| label: optimisation-dual-every-batch
+#| label: optimisation-dual-integer-plans
 print("x  y  inntekt i kr")
 for x in range(4):
     for y in range(4):

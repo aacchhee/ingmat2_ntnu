@@ -10,7 +10,7 @@ $$
 
 Her er $q$ tilført effekt per lengdeenhet delt på $K$. Enheten er °C/cm². En positiv kilde gir negativ andrederivert. Temperaturen kan da få en topp inne i staven.
 
-Bruk $h=1$ cm og $q=2$ overalt. Vi kaller den ukjente temperaturen i punkt $x_i=ih$ for $u_i$. Med [andre differanser](#differences) får vi
+Bruk $h=1$ cm og $q=2$ overalt. Vi kaller den ukjente temperaturen i punkt $x_i=ih$ for $u_i$. Med [andre differanser](#second-derivative) får vi
 
 $$
 -u_{i-1}+2u_i-u_{i+1}=h^2q_i.

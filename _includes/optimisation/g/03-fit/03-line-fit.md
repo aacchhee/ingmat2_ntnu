@@ -39,7 +39,7 @@ Her har $A$ radene $[t_i,1]$, så den ene kolonnen er tidene og den andre bare e
 Hvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i `maalt` fra 3 til 4.
 
 ```{.pyodide-python}
-#| label: optimisation-fit-normal-equations
+#| label: optimisation-fit-least-squares
 import numpy as np
 
 maalt = [1, 1, 3, 2, 3]
