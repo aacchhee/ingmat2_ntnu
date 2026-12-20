@@ -20,7 +20,7 @@ Alle planer som gir samme inntekt $I$, ligger på linjen $y=(I-25x)/20$. Ved 240
 Når inntekten øker til 2700 kr, blir de nye skjæringspunktene $(0,135)$ og $(108,0)$. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Endre bare `valgt_inntekt` fra 2400 til 2700. `np.minimum` velger den laveste grensen for hvert $x$. `ax.fill_between` farger området fra null til denne grensen der grensen er minst null.
 
 ```{pyodide-python}
-#| label: opt-linear-feasible-region
+#| label: optimisation-linear-feasible-region
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -22,7 +22,7 @@ For $d=\pi$ og $g(t)=\cos t$ blir svaret $-1$. Impulsen er en distribusjon. Vi b
 
 ### Hva er transformen?
 
-Sett $g(t)=e^{-j\omega t}$. Da får vi $\delta(t-d)\longleftrightarrow e^{-j\omega d}$. For $d=0$ blir transformen 1 ved alle frekvenser. [Dualitet](#invers) gir den motsatte sammenhengen $1\longleftrightarrow 2\pi\delta(\omega)$. En konstant på 5 gir altså $10\pi\delta(\omega)$.
+Sett $g(t)=e^{-j\omega t}$. Da får vi $\delta(t-d)\longleftrightarrow e^{-j\omega d}$. For $d=0$ blir transformen 1 ved alle frekvenser. [Dualitet](#inverse) gir den motsatte sammenhengen $1\longleftrightarrow 2\pi\delta(\omega)$. En konstant på 5 gir altså $10\pi\delta(\omega)$.
 
 ### En annen tolkning av integralet
 

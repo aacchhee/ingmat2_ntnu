@@ -1,8 +1,8 @@
 ::: {.lesson-jumps}
-[Funksjoner generelt](#funksjoner-generelt) · [Endelige mengder](#finite-sets) · [Lineære transformasjoner](#linear-maps) · [Differensialligninger](#differential-equations) · [Flere variabler](#funksjoner-av-flere-variable)
+[Funksjoner generelt](#domain-range) · [Endelige mengder](#finite-sets) · [Lineære transformasjoner](#linear-maps) · [Differensialligninger](#differential-equations) · [Flere variabler](#several-variables)
 :::
 
-### Definisjonsmengde og verdimengde {#funksjoner-generelt}
+### Definisjonsmengde og verdimengde {#domain-range}
 
 Her kommer en påminnelse av diverse begrep rundt funksjoner som vi lærte i matematikk 1. Mer informasjon om begrepene kan du finne ved å lese [her](https://math.libretexts.org/Bookshelves/Linear_Algebra/Interactive_Linear_Algebra_(Margalit_and_Rabinoff)/03%3A_Linear_Transformations_and_Matrix_Algebra/3.01%3A_Matrix_Transformations).
 
@@ -92,7 +92,7 @@ Løsningen er $\vec{x}(t)=(\cos t,-\sin t)^T$. Prøv å sette den inn i systemet
 
 ##### Oppgave om løsningskurver
 
-Er du ny i Python? Les gjerne siden [Python i nettleseren](guide-00-python.qmd#python-i-nettleseren) og prøv [de første kodevinduene i 1.2](#kurveplott) først. Bruk en ny kodeblokk i 1.2 til å tegne grafene i de tre oppgavene her.
+Er du ny i Python? Les gjerne siden [Python i nettleseren](guide-00-python.qmd#run) og prøv [de første kodevinduene i 1.2](#curves) først. Bruk en ny kodeblokk i 1.2 til å tegne grafene i de tre oppgavene her.
 
 1. Plott løsningen $y(x)=2J_1(x)$ på intervallet $[-2,2]$. Anslå den største verdien på intervallet. Til tegningen kan du bruke tilnærmingen
 
@@ -107,7 +107,7 @@ Er du ny i Python? Les gjerne siden [Python i nettleseren](guide-00-python.qmd#p
    $$
    Sjekk at $y(x)=\tan x$ er en løsning. Finn det største åpne intervallet som inneholder $0$ og der løsningen er definert. Plott grafen med endepunkter et lite stykke innenfor intervallet. Hvorfor går det galt hvis du tar med selve grensene? Hva er verdimengden når vi velger $\mathbb R$ som verdiområde?
 
-### Funksjoner av flere variabler {#funksjoner-av-flere-variable}
+### Funksjoner av flere variabler {#several-variables}
 
 I matematikk 2 arbeider vi særlig med *skalare funksjoner* av flere variabler. En slik funksjon $f:D\to\mathbb R$ tar inn et punkt $\vec{x}=(x_1,\ldots,x_n)$ i en mengde $D\subseteq\mathbb R^n$ og gir oss ett tall.
 

@@ -1,11 +1,11 @@
-I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi svaret tilbake. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+I oppgave 1–3 erstatter du `pass` med din egen kode. Bruk `return` for å gi svaret tilbake. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 #### 1. Er gradienten liten?
 
 Funksjonen `stopp(gx, gy, tol)` skal avgjøre om vi kan stoppe gradientmetoden, slik vi gjør i [fane 2.2](#stopping). Her er `gx` og `gy` de to komponentene av gradienten, og `tol` er en positiv toleranse. Lengden av gradienten er $\sqrt{g_x^2+g_y^2}$. Returner `True` hvis lengden er strengt mindre enn `tol`, ellers `False`. Bruk `sqrt` fra `math` til kvadratroten, som i fane 2.2. For eksempel har gradienten $(3,4)$ lengden $\sqrt{9+16}=5$. Derfor skal `stopp(3, 4, 6)` gi `True`, mens `stopp(3, 4, 5)` skal gi `False`.
 
 ```{py-exercise}
-#| label: opt-descent-small-gradient
+#| label: optimisation-descent-small-gradient
 #| caption: Er gradienten liten?
 #| task: "Funksjonen stopp(gx, gy, tol) skal avgjøre om vi kan stoppe gradientmetoden, slik vi gjør i fane 2.2. Her er gx og gy de to komponentene av gradienten, og tol er en positiv toleranse. Lengden av gradienten er $\\sqrt{g_x^2+g_y^2}$. Returner True hvis lengden er strengt mindre enn tol, ellers False. Bruk sqrt fra math til kvadratroten, som i fane 2.2. For eksempel har gradienten $(3,4)$ lengden $\\sqrt{9+16}=5$. Derfor skal stopp(3, 4, 6) gi True, mens stopp(3, 4, 5) skal gi False."
 from math import sqrt
@@ -43,7 +43,7 @@ Funksjonen `etter_n_steg(punkt, alfa, n)` skal ta `n` steg med gradientmetoden p
 Bruk en `for`-løkke med `range(n)`. I hvert steg henter du koordinatene med `x, y = punkt`. Lag så gradienten $\nabla f=(2x-4,\,2y+2)$ som en NumPy-array `g` med `np.array`. Det nye punktet er `punkt - alfa*g`. Da regner NumPy ut begge koordinatene på én gang. For eksempel skal `etter_n_steg(np.array([3.0, 2.0]), 0.25, 2)` gi `[2.25, -0.25]`. Det første steget går til $(2{,}5;\,0{,}5)$, som i fane 2.1.
 
 ```{py-exercise}
-#| label: opt-descent-several-steps
+#| label: optimisation-descent-several-steps
 #| caption: Flere steg mot bunnen
 #| task: "Funksjonen etter_n_steg(punkt, alfa, n) skal ta n steg med gradientmetoden på skålen $f(x,y)=(x-2)^2+(y+1)^2+5$, slik løkken i fane 2.1 gjør. Her er punkt en NumPy-array med koordinatene $x$ og $y$, alfa er en positiv skrittfaktor, og n er et helt tall med $n\\ge 1$. Returner punktet etter det siste steget som en NumPy-array med to tall. Bruk en for-løkke med range(n). I hvert steg henter du koordinatene med x, y = punkt. Lag så gradienten $\\nabla f=(2x-4,\\,2y+2)$ som en NumPy-array g med np.array. Det nye punktet er punkt - alfa*g. Da regner NumPy ut begge koordinatene på én gang. For eksempel skal etter_n_steg(np.array([3.0, 2.0]), 0.25, 2) gi [2.25, -0.25]. Det første steget går til $(2{,}5;\\,0{,}5)$, som i fane 2.1."
 import numpy as np
@@ -87,7 +87,7 @@ Funksjonen `beste_alfa(x, y, n)` skal finne skrittfaktoren som gir lavest høyde
 Gradienten i punktet $(x,y)$ har komponentene $g_x=2x-4$ og $g_y=8(y+1)$. Kall dem `gx` og `gy`. Lag skrittfaktorene med `alfaer = np.linspace(0, 0.5, n)`. Da er `x - alfaer*gx` en NumPy-array med de nye $x$-verdiene for alle skrittfaktorene. Gjør det samme for $y$. Regn så ut høyden $f$ i alle prøvepunktene på én gang, slik vi regnet ut høyden på hele gitteret i [fane 1.3](optimisation-01-search.qmd#grid-or-random). Med `np.argmin` finner du plassen til den laveste høyden, som i [fane 1.2](optimisation-01-search.qmd#point-or-value). Returner skrittfaktoren på den plassen. For eksempel skal `beste_alfa(3, 2, 5)` gi 0,125. Gradienten i $(3,2)$ er $(2,24)$. Skrittfaktorene er da 0; 0,125; 0,25; 0,375 og 0,5. Av dem gir 0,125 lavest høyde, nemlig 5,5625.
 
 ```{py-exercise}
-#| label: opt-descent-best-alpha
+#| label: optimisation-descent-best-alpha
 #| caption: Beste skrittfaktor på et gitter
 #| task: "Funksjonen beste_alfa(x, y, n) skal finne skrittfaktoren som gir lavest høyde etter ett steg i den smale dalen $f(x,y)=(x-2)^2+4(y+1)^2+5$ fra fane 2.3. Der godtar halveringen den første skrittfaktoren som gir nedgang, men et kortere steg kan gi enda lavere høyde. Nå prøver vi n skrittfaktorer på én gang. Returner den beste skrittfaktoren som et tall. Her er n et helt tall med $n\\ge 2$. Gradienten i punktet $(x,y)$ har komponentene $g_x=2x-4$ og $g_y=8(y+1)$. Kall dem gx og gy. Lag skrittfaktorene med alfaer = np.linspace(0, 0.5, n). Da er x - alfaer*gx en NumPy-array med de nye $x$-verdiene for alle skrittfaktorene. Gjør det samme for $y$. Regn så ut høyden $f$ i alle prøvepunktene på én gang, slik vi regnet ut høyden på hele gitteret i fane 1.3. Med np.argmin finner du plassen til den laveste høyden, som i fane 1.2. Returner skrittfaktoren på den plassen. For eksempel skal beste_alfa(3, 2, 5) gi 0,125. Gradienten i $(3,2)$ er $(2,24)$. Skrittfaktorene er da 0; 0,125; 0,25; 0,375 og 0,5. Av dem gir 0,125 lavest høyde, nemlig 5,5625."
 import numpy as np
@@ -136,7 +136,7 @@ Funksjonen `newton_iterasjon(x, n)` skal bruke Newtons metode fra [fane 2.4](#ne
 Startkoden regner ut `forste` og `andre` bare én gang, i startpunktet. Derfor tar den like lange steg hele tiden. I fane 2.4 regner vi ut helningen og krumningen på nytt etter hvert steg. Endre programmet slik at `forste` og `andre` blir regnet ut i punktet der vi står, før hvert steg. For eksempel gir ett steg fra $x=2$ posisjonen $2-30/50=1{,}4$, og det gjør startkoden også. Men `newton_iterasjon(2, 2)` skal gi omtrent 1,0953, fordi det andre steget starter i $1{,}4$. Startkoden gir 0,8.
 
 ```{py-exercise}
-#| label: opt-descent-newton-iteration
+#| label: optimisation-descent-newton-iteration
 #| caption: Newtons metode i flere steg
 #| task: "Funksjonen newton_iterasjon(x, n) skal bruke Newtons metode fra fane 2.4 for å finne bunnen av $f(x)=x^4+x^2-6x$. Her er $f'(x)=4x^3+2x-6$ og $f''(x)=12x^2+2$. Bunnen ligger i $x=1$, der $f'(1)=0$. Ett Newton-steg er $x_{\\text{ny}}=x-f'(x)/f''(x)$. Funksjonen starter i tallet x, tar n Newton-steg og skal returnere den nye posisjonen som et tall. Her er n et helt tall med $n\\ge 0$. Startkoden regner ut forste og andre bare én gang, i startpunktet. Derfor tar den like lange steg hele tiden. I fane 2.4 regner vi ut helningen og krumningen på nytt etter hvert steg. Endre programmet slik at forste og andre blir regnet ut i punktet der vi står, før hvert steg. For eksempel gir ett steg fra $x=2$ posisjonen $2-30/50=1{,}4$, og det gjør startkoden også. Men newton_iterasjon(2, 2) skal gi omtrent 1,0953, fordi det andre steget starter i $1{,}4$. Startkoden gir 0,8."
 def newton_iterasjon(x, n):
@@ -180,7 +180,7 @@ Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på 
 For eksempel skal `gradientmetoden(3, 2, 2, 0.01)` gi 2. I det første steget går vi fra $(3,2)$ til $(2,-4)$, og høyden synker fra 24 til 23. I det andre steget gir $\alpha=0{,}5$ punktet $(2,2)$, som også har høyde 23. Da halverer vi, og $\alpha=0{,}25$ gir bunnen $(2,-1)$. Startkoden hopper i stedet mellom $(2,-4)$ og $(2,2)$ og gir 100.
 
 ```{py-exercise}
-#| label: opt-descent-gradient-method
+#| label: optimisation-descent-gradient-method
 #| caption: Gradientmetoden med halvering
 #| task: "Funksjonen gradientmetoden(x, y, b, tol) skal kjøre hele gradientmetoden, med stopptesten fra fane 2.2 og halveringen fra fane 2.3 i samme løkke. Den bruker skålen $f(x,y)=(x-2)^2+b(y+1)^2+5$ fra fane 2.5, der $b$ er et positivt tall. Gradienten er $(2(x-2),\\,2b(y+1))$. Funksjonen starter i $(x,y)$ og skal returnere antall steg før lengden av gradienten blir mindre enn den positive toleransen tol. Hvis vi når grensen på 100 steg, returnerer den 100. I programmet er punktet punkt og gradienten g NumPy-arrayer, og gammel er høyden i punktet der vi står. Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på ett steg. For $b=2$ hopper $y$ fram og tilbake, og startkoden når grensen. Bytt ut linjen punkt = punkt - alfa*g med halveringen fra fane 2.3. Prøv punktet punkt - alfa*g. Høyden der regner du ut med samme formel som gammel. Hvis den er strengt lavere enn gammel, flytter vi dit. Ellers halverer vi alfa og prøver på nytt fra det samme punktet. Bruk en for-løkke med 30 forsøk og break. Behold linjen alfa = 0.5 der den står, foran den nye løkken. Da starter hvert nytt steg med 0,5. For eksempel skal gradientmetoden(3, 2, 2, 0.01) gi 2. I det første steget går vi fra $(3,2)$ til $(2,-4)$, og høyden synker fra 24 til 23. I det andre steget gir $\\alpha=0{,}5$ punktet $(2,2)$, som også har høyde 23. Da halverer vi, og $\\alpha=0{,}25$ gir bunnen $(2,-1)$. Startkoden hopper i stedet mellom $(2,-4)$ og $(2,2)$ og gir 100."
 import numpy as np
@@ -249,14 +249,14 @@ def gradientmetoden(x, y, b, tol):
         punkt = prove
     return maks_steg
 ```
-### 6. Feilsøking – Nede i dalen uten å stoppe {#feilsoking}
+### 6. Feilsøking – Nede i dalen uten å stoppe {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
 Programmet bruker gradientmetoden på skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Start, skrittfaktor og toleranse er de samme som i fane 2.2. Programmet skal derfor stoppe etter 10 steg. Nå går det helt til grensen på 30 steg, selv om punktet kommer nær bunnen $(2,-1)$ lenge før. Finn ut hvorfor det ikke stopper tidligere, og rett feilen. Kjør også med `tol = 0.001`. Hvor mange steg venter du da?
 
 ```{pyodide-python}
-#| label: opt-descent-debug
+#| label: optimisation-descent-debug
 #| task: "Programmet bruker gradientmetoden på skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Start, skrittfaktor og toleranse er de samme som i fane 2.2. Programmet skal derfor stoppe etter 10 steg. Nå går det helt til grensen på 30 steg, selv om punktet kommer nær bunnen $(2,-1)$ lenge før. Finn ut hvorfor det ikke stopper tidligere, og rett feilen. Kjør også med `tol = 0.001`. Hvor mange steg venter du da? Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

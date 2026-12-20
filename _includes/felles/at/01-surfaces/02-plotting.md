@@ -1,12 +1,12 @@
 ::: {.lesson-jumps}
-[Kurver](#kurveplott) · [Kurver i rommet](#kurveplott-i-rommet) · [Overflateplott](#overflateplott) · [Nivåkurver](#nivåkurveplott) · [Varmeplott](#varmeplott)
+[Kurver](#curves) · [Kurver i rommet](#space-curve) · [Overflateplott](#surface-plot) · [Nivåkurver](#level-curves) · [Varmeplott](#heatmap)
 :::
 
 En kurve viser hvor et punkt beveger seg. En flate viser hvor høyt vi er på ulike steder. Vi begynner med to tall om gangen. Etterpå skal vi se hvordan det samme landskapet kan tegnes som en flate, med høydekurver eller med farger.
 
 Vi bruker NumPy til å regne og Matplotlib til å tegne. Hvert kodevindu kan kjøres for seg.
 
-### Kurver i planet og i rommet {#kurveplott}
+### Kurver i planet og i rommet {#curves}
 
 #### Fra et tall til et punkt
 
@@ -89,7 +89,7 @@ plt.axis("equal")
 plt.show()
 ```
 
-#### En romkurve {#kurveplott-i-rommet}
+#### En romkurve {#space-curve}
 Med én koordinat til kan vi også beskrive høyden. Sett $r=1+t^2/(4\pi^2)$. Nå lar vi
 
 $$
@@ -127,7 +127,7 @@ Partikkelen følger en spiral. På én omdreining endres høyden like mye uanset
 
 Et punkt på et kart har to koordinater. Kjenner vi i tillegg høyden $z=f(x,y)$, kan vi tegne punktet $(x,y,z)$ i rommet. Alle disse punktene danner grafen til $f$.
 
-#### Overflateplott {#overflateplott}
+#### Overflateplott {#surface-plot}
 
 Vi skal bruke samme funksjon i tre figurer. For å gjøre uttrykket lettere å lese deler vi det i to faktorer.
 
@@ -175,7 +175,7 @@ plt.show()
 
 Avstanden mellom to nabopunkter langs $x$-aksen er $6/40=0{,}15$. Er $x=-0{,}22$ med i rutenettet? Hvorfor kan det høyeste punktet i plottet ligge litt ved siden av den virkelige toppen? Prøv å bytte ut 41 med 121 langs begge aksene. Sammenlign tallene i utskriften. Tegningen kan vise færre punkter enn vi har regnet ut.
 
-#### Nivåkurver {#nivåkurveplott}
+#### Nivåkurver {#level-curves}
 
 Alle punktene $(x,y)$ som oppfyller $g(x,y)=c$, utgjør *nivåmengden* til $g$ for verdien $c$. Når punktene danner en kurve, kaller vi den en *nivåkurve*.
 
@@ -185,7 +185,7 @@ $$g(x,y)=x^2+y^2$$
 
 nivåkurven $x^2+y^2=1$ når $c=1$. Det er en sirkel med sentrum i origo og radius $1$. For $c=0$ består nivåmengden bare av origo, og for $c<0$ er den tom.
 
-[**Fra flate til kart.**]{#vannkant} Tenk deg at skålen fylles med vann. Vannkanten har samme høyde hele veien rundt. Endre høyden $c$ og se hvor kanten havner på kartet. Hva skjer med radien når høyden øker fra $0{,}5$ til $2$?
+[**Fra flate til kart.**]{#water-level} Tenk deg at skålen fylles med vann. Vannkanten har samme høyde hele veien rundt. Endre høyden $c$ og se hvor kanten havner på kartet. Hva skjer med radien når høyden øker fra $0{,}5$ til $2$?
 
 {{< include /_includes/felles/at/01-surfaces/level.html >}}
 
@@ -205,7 +205,7 @@ plt.axis("equal")
 plt.show()
 ```
 
-Vi kan også tegne høydekurver for flaten fra [overflateplottet](#overflateplott). På et turkart følger høydekurvene steder med samme høyde over havet. Vi har valgt høyder med $0{,}3$ mellom hvert nivå. Når kurver for to påfølgende nivåer ligger tett, endrer høyden seg raskt over en kort avstand. Hvor ville det vært bratt å gå? Nå skriver vi også høydene på kurvene med `plt.clabel`. Med `plt.axis("scaled")` beholder vi både kartutsnittet og lik målestokk på aksene.
+Vi kan også tegne høydekurver for flaten fra [overflateplottet](#surface-plot). På et turkart følger høydekurvene steder med samme høyde over havet. Vi har valgt høyder med $0{,}3$ mellom hvert nivå. Når kurver for to påfølgende nivåer ligger tett, endrer høyden seg raskt over en kort avstand. Hvor ville det vært bratt å gå? Nå skriver vi også høydene på kurvene med `plt.clabel`. Med `plt.axis("scaled")` beholder vi både kartutsnittet og lik målestokk på aksene.
 
 ```{pyodide-python}
 #| label: felles-surfaces-contour-map
@@ -225,7 +225,7 @@ plt.axis("scaled")
 plt.show()
 ```
 
-#### Fargekart {#varmeplott}
+#### Fargekart {#heatmap}
 Et *fargekart*, også kalt et *varmeplott*, viser funksjonsverdier med farger. Fargeskalaen ved siden av kartet lar oss lese av omtrentlige høyder. Punkter med samme farge kan ha litt ulike verdier.
 
 Vi bruker samme rektangel og samme funksjon som i nivåkurvekartet. Her fargelegger `plt.pcolormesh` rutene, og `plt.colorbar()` viser fargeskalaen. Sammenlign plasseringen av de høyeste punktene i de to kartene.
@@ -251,7 +251,7 @@ plt.show()
 Tenk deg at vi varmer opp en stålplate langs kantene. Hvis $f(x,y)$ beskriver temperaturen i punktet $(x,y)$ på platen, kan vi bruke et slikt fargekart til å se hvor platen er varmest.
 
 #### Oppgave om overflater og fargekart
-Koden tegner et fargekart for `z = X + Y`. Prøv først å forutsi hvor fargen er lysest. Endre så **bare høyden** til $g(x,y)=x^2+y^2$. Bruk store bokstaver for `X` og `Y` i koden. Hvilken farge får bunnen? Hvor i fargekartet kjenner du igjen sirklene fra [vannkanten](#vannkant)? Tegn til slutt grafen til $g$ som en flate i en ny kodeblokk. Bruk `ax.plot_surface` som i [overflateplottet](#overflateplott).
+Koden tegner et fargekart for `z = X + Y`. Prøv først å forutsi hvor fargen er lysest. Endre så **bare høyden** til $g(x,y)=x^2+y^2$. Bruk store bokstaver for `X` og `Y` i koden. Hvilken farge får bunnen? Hvor i fargekartet kjenner du igjen sirklene fra [vannkanten](#water-level)? Tegn til slutt grafen til $g$ som en flate i en ny kodeblokk. Bruk `ax.plot_surface` som i [overflateplottet](#surface-plot).
 
 ```{pyodide-python}
 #| label: felles-surfaces-bowl-heat-map

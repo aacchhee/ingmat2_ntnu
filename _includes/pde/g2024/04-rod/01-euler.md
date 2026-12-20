@@ -1,6 +1,6 @@
 ### Fra tre temperaturer til én ny
 
-Vi bruker [varmeligningen](pde-01-readings.qmd#sjekk) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **eksplisitt Euler** fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.
+Vi bruker [varmeligningen](pde-01-readings.qmd#verification) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **eksplisitt Euler** fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.
 
 La $u_i^j$ være temperaturanslaget ved $x_i=ih$ og $t_j=j\Delta t$. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for $V=u_{i-1}^j$, $M=u_i^j$ og $H=u_{i+1}^j$. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi
 

@@ -6,19 +6,19 @@ title: "2 – Sinusrekker, bølger og varme"
 
 ::: {.panel-tabset}
 
-## 2.1 Speiling {#speiling}
+## 2.1 Speiling {#reflection}
 {{< include /_includes/fourier/at/02-modes/01-reflection.md >}}
 
-## 2.2 Firkantbølge {#firkant}
+## 2.2 Firkantbølge {#square-wave}
 {{< include /_includes/fourier/at/02-modes/02-square-wave.md >}}
 
-## 2.3 Trekant {#trekant}
+## 2.3 Trekant {#triangle}
 {{< include /_includes/fourier/at/02-modes/03-triangle.md >}}
 
-## 2.4 Streng {#streng}
+## 2.4 Streng {#string}
 {{< include /_includes/fourier/at/02-modes/04-string.md >}}
 
-## 2.5 Stav {#stav}
+## 2.5 Stav {#rod}
 {{< include /_includes/fourier/at/02-modes/05-rod.md >}}
 
 ## 2.6 Plate {#plate}
@@ -30,5 +30,5 @@ title: "2 – Sinusrekker, bølger og varme"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Summen ved et sprang](fourier-01-series.qmd#grense) · [Komplekse rekker](fourier-03-spectrum.qmd#kompleks) · [Plate med sinuskurve langs øvre kant](pde-07-poisson2d.qmd#matrix)
+**Se også** · [Summen ved et sprang](fourier-01-series.qmd#jumps) · [Komplekse rekker](fourier-03-spectrum.qmd#complex-series) · [Plate med sinuskurve langs øvre kant](pde-07-poisson2d.qmd#matrix)
 :::

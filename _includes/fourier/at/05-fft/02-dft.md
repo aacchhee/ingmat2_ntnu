@@ -87,4 +87,4 @@ $$
 
 For listen $[3,-1,1]$ får vi $3$, $3+j\sqrt3$ og $3-j\sqrt3$. Prøv å få fram den andre verdien fra raden $[1,W,W^2]$.
 
-For $N$ prøver er $W=e^{-2\pi j/N}$ og vekten i rad $k$, kolonne $n$ er $W^{kn}$ når vi teller fra null. I inversen bruker vi de komplekskonjugerte vektene og deler på $N$. Da opphever de ulike svingningene hverandre, akkurat som i [integralene for fourierrekker](fourier-01-series.qmd#koeffisienter).
+For $N$ prøver er $W=e^{-2\pi j/N}$ og vekten i rad $k$, kolonne $n$ er $W^{kn}$ når vi teller fra null. I inversen bruker vi de komplekskonjugerte vektene og deler på $N$. Da opphever de ulike svingningene hverandre, akkurat som i [integralene for fourierrekker](fourier-01-series.qmd#coefficients).

@@ -338,7 +338,7 @@ Utgangspunktet er platen i fane 3.4 med $h=1$ cm, 80 °C på øvre kant, 20 °C 
 #| answer: {"Ny matrise A": [bredere, finere], "Bare ny høyreside": [ovre, kilde], "Ingen av dem": [hjorne, skala, farge]}
 ```
 
-### 7. Feilsøking – Varmest på feil side {#feilsoking}
+### 7. Feilsøking – Varmest på feil side {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

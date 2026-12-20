@@ -1,6 +1,6 @@
 ### Løs én gang og forskyv
 
-Vi bruker [trekantpulsen](laplace-01-transform.qmd#trekant) $f(t)=3r(t)-4r(t-1)+r(t-4)$ med rampe $r(t)=t u(t)$. Vi kaller påvirkningen $f$ for **pådrag** og svaret $y$ for **respons**. La dem henge sammen slik,
+Vi bruker [trekantpulsen](laplace-01-transform.qmd#triangle-pulse) $f(t)=3r(t)-4r(t-1)+r(t-4)$ med rampe $r(t)=t u(t)$. Vi kaller påvirkningen $f$ for **pådrag** og svaret $y$ for **respons**. La dem henge sammen slik,
 
 $$
 y''+3y'+2y=f,\qquad y(0)=y'(0)=0.

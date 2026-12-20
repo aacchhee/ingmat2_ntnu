@@ -1,8 +1,8 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 #### 1. En enkel pol
 
-Hver enkel pol gir ett ledd i løsningen. I fane 3.2 ga for eksempel polen $-1$ leddet $-2e^{-t}$. Fullfør `ledd(A, p, t)` slik at den returnerer verdien av $Ae^{-pt}$ som et tall. Det er den inverse transformen av $A/(s+p)$, fra raden med $e^{-at}$ i [tabellen i fane 1.2](laplace-01-transform.qmd#tabell). Polen er $-p$. Bruk `math.exp`. Her er $p\ge 0$ og $t\ge 0$. For eksempel skal `ledd(3, 2, 0.5)` gi $3e^{-1}\approx 1{,}104$.
+Hver enkel pol gir ett ledd i løsningen. I fane 3.2 ga for eksempel polen $-1$ leddet $-2e^{-t}$. Fullfør `ledd(A, p, t)` slik at den returnerer verdien av $Ae^{-pt}$ som et tall. Det er den inverse transformen av $A/(s+p)$, fra raden med $e^{-at}$ i [tabellen i fane 1.2](laplace-01-transform.qmd#pairs). Polen er $-p$. Bruk `math.exp`. Her er $p\ge 0$ og $t\ge 0$. For eksempel skal `ledd(3, 2, 0.5)` gi $3e^{-1}\approx 1{,}104$.
 
 ```{py-exercise}
 #| label: laplace-inverse-simple-pole
@@ -238,7 +238,7 @@ def svingeledd(B, C, a, w, t):
     f = ledd + konjugert_ledd
     return f.real
 ```
-### 6. Feilsøking – En løsning som starter feil {#feilsoking}
+### 6. Feilsøking – En løsning som starter feil {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

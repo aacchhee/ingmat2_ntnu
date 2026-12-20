@@ -22,5 +22,5 @@ title: "2 – Rutenett og numerisk derivasjon"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Visualisering](felles-01-surfaces.qmd#visualisering) · [Partiellderiverte](felles-02-partials.qmd#partiellderiverte) · [Taylors teorem](felles-04-taylor.qmd#taylors-teorem)
+**Se også** · [Visualisering](felles-01-surfaces.qmd#plotting) · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Taylors teorem](felles-04-taylor.qmd#polynomials)
 :::

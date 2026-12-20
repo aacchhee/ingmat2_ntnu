@@ -31,7 +31,7 @@ Den svarte delen er lik i begge figurene. Ved $x=1{,}5$ kan vi gå to enheter ti
 
 ### Sinusrekke
 
-Når den utvidede funksjonen er odde, er også produktet med cosinus odde. [Integralene](fourier-01-series.qmd#koeffisienter) som gir $a_0$ og $a_n$ blir null. Produktet med sinus er jevnt. Vi dobler derfor integralet fra 0 til $a$.
+Når den utvidede funksjonen er odde, er også produktet med cosinus odde. [Integralene](fourier-01-series.qmd#coefficients) som gir $a_0$ og $a_n$ blir null. Produktet med sinus er jevnt. Vi dobler derfor integralet fra 0 til $a$.
 
 Med $k_n=n\pi/a$ får vi for $n=1,2,\ldots$
 $$
@@ -56,7 +56,7 @@ I&=2\int_0^1 x^3\sin(kx)\,dx\\
 \end{aligned}
 $$
 
-I tredje linje har vi brukt [integralet for parabelen](fourier-01-series.qmd#grense) med $n=1$.
+I tredje linje har vi brukt [integralet for parabelen](fourier-01-series.qmd#jumps) med $n=1$.
 
 ### Cosinusrekke
 

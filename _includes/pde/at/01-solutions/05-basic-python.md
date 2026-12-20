@@ -1,6 +1,6 @@
 ### Løsninger og transport
 
-De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
@@ -223,7 +223,7 @@ def rest(k, c):
     ux = k*np.cos(X + k*T)
     return ut - c*ux
 ```
-### 6. Feilsøking – hvilken vei går bølgen? {#feilsoking}
+### 6. Feilsøking – hvilken vei går bølgen? {#debugging}
 
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 

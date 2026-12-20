@@ -19,5 +19,5 @@ title: "4 – Varmefordeling"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Temperaturforskjeller i en stav](fourier-02-modes.qmd#stav) · [Avkjøling i en kaffekopp](optimisation-04-models.qmd#avkjoling)
+**Se også** · [Temperaturforskjeller i en stav](fourier-02-modes.qmd#rod) · [Avkjøling i en kaffekopp](optimisation-04-models.qmd#cooling-rate)
 :::

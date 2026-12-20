@@ -33,7 +33,7 @@ Dermed er alle retningsderiverte null akkurat når begge de partiellderiverte er
 
 I et indre punkt der $f$ er differensierbar og har et lokalt maksimum eller minimum, må begge de partiellderiverte være null. Men et kritisk punkt kan også være et *sadelpunkt*. Da finnes det både større og mindre funksjonsverdier vilkårlig nær punktet.
 
-Et ekstremalpunkt kan også ligge på randen eller i et punkt der funksjonen ikke er differensierbar. Vi skal se eksempler på begge deler i [3.3 Optimering](#optimering).
+Et ekstremalpunkt kan også ligge på randen eller i et punkt der funksjonen ikke er differensierbar. Vi skal se eksempler på begge deler i [3.3 Optimering](#optimisation).
 
 ### Eksempel 1 – en flate med sinus og cosinus
 
@@ -196,7 +196,7 @@ $$
 \frac{\partial f}{\partial x}=2x,\qquad \frac{\partial f}{\partial y}=-2y.
 $$
 
-[**Se på ett snitt om gangen.**]{#snitt-i-sadelen} Drei linjen gjennom origo fra $x$-aksen mot $y$-aksen. I figuren er $t$ avstanden langs linjen med fortegn. Prøv $0^\circ$, $45^\circ$ og $90^\circ$. Kan du finne en retning der høyden er null langs hele linjen?
+[**Se på ett snitt om gangen.**]{#saddle-slices} Drei linjen gjennom origo fra $x$-aksen mot $y$-aksen. I figuren er $t$ avstanden langs linjen med fortegn. Prøv $0^\circ$, $45^\circ$ og $90^\circ$. Kan du finne en retning der høyden er null langs hele linjen?
 
 {{< include /_includes/felles/at/03-extrema/saddle.html >}}
 

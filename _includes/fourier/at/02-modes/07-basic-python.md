@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 #### 1. Odde utvidelse
 
@@ -208,7 +208,7 @@ def stav(x, t, N):
         u = u + b*np.sin(n*np.pi*x)*T
     return u
 ```
-### 6. Feilsøking – Strengen får feil koeffisienter {#feilsoking}
+### 6. Feilsøking – Strengen får feil koeffisienter {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

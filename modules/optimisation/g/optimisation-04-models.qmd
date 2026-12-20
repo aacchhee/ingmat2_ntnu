@@ -8,13 +8,13 @@ I en stav kan temperaturen variere med både sted og tid. Her antar vi at kaffen
 
 ::: {.panel-tabset}
 
-## 4.1 Linje eller parabel {#parabel}
+## 4.1 Linje eller parabel {#parabola}
 {{< include /_includes/optimisation/g/04-models/01-parabola.md >}}
 
-## 4.2 Én ukjent avkjølingsrate {#avkjoling}
+## 4.2 Én ukjent avkjølingsrate {#cooling-rate}
 {{< include /_includes/optimisation/g/04-models/02-cooling-rate.md >}}
 
-## 4.3 Fra forsøk til beregning {#tilpasning}
+## 4.3 Fra forsøk til beregning {#least-squares}
 {{< include /_includes/optimisation/g/04-models/03-least-squares.md >}}
 
 ## 4.4 Basic python {#basicpython quiz=basic-python}
@@ -23,5 +23,5 @@ I en stav kan temperaturen variere med både sted og tid. Her antar vi at kaffen
 :::
 
 ::: {.lesson-related}
-**Se også** · [Varmefordeling i en stav](pde-04-diffusion.qmd) · [Beste tilpasning](optimisation-03-fit.qmd#linje) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#veien)
+**Se også** · [Varmefordeling i en stav](pde-04-diffusion.qmd) · [Beste tilpasning](optimisation-03-fit.qmd#line-fit) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#nearest-point)
 :::

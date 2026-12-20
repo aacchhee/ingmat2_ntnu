@@ -279,7 +279,7 @@ Dra hvert sted til riktig kolonne.
 #| answer: {Varmere: [krum-opp, formel, tabell], Kaldere: [midten, krum-ned], Uendret: [ende, rett]}
 ```
 
-### 7. Feilsøking – Et punkt som flytter seg {#feilsoking}
+### 7. Feilsøking – Et punkt som flytter seg {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

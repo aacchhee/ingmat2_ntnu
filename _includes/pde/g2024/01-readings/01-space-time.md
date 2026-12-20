@@ -1,6 +1,6 @@
 ### To måter å lese samme tabell på
 
-Vi ser på en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C. Tabellen viser beregnede temperaturer i °C. Tallene er grove anslag. Den nøyaktige løsningen av [varmeligningen](#sjekk) gir omtrent 26 °C ved 1 cm etter 1 s, ikke 30 °C. I [uke 4](pde-04-rod.qmd#oppdater) skal vi regne ut tabellen selv.
+Vi ser på en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C. Tabellen viser beregnede temperaturer i °C. Tallene er grove anslag. Den nøyaktige løsningen av [varmeligningen](#verification) gir omtrent 26 °C ved 1 cm etter 1 s, ikke 30 °C. I [uke 4](pde-04-rod.qmd#euler) skal vi regne ut tabellen selv.
 
 | Tid | 0 cm | 1 cm | 2 cm | 3 cm | 4 cm |
 |:---|---:|---:|---:|---:|---:|

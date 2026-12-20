@@ -2,7 +2,7 @@
 
 Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved $x=0$, kan vi skrive en bølge som går mot venstre som $f(x+ct)$. Den reflekterte bølgen $-f(ct-x)$ går mot høyre. Ved $x=0$ får vi $f(ct)-f(ct)=0$. En topp kommer derfor tilbake som en bølgedal.
 
-Summen av de to bølgene løser også bølgeligningen, fordi ligningen er **lineær**: $u$ og de deriverte er bare ganget med tall og lagt sammen. Da er summen av to løsninger igjen en løsning, og det samme er et tall ganger en løsning. Varmeligningen og transportligningen er også lineære. I Poissons ligning står kilden $q$ alene på høyre side. Dobler vi $q$, dobles derfor økningen over 20 °C, slik du kan se i [ukesoppgaven om platen](pde-03-plate.qmd#ukesoppgave). I $u_t+uu_x=0$ er $c$ i transportligningen byttet ut med $u$. Den ligningen er ikke lineær, og summen av to løsninger er vanligvis ingen løsning.
+Summen av de to bølgene løser også bølgeligningen, fordi ligningen er **lineær**: $u$ og de deriverte er bare ganget med tall og lagt sammen. Da er summen av to løsninger igjen en løsning, og det samme er et tall ganger en løsning. Varmeligningen og transportligningen er også lineære. I Poissons ligning står kilden $q$ alene på høyre side. Dobler vi $q$, dobles derfor økningen over 20 °C, slik du kan se i [ukesoppgaven om platen](pde-03-plate.qmd#weekly-problem). I $u_t+uu_x=0$ er $c$ i transportligningen byttet ut med $u$. Den ligningen er ikke lineær, og summen av to løsninger er vanligvis ingen løsning.
 
 ### Følg toppene i animasjonen
 
@@ -57,8 +57,8 @@ else:
 
 | Modell | Hva ser vi? | Hva trenger vi ved start? |
 |:---|:---|:---|
-| [Varmeledning](pde-04-rod.qmd#varme) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
-| [Transport](pde-05-flow.qmd#innlop) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
+| [Varmeledning](pde-04-rod.qmd#hot-spot) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
+| [Transport](pde-05-flow.qmd#inflow-outflow) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
 | Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og hastighet på tvers. |
 
-I tillegg må vi vite hva som skjer ved grensene. I staven gir vi temperaturen i endene som **randverdier**, eller vi lar en ende være **isolert**. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](pde-03-plate.qmd#naboer) trengte vi ingen starttid i det hele tatt.
+I tillegg må vi vite hva som skjer ved grensene. I staven gir vi temperaturen i endene som **randverdier**, eller vi lar en ende være **isolert**. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](pde-03-plate.qmd#laplace) trengte vi ingen starttid i det hele tatt.

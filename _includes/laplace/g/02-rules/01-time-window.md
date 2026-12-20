@@ -1,13 +1,13 @@
 ### Slå på en måling som allerede er i gang
 
-En måler viser $t$ ved tiden $t$. Vi tar bare med målingene fra og med 1 til rett før 4. Med [enhetsspranget](laplace-01-transform.qmd#skift) $u_d(t)=u(t-d)$ blir signalet
+En måler viser $t$ ved tiden $t$. Vi tar bare med målingene fra og med 1 til rett før 4. Med [enhetsspranget](laplace-01-transform.qmd#damping-delay) $u_d(t)=u(t-d)$ blir signalet
 
 $$
 f(t)=t(u_1-u_4)
 =\begin{cases}t,&1\le t<4,\\0,&\text{ellers}.\end{cases}
 $$
 
-[**Når starter klokken?**]{#to-klokker} Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden $d$. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når $d=1$?
+[**Når starter klokken?**]{#two-clocks} Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden $d$. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når $d=1$?
 
 {{< include /_includes/laplace/g/02-rules/clock.html >}}
 
@@ -26,7 +26,7 @@ Du kan kontrollere resultatet ved å integrere $t e^{-st}$ fra 1 til 4. Ved $s=0
 
 ### Sammenlign med trekanten
 
-Vi kan også bruke tidsvinduer på [trekantpulsen](laplace-01-transform.qmd#trekant). Vi utelater argumentet $t$ i $u_d$ for å få bedre plass.
+Vi kan også bruke tidsvinduer på [trekantpulsen](laplace-01-transform.qmd#triangle-pulse). Vi utelater argumentet $t$ i $u_d$ for å få bedre plass.
 
 $$
 \begin{aligned}

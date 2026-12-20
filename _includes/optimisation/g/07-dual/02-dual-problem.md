@@ -58,7 +58,7 @@ Det er ikke nødvendig at enkeltradene stemmer overens. Den første tabellen del
 Hva bør forskjellen mellom tilbudet og inntekten være? Kjør kontrollen. Prøv så å sette `v = 0.50` uten å endre `u`. Kan vi fortsatt bruke tilbudet som en øvre grense?
 
 ```{pyodide-python}
-#| label: opt-dual-both-sides
+#| label: optimisation-dual-both-sides
 x, y = 45, 75
 u = 12.50
 v = 0.625
@@ -85,7 +85,7 @@ Plastprisen forklarer også resultatet med 8 kg ekstra plast i kapittel 6. Så l
 Prisene $u=12{,}50$ og $v=0{,}625$ kalles **skyggepriser**. En skyggepris viser hvor mye den største inntekten øker når vi får én enhet mer av en ressurs. `linprog` finner skyggeprisene sammen med planen. De ligger i `svar.ineqlin.marginals`, i samme rekkefølge som radene i `A_ub`. Koden løser modellen fra [fane 6.3](optimisation-06-linear.qmd#linprog) på nytt. Kjør den og endre så `plasser` til 121. Hvor mye øker inntekten?
 
 ```{pyodide-python}
-#| label: opt-dual-shadow-prices
+#| label: optimisation-dual-shadow-prices
 from scipy.optimize import linprog
 
 plasser = 120

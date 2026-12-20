@@ -9,7 +9,7 @@ Funksjonen `avvik` skal returnere **ett tall per måling**. SciPy kvadrerer og s
 I `minimize` var `svar.fun` verdien av målfunksjonen. I `least_squares` inneholder `svar.fun` derimot ett avvik per måling. Derfor bruker vi `sum(svar.fun**2)` for å få kvadratsummen.
 
 ```{pyodide-python}
-#| label: opt-models-least-squares-fit
+#| label: optimisation-models-least-squares-fit
 import numpy as np
 from scipy.optimize import least_squares
 

@@ -33,4 +33,4 @@ for steg in range(m):
 print("Høyeste temperatur:", max(u))
 ```
 
-Med lengde $L$ og samme form på startprofilen er $b=\kappa\pi^2/L^2$ i [den nøyaktige løsningen](#sammenligning). Avkjølingstiden er derfor proporsjonal med $L^2/\kappa$. Dobbelt så stor $\kappa$ gir halv tid, mens en dobbelt så lang stav trenger fire ganger så lang tid. En like lang kobberstav med $\kappa\approx1{,}1$ cm²/s kjøles mer enn ti ganger så raskt som stålstaven.
+Med lengde $L$ og samme form på startprofilen er $b=\kappa\pi^2/L^2$ i [den nøyaktige løsningen](#error). Avkjølingstiden er derfor proporsjonal med $L^2/\kappa$. Dobbelt så stor $\kappa$ gir halv tid, mens en dobbelt så lang stav trenger fire ganger så lang tid. En like lang kobberstav med $\kappa\approx1{,}1$ cm²/s kjøles mer enn ti ganger så raskt som stålstaven.

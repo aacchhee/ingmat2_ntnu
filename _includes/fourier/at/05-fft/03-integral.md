@@ -40,7 +40,7 @@ ax.legend()
 plt.show()
 ```
 
-Ved null gir summen omtrent $0{,}5292$ mot eksakt $0{,}5$. Vi har både erstattet integraler med rektangler og utelatt halen etter måletiden. Den største feilen kommer av spranget fra 0 til 1 ved $t=0$. Summen bruker $f[0]=1$ der, ikke middelverdien $1/2$ som [en fourierrekke gir ved et sprang](fourier-01-series.qmd#grense). Det gir et tillegg på omtrent $T/2=0{,}05$ ved alle frekvenser. Halen trekker omtrent $0{,}02$ fra ved null, så de to feilene opphever hverandre delvis. Ytterst i figuren er $|F(\omega)|$ liten, og punktene ligger godt over kurven. Anslaget $T\,F[k]$ er derfor bare godt når $|\omega_k|$ er mye mindre enn $\pi/T$.
+Ved null gir summen omtrent $0{,}5292$ mot eksakt $0{,}5$. Vi har både erstattet integraler med rektangler og utelatt halen etter måletiden. Den største feilen kommer av spranget fra 0 til 1 ved $t=0$. Summen bruker $f[0]=1$ der, ikke middelverdien $1/2$ som [en fourierrekke gir ved et sprang](fourier-01-series.qmd#jumps). Det gir et tillegg på omtrent $T/2=0{,}05$ ved alle frekvenser. Halen trekker omtrent $0{,}02$ fra ved null, så de to feilene opphever hverandre delvis. Ytterst i figuren er $|F(\omega)|$ liten, og punktene ligger godt over kurven. Anslaget $T\,F[k]$ er derfor bare godt når $|\omega_k|$ er mye mindre enn $\pi/T$.
 
 Prøv `N = 32` med samme $T$. Nå er halen nesten borte, og anslaget ved null blir dårligere, omtrent $0{,}5507$. Prøv så `N = 64` og `T = 0.05`. I siste forsøk beholder vi lengden på målevinduet fra det andre forsøket og halverer avstanden mellom prøvene. Da blir tillegget halvparten så stort. Sett til slutt `f[0] = 0.5` på en ny linje etter `f = np.exp(-2*t)`. Nå er feilen ved null mindre enn $0{,}001$.
 

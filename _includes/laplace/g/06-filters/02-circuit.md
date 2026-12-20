@@ -6,7 +6,7 @@ Et passivt filter kan bygges av motstander, spoler og kondensatorer. Her står e
 
 Vi kan se hva kretsen gjør før vi regner. Med $s=j\omega$ er $|Z_C|=1/(\omega C)$ for kondensatoren og $|Z_L|=\omega L$ for spolen. Ved lave frekvenser er $1/(\omega C)$ stor og $\omega L$ liten. Da slipper kondensatoren lite strøm gjennom, og spolen kortslutter nesten utgangen. Ved høye frekvenser er det omvendt, og nesten hele inngangsspenningen kommer fram til utgangen.
 
-La $X$ og $Y$ være transformene av inngangs- og utgangsspenningen. Med null startverdier er impedansene $Z_1=1/(sC)$ og $Z_2=RsL/(R+sL)$. [Spenningsdeling](laplace-04-impulse.qmd#krets) gir
+La $X$ og $Y$ være transformene av inngangs- og utgangsspenningen. Med null startverdier er impedansene $Z_1=1/(sC)$ og $Z_2=RsL/(R+sL)$. [Spenningsdeling](laplace-04-impulse.qmd#rlc-circuit) gir
 
 $$
 \begin{aligned}

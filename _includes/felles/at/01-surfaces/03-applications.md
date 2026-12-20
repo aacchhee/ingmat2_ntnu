@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Elektrofag](#elektrofag) · [Informatikk](#informatikk) · [Kjemi](#kjemi-og-materialteknologi) · [Logistikk](#logistikk) · [Geomatikk](#geomatikk) · [Termodynamikk](#termodynamikk) · [Fysikk](#fysikk)
+[Elektrofag](#electrical) · [Informatikk](#computer-science) · [Kjemi](#chemistry-materials) · [Logistikk](#logistics) · [Geomatikk](#geomatics) · [Termodynamikk](#thermodynamics) · [Fysikk](#physics)
 :::
 
 Hvordan brukes funksjoner av flere variabler i ingeniørfagene? Her får du en smakebit fra ulike studieprogrammer. Du vil lære mer om de fysiske størrelsene i fagene dine.
@@ -16,7 +16,7 @@ $$
 
 Holder vi $\vec{x}$ fast, gir matrisen $\sigma(\vec{x})$ en lineær avbildning fra $\mathbb R^3$ til $\mathbb R^3$. Denne matrisen kalles *spenningstensoren*. I klassisk konstruksjonsmekanikk er den symmetrisk (se Bell, *Konstruksjonsmekanikk*, II.9). Dermed kan vi se på $\sigma$ som en funksjon fra $D$ til rommet av symmetriske $3\times3$-matriser. Tøyning kan beskrives på samme måte (se Bell, II.10).
 
-### Elektrofag {#elektrofag}
+### Elektrofag {#electrical}
 
 Elektriske og magnetiske felt er eksempler på vektorfelt. Det samme gjelder strømtetthet, elektrisk polarisering og magnetisering. Ladningstetthet og elektrisk potensial er eksempler på skalarfelt.
 
@@ -26,13 +26,13 @@ I en elektrisk krets gir Ohms lov spenningen som en funksjon av strøm og motsta
 
 Hva skjer når motstanden varierer med temperaturen? Kjenner vi funksjonen $R(T)$, kan vi skrive $V(I,T)=I\,R(T)$. Nå er de to uavhengige variablene strøm og temperatur.
 
-### Informatikk {#informatikk}
+### Informatikk {#computer-science}
 
 Du møter funksjoner både i diskret matematikk, bildebehandling og maskinlæring.
 
 Et fargebilde kan beskrives med en funksjon $b:D\to\mathbb R^3$, der $D\subseteq\mathbb R^2$ er området bildet dekker. Hvert punkt $(x,y)$ får tre fargeverdier, for eksempel $(x,y)\mapsto(R,G,B)$ for rødt, grønt og blått. Når vi bare lagrer verdier i endelig mange punkter $(x_i,y_i)$, har vi gjort en *diskretisering* av funksjonen.
 
-### Kjemi og materialteknologi {#kjemi-og-materialteknologi}
+### Kjemi og materialteknologi {#chemistry-materials}
 
 Materialteknologi bruker mange av de samme funksjonene som mekanikk (spenning, tøyning osv.) og termodynamikk (temperatur, entropi, varmekapasitet osv.).
 
@@ -41,19 +41,19 @@ $\mathbb{R}^3 \rightarrow \mathbb{R}$.
 
 Et annet eksempel på en materialegenskap er [refleksjonsfaktoren](https://snl.no/refleksjonsfaktor). I en enkel modell er den et tall. Mer detaljerte [modeller for refleksjon](https://en.wikipedia.org/wiki/Bidirectional_reflectance_distribution_function) tar hensyn til retningen lyset kommer fra, retningen vi observerer det i og bølgelengden.
 
-### Logistikk {#logistikk}
+### Logistikk {#logistics}
 
 Vi har skalare funksjoner $f(t)$ når vi sporer lagerføring av en vare på en fabrikk gjennom tiden.
 
 Men hva skjer hvis vi vil følge varene mens de beveger seg langs en vei? Da kan vi beskrive varetettheten som en funksjon $f:X\times\mathbb R\to\mathbb R$. Her angir $x\in X$ posisjonen langs veien og $t$ tiden. For en vei med lengde $L$ kan vi bruke $X=[0,L]$.
 
-### Geomatikk {#geomatikk}
+### Geomatikk {#geomatics}
 
 Jordas tyngdepotensial $W$ er en skalar funksjon av posisjonen i rommet. *Geoiden* er en nivåflate der $W$ har en bestemt konstant verdi.
 
 I geomatikk beskriver vi ofte geoidens høyde over en valgt referanseellipsoide. Denne høyden kan vi skrive som en funksjon $N(\varphi,\lambda)$ av breddegrad $\varphi$ og lengdegrad $\lambda$. Vi kan for eksempel bruke $-90^\circ\leq\varphi\leq90^\circ$ og $-180^\circ\leq\lambda<180^\circ$. Ved polene beskriver alle lengdegrader samme punkt.
 
-### Termodynamikk {#termodynamikk}
+### Termodynamikk {#thermodynamics}
 
 For et enkelt kompressibelt system i likevekt med fast masse og sammensetning kan vi beskrive tilstanden med to uavhengige tilstandsvariabler. Ofte velger vi to av størrelsene temperatur ($T$), trykk ($p$) og volum ($V$). Vi må sjekke at de er uavhengige. Når væske og damp av et rent stoff er i likevekt, bestemmer for eksempel temperaturen trykket.
 
@@ -61,7 +61,7 @@ Velger vi $T$ og $V$ som uavhengige variabler, kan vi skrive indre energi, entro
 
 Vi kan også tegne trykket til vann som en flate over et område i $(T,V)$-planet. Den skotske fysikeren James Clerk Maxwell laget en [fysisk modell av en termodynamisk flate](https://en.wikipedia.org/wiki/Maxwell's_thermodynamic_surface) i gips.
 
-### Fysikk {#fysikk}
+### Fysikk {#physics}
 
 I fluidmekanikk trenger vi både hastighetsfeltet $u(\vec{x},t)$ og trykket $p(\vec{x},t)$. Hastigheten er en vektor, mens trykket er en skalar. I en stasjonær strømning avhenger begge bare av posisjonen.
 

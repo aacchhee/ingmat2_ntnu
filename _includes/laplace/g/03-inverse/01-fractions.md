@@ -18,7 +18,7 @@ Y(s)&=\frac{1}{(s+1)^2}.
 \end{aligned}
 $$
 
-Les [tabellen](laplace-01-transform.qmd#tabell) fra høyre mot venstre. Raden med $t^n e^{-at}$ passer med $n=1$ og $a=1$. Dermed er $y(t)=t e^{-t}$. Vi skriver $y=\mathcal L^{-1}\{Y\}$. For kontinuerlige løsninger bestemmer transformen tidsfunksjonen entydig. I et hopp må vi i tillegg velge verdien i selve punktet.
+Les [tabellen](laplace-01-transform.qmd#pairs) fra høyre mot venstre. Raden med $t^n e^{-at}$ passer med $n=1$ og $a=1$. Dermed er $y(t)=t e^{-t}$. Vi skriver $y=\mathcal L^{-1}\{Y\}$. For kontinuerlige løsninger bestemmer transformen tidsfunksjonen entydig. I et hopp må vi i tillegg velge verdien i selve punktet.
 
 ### Prøv løsningen i den opprinnelige ligningen
 

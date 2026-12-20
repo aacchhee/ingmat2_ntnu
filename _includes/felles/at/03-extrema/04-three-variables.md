@@ -1,6 +1,6 @@
 ### Kritiske punkter i tre dimensjoner
 
-Hvordan finner vi største og minste verdi av en kontinuerlig funksjon på en lukket kube? Vi bruker samme metode som i [3.3 Optimering](#optimering). I det indre av kuben undersøker vi de kritiske punktene og eventuelle punkter der funksjonen ikke er differensierbar.
+Hvordan finner vi største og minste verdi av en kontinuerlig funksjon på en lukket kube? Vi bruker samme metode som i [3.3 Optimering](#optimisation). I det indre av kuben undersøker vi de kritiske punktene og eventuelle punkter der funksjonen ikke er differensierbar.
 
 På randen får vi seks todimensjonale optimeringsproblemer, ett på hver sideflate. Når vi undersøker randen av hver sideflate, får vi også med de tolv kantene og de åtte hjørnene. Langs hver kant har vi et problem i én variabel.
 

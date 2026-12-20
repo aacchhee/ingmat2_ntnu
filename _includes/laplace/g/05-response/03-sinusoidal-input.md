@@ -23,7 +23,7 @@ ax.grid()
 plt.show()
 ```
 
-Sammenlign med [responsen på trekantpulsen](laplace-04-impulse.qmd#puls). Bytt så ut linjen med `f = np.interp(...)` med `f = 20*np.sin(2*t)`. Hva ser du etter fem sekunder?
+Sammenlign med [responsen på trekantpulsen](laplace-04-impulse.qmd#pulse-response). Bytt så ut linjen med `f = np.interp(...)` med `f = 20*np.sin(2*t)`. Hva ser du etter fem sekunder?
 
 ### Hva blir igjen etter lang tid?
 

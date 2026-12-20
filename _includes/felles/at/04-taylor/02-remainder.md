@@ -2,7 +2,7 @@
 [Middelverdisetningen](#mean-value-theorem) · [Cauchys middelverdisetning](#cauchy-mean-value) · [Feilestimering](#error-bounds)
 :::
 
-### Feilen i en Taylortilnærming {#feilen-i-en-taylor-tilnærming}
+### Feilen i en Taylortilnærming {#taylor-error}
 
 Vi får et anslag på $f(x)$ ved å sette $x$ inn i Taylorpolynomet. Hvor mye kan anslaget bomme? Vi kaller differansen mellom funksjonsverdien og anslaget for *restleddet*. Bruker vi polynomet av orden $k-1$, skriver vi
 

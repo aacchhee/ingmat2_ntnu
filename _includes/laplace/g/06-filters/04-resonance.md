@@ -2,7 +2,7 @@
 
 For $\zeta>0$ kan vi sette $s=j\omega_0$ i standardformen. De to reelle leddene i nevneren opphever hverandre. Da blir $H(j\omega_0)=j/(2\zeta)$. Liten demping kan altså gi stor amplitude ved denne frekvensen.
 
-Hva om vi setter $\zeta=0$ helt nøyaktig? I kretsen svarer det til å fjerne grenen med motstanden, altså la $R$ gå mot uendelig med $L$ og $C$ faste. Med $R=0$ ville vi kortsluttet utgangen. Uten motstandsgrenen ligger polene ved $\pm j\omega_0$. Systemet oppfyller ikke lenger stabilitetskravet for snarveien i [kapittel 5](laplace-05-response.qmd#fase). Vi må finne hele responsen.
+Hva om vi setter $\zeta=0$ helt nøyaktig? I kretsen svarer det til å fjerne grenen med motstanden, altså la $R$ gå mot uendelig med $L$ og $C$ faste. Med $R=0$ ville vi kortsluttet utgangen. Uten motstandsgrenen ligger polene ved $\pm j\omega_0$. Systemet oppfyller ikke lenger stabilitetskravet for snarveien i [kapittel 5](laplace-05-response.qmd#gain-phase). Vi må finne hele responsen.
 
 La inngangen være $x(t)=A\sin(\omega_0t)$ fra $t=0$ og la systemet starte i ro. Det betyr null strøm i spolen og null spenning over kondensatoren ved $0^-$. Utgangsspenningen kan likevel begynne å endre seg umiddelbart. Da blir
 

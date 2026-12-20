@@ -6,16 +6,16 @@ En bryter kan endre spenningen nesten momentant. Strømmen og spenningen andre s
 
 ::: {.panel-tabset}
 
-## 4.1 Respons på en trekantpuls {#puls}
+## 4.1 Respons på en trekantpuls {#pulse-response}
 {{< include /_includes/laplace/g/04-impulse/01-pulse-response.md >}}
 
 ## 4.2 Enhetsimpulsen {#dirac}
 {{< include /_includes/laplace/g/04-impulse/02-unit-impulse.md >}}
 
-## 4.3 Fra hopp til impulser {#hopp}
+## 4.3 Fra hopp til impulser {#jumps}
 {{< include /_includes/laplace/g/04-impulse/03-jumps.md >}}
 
-## 4.4 En krets med spole og kondensator {#krets}
+## 4.4 En krets med spole og kondensator {#rlc-circuit}
 {{< include /_includes/laplace/g/04-impulse/04-rlc-circuit.md >}}
 
 ## 4.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ En bryter kan endre spenningen nesten momentant. Strømmen og spenningen andre s
 :::
 
 ::: {.lesson-related}
-**Se også** · [Gjentatte poler](laplace-03-inverse.qmd#gjentatte) · [Impuls og sprang](laplace-05-response.qmd#standard)
+**Se også** · [Gjentatte poler](laplace-03-inverse.qmd#repeated-poles) · [Impuls og sprang](laplace-05-response.qmd#impulse-step)
 :::

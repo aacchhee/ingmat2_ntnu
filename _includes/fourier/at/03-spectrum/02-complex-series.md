@@ -1,6 +1,6 @@
 ### Én liste over alle frekvensene
 
-Sett $\omega_1=2\pi/L$. Bytter vi ut sinus og cosinus i [fourierrekken](fourier-01-series.qmd#koeffisienter) med uttrykkene over, får vi en sum over både positive og negative heltall.
+Sett $\omega_1=2\pi/L$. Bytter vi ut sinus og cosinus i [fourierrekken](fourier-01-series.qmd#coefficients) med uttrykkene over, får vi en sum over både positive og negative heltall.
 
 $$
 \begin{aligned}
@@ -22,7 +22,7 @@ c_{-n}&=\frac{a_n+jb_n}2.
 $$
 For reelle signaler er $c_{-n}$ og $c_n$ komplekskonjugerte. Eksempelvis har $\cos(3t)$ med $L=2\pi$ to bidrag på $1/2$, ved $n=3$ og $n=-3$.
 
-Vi summerer symmetrisk, fra $-N$ til $N$, og lar $N$ vokse. Da er delsummene de samme som i rekken med sinus og cosinus, og ved et sprang går de mot [middelverdien](fourier-01-series.qmd#grense).
+Vi summerer symmetrisk, fra $-N$ til $N$, og lar $N$ vokse. Da er delsummene de samme som i rekken med sinus og cosinus, og ved et sprang går de mot [middelverdien](fourier-01-series.qmd#jumps).
 
 ### Hvor mye av perioden kjenner vi?
 

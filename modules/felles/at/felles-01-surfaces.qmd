@@ -6,13 +6,13 @@ py-exercise:
 
 ::: {.panel-tabset}
 
-## 1.1 Definisjoner
+## 1.1 Definisjoner {#definitions}
 {{< include /_includes/felles/at/01-surfaces/01-definitions.md >}}
 
-## 1.2 Visualisering
+## 1.2 Visualisering {#plotting}
 {{< include /_includes/felles/at/01-surfaces/02-plotting.md >}}
 
-## 1.3 Anvendelser i ingeniørfag {#eksempler}
+## 1.3 Anvendelser i ingeniørfag {#applications}
 {{< include /_includes/felles/at/01-surfaces/03-applications.md >}}
 
 ## 1.4 Basic python {#basicpython quiz=basic-python}
@@ -21,5 +21,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd#partiellderiverte) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
 :::

@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Lineær tilnærming](#linear-approximation) · [Andre orden](#second-order) · [Generell orden](#any-degree) · [Nøyaktighet](#accuracy)
+[Lineær tilnærming](#tangent-line) · [Andre orden](#second-order) · [Generell orden](#any-degree) · [Nøyaktighet](#accuracy)
 :::
 
 ### Tilnærming med polynomer
@@ -16,7 +16,7 @@ Med Taylors teorem kan vi tilnærme en funksjon $f$ nær et valgt punkt $x_0$ me
 - Finn tangentplanet og Taylorpolynomet av andre orden for en funksjon av to variabler.
 - Bruk andregradsleddene til å forklare hvordan vi kan klassifisere kritiske punkter.
 
-### Lineær tilnærming {#linear-approximation}
+### Lineær tilnærming {#tangent-line}
 
 La $f$ være deriverbar i $x_0$. Tangentlinjen gjennom $(x_0,f(x_0))$ har stigningstall $f'(x_0)$. Nær $x_0$ bruker vi derfor tilnærmingen
 
@@ -189,4 +189,4 @@ $$
 
 ### Nøyaktigheten til tilnærmingen {#accuracy}
 
-En kalkulator gir $\sqrt{1{,}1}=1{,}048808848\ldots$. Anslaget vårt er altså omtrent $0{,}00000365$ for høyt. Kunne vi sagt noe om nøyaktigheten uten kalkulator? I [avsnitt 4.2](#restledd) bruker vi restleddet til å finne en feilgrense for både kvadratroten og logaritmen.
+En kalkulator gir $\sqrt{1{,}1}=1{,}048808848\ldots$. Anslaget vårt er altså omtrent $0{,}00000365$ for høyt. Kunne vi sagt noe om nøyaktigheten uten kalkulator? I [avsnitt 4.2](#remainder) bruker vi restleddet til å finne en feilgrense for både kvadratroten og logaritmen.

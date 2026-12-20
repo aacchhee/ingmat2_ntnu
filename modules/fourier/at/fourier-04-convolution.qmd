@@ -6,22 +6,22 @@ title: "4 – Forskyvning og konvolusjon"
 
 ::: {.panel-tabset}
 
-## 4.1 Modulasjon {#modulasjon}
+## 4.1 Modulasjon {#modulation}
 {{< include /_includes/fourier/at/04-convolution/01-modulation.md >}}
 
-## 4.2 Forsinkelse {#forsinkelse}
+## 4.2 Forsinkelse {#delay}
 {{< include /_includes/fourier/at/04-convolution/02-delay.md >}}
 
-## 4.3 Fase og dualitet {#kombinere}
+## 4.3 Fase og dualitet {#phase-duality}
 {{< include /_includes/fourier/at/04-convolution/03-phase-duality.md >}}
 
-## 4.4 Konvolusjon {#overlapp}
+## 4.4 Konvolusjon {#convolution}
 {{< include /_includes/fourier/at/04-convolution/04-convolution.md >}}
 
-## 4.5 Konvolusjonsteoremet {#produkt}
+## 4.5 Konvolusjonsteoremet {#convolution-theorem}
 {{< include /_includes/fourier/at/04-convolution/05-theorem.md >}}
 
-## 4.6 Derivasjon {#derivert}
+## 4.6 Derivasjon {#differentiation}
 {{< include /_includes/fourier/at/04-convolution/06-differentiation.md >}}
 
 ## 4.7 Basic python {#basicpython quiz=basic-python}
@@ -30,5 +30,5 @@ title: "4 – Forskyvning og konvolusjon"
 :::
 
 ::: {.lesson-related}
-**Se også** · [Transformpar](fourier-03-spectrum.qmd#par) · [Filtrering av lyd](fourier-05-fft.qmd#lyd) · [Overføringsfunksjon og respons](laplace-05-response.qmd#system)
+**Se også** · [Transformpar](fourier-03-spectrum.qmd#pairs) · [Filtrering av lyd](fourier-05-fft.qmd#filtering) · [Overføringsfunksjon og respons](laplace-05-response.qmd#transfer-function)
 :::

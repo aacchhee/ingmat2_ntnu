@@ -291,7 +291,7 @@ Hver linje gir $c$, $h$ og $\Delta t$ for oppstrømsmetoden, der naboen hentes f
 #| answer: {"Nøyaktig i gitterpunktene": [v3, v5, v7], "Numerisk diffusjon": [v1, v4], Ustabil: [v2, v6]}
 ```
 
-### 7. Feilsøking – Fargen går mot strømmen {#feilsoking}
+### 7. Feilsøking – Fargen går mot strømmen {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

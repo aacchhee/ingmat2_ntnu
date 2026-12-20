@@ -1,4 +1,4 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake et tall. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 #### 1. Fra tid til frekvens
 
@@ -187,7 +187,7 @@ def parseval(a0, a, b):
         M = M + (a[n]**2 + b[n]**2)/2
     return M
 ```
-### 6. Feilsøking – For lite effekt fra bølgene {#feilsoking}
+### 6. Feilsøking – For lite effekt fra bølgene {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

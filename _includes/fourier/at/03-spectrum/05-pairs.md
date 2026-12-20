@@ -52,7 +52,7 @@ De imaginære delene forsvinner. Det skjer for alle reelle, jevne, absolutt inte
 
 ### Fire transformpar
 
-I tabellen er $a>0$. Den første raden er [pulsen fra fane 3.3](#puls) med bredde $2a$. Den siste kalles en gausspuls. Den gir en ny gausskurve i frekvens.
+I tabellen er $a>0$. Den første raden er [pulsen fra fane 3.3](#pulse) med bredde $2a$. Den siste kalles en gausspuls. Den gir en ny gausskurve i frekvens.
 
 | Signal $f(t)$ | Transform $F(\omega)$ |
 |:---|:---|

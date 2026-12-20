@@ -42,4 +42,4 @@ else:
 
 Ved første steg synker midtverdien fra 80 til 50. Begge naboene stiger fra 20 til 35. Senere blir kurven stadig flatere. Etter lang tid nærmer hele staven seg 20 grader, siden begge endene holdes der og vi ikke tilfører mer varme.
 
-Prøv også å isolere begge endene. Ved en [isolert ende](pde-01-readings.qmd#start-rand) er $u_x=0$. Vi later da som om punktet utenfor enden har samme temperatur som naboen innenfor. For høyre ende gir det `ny_rad[10] = u[10] + 2*r*(u[9]-u[10])`. Legg inn denne linjen og en tilsvarende for venstre ende rett over `u = ny_rad`, med samme innrykk. Hvorfor nærmer staven seg ikke lenger 20 grader?
+Prøv også å isolere begge endene. Ved en [isolert ende](pde-01-readings.qmd#initial-boundary) er $u_x=0$. Vi later da som om punktet utenfor enden har samme temperatur som naboen innenfor. For høyre ende gir det `ny_rad[10] = u[10] + 2*r*(u[9]-u[10])`. Legg inn denne linjen og en tilsvarende for venstre ende rett over `u = ny_rad`, med samme innrykk. Hvorfor nærmer staven seg ikke lenger 20 grader?

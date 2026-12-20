@@ -288,7 +288,7 @@ Dra hvert valg til riktig kolonne.
 #| answer: {"Trygt tidssteg": [a, c, f], "For stort tidssteg": [b, d, e]}
 ```
 
-### 7. Feilsøking – En skjev temperaturprofil {#feilsoking}
+### 7. Feilsøking – En skjev temperaturprofil {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

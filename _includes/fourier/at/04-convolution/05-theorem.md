@@ -22,6 +22,6 @@ Hva er inversen av produktet
 $$
 \frac2{j\omega}\cdot\frac4{3+j\omega}\,?
 $$
-Det første leddet er en [hovedverdi](fourier-03-spectrum.qmd#tabell). I dette eksemplet kan vi fortsatt bruke konvolusjonsteoremet. Den første faktoren svarer til $\operatorname{sgn}(t)$ og den andre til $4u(t)e^{-3t}$. Dermed kan vi skrive svaret som konvolusjonen av de to. Integralet konvergerer fordi fortegnsfunksjonen er begrenset og eksponentialleddet er integrerbart.
+Det første leddet er en [hovedverdi](fourier-03-spectrum.qmd#impulse-step). I dette eksemplet kan vi fortsatt bruke konvolusjonsteoremet. Den første faktoren svarer til $\operatorname{sgn}(t)$ og den andre til $4u(t)e^{-3t}$. Dermed kan vi skrive svaret som konvolusjonen av de to. Integralet konvergerer fordi fortegnsfunksjonen er begrenset og eksponentialleddet er integrerbart.
 
 Som kontroll er svaret $-4/3$ før null. Fra og med null blir det $4/3-(8/3)e^{-3t}$, siden bidraget skifter fortegn ved $\lambda=t$ når vi integrerer $4e^{-3\lambda}\operatorname{sgn}(t-\lambda)$ fra null til uendelig.

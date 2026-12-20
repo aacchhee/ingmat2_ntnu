@@ -19,7 +19,7 @@ For $f(x)=(x-2)^2+5$ ved $x=3$ blir $p=-2/2=-1$. Vi lander i bunnen på ett steg
 Prøv $f(x)=x^4+x^2$. Den har bunn i null. Her er $f'(x)=4x^3+2x$ og $f''(x)=12x^2+2$. Fra $x=1$ gir første steg $1-6/14=4/7$.
 
 ```{pyodide-python}
-#| label: opt-descent-newton-one-variable
+#| label: optimisation-descent-newton-one-variable
 x = 1
 for k in range(4):
     forste = 4*x**3 + 2*x
@@ -44,7 +44,7 @@ $$
 Dermed er flyttingen $(-1,-3)$. Prøv først skålen over. Sett så `vekt = 4` for å bruke den smalere dalen fra forrige fane. Hva skjer med steget?
 
 ```{pyodide-python}
-#| label: opt-descent-newton-two-variables
+#| label: optimisation-descent-newton-two-variables
 x, y = 3, 2
 vekt = 1
 gx, gy = 2*(x-2), 2*vekt*(y+1)
@@ -60,7 +60,7 @@ Begge forsøk gir $(2,-1)$ med verdi 5. I den smale dalen blir den andre ligning
 
 ### Når koordinatene påvirker hverandre
 
-Hvis funksjonen har et ledd som $xy$, vil helningen i én retning også avhenge av den andre koordinaten. Vi bruker [lineær tilnærming](felles-04-taylor.qmd#linearisation) på hver komponent av gradienten. Anta at $f$ har kontinuerlige andrederiverte. For den første komponenten får vi
+Hvis funksjonen har et ledd som $xy$, vil helningen i én retning også avhenge av den andre koordinaten. Vi bruker [lineær tilnærming](felles-04-taylor.qmd#tangent-plane) på hver komponent av gradienten. Anta at $f$ har kontinuerlige andrederiverte. For den første komponenten får vi
 
 $$
 f_x(x+p_x,y+p_y)\approx f_x+f_{xx}p_x+f_{xy}p_y.
@@ -108,7 +108,7 @@ Prøv $f(x,y)=x^2+y^2-3xy$. I origo er begge partiellderiverte null. For en star
 Undersøk hva som skjer langs de to linjene $y=x$ og $y=-x$ gjennom origo.
 
 ```{pyodide-python}
-#| label: opt-descent-newton-saddle
+#| label: optimisation-descent-newton-saddle
 def f(x, y):
     return x**2 + y**2 - 3*x*y
 

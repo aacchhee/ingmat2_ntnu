@@ -10,14 +10,14 @@ De første fem minuttene faller temperaturen 23 grader. De siste fem faller den 
 
 ### Prøv to modeller
 
-I [forrige kapittel](optimisation-03-fit.qmd#linje) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se for eksempel på målingen ved 5 minutter. Setter vi inn $t=5$ i $at^2+bt+c=57$, får vi $25a+5b+c=57$. Da blir raden $[25,5,1]$. Hva blir raden når $t=0$?
+I [forrige kapittel](optimisation-03-fit.qmd#line-fit) brukte vi raden $[t,1]$ for en linje. For en parabel trenger vi $[t^2,t,1]$. Se for eksempel på målingen ved 5 minutter. Setter vi inn $t=5$ i $at^2+bt+c=57$, får vi $25a+5b+c=57$. Da blir raden $[25,5,1]$. Hva blir raden når $t=0$?
 
 Se først på de fem målepunktene. Følg så kurvene videre til 35 minutter. I koden bruker vi `a_linje` og `b_linje` for å holde koeffisientene til linjen adskilt fra `a`, `b` og `c` i parabelen. Se etter de to linjene med `ax.plot`. Hva tror du skjer om du endrer siste måling fra 28 til 30 i `maalt`?
 
 ![](/_includes/optimisation/g/04-models/parabel.webp){width=430 fig-alt="Den rette linjen synker under romtemperaturen. Parabelen bøyer oppover etter måleperioden."}
 
 ```{pyodide-python}
-#| label: opt-models-line-or-parabola
+#| label: optimisation-models-line-or-parabola
 import numpy as np
 import matplotlib.pyplot as plt
 

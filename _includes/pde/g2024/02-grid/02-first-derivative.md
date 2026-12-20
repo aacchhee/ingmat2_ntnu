@@ -32,7 +32,7 @@ De to korte linjene har stigning $-30$ og $-10$ °C/cm. Den lange har stigning $
 
 ### Hvilket anslag er best?
 
-La nå $V=u(x-h)$, $M=u(x)$ og $H=u(x+h)$. Når $u$ er glatt, gir [Taylors formel](felles-04-taylor.qmd#taylors-teorem) om $x$ for forover- og bakoverdifferansen
+La nå $V=u(x-h)$, $M=u(x)$ og $H=u(x+h)$. Når $u$ er glatt, gir [Taylors formel](felles-04-taylor.qmd#polynomials) om $x$ for forover- og bakoverdifferansen
 
 $$
 \begin{aligned}

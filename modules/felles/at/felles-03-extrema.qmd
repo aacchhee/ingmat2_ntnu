@@ -6,16 +6,16 @@ py-exercise:
 
 ::: {.panel-tabset}
 
-## 3.1 Kritiske punkter {#kritiske-punkt}
+## 3.1 Kritiske punkter {#critical-points}
 {{< include /_includes/felles/at/03-extrema/01-critical-points.md >}}
 
-## 3.2 Andrederivertstesten {#kritiske-punkt-fortsettelse}
+## 3.2 Andrederivertstesten {#hessian}
 {{< include /_includes/felles/at/03-extrema/02-hessian.md >}}
 
-## 3.3 Optimering {#optimering}
+## 3.3 Optimering {#optimisation}
 {{< include /_includes/felles/at/03-extrema/03-optimisation.md >}}
 
-## 3.4 Tre variabler {#med-tre-variabler}
+## 3.4 Tre variabler {#three-variables}
 {{< include /_includes/felles/at/03-extrema/04-three-variables.md >}}
 
 ## 3.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Andrederiverte](felles-02-partials.qmd#andrederiverte) · [Taylor i flere variabler](felles-04-taylor.qmd#taylors-teorem-flere-variabler)
+**Se også** · [Andrederiverte](felles-02-partials.qmd#second-derivatives) · [Taylor i flere variabler](felles-04-taylor.qmd#several-variables)
 :::

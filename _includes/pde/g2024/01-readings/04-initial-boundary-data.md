@@ -6,7 +6,7 @@ Legg en 4 cm lang stav med en varm midte mellom to kjøleblokker. Begge endene h
 2. **Randbetingelser** ved endene, $u(0,t)=u(4,t)=20$.
 3. **Startbetingelse** langs hele staven, $u(x,0)=20+40\sin(\pi x/4)$.
 
-En randbetingelse kan også si at en ende er **isolert**. Da går det ingen varme gjennom enden, så $J=0$, og [Fouriers lov](#endring) gir $u_x=0$ der.
+En randbetingelse kan også si at en ende er **isolert**. Da går det ingen varme gjennom enden, så $J=0$, og [Fouriers lov](#heat-flow) gir $u_x=0$ der.
 
 Ved start er temperaturen i midten 60 °C. Hvorfor passer en sinuskurve så godt her? Den er null i begge ender og får samme form tilbake når vi deriverer to ganger, med en faktor foran. Vi prøver derfor å la bare høyden over 20 grader avta med tiden.
 
@@ -52,7 +52,7 @@ plt.show()
 
 En halvering betyr at forskjellen går fra 40 til 20 grader. Løs $e^{-\kappa k^2t}=1/2$ ved å ta logaritmen på begge sider. Du får $t=\ln(2)/(\kappa k^2)$, omtrent 4,5 sekunder. Sammenlign med utskriften og prøv tidspunktet i koden.
 
-Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#sammenligning) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
+Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#error) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
 
 ### Hvorfor kan den ene enden være kald?
 

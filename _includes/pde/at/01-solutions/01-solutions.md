@@ -26,7 +26,7 @@ Under ser vi plottet av funksjonen
 $$
 f(x,y) = \sin(\pi y),
 $$
-som er én av mange løsninger av ligningen. Som i [fellesmodulen](felles-01-surfaces.qmd#visualisering) lager `meshgrid` koordinatene. Her er `fig` hele figuren og `ax` koordinatsystemet der `ax.plot_surface` tegner flaten.
+som er én av mange løsninger av ligningen. Som i [fellesmodulen](felles-01-surfaces.qmd#plotting) lager `meshgrid` koordinatene. Her er `fig` hele figuren og `ax` koordinatsystemet der `ax.plot_surface` tegner flaten.
 
 ```{pyodide-python}
 #| label: pde-solutions-constant-direction

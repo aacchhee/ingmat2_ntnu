@@ -43,7 +43,7 @@ På intervallet sier dette at $\int_0^1 f(x)\,dx=u_x(1)-u_x(0)$. Vi kan feste ko
 
 Vi kan også gi verdier på én del av randen og deriverte på en annen. En *robinbetingelse* kombinerer dem i samme ligning, for eksempel $u+\partial u/\partial n=g$.
 
-Du kan gå rett til [Laplace-ligningen på et kvadrat](#kvadrat) eller lese om Green-funksjonen først.
+Du kan gå rett til [Laplace-ligningen på et kvadrat](#square) eller lese om Green-funksjonen først.
 
 ### Fordypning utenfor pensum – analytiske løsninger
 
@@ -69,7 +69,7 @@ $$
 
 Her er $dA_{\vec{y}}$ et arealelement ved punktet $\vec{y}$. Når $\|\vec{x}\|=1$, er telleren og nevneren like, så logaritmen blir null. Ved $\vec{x}=\vec{y}$ har logaritmen en singularitet, men integralet er endelig. Det kan likevel være vanskelig å regne ut. Endrer vi formen på området, må vi som regel finne en ny Green-funksjon.
 
-### Laplace-ligningen på et kvadrat {#kvadrat}
+### Laplace-ligningen på et kvadrat {#square}
 
 Vi går tilbake til randverdier. På et kvadrat kan vi kontrollere en løsning ved direkte innsetting. Vi trenger hyperbolsk sinus, definert ved $\sinh z=(e^z-e^{-z})/2$. Ligningen
 

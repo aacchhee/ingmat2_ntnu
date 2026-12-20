@@ -8,19 +8,19 @@ Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på de
 
 ::: {.panel-tabset}
 
-## 1.1 Sted og tid {#maaling}
+## 1.1 Sted og tid {#space-time}
 {{< include /_includes/pde/g2024/01-readings/01-space-time.md >}}
 
-## 1.2 Varmeflyt {#endring}
+## 1.2 Varmeflyt {#heat-flow}
 {{< include /_includes/pde/g2024/01-readings/02-heat-flow.md >}}
 
-## 1.3 Løsningsprøve {#sjekk}
+## 1.3 Løsningsprøve {#verification}
 {{< include /_includes/pde/g2024/01-readings/03-verification.md >}}
 
-## 1.4 Start og rand {#start-rand}
+## 1.4 Start og rand {#initial-boundary}
 {{< include /_includes/pde/g2024/01-readings/04-initial-boundary-data.md >}}
 
-## 1.5 Ukesoppgave {#ukesoppgave}
+## 1.5 Ukesoppgave {#weekly-problem}
 {{< include /_includes/pde/g2024/01-readings/05-weekly-problem.md >}}
 
 ## 1.6 Basic python {#basicpython quiz=basic-python}

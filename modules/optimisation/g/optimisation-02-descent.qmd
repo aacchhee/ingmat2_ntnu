@@ -27,5 +27,5 @@ Du står på en skråning. Du kjenner retningen som går brattest nedover der du
 :::
 
 ::: {.lesson-related}
-**Se også** · [Ulike startpunkt](optimisation-01-search.qmd#equal-minima) · [Andrederivertstesten](felles-03-extrema.qmd#kritiske-punkt-fortsettelse) · [Minste kvadraters metode](optimisation-03-fit.qmd)
+**Se også** · [Ulike startpunkt](optimisation-01-search.qmd#equal-minima) · [Andrederivertstesten](felles-03-extrema.qmd#hessian) · [Minste kvadraters metode](optimisation-03-fit.qmd)
 :::

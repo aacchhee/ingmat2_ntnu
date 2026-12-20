@@ -294,7 +294,7 @@ Strengen er 10 m lang, endene står fast og $c=1$ m/s. Startformen er en trekant
 #| answer: {Strengen: [split, daltopp, dal7, topp3]}
 ```
 
-### 7. Feilsøking – En streng som ikke svinger tilbake {#feilsoking}
+### 7. Feilsøking – En streng som ikke svinger tilbake {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 

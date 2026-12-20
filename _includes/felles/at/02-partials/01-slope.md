@@ -51,7 +51,7 @@ $$
 \left.\frac{d}{dt}f(\vec{x} + t\vec{n})\right|_{t=0} = -\frac{3}{\sqrt{2}}\cos\left(-2\right)=-\frac{3}{\sqrt{2}}\cos\left(2\right)\approx 0.8828.
 $$
 
-[**Snu retningen.**]{#snu-retningen} Vi blir stående i $(2,-1)$. Vinkelen måles fra positiv $x$-akse, mot klokka. Retningen i regnestykket svarer til $-45^\circ$. Følg den heltrukne kurven i retning av økende $t$. Hva skjer med stigningstallet til den stiplede tangenten når du snur deg $180^\circ$?
+[**Snu retningen.**]{#reverse-direction} Vi blir stående i $(2,-1)$. Vinkelen måles fra positiv $x$-akse, mot klokka. Retningen i regnestykket svarer til $-45^\circ$. Følg den heltrukne kurven i retning av økende $t$. Hva skjer med stigningstallet til den stiplede tangenten når du snur deg $180^\circ$?
 
 {{< include /_includes/felles/at/02-partials/slope.html >}}
 
@@ -116,7 +116,7 @@ $$
 
 For et nytt punkt eller en ny retning må vi finne et nytt uttrykk for $g(t)$. I 2.3 skal vi se hvordan vi kan bruke gradienten til å finne stigningstallet direkte.
 
-### Oppgave om stigning i x-retningen {#oppgave-om-stigning-langs-x-aksen}
+### Oppgave om stigning i x-retningen {#x-direction-exercise}
 
 1. Finn den retningsderiverte til funksjonen $f$ i punktet $\vec{x}=(0,1)$ i retningen $\vec{n}=(1,0)$.
 2. Endre `z2`, `stigningstall` og `tangent` i det siste kodevinduet slik at grafen og tangenten passer til den nye linjen. Stemmer stigningstallet med svaret ditt?

@@ -172,10 +172,10 @@ Endringer her påvirker bare IMAG2024. Bygg den med
 2. Legg nye kapitler i samme mappe som modulfilen. De eksisterende
    kapitlene viser hvordan du legger én `include` under hver fanetittel.
    Fanetittelen i fagkapitlene begynner med kapittel- og fanenummer, for
-   eksempel `## 4.3 Fra hopp til impulser {#hopp}`. `python scripts/check-chapters.py`
+   eksempel `## 4.3 Fra hopp til impulser {#jumps}`. `python scripts/check-chapters.py`
    sjekker numrene i titlene. Filnavnene velger du selv. Numrene fra `01`
    holder rekkefølgen i GitHub, men en ny fane kan hete `02b-ny.md` uten at du
-   gir de andre filene nye navn. Behold lenkemålet, for eksempel `#hopp`.
+   gir de andre filene nye navn. Behold lenkemålet, for eksempel `#jumps`.
 3. Skriv et spørsmål og et sammendrag under den samme nøkkelen i `overview`.
    Alle kursoversiktene henter teksten herfra. Byggingen stopper hvis
    beskrivelsen mangler.
@@ -188,10 +188,12 @@ Endringer her påvirker bare IMAG2024. Bygg den med
 
 ## Navigasjon og kodevinduer
 
-Bruk én `.panel-tabset` per side. Gi hver ny fane et lenkemål med ett eller
-to ord om innholdet, uten nummer, for eksempel
+Bruk én `.panel-tabset` per side. Gi hver ny fane et lenkemål med noen få
+engelske ord om innholdet, uten nummer, for eksempel
 `## 7.3 Matrise og randverdier {#matrix}`. Da virker lenkene også når fanene
-får nye numre. Bruk `###` for underoverskrifter
+får nye numre. Gjør det samme for overskrifter du lenker til, og velg ord som
+skiller målene på siden fra hverandre, for eksempel `#tangent-line` og
+`#tangent-plane` i Taylor-kapitlet. Bruk `###` for underoverskrifter
 i fanefilene (`##` gir en ny fane), og korte lenker i `.lesson-jumps` inne i
 lange faner. Forrige og neste fane hentes fra overskriftene. Legg lenker til
 beslektede temaer i `.lesson-related` etter fanene, for eksempel
@@ -208,7 +210,7 @@ kommer med i Jupyter.
 
 Gi hvert kodevindu og hver oppgave sin egen verdi for `#| label:`.
 Etiketten har formen fag-kapittel-hva, med små engelske ord og bindestrek:
-faget (`felles`, `fourier`, `laplace`, `opt`, `pde`, `discrete` eller `guide`),
+modulmappen, for eksempel `optimisation` (`guide` i Python-veiledningen),
 kapittelmappen uten nummer og to eller tre ord om hva vinduet gjør, for eksempel
 `pde-transport-characteristic-lines`. En feilsøkingsoppgave slutter på `-debug`.
 Ta ikke med studiested eller numre som bare gir plassen på siden.

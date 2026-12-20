@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Linearisering](#linearisation) · [Andre orden](#quadratic-approximation) · [Kritiske punkter](#critical-points) · [Restledd](#remainder)
+[Linearisering](#tangent-plane) · [Andre orden](#second-order-several) · [Kritiske punkter](#critical-points) · [Restledd](#remainder-several)
 :::
 
 ### Taylorpolynomer i flere variabler
@@ -14,7 +14,7 @@ $$
 
 der $P_k$ er Taylorpolynomet av orden $k$ og $R_{k+1}$ er restleddet.
 
-### Lineær tilnærming {#linearisation}
+### Lineær tilnærming {#tangent-plane}
 
 Et polynom av grad høyst én i to variabler har formen
 
@@ -69,7 +69,7 @@ P_1(x,y)&=1+(-2,-2)\begin{pmatrix}x-2\\y-2\end{pmatrix}\\
 \end{aligned}
 $$
 
-[**Flytt tangeringspunktet.**]{#flytt-tangentplanet} La punktet $(a,a)$ følge diagonalen fra $(0,0)$ til $(2,2)$. Det oransje nettet er en liten del av tangentplanet. I snittet ser vi halvkulen og tangenten langs linjen $(x,y)=(t,t)$. Hva er stigningstallet med hensyn på $t$ når $a=2$? Husk at både $x$ og $y$ øker når vi går fra $(a,a)$ til $(a+h,a+h)$.
+[**Flytt tangeringspunktet.**]{#move-tangent-plane} La punktet $(a,a)$ følge diagonalen fra $(0,0)$ til $(2,2)$. Det oransje nettet er en liten del av tangentplanet. I snittet ser vi halvkulen og tangenten langs linjen $(x,y)=(t,t)$. Hva er stigningstallet med hensyn på $t$ når $a=2$? Husk at både $x$ og $y$ øker når vi går fra $(a,a)$ til $(a+h,a+h)$.
 
 {{< include /_includes/felles/at/04-taylor/plane.html >}}
 
@@ -94,7 +94,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="z")
 plt.show()
 ```
 
-### Tilnærming av andre orden {#quadratic-approximation}
+### Tilnærming av andre orden {#second-order-several}
 
 Et polynom av grad høyst to i to variabler kan skrives på formen
 
@@ -203,7 +203,7 @@ $$
 
 der $R_3(\vec x_0+\vec h)/\|\vec h\|^2\to0$ når $\vec h\to\vec 0$. Restleddet blir altså lite sammenlignet med kvadratet av avstanden til $\vec x_0$.
 
-Dette forklarer [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#kritiske-punkt-fortsettelse). I to variabler får vi tre tilfeller når begge egenverdiene til hessematrisen er forskjellige fra null.
+Dette forklarer [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#hessian). I to variabler får vi tre tilfeller når begge egenverdiene til hessematrisen er forskjellige fra null.
 
 - To positive egenverdier gir et strengt lokalt minimum.
 - To negative egenverdier gir et strengt lokalt maksimum, som for halvkulen i origo.
@@ -211,7 +211,7 @@ Dette forklarer [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#kritis
 
 Hvis minst én av de to egenverdiene er null, kan vi ikke avgjøre typen med denne testen. For eksempel har $x^4+y^4$ og $x^4-y^4$ begge nullmatrisen som hessematrise i origo. Den første har et minimum der, og den andre har et sadelpunkt.
 
-### Restledd og nøyaktighet {#remainder}
+### Restledd og nøyaktighet {#remainder-several}
 
 **Dette avsnittet og eksempel 3 er ikke pensum.**
 

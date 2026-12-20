@@ -17,7 +17,7 @@ For en endelig sum kan vi alltid regne ledd for ledd. For en kontinuerlig, perio
 
 ### En knekk gir en firkantbølge
 
-Gjenta $|x|$ fra $-\pi$ til $\pi$. Stigningstallet er $-1$ før null og $1$ etter null. Vi kjenner igjen [firkantbølgen](#firkant), nå med periode $2\pi$. For odde $n$ har selve kurven cosinuskoeffisient $-4/(\pi n^2)$ og den deriverte sinuskoeffisient $4/(\pi n)$. For positive partall er begge null. Gjennomsnittet av $|x|$ er $\pi/2$.
+Gjenta $|x|$ fra $-\pi$ til $\pi$. Stigningstallet er $-1$ før null og $1$ etter null. Vi kjenner igjen [firkantbølgen](#square-wave), nå med periode $2\pi$. For odde $n$ har selve kurven cosinuskoeffisient $-4/(\pi n^2)$ og den deriverte sinuskoeffisient $4/(\pi n)$. For positive partall er begge null. Gjennomsnittet av $|x|$ er $\pi/2$.
 
 Prøv derimot å derivere en sagtann med et sprang i skjøten. Mellom sprangene er stigningstallet 1. En sum av deriverte sinus- og cosinusledd har gjennomsnitt null. Spranget gjør at vi ikke kan bruke regelen som om kurven var kontinuerlig.
 

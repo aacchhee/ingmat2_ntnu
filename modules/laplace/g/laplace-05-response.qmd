@@ -6,16 +6,16 @@ Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differens
 
 ::: {.panel-tabset}
 
-## 5.1 Overføringsfunksjonen {#system}
+## 5.1 Overføringsfunksjonen {#transfer-function}
 {{< include /_includes/laplace/g/05-response/01-transfer-function.md >}}
 
-## 5.2 Impuls og sprang {#standard}
+## 5.2 Impuls og sprang {#impulse-step}
 {{< include /_includes/laplace/g/05-response/02-step-response.md >}}
 
-## 5.3 Fra puls til sinus {#sinus}
+## 5.3 Fra puls til sinus {#sinusoidal-input}
 {{< include /_includes/laplace/g/05-response/03-sinusoidal-input.md >}}
 
-## 5.4 Forsterkning og fase {#fase}
+## 5.4 Forsterkning og fase {#gain-phase}
 {{< include /_includes/laplace/g/05-response/04-gain-phase.md >}}
 
 ## 5.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ Vi har funnet responsen på én bestemt trekantpuls. Må vi løse hele differens
 :::
 
 ::: {.lesson-related}
-**Se også** · [Trekantpulsen](laplace-04-impulse.qmd#puls) · [Høypassfilter](laplace-06-filters.qmd#filter)
+**Se også** · [Trekantpulsen](laplace-04-impulse.qmd#pulse-response) · [Høypassfilter](laplace-06-filters.qmd#filter)
 :::

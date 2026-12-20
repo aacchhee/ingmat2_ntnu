@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Retning](#direction) · [Utregning](#directional-derivative) · [Gradient](#gradient) · [Tolkning](#gradient-field) · [Klatring](#along-gradient)
+[Retning](#direction) · [Utregning](#directional-derivative) · [Gradient](#gradient-at-point) · [Tolkning](#gradient-field) · [Klatring](#along-gradient)
 :::
 
 ### Den deriverte som lineær avbildning
@@ -80,7 +80,7 @@ $$
 = \frac{1}{\sqrt{5}}(-2\cdot 1 + 1\cdot (-2)) = \frac{-4}{\sqrt{5}}.
 $$
 
-### Gradienten i et punkt {#gradient}
+### Gradienten i et punkt {#gradient-at-point}
 
 Vi får *gradienten* ved å skrive de partiellderiverte i en kolonne. Den er altså den transponerte av raden $Df(\vec{x})$,
 

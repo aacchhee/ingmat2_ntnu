@@ -1,6 +1,6 @@
 ### Rutenett og differanser
 
-De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
@@ -193,7 +193,7 @@ def partiell_y(f, nx, ny):
     # Forlengs differanser mellom nabopunkter i y-retningen
     return (Z[1:, :] - Z[:-1, :])/h
 ```
-### 6. Feilsøking – stemmer stigningen i begge retninger? {#feilsoking}
+### 6. Feilsøking – stemmer stigningen i begge retninger? {#debugging}
 
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 

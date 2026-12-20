@@ -1,6 +1,6 @@
 ### Et punkt midt i platen
 
-Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. I dette kapitlet antar vi, som for [staven](pde-01-readings.qmd#endring), at det ikke lekker varme ut gjennom de to store flatene av platen. Varmen strømmer bare langs platen. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
+Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. I dette kapitlet antar vi, som for [staven](pde-01-readings.qmd#heat-flow), at det ikke lekker varme ut gjennom de to store flatene av platen. Varmen strømmer bare langs platen. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
 
 $$
 u_{xx}+u_{yy}=0.

@@ -56,4 +56,4 @@ print("Ved -0.2:", (-0.2 % 1)**2)
 
 Når vi nærmer oss 1 fra venstre, nærmer verdien seg 1. I selve skjøten har vi valgt 0, markert med en fylt prikk. Vi kan ikke beholde begge endeverdiene dersom de er ulike og skal representere samme punkt i perioden.
 
-Et utsnitt kan like gjerne gå fra $-L/2$ til $L/2$. Har vi bare høyre halvdel, kan vi velge mellom å gjenta den med periode $L/2$ og å fylle inn venstre halvdel først. [Kapittel 2](fourier-02-modes.qmd#speiling) viser hvorfor valget har betydning.
+Et utsnitt kan like gjerne gå fra $-L/2$ til $L/2$. Har vi bare høyre halvdel, kan vi velge mellom å gjenta den med periode $L/2$ og å fylle inn venstre halvdel først. [Kapittel 2](fourier-02-modes.qmd#reflection) viser hvorfor valget har betydning.

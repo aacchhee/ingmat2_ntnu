@@ -6,19 +6,19 @@ py-exercise:
 
 ::: {.panel-tabset}
 
-## 2.1 Stigning langs en retning {#derivasjon-i-flere-dimensjoner}
+## 2.1 Stigning langs en retning {#slope}
 {{< include /_includes/felles/at/02-partials/01-slope.md >}}
 
-## 2.2 Partiellderiverte
+## 2.2 Partiellderiverte {#partial-derivatives}
 {{< include /_includes/felles/at/02-partials/02-partials.md >}}
 
-## 2.3 Gradient og retningsderiverte
+## 2.3 Gradient og retningsderiverte {#gradient}
 {{< include /_includes/felles/at/02-partials/03-gradient.md >}}
 
-## 2.4 Kjerneregelen
+## 2.4 Kjerneregelen {#chain-rule}
 {{< include /_includes/felles/at/02-partials/04-chain-rule.md >}}
 
-## 2.5 Andrederiverte
+## 2.5 Andrederiverte {#second-derivatives}
 {{< include /_includes/felles/at/02-partials/05-second-derivatives.md >}}
 
 ## 2.6 Basic python {#basicpython quiz=basic-python}
@@ -27,5 +27,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Visualisering](felles-01-surfaces.qmd#visualisering) · [Kritiske punkter](felles-03-extrema.qmd#kritiske-punkt) · [Numerisk partiellderivasjon](pde-02-grid.qmd#derivatives)
+**Se også** · [Visualisering](felles-01-surfaces.qmd#plotting) · [Kritiske punkter](felles-03-extrema.qmd#critical-points) · [Numerisk partiellderivasjon](pde-02-grid.qmd#derivatives)
 :::

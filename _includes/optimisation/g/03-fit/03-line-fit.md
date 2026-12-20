@@ -39,7 +39,7 @@ Her har $A$ radene $[t_i,1]$, så den ene kolonnen er tidene og den andre bare e
 Hvilke to summer i tabellen endrer seg? Prøv å forutsi hvilken vei linjen vil vippe, og endre så det siste tallet i `maalt` fra 3 til 4.
 
 ```{pyodide-python}
-#| label: opt-fit-normal-equations
+#| label: optimisation-fit-normal-equations
 import numpy as np
 
 maalt = [1, 1, 3, 2, 3]
@@ -52,7 +52,7 @@ print("Etter seks minutter:", round(6*a+b, 2))
 Vi tegner målingene som punkter og den tilpassede linjen som en strek. I koden lager `np.column_stack` matrisen `A` av to kolonner: tidene i `t` og like mange enere fra `np.ones(len(t))`. Da får `A` de riktige radene $[t_i,1]$ også når du endrer tidene. Kjør først med den opprinnelige måleserien. Endre så siste måling fra 3 til 4. Hvilken del av linjen flytter seg mest?
 
 ```{pyodide-python}
-#| label: opt-fit-fitted-line
+#| label: optimisation-fit-fitted-line
 import numpy as np
 import matplotlib.pyplot as plt
 

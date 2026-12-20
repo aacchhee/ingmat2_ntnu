@@ -14,7 +14,7 @@ Hvis både $f$ og $h$ er null før tid null, må $\lambda\ge0$ og $t-\lambda\ge0
 
 ### Finn området der begge bidrar
 
-Velg en puls med høyde 1 fra $-1$ til 1. La $h(t)=u(t)e^{-t}$, der $u$ er [enhetsspranget](fourier-03-spectrum.qmd#par). I integralet må både $-1\le\lambda\le1$ og $\lambda\le t$ være oppfylt. Når du tegner $h(t-\lambda)$ mot $\lambda$, er kurven speilet og flyttet.
+Velg en puls med høyde 1 fra $-1$ til 1. La $h(t)=u(t)e^{-t}$, der $u$ er [enhetsspranget](fourier-03-spectrum.qmd#pairs). I integralet må både $-1\le\lambda\le1$ og $\lambda\le t$ være oppfylt. Når du tegner $h(t-\lambda)$ mot $\lambda$, er kurven speilet og flyttet.
 
 I koden inneholder NumPy-tabellen `lam` verdiene av $\lambda$. Funksjonen `np.where` velger i hvert punkt. Der `lam <= t` er sann, får vi $e^{\lambda-t}$, ellers får vi 0.
 

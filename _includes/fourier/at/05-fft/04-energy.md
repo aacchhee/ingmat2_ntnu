@@ -1,6 +1,6 @@
 ### Hva forteller tallene i listen?
 
-Vi bruker [DFT-en](#liste) med $N$ prøver og deler på $N$ i inversen. **FFT** står for *fast Fourier transform*. Det er en rask algoritme for å beregne DFT-en.
+Vi bruker [DFT-en](#dft) med $N$ prøver og deler på $N$ i inversen. **FFT** står for *fast Fourier transform*. Det er en rask algoritme for å beregne DFT-en.
 
 To egenskaper følger direkte av summen i definisjonen.
 
@@ -34,7 +34,7 @@ Vi får $1+16+4=21$. Fra frekvensene får vi $(25+19+19)/3=21$. Dette er energie
 
 ### To lister på en ring
 
-Tenk deg at $g=[-3,1,2]$ gjentas. Ett steg bak plass 0 ligger den siste verdien, altså 2. I Python gir `(-1) % 3` plassen 2. Slik kan vi bruke [konvolusjon](fourier-04-convolution.qmd#overlapp) også for periodiske lister.
+Tenk deg at $g=[-3,1,2]$ gjentas. Ett steg bak plass 0 ligger den siste verdien, altså 2. I Python gir `(-1) % 3` plassen 2. Slik kan vi bruke [konvolusjon](fourier-04-convolution.qmd#convolution) også for periodiske lister.
 
 For to lister med lengde $N$ er **syklisk konvolusjon**
 $$

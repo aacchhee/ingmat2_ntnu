@@ -281,14 +281,14 @@ $V$, $M$ og $H$ er verdiene i tre nabopunkter, fra venstre mot høyre. Avstanden
 #| answer: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral], "$u''$, andre orden": [andre, nestet]}
 ```
 
-### 7. Feilsøking – Samme kurve på tre gitter {#feilsoking}
+### 7. Feilsøking – Samme kurve på tre gitter {#debugging}
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
 Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til $u(x)=x^4$. Da skal anslagene nærme seg $u''(1)=12$.
 
 ```{pyodide-python}
-#| label: pde-grid-debug
+#| label: pde-grid-second-difference-debug
 #| task: "Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til $u(x)=x^4$. Da skal anslagene nærme seg $u''(1)=12$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.

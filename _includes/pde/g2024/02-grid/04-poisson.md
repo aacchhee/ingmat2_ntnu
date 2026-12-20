@@ -2,7 +2,7 @@
 
 En 4 cm lang stav får tilført varme langs hele lengden. Den venstre enden holdes på 20 °C, den høyre på 24 °C. Etter lang tid blir temperaturen konstant i tid. Den kan fortsatt variere med stedet.
 
-Med en varmekilde får vi et ekstra ledd i [energibalansen](pde-01-readings.qmd#endring). I likevekt må tilført varme per lengdeenhet oppveies av varmen som strømmer ut. Deler vi på varmeledningsfaktoren $K$, får vi **Poissons ligning i én dimensjon**,
+Med en varmekilde får vi et ekstra ledd i [energibalansen](pde-01-readings.qmd#heat-flow). I likevekt må tilført varme per lengdeenhet oppveies av varmen som strømmer ut. Deler vi på varmeledningsfaktoren $K$, får vi **Poissons ligning i én dimensjon**,
 
 $$
 -u''(x)=q(x).

@@ -1,6 +1,6 @@
-[Numerisk løsning](#numerisk) · [Feilflate](#pointwise-error)
+[Numerisk løsning](#numerical-analytic) · [Feilflate](#pointwise-error)
 
-### Numerisk og analytisk løsning {#numerisk}
+### Numerisk og analytisk løsning {#numerical-analytic}
 
 Første kodevindu i denne fanen har en egen kopi av oppsettet fra [7.3](#matrix). Det starter med null kildeledd og en sinuskurve langs øvre kant, også hvis du har endret noe i den andre fanen. Endrer du problemet her, må du også tilpasse den analytiske løsningen før du tolker feilen.
 

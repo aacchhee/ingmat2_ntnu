@@ -32,7 +32,7 @@ $$
 $$
 Ved null er svaret positivt, slik arealet under en positiv kurve må være.
 
-Når du møter en ny funksjon, del den først i ledd og se etter [kjente par](fourier-03-spectrum.qmd#par). Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens.
+Når du møter en ny funksjon, del den først i ledd og se etter [kjente par](fourier-03-spectrum.qmd#pairs). Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens.
 
 Måleren i fane 4.4 kan beskrives med $y'+y=f$. Derivasjonsregelen gir $(1+j\omega)Y=F$. Dermed er $Y=HF$ med $H(\omega)=1/(1+j\omega)$, og impulsresponsen er $h(t)=u(t)e^{-t}$. En motstand og en kondensator i serie med $RC=1$ s gir samme ligning når $f$ er kildespenningen og $y$ er spenningen over kondensatoren.
 

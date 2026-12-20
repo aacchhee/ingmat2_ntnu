@@ -6,7 +6,7 @@ $$
 \mathcal F\{af+bg\}=aF+bG.
 $$
 
-Bruk [tabellen](fourier-03-spectrum.qmd#tabell). Konstanten 4 gir $8\pi\delta(\omega)$. For $5+3\operatorname{sgn}(t)$ får vi $10\pi\delta(\omega)+6/(j\omega)$.
+Bruk [tabellen](fourier-03-spectrum.qmd#impulse-step). Konstanten 4 gir $8\pi\delta(\omega)$. For $5+3\operatorname{sgn}(t)$ får vi $10\pi\delta(\omega)+6/(j\omega)$.
 
 ### En puls over en tone
 
@@ -64,4 +64,4 @@ ax.legend()
 plt.show()
 ```
 
-Ved mottak kan vi gange med samme cosinus på nytt. Siden $\cos^2(at)=(1+\cos(2at))/2$, får vi halvparten av det opprinnelige signalet pluss et ledd flyttet til høye frekvenser. Når frekvensområdene er godt adskilt, kan et [lavpassfilter](fourier-05-fft.qmd#lyd) fjerne den høye delen. Så ganger vi med to. Dette er et eksempel på demodulasjon.
+Ved mottak kan vi gange med samme cosinus på nytt. Siden $\cos^2(at)=(1+\cos(2at))/2$, får vi halvparten av det opprinnelige signalet pluss et ledd flyttet til høye frekvenser. Når frekvensområdene er godt adskilt, kan et [lavpassfilter](fourier-05-fft.qmd#filtering) fjerne den høye delen. Så ganger vi med to. Dette er et eksempel på demodulasjon.

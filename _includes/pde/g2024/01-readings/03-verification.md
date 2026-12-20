@@ -16,7 +16,7 @@ $$
 u_t=2,\quad u_x=2x,\quad u_{xx}=2.
 $$
 
-Begge sider i varmeligningen er 2 for alle $x$ og $t$. Dette er en løsning. Koden regner ut forslaget i noen punkter tett ved $x=1$ og $t=1$. Slik anslår den $u_t$ og $u_{xx}$, som i [1.2](#endring), men med et mye kortere steg `d`. Hva skjer hvis vi erstatter $2t$ med $3t$? Prøv å endre `a`.
+Begge sider i varmeligningen er 2 for alle $x$ og $t$. Dette er en løsning. Koden regner ut forslaget i noen punkter tett ved $x=1$ og $t=1$. Slik anslår den $u_t$ og $u_{xx}$, som i [1.2](#heat-flow), men med et mye kortere steg `d`. Hva skjer hvis vi erstatter $2t$ med $3t$? Prøv å endre `a`.
 
 ```{pyodide-python}
 #| label: pde-readings-solution-check
@@ -42,4 +42,4 @@ Med `a = 3` blir forskjellen 1. Da oppfyller forslaget ikke ligningen. Sett `a =
 
 ### Hvilken stav beskriver løsningen?
 
-Ved start gir forslaget $20+x^2$. Ved venstre ende gir det $20+2t$. Dette stemmer ikke med tabellen i første fane. For å velge riktig løsning trenger vi også **startverdier** langs staven og **randverdier** ved endene. Med disse opplysningene har varmeligningen bare én løsning. Tabellen er et grovt anslag for denne løsningen. I [kapittel 4](pde-04-rod.qmd#oppdater) regner vi ut tabellen fra de samme opplysningene.
+Ved start gir forslaget $20+x^2$. Ved venstre ende gir det $20+2t$. Dette stemmer ikke med tabellen i første fane. For å velge riktig løsning trenger vi også **startverdier** langs staven og **randverdier** ved endene. Med disse opplysningene har varmeligningen bare én løsning. Tabellen er et grovt anslag for denne løsningen. I [kapittel 4](pde-04-rod.qmd#euler) regner vi ut tabellen fra de samme opplysningene.

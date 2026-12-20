@@ -4,11 +4,11 @@
 
 ### To metoder for å klassifisere kritiske punkter
 
-I [3.1](#kritiske-punkt) undersøkte vi funksjoner der hessematrisen var diagonal i det kritiske punktet. Hva gjør vi når de blandede andrederiverte er forskjellige fra null?
+I [3.1](#critical-points) undersøkte vi funksjoner der hessematrisen var diagonal i det kritiske punktet. Hva gjør vi når de blandede andrederiverte er forskjellige fra null?
 
 ### Når hessematrisen har ledd utenfor diagonalen
 
-Vi kan velge nye koordinatakser slik at hessematrisen blir diagonal. Da ser vi hvilke retninger grafen krummer oppover eller nedover i. Hvis vi bare vil klassifisere punktet, er det ofte enklere å regne ut determinanten. Vi begynner med determinanten. Vil du øve på testen først, kan du gå rett fra det første regnestykket til [eksempel 2](#sinus-kryssledd).
+Vi kan velge nye koordinatakser slik at hessematrisen blir diagonal. Da ser vi hvilke retninger grafen krummer oppover eller nedover i. Hvis vi bare vil klassifisere punktet, er det ofte enklere å regne ut determinanten. Vi begynner med determinanten. Vil du øve på testen først, kan du gå rett fra det første regnestykket til [eksempel 2](#sine-product).
 
 ### Eksempel 1 – et polynom med kryssledd
 
@@ -105,7 +105,7 @@ $$
 
 De to vektorene står vinkelrett på hverandre. Begge har lengde $\sqrt{2}$, så vi deler dem på $\sqrt{2}$ for å få lengde 1.
 
-Vi antar som i [3.1](#kritiske-punkt) at $f$ har kontinuerlige andreordens partiellderiverte i en omegn av det kritiske punktet. Da er $H$ symmetrisk. Vi kan derfor velge to egenvektorer $\vec{p}_1$ og $\vec{p}_2$ som står vinkelrett på hverandre og har lengde 1. Vi setter dem som kolonner i matrisen $P=[\vec{p}_1,\vec{p}_2]$. Da gir skalarproduktene mellom kolonnene $P^TP=I$, der $I$ har ettall på diagonalen og null ellers. Dermed er $P^{-1}=P^T$ og
+Vi antar som i [3.1](#critical-points) at $f$ har kontinuerlige andreordens partiellderiverte i en omegn av det kritiske punktet. Da er $H$ symmetrisk. Vi kan derfor velge to egenvektorer $\vec{p}_1$ og $\vec{p}_2$ som står vinkelrett på hverandre og har lengde 1. Vi setter dem som kolonner i matrisen $P=[\vec{p}_1,\vec{p}_2]$. Da gir skalarproduktene mellom kolonnene $P^TP=I$, der $I$ har ettall på diagonalen og null ellers. Dermed er $P^{-1}=P^T$ og
 
 $$
 P^T H P = D =
@@ -115,7 +115,7 @@ P^T H P = D =
 \end{pmatrix},
 $$
 
-der $\lambda_1$ og $\lambda_2$ er de tilhørende egenverdiene. Med egenvektorene som nye koordinatakser kan vi bruke regelen for en diagonal hessematrise. Fortegnene til egenverdiene spiller nå samme rolle som fortegnene til $A$ og $B$ i [3.1](#kritiske-punkt).
+der $\lambda_1$ og $\lambda_2$ er de tilhørende egenverdiene. Med egenvektorene som nye koordinatakser kan vi bruke regelen for en diagonal hessematrise. Fortegnene til egenverdiene spiller nå samme rolle som fortegnene til $A$ og $B$ i [3.1](#critical-points).
 
 ### Eksempel 1 – egenverdiene til hessematrisen
 
@@ -163,7 +163,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="f(x, y)")
 plt.show()
 ```
 
-### Eksempel 2 – sinus av et produkt {#sinus-kryssledd}
+### Eksempel 2 – sinus av et produkt {#sine-product}
 
 Vi ser på funksjonen
 
@@ -227,7 +227,7 @@ plt.show()
 
 ### Fordypning utenfor pensum – begrunnelse for testen {#test-justification}
 
-La $\vec h=P\vec u$ være en forskyvning fra det kritiske punktet. Her er $\vec u$ koordinatene til forskyvningen i den ortonormale egenbasisen. I andreordensleddet i [Taylorutviklingen](felles-04-taylor.qmd#taylors-teorem-flere-variabler) møter vi uttrykket
+La $\vec h=P\vec u$ være en forskyvning fra det kritiske punktet. Her er $\vec u$ koordinatene til forskyvningen i den ortonormale egenbasisen. I andreordensleddet i [Taylorutviklingen](felles-04-taylor.qmd#several-variables) møter vi uttrykket
 
 $$
 \vec h^{\,T}H\vec h

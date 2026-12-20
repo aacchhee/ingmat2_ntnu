@@ -46,7 +46,7 @@ i_C(t)&=10e^{-t}\sin t.
 \end{aligned}
 $$
 
-[**Når slutter spenningen å stige?**]{#strom-og-spenning} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
+[**Når slutter spenningen å stige?**]{#current-voltage} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
 
 {{< include /_includes/laplace/g/04-impulse/circuit.html >}}
 
