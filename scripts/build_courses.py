@@ -112,6 +112,9 @@ def prepare(code, work, modules, pages, preview=False):
 
     selected = {p.stem for p in pages}
 
+    # The shared chapters link to a different pair of tabs in the Gjøvik grid lesson.
+    gjovik_grid = ROOT / "modules/pde/g2024/pde-02-grid.qmd" in pages
+
     def related(match):
         # Omit optional sister links to chapters excluded from the course.
         parts = match[0].split(" · ")
@@ -119,6 +122,9 @@ def prepare(code, work, modules, pages, preview=False):
         for part in parts[1:]:
             target = re.search(r"\(([^()]+)\.qmd", part)
             if not target or target[1] in selected:
+                if gjovik_grid:
+                    part = part.replace("pde-02-grid.qmd#derivatives", "pde-02-grid.qmd#first-derivative")
+                    part = part.replace("pde-02-grid.qmd#differences", "pde-02-grid.qmd#second-derivative")
                 keep.append(part)
         return " · ".join([parts[0], *keep]) if keep else ""
 
