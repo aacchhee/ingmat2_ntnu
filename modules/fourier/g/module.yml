@@ -1,5 +1,5 @@
 # Gjøvik bruker kapitlene fra Ålesund og Trondheim. Trenger Gjøvik sin egen versjon av et
 # kapittel, kopierer du kapittelfilen hit og fanemappen til _includes/fourier/g/. Bytt så
-# /_includes/fourier/at/ med /_includes/fourier/g/ i include-linjene i kapittelfilen og i
-# figurstiene i fanene: et emne tar bare med kapitlets egen fanemappe (se README.md).
+# /_includes/fourier/at/ med /_includes/fourier/g/ overalt i de kopierte filene: et emne
+# tar bare med kapitlets egen fanemappe (se README.md).
 extends: fourier/at

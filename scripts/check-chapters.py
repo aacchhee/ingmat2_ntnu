@@ -10,6 +10,8 @@ file and line:
   /_includes/ (.svg, .html, .webp), exists, also when the chapter is built in a course;
 - those files lie in the chapter's own tab folder or in _includes/site/, the only folders of
   _includes/ a course build copies for the chapter (a chapter copied from at/ to g/ must point to g/);
+- every tab file (.md) in a tab folder _includes/<fag>/<sted>/<kapittel>/ is shown by a chapter, so
+  that an edit to it reaches the students (a tab folder copied to g/ needs its chapter file in g/ too);
 - every code block is closed.
 
     python scripts/check-chapters.py
@@ -87,23 +89,25 @@ def elsewhere(found, source, name, tab):
 
 
 def check(source):
-    """The problems of one chapter, and its number of tabs."""
+    """The problems of one chapter, its number of tabs and the files its tabs show."""
     chapter = relative(source)
+    try:
+        folder = chapter_folder(source)
+    except ValueError as error:  # a chapter outside modules/<fag>/<sted>/
+        return [str(error)], 0, set()
     try:  # a ## line inside a code block is not a tab
         lines = prose(source.read_text(encoding="utf-8"), chapter)
-    except Unclosed as error:
-        return [str(error)], 0
-    try:
-        number = re.match(r"\d+", chapter_folder(source).name)
-    except ValueError as error:  # a chapter outside modules/<fag>/<sted>/
-        return [str(error)], 0
-    problems, found = [], tabs(lines)
+    except Unclosed as error:  # its tab files are not reported as unshown as well
+        return [str(error)], 0, set(folder.rglob("*.md"))
+    number = re.match(r"\d+", folder.name)
+    problems, found, seen = [], tabs(lines), set()
     for position, (line, title, body) in enumerate(found, 1):
         label = re.sub(r"\s*\{[^{}]*\}$", "", title)  # without {#mål quiz=...}
         if source != GUIDE and number and not title.startswith(f"{int(number[0])}.{position} "):
             problems.append(f"{chapter}:{line}: fanetittelen «{label}» må begynne med «{int(number[0])}.{position} »")
         files, wrong = references(body, source, chapter)
         problems += wrong + elsewhere(files, source, chapter, f"fanen «{label}»")
+        seen.update(path for _, _, path in files)
         for at, written, path in files:
             if not path.is_file():
                 problems.append(f"{chapter}:{at}: {written} finnes ikke (fanen «{label}»)")
@@ -120,19 +124,44 @@ def check(source):
                          "bruk ### for overskrifter i en fane"
                          for inner, text in top_level(content) if text.startswith("## ")]
             shown, wrong = references(enumerate(content, 1), source, name)
+            seen.update(figure for _, _, figure in shown)
             problems += wrong + elsewhere(shown, source, name, f"fanen «{label}» i {chapter}")
             problems += [f"{name}:{inner}: {written} finnes ikke (fanen «{label}» i {chapter})"
                          for inner, written, figure in shown if not figure.is_file()]
-    return problems, len(found)
+    return problems, len(found), seen
+
+
+def unshown(chapters, seen):
+    """The problems of the tab files that no chapter shows, for example in a tab folder copied to g/ without its chapter."""
+    owners = {}
+    for source in chapters:
+        try:
+            owners[chapter_folder(source)] = relative(source)
+        except ValueError:  # reported by check()
+            pass
+    problems = []
+    for folder in sorted(path for path in (ROOT / "_includes").glob("*/*/*") if path.is_dir()):
+        missing = [path for path in sorted(folder.rglob("*.md")) if path not in seen]
+        if folder in owners:
+            problems += [f"{relative(path)}: {owners[folder]} viser ikke denne fanefilen – "
+                         "skriv en include-linje for den der, eller fjern filen hvis ingen fane skal vise den"
+                         for path in missing]
+        elif missing:
+            subject, campus = folder.relative_to(ROOT / "_includes").parts[:2]
+            problems.append(f"{relative(folder)}/: ingen kapitler viser fanene her – kapittelfilen "
+                            f"modules/{subject}/{campus}/{subject}-{folder.name}.qmd, som skal vise dem, finnes ikke")
+    return problems
 
 
 def main():
     chapters = [GUIDE, *sorted(MODULES.rglob("*.qmd"))]
-    problems, count = [], 0
+    problems, count, seen = [], 0, set()
     for source in chapters:
-        found, tabs_in_chapter = check(source)
+        found, tabs_in_chapter, shown = check(source)
         problems += found
         count += tabs_in_chapter
+        seen |= shown
+    problems += unshown(chapters, seen)
     if problems:
         print("\n".join(dict.fromkeys(problems)))  # the same message from two chapters is printed once
         sys.exit(1)

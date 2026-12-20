@@ -10,7 +10,8 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
    `modules/laplace/g/laplace-04-impulse.qmd`. Modulene til emnet står i
    `courses/imag2012.yml`. Fanene ligger i
    `_includes/laplace/g/04-impulse/`, én Markdown-fil per fane. En modul der
-   `module.yml` bare har `extends`, bruker filene til modulen den utvider.
+   `module.yml` bare har `extends`, bruker filene til modulen den utvider for
+   de kapitlene som ikke har en egen kapittelfil i mappen.
 2. **Rediger Markdown.** På GitHub bruker du blyanten i grenen `dev`. Lokalt
    bruker du en vanlig editor.
 3. **Sett opp maskinen én gang** (se [Bygg emnesidene lokalt](#bygg-emnesidene-lokalt)):
@@ -79,7 +80,8 @@ kjøre dem selv (se [Forhåndsvis kapitlene](#forhåndsvis-kapitlene)).
   i en fanefil blir en ekstra fane uten nummer, så kontrollen melder fra om den.
 - **Filer og lenker.** Filene og figurene fanene viser, finnes og ligger i
   kapitlets egen fanemappe eller i `_includes/site/`, og Quarto kan lese hver
-  `include`-linje. Lenkene på de ferdige sidene virker.
+  `include`-linje. Hver fanefil i en fanemappe vises i et kapittel. Lenkene på
+  de ferdige sidene virker.
 
 GitHub Actions kjører alle `scripts/check-*.py` og bygger deretter alle tolv
 emnene. Byggingen sjekker også lagringen, lenkene og at eksemplene ikke
@@ -109,7 +111,7 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
-| `at` | Ålesund og Trondheim (IMAA og IMAT). Også Gjøvik (IMAG) når `g/module.yml` bare har `extends` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
+| `at` | Ålesund og Trondheim (IMAA og IMAT). I fellesmodulen og fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
 | `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
 | `g2024` | Bare PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
@@ -146,11 +148,11 @@ fag i et emne. I fellesmodulen og fourieranalyse har `g/module.yml` bare
 `extends`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
 av et kapittel, kopierer du kapittelfilen med samme navn til `modules/<fag>/g/`
 og fanemappen til `_includes/<fag>/g/`. Bytt så `/_includes/<fag>/at/` med
-`/_includes/<fag>/g/` i `include`-linjene i kapittelfilen og i figurstiene i
-fanene. Et emne tar bare med kapitlets egen fanemappe, så hvert kapittel i `g`
-trenger sin egen mappe i `_includes/<fag>/g/`.
-`python scripts/check-chapters.py` melder fra om en sti som peker utenfor. De
-andre kapitlene kommer fortsatt fra `at`.
+`/_includes/<fag>/g/` overalt i de kopierte filene. Et emne tar bare med
+kapitlets egen fanemappe, så hvert kapittel i `g` trenger sin egen mappe i
+`_includes/<fag>/g/`. `python scripts/check-chapters.py` melder fra om en sti
+som peker utenfor, og om en fanefil som ingen kapitler viser. De andre
+kapitlene kommer fortsatt fra `at`.
 
 IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
 har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu. **Basic python** har
@@ -428,7 +430,8 @@ python scripts/check-setup.py      # tilleggene og Python-pakkene
 
 Alle seks emnene med nummer 2012 eller 2022 deler kapitlene og beskrivelsene i
 `modules/fourier/at/`. IMAG2012 og IMAG2022 henter dem med `extends` i
-`modules/fourier/g/module.yml`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
+`modules/fourier/g/module.yml`, bortsett fra kapitler som har en egen
+kapittelfil i `modules/fourier/g/`. Hvert av de fem ukekapitlene samler to forelesninger fra Ålesund.
 Bygg alle seks med
 `python scripts/build_courses.py imaa2012 imat2012 imag2012 imaa2022 imat2022 imag2022`.
 Lydforsøket lager tonene i nettleseren.
