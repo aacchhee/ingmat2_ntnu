@@ -12,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from fences import KINDS, ROOT, blocks, bodies, inventory, labelled, sources, to_dot
+from fences import KINDS, ROOT, Unclosed, blocks, bodies, inventory, labelled, relative, sources, to_dot
 
 F = "```"
 CELLS = [
@@ -57,8 +57,8 @@ class Reading(unittest.TestCase):
         self.assertEqual(len(bodies(BARE, "py-exercise")), 1)
         self.assertEqual(blocks(f"{F}{{.pyodide-python #vindu .ekstra}}\nprint(1)\n{F}\n")[0].kind, "pyodide-python")
         self.assertEqual(blocks(f"{F}{{.python}}\nprint(1)\n{F}\n"), [])
-        with self.assertRaises(ValueError):
-            blocks(f"{F}{{pyodide-python}}\nprint(1)\n")
+        with self.assertRaisesRegex(Unclosed, "^fane.md:1: kodeblokken lukkes ikke"):
+            blocks(f"{F}{{pyodide-python}}\nprint(1)\n", name="fane.md")
 
     def test_migration_changes_only_the_openings(self):
         self.assertEqual(to_dot(BARE), DOT)
@@ -71,16 +71,20 @@ class Reading(unittest.TestCase):
         self.assertIn(f"{F}{{pyodide-python}}\n#| label: bare-et-eksempel", to_dot(BARE))
 
     def test_every_lesson_reads_the_same_after_migration(self):
-        labels = []
+        unclosed = []
         for path in sources():
-            text = path.read_text(encoding="utf8")
+            text = path.read_text(encoding="utf-8")
+            try:
+                blocks(text, name=relative(path))
+            except Unclosed as error:
+                unclosed.append(str(error))
+                continue
             dot = to_dot(text)
             self.assertEqual(len(dot.splitlines()), len(text.splitlines()), path)
             for kind in KINDS:
                 self.assertEqual(bodies(dot, kind), bodies(text, kind), path)
-            labels += [re.search(r"^#\| label: (\S+)", b.body, re.M)[1] for b in blocks(text)
-                       if not path.is_relative_to(ROOT / "pages")]
-        self.assertEqual(len(labels), len(set(labels)), "labels must stay unique")
+        if unclosed:
+            self.fail("\n" + "\n".join(unclosed))
 
 
 @unittest.skipUnless(shutil.which("quarto"), "Quarto required")
@@ -90,12 +94,13 @@ class Rendering(unittest.TestCase):
             tmp = Path(tmp)
             shutil.copy(ROOT / "scripts/tab-examples.lua", tmp)
             (tmp / "_quarto.yml").write_text("project:\n  type: default\nengine: markdown\nfilters:\n"
-                                             "  - path: tab-examples.lua\n    at: pre-ast\nformat: native\n")
+                                             "  - path: tab-examples.lua\n    at: pre-ast\nformat: native\n",
+                                             encoding="utf-8")
             for name, text in (("older", BARE), ("dot", DOT), ("mixed", MIXED)):
-                (tmp / f"{name}.qmd").write_text(text)
-            done = subprocess.run(["quarto", "render"], cwd=tmp, capture_output=True, text=True)
+                (tmp / f"{name}.qmd").write_text(text, encoding="utf-8")
+            done = subprocess.run(["quarto", "render"], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(done.returncode, 0, done.stderr)
-            native = {name: (tmp / f"{name}.native").read_text() for name in ("older", "dot", "mixed")}
+            native = {name: (tmp / f"{name}.native").read_text(encoding="utf-8") for name in ("older", "dot", "mixed")}
 
         def windows(text):
             # (label, code) of every block the Pyodide filter will see, in order.
@@ -114,17 +119,26 @@ class Rendering(unittest.TestCase):
 class Installed(unittest.TestCase):
     def test_installed_notebook_reads_the_forms_the_lessons_use(self):
         # A lesson with ```{.pyodide-python} needs a pyodide-interaktiv that reads the dot form;
-        # otherwise its windows would quietly become plain code after a pin change.
+        # otherwise its windows would quietly become plain code. The pin b5b607f reads only {pyodide-python}.
         filters = sorted(ROOT.glob("_extensions/**/qpyodide.lua"))
         if not filters:
             self.skipTest("CTM Assessment is not installed")
-        counts, _ = inventory([p for p in sources() if not p.is_relative_to(ROOT / "pages")])
+        try:
+            counts, files = inventory([p for p in sources() if not p.is_relative_to(ROOT / "pages")])
+        except Unclosed:
+            self.skipTest("en kodeblokk lukkes ikke; filen og linjen står i en annen test")
         for path in filters:
-            text = path.read_text(encoding="utf8")
+            text = path.read_text(encoding="utf-8")
+            name = relative(path)
             if counts["pyodide-python", "dot"]:
-                self.assertIn('classes:includes("pyodide-python")', text, path)
+                dotted = sorted(relative(p) for p in files["pyodide-python"]
+                                if any(b.form == "dot" for b in blocks(p.read_text(encoding="utf-8"), "pyodide-python")))
+                self.assertTrue('classes:includes("pyodide-python")' in text,
+                                f"{name}: installert pyodide-interaktiv leser ikke ```{{.pyodide-python}}. "
+                                f"Skriv ```{{pyodide-python}} uten punktum i {', '.join(dotted)}")
             if counts["pyodide-python", "bare"]:
-                self.assertIn('classes:includes("{pyodide-python}")', text, path)
+                self.assertTrue('classes:includes("{pyodide-python}")' in text,
+                                f"{name}: installert pyodide-interaktiv leser ikke ```{{pyodide-python}}")
 
 
 if __name__ == "__main__":

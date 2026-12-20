@@ -1,13 +1,21 @@
 project:
   type: website
-  pre-render: python scripts/overview.py
+  # Stops with a short message when setup.py has not been run or numpy/scipy/matplotlib are missing.
+  pre-render: scripts/check-setup.py
   resources: ["figures/*.js"]
+  # Every chapter, so `quarto preview modules/<fag>/<sted>/<kapittel>.qmd` works.
+  # build_courses.py replaces this list for the course builds.
   render:
     - index.qmd
-    - pages/*.qmd
+    - pages/guide-00-python.qmd
+    - modules/**/*.qmd
 
 lang: nb
 engine: markdown
+
+# Stop preview and render on duplicate labels, unknown exercise options and other CTM warnings.
+ctm-assessment:
+  strict: true
 
 py-exercise:
   feedback: true
@@ -40,22 +48,27 @@ website:
         file: pages/guide-00-python.qmd
 
       - section: "Fellesmodul"
-        contents:
-          - pages/felles-01-surfaces.qmd
-          - pages/felles-02-partials.qmd
-          - pages/felles-03-extrema.qmd
-          - pages/felles-04-taylor.qmd
-
-      - section: "Partielle differensialligninger"
-        contents:
-          - pages/pde-01-solutions.qmd
-          - pages/pde-02-grid.qmd
-          - pages/pde-03-transport.qmd
-          - pages/pde-04-waves.qmd
-          - pages/pde-05-poisson1d.qmd
-          - pages/pde-06-heat1d.qmd
-          - pages/pde-07-poisson2d.qmd
-          - pages/pde-08-heat2d.qmd
+        contents: "modules/felles/*.qmd"
+      - section: "PDE · Ålesund og Trondheim"
+        contents: "modules/pde/at/*.qmd"
+      - section: "PDE · Gjøvik"
+        contents: "modules/pde/g/*.qmd"
+      - section: "PDE · IMAG2024"
+        contents: "modules/pde/g2024/*.qmd"
+      - section: "Fourieranalyse"
+        contents: "modules/fourier/*.qmd"
+      - section: "Laplace · Ålesund og Trondheim"
+        contents: "modules/laplace/at/*.qmd"
+      - section: "Laplace · Gjøvik"
+        contents: "modules/laplace/g/*.qmd"
+      - section: "Optimering · Ålesund og Trondheim"
+        contents: "modules/optimisation/at/*.qmd"
+      - section: "Optimering · Gjøvik"
+        contents: "modules/optimisation/g/*.qmd"
+      - section: "Diskret matematikk · Ålesund og Trondheim"
+        contents: "modules/discrete/at/*.qmd"
+      - section: "Diskret matematikk · Gjøvik"
+        contents: "modules/discrete/g/*.qmd"
 
 format:
   html:

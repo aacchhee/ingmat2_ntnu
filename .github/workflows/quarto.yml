@@ -30,19 +30,23 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Install Quarto extensions
         run: python scripts/setup.py
-      - name: Render the reference chapters for numerical checks
-        run: quarto render
-      - name: Check navigation, notebook examples, plots and mathematical results
+      - name: Run every Python window and check the lesson sources
         env:
           OPENBLAS_NUM_THREADS: "1"
+        # Every check runs, so one CI round lists all problems.
         run: |
-          python -m pip install numpy matplotlib scipy
-          for check in scripts/check-*.py; do python "$check" || exit 1; done
+          status=0
+          for check in scripts/check-*.py; do python "$check" || status=1; done
+          python scripts/test_courses.py || status=1
+          [ $status = 0 ] || echo "::error::En kontroll feilet. Se meldingene over: de nevner fil og linje."
+          exit $status
+      # The configuration teachers use for quarto preview must keep working.
+      - name: Render one page with the preview configuration
+        run: quarto render pages/guide-00-python.qmd
       - name: Build and check all configured courses
         env:
           OPENBLAS_NUM_THREADS: "1"
         run: |
-          python scripts/test_courses.py
           if [ "$GITHUB_REF" = refs/heads/dev ]; then
             python scripts/build_courses.py --jobs 2 --preview
           else

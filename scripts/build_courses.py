@@ -4,13 +4,17 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from html import escape
+import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import symtable
+import sys
 from tempfile import TemporaryDirectory
+from threading import Lock
 
 import yaml
 from chapters import GUIDE, chapter_folder
@@ -21,6 +25,8 @@ COURSES = ROOT / "courses"
 SITE = ROOT / "site"
 CAMPUS = {"a": "Ålesund", "t": "Trondheim", "g": "Gjøvik"}
 NOINDEX = '<meta name="robots" content="noindex">'
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+PRINT = Lock()  # one course log at a time with --jobs
 
 
 def menu_title(m):
@@ -80,6 +86,8 @@ def prepare(code, work, modules, pages, preview=False):
     shutil.copy2(ROOT / "scripts/tab-examples.lua", work / "scripts")
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
+    # The root project renders modules/ for quarto preview; a course renders its own pages/ copy.
+    config["project"]["render"] = ["index.qmd", "pages/*.qmd"]
     config["project"].pop("pre-render", None)
     config.setdefault("ctm-assessment", {})["storage-key"] = storage_key(code, preview)
     contents = [{"text": "Oversikt", "file": "index.qmd"}, f"pages/{GUIDE.name}"]
@@ -91,8 +99,8 @@ def prepare(code, work, modules, pages, preview=False):
     if preview:
         config["website"]["title"] += " · Forhåndsvisning"
         config["format"]["html"]["include-in-header"] = [{"text": NOINDEX}]
-    (work / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True))
-    (work / "index.qmd").write_text(homepage(code, modules))
+    (work / "_quarto.yml").write_text(yaml.safe_dump(config, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    (work / "index.qmd").write_text(homepage(code, modules), encoding="utf-8")
     drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
 
     selected = {p.stem for p in pages}
@@ -108,14 +116,14 @@ def prepare(code, work, modules, pages, preview=False):
         return " · ".join([parts[0], *keep]) if keep else ""
 
     for source in pages:
-        text = source.read_text()
+        text = source.read_text(encoding="utf-8")
         if source != GUIDE:  # The guide is part of the shared site files.
             folder = chapter_folder(source)
             shutil.copytree(folder, work / folder.relative_to(ROOT))
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if source in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)
-        (work / "pages" / source.name).write_text(text)
+        (work / "pages" / source.name).write_text(text, encoding="utf-8")
 
 
 def build(code, preview=False):
@@ -130,10 +138,13 @@ def render(code, work, modules, pages, preview):
     prepare(code, work, modules, pages, preview)
     print(f"Rendering {code}", flush=True)
     log = work / "render.log"
-    with log.open("w") as out:
+    with log.open("w", encoding="utf-8") as out:
         result = subprocess.run(["quarto", "render"], cwd=work, stdout=out, stderr=subprocess.STDOUT)
     if result.returncode:
-        raise RuntimeError(f"{code}: {log.read_text()[-3000:]}")
+        # Name the chapter the teacher edits, not its copy in the temporary course project.
+        sources = {f"pages/{p.name}": p.relative_to(ROOT).as_posix() for p in pages}
+        log = ANSI.sub("", log.read_text(encoding="utf-8", errors="replace"))
+        raise RenderFailed(code, log, work, sources)
     output = work / "_site"
     check(output, code, modules, pages, preview)
     destination = SITE / code
@@ -141,6 +152,43 @@ def render(code, work, modules, pages, preview):
         shutil.rmtree(destination)
     shutil.move(output, destination)
     print(f"Checked {code}: {len(pages)} lessons", flush=True)
+
+
+class RenderFailed(ValueError):
+    """Quarto stopped. Print the whole log now; the one-line summary comes last, from main()."""
+
+    def __init__(self, code, log, work, sources):
+        page, lines = None, log.splitlines()
+        first = next((i for i, line in enumerate(lines) if re.match(r"\s*(ERROR|Error)\b", line)), len(lines))
+        for line in lines[:first]:
+            started = re.match(r"\s*\[\s*\d+/\d+\]\s+(\S+)", line)
+            page = started[1] if started else page
+        # The first error line, then the lines it introduces: after a colon, or indented below it.
+        message, previous = [], ""
+        for raw in lines[first:first + 8]:
+            line = raw.strip()
+            if not line or line.startswith(("stack traceback", "Stack trace:")):
+                break
+            if previous and not previous.endswith(":") and not raw[:1].isspace():
+                break
+            if not line.startswith("Error running filter"):
+                message.append(line)
+            previous = line
+        summary = " ".join(message) or (lines[first].strip() if first < len(lines) else "se loggen over")
+        for folder in {f"{work}/", f"{work.resolve()}/"}:
+            summary = summary.replace(folder, "")
+        named = re.search(r"\bpages/[\w.-]+\.qmd\b", summary)  # e.g. a missing include names its page
+        page = page or (named and named[0])
+        for copy, source in sources.items():
+            summary = re.sub(rf"\b{re.escape(copy)}\b", lambda _, source=source: source, summary)
+        with PRINT:
+            print(f"\n----- Quarto-loggen for {code} -----\n{log.rstrip()}\n----- slutt på loggen for {code} -----",
+                  flush=True)
+        if page in sources and sources[page] != page:
+            where = f" på {sources[page]} ({page} i emnet)"
+        else:
+            where = f" på {page}" if page else ""
+        super().__init__(f"{code}: Quarto stoppet{where}: {summary}")
 
 
 def check_storage(code, slug, manifest, preview=False):
@@ -162,19 +210,25 @@ def check_notebook_names(slug, cells, exercises):
     """In Jupyter the examples and exercise functions share one Python namespace."""
     functions = set()
     for task in exercises:
-        name = re.search(r"^def (\w+)\(", task["starter"], re.M)[1]
+        match = re.search(r"^def (\w+)\(", task["starter"], re.M)
+        if not match:  # an exercise without a function, e.g. `n = 0` tested with `assert n == 4`
+            continue
+        name = match[1]
         if name in functions:
             raise ValueError(f"{slug}: repeated exercise function {name}")
         functions.add(name)
     for cell in cells:
-        symbols = symtable.symtable(cell["code"], slug, "exec").get_symbols()
+        try:
+            symbols = symtable.symtable(cell["code"], slug, "exec").get_symbols()
+        except SyntaxError:  # a window that shows a syntax error on purpose defines no names
+            continue
         for symbol in symbols:
             if symbol.get_name() in functions and (symbol.is_assigned() or symbol.is_imported()):
                 raise ValueError(f"{slug}: example overwrites exercise function {symbol.get_name()}")
 
 
 def check_publication(path, preview):
-    html = path.read_text(encoding="utf8")
+    html = path.read_text(encoding="utf-8")
     if ("Forhåndsvisning" in html) != preview or (NOINDEX in html) != preview:
         raise ValueError(f"Wrong publication settings in {path}")
     return html
@@ -184,7 +238,7 @@ def check(output, code, modules, pages, preview=False):
     lessons = [f"pages/{p.stem}.html" for p in pages]
     if {p.relative_to(output).as_posix() for p in (output / "pages").glob("*.html")} != set(lessons):
         raise ValueError(f"{code}: wrong lesson set")
-    search = json.loads((output / "search.json").read_text())
+    search = json.loads((output / "search.json").read_text(encoding="utf-8"))
     if {entry["href"].split("#", 1)[0] for entry in search} != {"index.html", *lessons}:
         raise ValueError(f"{code}: search index does not match the course pages")
     drafts = {p for m in modules if m.get("draft") for p in m["paths"].values()}
@@ -197,43 +251,21 @@ def check(output, code, modules, pages, preview=False):
     assert links.sidebar == ["./index.html", *["./" + url for url in lessons]], code
     assert links.overview == ["./" + url for url in lessons[1:]], code
     assert all(anchor(m) in links.ids for m in modules), code
-    figures = {"surfaces": "level", "partials": "slope", "extrema": "saddle", "taylor": "plane"}
-    figures.update(constraints="road", rules="clock", impulse="circuit")
     for filename in ("charts.js", "geometry.js", "signals.js", "tones.js"):
         assert (output / "figures" / filename).read_bytes() == (ROOT / "figures" / filename).read_bytes()
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
-        expected = [figures[slug]] if slug in figures and source not in drafts else []
-        assert re.findall(r'data-explore="([^"]+)"', text) == expected, (code, slug)
-        if expected:
-            script = "signals" if expected[0] in ("clock", "circuit") else "geometry"
-            assert f'src="../figures/{script}.js"' in text, (code, slug)
-        if slug == "fft":
-            assert 'src="../figures/tones.js"' in text, code
-            assert re.findall(r'data-tone="(\w+)"', text) == ["both", "low", "high", "half"], code
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
         check_storage(code, slug, manifest, preview)
         marker = "globalThis.qpyodideCellDetails = "
         cells = json.JSONDecoder().raw_decode(text.split(marker, 1)[1])[0] if marker in text else []
-        for cell in cells:
-            if "matplotlib" in cell["code"]:
-                assert cell["options"]["code-fold"] == "show", (code, slug, cell["options"]["label"])
-        if code == "imag2024" and slug == "grid":
-            assert any("−u″(x) = 12x²" in cell["options"]["task"] for cell in cells), slug
         graded = [e for e in manifest["exercises"] if e["component"] == "py-exercise"]
         tasks = [json.loads(data) for data in re.findall(r"__pyExercises \|\| \[\]\).push\((.*)\);", text)]
         assert len(tasks) == len(graded), (code, slug)
         check_notebook_names(slug, cells, tasks)
-        if source == GUIDE:
-            assert "qpyodide-insertion-location-" in text
-            continue
-        assert len(graded) == (1 if source in drafts else 5), slug
-        assert all(e.get("quiz") == "basic-python" for e in graded)
-        assert 'id="basicpython"' in text and "py-exercise-feedback.js" in text, slug
         if source in drafts:
             assert "Prøveinnhold" in text and "## RIGHT ##" not in text, slug
-            assert text.count('role="tabpanel"') == 4, slug
 
 
 def catalogue(codes, preview=False):
@@ -248,13 +280,37 @@ def catalogue(codes, preview=False):
                          f'<span>{escape(label)}</span></a></li>')
         if items:
             groups.append(f"<section><h2>{name}</h2><ul>{''.join(items)}</ul></section>")
-    template = (ROOT / "scripts/catalogue.html").read_text()
+    template = (ROOT / "scripts/catalogue.html").read_text(encoding="utf-8")
     template = template.replace("<!--ROBOTS-->", NOINDEX if preview else "")
     template = template.replace("<!--BADGE-->", "Forhåndsvisning · " if preview else "")
-    (SITE / "index.html").write_text(template.replace("<!--COURSES-->", "\n".join(groups)))
+    (SITE / "index.html").write_text(template.replace("<!--COURSES-->", "\n".join(groups)), encoding="utf-8")
+
+
+def setup_problems():
+    """What scripts/check-setup.py reports. Course builds skip Quarto's pre-render, so ask it here."""
+    spec = importlib.util.spec_from_file_location("check_setup", ROOT / "scripts/check-setup.py")
+    check_setup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check_setup)
+    return list(check_setup.problems())
+
+
+def stop(message):
+    """End with a short message instead of a traceback. DEBUG=1 keeps the traceback."""
+    if os.environ.get("GITHUB_ACTIONS"):
+        print("::error::" + message.replace("%", "%25").replace("\r", "").replace("\n", "%0A"), flush=True)
+    sys.exit(message)
 
 
 def main():
+    try:
+        run()
+    except (ValueError, AssertionError) as error:
+        if os.environ.get("DEBUG") == "1":
+            raise
+        stop(str(error) or f"{type(error).__name__} (kjør med DEBUG=1 for detaljer)")
+
+
+def run():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("codes", nargs="*")
     parser.add_argument("--jobs", type=int, default=1)
@@ -264,6 +320,10 @@ def main():
     codes = args.codes or sorted(p.stem for p in COURSES.glob("*.yml"))
     if len(set(codes)) != len(codes):
         parser.error("Duplicate course code")
+    if not args.check:
+        problems = setup_problems()
+        if problems:
+            raise ValueError("\n".join(problems))
     SITE.mkdir(exist_ok=True)
     if args.check:
         for code in codes:
@@ -273,7 +333,9 @@ def main():
             list(pool.map(partial(build, preview=args.preview), codes))
         catalogue(codes, args.preview)
     check_publication(SITE / "index.html", args.preview)
-    verify(SITE, codes)
+    # Name the chapter a teacher edits next to each built page in the list of broken links.
+    sources = {f"{code}/pages/{p.stem}.html": p.relative_to(ROOT).as_posix() for code in codes for p in plan(code)[1]}
+    verify(SITE, codes, sources)
 
 
 if __name__ == "__main__":

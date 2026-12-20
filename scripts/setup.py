@@ -11,6 +11,7 @@ import yaml
 
 
 CONFIG_FILE = "quarto-extensions.yml"
+INSTALL_RECORD = "ctm-assessment-install.json"  # in .private-extensions/
 
 
 def run(*args: str, cwd: Path | None = None) -> None:
@@ -176,11 +177,15 @@ def main() -> None:
     assessment_ref = review_refs.pop("ctm-assessment", plugins[0]["ref"])
     if review_refs or assessment_ref != "main":
         print("Explicit review dependencies:", assessment_ref, review_refs)
-    # Quarto resolves includes before invoking pre-render on the first build.
-    from overview import reference_overview
-    reference_overview()
+    # check-setup.py compares the installed commit with this record, so an install
+    # with --review-refs ctm-assessment=<sha> passes until quarto-extensions.yml changes.
+    record = private_root / INSTALL_RECORD
+    record.unlink(missing_ok=True)
     assessment_repo = clone_or_update_plugin({**plugins[0], "ref": assessment_ref}, private_root)
     install_umbrella(assessment_repo, project_root, review_refs)
+    commit = subprocess.run(["git", "-C", str(assessment_repo), "rev-parse", "HEAD"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    record.write_text(json.dumps({"configured": plugins[0]["ref"], "commit": commit}) + "\n", encoding="utf-8")
 
     print("\nInstalled Quarto extensions:")
     run(
@@ -191,8 +196,9 @@ def main() -> None:
     )
 
     print("\nSetup complete.")
-    print("\nYou can now run:")
-    print("  quarto preview")
+    print("\nYou can now preview a chapter, for example:")
+    print("  quarto preview modules/laplace/g/laplace-04-impulse.qmd")
+    print("The first preview builds every chapter (a few minutes); after that a chapter takes about ten seconds.")
 
 
 if __name__ == "__main__":
