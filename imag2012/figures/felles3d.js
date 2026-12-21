@@ -221,7 +221,9 @@ function initBoard(frame, scene, model) {
   box.removeAttribute("tabindex");
   let angle = azimuth;
   function rotate(delta) {
-    angle = delta === undefined ? azimuth : angle + delta;
+    // View3D uses az = π − azimuth. Keep the near side moving with
+    // the pointer and the rotation buttons, as in the surface explorer.
+    angle = delta === undefined ? azimuth : angle - delta;
     const { az, el } = JXG.GL3D.toViewAngles({ azimuth: angle });
     view.setView(az, el);
   }
