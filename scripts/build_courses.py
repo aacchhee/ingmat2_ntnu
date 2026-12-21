@@ -113,7 +113,7 @@ def prepare(code, work, modules, pages, preview=False):
     selected = {p.stem for p in pages}
 
     # The shared chapters link to a different pair of tabs in the Gjøvik grid lesson.
-    gjovik_grid = ROOT / "modules/pde/g2024/pde-02-grid.qmd" in pages
+    gjovik_grid = any(ROOT / "modules/pde" / variant / "pde-02-grid.qmd" in pages for variant in ("g", "g2024"))
 
     def related(match):
         # Omit optional sister links to chapters excluded from the course.

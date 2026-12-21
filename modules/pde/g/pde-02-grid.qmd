@@ -1,0 +1,33 @@
+---
+title: "2 – Endelige differanser og Poissons ligning"
+---
+
+Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne oss fram til temperaturene vi mangler, hvis vi vet hvor mye varme staven får tilført?
+
+Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.
+
+::: {.panel-tabset}
+
+## 2.1 Gitter {#grid}
+{{< include /_includes/pde/g/02-grid/01-mesh.md >}}
+
+## 2.2 Førstederivert {#first-derivative}
+{{< include /_includes/pde/g/02-grid/02-first-derivative.md >}}
+
+## 2.3 Andrederivert {#second-derivative}
+{{< include /_includes/pde/g/02-grid/03-second-derivative.md >}}
+
+## 2.4 Poisson i én dimensjon {#poisson}
+{{< include /_includes/pde/g/02-grid/04-poisson.md >}}
+
+## 2.5 Ukesoppgave {#weekly-problem}
+{{< include /_includes/pde/g/02-grid/05-weekly-problem.md >}}
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/02-grid/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Endring i rom og tid](pde-01-readings.qmd#heat-flow) · [Naboer i en plate](pde-03-plate.qmd#laplace)
+:::

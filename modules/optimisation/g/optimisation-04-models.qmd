@@ -23,5 +23,5 @@ I en stav kan temperaturen variere med både sted og tid. Her antar vi at kaffen
 :::
 
 ::: {.lesson-related}
-**Se også** · [Varmefordeling i en stav](pde-04-diffusion.qmd) · [Beste tilpasning](optimisation-03-fit.qmd#line-fit) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#nearest-point)
+**Se også** · [Varmefordeling i en stav](pde-04-rod.qmd#euler) · [Beste tilpasning](optimisation-03-fit.qmd#line-fit) · [Nærmeste punkt på veien](optimisation-05-constraints.qmd#nearest-point)
 :::

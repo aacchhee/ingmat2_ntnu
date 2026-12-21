@@ -21,7 +21,8 @@ og hvordan vi kan kontrollere den.
   skrivemåten i nabofanene. Bruk desimalkomma i løpende tekst og punktum i Python.
 - Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
   for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
-  som eier filene. IMAG2024 har egne PDE-kapitler i `pde/g2024`.
+  som eier filene. IMAG2022 og IMAG2023 bruker `pde/g`.
+  IMAG2024 har egne PDE-kapitler i `pde/g2024`. Rediger versjonene hver for seg.
 - Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
   `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,
   andre tall er fanens plass i kapitlet. Bruk én Markdown-fil per fane i
@@ -51,7 +52,7 @@ og hvordan vi kan kontrollere den.
 En fane med **Basic python** passer når studentene kan øve på ideen i
 kapitlet. Den er ikke nødvendig i alle kapitler. Bruk tre oppgaver der
 studenten fyller inn kode, og to der studenten endrer et program som
-allerede virker. I `g2024` kommer så en Parsons-oppgave som teller som
+allerede virker. I PDE på Gjøvik kommer så en Parsons-oppgave som teller som
 nummer 6 i framdriftslinjen 1–6. Avslutt med feilsøking i et vanlig
 kodevindu uten poeng. Beskriv symptomet, og hold rettingen utenfor fanen.
 

@@ -145,8 +145,8 @@ modules:
 | Emne | Etter fellesmodulen | Prøveinnhold |
 | --- | --- | --- |
 | 2012 | Laplacetransformasjon og fourieranalyse | Laplace i Ålesund og Trondheim |
-| 2022 | Partielle differensialligninger og fourieranalyse | PDE på Gjøvik |
-| 2023 | Partielle differensialligninger og optimering | PDE på Gjøvik, optimering i Ålesund og Trondheim |
+| 2022 | Partielle differensialligninger og fourieranalyse | Ingen |
+| 2023 | Partielle differensialligninger og optimering | Optimering i Ålesund og Trondheim |
 | 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
 
 Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
@@ -162,13 +162,15 @@ som peker utenfor, og om en fanefil som ingen kapitler viser. Får
 `modules/<fag>/g/*.qmd` i sidemenyen i `_quarto.yml`. Ellers mangler kapitlet i
 sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 
-IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
-har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
-**Basic python** har vanligvis fem vurderte oppgaver. I IMAG2024 er det
-seks. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å dra dem på plass.
-Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
-Endringer her påvirker bare IMAG2024. Bygg den med
-`python scripts/build_courses.py imag2024`.
+IMAG2022 og IMAG2023 bruker PDE i `modules/pde/g/` og `_includes/pde/g/`.
+IMAG2024 har egne filer i `modules/pde/g2024/` og `_includes/pde/g2024/`.
+De to versjonene kan redigeres uavhengig. Bygg dem med
+`python scripts/build_courses.py imag2022 imag2023 imag2024`.
+
+I begge versjonene har hver av de seks ukene en innledning, fire fagfaner
+og en ukesoppgave med et eget kodevindu. **Basic python** har seks vurderte
+oppgaver. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å
+dra dem på plass. Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 
 ### Endre innhold og oversikt
 
@@ -245,7 +247,7 @@ den er fane nummer fem, heter filen `05-basic-python.md`. Behold
 framdrift og delpoeng. Studenten kan trykke på et nummer for å gå til oppgaven.
 
 Et ferdig kapittel har vanligvis fem vurderte oppgaver og et prøvekapittel én.
-I IMAG2024 er en Parsons-oppgave nummer 6 i framdriftslinjen.
+I PDE på Gjøvik er en Parsons-oppgave nummer 6 i framdriftslinjen.
 Bruk `py-exercise`. Hver oppgave kjøres for seg og har et ferdig funksjonshode.
 I de tre første oppgavene erstatter studenten `pass` med egen kode.
 I oppgave 4 og 5 endrer studenten et program som allerede kan kjøres.
@@ -301,7 +303,7 @@ feilsøking og ukesoppgaver.
 
 [`feedback/basic-python.yml`](feedback/basic-python.yml) beskriver fire nivåer
 av hjelp. Alle `py-exercise`-oppgaver bruker disse nivåene. I kodevinduene
-for feilsøking og i de seks ukesoppgavene i PDE for IMAG2024 velger du
+for feilsøking og i de seks ukesoppgavene i PDE på Gjøvik velger du
 samme opplegg med `#| feedback-policy: basic-python`. De gjennomgåtte
 eksemplene bruker standardinnstillingene i CTM.
 
