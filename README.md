@@ -458,6 +458,24 @@ Kjør `python scripts/build_courses.py --preview` for å bygge samme versjon
 som på `dev`. Den bruker også `site/`. Kjør uten `--preview` for å bygge
 den ordinære emneoversikten igjen.
 
+### Når en åpen side blir oppdatert
+
+Etter publisering sjekker nettleseren `versions.json` når siden åpnes,
+når du kommer tilbake til den og hvert femte minutt mens den er synlig.
+Hvert emne og emneoversikten har sin egen fil. Forhåndsvisningen og den
+publiserte utgaven sjekker hver sin versjon.
+
+**Oppdater nå** laster inn den nye siden i samme fane. Lagre arbeidet
+først. Python starter på nytt, så du må kjøre koden på nytt for å gjenskape
+variablene. **Senere** skjuler varselet for denne endringen mens siden er
+åpen. Varselet laster aldri siden på nytt av seg selv.
+
+Bygget setter inn varselet i ferdig HTML. Du trenger ikke gjøre noe i
+kapittelfilene. [Byggeskriptet](scripts/page_versions.py) gir lokale
+ressurser nye adresser når innholdet endres. Filer som laster hverandre,
+for eksempel flateutforskeren og JSXGraph, får en felles versjonert mappe.
+Siden får en ny versjon når innholdet eller ressursene den bruker, endres.
+
 ### Forhåndsvis kapitlene
 
 `quarto preview modules/<fag>/<sted>/<kapittel>.qmd` viser ett kapittel. Før
