@@ -189,7 +189,7 @@ Gå tilbake til platen. Bruk tallet du fant foran $h^3$ til å legge ett ledd ti
 
 Her kommer vi innenfor én millimeter med andre orden. Er det alltid lurt å ta med flere ledd?
 
-::: {.details title="Fordypning · Når gir tangenten et bedre anslag enn andre orden?"}
+::: {.reading-step title="Gå i dybden · Når gir tangenten et bedre anslag enn andre orden?"}
 
 Prøv den naturlige logaritmen $f(x)=\ln x$ med $x_0=1$. Siden $f'(x)=1/x$ og $f''(x)=-1/x^2$, får vi $f(1)=0$, $f'(1)=1$ og $f''(1)=-1$.
 
@@ -239,7 +239,7 @@ plt.show()
 Les av begge anslagene ved $x=3$. Sammenlign avstanden fra hvert anslag til $\ln 3\approx1{,}099$. Et ekstra ledd hjelper ofte nær utviklingspunktet. Langt unna kan det gjøre anslaget dårligere.
 :::
 
-::: {.details title="Fordypning · Hva om vi fortsetter uten å stoppe?"}
+::: {.reading-step title="Gå i dybden · Hva om vi fortsetter uten å stoppe?"}
 
 Når vi fortsetter med alle leddene, får vi en *Taylorrekke*. Med startpunkt null kalles den en *Maclaurinrekke*. For $e^x$ kan vi komme så nær funksjonsverdien vi vil for hvert fast $x$ ved å ta med nok ledd. Andre rekker virker bare på et begrenset intervall.
 

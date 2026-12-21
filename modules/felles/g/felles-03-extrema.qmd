@@ -8,6 +8,9 @@ py-exercise:
 **Kan det være flatt akkurat der du står, med både motbakke og nedoverbakke rett ved?** Begynn med å finne punkter der stigningen er null. Undersøk formen rundt hvert punkt før du sammenligner med kanten av området.
 :::
 
+::: {.modes}
+:::
+
 ::: {.panel-tabset}
 
 ## 3.1 Kritiske punkter {#critical-points}

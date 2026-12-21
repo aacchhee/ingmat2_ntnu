@@ -85,7 +85,7 @@ For $f(x,y)=-x^2-y^2$ er $f_x=-2x$ og $f_y=-2y$. Begge er null i origo. Nå gir 
 
 Origo gir et *lokalt maksimum* fordi ingen punkter i nærheten ligger høyere. Det er også et globalt maksimum.
 
-::: {.details title="Fordypning · Flytt toppen i Python"}
+::: {.reading-step title="Gå i dybden · Flytt toppen i Python"}
 
 Hva skjer med høyden på toppen hvis du legger til $5$ i uttrykket for `Z`? Flytter toppen seg i $xy$-planet?
 
@@ -175,7 +175,7 @@ Regn ut de to andrederiverte for $f(x,y)=-2x^2+y^2$.
 $f_{xx}=$ _[-4] og $f_{yy}=$ _[2]
 ```
 
-::: {.details title="Fordypning · Tegn snittene i Python"}
+::: {.reading-step title="Gå i dybden · Tegn snittene i Python"}
 
 Bruk $a=-2$ og $c=1$. Hvilket av snittene krummer mest i origo? Bytt bare fortegn på `a` og forklar hva som skjer med origo.
 
@@ -224,7 +224,7 @@ for x in [-0.1, 0, 0.1]:
 
 Bytt begge eksponentene fra `3` til `4`. Verdiene langs aksen viser nå en bunn. At det er en bunn på **hele flaten**, vet vi fordi begge fjerdepotensene er minst null for alle $x$ og $y$.
 
-::: {.details title="Fordypning · Flere topper på samme flate"}
+::: {.reading-step title="Gå i dybden · Flere topper på samme flate"}
 
 For $f(x,y)=\sin x+\cos y$ kan vi undersøke de to leddene hver for seg. Deriver og sett hver derivert lik null.
 

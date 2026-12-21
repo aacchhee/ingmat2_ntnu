@@ -31,7 +31,7 @@ Kvadratet av avstanden er _[25] kvadratmeter.
 Avstanden er _[5] meter.
 ```
 
-::: {.details title="Fordypning · Sensoren er inne i en kasse"}
+::: {.reading-step title="Gå i dybden · Sensoren er inne i en kasse"}
 
 Hva om sensoren bare kan bevege seg inne i en lukket kasse? Ligger merket i kassen, kan vi fortsatt få avstand null. Ligger det utenfor kassen, må vi undersøke randen.
 
@@ -149,7 +149,7 @@ Prøv `t = 1` og `t = -2`. Hva skjer med fortegnene til det minste og det størs
 
 En positiv og en negativ egenverdi er nok til å slå fast at vi har en sadel. For denne funksjonen kan vi også vise det direkte for alle punktene på kurven.
 
-::: {.details title="Fordypning · Hvorfor er alle punktene på kurven sadelpunkter?"}
+::: {.reading-step title="Gå i dybden · Hvorfor er alle punktene på kurven sadelpunkter?"}
 
 I Python undersøkte vi tre punkter. Vi kan sjekke hele kurven ved å flytte oss fra $(t,-t,t^2)$ langs én akse om gangen. Startverdien er alltid null.
 

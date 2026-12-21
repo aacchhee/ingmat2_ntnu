@@ -74,7 +74,7 @@ Bytt høyre endepunkt fra `2` til `1.5`. Nå er $f(1{,}5)=0{,}625$. Hvorfor blir
 
 I [ukesoppgaven om sykkelveien](#bike-minimum) kan du sammenligne det laveste punktet i en modell med det laveste punktet vi har målt.
 
-::: {.details title="Eksempel 2 – hva om endepunktene mangler?"}
+::: {.reading-step title="Gå i dybden · Eksempel 2 – hva om endepunktene mangler?"}
 
 Se på $f(x)=1/x$ for $0<x<1$. Velg for eksempel $x=1/2$. Da er verdien $2$.
 
@@ -165,6 +165,8 @@ Vi har ett punkt inne i rektangelet, to punkter på sidene mellom hjørnene og f
 
 Største verdi er $10$ i $(3,0)$. Minste verdi er $0$ i $(1,1)$. Vi kan sjekke minimumet ved å skrive $f=(x-y)^2+(y-1)^2$. Ingen av kvadratene kan bli negative. Begge blir null når $x=y=1$.
 
+::: {.reading-step title="Gå i dybden · Hva overser vi hvis vi bare sjekker hjørnene?"}
+
 I koden står koordinatene på hver sin linje. Les tallene som står rett over hverandre som ett punkt. Hvilke verdier går vi glipp av hvis vi bare sjekker hjørnene?
 
 ```{.pyodide-python}
@@ -190,6 +192,7 @@ plt.show()
 ```
 
 `verdier[3:]` begynner på plass nummer fire fordi Python teller fra null. Blant hjørnene er den minste verdien $1$. Bare å sjekke hjørnene ville gitt oss feil minimum.
+:::
 
 #### Prøv selv på en ny flate
 
@@ -242,6 +245,8 @@ Langs sirkelen er $-2\leq x\leq 2$. Kvadratet $x^2$ varierer derfor fra $0$ til 
 
 Husk spissen inne i skiven. Hele skiven har minste verdi $0$ i origo og største verdi $\sqrt{8}$ i de to punktene på $x$-aksen.
 
+::: {.reading-step title="Gå i dybden · Endre radius og følg høyden langs kanten"}
+
 For å tegne skiven lar vi avstanden $r$ fra sentrum gå fra $0$ til $2$. Vinkelen går én hel runde. Koden tegner en mørk kurve langs randen. Hvor mange ulike steder når den sin største høyde på én runde?
 
 ```{.pyodide-python}
@@ -267,6 +272,7 @@ print("Bare randen:", Z[:, -1].min(), Z[:, -1].max())
 ```
 
 Endre `radius` fra `2` til `1`. Hvilke av de fire tallene halveres? Forklar hvorfor minimumet på hele skiven fortsatt ligger i spissen.
+:::
 
 #### Prøv selv på en større skive
 

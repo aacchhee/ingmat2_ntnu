@@ -86,7 +86,7 @@ print("Fra formelen (°C/s)", fra_formel)
 print("Fra målingene (°C/s)", fra_malinger)
 ```
 
-::: {.details title="Fordypning · Polarkoordinater og Jacobimatrisen"}
+::: {.reading-step title="Gå i dybden · Polarkoordinater og Jacobimatrisen"}
 
 Tenk deg at radaren gir avstand $r$ og vinkel $\theta$ i stedet for $x$ og $y$. Vi vil vite hvor mye temperaturen endres når vi endrer bare $r$, eller bare $\theta$. Vi bruker polarkoordinatene
 

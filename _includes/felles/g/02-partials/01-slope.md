@@ -154,7 +154,7 @@ $$
 
 På kartet går vi rett fram. Kan turen likevel gå både oppover og nedover?
 
-::: {.details title="Fordypning · Tegn stien i terrenget"}
+::: {.reading-step title="Gå i dybden · Tegn stien i terrenget"}
 
 Gjett om skiltet ligger høyere eller lavere enn startpunktet før du kjører koden. Her tegner `plot_surface` bakken og `plot` turen oppå den.
 
@@ -202,7 +202,7 @@ $$
 D_{\vec n}h(P)=g'(0).
 $$
 
-#### Stien og tangenten
+::: {.reading-step title="Gå i dybden · Sammenlign stien med tangenten"}
 
 Tangenten starter i samme høyde som profilen og fortsetter med den samme stigningen hele veien. Den gir anslaget $9{,}93+0{,}10s$. Tror du den anslår for stor eller for liten høyde ved skiltet? Tegn begge grafene. Bytt så `slutt = 5` til `slutt = 0.1`. Hvorfor er tangenten mer nyttig for et kort steg?
 
@@ -223,6 +223,7 @@ plt.ylabel("Høyde (m)")
 plt.legend()
 plt.show()
 ```
+:::
 
 ### Per meter eller per sekund? {#distance-time}
 
@@ -244,7 +245,7 @@ Hvor fort endrer høyden seg akkurat da? Husk fortegnet.
 Høydeendring per sekund er _[-18] cm/s.
 ```
 
-::: {.details title="Fordypning · Definisjonen med grenseverdi"}
+::: {.reading-step title="Gå i dybden · Definisjonen med grenseverdi"}
 
 For en funksjon $f$ bruker vi også skrivemåten $\partial f/\partial\vec n$. Med $g(s)=f(P+s\vec n)$ blir hele definisjonen
 

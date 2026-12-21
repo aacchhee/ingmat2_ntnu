@@ -207,7 +207,7 @@ $$
 f(x)=\underbrace{f(x_0)}_{P_0(x)}+\underbrace{f'(a)h}_{R_1(x)}.
 $$
 
-::: {#cauchy-mean-value .details title="Fordypning · Hvordan får vi restleddet for alle ordener?"}
+::: {#cauchy-mean-value .reading-step title="Gå i dybden · Hvordan får vi restleddet for alle ordener?"}
 
 **Beviset er ikke pensum.** Cauchys middelverdisetning sammenligner endringene i to funksjoner $u$ og $v$. Anta at begge er kontinuerlige på intervallet mellom $x_0$ og $x$ og deriverbare i det indre, og at $v'$ aldri er null der. For $x\ne x_0$ finnes et tall $a$ strengt mellom endepunktene slik at
 

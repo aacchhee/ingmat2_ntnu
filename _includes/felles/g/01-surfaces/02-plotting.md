@@ -102,7 +102,7 @@ print(z)
 
 Den siste tabellen inneholder ni høyder. Prøv `print(x**2 + y**2)` nederst. Med små bokstaver kobles første $x$ med første $y$, andre med andre, og så videre. Hvilke tre punkter i tabellen regner vi på da?
 
-#### Et overflateplott med tre akser
+::: {.reading-step title="Gå i dybden · Tegn skålen med et finere rutenett"}
 
 Vi vil tegne den delen av skålen der både $x$ og $y$ går fra $-2$ til $2$. Vi velger 41 punkter langs hver akse. Det gir $41\cdot41=1681$ punkter i rutenettet. Med `ax = plt.axes(projection="3d")` lager vi et koordinatsystem med tre akser. Hvor er høyden minst? Er den størst midt på en side eller i et hjørne?
 
@@ -124,6 +124,7 @@ plt.show()
 `ax.plot_surface` binder sammen høydene til et *overflateplott*. Vi ser bunnen i midten og de fire høyeste punktene i hjørnene av utsnittet. I hvert hjørne er $z=2^2+2^2=8$ cm. Selve skålen fortsetter helt ut til den runde kanten ved 9 cm.
 
 Bytt `41` med `4`. Hva skjer med den minste høyden i utskriften? Skriv ut `akse` og undersøk om 0 er med. Den minste verdien i et rutenett kan være større enn den virkelige minsteverdien. Hvor må vi måle for å treffe bunnen?
+:::
 
 ### Samme flate på to kart {#heatmap}
 
@@ -183,6 +184,8 @@ $$
 
 Her er $x$ og $y$ målt i cm, og $T$ er målt i °C. Begge kvadratene er minst null. Den største temperaturen får vi når begge er null samtidig. Løs $x-1=0$ og $y+1=0$ før du ser på kartet. I hvilken del av platen venter du å finne det varmeste punktet?
 
+::: {.reading-step title="Gå i dybden · Flytt den varmeste delen av platen"}
+
 ```{.pyodide-python}
 #| label: felles-surfaces-heat-map
 import numpy as np
@@ -200,10 +203,11 @@ plt.show()
 ```
 
 Den varmeste delen ligger rundt $(1,-1)$, til høyre og nedenfor midten. Der er temperaturen 40 °C. Bytt `Y + 1` med `Y - 1`. Hvilken vei flytter den varmeste delen seg? Hvor mange centimeter?
+:::
 
 #### Hvor holder platen 36 °C? {#match-maps}
 
-Gå tilbake til den opprinnelige modellen. Sett $T=36$ og flytt begge kvadratene over på den andre siden av likhetstegnet. Da får vi
+Bruk modellen for platen. Sett $T=36$ og flytt begge kvadratene over på den andre siden av likhetstegnet. Da får vi
 
 $$
 (x-1)^2+(y+1)^2=40-36=4.
@@ -224,6 +228,8 @@ Hva blir radien? _[1] cm.
 Hvilken $x$-verdi har punktet lengst til høyre på denne sirkelen? _[2] cm.
 ```
 
+::: {.reading-step title="Gå i dybden · Sammenlign to temperaturkurver"}
+
 Tegn begge nivåene. Hvilken temperatur skal stå på den innerste sirkelen? Sammenlign med høydene i skålen.
 
 ```{.pyodide-python}
@@ -241,10 +247,11 @@ plt.ylabel("y (cm)")
 plt.axis("equal")
 plt.show()
 ```
+:::
 
 I skålen ligger den laveste verdien i midten. På platen ligger den høyeste verdien i midten av sirklene. Se derfor alltid etter tallene på kurvene når du leser et kart.
 
-::: {#hidden-square .details title="Fordypning · Når sirkelen er vanskeligere å få øye på"}
+::: {#hidden-square .reading-step title="Gå i dybden · Når sirkelen er vanskeligere å få øye på"}
 
 I [oppgave 8](#hand-circle) får du bruk for dette trikset. Vi vil finne nivået 1 for $g(x,y)=6y/(x^2+y^2+1)$. Nevneren er alltid positiv. Vi kan derfor gange begge sider med den og samle leddene med $y$.
 
@@ -345,7 +352,7 @@ En ny prikk følger $(2\cos t,2\sin t)$. Start i $(2,0)$ og gå tre kvart runde 
 Hvor stopper du? $x=$ _[0] cm og $y=$ _[-2] cm.
 ```
 
-#### En kurve i rommet {#space-curve}
+::: {#space-curve .reading-step title="Gå i dybden · Løft sirkelen til en skruelinje"}
 
 Bruk sirkelen med radius 1 cm fra kodevinduet. Hva skjer hvis vi løfter prikken mens den går rundt? La høyden i cm være $z=t/(2\pi)$. Hver gang vinkelen øker med $2\pi$, øker høyden med 1 cm. Tenk deg gjengene på en skrue. Hvor mange runder får vi fra $t=0$ til $t=6\pi$?
 
@@ -365,8 +372,9 @@ plt.show()
 ```
 
 Nå får `ax.plot` også høyden. Les av høyden på slutten av siste runde. Endre bare `z` til `2*t/(2*np.pi)`. Bruk tallene på høydeaksen til å finne den nye avstanden i høyde mellom to runder. Hva vil du se rett ovenfra?
+:::
 
-::: {.details title="Fordypning · Kan en bane krysse seg selv?"}
+::: {.reading-step title="Gå i dybden · Kan en bane krysse seg selv?"}
 
 Sett $t=0$, $\pi$ og $2\pi$ inn i $p(t)=(\sin t,\sin(2t))$. Hvor mange ganger er du i origo?
 

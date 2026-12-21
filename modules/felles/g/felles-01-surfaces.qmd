@@ -8,6 +8,9 @@ py-exercise:
 **Hvor bred er vannflaten når vannet står 4 cm over bunnen av en skål?** Begynn med to mål på en skål. Tegn deretter formen fra siden og ovenfra. I anvendelsene kan du velge et eksempel fra ditt eget fag.
 :::
 
+::: {.modes}
+:::
+
 ::: {.panel-tabset}
 
 ## 1.1 Definisjoner {#definitions}

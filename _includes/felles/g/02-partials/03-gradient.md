@@ -66,7 +66,7 @@ $$
 \boxed{D_{\vec n}f(P)=\nabla f(P)\cdot\vec n.}
 $$
 
-::: {.details title="Fordypning · Når virker tangentplanet?"}
+::: {.reading-step title="Gå i dybden · Når virker tangentplanet?"}
 
 For en funksjon av $m$ variabler kan vi sette alle de partiellderiverte på én rad, $Df(P)=(f_{x_1}(P),\ldots,f_{x_m}(P))$. Gradienten er den samme listen skrevet som kolonne, $\nabla f(P)=Df(P)^T$. Ganger vi raden med en liten forflytning $\vec u$ skrevet som en kolonne, får vi anslaget
 
@@ -103,7 +103,7 @@ $\|\vec v\|=$ _[10]
 Hva er stigningen per lengdeenhet i retningen til denne pilen? _[2/5]
 ```
 
-#### Endrer en lengre pil stigningen?
+::: {.reading-step title="Gå i dybden · Endre lengden på pilen i Python"}
 
 Koden beregner stigningen både fra høydeprofilen og fra gradienten. `v / np.linalg.norm(v)` deler begge tallene i pilen på lengden. `P + d*n` er et punkt like foran oss.
 
@@ -127,6 +127,7 @@ print("Fra gradienten", 2*n[0] + n[1])
 ```
 
 Snu pilen til `[-4, 3]`. Sammenlign det du ser med det som skjedde da du [snudde deg i bakken](#reverse-direction).
+:::
 
 ### Hvilken vei er brattest? {#gradient-field}
 
@@ -189,7 +190,7 @@ Steget har lengde $h\|\nabla f(P)\|$. I bakken vår måler vi stigning i meter p
 
 Bruker vi minustegn i stedet for pluss, går vi nedover. Begge deler forutsetter at gradienten er ulik null og at steget er kort nok. Hele turen mot skiltet endte jo lavere enn vi startet.
 
-::: {.details title="Fordypning · Gradienten i et gravitasjonsfelt"}
+::: {.reading-step title="Gå i dybden · Gradienten i et gravitasjonsfelt"}
 
 I en modell for et gravitasjonsfelt er potensialet $f(x,y)=-1/r$ når vi har valgt passende enheter. Her er $r=\sqrt{x^2+y^2}$ avstanden til origo. Ved $r=0$ er funksjonen ikke definert. Skriv $f=-(x^2+y^2)^{-1/2}$ og bruk kjerneregelen,
 

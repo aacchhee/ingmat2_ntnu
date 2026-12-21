@@ -101,7 +101,7 @@ For flaten med målespissen er $f_{xy}=-1$. Prøv $h_1=0{,}1$ og $h_2=-0{,}2$.
 Hva blir bidraget fra det blandede leddet med fortegn? _[1/50] cm
 ```
 
-::: {.details title="Fordypning · Slik leser du formelen med hessematrisen"}
+::: {.reading-step title="Gå i dybden · Slik leser du formelen med hessematrisen"}
 
 I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
 
@@ -210,7 +210,7 @@ Hvilken høyde gir tangentplanet? _[7/5]
 
 Sjekk anslaget i figuren ved å bruke første orden og sette $a=2$ og $x=1{,}9$.
 
-::: {.details title="Fordypning · Tegn tangentplanet og feilen i Python"}
+::: {.reading-step title="Gå i dybden · Tegn tangentplanet og feilen i Python"}
 
 For et startpunkt $(a,a)$ skriver vi `z0` for høyden der. Begge stigningstallene blir $-a/z_0$. Koden viser et lite utsnitt av halvkulen med tangentplanet som et nett. Hvordan vil nettet helle når du bytter fra `a = 0` til `a = 2`?
 
@@ -273,7 +273,7 @@ Når de andrederiverte er kontinuerlige nær punktet, blir resten liten sammenli
 
 Hvis andregradsleddene forsvinner helt, kan vi trenge flere ledd. I origo har både $x^4+y^4$ og $x^4-y^4$ Taylorpolynom $P_2=0$. Bare den første funksjonen har en bunn der. Prøv å gå langs $y$-aksen for å se forskjellen.
 
-::: {#remainder-several .details title="Fordypning · Restleddet langs en rett linje"}
+::: {#remainder-several .reading-step title="Gå i dybden · Restleddet langs en rett linje"}
 
 **Dette avsnittet er ikke pensum.** Vi kan følge en rett linje fra startpunktet til målepunktet. La $t$ fortelle hvor stor del av veien vi har gått.
 

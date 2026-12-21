@@ -82,7 +82,7 @@ Sett inn $x=-2$ og $y=3$ i hessematrisen til $f(x,y)=x^2y$.
 $H_f(-2,3)=$ mat[6,-4;-4,0]
 ```
 
-::: {.details title="Fordypning · Hessematrisen i tre variabler"}
+::: {.reading-step title="Gå i dybden · Hessematrisen i tre variabler"}
 
 For $f(x,y,z)=x^2yz$ har vi tre stigninger,
 
@@ -104,7 +104,7 @@ $$
 Hvilke to ledd på diagonalen er alltid null? Når blir også det tredje null?
 :::
 
-::: {.details title="Fordypning · Når rekkefølgen har betydning"}
+::: {.reading-step title="Gå i dybden · Når rekkefølgen har betydning"}
 
 Hva kan gå galt hvis de andrederiverte ikke er kontinuerlige? Sett $f(0,0)=0$ og bruk denne formelen ellers,
 
@@ -156,7 +156,7 @@ print("Andrederivert langs y", fyy)
 
 For skålen er begge de andrederiverte langs aksene positive. På sadelflaten $z=x^2-y^2$ har de motsatt fortegn. Begge flatene har likevel vannrett tangentplan i $(0,0)$. I [neste kapittel](felles-03-extrema.qmd#critical-points) bruker vi hessematrisen til å skille mellom slike punkter.
 
-::: {.details title="Fordypning · Den andrederiverte på skrå"}
+::: {.reading-step title="Gå i dybden · Den andrederiverte på skrå"}
 
 La $\vec n$ og $\vec m$ være to faste enhetsvektorer og $f\in C^2$. Vi ser først i retningen $\vec n$ og måler stigningen. Så går vi i retningen $\vec m$ og undersøker hvordan den første stigningen endrer seg. Da kan vi bruke hessematrisen,
 

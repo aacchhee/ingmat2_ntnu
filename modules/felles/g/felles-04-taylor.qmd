@@ -8,6 +8,9 @@ py-exercise:
 **Hvor nær kommer vi kvadratroten av 1,1 med blyant og papir?** Start med en tangent og undersøk hvor stor feilen blir. Bruk deretter den samme ideen på en flate.
 :::
 
+::: {.modes}
+:::
+
 ::: {.panel-tabset}
 
 ## 4.1 Taylorpolynomer {#polynomials}

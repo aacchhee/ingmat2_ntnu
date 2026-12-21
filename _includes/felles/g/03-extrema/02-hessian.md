@@ -125,6 +125,8 @@ $$
 f(2,3)=2\cdot3-2^2-3^2+2+4\cdot3=7.
 $$
 
+::: {.reading-step title="Gå i dybden · Mål fallet ved siden av toppen"}
+
 Hva tror du koden skriver ut for punktet rett ved siden av toppen? Kjør, og prøv deretter med `steg = 0.1`.
 
 ```{.pyodide-python}
@@ -148,10 +150,11 @@ plt.show()
 ```
 
 Det korte skrittet gir mindre fall. Setter vi $x=2+t$ og $y=3$ i formelen, får vi akkurat $7-t^2$.
+:::
 
 ### Egenverdier og krumning {#diagonalisation}
 
-Determinanten fortalte oss at vi sto på en topp. Hvilken vei synker høyden mest hvis vi tar ett lite skritt?
+Andrederivertstesten viste at vi sto på en topp. Hvilken vei synker høyden mest hvis vi tar ett lite skritt?
 
 Legg to linjaler gjennom $(2,3)$ på kartet, én parallelt med hver akse. Vri dem sammen en åttendedels omdreining mot klokka. Den ene peker nå én enhet til høyre og én opp på kartet. Den andre peker én til venstre og én opp.
 
@@ -159,7 +162,7 @@ Langs disse to linjalene krummer flaten minst og mest. Målt med samme lengdeenh
 
 For en symmetrisk hessematrise kan vi alltid velge to slike akser. I det valgte punktet blir de blandede andrederiverte null i de nye koordinatene. Det å velge akser på denne måten kalles *diagonalisering*.
 
-::: {.details title="Fordypning · Sjekk retningene med matrisen"}
+::: {.reading-step title="Gå i dybden · Sjekk retningene med matrisen"}
 
 Vi skriver skrittene i en pil som to tall i en kolonne. For å gange en matrise med en kolonne regner vi ut ett tall per rad. Vi ganger sammen tall som står på samme plass, og legger sammen produktene.
 
@@ -238,7 +241,7 @@ Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Endre `
 
 Determinanten er produktet av egenverdiene. I eksemplet vårt gir $(-3)\cdot(-1)=3$ den samme positive determinanten som vi fant da vi klassifiserte toppen.
 
-::: {.details title="Fordypning · Sammenhengen mellom determinanten og egenverdiene"}
+::: {.reading-step title="Gå i dybden · Sammenhengen mellom determinanten og egenverdiene"}
 
 Når vi trekker $\lambda$ fra begge diagonaltallene i $H$ og regner ut determinanten, får vi
 
@@ -284,7 +287,7 @@ $$
 
 Origo er et sadelpunkt. Langs kurvene med $\cos(xy)=0$ får vi derimot $\Delta=0$. Der gir testen ikke svar.
 
-::: {.details title="Fordypning · Regn ut de andrederiverte til sinus av et produkt"}
+::: {.reading-step title="Gå i dybden · Regn ut de andrederiverte til sinus av et produkt"}
 
 For å finne $f_{xy}$ deriverer vi $y\cos(xy)$ med hensyn på $y$. Produktregelen gir ett ledd fra hver faktor.
 
@@ -307,6 +310,8 @@ $$
 
 Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
 
+::: {.reading-step title="Gå i dybden · Tegn punktene der sinus er størst"}
+
 Hvor på flaten tror du høyden er $1$? Koden markerer to punkter der produktet er $\pi/2$. Bytt `produkt` til `-np.pi/2` og følg punktene.
 
 ```{.pyodide-python}
@@ -327,5 +332,6 @@ ax.plot(x, y, np.sin(x*y), "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
 plt.show()
 ```
+:::
 
 Vi har undersøkt formen nær ett punkt om gangen. [Hvordan finner vi største og minste verdi på et helt område?](#optimisation)

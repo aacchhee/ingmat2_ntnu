@@ -87,7 +87,7 @@ Ved $(2,2)$ får vi $r^2=8$. Siden $8<3^2$, er avstanden mindre enn 3 cm. Vi er 
 #| partial-credit: true
 Ved $(1,2)$ er høyden $1^2+2^2=5$. Skriv for eksempel `sqrt(3)` for $\sqrt{3}$.
 Hvor langt fra midten er punktet sett ovenfra? _[sqrt(5)] cm.
-Hvor høyt over bunnen ligger selve kanten når radien er 3 cm? _[9] cm.
+En annen skål følger samme formel og har radius 4 cm. Hvor høyt over bunnen ligger kanten på denne skålen? _[16] cm.
 ```
 
 #### Definisjonsmengde og verdimengde
@@ -117,7 +117,7 @@ La oss begrense målingene til de tre stedene fra kodevinduet med $y=2$. Nå bes
 
 Kan du bruke høyden alene til å finne stedet? Når måleren viser 4 cm, vet du hvor spissen er. Når den viser 5 cm, står du igjen med to muligheter.
 
-::: {.details title="Fordypning · Tre navn på hvordan en funksjon treffer"}
+::: {.reading-step title="Gå i dybden · Tre navn på hvordan en funksjon treffer"}
 
 En funksjon er *injektiv* når ulike inndata alltid gir ulike svar. De to målingene med høyde 5 viser at funksjonen vår ikke er injektiv.
 
@@ -173,7 +173,7 @@ Hvor langt flytter spissen seg mot høyre? _[4] mm.
 Hvor langt flytter den seg framover? _[0] mm.
 ```
 
-::: {.details title="Fordypning · Hva gjør motorstyringen lineær?"}
+::: {.reading-step title="Gå i dybden · Hva gjør motorstyringen lineær?"}
 
 Vi kaller $L$ en **lineær avbildning** fordi den har to egenskaper.
 
@@ -183,7 +183,7 @@ Vi kaller $L$ en **lineær avbildning** fordi den har to egenskaper.
 Disse to reglene gjelder for alle innstillinger i modellen, også for brøkdeler av trinn. Et negativt antall trinn betyr at motoren går motsatt vei. Ganger vi begge tallene med $-2$, blir pila dobbelt så lang og peker motsatt vei.
 :::
 
-::: {#differential-equations .details title="Fordypning · Når vi kjenner starthøyden og farten"}
+::: {#differential-equations .reading-step title="Gå i dybden · Når vi kjenner starthøyden og farten"}
 
 Vi kan også beskrive en funksjon ved å oppgi hvor vi starter og hvordan verdien endrer seg. Hvis spissen starter 1 cm over bunnen og løftes 2 cm hvert sekund, er den 7 cm over bunnen etter 3 sekunder. Etter $t$ sekunder er høyden $h(t)=1+2t$.
 
