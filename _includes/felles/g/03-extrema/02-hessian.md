@@ -66,12 +66,15 @@ Når $b=0$, er $\Delta=ac$. Vi kjenner igjen regelen fra [snittene i figuren](#s
 ```{.math-exercise}
 #| label: felles-extrema-negative-mixed
 #| partial-credit: true
-#| field-labels: Determinant, Nummer på konklusjon
-I et stasjonært punkt er $f_{xx}=4$, $f_{xy}=-2$ og $f_{yy}=3$.
-$\Delta=$ _[8]
-Velg 1 for bunn, 2 for topp, 3 for sadel eller 4 hvis testen ikke gir svar.
-Konklusjon nummer _[1]
+#| vars: b
+#| field-labels: Determinant som funksjon av b, Determinant når b er minus to
+I et stasjonært punkt er $f_{xx}=4$, $f_{xy}=b$ og $f_{yy}=3$.
+Skriv determinanten som et uttrykk i $b$.
+$\Delta=$ __[12-b**2]
+Hva blir determinanten når $b=-2$? _[8]
 ```
+
+Hva forteller testen om punktet når $b=-2$? Endrer konklusjonen seg hvis du bytter til $b=2$? Prøv så med $b=4$.
 
 ### Eksempel 1 – hvor ligger toppen?
 

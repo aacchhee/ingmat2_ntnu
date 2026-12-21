@@ -366,15 +366,15 @@ Visningen av en flate og et snitt side om side er inspirert av Paul Seeburgers C
 
 `figures/felles3d.js` kobler en roterbar flate til en tegning og en avlesning.
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/0039af714ada7b8230220af9f07663631233d450)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/69e477535f9b6fd5deb4e7b018802e3e937135c4/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/a46eba1b641a6943c7b54a1d5f7f077fb658bdf3)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
 [Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/69e477535f9b6fd5deb4e7b018802e3e937135c4/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/docs/surface.md).
 Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
 mappene kjører du følgende fra denne prosjektmappen.
 

@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
+from hashlib import sha256
 from html import escape
 import importlib.util
 import json
@@ -176,12 +177,27 @@ def render(code, work, modules, pages, preview):
         log = ANSI.sub("", log.read_text(encoding="utf-8", errors="replace"))
         raise RenderFailed(code, log, work, sources)
     output = work / "_site"
+    version_stylesheets(output)
     check(output, code, modules, pages, preview)
     destination = SITE / code
     if destination.exists():
         shutil.rmtree(destination)
     shutil.move(output, destination)
     print(f"Checked {code}: {len(pages)} lessons", flush=True)
+
+
+def version_stylesheets(output):
+    """Invalidate cached course and CTM progress styles when their contents change."""
+    styles = [output / "styles.css", *(output / "site_libs/quarto-contrib").glob("*/ctm-ui.css")]
+    versions = {css.relative_to(output).as_posix(): sha256(css.read_bytes()).hexdigest()[:16]
+                for css in styles}
+    for page in [output / "index.html", *(output / "pages").glob("*.html")]:
+        text = page.read_text(encoding="utf-8")
+        prefix = "" if page.parent == output else "../"
+        for path, version in versions.items():
+            href = f'href="{prefix}{path}'
+            text = text.replace(href + '"', href + f'?v={version}"')
+        page.write_text(text, encoding="utf-8")
 
 
 class RenderFailed(ValueError):

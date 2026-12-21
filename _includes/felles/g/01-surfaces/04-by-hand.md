@@ -51,16 +51,13 @@ Hvor høyt er spissen etter 2 sekunder? _[9] cm.
 
 ```{.math-exercise}
 #| label: felles-surfaces-hand-choose-surface
-#| field-labels: Formelnummer, Høyde i kontrollpunktet
+#| vars: x, y
+#| field-labels: Uttrykk for høyden, Høyde i kontrollpunktet
 #| partial-credit: true
-Gjennom origo ser vi en parabel som åpner oppover når $y=0$. Når $x=0$, ser vi en rett linje som synker 2 enheter for hver enhet vi øker $y$.
-Hvilken formel passer med begge snittene?
-1. $z=x^2-2y^2$
-2. $z=x^2-2y$
-3. $z=2x-y^2$
-4. $z=x^2+2y$
-Skriv nummeret på formelen. _[2]
-Bruk den valgte formelen til å finne høyden i $(2,3)$. _[-2]
+Når $y=0$, følger flaten parabelen $z=x^2$. Hold $x$ fast. Da er snittet en rett linje, og høyden synker med 2 enheter for hver enhet du øker $y$. Dette gjelder for alle $x$.
+Finn høyden som funksjon av $x$ og $y$.
+$z=$ __[x**2-2*y]
+Hva er $z$ når $(x,y)=(2,3)$? _[-2]
 ```
 
 #### 5. Fra diameter til vannstand
