@@ -383,7 +383,7 @@ Bruk et eget engelsk navn etter `#` for hver figur. Med
 `fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
 
 Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
-[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/931594ad0df96d3406ecd4d5cb78fd294ac3c760)
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/da69716a8231e7eb61d2dd90d3886114c4dc6d70)
 ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 [Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
 
@@ -391,15 +391,15 @@ ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 
 `figures/felles3d.js` kobler en roterbar flate til en tegning og en avlesning.
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/3d7fc20ac80685165b9b25a7d2f625231d107a37)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/931594ad0df96d3406ecd4d5cb78fd294ac3c760/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/1502c6f84be85665f7b7f61c88e506c82b8d44f5)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/da69716a8231e7eb61d2dd90d3886114c4dc6d70/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
 [Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/931594ad0df96d3406ecd4d5cb78fd294ac3c760/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/da69716a8231e7eb61d2dd90d3886114c4dc6d70/docs/surface.md).
 Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
 mappene kjører du følgende fra denne prosjektmappen.
 
@@ -457,6 +457,24 @@ webserver kan bruke denne mappen direkte.
 Kjør `python scripts/build_courses.py --preview` for å bygge samme versjon
 som på `dev`. Den bruker også `site/`. Kjør uten `--preview` for å bygge
 den ordinære emneoversikten igjen.
+
+### Når en åpen side blir oppdatert
+
+Etter publisering sjekker nettleseren `versions.json` når siden åpnes,
+når du kommer tilbake til den og hvert femte minutt mens den er synlig.
+Hvert emne og emneoversikten har sin egen fil. Forhåndsvisningen og den
+publiserte utgaven sjekker hver sin versjon.
+
+**Oppdater nå** laster inn den nye siden i samme fane. Lagre arbeidet
+først. Python starter på nytt, så du må kjøre koden på nytt for å gjenskape
+variablene. **Senere** skjuler varselet for denne endringen mens siden er
+åpen. Varselet laster aldri siden på nytt av seg selv.
+
+Bygget setter inn varselet i ferdig HTML. Du trenger ikke gjøre noe i
+kapittelfilene. [Byggeskriptet](scripts/page_versions.py) gir lokale
+ressurser nye adresser når innholdet endres. Filer som laster hverandre,
+for eksempel flateutforskeren og JSXGraph, får en felles versjonert mappe.
+Siden får en ny versjon når innholdet eller ressursene den bruker, endres.
 
 ### Forhåndsvis kapitlene
 
