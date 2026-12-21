@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6 – Bølgeligningen og stående bølger – IMAG2022 · Gjøvik</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/fourier-01-series.html" rel="next">
+<link href="../pages/pde-05-flow.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-d5ca13e934bc30e923e6f9fe32049a54.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0/ctm-ui.css?v=1dd42e77624f7ffb" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0/ctm-ui.css?v=1dd42e77624f7ffb" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-checkers-0.23.0.dev0+529d7a11/ctm-checkers.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-math-exercise-0.10.0/math-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0/ctm-matrix-input.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/math-exercise-0.11.0/math-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-locale-parsons-0.10.0/parsons.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0/ctm-parsons-input.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.2/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"start = [0, 0, 2, 0, 0]\nfor i in [1, 2, 3]:\n    ny = (start[i-1] + start[i+1])/2\n    print(\"Plass i listen:\", i, \"Nytt utslag i cm:\", ny)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"afcb455a0cc8f81f","ctm-store-id":"pde-string-first-step","ctm-store-save":true,"ctm-store-source":"c7c72dcf5f3317c3","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se på første bevegelse\nVi bruker en 10 m lang modellstreng med \\(c=1\\) m/s, slik at vi kan følge bevegelsen med øynene. Med så liten bølgefart ville en streng spent opp i luften ha hengt langt ned på midten. Tenk derfor på et langt tau som ligger på et glatt gulv og beveger seg sidelengs. Gulvet bærer tyngden, og positive utslag går nå til den ene siden. Vi trekker strengen ut til en liten trekant rundt midten. Avstanden mellom målepunktene er \\(h=1\\) m. Med \\(\\Delta t=1\\) s beveger bølgen seg ett mellomrom per steg.\nMed null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Listen start har fem punkter rundt midten. Koden regner ut nye utslag i de tre indre punktene."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-first-step","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-first-step","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"V, M, H = 0, 2, 0\nw = 1\ndt = 0.5\nc = 1\nh = 1\nnu = c*dt/h\nN = M + dt*w + nu**2/2*(V-2*M+H)\nprint(\"Første utslag i cm:\", N)","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"85672aaa1b30ff7f","ctm-store-id":"pde-string-initial-velocity","ctm-store-save":true,"ctm-store-source":"3b34c688cd52cfd6","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Det første steget er annerledes\nVed start mangler vi \\(F\\). I stedet kjenner vi starthastigheten \\(w=u_t(x,0)\\) i punktet. Bruk en sentral differanse i tid, \\((N-F)/(2\\Delta t)=w\\). Da er \\(F=N-2\\Delta t\\,w\\). Sett dette inn i den generelle formelen over og samle de to leddene med \\(N\\). Første steg blir\n\\[\nN=M+\\Delta t\\,w+\\frac{\\nu^2}{2}D.\n\\]\nMed null starthastighet og \\(\\nu=1\\) står vi igjen med \\(N=(V+H)/2\\). Prøv nå et punkt med \\(V=H=0\\), \\(M=2\\) cm og starthastighet 1 cm/s. Sett \\(h=1\\) m, \\(c=1\\) m/s og \\(\\Delta t=0{,}5\\) s. Regn ut de tre bidragene før du kjører."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-initial-velocity","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-initial-velocity","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"venstre = 0\nhoyre = 0\nforrige = 2\nny_hoyde = venstre + hoyre - forrige\nprint(\"Neste utslag i cm:\", ny_hoyde)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a6cd2df8fe873209","ctm-store-id":"pde-string-previous-value","ctm-store-save":true,"ctm-store-source":"6608f9fb7bee2d06","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme utslag, ulik bevegelse\nVi går tilbake til \\(\\nu=1\\). Tenk deg at begge naboene og midten har utslag null nå. Prøv forrige lik 2 og deretter \\(-2\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-previous-value","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-previous-value","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import matplotlib.pyplot as plt\nfrom matplotlib.animation import FuncAnimation\n\ntopp = 5\ndt = 0.25\nx = [i/4 for i in range(41)]\nstart = [2*max(0, 1-abs(sted-topp)) for sted in x]\nu = [0]*41\nfor i in range(1, 40):\n    u[i] = (start[i-1] + start[i+1])/2\n\nbilder = [start, u]\nfor steg in range(2, 81):  # Fra steg 2 til steg 80, altså 20 s i alt\n    forrige = bilder[-2]\n    ny = [0]*41\n    for i in range(1, 40):\n        ny[i] = u[i-1] + u[i+1] - forrige[i]\n    u = ny\n    bilder.append(u)\n\n# Tegn kurvene på samme akser gjennom hele forsøket\nfig, ax = plt.subplots(figsize=(6, 3))\nlinje, = ax.plot(x, bilder[0])\nax.set(xlabel=\"Sted (m)\", ylabel=\"Utslag (cm)\", ylim=(-2.3, 2.3))\ntittel = ax.set_title(\"\")\n\ndef vis(j):\n    linje.set_ydata(bilder[j])\n    tittel.set_text(f\"Tid {j*dt:.2f} s\")\n\nani = FuncAnimation(fig, vis, frames=len(bilder), interval=100)\nif \"inline\" in plt.get_backend().lower():\n    plt.close(fig)\n    with plt.rc_context({\"animation.html\": \"jshtml\"}):\n        display(ani)\nelse:\n    plt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"672e9b84e9a2b87b","ctm-store-id":"pde-string-reflection-animation","ctm-store-save":true,"ctm-store-source":"123449d32b14bcb1","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Følg toppene i animasjonen\nFor å se bevegelsen bedre bruker vi nå \\(h=0{,}25\\) m og \\(\\Delta t=0{,}25\\) s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.\nSe på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med topp = 3 for å flytte starttoppen til venstre."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-reflection-animation","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-reflection-animation","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nL = 10\nc = 1\np = 2\nk = p*np.pi/L\nT = 2*L/(p*c)\nx = np.linspace(0, L, 201)\nfig, ax = plt.subplots()\nfor t in [0, T/4, T/2]:\n    u = 2*np.sin(k*x)*np.cos(c*k*t)\n    ax.plot(x, u, label=f\"{t:.2f} s\")\nax.set(xlabel=\"Sted (m)\", ylabel=\"Utslag (cm)\")\nax.legend()\nplt.show()\nprint(\"Periode i sekunder:\", T)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c8b11a98ca282553","ctm-store-id":"pde-string-standing-patterns","ctm-store-save":true,"ctm-store-source":"ae0272d988fe7160","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Samme streng, flere svingemønstre\nVi velger \\(L=10\\) m, \\(c=1\\) m/s, \\(A=2\\) cm og \\(p=2\\). Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-standing-patterns","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-standing-patterns","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nn = 20\nh = 10/n\ndt = h/2\nc = 1\nnu = c*dt/h\nw_midt = 0\nx = np.linspace(0, 10, n+1)\nstart = 2*np.sin(np.pi*x/10)\nstart[0] = start[-1] = 0\nw = w_midt*np.sin(np.pi*x/10)\n\nu = start.copy()\nfor i in range(1, n):\n    D = start[i-1] - 2*start[i] + start[i+1]\n    u[i] = start[i] + dt*w[i]  # Legg til et ledd med D\n\nforrige = start\nmidt = [start[n//2], u[n//2]]\nsteg = round(20/dt)\nfor j in range(1, steg):\n    ny = u.copy()\n    for i in range(1, n):\n        D = u[i-1] - 2*u[i] + u[i+1]\n        ny[i] = 2*u[i] - forrige[i]  # Legg til et ledd med D\n    forrige = u\n    u = ny\n    midt.append(u[n//2])\n\ntid = np.linspace(0, 20, steg+1)\nprint(\"Ved 5 s:\", midt[round(5/dt)])\nfig, ax = plt.subplots()\nax.plot(tid, midt)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Utslag i midten (cm)\")\nplt.show()","id":6,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"16593551c3d8733e","ctm-store-id":"pde-string-rest-or-velocity","ctm-store-save":true,"ctm-store-source":"16cc5a64e2c87257","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"pde-investigation","feedbackContext":{"mode":"auto","refs":"auto","text":"Kan vi se forskjell på to måter å starte på?\nModellstrengen fra fane 6.1 er 10 m lang, begge endene står fast og \\(c=1\\) m/s. I begge forsøk starter vi med \\(u(x,0)=2\\sin(\\pi x/10)\\) cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi strengen starthastigheten \\(w(x)=\\sin(\\pi x/10)\\) cm/s.\nFinn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?\nHer er \\(\\nu=1/2\\), så bølgen går et halvt mellomrom per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.\nw_midt er starthastigheten i midten i cm/s. Kjør først med w_midt = 0 og deretter med w_midt = 1. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?\nSett \\(k=\\pi/10\\). Prøv en løsning \\(u(x,t)=A(t)\\sin(kx)\\) der\n\\[\nA(t)=2\\cos(ckt)+B\\sin(ckt).\n\\]\nBestem \\(B\\) fra starthastigheten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både \\(h\\) og \\(\\Delta t\\) og gjenta."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-rest-or-velocity","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-rest-or-velocity","name":"pde-investigation"},"read-only":"false","results":"markup","save":"","task":"En 10 m lang streng med faste ender og c=1 m/s starter med 2 sin(pi x/10) cm. Sammenlign slipp fra ro og starthastighet sin(pi x/10) cm/s. Bruk ν=1/2. Fullfør første og senere tidssteg, sammenlign med en stående bølge og undersøk feilen ved 5 s.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nforrige = [0, 0, 2, 0, 0]\nu = [0, 1, 0, 1, 0]\nfor j in [2, 3, 4]:\n    ny = [0, 0, 0, 0, 0]\n    for i in range(1, 4):\n        ny[i] = u[i-1] + u[i+1] + forrige[i]\n    forrige = u\n    u = ny\n    print(\"Steg\", j, u)","id":7,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"1c4981449fa9bbc9","ctm-store-id":"pde-string-debug","ctm-store-save":true,"ctm-store-source":"a57731ee0c7e074d","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"7. Feilsøking – En streng som ikke svinger tilbake\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nStrengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er \\(\\nu=1\\), så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Etter rettingen kan du la løkken gå til og med steg 8. Da skal strengen ha samme form som ved start."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"pde-string-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"pde-string-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er ν=1, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Etter rettingen kan du la løkken gå til og med steg 8. Da skal strengen ha samme form som ved start. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=9902039ab11c7dbc">
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-06-string.html">6 – Bølgeligningen og stående bølger</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2022 · Gjøvik</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python i nettleseren</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-string.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Be studenten velge én måling. Hva beskriver hvert tall på denne plassen i tabellene, og hvilken enhet har det?"},{"step-prompt":"Be om en forutsigelse for ett punkt eller intervall som studenten kan kontrollere for hånd. Stopp før selve regnestykket."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Foreslå én kontroll med endret måleverdi, måleavstand eller avrunding. Spør hva studenten kan si sikkert og hva som krever en ny måling."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imag2022"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/pde-01-readings.html">Partielle differensialligninger</a></li><li class="breadcrumb-item"><a href="../pages/pde-06-string.html">6 – Bølgeligningen og stående bølger</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">6 – Bølgeligningen og stående bølger</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!--ctm-save-generated--><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div>
+<p>Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?</p>
+<p>Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Utslag og hastighet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Tidssteg</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Refleksjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Stående bølger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">6.6 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="displacement" class="ctm-tab-target">
+
+</div>
+<section id="hvilken-vei-beveger-punktet-seg" class="level3">
+<h3 class="anchored" data-anchor-id="hvilken-vei-beveger-punktet-seg">Hvilken vei beveger punktet seg?</h3>
+<p>La <span class="math inline">\(u(x,t)\)</span> være utslaget i centimeter fra hvilestillingen. Positive tall betyr at strengen ligger over hvilestillingen. Vi måler posisjonen <span class="math inline">\(x\)</span> langs strengen i meter og tiden <span class="math inline">\(t\)</span> i sekunder.</p>
+<p>Når et punkt ligger høyere enn begge naboene, trekker de to delene av strengen det nedover. For små utslag på en ensartet streng uten demping bruker vi <strong>bølgeligningen</strong></p>
+<p><span class="math display">\[
+u_{tt}=c^2u_{xx}.
+\]</span></p>
+<p>Bølgefarten <span class="math inline">\(c&gt;0\)</span> måles i m/s <strong>langs</strong> strengen. Hastigheten <span class="math inline">\(u_t\)</span> <strong>på tvers</strong> av strengen måles i cm/s. Den er positiv oppover og negativ nedover. Farten til punktet er <span class="math inline">\(|u_t|\)</span>. Den andrederiverte <span class="math inline">\(u_{tt}\)</span> er akselerasjonen i cm/s². Punktet kan ha fart selv når akselerasjonen er null. Det er derfor det kan fortsette forbi hvilestillingen.</p>
+<p>Vi trenger tre opplysninger i tillegg til ligningen.</p>
+<ul>
+<li>Hvordan ser strengen ut ved start? Vi oppgir <span class="math inline">\(u(x,0)\)</span>.</li>
+<li>Hvor raskt og i hvilken retning beveger hvert punkt seg ved start? Vi oppgir <span class="math inline">\(u_t(x,0)\)</span>. Når vi slipper uten å dytte, er denne null.</li>
+<li>Hva skjer ved endene? For en streng med lengde <span class="math inline">\(L\)</span> og faste ender er <span class="math inline">\(u(0,t)=u(L,t)=0\)</span>.</li>
+</ul>
+</section>
+<section id="fra-krefter-til-bølgefart" class="level3">
+<h3 class="anchored" data-anchor-id="fra-krefter-til-bølgefart">Fra krefter til bølgefart</h3>
+<p>Tenk på en kort bit av strengen med lengde <span class="math inline">\(h\)</span>, masse per lengdeenhet <span class="math inline">\(\mu\)</span> og tilnærmet konstant strekkraft <span class="math inline">\(S\)</span>. Vi ser bort fra tyngden. For små helninger er delen av kraften på tvers av strengen omtrent strekkraften ganger helningen. Endene av biten trekkes i motsatt retning. Sett <span class="math inline">\(a=u_x(x,t)\)</span> og <span class="math inline">\(b=u_x(x+h,t)\)</span> for helningene i endene av biten. Med alle lengder i meter gir Newtons andre lov</p>
+<p><span class="math display">\[
+\mu h\,u_{tt}\approx S(b-a).
+\]</span></p>
+<p>Del på <span class="math inline">\(h\)</span> og la <span class="math inline">\(h\)</span> gå mot null. Vi får <span class="math inline">\(\mu u_{tt}=S u_{xx}\)</span>, altså <span class="math inline">\(c=\sqrt{S/\mu}\)</span>. Dobler vi strekkraften, hvor mye øker bølgefarten? Om vi oppgir alle utslag i centimeter i stedet, blir begge sider av bølgeligningen ganget med samme faktor.</p>
+</section>
+<section id="se-på-første-bevegelse" class="level3">
+<h3 class="anchored" data-anchor-id="se-på-første-bevegelse">Se på første bevegelse</h3>
+<p>Vi bruker en 10 m lang modellstreng med <span class="math inline">\(c=1\)</span> m/s, slik at vi kan følge bevegelsen med øynene. Med så liten bølgefart ville en streng spent opp i luften ha hengt langt ned på midten. Tenk derfor på et langt tau som ligger på et glatt gulv og beveger seg sidelengs. Gulvet bærer tyngden, og positive utslag går nå til den ene siden. Vi trekker strengen ut til en liten trekant rundt midten. Avstanden mellom målepunktene er <span class="math inline">\(h=1\)</span> m. Med <span class="math inline">\(\Delta t=1\)</span> s beveger bølgen seg ett mellomrom per steg.</p>
+<p>Med null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Listen <code>start</code> har fem punkter rundt midten. Koden regner ut nye utslag i de tre indre punktene.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Midten går fra 2 til 0. Punktet på hver side går fra 0 til 1. I stedet for én topp på vei i én retning får vi nå to mindre topper som går hver sin vei.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="time-stepping" class="ctm-tab-target">
+
+</div>
+<section id="hvor-var-punktet-sist" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-var-punktet-sist">Hvor var punktet sist?</h3>
+<p>Vi har brukt nabopunkter til å beregne <span class="math inline">\(u_{xx}\)</span>. Vi kan gjøre akkurat det samme i tid. La <span class="math inline">\(M\)</span> være utslaget nå, <span class="math inline">\(F\)</span> utslaget ved forrige tidspunkt og <span class="math inline">\(N\)</span> utslaget ved neste. <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span> er naboene nå.</p>
+<p><span class="math display">\[
+\begin{aligned}
+u_{tt}&amp;\approx \frac{N-2M+F}{(\Delta t)^2},\\
+u_{xx}&amp;\approx \frac{V-2M+H}{h^2}.
+\end{aligned}
+\]</span></p>
+<p>Kall differansen i rom <span class="math inline">\(D=V-2M+H\)</span> og sett <span class="math inline">\(\nu=c\Delta t/h\)</span>. Vi setter anslagene inn i bølgeligningen, ganger med <span class="math inline">\((\Delta t)^2\)</span> og løser for det nye utslaget.</p>
+<p><span class="math display">\[
+N=2M-F+\nu^2D.
+\]</span></p>
+<p>Stabilitetskravet for denne eksplisitte metoden i én romretning er <span class="math inline">\(\nu\leq1\)</span>. Bølgen kan altså gå høyst én gitteravstand per steg. En måte å forstå begrensningen på er å følge et utslag som begynner i ett punkt. Metoden kan bare gi det videre til de nærmeste naboene i første steg. Hvis den fysiske bølgen går raskere, klarer ikke beregningen å følge den.</p>
+<p>I eksempelet fra første fane er <span class="math inline">\(\nu=1\)</span>. Leddet <span class="math inline">\(2M\)</span> faller da bort mot <span class="math inline">\(-2M\)</span>, og vi får</p>
+<p><span class="math display">\[
+N=V+H-F.
+\]</span></p>
+</section>
+<section id="det-første-steget-er-annerledes" class="level3">
+<h3 class="anchored" data-anchor-id="det-første-steget-er-annerledes">Det første steget er annerledes</h3>
+<p>Ved start mangler vi <span class="math inline">\(F\)</span>. I stedet kjenner vi starthastigheten <span class="math inline">\(w=u_t(x,0)\)</span> i punktet. Bruk en sentral differanse i tid, <span class="math inline">\((N-F)/(2\Delta t)=w\)</span>. Da er <span class="math inline">\(F=N-2\Delta t\,w\)</span>. Sett dette inn i den generelle formelen over og samle de to leddene med <span class="math inline">\(N\)</span>. Første steg blir</p>
+<p><span class="math display">\[
+N=M+\Delta t\,w+\frac{\nu^2}{2}D.
+\]</span></p>
+<p>Med null starthastighet og <span class="math inline">\(\nu=1\)</span> står vi igjen med <span class="math inline">\(N=(V+H)/2\)</span>. Prøv nå et punkt med <span class="math inline">\(V=H=0\)</span>, <span class="math inline">\(M=2\)</span> cm og starthastighet 1 cm/s. Sett <span class="math inline">\(h=1\)</span> m, <span class="math inline">\(c=1\)</span> m/s og <span class="math inline">\(\Delta t=0{,}5\)</span> s. Regn ut de tre bidragene før du kjører.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Leddet med starthastigheten gir <span class="math inline">\(+0{,}5\)</span> cm og krumningen gir <span class="math inline">\(-0{,}5\)</span> cm. Punktet har samme utslag ved de to tidene. Betyr det at det har stått stille?</p>
+</section>
+<section id="samme-utslag-ulik-bevegelse" class="level3">
+<h3 class="anchored" data-anchor-id="samme-utslag-ulik-bevegelse">Samme utslag, ulik bevegelse</h3>
+<p>Vi går tilbake til <span class="math inline">\(\nu=1\)</span>. Tenk deg at begge naboene og midten har utslag null nå. Prøv <code>forrige</code> lik 2 og deretter <span class="math inline">\(-2\)</span>.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med forrige utslag 2 blir neste utslag <span class="math inline">\(-2\)</span>. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="reflection" class="ctm-tab-target">
+
+</div>
+<section id="hvorfor-snur-fortegnet" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-snur-fortegnet">Hvorfor snur fortegnet?</h3>
+<p>Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved <span class="math inline">\(x=0\)</span>, kan vi skrive en bølge som går mot venstre som <span class="math inline">\(f(x+ct)\)</span>. Den reflekterte bølgen <span class="math inline">\(-f(ct-x)\)</span> går mot høyre. Ved <span class="math inline">\(x=0\)</span> får vi <span class="math inline">\(f(ct)-f(ct)=0\)</span>. En topp kommer derfor tilbake som en bølgedal.</p>
+<p>Summen av de to bølgene løser også bølgeligningen, fordi ligningen er <strong>lineær</strong>: <span class="math inline">\(u\)</span> og de deriverte er bare ganget med tall og lagt sammen. Da er summen av to løsninger igjen en løsning, og det samme er et tall ganger en løsning. Varmeligningen og transportligningen er også lineære. I Poissons ligning står kilden <span class="math inline">\(q\)</span> alene på høyre side. Dobler vi <span class="math inline">\(q\)</span>, dobles derfor økningen over 20 °C, slik du kan se i <a href="../pages/pde-03-plate.html#weekly-problem">ukesoppgaven om platen</a>. I <span class="math inline">\(u_t+uu_x=0\)</span> er <span class="math inline">\(c\)</span> i transportligningen byttet ut med <span class="math inline">\(u\)</span>. Den ligningen er ikke lineær, og summen av to løsninger er vanligvis ingen løsning.</p>
+</section>
+<section id="følg-toppene-i-animasjonen" class="level3">
+<h3 class="anchored" data-anchor-id="følg-toppene-i-animasjonen">Følg toppene i animasjonen</h3>
+<p>For å se bevegelsen bedre bruker vi nå <span class="math inline">\(h=0{,}25\)</span> m og <span class="math inline">\(\Delta t=0{,}25\)</span> s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.</p>
+<p>Se på bevegelsen like før og like etter fem sekunder. Hvilket fortegn har utslaget når bølgene kommer tilbake? Kjør gjerne på nytt med <code>topp = 3</code> for å flytte starttoppen til venstre.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><code>bilder[-2]</code> er det nest siste bildet i listen. Når <code>topp = 5</code>, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på <span class="math inline">\(-2\)</span> cm.</p>
+</section>
+<section id="tre-forsøk-med-en-topp" class="level3">
+<h3 class="anchored" data-anchor-id="tre-forsøk-med-en-topp">Tre forsøk med en topp</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modell</th>
+<th style="text-align: left;">Hva ser vi?</th>
+<th style="text-align: left;">Hva trenger vi ved start?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><a href="../pages/pde-04-rod.html#hot-spot">Varmeledning</a></td>
+<td style="text-align: left;">Toppen blir lavere og bredere.</td>
+<td style="text-align: left;">Temperaturen langs staven.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="../pages/pde-05-flow.html#inflow-outflow">Transport</a></td>
+<td style="text-align: left;">Toppen flytter seg og beholder formen.</td>
+<td style="text-align: left;">Fargen langs røret.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bølger</td>
+<td style="text-align: left;">Toppen deler seg når vi slipper strengen fra ro.</td>
+<td style="text-align: left;">Både utslag og hastighet på tvers.</td>
+</tr>
+</tbody>
+</table>
+<p>I tillegg må vi vite hva som skjer ved grensene. I staven gir vi temperaturen i endene som <strong>randverdier</strong>, eller vi lar en ende være <strong>isolert</strong>. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i <a href="../pages/pde-03-plate.html#laplace">likevekt</a> trengte vi ingen starttid i det hele tatt.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="standing-waves" class="ctm-tab-target">
+
+</div>
+<section id="når-noen-punkter-alltid-står-stille" class="level3">
+<h3 class="anchored" data-anchor-id="når-noen-punkter-alltid-står-stille">Når noen punkter alltid står stille</h3>
+<p>Etter en refleksjon kan bølger som går hver sin vei, ligge oppå hverandre. Sinusformede bølger med samme amplitude og frekvens kan da danne en <strong>stående bølge</strong>. Vi prøver en løsning med fast form og varierende utslag,</p>
+<p><span class="math display">\[
+u(x,t)=A\sin(kx)\cos(\omega t).
+\]</span></p>
+<p>Deriverer vi to ganger i hver variabel, får vi <span class="math inline">\(u_{xx}=-k^2u\)</span> og <span class="math inline">\(u_{tt}=-\omega^2u\)</span>. Bølgeligningen krever derfor <span class="math inline">\(\omega=ck\)</span> når vi velger positive verdier. Her er <span class="math inline">\(\omega\)</span> vinkelfrekvensen, målt i radianer per sekund.</p>
+<p>Venstre ende står fast fordi <span class="math inline">\(\sin(0)=0\)</span>. I høyre ende trenger vi <span class="math inline">\(\sin(kL)=0\)</span>. Vi kan altså bare bruke bestemte bølgetall,</p>
+<p><span class="math display">\[
+k=\frac{p\pi}{L},\qquad p=1,2,3,\ldots
+\]</span></p>
+<p>Tallet <span class="math inline">\(p\)</span> teller halve bølgelengder langs strengen. Perioden er tiden for én hel svingning, <span class="math inline">\(T=2\pi/\omega=2L/(pc)\)</span>. Punkter som alltid har utslag null, kalles <strong>knutepunkter</strong>. De ligger der <span class="math inline">\(\sin(kx)=0\)</span>.</p>
+<p>For A-strengen på en gitar er <span class="math inline">\(L\approx0{,}65\)</span> m og <span class="math inline">\(c\approx143\)</span> m/s. Med <span class="math inline">\(p=1\)</span> blir <span class="math inline">\(1/T=c/(2L)\approx110\)</span> svingninger per sekund, altså 110 Hz. Det er tonen vi hører. Mønstrene med <span class="math inline">\(p=2\)</span> og <span class="math inline">\(p=3\)</span> gir overtoner med to og tre ganger så høy frekvens.</p>
+</section>
+<section id="samme-streng-flere-svingemønstre" class="level3">
+<h3 class="anchored" data-anchor-id="samme-streng-flere-svingemønstre">Samme streng, flere svingemønstre</h3>
+<p>Vi velger <span class="math inline">\(L=10\)</span> m, <span class="math inline">\(c=1\)</span> m/s, <span class="math inline">\(A=2\)</span> cm og <span class="math inline">\(p=2\)</span>. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved <span class="math inline">\(t=T/4\)</span> er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på <span class="math inline">\(t\)</span> og finn hastigheten ved <span class="math inline">\(x=2{,}5\)</span> m og <span class="math inline">\(x=5\)</span> m.</p>
+<p>Kontroller fortegnet ved <span class="math inline">\(x=2{,}5\)</span> m. Der er <span class="math inline">\(\sin(kx)=1\)</span>, og ved <span class="math inline">\(t=T/4\)</span> er <span class="math inline">\(\sin(\omega t)=1\)</span>. Da er <span class="math inline">\(u_t=-2\omega=-2\pi/5\)</span> cm/s. Punktet beveger seg altså nedover. Ved <span class="math inline">\(x=5\)</span> m er hastigheten null. Prøv så <span class="math inline">\(p=3\)</span>. Er midten fremdeles et knutepunkt?</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="weekly-problem" class="ctm-tab-target">
+
+</div>
+<section id="kan-vi-se-forskjell-på-to-måter-å-starte-på" class="level3">
+<h3 class="anchored" data-anchor-id="kan-vi-se-forskjell-på-to-måter-å-starte-på">Kan vi se forskjell på to måter å starte på?</h3>
+<p>Modellstrengen fra fane 6.1 er 10 m lang, begge endene står fast og <span class="math inline">\(c=1\)</span> m/s. I begge forsøk starter vi med <span class="math inline">\(u(x,0)=2\sin(\pi x/10)\)</span> cm. I forsøk A slipper vi strengen fra ro. I forsøk B gir vi strengen starthastigheten <span class="math inline">\(w(x)=\sin(\pi x/10)\)</span> cm/s.</p>
+<ol type="1">
+<li><p>Finn perioden i forsøk A. Forutsi utslaget i midten etter 5 og 10 sekunder. Hvorfor holder det ikke å kjenne startformen i forsøk B?</p></li>
+<li><p>Her er <span class="math inline">\(\nu=1/2\)</span>, så bølgen går et halvt mellomrom per tidssteg. Skriv opp formelen for første steg og for senere steg. Fyll inn de to manglende bidragene fra krumningen.</p></li>
+<li><p><code>w_midt</code> er starthastigheten i midten i cm/s. Kjør først med <code>w_midt = 0</code> og deretter med <code>w_midt = 1</code>. Tegn utslaget i midten som funksjon av tiden. Sammenlign med forutsigelsen i A. I hvilket forsøk passerer midten hvilestillingen først?</p></li>
+<li><p>Sett <span class="math inline">\(k=\pi/10\)</span>. Prøv en løsning <span class="math inline">\(u(x,t)=A(t)\sin(kx)\)</span> der</p>
+<p><span class="math display">\[
+A(t)=2\cos(ckt)+B\sin(ckt).
+\]</span></p>
+<p>Bestem <span class="math inline">\(B\)</span> fra starthastigheten i B. Sammenlign den nøyaktige midtverdien med beregningen ved 5 s. Halver både <span class="math inline">\(h\)</span> og <span class="math inline">\(\Delta t\)</span> og gjenta.</p></li>
+</ol>
+<div id="qpyodide-insertion-location-6"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><code>n//2</code> er nummeret til det midterste punktet når <code>n</code> er et partall. Listen <code>midt</code> inneholder allerede startverdien og det første steget før tidsløkken begynner. Derfor starter løkken på 1.</p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du riktig beskrivelse av strengen til hvert tidspunkt. Hver oppgave kjøres for seg.</p>
+<section id="slipp-fra-ro" class="level4">
+<h4 class="anchored" data-anchor-id="slipp-fra-ro">1. Slipp fra ro</h4>
+<p>Fullfør <code>forste(V, H)</code>. Funksjonen regner ut første utslag i ett indre punkt når strengen slippes fra ro, som i fane 6.1. Her er <span class="math inline">\(\nu=1\)</span>. <code>V</code> og <code>H</code> er utslagene til de to naboene ved start, i cm. Da er det nye utslaget gjennomsnittet av naboene (fane 6.2):</p>
+<p><span class="math display">\[
+N=\frac{V+H}{2}.
+\]</span></p>
+<p>Returner <span class="math inline">\(N\)</span> som et tall. For eksempel skal <code>forste(2, 0)</code> gi 1.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="pde-string-first-displacement" data-ctm-runtime-id="ctm-block-7" data-ctm-source="5c0a3529079d9127" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Slipp fra ro","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Slipp fra ro\nFullfør forste(V, H). Funksjonen regner ut første utslag i ett indre punkt når strengen slippes fra ro, som i fane 6.1. Her er \\(\\nu=1\\). V og H er utslagene til de to naboene ved start, i cm. Da er det nye utslaget gjennomsnittet av naboene (fane 6.2):\n\\[\nN=\\frac{V+H}{2}.\n\\]\nReturner \\(N\\) som et tall. For eksempel skal forste(2, 0) gi 1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"pde-string-first-displacement","learnerLevel":"","policySelection":{"exercise":"pde-string-first-displacement","name":""},"save":true,"showTestHints":true,"source":"5c0a3529079d9127","starter":"def forste(V, H):\n    # Returner gjennomsnittet av de to naboene.\n    pass","storeId":"pde-string-first-displacement","task":"\"Fullfør forste(V, H). Funksjonen regner ut første utslag i ett indre punkt når strengen slippes fra ro, som i fane 6.1. Her er ν = 1. V og H er utslagene til de to naboene ved start, i cm. Da er det nye utslaget gjennomsnittet av naboene (fane 6.2): N = (V + H)/2. Returner N som et tall. For eksempel skal forste(2, 0) gi 1.\"","tests":"check(forste(2, 0), 1, 'Første utslag er gjennomsnittet av de to naboene.')\ncheck(forste(1, 2), 1.5, 'Bruk vanlig divisjon med `/`, ikke `//`.')\nall((check(v, f, 'Gjennomsnittet kan også være negativt.') for v, f in ((forste(-2, 4), 1), (forste(-4, 2), -1), (forste(0, 0), 0))))\ncheck(forste(-3, 2), -0.5, 'En nabo langt under hvilestillingen trekker punktet ned.')"});
+</script>
+</section>
+<section id="første-rad-for-hele-strengen" class="level4">
+<h4 class="anchored" data-anchor-id="første-rad-for-hele-strengen">2. Første rad for hele strengen</h4>
+<p>Fullfør <code>forste_rad(start)</code>. Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. <code>start</code> er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, <span class="math inline">\(\nu=1\)</span>, og begge endene står fast på null. Returner en NumPy-array <code>ny</code> med like mange tall som <code>start</code>:</p>
+<ul>
+<li><code>ny[0]</code> og <code>ny[-1]</code> er 0.</li>
+<li>I hvert indre punkt <code>i</code> er <code>ny[i] = (start[i-1] + start[i+1])/2</code>, som i oppgave 1.</li>
+</ul>
+<p>Lag <code>ny</code> med <code>np.zeros(len(start))</code>. Bruk så en <code>for</code>-løkke over de indre punktene, <code>i</code> = 1, 2, …, <code>len(start)-2</code>, som i fane 6.3. For eksempel skal <code>forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0]))</code> gi <code>[0, 1, 0, 1, 0]</code>. Toppen i midten deler seg i to mindre topper.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="pde-string-first-row" data-ctm-runtime-id="ctm-block-8" data-ctm-source="e71ef30c73c657c8" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Første rad for hele strengen","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Første rad for hele strengen\nFullfør forste_rad(start). Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. start er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, \\(\\nu=1\\), og begge endene står fast på null. Returner en NumPy-array ny med like mange tall som start:\nny[0] og ny[-1] er 0.\nI hvert indre punkt i er ny[i] = (start[i-1] + start[i+1])/2, som i oppgave 1.\nLag ny med np.zeros(len(start)). Bruk så en for-løkke over de indre punktene, i = 1, 2, …, len(start)-2, som i fane 6.3. For eksempel skal forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0])) gi [0, 1, 0, 1, 0]. Toppen i midten deler seg i to mindre topper."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"pde-string-first-row","learnerLevel":"","policySelection":{"exercise":"pde-string-first-row","name":""},"save":true,"showTestHints":true,"source":"e71ef30c73c657c8","starter":"import numpy as np\n\ndef forste_rad(start):\n    # Lag en array med like mange nuller som start har tall.\n    # Gå gjennom de indre punktene og sett inn gjennomsnittet av naboene.\n    # Returner arrayen.\n    pass","storeId":"pde-string-first-row","task":"\"Fullfør forste_rad(start). Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. start er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, ν = 1, og begge endene står fast på null. Returner en NumPy-array ny med like mange tall som start: ny[0] og ny[-1] er 0, og i hvert indre punkt i er ny[i] = (start[i-1] + start[i+1])/2, som i oppgave 1. Lag ny med np.zeros(len(start)). Bruk så en for-løkke over de indre punktene, i = 1, 2, ..., len(start)-2, som i fane 6.3. For eksempel skal forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0])) gi [0, 1, 0, 1, 0]. Toppen i midten deler seg i to mindre topper.\"","tests":"check(forste_rad(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0])), [0, 1, 0, 1, 0], 'Hvert indre punkt får gjennomsnittet av naboene ved start, og endene er 0.')\ncheck(forste_rad(__import__('numpy').array([0, 1, 2, 4, 3, 1, 0])), [0, 1, 2.5, 2.5, 2.5, 1.5, 0], 'Bruk vanlig divisjon med `/`.')\ncheck(forste_rad(__import__('numpy').array([0.0, 1.0, 0.0, 0.0, 3.0, 0.0, 0.0])), [0, 0, 0.5, 1.5, 0, 1.5, 0], 'Ta med det siste indre punktet, i = len(start)-2, og la endene være 0. Husk at `range` stopper før det siste tallet.')\ncheck(forste_rad(__import__('numpy').array([0.0, 1.0, 2.0, 2.0, 1.0, 0.0])), [0, 1, 1.5, 1.5, 1, 0], 'Svaret skal ha like mange tall som `start`, og endene skal være 0.')"});
+</script>
+</section>
+<section id="stående-bølge-i-punktene" class="level4">
+<h4 class="anchored" data-anchor-id="stående-bølge-i-punktene">3. Stående bølge i punktene</h4>
+<p>Fullfør <code>staaende(p, t, n)</code>. Funksjonen skal gi utslaget til en stående bølge i <code>n</code> jevnt fordelte punkter langs strengen ved tiden <code>t</code>, som i fane 6.4. Vi bruker strengen fra eksempelet der: lengde <span class="math inline">\(L=10\)</span> m, bølgefart <span class="math inline">\(c=1\)</span> m/s og amplitude 2 cm. Utslaget i cm er</p>
+<p><span class="math display">\[
+u(x,t)=2\sin(kx)\cos(\omega t),\qquad k=\frac{p\pi}{10},\qquad \omega=ck.
+\]</span></p>
+<p><code>p</code> er et helt tall, minst 1. <code>t</code> er tiden i sekunder, og <code>n</code> er antall punkter, minst 2. Lag punktene med <code>x = np.linspace(0, 10, n)</code>. Regn så ut utslaget i alle punktene på én gang med <code>np.sin</code> og <code>np.cos</code>, slik som i fane 6.4. Returner utslagene som en NumPy-array med <code>n</code> tall. For eksempel skal <code>staaende(2, 0, 5)</code> gi <code>[0, 2, 0, -2, 0]</code>. Da er <code>x = [0, 2.5, 5, 7.5, 10]</code>, <span class="math inline">\(k=\pi/5\)</span> og <span class="math inline">\(\cos(0)=1\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="pde-string-standing-wave" data-ctm-runtime-id="ctm-block-9" data-ctm-source="13a3d191263a47d2" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Stående bølge i punktene","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Stående bølge i punktene\nFullfør staaende(p, t, n). Funksjonen skal gi utslaget til en stående bølge i n jevnt fordelte punkter langs strengen ved tiden t, som i fane 6.4. Vi bruker strengen fra eksempelet der: lengde \\(L=10\\) m, bølgefart \\(c=1\\) m/s og amplitude 2 cm. Utslaget i cm er\n\\[\nu(x,t)=2\\sin(kx)\\cos(\\omega t),\\qquad k=\\frac{p\\pi}{10},\\qquad \\omega=ck.\n\\]\np er et helt tall, minst 1. t er tiden i sekunder, og n er antall punkter, minst 2. Lag punktene med x = np.linspace(0, 10, n). Regn så ut utslaget i alle punktene på én gang med np.sin og np.cos, slik som i fane 6.4. Returner utslagene som en NumPy-array med n tall. For eksempel skal staaende(2, 0, 5) gi [0, 2, 0, -2, 0]. Da er x = [0, 2.5, 5, 7.5, 10], \\(k=\\pi/5\\) og \\(\\cos(0)=1\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"pde-string-standing-wave","learnerLevel":"","policySelection":{"exercise":"pde-string-standing-wave","name":""},"save":true,"showTestHints":true,"source":"13a3d191263a47d2","starter":"import numpy as np\n\ndef staaende(p, t, n):\n    # Lag n jevnt fordelte punkter fra 0 til 10 m.\n    # Regn ut k og omega.\n    # Returner utslaget i alle punktene.\n    pass","storeId":"pde-string-standing-wave","task":"\"Fullfør staaende(p, t, n). Funksjonen skal gi utslaget til en stående bølge i n jevnt fordelte punkter langs strengen ved tiden t, som i fane 6.4. Vi bruker strengen fra eksempelet der: lengde L = 10 m, bølgefart c = 1 m/s og amplitude 2 cm. Utslaget i cm er u(x, t) = 2 sin(kx) cos(ωt) med k = pπ/10 og ω = ck. p er et helt tall, minst 1. t er tiden i sekunder, og n er antall punkter, minst 2. Lag punktene med x = np.linspace(0, 10, n). Regn så ut utslaget i alle punktene på én gang med np.sin og np.cos, slik som i fane 6.4. Returner utslagene som en NumPy-array med n tall. For eksempel skal staaende(2, 0, 5) gi [0, 2, 0, -2, 0]. Da er x = [0, 2.5, 5, 7.5, 10], k = π/5 og cos(0) = 1.\"","tests":"all((check(r, f, 'Ved t = 0 er cos(ωt) = 1, så utslaget er 2 sin(kx) med k = pπ/10.') for r, f in ((staaende(2, 0, 5), [0, 2, 0, -2, 0]), (staaende(3, 0, 7), [0, 2, 0, -2, 0, 2, 0]))))\ncheck(staaende(2, 2.5, 5), [0, 0, 0, 0, 0], 'Med p = 2 er perioden T = 2L/(pc) = 10 s. Ved t = T/4 = 2,5 s er hele strengen rett. Husk ω = ck i cosinusen.')\ncheck(staaende(1, 10, 3), [0, -2, 0], 'Etter en halv periode har strengen snudd. Med p = 1 er T = 20 s, så `staaende(1, 10, 3)` skal gi [0, -2, 0].')\ncheck(staaende(3, 10 / 9, 7), [0, 1, 0, -1, 0, 1, 0], '`staaende(3, 10/9, 7)` skal gi [0, 1, 0, -1, 0, 1, 0], fordi ωt = π/3 og cos(π/3) = 1/2.')"});
+</script>
+</section>
+<section id="neste-rad-med-generell-ν" class="level4">
+<h4 class="anchored" data-anchor-id="neste-rad-med-generell-ν">4. Neste rad med generell ν</h4>
+<p>Funksjonen <code>neste_rad(u, forrige, nu)</code> skal regne ut utslagene i hele strengen ved neste tidspunkt. Den skal brukes i alle tidssteg etter det første, med regelen fra fane 6.2:</p>
+<p><span class="math display">\[
+N=2M-F+\nu^2D,\qquad D=V-2M+H.
+\]</span></p>
+<p>Her er <span class="math inline">\(M\)</span> utslaget i punktet nå, <span class="math inline">\(V\)</span> og <span class="math inline">\(H\)</span> naboene nå og <span class="math inline">\(F\)</span> utslaget i punktet ved forrige tidspunkt. <code>u</code> og <code>forrige</code> er NumPy-arrayer med utslagene nå og ved forrige tidspunkt. <code>nu</code> er tallet <span class="math inline">\(\nu\)</span>, med <span class="math inline">\(0&lt;\nu\le1\)</span>. Endene står fast på null. Funksjonen returnerer en NumPy-array med de nye utslagene.</p>
+<p>Koden regner ut alle de indre punktene på én gang. <code>u[:-2]</code> er alle tallene i <code>u</code> unntatt de to siste, og <code>u[2:]</code> er alle fra plass 2. Det gir venstre nabo <span class="math inline">\(V\)</span> og høyre nabo <span class="math inline">\(H\)</span> til hvert indre punkt. <code>forrige[1:-1]</code> er alle tallene unntatt det første og det siste, altså <span class="math inline">\(F\)</span> i de indre punktene. Nå bruker koden den korte regelen <span class="math inline">\(N=V+H-F\)</span>. Den gjelder bare når <span class="math inline">\(\nu=1\)</span>, for da faller leddene med <span class="math inline">\(M\)</span> bort. Endre koden slik at den bruker den generelle regelen for alle <span class="math inline">\(\nu\)</span>. Finn ut hvilken del av <code>u</code> som er <span class="math inline">\(M\)</span>. Ta for eksempel <code>u = np.array([0.0, 0.0, 2.0, 0.0, 0.0])</code>, <code>forrige = np.array([0.0, 0.0, 2.0, 0.0, 0.0])</code> og <code>nu = 0.5</code>. Da gir <code>neste_rad(u, forrige, nu)</code> nå <code>[0, 2, -2, 2, 0]</code>. Det skal gi <code>[0, 0.5, 1, 0.5, 0]</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="pde-string-next-row" data-ctm-runtime-id="ctm-block-10" data-ctm-source="4fec336e2bd205ed" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Neste rad med generell ν","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Neste rad med generell ν\nFunksjonen neste_rad(u, forrige, nu) skal regne ut utslagene i hele strengen ved neste tidspunkt. Den skal brukes i alle tidssteg etter det første, med regelen fra fane 6.2:\n\\[\nN=2M-F+\\nu^2D,\\qquad D=V-2M+H.\n\\]\nHer er \\(M\\) utslaget i punktet nå, \\(V\\) og \\(H\\) naboene nå og \\(F\\) utslaget i punktet ved forrige tidspunkt. u og forrige er NumPy-arrayer med utslagene nå og ved forrige tidspunkt. nu er tallet \\(\\nu\\), med \\(0\u003c\\nu\\le1\\). Endene står fast på null. Funksjonen returnerer en NumPy-array med de nye utslagene.\nKoden regner ut alle de indre punktene på én gang. u[:-2] er alle tallene i u unntatt de to siste, og u[2:] er alle fra plass 2. Det gir venstre nabo \\(V\\) og høyre nabo \\(H\\) til hvert indre punkt. forrige[1:-1] er alle tallene unntatt det første og det siste, altså \\(F\\) i de indre punktene. Nå bruker koden den korte regelen \\(N=V+H-F\\). Den gjelder bare når \\(\\nu=1\\), for da faller leddene med \\(M\\) bort. Endre koden slik at den bruker den generelle regelen for alle \\(\\nu\\). Finn ut hvilken del av u som er \\(M\\). Ta for eksempel u = np.array([0.0, 0.0, 2.0, 0.0, 0.0]), forrige = np.array([0.0, 0.0, 2.0, 0.0, 0.0]) og nu = 0.5. Da gir neste_rad(u, forrige, nu) nå [0, 2, -2, 2, 0]. Det skal gi [0, 0.5, 1, 0.5, 0]."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"pde-string-next-row","learnerLevel":"","policySelection":{"exercise":"pde-string-next-row","name":""},"save":true,"showTestHints":true,"source":"4fec336e2bd205ed","starter":"import numpy as np\n\ndef neste_rad(u, forrige, nu):\n    ny = np.zeros(len(u))\n    V = u[:-2]\n    H = u[2:]\n    F = forrige[1:-1]\n    ny[1:-1] = V + H - F\n    return ny","storeId":"pde-string-next-row","task":"\"Funksjonen neste_rad(u, forrige, nu) skal regne ut utslagene i hele strengen ved neste tidspunkt. Den skal brukes i alle tidssteg etter det første, med regelen fra fane 6.2: N = 2M - F + ν²D med D = V - 2M + H. Her er M utslaget i punktet nå, V og H naboene nå og F utslaget i punktet ved forrige tidspunkt. u og forrige er NumPy-arrayer med utslagene nå og ved forrige tidspunkt. nu er tallet ν, med 0 \u003c ν ≤ 1. Endene står fast på null. Funksjonen returnerer en NumPy-array med de nye utslagene. Koden regner ut alle de indre punktene på én gang. u[:-2] er alle tallene i u unntatt de to siste, og u[2:] er alle fra plass 2. Det gir venstre nabo V og høyre nabo H til hvert indre punkt. forrige[1:-1] er alle tallene unntatt det første og det siste, altså F i de indre punktene. Nå bruker koden den korte regelen N = V + H - F. Den gjelder bare når ν = 1, for da faller leddene med M bort. Endre koden slik at den bruker den generelle regelen for alle ν. Finn ut hvilken del av u som er M. Ta for eksempel u = np.array([0.0, 0.0, 2.0, 0.0, 0.0]), forrige = np.array([0.0, 0.0, 2.0, 0.0, 0.0]) og nu = 0.5. Da gir neste_rad(u, forrige, nu) nå [0, 2, -2, 2, 0]. Det skal gi [0, 0.5, 1, 0.5, 0].\"","tests":"check(neste_rad(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), __import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.5, 1, 0.5, 0], 'Bruk den generelle regelen N = 2M - F + ν²D med D = V - 2M + H. M er utslagene i de indre punktene nå. Med u og forrige lik [0, 0, 2, 0, 0] og nu = 0.5 skal `neste_rad(u, forrige, nu)` gi [0, 0.5, 1, 0.5, 0].')\ncheck(neste_rad(__import__('numpy').array([0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0]), __import__('numpy').array([0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0]), 1), [0, 1, 0, 0, 0, 1, 0], 'Med ν = 1 skal den generelle regelen gi det samme som den korte. Toppene går hver sin vei.')\ncheck(neste_rad(__import__('numpy').array([0.0, 0.25, 1.5, 0.25, 0.0]), __import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5), [0, 0.75, 0.375, 0.75, 0], 'Husk at ν skal opphøyes i andre.')\ncheck(neste_rad(__import__('numpy').array([0.0, 1.0, 0.0, 0.0, 0.0, 0.0]), __import__('numpy').zeros(6), 0.5), [0, 1.5, 0.25, 0, 0, 0], 'Svaret skal ha like mange tall som `u`.')"});
+</script>
+</section>
+<section id="svingning-steg-for-steg" class="level4">
+<h4 class="anchored" data-anchor-id="svingning-steg-for-steg">5. Svingning steg for steg</h4>
+<p>Funksjonen <code>slipp_streng(start, nu, steg)</code> skal regne ut hvordan strengen beveger seg når vi slipper den fra ro, som i fane 6.2 og 6.3. <code>start</code> er en NumPy-array med utslagene ved start, med null i begge ender. <code>nu</code> er tallet <span class="math inline">\(\nu\)</span>, med <span class="math inline">\(0&lt;\nu\le1\)</span>, og <code>steg</code> er antall tidssteg, et helt tall, minst 1. Endene står fast på null. Funksjonen returnerer en NumPy-array med utslagene etter <code>steg</code> tidssteg.</p>
+<p>Fra og med andre steg gjelder regelen <span class="math inline">\(N=2M-F+\nu^2D\)</span> med <span class="math inline">\(D=V-2M+H\)</span>. Koden bruker denne regelen også i første steg. Der finnes ikke noe forrige tidspunkt, så koden setter <code>forrige = start</code>. Det gir <span class="math inline">\(N=M+\nu^2D\)</span> i første steg. Men fane 6.2 viser at første steg fra ro er</p>
+<p><span class="math display">\[
+N=M+\frac{\nu^2}{2}D.
+\]</span></p>
+<p>Endre koden slik at første steg (<code>j == 0</code>) bruker denne regelen, mens senere steg bruker den vanlige regelen. Du kan for eksempel bruke en <code>if</code>-test på <code>j</code> inne i løkken. For eksempel gir <code>slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1)</code> nå <code>[0, 0.5, 1, 0.5, 0]</code>. Det skal gi <code>[0, 0.25, 1.5, 0.25, 0]</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="pde-string-release-from-rest" data-ctm-runtime-id="ctm-block-11" data-ctm-source="53645651a9e31986" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Svingning steg for steg","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Svingning steg for steg\nFunksjonen slipp_streng(start, nu, steg) skal regne ut hvordan strengen beveger seg når vi slipper den fra ro, som i fane 6.2 og 6.3. start er en NumPy-array med utslagene ved start, med null i begge ender. nu er tallet \\(\\nu\\), med \\(0\u003c\\nu\\le1\\), og steg er antall tidssteg, et helt tall, minst 1. Endene står fast på null. Funksjonen returnerer en NumPy-array med utslagene etter steg tidssteg.\nFra og med andre steg gjelder regelen \\(N=2M-F+\\nu^2D\\) med \\(D=V-2M+H\\). Koden bruker denne regelen også i første steg. Der finnes ikke noe forrige tidspunkt, så koden setter forrige = start. Det gir \\(N=M+\\nu^2D\\) i første steg. Men fane 6.2 viser at første steg fra ro er\n\\[\nN=M+\\frac{\\nu^2}{2}D.\n\\]\nEndre koden slik at første steg (j == 0) bruker denne regelen, mens senere steg bruker den vanlige regelen. Du kan for eksempel bruke en if-test på j inne i løkken. For eksempel gir slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1) nå [0, 0.5, 1, 0.5, 0]. Det skal gi [0, 0.25, 1.5, 0.25, 0]."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"pde-string-release-from-rest","learnerLevel":"","policySelection":{"exercise":"pde-string-release-from-rest","name":""},"save":true,"showTestHints":true,"source":"53645651a9e31986","starter":"import numpy as np\n\ndef slipp_streng(start, nu, steg):\n    n = len(start)\n    forrige = start.copy()\n    u = start.copy()\n    for j in range(steg):\n        ny = np.zeros(n)\n        for i in range(1, n-1):\n            D = u[i-1] - 2*u[i] + u[i+1]\n            ny[i] = 2*u[i] - forrige[i] + nu**2*D\n        forrige = u\n        u = ny\n    return u","storeId":"pde-string-release-from-rest","task":"\"Funksjonen slipp_streng(start, nu, steg) skal regne ut hvordan strengen beveger seg når vi slipper den fra ro, som i fane 6.2 og 6.3. start er en NumPy-array med utslagene ved start, med null i begge ender. nu er tallet ν, med 0 \u003c ν ≤ 1, og steg er antall tidssteg, et helt tall, minst 1. Endene står fast på null. Funksjonen returnerer en NumPy-array med utslagene etter steg tidssteg. Fra og med andre steg gjelder regelen N = 2M - F + ν²D med D = V - 2M + H. Koden bruker denne regelen også i første steg. Der finnes ikke noe forrige tidspunkt, så koden setter forrige = start. Det gir N = M + ν²D i første steg. Men fane 6.2 viser at første steg fra ro er N = M + (ν²/2)D. Endre koden slik at første steg (j == 0) bruker denne regelen, mens senere steg bruker den vanlige regelen. Du kan for eksempel bruke en if-test på j inne i løkken. For eksempel gir slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1) nå [0, 0.5, 1, 0.5, 0]. Det skal gi [0, 0.25, 1.5, 0.25, 0].\"","tests":"check(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1), [0, 0.25, 1.5, 0.25, 0], 'I første steg fra ro gjelder N = M + (ν²/2)D.')\ncheck(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 1, 1), [0, 1, 0, 1, 0], 'Med ν = 1 gir første steg gjennomsnittet av naboene, som i fane 6.1.')\ncheck(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 2), [0, 0.75, 0.375, 0.75, 0], 'Andre steg bruker den vanlige regelen N = 2M - F + ν²D, med startformen som F.')\ncheck(slipp_streng(__import__('numpy').array([0.0, 0.0, 0.0, 1.0, 2.0, 1.0, 0.0, 0.0, 0.0]), 1, 6), [0, -0.5, -1, -0.5, 0, -0.5, -1, -0.5, 0], 'Toppene reflekteres ved de faste endene og kommer tilbake med motsatt fortegn, som i fane 6.3.')\ncheck(slipp_streng(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 3), [0, 0.96875, -0.5625, 0.96875, 0], 'Fra og med andre steg skal hvert steg bruke den vanlige regelen.')"});
+</script>
+</section>
+<section id="følg-toppene" class="level4">
+<h4 class="anchored" data-anchor-id="følg-toppene">6. Følg toppene</h4>
+<p>Tenk deg animasjonen fra fane 6.3 med <code>topp = 3</code>. Finn ut hvordan strengen ser ut etter 2, 5, 10 og 20 sekunder.</p>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="pde-string-pulse-snapshots" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;pde-string-pulse-snapshots&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Følg toppene\nTenk deg animasjonen fra fane 6.3 med topp = 3. Finn ut hvordan strengen ser ut etter 2, 5, 10 og 20 sekunder.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-save="true" data-ctm-id="pde-string-pulse-snapshots" data-ctm-source="99f14404a792be7e" data-ctm-runtime-id="ctm-block-12" data-parsons="[{&quot;answer&quot;:&quot;{Strengen: [split, daltopp, dal7, topp3]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:1,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Strengen&quot;],&quot;index&quot;:[&quot;Tid&quot;,&quot;$t=2$ s&quot;,&quot;$t=5$ s&quot;,&quot;$t=10$ s&quot;,&quot;$t=20$ s&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;dal5&quot;,&quot;text&quot;:&quot;En bølgedal på 2 cm ved $x=5$ m&quot;},{&quot;key&quot;:&quot;topp3&quot;,&quot;text&quot;:&quot;En topp på 2 cm ved $x=3$ m&quot;},{&quot;key&quot;:&quot;daltopp&quot;,&quot;text&quot;:&quot;En bølgedal på 1 cm ved $x=2$ m og en topp på 1 cm ved $x=8$ m&quot;},{&quot;key&quot;:&quot;topp7&quot;,&quot;text&quot;:&quot;En topp på 2 cm ved $x=7$ m&quot;},{&quot;key&quot;:&quot;split&quot;,&quot;text&quot;:&quot;To topper på 1 cm ved $x=1$ m og $x=5$ m&quot;},{&quot;key&quot;:&quot;daler&quot;,&quot;text&quot;:&quot;To bølgedaler på 1 cm ved $x=2$ m og $x=8$ m&quot;},{&quot;key&quot;:&quot;dal7&quot;,&quot;text&quot;:&quot;En bølgedal på 2 cm ved $x=7$ m&quot;}],&quot;name&quot;:&quot;bilde&quot;,&quot;rows&quot;:4,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
+<div id="pde-string-pulse-snapshots-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Strengen er 10 m lang, endene står fast og \(c=1\) m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m, med toppen ved \(x=3\) m. Vi slipper strengen fra ro. Dra riktig beskrivelse til hvert tidspunkt. Tre beskrivelser blir til overs.<br>
+<br>
+<div class=&quot;math-parsons&quot; id=&quot;math-exercise-1-parsons-bilde&quot; data-parsons-name=&quot;bilde&quot;><ul class=&quot;math-parsons-static&quot;><li>En bølgedal på 2 cm ved \(x=5\) m</li><li>En topp på 2 cm ved \(x=3\) m</li><li>En bølgedal på 1 cm ved \(x=2\) m og en topp på 1 cm ved \(x=8\) m</li><li>En topp på 2 cm ved \(x=7\) m</li><li>To topper på 1 cm ved \(x=1\) m og \(x=5\) m</li><li>To bølgedaler på 1 cm ved \(x=2\) m og \(x=8\) m</li><li>En bølgedal på 2 cm ved \(x=7\) m</li></ul></div>">Strengen er 10 m lang, endene står fast og \(c=1\) m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m, med toppen ved \(x=3\) m. Vi slipper strengen fra ro. Dra riktig beskrivelse til hvert tidspunkt. Tre beskrivelser blir til overs.<br>
+<br>
+<div class="math-parsons" id="math-exercise-1-parsons-bilde" data-parsons-name="bilde"><ul class="math-parsons-static"><li>En bølgedal på 2 cm ved \(x=5\) m</li><li>En topp på 2 cm ved \(x=3\) m</li><li>En bølgedal på 1 cm ved \(x=2\) m og en topp på 1 cm ved \(x=8\) m</li><li>En topp på 2 cm ved \(x=7\) m</li><li>To topper på 1 cm ved \(x=1\) m og \(x=5\) m</li><li>To bølgedaler på 1 cm ved \(x=2\) m og \(x=8\) m</li><li>En bølgedal på 2 cm ved \(x=7\) m</li></ul></div></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn" hidden="">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">7. Feilsøking – En streng som ikke svinger tilbake</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er <span class="math inline">\(\nu=1\)</span>, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Etter rettingen kan du la løkken gå til og med steg 8. Da skal strengen ha samme form som ved start.</p>
+<div id="qpyodide-insertion-location-7"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/pde-03-plate.html#laplace">Likevekt</a> · <a href="../pages/pde-04-rod.html#hot-spot">Varmeledning</a> · <a href="../pages/pde-05-flow.html#inflow-outflow">Transport</a></p>
+</div>
+
+
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imag2022","exercises":[{"component":"pyodide-interaktiv","id":"pde-string-first-step","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"c7c72dcf5f3317c3"},{"component":"py-exercise","grader":"705b176f5cb6cd3ddf7c334a813eb0858c159aab","id":"pde-string-first-displacement","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"5c0a3529079d9127"},{"component":"pyodide-interaktiv","id":"extra:pde-string-first-step","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"afcb455a0cc8f81f"},{"component":"py-exercise","grader":"705b176f5cb6cd3ddf7c334a813eb0858c159aab","id":"pde-string-first-row","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"e71ef30c73c657c8"},{"component":"pyodide-interaktiv","id":"pde-string-initial-velocity","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"3b34c688cd52cfd6"},{"component":"py-exercise","grader":"705b176f5cb6cd3ddf7c334a813eb0858c159aab","id":"pde-string-standing-wave","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"13a3d191263a47d2"},{"component":"py-exercise","grader":"705b176f5cb6cd3ddf7c334a813eb0858c159aab","id":"pde-string-next-row","order":10,"quiz":"basic-python","runtimeId":"ctm-block-10","save":true,"source":"4fec336e2bd205ed"},{"component":"pyodide-interaktiv","id":"extra:pde-string-initial-velocity","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"85672aaa1b30ff7f"},{"component":"py-exercise","grader":"705b176f5cb6cd3ddf7c334a813eb0858c159aab","id":"pde-string-release-from-rest","order":11,"quiz":"basic-python","runtimeId":"ctm-block-11","save":true,"source":"53645651a9e31986"},{"component":"pyodide-interaktiv","id":"pde-string-previous-value","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"6608f9fb7bee2d06"},{"component":"pyodide-interaktiv","id":"extra:pde-string-previous-value","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"a6cd2df8fe873209"},{"component":"math-exercise","grader":"a52f890e11243d217f2114720e74ccbd234ad1ca","id":"pde-string-pulse-snapshots","order":12,"quiz":"basic-python","runtimeId":"ctm-block-12","save":true,"source":"99f14404a792be7e"},{"component":"pyodide-interaktiv","id":"pde-string-reflection-animation","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"123449d32b14bcb1"},{"component":"pyodide-interaktiv","id":"extra:pde-string-reflection-animation","order":14,"runtimeId":"ctm-runtime-14","save":true,"source":"672e9b84e9a2b87b"},{"component":"pyodide-interaktiv","id":"pde-string-standing-patterns","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"ae0272d988fe7160"},{"component":"pyodide-interaktiv","id":"extra:pde-string-standing-patterns","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"c8b11a98ca282553"},{"component":"pyodide-interaktiv","id":"pde-string-rest-or-velocity","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"16cc5a64e2c87257"},{"component":"pyodide-interaktiv","id":"extra:pde-string-rest-or-velocity","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"16593551c3d8733e"},{"component":"pyodide-interaktiv","id":"pde-string-debug","order":19,"quiz":"basic-python","runtimeId":"ctm-runtime-19","save":true,"source":"a57731ee0c7e074d"},{"component":"pyodide-interaktiv","id":"extra:pde-string-debug","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"1c4981449fa9bbc9"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"6.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"py-exercise-2":["numpy"],"py-exercise-3":["numpy"],"py-exercise-4":["numpy"],"py-exercise-5":["numpy"],"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/pde-05-flow.html" class="pagination-link" aria-label="5 – Transportligningen og oppstrømsmetoden">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5 – Transportligningen og oppstrømsmetoden</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/fourier-01-series.html" class="pagination-link" aria-label="1 – Svingninger og fourierrekker">
+        <span class="nav-page-text">1 – Svingninger og fourierrekker</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0/ctm-matrix-input.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0/math-store.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0/math-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0/math-similar.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0/sortable.min.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0/ctm-parsons-input.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
