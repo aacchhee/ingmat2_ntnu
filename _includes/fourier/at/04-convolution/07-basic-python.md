@@ -234,7 +234,7 @@ Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 
 ```{.pyodide-python}
 #| label: fourier-convolution-debug
 #| task: "Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

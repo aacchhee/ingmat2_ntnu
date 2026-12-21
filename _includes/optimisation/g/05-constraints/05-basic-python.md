@@ -216,7 +216,7 @@ Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet g
 ```{.pyodide-python}
 #| label: optimisation-constraints-debug
 #| task: "Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Vi bruker $x$ som parameter og måler endringen per kilometer i $x$-retningen. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 c = 2
 vx, vy = 1, 1

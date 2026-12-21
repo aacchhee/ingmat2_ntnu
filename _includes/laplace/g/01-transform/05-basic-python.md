@@ -187,7 +187,7 @@ Programmet skal regne ut laplacetransformen $F(s)$ av trekantpulsen fra fane 1.4
 ```{.pyodide-python}
 #| label: laplace-transform-debug
 #| task: "Programmet skal regne ut laplacetransformen F(s) av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten e^(-st) er høyst 1 når s>0. Derfor må F(s) være mindre enn arealet 6. Utskriften gir et større tall ved s=0,5. Finn feilen. Kjør også med s=0,01. Da skal F(s) ligge like under 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

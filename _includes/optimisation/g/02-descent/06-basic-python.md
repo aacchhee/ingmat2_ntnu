@@ -263,7 +263,7 @@ Programmet bruker gradientmetoden på skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Start,
 ```{.pyodide-python}
 #| label: optimisation-descent-debug
 #| task: "Programmet bruker gradientmetoden på skålen $f(x,y)=(x-2)^2+(y+1)^2+5$. Start, skrittfaktor og toleranse er de samme som i fane 2.2. Programmet skal derfor stoppe etter 10 steg. Nå går det helt til grensen på 30 steg, selv om punktet kommer nær bunnen $(2,-1)$ lenge før. Finn ut hvorfor det ikke stopper tidligere, og rett feilen. Kjør også med `tol = 0.001`. Hvor mange steg venter du da? Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 from math import sqrt
 

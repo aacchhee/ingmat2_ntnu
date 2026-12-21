@@ -10,7 +10,7 @@ Vi har tre 4 cm lange staver med samme temperaturprofil ved start. Materialene h
 ```{.pyodide-python}
 #| label: pde-rod-three-materials
 #| task: "Sammenlign tre 4 cm lange staver med kappa 0,10, 0,25 og 0,40 cm²/s og u(x,0)=20+40 sin(pi x/4). Begge ender er 20 grader. Velg stabile steg, implementer Euler og vurder kravet maks 32 grader ved 8 s."
-#| feedback-policy: basic-python
+#| feedback-policy: pde-investigation
 import numpy as np
 
 kappa = 0.10

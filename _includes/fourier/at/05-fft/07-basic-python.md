@@ -219,7 +219,7 @@ Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 pr�
 ```{.pyodide-python}
 #| label: fourier-fft-debug
 #| task: "Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med N = 16000, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

@@ -292,7 +292,7 @@ Programmet erstatter hvert indre tall med et gjennomsnitt av naboene mange gange
 ```{.pyodide-python}
 #| label: pde-poisson2d-debug
 #| task: Undersøk hvorfor rutenett med ulike steglengder påvirker feilen. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 7. Startkoden har én feil.
 def feil_rutenett(nx, ny):
     import numpy as np

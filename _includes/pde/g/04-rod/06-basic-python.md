@@ -298,7 +298,7 @@ Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nab
 ```{.pyodide-python}
 #| label: pde-rod-debug
 #| task: "Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 u = [20, 20, 80, 20, 20]
 neste = u.copy()

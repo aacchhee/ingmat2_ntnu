@@ -206,7 +206,7 @@ Kjør med 21 punkter i hver retning. Endre deretter bare antallet i $y$-retninge
 ```{.pyodide-python}
 #| label: pde-grid-debug
 #| task: Sammenlign de to deriverte når rutenettet har ulik avstand i de to retningene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 2. Startkoden har én feil.
 def sjekk_stigning(nx, ny):
     import numpy as np

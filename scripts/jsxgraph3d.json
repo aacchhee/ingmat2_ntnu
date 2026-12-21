@@ -1,0 +1,14 @@
+{
+  "repository": "aacchhee/jsxgraph",
+  "commit": "0039af714ada7b8230220af9f07663631233d450",
+  "sha256": {
+    "jsxgraphcore.js": "182775592194482ed88eeddc230a65d32003cc209970fcf4ae6e977e9a1f402d",
+    "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
+    "jsxgraph-surface.js": "c02913366cd6a596f65511d5f065d3e6dbfcaeb0cdada5e2a89e4c0b5a66dad2",
+    "LICENSE.MIT": "43e325001487de7f09745fbe086b054bb1b70d4ab58060e87153849365b23ff1"
+  },
+  "quarto": {
+    "repository": "aacchhee/jsxgraph-quarto",
+    "commit": "69e477535f9b6fd5deb4e7b018802e3e937135c4"
+  }
+}

@@ -225,7 +225,7 @@ Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, 
 ```{.pyodide-python}
 #| label: optimisation-dual-debug
 #| task: "Programmet skal finne prisene $u$ og $v$ fra fane 7.2. Begge kassetypene lages, så begge priskravene skal gjelde med likhet: $u+20v=25$ og $u+12v=20$. Ligningene løses med `lstsq` som i kapittel 3. Tilbudet for alle ressursene skal da bli 2625 kr, like mye som den største inntekten. I stedet blir prisen per plass negativ. Sett prisene fra utskriften inn i de to ligningene. Hvilke ligninger har programmet egentlig løst? Kjør også med 1808 kg plast. Da skal tilbudet øke med 5 kr, som inntekten i kapittel 6. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

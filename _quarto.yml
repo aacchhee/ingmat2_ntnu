@@ -2,7 +2,7 @@ project:
   type: website
   # Stops with a short message when setup.py has not been run or numpy/scipy/matplotlib are missing.
   pre-render: scripts/check-setup.py
-  resources: ["figures/*.js"]
+  resources: ["figures/*.js", "figures/jsxgraph3d/*"]
   # Every chapter, so `quarto preview modules/<fag>/<sted>/<kapittel>.qmd` works.
   # build_courses.py replaces this list for the course builds.
   render:
@@ -21,7 +21,7 @@ py-exercise:
   feedback: true
 
 ai-feedback:
-  policy-files: feedback/basic-python.yml
+  policy-files: [feedback/basic-python.yml, feedback/investigations.yml]
   policy:
     py-exercise: basic-python
 
@@ -47,11 +47,10 @@ website:
       - text: "Python i nettleseren"
         file: pages/guide-00-python.qmd
 
-      # One section per module folder that holds chapters. modules/felles/g and modules/fourier/g
-      # take their chapters from at (chapters-from in module.yml), so Gjøvik reads the chapters
-      # listed here. Add a section as soon as one of them gets its first chapter file of its own.
-      - section: "Fellesmodul"
+      - section: "Fellesmodul · Ålesund og Trondheim"
         contents: "modules/felles/at/*.qmd"
+      - section: "Fellesmodul · Gjøvik"
+        contents: "modules/felles/g/*.qmd"
       - section: "PDE · Ålesund og Trondheim"
         contents: "modules/pde/at/*.qmd"
       - section: "PDE · Gjøvik"

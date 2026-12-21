@@ -3,12 +3,21 @@
 Denne filen publiseres ikke. Den ligger utenfor `modules/` og `_includes/`, så verken
 `quarto preview` eller emnebyggene leser den. Studentene ser bare startkoden med feilen.
 
-Hver oppgave er det siste kodevinduet i **Basic python**, under overskriften
-«N. Feilsøking – …», og etiketten slutter på `-debug`. Tabellen lenker til fanefilen.
+Hver oppgave er det siste kodevinduet i **Basic python**, under en egen
+overskrift om feilsøking. Etiketten slutter på `-debug`. Tabellen lenker til fanefilen.
 Programmet kjører uten feilmelding, men gir feil resultat. Rettingen er én endring i koden.
 Kontroller en endret oppgave slik: kjør vinduet og se at resultatet er feil, gjør rettingen
 under og kjør igjen. Da skal resultatet i siste kolonne komme. Endrer du en oppgave,
-oppdaterer du tabellen her. Det er 32 feilsøkingsoppgaver i alt.
+oppdaterer du tabellen her.
+
+## Fellesmodul · Gjøvik (`felles/g`)
+
+| Fane | Feilen slik den står | Rettingen | Etter rettingen |
+| --- | --- | --- | --- |
+| [felles/g/01-surfaces/05-basic-python.md](../_includes/felles/g/01-surfaces/05-basic-python.md) | `print(x, y, mal(y, x))` | `print(x, y, mal(x, y))` | «1 1 3 / 1 2 5 / 2 1 6» |
+| [felles/g/02-partials/07-basic-python.md](../_includes/felles/g/02-partials/07-basic-python.md) | `lengde = vx**2 + vy**2` | `lengde = (vx**2 + vy**2)**0.5` | «5.0 / 5.0» |
+| [felles/g/03-extrema/06-basic-python.md](../_includes/felles/g/03-extrema/06-basic-python.md) | `delta = a*c - b` | `delta = a*c - b**2` | «Sadelpunkt» |
+| [felles/g/04-taylor/05-basic-python.md](../_includes/felles/g/04-taylor/05-basic-python.md) | `h = x` | `h = x - 1` | «1.0 0.0 / 1.1 0.095 / 0.9 -0.105» |
 
 ## PDE · Ålesund og Trondheim (`pde/at`)
 

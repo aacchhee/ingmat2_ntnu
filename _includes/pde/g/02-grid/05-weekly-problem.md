@@ -20,7 +20,7 @@ $$
 ```{.pyodide-python}
 #| label: pde-grid-mesh-refinement
 #| task: "Løs −u″(x) = 12x² på [0,1] med 20 °C i begge ender. Legg kilden inn i høyresiden. Sammenlign midtverdien for 2, 4, 8 og 16 intervaller med u=20+x-x⁴."
-#| feedback-policy: basic-python
+#| feedback-policy: pde-investigation
 import numpy as np
 
 n = 2

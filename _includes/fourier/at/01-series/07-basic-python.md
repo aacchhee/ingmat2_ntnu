@@ -196,7 +196,7 @@ Vi bruker spenningen $v(t)=\cos t-\tfrac13\sin(2t)+\tfrac12\cos(3t)$ volt fra fa
 ```{.pyodide-python}
 #| label: fourier-series-debug
 #| task: "Vi bruker spenningen v(t) = cos t - sin(2t)/3 + cos(3t)/2 volt fra fane 1.6. Motstanden er 1 ohm. Programmet skal finne fourierkoeffisientene a1, b2 og a3 fra 1000 målinger med metoden i fane 1.3. De skal bli a1 = 1, b2 = -1/3 og a3 = 1/2. Da blir effekten fra bølgene den samme som fra målingene, 49/72 ≈ 0,681 W. Programmet gir for lite effekt fra bølgene. Sammenlign utskriften med disse tallene, og finn feilen. Kjør også med 100 målinger. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

@@ -1,6 +1,19 @@
-# Gjøvik bruker kapitlene fra Ålesund og Trondheim, bortsett fra kapitlene som har en egen
-# kapittelfil med samme navn her. Trenger Gjøvik sin egen versjon av et kapittel, kopierer du kapittelfilen
-# hit og fanemappen til _includes/felles/g/. Bytt så /_includes/felles/at/ med
-# /_includes/felles/g/ overalt i de kopierte filene: et emne tar bare med kapitlets egen
-# fanemappe (se README.md).
-chapters-from: felles/at
+title: Fellesmodul
+chapters:
+- surfaces
+- partials
+- extrema
+- taylor
+overview:
+  surfaces:
+    question: Hvor bred er vannflaten når vannet står 4 cm over bunnen av en skål?
+    summary: Vi finner høyden fra to koordinater og ser hvordan snitt, nivåkurver og fargekart viser formen på en flate.
+  partials:
+    question: Hvor bratt er bakken der du står, og hvilken vei går det brattest opp?
+    summary: Vi leser av en høydeprofil og måler stigning per meter. Med de partiellderiverte og gradienten finner vi stigningen i retningen vi velger.
+  extrema:
+    question: Kan det være flatt akkurat der du står, med både motbakke og nedoverbakke rett ved?
+    summary: Vi tar snitt og bruker de andrederiverte til å skille mellom topper, bunner og sadelpunkter. Vi undersøker også kanten av området.
+  taylor:
+    question: Hvor nær kommer vi kvadratroten av 1,1 med blyant og papir?
+    summary: Vi bygger et Taylorpolynom ett ledd om gangen og setter en grense for feilen. På en flate undersøker vi hvor godt et tangentplan passer.

@@ -260,7 +260,7 @@ Kjør koden. Ved $t=0{,}1$ skal temperaturen i midten være omtrent 0,373. Progr
 ```{.pyodide-python}
 #| label: pde-heat1d-debug
 #| task: Sammenlign temperaturen i midten med den eksakte løsningen på begge rutenettene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 6. Startkoden har én feil.
 def stav_midt(n):
     import numpy as np
