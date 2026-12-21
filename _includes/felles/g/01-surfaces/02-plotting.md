@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Kurver](#curves) · [Romkurver](#space-curve) · [Loddrette snitt](#vertical-sections) · [Nivåkurver](#level-curves) · [Overflateplott](#surface-plot) · [Fargekart](#heatmap) · [Kjenne igjen kart](#match-maps)
+[Sykkelveien](#bike-readings) · [Kurver](#curves) · [Romkurver](#space-curve) · [Loddrette snitt](#vertical-sections) · [Nivåkurver](#level-curves) · [Overflateplott](#surface-plot) · [Fargekart](#heatmap) · [Kjenne igjen kart](#match-maps)
 :::
 
 ### Følg et punkt i bevegelse {#curves}
@@ -48,6 +48,37 @@ plt.show()
 ```
 
 `"o-"` ber Python tegne både prikker og linjer. De fire prikkene gir bare tre mellomrom. Bytt ut `4` med `31`. Nå er det 30 mellomrom på 3 sekunder, altså $0{,}1$ s mellom hvert bilde. Hvor på kurven ser du forskjellen best?
+
+#### Hvorfor blir det en dam på sykkelveien? {#bike-readings}
+
+Etter regn blir det stående vann langs kanten av en sykkelvei. Før kommunen legger ny asfalt, vil den vite hvor søkket ligger. Vi setter et merke for hver meter målt vannrett langs kanten og bruker en laser til å måle høydene over et fast referansenivå.
+
+Her er fem **simulerte målinger**, avrundet til nærmeste millimeter. Hvilket merke ligger lavest? Hvor mye lavere ligger det enn det første?
+
+| Avstand (m) | 0 | 1 | 2 | 3 | 4 |
+|:---|---:|---:|---:|---:|---:|
+| Høyde (mm) | 1016 | 1004 | 1000 | 1007 | 1024 |
+
+Med `np.array` kan du skrive inn tallene fra måleboka. Første avstand hører sammen med første høyde, andre avstand med andre høyde og så videre. Python teller fra null, så `h[0]` er den første høyden. Hva får du hvis du trekker den fra alle fem?
+
+```{.pyodide-python}
+#| label: felles-surfaces-bike-readings
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0, 1, 2, 3, 4])
+h = np.array([1016, 1004, 1000, 1007, 1024])
+print("Fra første merke (mm):", h - h[0])
+plt.plot(x, h - h[0], "o-")
+plt.xlabel("Avstand (m)")
+plt.ylabel("Høydeforskjell fra start (mm)")
+plt.grid()
+plt.show()
+```
+
+Ved 2 m får vi $-16$ mm. Legg 50 til alle høydene ved å skrive `h = h + 50` før `print`. Hvorfor blir grafen den samme? Prikkene viser det vi har målt. Mellom prikkene vet vi foreløpig bare hva vi har tegnet.
+
+Vi følger søkket videre i uke 2, 3 og 4. Du kan også prøve med egne høyder målt med én meters mellomrom.
 
 #### En hel runde
 

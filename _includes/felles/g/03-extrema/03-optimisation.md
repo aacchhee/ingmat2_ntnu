@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Intervall](#one-variable) · [Område](#two-variables) · [Rektangel](#quadratic-example) · [Skive](#square-root-example)
+[Sykkelveien](#bike-minimum) · [Intervall](#one-variable) · [Område](#two-variables) · [Rektangel](#quadratic-example) · [Skive](#square-root-example)
 :::
 
 ### Må det høyeste punktet være en topp?
@@ -80,6 +80,30 @@ Se på $f(x)=1/x$ for $0<x<1$. Velg for eksempel $x=1/2$. Da er verdien $2$.
 - Vil du ha en mindre verdi? Flytt $x$ halvveis mot $1$. Da blir nevneren større.
 
 Begge grepene virker for **hvert eneste** tillatte $x$. Derfor finnes verken en største eller en minste verdi. Dette intervallet er åpent, så ekstremalverdisetningen gir oss ingen garanti.
+
+#### Sykkelveien · hvor skal vi måle tettere? {#bike-minimum}
+
+Merket ved 2 m lå lavest av de fem langs veikanten. En ingeniør foreslår en glatt modell for høyden i millimeter når $x$ er avstanden i meter,
+
+$$
+H(x)=1000+5(x-1{,}8)^2,\qquad 0\le x\le 4.
+$$
+
+Hvor har modellen sitt minimum? Se etter hvor kvadratet blir null. Sjekk så hvor godt modellen passer til de fem simulerte målingene. Hva betyr et positivt avvik her?
+
+```{.pyodide-python}
+#| label: felles-extrema-bike-minimum
+import numpy as np
+
+x = np.array([0, 1, 2, 3, 4])
+h = np.array([1016, 1004, 1000, 1007, 1024])
+modell = 1000 + 5*(x - 1.8)**2
+avvik = h - modell
+print("Målt minus modell (mm):", np.round(avvik, 1))
+print("Største absolutte avvik (mm):", round(np.max(abs(avvik)), 1))
+```
+
+Ved 1 m ligger målingen $0{,}8$ mm over modellen. Avrunding til nærmeste millimeter kan forklare høyst $0{,}5$ mm av dette. Selv om alle avvikene er under én millimeter, ligger modellens bunn 20 cm før det laveste merket. Hvor ville du målt på nytt? Prøv for eksempel 1,6 m, 1,8 m og 2,0 m i formelen. De to ytterste høydene ligger bare $0{,}2$ mm over bunnen. Hva skjer hvis vi avrunder alle tre til nærmeste millimeter?
 
 ### Fra et intervall til et område {#two-variables}
 
