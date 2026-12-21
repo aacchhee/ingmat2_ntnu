@@ -30,6 +30,8 @@ filters:
     at: pre-ast
   - path: _extensions/ctm-assessment/tab-ids.lua
     at: pre-ast
+  # Render the fork’s linked scenes before CTM sees the JSXGraph blocks.
+  - jsxgraph-scenes
   - ctm-assessment
   - scripts/reading-modes.lua
 
@@ -45,7 +47,7 @@ website:
     contents:
       - text: "Oversikt"
         file: index.qmd
-      - text: "Python i nettleseren"
+      - text: "Matematikkverksted"
         file: pages/guide-00-python.qmd
 
       - section: "Fellesmodul · Ålesund og Trondheim"

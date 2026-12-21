@@ -66,9 +66,11 @@ til å kontrollere testene.
   Et tredje argument kan si hvilken kontroll som feilet. Velg `tol=` ut fra
   nøyaktigheten i oppgaven. Ta med en modelløsning etter `## RIGHT ##`
   og en vanlig feil etter `## WRONG ##`. Bygget prøver begge mot testene.
-- Legg interaktive figurer i egne filer og skriptene i `figures/`. Følg
-  eksemplet i README. Kontroller at figuren virker med tastaturet og at
-  aksene viser riktig størrelse og enhet.
+- Unngå rå HTML i Markdown- og Quarto-filer. Bruk en tom JSXGraph-blokk med
+  `scene="explorer"` for flater med konturkart. Legg andre interaktive figurer
+  i egne filer og skriptene i `figures/`. Følg eksemplene i README.
+  Kontroller at figuren virker med tastaturet og at aksene viser riktig
+  størrelse og enhet.
 - Installer med `python scripts/setup.py`. Kjør `python scripts/check-setup.py`
   for versjonene, `python scripts/check-chapters.py` for fanenumre, filer,
   kodeblokker og antall vinduer, og `python scripts/check-examples.py` for

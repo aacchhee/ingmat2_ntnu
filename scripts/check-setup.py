@@ -33,6 +33,10 @@ def problems():
             chosen = "quarto-extensions.yml velger" if expected == pin[1] else "setup.py --review-refs installerte"
             yield (f"Installert CTM Assessment ({installed[:7]}) er ikke den som {chosen} "
                    f"({expected[:7]}). Kjør python scripts/setup.py på nytt.")
+    scenes = ROOT / "_extensions/jsxgraph-scenes/course-pin.json"
+    if not scenes.exists() or json.loads(scenes.read_text(encoding="utf-8")) != json.loads(
+            (ROOT / "scripts/jsxgraph3d.json").read_text(encoding="utf-8")):
+        yield "Tillegget for 3D-figurer mangler eller er utdatert. Kjør python scripts/setup.py på nytt."
     missing = []
     for name in ("numpy", "scipy", "matplotlib"):
         try:

@@ -18,6 +18,8 @@ def verify_sources(core, quarto):
             sys.exit(f"Bruk {spec['repository']} ved {spec['commit']}.")
     subprocess.run([sys.executable, "scripts/sync-surface.py", "--core", str(core.resolve()), "--check"],
                    cwd=quarto, check=True)
+    if (quarto / "_extensions/jsxgraph/LICENSE").read_bytes() != (DEST / "LICENSE-quarto.txt").read_bytes():
+        sys.exit("Kontroller lisensen for Quarto-tillegget.")
     linked = quarto / "_extensions/jsxgraph/resources/linked"
     for name in PIN["sha256"]:
         source = (core if name == "LICENSE.MIT" else linked) / name

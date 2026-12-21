@@ -125,14 +125,14 @@ For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](mo
 Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
 En endring i en delt fil gjelder alle emnene som bruker den.
 
-[Python-veiledningen](pages/guide-00-python.qmd) bruker `_includes/site/all/00-python/`.
+[Matematikkverksted](pages/guide-00-python.qmd) bruker `_includes/site/all/00-python/`.
 Felles navigasjon, verktøylinje, nedlasting og bidragsytere ligger i
 `_includes/site/`.
 
 ## Velg moduler
 
 Filnavnet under `courses/` er emnekoden med små bokstaver. Emnekoden avgjør
-studiestedet. Python i nettleseren følger alltid med. I `courses/imag2024.yml`
+studiestedet. Matematikkverksted følger alltid med. I `courses/imag2024.yml`
 står modulene i den rekkefølgen studentene møter dem.
 
 ```yaml
@@ -349,8 +349,7 @@ Kontroller vinduene med `python scripts/check-examples.py`.
 
 Det er enklest å holde fanefilene i Markdown. Legg en interaktiv figur i en
 egen fil, gjerne i samme mappe som fanen, og JavaScript-koden i `figures/`.
-Dette gjelder også JSXGraph-figurene. I fanen trenger du bare én
-linje, for eksempel
+I fanen trenger du bare én linje, for eksempel
 
 ```markdown
 {{< include /_includes/optimisation/g/05-constraints/road.html >}}
@@ -366,19 +365,41 @@ I Jupyter-notatboken kan du bruke de tilhørende Python-eksemplene.
 
 Visningen av en flate og et snitt side om side er inspirert av Paul Seeburgers CalcPlot3D.
 
+### Utforsk flater i matematikkverkstedet og fellesmodulen
+
+Bruk en tom JSXGraph-blokk i Markdown for å vise flaten og kartet sammen.
+Velg en formel, et startpunkt og hva studenten skal undersøke.
+
+````markdown
+Hvordan endrer høyden seg når du beveger deg langs en sirkel om origo?
+
+```{.jsxgraph #bowl-map scene="explorer" expression="x^2+y^2" x="1" y="0" fallback="Skålen z = x² + y² og et kart med punktet (1, 0)."}
+```
+````
+
+Bruk et eget engelsk navn etter `#` for hver figur. Med
+`overlays="gradient,direction"` vises begge pilene fra start.
+`overlays="plane"` viser tangentplanet. Beskriv forsøket på norsk i
+`fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
+
+Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/931594ad0df96d3406ecd4d5cb78fd294ac3c760)
+ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
+[Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
+
 ### 3D-figurene i fellesmodulen på Gjøvik
 
 `figures/felles3d.js` kobler en roterbar flate til en tegning og en avlesning.
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/a46eba1b641a6943c7b54a1d5f7f077fb658bdf3)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/3d7fc20ac80685165b9b25a7d2f625231d107a37)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/931594ad0df96d3406ecd4d5cb78fd294ac3c760/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
 [Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/931594ad0df96d3406ecd4d5cb78fd294ac3c760/docs/surface.md).
 Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
 mappene kjører du følgende fra denne prosjektmappen.
 

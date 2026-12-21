@@ -2,3 +2,6 @@
 /figures/jsxgraph3d/jsxgraph*.js -text linguist-vendored
 /figures/jsxgraph3d/jsxgraph.css -text linguist-vendored
 /figures/jsxgraph3d/LICENSE.MIT -text
+/figures/jsxgraph3d/explorer.css -text linguist-vendored
+/figures/jsxgraph3d/scenes.json -text linguist-vendored
+/figures/jsxgraph3d/LICENSE-quarto.txt -text
