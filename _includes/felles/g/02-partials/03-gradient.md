@@ -155,6 +155,16 @@ Prøv å finne den bratteste veien i [figuren](#reverse-direction). Kontroller s
 
 Følger vi en nivåkurve, holder vi samme høyde. Stigningen langs kurvens tangent må derfor være null. Tabellen viser at **gradienten står vinkelrett på nivåkurven** der gradienten er ulik null.
 
+::: {.reading-step title="Gå i dybden · Snu deg på en høydekurve"}
+
+På kartet står du i $(1,1)$ i den samme bakken. Dra i håndtaket på kartet til retningen din står vinkelrett på gradientpilen. Du kan også skrive vinkelen i grader i feltet $\theta$. Hvilket stigningstall venter du når retningen følger tangenten til høydekurven?
+
+```{.jsxgraph #surface-heading scene="explorer" expression="10-0.03*x^2-0.04*y^2" x="1" y="1" overlays="gradient,direction" angle="0" fallback="Bakken h = 10 − 0,03x² − 0,04y² med høydekurver, gradient og en dreibar pil. Sammenlign stigningen i ulike retninger fra (1, 1)."}
+```
+
+Flytt deg til $(-1,1)$ og behold vinkelen. Hvilken av de to komponentene i gradienten skifter fortegn? Hvordan må du snu deg for å gå på tvers av gradienten igjen?
+:::
+
 Tegn gradienten i mange punkter. Samlingen av piler kalles et **vektorfelt**. I koden tegner `contour` høydekurvene og `quiver` pilene. Hvor tror du pilene blir lengst?
 
 ```{.pyodide-python}

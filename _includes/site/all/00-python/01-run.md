@@ -1,5 +1,4 @@
-Denne siden er en **mini-IDE** for Python som kjører direkte i nettleseren ved hjelp av **Pyodide**.
-Her kan du skrive, endre og kjøre kode uten å installere noe lokalt.
+Her kan du skrive og kjøre Python i nettleseren uten å installere noe. Vil du tegne en flate uten å skrive kode? Velg [Utforsk flater](#surface-explorer).
 
 ---
 

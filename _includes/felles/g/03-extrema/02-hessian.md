@@ -22,6 +22,16 @@ Gå langs den andre diagonalen. Sett $x=t$ og $y=t$ i $f(x,y)=x^2+3xy+y^2$.
 $f(t,t)=$ _[5*t**2]
 ```
 
+::: {.reading-step title="Gå i dybden · Se sadelen fra to sider"}
+
+La $P$ stå i origo. Drei flaten til du ser det røde snittet fra siden. Skriv først $45$ og så $135$ i vinkelfeltet $\theta$. Hvilket snitt har en topp i midten? Se både på flaten og på retningen i kartet.
+
+```{.jsxgraph #surface-diagonals scene="explorer" expression="x^2+3*x*y+y^2" x="0" y="0" overlays="direction" angle="45" fallback="To diagonale snitt gjennom origo på z = x² + 3xy + y². Drei retningen fra 45 til 135 grader og sammenlign hvordan snittene krummer."}
+```
+
+Stigningen i selve startpunktet er null i begge retninger. Hva må du se etter litt unna punktet for å skille en sadel fra en bunn?
+:::
+
 Hvordan kan vi fange opp det som skjer på skrå uten å gjette hvilken vei vi skal gå?
 
 ### Andrederivertstesten {#second-derivative-test}

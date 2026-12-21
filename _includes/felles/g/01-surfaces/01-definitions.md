@@ -148,6 +148,18 @@ Hva står under rottegnet etter innsetting? _[x-4]
 Gå til $x=5$. Hva blir $q(5,-2)$? _[-2]
 ```
 
+::: {.reading-step title="Gå i dybden · Hvor slutter flaten?"}
+
+Tenk deg et kuppeltak med høyde $z=\sqrt{4-x^2-y^2}$. Hvorfor mangler det tak over hjørnene på kartet? Prøv først $(1,1)$ og deretter $(2,1)$ med **Sett punkt** under kartet. Hva står under rottegnet på de to stedene?
+
+```{.jsxgraph #surface-dome scene="explorer" expression="sqrt(4-x^2-y^2)" x="1" y="1" fallback="En halvkule og kartet over den på området fra −2 til 2 langs begge aksene. Undersøk hvor kvadratroten av 4 − x² − y² er definert."}
+```
+
+Prøv også $(2,0)$. Kan høyden være null her? Hva er forskjellen på denne roten og roten i nevneren i $q$ ovenfor?
+
+Du kan tegne egne flater i [matematikkverkstedet](guide-00-python.qmd#surface-explorer).
+:::
+
 ### Fra et sted til en forflytning {#linear-maps}
 
 Tilbake på verkstedet vil vi styre målespissen med to motorer. Nå skal vi beregne hvor langt spissen flytter seg i to retninger. Ett trinn med den første flytter den 1 mm til høyre og 1 mm fram. Ett trinn med den andre flytter den 1 mm til høyre og 1 mm bakover.
