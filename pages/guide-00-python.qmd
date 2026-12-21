@@ -1,5 +1,5 @@
 ---
-title: "Python i nettleseren"
+title: "Matematikkverksted"
 ---
 
 ::: {.panel-tabset}
@@ -7,14 +7,17 @@ title: "Python i nettleseren"
 ## Kjør Python-kode {#run}
 {{< include /_includes/site/all/00-python/01-run.md >}}
 
+## Utforsk flater {#surface-explorer}
+{{< include /_includes/site/all/00-python/02-surface-explorer.md >}}
+
 ## Svar i Basic python {#exercises}
-{{< include /_includes/site/all/00-python/02-exercises.md >}}
+{{< include /_includes/site/all/00-python/03-exercises.md >}}
 
 ## Lagre og eksportere {#export}
-{{< include /_includes/site/all/00-python/03-export.md >}}
+{{< include /_includes/site/all/00-python/04-export.md >}}
 
-## Feil og forbedringsforslag {#feedback}
-{{< include /_includes/site/all/00-python/04-contribute.md >}}
+## Meld fra {#feedback}
+{{< include /_includes/site/all/00-python/05-contribute.md >}}
 
 :::
 

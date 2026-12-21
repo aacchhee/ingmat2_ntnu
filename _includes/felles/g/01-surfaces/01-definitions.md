@@ -42,7 +42,7 @@ $f(0,1)=$ _[1] cm.
 
 #### Tre steder langs en rett linje
 
-Du kan kjøre koden her på siden. Se [Python i nettleseren](guide-00-python.qmd#run) hvis du trenger hjelp til å komme i gang.
+Du kan kjøre koden her på siden. Se [Kjør Python-kode](guide-00-python.qmd#run) i matematikkverkstedet hvis du trenger hjelp til å komme i gang.
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}
@@ -147,6 +147,18 @@ Hold $y=-2$ fast i $q(x,y)=y/\sqrt{x-y^2}$.
 Hva står under rottegnet etter innsetting? _[x-4]
 Gå til $x=5$. Hva blir $q(5,-2)$? _[-2]
 ```
+
+::: {.reading-step title="Gå i dybden · Hvor slutter flaten?"}
+
+Tenk deg et kuppeltak med høyde $z=\sqrt{4-x^2-y^2}$. Hvorfor mangler det tak over hjørnene på kartet? Prøv først $(1,1)$ og deretter $(2,1)$ med **Sett punkt** under kartet. Hva står under rottegnet på de to stedene?
+
+```{.jsxgraph #surface-dome scene="explorer" expression="sqrt(4-x^2-y^2)" x="1" y="1" fallback="En halvkule og kartet over den på området fra −2 til 2 langs begge aksene. Undersøk hvor kvadratroten av 4 − x² − y² er definert."}
+```
+
+Prøv også $(2,0)$. Kan høyden være null her? Hva er forskjellen på denne roten og roten i nevneren i $q$ ovenfor?
+
+Du kan tegne egne flater i [matematikkverkstedet](guide-00-python.qmd#surface-explorer).
+:::
 
 ### Fra et sted til en forflytning {#linear-maps}
 

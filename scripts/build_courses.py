@@ -4,7 +4,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
 from hashlib import sha256
-from html import escape
+from html import escape, unescape
 import importlib.util
 import json
 import os
@@ -65,7 +65,7 @@ def homepage(code, modules):
         practice = (" I fellesmodulen kan du sjekke svaret underveis. "
                     "I **Regn for hånd** får du åtte oppgaver per kapittel. "
                     "Skriv mellomregningene på papir og sjekk svarene på skjermen.")
-    links = [f"[Python i nettleseren](pages/{GUIDE.name})"]
+    links = [f"[Matematikkverksted](pages/{GUIDE.name})"]
     links.extend(f'[{m["title"]}](#{m["key"]})' for m in modules)
     return f"""---
 title: "{code.upper()} · Matematikk 2"
@@ -80,7 +80,9 @@ Velg et kapittel i tabellene. I **Basic python** kan du prøve deg på oppgavene
 og få tilbakemelding.{practice}{note}
 
 {tables(modules)}
-## Arbeid med Python
+## Matematikkverksted {{#arbeid-med-python}}
+
+[Utforsk flater](pages/{GUIDE.name}#surface-explorer) i 3D eller [prøv Python](pages/{GUIDE.name}#run) i nettleseren.
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
@@ -102,6 +104,7 @@ def prepare(code, work, modules, pages, preview=False):
     config = read_yaml(ROOT / "_quarto.yml")
     if not any(m["name"] == "felles/g" for m in modules):
         config["project"]["resources"].remove("figures/jsxgraph3d/*")
+        config["project"]["resources"].append("figures/jsxgraph3d/LICENSE*")
     # The root project renders modules/ for quarto preview; a course renders its own pages/ copy.
     config["project"]["render"] = ["index.qmd", "pages/*.qmd"]
     config["project"].pop("pre-render", None)
@@ -309,9 +312,20 @@ def check(output, code, modules, pages, preview=False):
             copy = output / asset.relative_to(ROOT)
             if asset.is_file() and (not copy.is_file() or copy.read_bytes() != asset.read_bytes()):
                 raise ValueError(f"{code}: mangler uendret kopi av {asset.name}")
+    # The workshop is shared by all campuses. Quarto installs the lazy scene
+    # resources separately from the Gjøvik boards, even in the other courses.
+    linked = output / "site_libs/quarto-contrib/jsxgraph-linked-1"
+    for asset in ("jsxgraphcore.js", "jsxgraph.css", "jsxgraph-surface.js", "explorer.css", "scenes.json"):
+        copy = linked / asset
+        if not copy.is_file() or copy.read_bytes() != (ROOT / "figures/jsxgraph3d" / asset).read_bytes():
+            raise ValueError(f"{code}: kontroller {asset} for flateutforskeren")
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
+        if source == GUIDE or source.parent == ROOT / "modules/felles/g":
+            scenes = [json.loads(unescape(data)) for data in re.findall(r'data-linked="([^"]+)"', text)]
+            if not any(s["scene"] == "explorer" and s["lang"] == "nb" for s in scenes):
+                raise ValueError(f"{code}: mangler norsk flateutforsker i {source.name}")
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
         links = re.findall(r'href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/([^"]+)"', text)
         expected = [item[1].relative_to(ROOT).as_posix() for line in source.read_text(encoding="utf-8").splitlines()

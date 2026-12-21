@@ -6,7 +6,7 @@ format: html
 
 Hvordan kan vi beskrive et landskap, finne den bratteste veien opp og beregne hvordan varme sprer seg over en flate? Vi bruker funksjoner av flere variabler, partielle differensialligninger og små Python-forsøk til å undersøke slike spørsmål.
 
-[Prøv Python](pages/guide-00-python.qmd) eller velg et kapittel i sidemenyen.
+I [matematikkverkstedet](pages/guide-00-python.qmd) kan du kjøre Python og [utforske flater i 3D](pages/guide-00-python.qmd#surface-explorer). Velg et kapittel i sidemenyen når du vil gå videre.
 
 Hvert kapittel avsluttes med fanen **Basic python** med fem oppgaver. Den første linjen i funksjonen er fylt ut i alle oppgavene. I de tre første skriver du resten av koden selv. I de to siste endrer du eksisterende kode. Velg **Sjekk** når svaret er klart. I kapitlene om partielle differensialligninger får du også en sjette oppgave. Der skal du finne og rette en feil i en løsning. Bruk **Kjør** og sammenlign resultatet med det du forventer.
 

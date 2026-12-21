@@ -122,6 +122,27 @@ def install_umbrella(assessment_repo: Path, project_root: Path, review_refs: dic
         sys.exit(1)  # the installer has printed the reason
 
 
+def install_scenes(root: Path, private: Path) -> None:
+    """Use the fork's scene filter alongside CTM's ordinary JSXGraph installation."""
+    pin = json.loads((root / "scripts/jsxgraph3d.json").read_text(encoding="utf-8"))
+    quarto = pin["quarto"]
+    repo = clone_or_update_plugin({
+        "name": "jsxgraph-scenes",
+        "repo": f"https://github.com/{quarto['repository']}.git",
+        "ref": quarto["commit"],
+    }, private)
+    runtime = json.loads((repo / "surface-runtime.json").read_text(encoding="utf-8"))
+    if (runtime["repository"], runtime["commit"]) != (pin["repository"], pin["commit"]):
+        sys.exit("The scene filter and the course must use the same JSXGraph revision.")
+    dest = root / "_extensions/jsxgraph-scenes"
+    shutil.copytree(repo / "_extensions/jsxgraph", dest, dirs_exist_ok=True)
+    linked = dest / "resources/linked"
+    linked.mkdir(exist_ok=True)
+    for name in pin["sha256"]:
+        shutil.copy2(root / "figures/jsxgraph3d" / name, linked / name)
+    (dest / "course-pin.json").write_text(json.dumps(pin), encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--review-refs", default="{}", help="Coordinated review component commits (full SHAs) as JSON or NAME=SHA[,NAME=SHA]; the course uses its configured revision by default")
@@ -183,6 +204,7 @@ def main() -> None:
     record.unlink(missing_ok=True)
     assessment_repo = clone_or_update_plugin({**plugins[0], "ref": assessment_ref}, private_root)
     install_umbrella(assessment_repo, project_root, review_refs)
+    install_scenes(project_root, private_root)
     commit = subprocess.run(["git", "-C", str(assessment_repo), "rev-parse", "HEAD"],
                             capture_output=True, text=True, check=True).stdout.strip()
     record.write_text(json.dumps({"configured": plugins[0]["ref"], "commit": commit}) + "\n", encoding="utf-8")

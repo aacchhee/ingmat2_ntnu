@@ -43,6 +43,18 @@ $h_1=$ _[-1/10] cm og $h_2=$ _[1/5] cm
 Hvilken høyde gir planet? $P_1=$ _[53/10] cm
 ```
 
+::: {.reading-step title="Gå i dybden · Se hvor planet treffer flaten"}
+
+Se på flaten fra siden. Slå **Tangentplan** av og på. Ligger planet over eller under flaten litt unna $(2,-1)$? Hva betyr det for høydene du anslår med $P_1$?
+
+```{.jsxgraph #surface-tangent scene="explorer" expression="8-x^2-x*y-y^2" x="2" y="-1" overlays="plane" fallback="Flaten z = 8 − x² − xy − y² med tangentplanet i (2, −1). Flytt kontaktpunktet og sammenlign helningen til de to planene."}
+```
+
+Figuren beregner stigningene med små steg. Ser du et tall som `1,78E−11` foran $y$? Det betyr $1{,}78\cdot 10^{-11}$. Her skyldes det lille avviket fra null avrunding.
+
+Sett så $P$ i $(0,0)$. Hvordan har helningen endret seg? Bruk uttrykkene for $f_x$ og $f_y$ i tabellen til å forklare det du ser.
+:::
+
 #### Slik setter du opp planet i et nytt punkt
 
 Start i $p=(x_0,y_0)$ og finn stegene $h_1=x-x_0$ og $h_2=y-y_0$. Når $f$ er differensierbar i $p$, er den lineære tilnærmingen
