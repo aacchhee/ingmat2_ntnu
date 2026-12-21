@@ -294,7 +294,7 @@ Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett f
 ```{.pyodide-python}
 #| label: pde-poisson1d-debug
 #| task: Sammenlign den numeriske løsningen med den kjente kurven nær endepunktene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 5. Startkoden har én feil.
 def feil_kurve(m):
     import numpy as np

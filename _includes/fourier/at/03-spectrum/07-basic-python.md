@@ -219,7 +219,7 @@ Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av $
 ```{.pyodide-python}
 #| label: fourier-spectrum-debug
 #| task: "Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av 2sin(ω)/ω. Pulsen har høyde 1 for |t| < 1 og 0 for |t| > 1. I kanten t = 1 skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen 2/(1+ω²) fra fane 3.5. Da skal du få e^(-|t|), som er 1 ved t = 0 og omtrent 0,37 ved t = 1. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

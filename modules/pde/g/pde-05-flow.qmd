@@ -1,0 +1,33 @@
+---
+title: "5 – Transportligningen og oppstrømsmetoden"
+---
+
+Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? I et virkelig rør blander vannet seg, så toppen er lavere og bredere når den når måleren. En beregning kan også jevne ut toppen, selv om modellen vår ikke blander vannet. Hvordan skiller vi de to?
+
+Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.
+
+::: {.panel-tabset}
+
+## 5.1 En profil i bevegelse {#moving-profile}
+{{< include /_includes/pde/g/05-flow/01-moving-profile.md >}}
+
+## 5.2 Karakteristikker {#characteristics}
+{{< include /_includes/pde/g/05-flow/02-characteristics.md >}}
+
+## 5.3 Innløp og utløp {#inflow-outflow}
+{{< include /_includes/pde/g/05-flow/03-boundaries.md >}}
+
+## 5.4 Oppstrømsmetoden {#upwind}
+{{< include /_includes/pde/g/05-flow/04-upwind.md >}}
+
+## 5.5 Ukesoppgave {#weekly-problem}
+{{< include /_includes/pde/g/05-flow/05-weekly-problem.md >}}
+
+## 5.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/05-flow/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Bølger på en streng](pde-06-string.qmd#displacement)
+:::

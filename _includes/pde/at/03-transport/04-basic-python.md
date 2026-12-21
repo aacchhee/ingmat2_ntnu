@@ -243,7 +243,7 @@ Kjør koden og undersøk hvilken ende som får en ny verdi. Rett plasseringen av
 ```{.pyodide-python}
 #| label: pde-transport-debug
 #| task: Undersøk hvilken rand som skal gi verdien til signalet som kommer inn. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 3. Startkoden har én feil.
 def signal_midt(steg):
     import numpy as np

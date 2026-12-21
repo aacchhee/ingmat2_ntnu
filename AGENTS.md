@@ -1,5 +1,19 @@
 # Arbeid med Matematikk for ingeniørfag 2
 
+## Fra redigering til publisering
+
+`dev` er standardgrenen. Små språkrettinger kan legges direkte i `dev`.
+For andre endringer følger vi denne arbeidsflyten.
+
+1. Lag en arbeidsgren fra oppdatert `dev`. Kjør kontrollene og bygg berørte emner.
+2. Åpne en pull request til `dev`. Gå gjennom endringene og vent på grønne
+   kontroller før du slår sammen.
+3. Vent til **Build and publish** og GitHub Pages er ferdige. Kontroller de
+   endrede sidene i [forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/).
+4. La eieren vurdere forhåndsvisningen. Når eieren er fornøyd og vil publisere,
+   åpner du en pull request fra `dev` til `main`. Den tar med alle endringer
+   siden forrige publisering. Kontroller hele forskjellen og behold `dev`.
+
 ## Kursdesign
 
 «Se det, se det i kode» er utgangspunktet. Vis ideen først som matematikk
@@ -15,13 +29,28 @@ resultatet i en ny rad. La studenten undersøke hva som skjer hvis naboene
 er like varme som midtpunktet. Slik viser koden både hva formelen betyr
 og hvordan vi kan kontrollere den.
 
+## Oppgaver og hint
+
+La studenten skrive inn et tall eller et matematisk uttrykk når svaret kan
+gis slik. Unngå flervalg og oppgaver der studenten skriver nummeret på et svar.
+
+Unngå som hovedregel fasit og ferdig utregnede løsninger i oppgaveteksten.
+La studenten be om hint gjennom CTMs KI-tilbakemelding. Bruk `#| task:` til
+å beskrive målet og velg `#| feedback-policy:` etter oppgavetypen.
+Bruk `python-debugging` til feilsøking, `measurement-study` til måleoppgavene
+og `pde-investigation` til ukesoppgavene i PDE. Vurderte Python-oppgaver
+bruker `basic-python` som standard. La studenten selv fullføre regnestykket,
+skrive koden og begrunne svaret. Behold modelløsninger som bygget bruker
+til å kontrollere testene.
+
 ## Skrivestil og filer
 
 - Skriv norsk bokmål. Bruk korte setninger og forklar nye fagord. Følg
   skrivemåten i nabofanene. Bruk desimalkomma i løpende tekst og punktum i Python.
 - Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
   for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
-  som eier filene. IMAG2024 har egne PDE-kapitler i `pde/g2024`.
+  som eier filene. IMAG2022 og IMAG2023 bruker `pde/g`.
+  IMAG2024 har egne PDE-kapitler i `pde/g2024`. Rediger versjonene hver for seg.
 - Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
   `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,
   andre tall er fanens plass i kapitlet. Bruk én Markdown-fil per fane i
@@ -34,7 +63,7 @@ og hvordan vi kan kontrollere den.
   oppgaver. Gi hvert vindu en `#| label:`. Vinduer i en fane kjøres ovenfra
   og ned. Hver vurdert oppgave må virke for seg selv.
 - Skriv én test per linje etter `## TESTS ##`, for eksempel `check(dobbel(3), 6)`.
-  Bruk et tredje argument når et hint lærer studenten noe. Velg `tol=` ut fra
+  Et tredje argument kan si hvilken kontroll som feilet. Velg `tol=` ut fra
   nøyaktigheten i oppgaven. Ta med en modelløsning etter `## RIGHT ##`
   og en vanlig feil etter `## WRONG ##`. Bygget prøver begge mot testene.
 - Legg interaktive figurer i egne filer og skriptene i `figures/`. Følg
@@ -51,10 +80,11 @@ og hvordan vi kan kontrollere den.
 En fane med **Basic python** passer når studentene kan øve på ideen i
 kapitlet. Den er ikke nødvendig i alle kapitler. Bruk tre oppgaver der
 studenten fyller inn kode, og to der studenten endrer et program som
-allerede virker. I `g2024` kommer så en Parsons-oppgave som teller som
+allerede virker. I PDE på Gjøvik kommer så en Parsons-oppgave som teller som
 nummer 6 i framdriftslinjen 1–6. Avslutt med feilsøking i et vanlig
 kodevindu uten poeng. Beskriv symptomet, og hold rettingen utenfor fanen.
 
-Begynn med løkker. Gå videre til arrayer når de gjør sammenhengen mellom
-punkter eller tidssteg tydelig. NumPy er særlig nyttig i PDE og optimering.
+Bruk gjerne NumPy allerede i fellesmodulen. Begynn med noen få målinger
+som studenten kan sjekke for hånd. Bruk arrayer når de gjør sammenhengen
+mellom punkter eller tidssteg tydelig.
 Bruk komplekse tall bare i Laplace og Fourier.

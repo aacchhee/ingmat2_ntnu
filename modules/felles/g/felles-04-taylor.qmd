@@ -1,0 +1,39 @@
+---
+title: "4 – Taylors teorem"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+**Hvor nær kommer vi kvadratroten av 1,1 med blyant og papir?** Start med en tangent og undersøk hvor stor feilen blir. Bruk deretter den samme ideen på en flate.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 4.1 Taylorpolynomer {#polynomials}
+{{< include /_includes/felles/g/04-taylor/01-polynomials.md >}}
+
+## 4.2 Restledd og feilgrenser {#remainder}
+{{< include /_includes/felles/g/04-taylor/02-remainder.md >}}
+
+## 4.3 Flere variabler {#several-variables}
+{{< include /_includes/felles/g/04-taylor/03-several-variables.md >}}
+
+## 4.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g/04-taylor/04-by-hand.md >}}
+
+## 4.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g/04-taylor/05-basic-python.md >}}
+
+## 4.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g/04-taylor/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gradient](felles-02-partials.qmd#gradient) · [Kritiske punkter](felles-03-extrema.qmd#critical-points) · [Numerisk derivasjon](pde-02-grid.qmd#second-derivative)
+:::

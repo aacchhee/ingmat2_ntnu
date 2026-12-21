@@ -216,7 +216,7 @@ Programmet skal finne transformen $F(s)$ av målingen i fane 2.1. Målingen er $
 ```{.pyodide-python}
 #| label: laplace-rules-debug
 #| task: "Programmet skal finne transformen F(s) av målingen i fane 2.1. Målingen er t fra og med tiden 1 til rett før 4. Funksjonen kant skal gi transformen av t·u(t-d). For positive s er vekten e^(-st) aldri større enn 1. Den går mot 1 når s går mot null. Derfor kan F(s) ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små s. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

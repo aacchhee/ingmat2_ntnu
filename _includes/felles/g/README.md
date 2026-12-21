@@ -1,1 +1,8 @@
-Gjøvik bruker fanene i `_includes/felles/at/`, bortsett fra kapitlene som har en egen fanemappe her. Legg et kapittels fanemappe her bare når Gjøvik trenger sin egen versjon av kapitlet, sammen med kapittelfilen i `modules/felles/g/` (se `modules/felles/g/module.yml`). Bytt da `/_includes/felles/at/` med `/_includes/felles/g/` overalt i de kopierte filene. Et emne tar bare med kapitlets egen fanemappe, og `python scripts/check-chapters.py` melder fra om en sti som peker utenfor den, og om en fanefil som ingen kapitler viser.
+Disse fanene tilhører Gjøvik. Rediger overskriftene i `modules/felles/g/` og
+innholdet i den tilhørende mappen her. Ålesund og Trondheim har egne filer i
+`_includes/felles/at/`.
+
+Hvert kapittel har korte spørsmål underveis. I **Regn for hånd** får studentene
+åtte oppgaver med automatisk kontroll. **Basic python** har fem programmeringsoppgaver
+og et kodevindu for feilsøking. Se [lærernotatene](../../../notes/feilsoking.md)
+for rettingene.

@@ -12,7 +12,7 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
    `modules/laplace/g/laplace-04-impulse.qmd`. Modulene til emnet står i
    `courses/imag2012.yml`. Fanene ligger i
    `_includes/laplace/g/04-impulse/`, én Markdown-fil per fane. En modul der
-   `module.yml` bare har `chapters-from`, for eksempel `chapters-from: felles/at`,
+   `module.yml` bare har `chapters-from`, for eksempel `chapters-from: fourier/at`,
    henter kapitlene og beskrivelsene fra den modulen, bortsett fra kapitlene som
    har en egen kapittelfil med samme navn i mappen.
 2. **Rediger Markdown.** På GitHub bruker du blyanten i grenen `dev`. Lokalt
@@ -117,7 +117,7 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
-| `at` | Ålesund og Trondheim (IMAA og IMAT). I fellesmodulen og fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
+| `at` | Ålesund og Trondheim (IMAA og IMAT). I fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
 | `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
 | `g2024` | Bare PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
@@ -145,12 +145,12 @@ modules:
 | Emne | Etter fellesmodulen | Prøveinnhold |
 | --- | --- | --- |
 | 2012 | Laplacetransformasjon og fourieranalyse | Laplace i Ålesund og Trondheim |
-| 2022 | Partielle differensialligninger og fourieranalyse | PDE på Gjøvik |
-| 2023 | Partielle differensialligninger og optimering | PDE på Gjøvik, optimering i Ålesund og Trondheim |
+| 2022 | Partielle differensialligninger og fourieranalyse | Ingen |
+| 2023 | Partielle differensialligninger og optimering | Optimering i Ålesund og Trondheim |
 | 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
 
 Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
-fag i et emne. I fellesmodulen og fourieranalyse har `g/module.yml` bare
+fag i et emne. Fellesmodulen har egne kapitler for Gjøvik. I fourieranalyse har `g/module.yml` bare
 `chapters-from`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
 av et kapittel, kopierer du kapittelfilen med samme navn til `modules/<fag>/g/`
 og fanemappen til `_includes/<fag>/g/`. Bytt så `/_includes/<fag>/at/` med
@@ -162,13 +162,15 @@ som peker utenfor, og om en fanefil som ingen kapitler viser. Får
 `modules/<fag>/g/*.qmd` i sidemenyen i `_quarto.yml`. Ellers mangler kapitlet i
 sidemenyen i forhåndsvisningen. De andre kapitlene kommer fortsatt fra `at`.
 
-IMAG2024 har en egen PDE-modul i `modules/pde/g2024/`. Hver av de seks ukene
-har en innledning, fire fagfaner og en ukesoppgave med et eget kodevindu.
-**Basic python** har vanligvis fem vurderte oppgaver. I IMAG2024 er det
-seks. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å dra dem på plass.
-Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
-Endringer her påvirker bare IMAG2024. Bygg den med
-`python scripts/build_courses.py imag2024`.
+IMAG2022 og IMAG2023 bruker PDE i `modules/pde/g/` og `_includes/pde/g/`.
+IMAG2024 har egne filer i `modules/pde/g2024/` og `_includes/pde/g2024/`.
+De to versjonene kan redigeres uavhengig. Bygg dem med
+`python scripts/build_courses.py imag2022 imag2023 imag2024`.
+
+I begge versjonene har hver av de seks ukene en innledning, fire fagfaner
+og en ukesoppgave med et eget kodevindu. **Basic python** har seks vurderte
+oppgaver. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å
+dra dem på plass. Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 
 ### Endre innhold og oversikt
 
@@ -245,7 +247,7 @@ den er fane nummer fem, heter filen `05-basic-python.md`. Behold
 framdrift og delpoeng. Studenten kan trykke på et nummer for å gå til oppgaven.
 
 Et ferdig kapittel har vanligvis fem vurderte oppgaver og et prøvekapittel én.
-I IMAG2024 er en Parsons-oppgave nummer 6 i framdriftslinjen.
+I PDE på Gjøvik er en Parsons-oppgave nummer 6 i framdriftslinjen.
 Bruk `py-exercise`. Hver oppgave kjøres for seg og har et ferdig funksjonshode.
 I de tre første oppgavene erstatter studenten `pass` med egen kode.
 I oppgave 4 og 5 endrer studenten et program som allerede kan kjøres.
@@ -253,6 +255,17 @@ Forklar hva studenten skal endre og hva funksjonen skal returnere.
 
 I fellesmodulen sperrer `py-exercise.forbidden-imports` import av SymPy
 i de vurderte oppgavene. Studentene kan fortsatt bruke SymPy i kodevinduene.
+
+På Gjøvik har fellesmodulen korte spørsmål i fagfanene og åtte oppgaver i
+**Regn for hånd** før **Basic python**. Den siste fanen, **Ukesoppgave**,
+følger målinger langs en sykkelvei. Lenk dit fra det relevante fagavsnittet.
+Bruk `::: {.reading-step title="Gå i dybden · …"}` til valgfrie utledninger
+og forsøk. La spørsmålene og det studenten trenger for å besvare dem være
+synlige i **Hovedløp**. Bruk `{.math-exercise}` med én unik
+etikett per oppgave. Overskriften `## 1.4 Regn for hånd {#by-hand quiz=by-hand}`
+gir oppgavene en egen framdriftslinje. Kapitlene i `modules/felles/g/` bruker
+bare faner i `_includes/felles/g/`. Bygg alle fire emnene med
+`python scripts/build_courses.py imag2012 imag2022 imag2023 imag2024`.
 
 ### Kodeblokker
 
@@ -268,8 +281,8 @@ Quarto kjører modelløsningen og hver vanlig feil mot testene når siden bygges
 også i `quarto preview`, og stopper med oppgavens etikett hvis de ikke stemmer.
 
 Skriv én test per linje under `## TESTS ##`, for eksempel
-`check(dobbel(3), 6)`. Legg til et hint når det forklarer fremgangsmåten:
-`check(dobbel(3), 6, "Legg tallet til seg selv.")`. Uten hint viser
+`check(dobbel(3), 6)`. En kort melding kan si hvilken kontroll som feilet.
+`check(dobbel(3), 6, "Kontroller resultatet for inndata 3.")`. Uten melding viser
 oppgaven forventet verdi og hva funksjonen ga. Bruk `tol=` for å
 endre toleransen. Den er vanligvis `1e-8` ganger den største av 1 og
 absoluttverdien av fasiten. Hver setning der teller
@@ -278,8 +291,8 @@ gratis delpoeng og flytter numrene i meldingene om tester som feiler.
 
 ### Feilsøking
 
-I hvert ferdige kapittel i PDE, fourieranalyse, Laplace på Gjøvik og optimering
-på Gjøvik får studentene også en feilsøkingsoppgave. De retter en feil i et vanlig
+I ferdige kapitler i PDE og fourieranalyse, og på Gjøvik også i fellesmodulen,
+Laplace og optimering, får studentene også en feilsøkingsoppgave. De retter en feil i et vanlig
 kodevindu uten automatisk vurdering. Opplys om feilen i oppgaveteksten og i en
 kodekommentar. La studenten finne rettingen. Hold statiske hint og løsningen
 utenfor studentens side.
@@ -299,11 +312,13 @@ en knapp for KI-tilbakemelding. Behold `#| task:` og legg den matematiske
 beskrivelsen rett før kodeblokken under samme overskrift. Det gjelder også
 feilsøking og ukesoppgaver.
 
-[`feedback/basic-python.yml`](feedback/basic-python.yml) beskriver fire nivåer
-av hjelp. Alle `py-exercise`-oppgaver bruker disse nivåene. I kodevinduene
-for feilsøking og i de seks ukesoppgavene i PDE for IMAG2024 velger du
-samme opplegg med `#| feedback-policy: basic-python`. De gjennomgåtte
-eksemplene bruker standardinnstillingene i CTM.
+[`feedback/basic-python.yml`](feedback/basic-python.yml) gir fire nivåer
+av hjelp for vurderte Python-oppgaver. I kodevinduer velger du en av
+[veiledningene for åpne oppgaver](feedback/investigations.yml) med
+`#| feedback-policy:`. Bruk `python-debugging` til feilsøking,
+`measurement-study` til målingene på sykkelveien og `pde-investigation`
+til ukesoppgavene i PDE på Gjøvik. De gjennomgåtte eksemplene bruker
+standardinnstillingene i CTM.
 
 `reset-on-run: false` lar studenten prøve koden mellom hintene. Etter nivå
 fire gjentas samme nivå. På alle nivåer ber vi KI om å veilede studenten
@@ -334,7 +349,7 @@ Kontroller vinduene med `python scripts/check-examples.py`.
 
 Det er enklest å holde fanefilene i Markdown. Legg en interaktiv figur i en
 egen fil, gjerne i samme mappe som fanen, og JavaScript-koden i `figures/`.
-Dette gjelder også eventuelle JSXGraph-figurer. I fanen trenger du bare én
+Dette gjelder også JSXGraph-figurene. I fanen trenger du bare én
 linje, for eksempel
 
 ```markdown
@@ -350,6 +365,26 @@ i dem eller bruke knappene. Avlesningen i tekst oppdateres samtidig.
 I Jupyter-notatboken kan du bruke de tilhørende Python-eksemplene.
 
 Visningen av en flate og et snitt side om side er inspirert av Paul Seeburgers CalcPlot3D.
+
+### 3D-figurene i fellesmodulen på Gjøvik
+
+`figures/felles3d.js` kobler en roterbar flate til en tegning og en avlesning.
+Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/a46eba1b641a6943c7b54a1d5f7f077fb658bdf3)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/surface-runtime.json)
+angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
+Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
+
+[Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
+`python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
+For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/ad9c134cd88706b448b7a7011342dbaf6d7acf9e/docs/surface.md).
+Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
+mappene kjører du følgende fra denne prosjektmappen.
+
+```sh
+python scripts/check-jsxgraph3d.py --sources ../jsxgraph ../jsxgraph-quarto
+```
 
 ## Bygg emnesidene lokalt
 
@@ -414,8 +449,7 @@ bygger bare dette kapitlet, på omtrent ti sekunder, og er den raske kontrollen
 som ikke avhenger av de andre kapitlene.
 
 Sidemenyen viser alle modulene, med én seksjon per modulmappe med kapitler i
-`_quarto.yml`. `modules/felles/g/` og `modules/fourier/g/` har ingen egne
-kapitler og derfor ingen seksjon. Får en modulmappe sine første kapitler,
+`_quarto.yml`. `modules/fourier/g/` har ingen egne kapitler og derfor ingen seksjon. Får en modulmappe sine første kapitler,
 legger du til en seksjon der. Ellers mangler kapitlene i sidemenyen i
 forhåndsvisningen. Emnebyggene lager sin egen meny.
 Lenker til kapitler i andre moduler virker bare i emnebyggene. I

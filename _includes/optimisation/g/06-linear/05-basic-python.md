@@ -208,7 +208,7 @@ Programmet skal løse modellen for glassfabrikken fra fane 6.1 med `linprog`. De
 ```{.pyodide-python}
 #| label: optimisation-linear-debug
 #| task: "Programmet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 from scipy.optimize import linprog
 

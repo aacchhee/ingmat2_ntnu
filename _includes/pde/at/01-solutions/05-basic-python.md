@@ -236,7 +236,7 @@ Finn hvor toppen skal ligge ved $t=0{,}5$. Rett uttrykket for løsningen og kjø
 ```{.pyodide-python}
 #| label: pde-solutions-debug
 #| task: Undersøk om bølgetoppen beveger seg slik transportligningen krever. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 1. Startkoden har én feil.
 def bolgetopp(t):
     import numpy as np

@@ -256,7 +256,7 @@ Kjør koden og sammenlign den beregnede posisjonen ved $t=0{,}4$ med $x=0{,}2$. 
 ```{.pyodide-python}
 #| label: pde-waves-debug
 #| task: Sammenlign den beregnede sjokkfarten med farten i Burgers ligning. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 4. Startkoden har én feil.
 def sjokkposisjon(steg):
     import numpy as np

@@ -3,12 +3,21 @@
 Denne filen publiseres ikke. Den ligger utenfor `modules/` og `_includes/`, så verken
 `quarto preview` eller emnebyggene leser den. Studentene ser bare startkoden med feilen.
 
-Hver oppgave er det siste kodevinduet i **Basic python**, under overskriften
-«N. Feilsøking – …», og etiketten slutter på `-debug`. Tabellen lenker til fanefilen.
+Hver oppgave er det siste kodevinduet i **Basic python**, under en egen
+overskrift om feilsøking. Etiketten slutter på `-debug`. Tabellen lenker til fanefilen.
 Programmet kjører uten feilmelding, men gir feil resultat. Rettingen er én endring i koden.
 Kontroller en endret oppgave slik: kjør vinduet og se at resultatet er feil, gjør rettingen
 under og kjør igjen. Da skal resultatet i siste kolonne komme. Endrer du en oppgave,
-oppdaterer du tabellen her. Det er 32 feilsøkingsoppgaver i alt.
+oppdaterer du tabellen her.
+
+## Fellesmodul · Gjøvik (`felles/g`)
+
+| Fane | Feilen slik den står | Rettingen | Etter rettingen |
+| --- | --- | --- | --- |
+| [felles/g/01-surfaces/05-basic-python.md](../_includes/felles/g/01-surfaces/05-basic-python.md) | `print(x, y, mal(y, x))` | `print(x, y, mal(x, y))` | «1 1 2 / 1 2 3 / 2 1 5» |
+| [felles/g/02-partials/07-basic-python.md](../_includes/felles/g/02-partials/07-basic-python.md) | `lengde = vx**2 + vy**2` | `lengde = (vx**2 + vy**2)**0.5` | «5.0 / 5.0» |
+| [felles/g/03-extrema/06-basic-python.md](../_includes/felles/g/03-extrema/06-basic-python.md) | `delta = a*c - b` | `delta = a*c - b**2` | «Sadelpunkt» |
+| [felles/g/04-taylor/05-basic-python.md](../_includes/felles/g/04-taylor/05-basic-python.md) | `h = x` | `h = x - 1` | «1.0 0.0 / 1.1 0.095 / 0.9 -0.105» |
 
 ## PDE · Ålesund og Trondheim (`pde/at`)
 
@@ -22,6 +31,17 @@ oppdaterer du tabellen her. Det er 32 feilsøkingsoppgaver i alt.
 | [pde/at/06-heat1d/05-basic-python.md](../_includes/pde/at/06-heat1d/05-basic-python.md) | `r = dt / dx` | `r = dt / dx**2` | `stav_midt(20)` og `stav_midt(40)` gir e^(−0,1π²) ≈ 0.373 (±0.002) |
 | [pde/at/07-poisson2d/05-basic-python.md](../_includes/pde/at/07-poisson2d/05-basic-python.md) | `vy = vx` | `vy = 1 / (y[1] - y[0])**2` | `feil_rutenett(10, 5)` og `feil_rutenett(5, 10)` gir tilnærmet 0 (med lik avstand synes ikke feilen) |
 | [pde/at/08-heat2d/04-basic-python.md](../_includes/pde/at/08-heat2d/04-basic-python.md) | `ny = np.zeros_like(u)` | `ny = u.copy()` | `plate_endring(1)` og `plate_endring(50)` gir 0 |
+
+## PDE · IMAG2022 og IMAG2023 (`pde/g`)
+
+| Fane | Feilen slik den står | Rettingen | Etter rettingen |
+| --- | --- | --- | --- |
+| [pde/g/01-readings/06-basic-python.md](../_includes/pde/g/01-readings/06-basic-python.md) | `print(tid, tabell[sted][tid])` | `print(tid, tabell[tid][sted])` | «0 20 / 1 30 / 2 35» |
+| [pde/g/02-grid/06-basic-python.md](../_includes/pde/g/02-grid/06-basic-python.md) | `verdi = (venstre - 2*midtverdi + hoyre)/h` | `verdi = (venstre - 2*midtverdi + hoyre)/h**2` | «1 2.0 / 0.5 2.0 / 0.25 2.0» |
+| [pde/g/03-plate/06-basic-python.md](../_includes/pde/g/03-plate/06-basic-python.md) | `A = [[4, 1], [-1, 4]]` | `A = [[4, -1], [-1, 4]]` | «44.0 41.0» |
+| [pde/g/04-rod/06-basic-python.md](../_includes/pde/g/04-rod/06-basic-python.md) | `neste[i] = u[i] + 0.25*(neste[i-1]-2*u[i]+u[i+1])` | `neste[i] = u[i] + 0.25*(u[i-1]-2*u[i]+u[i+1])` | «[20, 35.0, 50.0, 35.0, 20]» |
+| [pde/g/05-flow/06-basic-python.md](../_includes/pde/g/05-flow/06-basic-python.md) | `u = [0] + u[:-1]` | `u = u[1:] + [0]` | «Steg 3 [1, 0, 0, 0, 0] / Steg 4 [0, 0, 0, 0, 0]» |
+| [pde/g/06-string/06-basic-python.md](../_includes/pde/g/06-string/06-basic-python.md) | `ny[i] = u[i-1] + u[i+1] + forrige[i]` | `ny[i] = u[i-1] + u[i+1] - forrige[i]` | «Steg 4 [0, 0, -2, 0, 0]» |
 
 ## PDE · IMAG2024 (`pde/g2024`)
 

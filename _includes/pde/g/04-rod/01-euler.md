@@ -1,0 +1,47 @@
+### Fra tre temperaturer til én ny
+
+Vi bruker [varmeligningen](pde-01-readings.qmd#verification) $u_t=\kappa u_{xx}$. En temperatur som nå er $M$ og endrer seg med $u_t$ grader per sekund, vil etter en kort tid $\Delta t$ være omtrent $M+\Delta t\,u_t$. Vi bruker stigningen ved starten av steget. Dette kalles **eksplisitt Euler** fordi vi kan regne ut det nye tallet direkte fra det vi allerede kjenner.
+
+La $u_i^j$ være temperaturanslaget ved $x_i=ih$ og $t_j=j\Delta t$. Indeksen oppe teller tidssteg. Den er ingen potens. Kall verdiene ved samme tidspunkt for $V=u_{i-1}^j$, $M=u_i^j$ og $H=u_{i+1}^j$. Bruk en foroverdifferanse i tid og en sentral differanse i rom. Da får vi
+
+$$
+\frac{M_{\text{ny}}-M}{\Delta t}
+=\kappa\frac{V-2M+H}{h^2}.
+$$
+
+På høyre side kjenner vi igjen [anslaget for den andrederiverte](pde-02-grid.qmd#second-derivative). Gang med $\Delta t$ og samle tallene som er like for alle punktene, i én vekt $r$.
+
+$$
+\begin{aligned}
+r&=\frac{\kappa\Delta t}{h^2},\\
+M_{\text{ny}}&=M+r(V-2M+H).
+\end{aligned}
+$$
+
+Vi velger $\kappa=0{,}25$ cm²/s, $h=1$ cm og $\Delta t=1$ s. Dermed er $r=0{,}25$. Med 60 grader til venstre, 20 i midten og 20 til høyre blir den nye temperaturen $20+0{,}25\cdot40=30$ grader.
+
+### Gjenskap tabellen fra kapittel 1
+
+Vi holder endene på 60 og 20 grader. `gammel.copy()` lager en egen liste til de nye temperaturene. Bare de tre indre verdiene i kopien skal endres. `range(1, 4)` gir plassene 1, 2 og 3.
+
+```{.pyodide-python}
+#| label: pde-rod-euler-table
+gammel = [60, 20, 20, 20, 20]
+r = 0.25
+print("Start:", gammel)
+for steg in [1, 2]:
+    ny_rad = gammel.copy()
+    for i in range(1, 4):
+        V = gammel[i-1]
+        M = gammel[i]
+        H = gammel[i+1]
+        ny_rad[i] = M + r*(V-2*M+H)
+    gammel = ny_rad
+    print("Etter", steg, "sekund:", gammel)
+```
+
+Etter to sekunder skal du få samme rad som i [kapittel 1](pde-01-readings.qmd). Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får $20+0{,}25\cdot10=22{,}5$ grader. Hadde vi brukt den nye verdien 35, ville vi blandet verdier fra to ulike tider.
+
+Bytt ut `[1, 2]` med `range(1, 61)` og følg staven i ett minutt. Hvilken likevekt fra [uke 2](pde-02-grid.qmd#poisson) nærmer temperaturene seg?
+
+Med så store steg er tabellen bare et grovt anslag. Den nøyaktige løsningen gir omtrent 26 °C ved 1 cm etter 1 s og 33 °C etter 2 s. Den nøyaktige temperaturen stiger også litt overalt inne i staven med en gang. Med Euler kommer varmen bare ett punkt lenger for hvert steg.

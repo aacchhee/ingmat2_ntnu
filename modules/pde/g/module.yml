@@ -1,21 +1,27 @@
 title: Partielle differensialligninger
-draft: true
 chapters:
-- field
-- mesh
-- slope
-- diffusion
+- readings
+- grid
+- plate
+- rod
+- flow
+- string
 overview:
-  field:
-    question: Hvordan varierer temperaturen langs en stav?
-    summary: En temperatur kan avhenge av både sted og tid.
-  mesh:
-    question: Hvor langt er det mellom målepunktene?
-    summary: Vi deler en strekning i like lange intervaller.
-  slope:
-    question: Hvor raskt endrer temperaturen seg fra sted til sted?
-    summary: Vi deler temperaturforskjellen på avstanden mellom målepunktene.
-  diffusion:
-    question: Hva kan målinger på hver side fortelle oss?
-    summary: Ved jevn varmeledning uten varmekilder i en ensartet stav i likevekt varierer temperaturen
-      lineært.
+  readings:
+    question: Hvorfor kan den ene enden av en stav være kald når den andre er varm?
+    summary: Vi utleder varmeligningen og sjekker en foreslått løsning mot ligningen, starttemperaturen og verdiene ved endene.
+  grid:
+    question: Hvordan kan vi finne temperaturen mellom to målepunkter?
+    summary: Vi undersøker feilen i endelige differanser og løser Poissons ligning for en stav med ujevn oppvarming.
+  plate:
+    question: Hvor bør vi plassere et varmeelement for å varme opp midten av en plate?
+    summary: Vi setter opp og løser ligningssystemer for Laplaces og Poissons ligninger og kontrollerer temperaturkartet.
+  rod:
+    question: Hvor raskt kjøles ulike materialer ned?
+    summary: Vi velger stabile tidssteg for Eulers metode og sammenligner med en analytisk løsning av varmeligningen.
+  flow:
+    question: Vil en måler i et rør varsle når et utslipp passerer?
+    summary: Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.
+  string:
+    question: Kan en streng være rett og likevel være i bevegelse?
+    summary: Vi beregner utslag fra startform og starthastighet, studerer refleksjon og finner knutepunkter i stående bølger.

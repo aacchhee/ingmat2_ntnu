@@ -310,7 +310,7 @@ Sammenlign tallene etter ett og etter 50 tidssteg. Hvor oppstår den første fei
 ```{.pyodide-python}
 #| label: pde-heat2d-debug
 #| task: Undersøk om temperaturene på kanten og i midten holder seg konstante. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking 8. Startkoden har én feil.
 def plate_endring(steg):
     import numpy as np

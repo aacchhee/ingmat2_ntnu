@@ -1,0 +1,4 @@
+# Preserve the verified bytes of the JSXGraph build on all platforms.
+/figures/jsxgraph3d/jsxgraph*.js -text linguist-vendored
+/figures/jsxgraph3d/jsxgraph.css -text linguist-vendored
+/figures/jsxgraph3d/LICENSE.MIT -text

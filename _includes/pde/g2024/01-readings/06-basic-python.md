@@ -288,7 +288,7 @@ Vi følger temperaturen ved 1 cm i tabellen fra 1.1. Programmet skal vise 20, 30
 ```{.pyodide-python}
 #| label: pde-readings-debug
 #| task: "Vi følger temperaturen ved 1 cm i tabellen fra 1.1. Programmet skal vise 20, 30 og 35 grader i den rekkefølgen. Hver rad viser alle stedene ved ett tidspunkt. Finn feilen og kontroller også temperaturen ved 2 cm. Den skal først endre seg ved siste tidspunkt. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 tabell = [[60, 20, 20, 20, 20],
           [60, 30, 20, 20, 20],

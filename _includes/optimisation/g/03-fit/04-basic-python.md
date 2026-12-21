@@ -214,7 +214,7 @@ Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturm�
 ```{.pyodide-python}
 #| label: optimisation-fit-debug
 #| task: "Programmet skal finne linjen $T(t)=at+b$ som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er $a=0{,}5$ og $b=0{,}5$ med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli $T(t)=0{,}7t+0{,}1$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 
