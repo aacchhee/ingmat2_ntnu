@@ -247,10 +247,10 @@ main .lesson-bar .lesson-more {
   }
 }
 
-/* CTM keeps the scores, focus and navigation for all five graded tasks. */
+/* Keep each progress panel in its own practice tab. */
 .practice-progress-inline .ctm-quiz-rail:empty,
 .practice-progress-inline .ctm-questions-toggle { display: none; }
-#basicpython .ctm-progress {
+:is(#basicpython, #by-hand) .ctm-progress {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -260,21 +260,16 @@ main .lesson-bar .lesson-more {
   border: 0;
   background: none;
 }
-#basicpython .ctm-progress ol {
-  grid-template-columns: repeat(5, 44px);
+:is(#basicpython, #by-hand) .ctm-progress ol {
+  min-width: 0;
   gap: 2px;
 }
-#basicpython .ctm-progress-total {
+:is(#basicpython, #by-hand) .ctm-progress-total {
   order: 1;
   font-size: .9rem;
   font-variant-numeric: tabular-nums;
   margin: 0;
 }
-#basicpython .ctm-question-tile[data-status="correct"]:not(.ctm-progress-outdated) {
-  color: #12633f;
-  background: #d7f4e6;
-}
-
 /* Give each adjacent chapter title a full line on a narrow phone. */
 @media (max-width: 480px) {
   nav.page-navigation {
