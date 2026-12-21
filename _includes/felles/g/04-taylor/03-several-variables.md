@@ -1,28 +1,28 @@
 ::: {.lesson-jumps}
-[Tangentplanet](#tangent-plane) · [Andre orden](#second-order-several) · [Prøv på en halvkule](#move-tangent-plane) · [Kritiske punkter](#critical-points) · [Restledd](#remainder-several)
+[Tangentplanet](#tangent-plane) · [Andre orden](#second-order-several) · [Halvkulen](#move-tangent-plane) · [Kritiske punkter](#critical-points)
 :::
 
-### En målespiss som flytter seg i to retninger
+### Ett steg mot høyre og ett fram
 
-Vi bruker målespissen fra [kapittel 1](felles-01-surfaces.qmd#several-variables) på en ny flate. Den står 5 cm over bordet. Akkurat her synker flaten med 3 cm per cm mot høyre. Rett fram er stigningen null.
+Vi bruker målespissen fra [kapittel 1](felles-01-surfaces.qmd#several-variables) på en ny flate. Spissen står 5 cm over bordet. Akkurat her synker flaten med 3 cm per cm mot høyre. Rett fram er stigningen null.
 
-Flytt spissen $0{,}1$ cm mot høyre. Hvis vi bruker stigningstallet i startpunktet, må vi senke spissen $3\cdot 0{,}1=0{,}3$ cm. Vi anslår høyden til $5-0{,}3=4{,}7$ cm.
+Flytt spissen $0{,}1$ cm mot høyre. Bruker vi stigningstallet i startpunktet, må vi senke spissen $3\cdot 0{,}1=0{,}3$ cm. Vi anslår høyden til $5-0{,}3=4{,}7$ cm.
 
-Hva om vi i tillegg går $0{,}2$ cm fram? Bidraget i den retningen blir $0\cdot 0{,}2=0$. Vi får fortsatt $4{,}7$ cm. Betyr det at høyden på den virkelige flaten er den samme begge steder?
+Gå så $0{,}2$ cm fram. Bidraget fra denne retningen blir $0\cdot 0{,}2=0$. Anslaget er fortsatt $4{,}7$ cm. **Er den virkelige høyden den samme begge steder?**
 
-### Tangentplanet {#tangent-plane}
+### Første orden · tangentplanet {#tangent-plane}
 
-La $x$ måle posisjonen mot høyre og $y$ posisjonen framover. Vi måler alle lengdene i centimeter. Flaten i forsøket er
+La $x$ måle posisjonen mot høyre og $y$ posisjonen framover. Alle lengdene er i centimeter. Flaten i forsøket er
 
 $$
 f(x,y)=8-x^2-xy-y^2.
 $$
 
-Startstedet er $(2,-1)$. Vi finner høyden og stigningene ved å sette inn de to koordinatene.
+Vi starter i $(2,-1)$. Tabellen viser hvor høyden og de to stigningstallene kommer fra.
 
-| Hva trenger vi? | Regnestykke i startpunktet | Verdi |
+| Hva trenger vi? | Uttrykk | Verdi i $(2,-1)$ |
 |:---|:---|---:|
-| Høyde | $8-2^2-2\cdot(-1)-(-1)^2$ | $5$ |
+| Høyde | $8-x^2-xy-y^2$ | $5$ |
 | Stigning mot høyre | $f_x=-2x-y$ | $-3$ |
 | Stigning framover | $f_y=-x-2y$ | $0$ |
 
@@ -32,7 +32,7 @@ $$
 P_1(x,y)=5-3(x-2)+0(y+1).
 $$
 
-Grafen $z=P_1(x,y)$ er et plan. Det har samme høyde og samme stigning i begge koordinatretningene som flaten i startpunktet. Vi kaller det **tangentplanet**.
+Grafen $z=P_1(x,y)$ er et plan. I startpunktet har det samme høyde og samme stigning i begge koordinatretningene som flaten. Vi kaller det **tangentplanet**.
 
 ```{.math-exercise}
 #| label: felles-taylor-plane-shift
@@ -43,17 +43,19 @@ $h_1=$ _[-1/10] cm og $h_2=$ _[1/5] cm
 Hvilken høyde gir planet? $P_1=$ _[53/10] cm
 ```
 
-**Den generelle regelen.** Vi starter i $p=(x_0,y_0)$ og går stegene $h_1=x-x_0$ og $h_2=y-y_0$. Når $f$ er differensierbar i $p$, har vi den lineære tilnærmingen
+#### Slik setter du opp planet i et nytt punkt
+
+Start i $p=(x_0,y_0)$ og finn stegene $h_1=x-x_0$ og $h_2=y-y_0$. Når $f$ er differensierbar i $p$, er den lineære tilnærmingen
 
 $$
 P_1(x,y)=f(p)+f_x(p)h_1+f_y(p)h_2.
 $$
 
-De to stigningstallene utgjør [gradienten](felles-02-partials.qmd#gradient). Samler vi stegene i $\vec h=(h_1,h_2)$, kan vi skrive summen av de to produktene som et *prikkprodukt*, $\nabla f(p)\cdot\vec h$. Med tre eller flere variabler legger vi til ett produkt for hver ny retning.
+De to stigningstallene utgjør [gradienten](felles-02-partials.qmd#gradient). Samler vi stegene i $\vec h=(h_1,h_2)$, kan vi skrive summen av de to produktene som et *skalarprodukt*, $\nabla f(p)\cdot\vec h$. Med tre eller flere variabler legger vi til ett produkt for hver ny retning.
 
-### Hva mangler når vi bruker planet? {#second-order-several}
+### Andre orden · hva mangler i planet? {#second-order-several}
 
-Sett $x=2+h_1$ og $y=-1+h_2$ inn i selve funksjonen. Gang ut parentesene og samle ledd av samme grad.
+Vi kan sjekke anslaget for målespissen ved å sette $x=2+h_1$ og $y=-1+h_2$ inn i selve funksjonen. Gang ut parentesene og samle ledd av samme grad.
 
 $$
 \begin{aligned}
@@ -65,15 +67,25 @@ f(2+h_1,-1+h_2)
 \end{aligned}
 $$
 
-Med $h_1=0{,}1$ og $h_2=0$ får vi $4{,}7-0{,}01=4{,}69$ cm. Med $h_2=0{,}2$ i tillegg får vi $4{,}7-0{,}01-0{,}02-0{,}04=4{,}63$ cm. Spissen må altså senkes ytterligere $0{,}06$ cm selv om stigningen framover var null i startpunktet.
+Sett inn stegene fra starten av fanen. Vi måler fortsatt i centimeter.
 
-Vi kan finne akkurat disse leddene med andrederiverte. For flaten vår er
+| Hvor er spissen? | Anslag fra planet | Høyde på flaten |
+|:---|---:|---:|
+| $0{,}1$ mot høyre | $4{,}7$ | $4{,}69$ |
+| I tillegg $0{,}2$ fram | $4{,}7$ | $4{,}63$ |
+
+I første rad trekker vi fra $0{,}01$ cm. I andre rad trekker vi i tillegg fra $0{,}02$ cm og $0{,}04$ cm. Vi må senke spissen ytterligere $0{,}06$ cm når vi går fram, selv om stigningen framover var null i startpunktet.
+
+#### Finn de tre leddene med andrederiverte
+
+For flaten vår er $f_{xx}=-2$, $f_{xy}=f_{yx}=-1$ og $f_{yy}=-2$. Se hvordan disse tallene gir de tre leddene vi manglet.
 
 $$
-f_{xx}=-2,\qquad f_{xy}=f_{yx}=-1,\qquad f_{yy}=-2.
+\frac12\big(-2h_1^2-2h_1h_2-2h_2^2\big)
+=-h_1^2-h_1h_2-h_2^2.
 $$
 
-For en funksjon med kontinuerlige andrederiverte nær $p$ får vi **Taylorpolynomet av andre orden** ved å legge tre ledd til planet. Alle de deriverte i formelen skal regnes ut i $p$.
+For en funksjon med kontinuerlige andrederiverte nær $p$ får vi **Taylorpolynomet av andre orden** på samme måte. Alle de deriverte i formelen skal regnes ut i $p$.
 
 $$
 P_2(x,y)=P_1(x,y)+\frac12\left(
@@ -89,28 +101,39 @@ For flaten med målespissen er $f_{xy}=-1$. Prøv $h_1=0{,}1$ og $h_2=-0{,}2$.
 Hva blir bidraget fra det blandede leddet med fortegn? _[1/50] cm
 ```
 
-I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Med stegene skrevet under hverandre i $\vec h$ betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Du kan møte formelen i denne korte formen.
+::: {.details title="Fordypning · Slik leser du formelen med hessematrisen"}
+
+I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
 
 $$
 \begin{aligned}
 H_f(p)&=\begin{pmatrix}f_{xx}&f_{xy}\\f_{yx}&f_{yy}\end{pmatrix},\\
-P_2(x,y)&=f(p)+\nabla f(p)\cdot\vec h+\tfrac12\vec h^T H_f(p)\vec h.
+P_2(x,y)&=P_1(x,y)+\tfrac12\vec h^T H_f(p)\vec h.
 \end{aligned}
 $$
 
-Det siste produktet gir de samme tre leddene som ovenfor. For målespissen blir summen av dem $-h_1^2-h_1h_2-h_2^2$. Her treffer $P_2$ nøyaktig **overalt** fordi selve funksjonen er et andregradspolynom.
+Prøv med tallene for målespissen. Gang først hver rad i matrisen med kolonnen av steg.
 
-### Flytt tangeringspunktet på en halvkule {#move-tangent-plane}
+$$
+\begin{pmatrix}-2&-1\\-1&-2\end{pmatrix}
+\begin{pmatrix}h_1\\h_2\end{pmatrix}
+=\begin{pmatrix}-2h_1-h_2\\-h_1-2h_2\end{pmatrix}.
+$$
 
-Kan et andregradspolynom følge en rund flate? Se på den øvre halvdelen av en kuleflate med radius 3. Høyden er
+Gang det øverste uttrykket med $h_1$ og det nederste med $h_2$. Legg sammen og del på 2. Ser du hvor de to like bidragene til det blandede leddet kommer fra?
+:::
+
+### Prøv på en halvkule {#move-tangent-plane}
+
+For målespissen treffer $P_2$ nøyaktig overalt fordi selve funksjonen er et andregradspolynom. Hvor godt følger det en rund flate?
+
+På den øvre halvdelen av en kuleflate med radius 3 er høyden
 
 $$
 f(x,y)=\sqrt{9-x^2-y^2},\qquad x^2+y^2\le9.
 $$
 
-På toppen, rett over $(0,0)$, er høyden 3. Tangentplanet er vannrett, så $P_1(x,y)=3$. I $(1,1)$ ligger flaten lavere, i høyden $\sqrt{7}\approx2{,}646$.
-
-Vi kan bruke kvadratroten fra [fane 4.1](#tangent-line) til å finne $P_2$ med lite regning. Trekk 9 utenfor rottegnet som 3. Da kjenner vi igjen formen $\sqrt{1+h}$ med $h=-(x^2+y^2)/9$.
+På toppen, rett over $(0,0)$, er høyden 3. Tangentplanet er vannrett, så $P_1(x,y)=3$. Vi finner en bedre tilnærming ved å bruke kvadratroten fra [fane 4.1](#tangent-line). Trekk 9 utenfor rottegnet som 3. Da får vi formen $\sqrt{1+h}$ med $h=-(x^2+y^2)/9$.
 
 $$
 \begin{aligned}
@@ -121,26 +144,58 @@ $$
 \end{aligned}
 $$
 
-Selve steget $h$ inneholder allerede kvadrater. Neste ledd i kvadratrotformelen ville inneholde $h^2$ og dermed fjerdepotenser. Her har vi alt vi trenger til andre orden.
+Steget $h$ inneholder allerede kvadrater. Neste ledd i kvadratrotformelen ville inneholde $h^2$ og dermed fjerdepotenser. Her har vi alt vi trenger til andre orden.
 
-**Prøv i figuren.** Start med $a=0$ og $x=1$. Den stiplede kurven viser tilnærmingen langs diagonalen $x=y$. Bytt fra første til andre orden. Hvor mye mindre blir feilen? Flytt så utviklingspunktet $(a,a)$ til $(1,1)$ mens du holder målepunktet fast. Hva skjer med feilen for begge ordener?
+#### Sammenlign anslagene i figuren
+
+1. Start med utviklingspunktet $(a,a)=(0,0)$ og målepunktet $(x,x)=(1,1)$. Les av feilen med første orden.
+2. Bytt til andre orden. Hvor mye mindre blir feilen? Følg den stiplede kurven i snittet langs diagonalen $x=y$.
+3. Hold målepunktet fast og flytt utviklingspunktet til $(1,1)$. Hva skjer med feilen for begge ordener?
 
 {{< include /_includes/felles/g/04-taylor/explore.html >}}
 
-Romfiguren viser høyder fra 0 til 4. Hvis polynomet går utenfor dette området, kan du følge det videre i snittet. Legg merke til at skalaen i snittet da endrer seg.
+Romfiguren viser høyder fra 0 til 4. Går polynomet utenfor dette området, kan du følge det videre i snittet. Legg merke til at skalaen i snittet da endrer seg.
 
-Når $a=0$ og $x=1$, gir planet høyde 3 og andre orden høyde $3-2/6=8/3$. Når $a=x$, må begge anslagene gi riktig høyde. Se om det også stemmer ved $a=x=2$.
+#### Kontroller feilen i Python
 
-#### Hvordan regner vi med et annet startpunkt?
+::::: {.grid}
+::: {.g-col-12 .g-col-lg-5}
+Vi starter igjen i $(0,0)$ og sammenligner
 
-Inne i sirkelen $x^2+y^2<9$ gir kjerneregelen
+$$
+P_1=3,\quad P_2=3-\frac{x^2+y^2}{6}.
+$$
+
+Sjekk tallene fra figuren ved $x=y=1$. Halver så `t`. Da halverer du begge koordinatene samtidig. Hvilken av de to feilene tror du avtar raskest?
+:::
+
+::: {.g-col-12 .g-col-lg-7}
+```{.pyodide-python}
+#| label: felles-taylor-approximation-error
+from math import sqrt
+
+t = 1
+x, y = t, t
+hoyde = sqrt(9 - x**2 - y**2)
+p2 = 3 - (x**2 + y**2)/6
+print("Feil med plan:", abs(3 - hoyde))
+print("Feil med P2:", abs(p2 - hoyde))
+```
+:::
+:::::
+
+Begge feilene avtar når vi nærmer oss toppen. Ved selve utviklingspunktet må begge anslagene gi riktig høyde.
+
+#### Flytt utviklingspunktet mot kanten
+
+Hva skjer med det vannrette planet når vi flytter utviklingspunktet til $(2,2)$? Inne i sirkelen $x^2+y^2<9$ gir kjerneregelen
 
 $$
 f_x(x,y)=\frac{-x}{\sqrt{9-x^2-y^2}},\qquad
 f_y(x,y)=\frac{-y}{\sqrt{9-x^2-y^2}}.
 $$
 
-I punktet $(2,2)$ er høyden 1 og begge stigningstallene $-2$. Da er
+I $(2,2)$ er høyden 1 og begge stigningstallene $-2$. Nå er tangentplanet gitt ved
 
 $$
 P_1(x,y)=1-2(x-2)-2(y-2).
@@ -152,6 +207,10 @@ $$
 Gå fra $(2,2)$ til $(1{,}9\,;\,1{,}9)$. Begge koordinatene minker med $0{,}1$.
 Hvilken høyde gir tangentplanet? _[7/5]
 ```
+
+Sjekk anslaget i figuren ved å bruke første orden og sette $a=2$ og $x=1{,}9$.
+
+::: {.details title="Fordypning · Tegn tangentplanet og feilen i Python"}
 
 For et startpunkt $(a,a)$ skriver vi `z0` for høyden der. Begge stigningstallene blir $-a/z_0$. Koden viser et lite utsnitt av halvkulen med tangentplanet som et nett. Hvordan vil nettet helle når du bytter fra `a = 0` til `a = 2`?
 
@@ -176,35 +235,7 @@ plt.show()
 
 Ved $a=2$ synker planet både når $x$ øker og når $y$ øker. Langs diagonalen øker begge samtidig. Der endrer planhøyden seg med $-4$ per enhet økning i $x$.
 
-#### Hvor mye bedre blir anslaget?
-
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
-Vi går tilbake til utviklingspunktet $(0,0)$ og sammenligner
-
-$$
-P_1=3,\quad P_2=3-\frac{x^2+y^2}{6}.
-$$
-
-Hvilket anslag kommer nærmest i $(1,1)$? Halver så `t` i koden. Da halverer du begge koordinatene samtidig.
-:::
-
-::: {.g-col-12 .g-col-lg-7}
-```{.pyodide-python}
-#| label: felles-taylor-approximation-error
-from math import sqrt
-
-t = 1
-x, y = t, t
-hoyde = sqrt(9 - x**2 - y**2)
-p2 = 3 - (x**2 + y**2)/6
-print("Feil med plan:", abs(3 - hoyde))
-print("Feil med P2:", abs(p2 - hoyde))
-```
-:::
-:::::
-
-Begge feilene avtar, og feilen med $P_2$ avtar raskest. For å se forskjellen mellom flaten og $P_2$ kan vi tegne selve feilen som en høyde. Hvor i kvadratet fra $-1$ til $1$ langs hver akse tror du denne høyden blir størst?
+Gå tilbake til utviklingspunktet $(0,0)$. Nå tegner vi den absolutte feilen med andre orden som en egen høyde. Hvor i kvadratet fra $-1$ til $1$ langs hver akse tror du feilen blir størst?
 
 ```{.pyodide-python}
 #| label: felles-taylor-quadratic-surface
@@ -226,8 +257,9 @@ print("Største feil i rutenettet:", feil.max())
 ```
 
 Alle fire hjørner ligger like langt fra origo og gir like stor feil. Sett `bredde = 0.5`. Se på tallet under figuren når du sammenligner. Python tilpasser høydeaksen til det nye området.
+:::
 
-### Hvorfor virker andrederivertstesten? {#critical-points}
+### Kritiske punkter · topp, bunn eller sadel? {#critical-points}
 
 På toppen av halvkulen er begge de første partiellderiverte null. I slike stasjonære punkter er tangentplanet vannrett. Andregradsleddene forteller hvordan vi beveger oss vekk fra planet.
 
@@ -241,7 +273,7 @@ Når de andrederiverte er kontinuerlige nær punktet, blir resten liten sammenli
 
 Hvis andregradsleddene forsvinner helt, kan vi trenge flere ledd. I origo har både $x^4+y^4$ og $x^4-y^4$ Taylorpolynom $P_2=0$. Bare den første funksjonen har en bunn der. Prøv å gå langs $y$-aksen for å se forskjellen.
 
-### Fordypning · Restleddet langs en rett linje {#remainder-several}
+::: {#remainder-several .details title="Fordypning · Restleddet langs en rett linje"}
 
 **Dette avsnittet er ikke pensum.** Vi kan følge en rett linje fra startpunktet til målepunktet. La $t$ fortelle hvor stor del av veien vi har gått.
 
@@ -265,3 +297,6 @@ R_2(x,y)=\sqrt{9-x^2-y^2}-3
 $$
 
 Dette er negativt overalt utenfor origo der flaten er definert. Det vannrette tangentplanet ligger over flaten, akkurat som vi så i figuren.
+:::
+
+I [Regn for hånd](#by-hand) kan du prøve å bygge et polynom selv. Begynn med å velge utviklingspunktet og skrive ned stegene med fortegn.

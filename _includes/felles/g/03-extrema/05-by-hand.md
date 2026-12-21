@@ -44,9 +44,9 @@ Minste egenverdi er _[-2].
 Største egenverdi er _[6].
 ```
 
-#### 4. To topper og en dal mellom dem?
+#### 4. Tre stasjonære punkter
 
-For $f(x,y)=-2x^4+4xy-y^2$ får vi $f_y=4x-2y$. Dermed må $y=2x$ i et stasjonært punkt. Setter du det inn i $f_x=0$, får du $8x(1-x^2)=0$. Bruk [andrederivertstesten](#second-derivative-test) i hvert av de tre punktene. Pass på at $f_{xx}$ avhenger av $x$.
+Kontroller først at gradienten er null i hvert av de tre punktene. Bruk så [andrederivertstesten](#second-derivative-test). Regn ut $\Delta$ på nytt for hvert punkt.
 
 ```{.math-exercise}
 #| label: felles-extrema-quartic-peaks
@@ -110,7 +110,7 @@ $x=$ _[2] og $y=$ _[4] og $z=$ _[1]
 Største signalstyrke er _[12].
 ```
 
-#### 8. Hvor mange steder kan bunnen ligge?
+#### 8. Hvordan henger koordinatene i minimumspunktene sammen?
 
 Studer $f(x,y,z)=3(x-2y)^4+3z^2$. Hvilket fortegn kan hvert ledd ha? Finn alle punkter der begge leddene blir null. Vis på papiret at også $f_x$, $f_y$ og $f_z$ er null i disse punktene.
 

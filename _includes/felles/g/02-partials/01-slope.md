@@ -1,14 +1,14 @@
-### Hvor bratt er det her?
+::: {.lesson-jumps}
+[Høydeprofil](#east-profile) · [Snu deg](#reverse-direction) · [Enhetsvektor](#map-step) · [Rett linje](#straight-line) · [Retningsderivert](#slope-profile) · [Fart](#distance-time)
+:::
+
+### Fra kart til høydeprofil {#east-profile}
 
 Du står i en bakke. En venn ringer og spør hvor bratt det er det siste stykket fram til deg. Du ser nedover veien. Så oppdager du at vennen kommer på en sti tvers over bakken. Hva svarer du nå?
 
 Finn stedet ditt på kartet og legg en linjal langs stien. Les av høyden på flere steder langs linjalen. Tegner du høyden mot avstanden, får du en **høydeprofil**. Drei linjalen om stedet der du står. Du får en ny profil gjennom det samme punktet. Hvilken vei du går, avgjør hvor bratt det er.
 
-::: {.lesson-jumps}
-[Sykkelveien](#bike-slopes) · [Høydeprofil](#east-profile) · [Snu deg](#reverse-direction) · [På skrå](#map-step) · [En rett linje](#straight-line) · [Per meter eller per sekund?](#distance-time)
-:::
-
-### Fra kart til høydeprofil {#east-profile}
+#### Den første meteren mot øst
 
 Vi legger et rutenett over et lite høydedrag. Hver rute har sider på én meter. Tallet $x$ øker østover og $y$ øker nordover. Vi måler også høyden $h$ i meter. Nær toppen beskriver vi høyden med funksjonen
 
@@ -20,7 +20,9 @@ Du står i $P=(1,1)$. Høyden der er $10-0{,}03-0{,}04=9{,}93$ meter. Gå rett �
 
 Altså gikk du **9 cm ned** på den første meteren. Det gir en gjennomsnittlig stigning på $-0{,}09$ meter per meter, eller $-9\,\%$. Avstanden måler vi vannrett, slik den ser ut på kartet. Et målebånd som ligger langs bakken, ville vist litt mer.
 
-Men hvor bratt var det **akkurat i starten**? La $s$ være antall meter øst for $P$. Da er $x=1+s$ mens $y$ fortsatt er 1. Setter vi det inn i høydeformelen, får vi en funksjon av bare ett tall,
+#### Stigning i startpunktet
+
+Gjennomsnittet gjelder hele meteren. Hvor bratt var det akkurat i starten? La $s$ være antall meter øst for $P$. Da er $x=1+s$ mens $y$ fortsatt er 1. Setter vi det inn i høydeformelen, får vi en funksjon av bare ett tall,
 
 $$
 \begin{aligned}
@@ -52,37 +54,11 @@ $$
 g'(s)=-0{,}06-0{,}06s,\qquad g'(0)=-0{,}06.
 $$
 
-#### Ukesoppgave · Sykkelveien {#bike-slopes}
+I [ukesoppgaven om sykkelveien](#bike-slopes) undersøker du hva målinger med én meters mellomrom kan fortelle om fallet langs veien.
 
-**Hvilken vei renner vannet?**
+### Snu deg i samme punkt {#reverse-direction}
 
-Vi går langs kanten av sykkelveien fra uke 1. Se bare på fallet langs kanten. Hvor mange millimeter endrer høyden seg fra første til andre merke? Hva skjer på den andre siden av dammen?
-
-`np.diff(h)` trekker hver høyde fra den neste. Gjett hvor mange svar du får fra fem målinger før du kjører koden.
-
-```{.pyodide-python}
-#| label: felles-partials-bike-slopes
-#| task: "Bruk fem høyder i mm og avstander i m til å finne stigningen på hvert intervall og hvor vannet samler seg langs kanten. Skill gjennomsnitt fra lokal stigning. Undersøk hva som endres når den midterste høyden øker fra 1000 til 1005 mm."
-#| feedback-policy: measurement-study
-import numpy as np
-
-x = np.array([0, 1, 2, 3, 4])                 # m
-h = np.array([1016, 1004, 1000, 1007, 1024])  # mm
-stigning = np.diff(h) / np.diff(x)
-print("Stigning (mm/m):", stigning)
-```
-
-Tegn en pil for hver meter som viser hvilken vei vannet vil renne hvis veien er rett mellom merkene. Hvor møtes pilene? Kan du bruke noen av stigningstallene som stigning **akkurat** i dette punktet? Begrunn svaret.
-
-Bytt den midterste høyden fra 1000 til 1005. Hvilke to stigningstall endrer seg? Hvor samler vannet seg nå?
-
-### Hva skjer når du snur deg? {#reverse-direction}
-
-I figuren står du i $P$. Vinkelen starter på $0^\circ$ mot øst og øker mot klokka. Den heltrukne kurven viser høydeprofilen. Den stiplede linjen er tangenten ved $s=0$. Nå måles $s$ langs den retningen du velger.
-
-Hvilket fortegn tror du stigningen får når du snur deg mot vest, til $180^\circ$? Prøv så nord, $90^\circ$. Hvilken av de tre veiene går brattest ned fra start?
-
-{{< include /_includes/felles/g/02-partials/explore.html >}}
+Hold linjalen i ro og gå motsatt vei langs den. Du møter de samme høydene i motsatt rekkefølge. Hva skjer da med stigningen?
 
 ```{.math-exercise}
 #| label: felles-partials-turn-west
@@ -90,7 +66,13 @@ Når du går østover, er stigningen ved start $-6\,\%$. Hva er stigningen når 
 Stigningen er _[6] %.
 ```
 
-### En tur på skrå {#map-step}
+Prøv i figuren. Du står i $P$. Start mot øst ved $0^\circ$ og drei mot klokka til $180^\circ$, altså vest. Den heltrukne kurven viser høydeprofilen. Den stiplede linjen er tangenten ved $s=0$. Nå måles $s$ langs den retningen du velger.
+
+Prøv også nord, $90^\circ$. Hvilken av de tre veiene går brattest ned fra start?
+
+{{< include /_includes/felles/g/02-partials/explore.html >}}
+
+### Én meter på skrå {#map-step}
 
 En sti går fra $P=(1,1)$ mot et skilt i $Q=(-2,-3)$. Tegn begge punktene på rutepapir. For å komme til skiltet må du 3 meter vestover og 4 meter sørover. Hvis du går rett mot skiltet, hvor langt er det da?
 
@@ -118,6 +100,8 @@ ax.grid()
 ax.legend(loc="lower right")
 plt.show()
 ```
+
+#### Fra avstand til enhetsvektor
 
 Vi kan beskrive turen med en pil fra $P$ til $Q$. En slik pil kaller vi en **vektor**. Vi skriver $\vec v=(-3,-4)$. Tallene sier hvor mye $x$ og $y$ endrer seg. Begge er negative fordi vi går vestover og sørover.
 
@@ -168,7 +152,11 @@ $$
 P+s\vec n=\left(1-\frac35s,\ 1-\frac45s\right).
 $$
 
-På kartet går vi rett fram. Kan turen likevel gå både oppover og nedover? Følg stien fra $P$ mot skiltet. Gjett om skiltet ligger høyere eller lavere enn startpunktet før du kjører koden. Her tegner `plot_surface` bakken og `plot` turen oppå den.
+På kartet går vi rett fram. Kan turen likevel gå både oppover og nedover?
+
+::: {.details title="Fordypning · Tegn stien i terrenget"}
+
+Gjett om skiltet ligger høyere eller lavere enn startpunktet før du kjører koden. Her tegner `plot_surface` bakken og `plot` turen oppå den.
 
 ```{.pyodide-python}
 #| label: felles-partials-surface-with-section
@@ -192,9 +180,12 @@ plt.show()
 print("Høyde ved skiltet (m)", hoyde(-2, -3))
 ```
 
-### Stigningen i en valgt retning
+Bytt `5` i `np.linspace(0, 5, 101)` med `1` for å tegne bare den første meteren av stien. Hvilken vei heller den?
+:::
 
-Sett de to koordinatene fra linjen inn i $h$. Nå får vi høydeprofilen langs stien mot skiltet,
+### Den retningsderiverte {#slope-profile}
+
+Vi har beskrevet stien på kartet med én formel. Nå vil vi finne stigningen ved start. Sett de to koordinatene fra linjen inn i høydefunksjonen $h$. Da får vi høydeprofilen langs stien mot skiltet,
 
 $$
 \begin{aligned}
@@ -211,7 +202,9 @@ $$
 D_{\vec n}h(P)=g'(0).
 $$
 
-Tangenten har samme høyde og stigning som profilen ved start. Hva vil den si om høyden ved skiltet? Tegn begge grafene. Bytt så `slutt = 5` til `slutt = 0.1`. Hvorfor er tangenten mer nyttig for et kort steg?
+#### Stien og tangenten
+
+Tangenten starter i samme høyde som profilen og fortsetter med den samme stigningen hele veien. Den gir anslaget $9{,}93+0{,}10s$. Tror du den anslår for stor eller for liten høyde ved skiltet? Tegn begge grafene. Bytt så `slutt = 5` til `slutt = 0.1`. Hvorfor er tangenten mer nyttig for et kort steg?
 
 ```{.pyodide-python}
 #| label: felles-partials-section-tangent
@@ -242,7 +235,7 @@ Du går mot skiltet med en fart på én meter per sekund målt på kartet. En sy
 
 Når $t$ måles i sekunder, er syklisten i $P+t(-3,-4)$. Deriverer du høyden langs denne linjen med hensyn på $t$, får du **meter per sekund**. Vil du sammenligne bakker, bruker du en pil med lengde 1 og finner stigningen **per vannrett meter**.
 
-### Prøv selv i x-retningen {#x-direction-exercise}
+#### En løper på vei østover {#x-direction-exercise}
 
 ```{.math-exercise}
 #| label: felles-partials-east-speed
@@ -251,8 +244,7 @@ Hvor fort endrer høyden seg akkurat da? Husk fortegnet.
 Høydeendring per sekund er _[-18] cm/s.
 ```
 
-::: {.callout-note collapse="true"}
-### Slik leser du definisjonen med grenseverdi
+::: {.details title="Fordypning · Definisjonen med grenseverdi"}
 
 For en funksjon $f$ bruker vi også skrivemåten $\partial f/\partial\vec n$. Med $g(s)=f(P+s\vec n)$ blir hele definisjonen
 
@@ -263,3 +255,5 @@ $$
 
 Les brøken først. Telleren er høydeforskjellen, og nevneren er avstanden med fortegn når $\vec n$ har lengde 1. Tegnet $\lim_{s\to 0}$ spør hvilket tall brøken nærmer seg når $s$ kommer stadig nærmere null fra begge sider. Vi bruker hele tiden $s\ne 0$. Hvis sidene gir ulike svar, finnes det ingen slik derivert. Prøv å tegne profilen $g(s)=|s|$ og sammenlign stigningene på hver side av spissen.
 :::
+
+For hver ny retning har vi hittil laget en ny høydeprofil. Snart kan vi regne ut stigningen i alle retninger ved hjelp av bare to tall. Først finner vi [stigningen mot øst og mot nord](#coordinate-directions).

@@ -1,14 +1,12 @@
 ::: {.lesson-jumps}
-[Null stigning](#zero-gradient) · [Bunn](#local-minimum) · [Topp](#local-maximum) · [Sadel](#saddle-point) · [Prøv selv](#saddle-slices) · [Når testen svikter](#inconclusive-test)
+[Null stigning](#zero-gradient) · [Tre former](#local-minimum) · [Utforsk snitt](#saddle-slices) · [Når testen svikter](#inconclusive-test)
 :::
 
-### Hvor renner vannet?
+### Topp eller bunn?
 
 Tenk deg at du står i et fjellpass. Veien stiger opp til passet og faller ned på den andre siden. Går du av veien, stiger terrenget opp mot en fjelltopp på hver side.
 
-Er du på en topp eller i en bunn? Sett fra veien er du på en topp. Sett fra stien mellom fjelltoppene er du i en bunn. Akkurat der du står, er veien vannrett. En vanndråpe som kommer ørlite ut på den ene siden av passet, renner likevel nedover veien.
-
-I dette kapitlet skal du lære å finne slike punkter, avgjøre hvilken form flaten har der og finne største og minste verdi på et avgrenset område.
+Sett fra veien står du på en topp. Sett fra stien mellom fjelltoppene står du i en bunn. Hvordan kan vi oppdage forskjellen ved å regne?
 
 ### Når begge stigningene er null {#zero-gradient}
 
@@ -25,13 +23,17 @@ $$
 f_x(x,y)=0,\qquad f_y(x,y)=0.
 $$
 
-De to tallene utgjør [gradienten](felles-02-partials.qmd#gradient). Når begge er null, skriver vi $\nabla f=(0,0)$. Vi kaller et slikt indre punkt der funksjonen er differensierbar, et *stasjonært punkt*. Der er tangentplanet vannrett.
+De to tallene utgjør [gradienten](felles-02-partials.qmd#gradient). Når begge er null, skriver vi $\nabla f=(0,0)$. Hvis funksjonen er differensierbar i et slikt indre punkt, kaller vi det et *stasjonært punkt*. Der er tangentplanet vannrett.
 
-I dette kapitlet bruker vi også *kritisk punkt* om et stasjonært punkt. Noen bruker «kritiske punkter» om alle steder vi må undersøke, også spisser og punkter på kanten. Vi tar med alle disse når vi [leter etter største og minste verdi](#optimisation).
+Her bruker vi også *kritisk punkt* om et stasjonært punkt. I noen framstillinger omfatter «kritiske punkter» også spisser og punkter på kanten. Vi undersøker alle disse i [3.3 Optimering](#optimisation).
 
-### En skål med bunnen litt til siden {#local-minimum}
+### Tre former med vannrett tangentplan {#local-minimum}
 
-Husker du [skålen fra kapittel 1](felles-01-surfaces.qmd#several-variables) med $z=x^2+y^2$? Begge kvadratene er minst i origo, altså i $(0,0)$. Flytt nå skålen 2 cm til høyre langs $x$-aksen og løft den 3 cm. Vi måler alle lengdene i centimeter.
+Vi har funnet ut **hvor** vi skal lete. For å avgjøre **hva slags punkt** vi har, må vi sammenligne høyden der med høydene like ved.
+
+#### Bunn – en skål som er flyttet
+
+Husker du [skålen fra kapittel 1](felles-01-surfaces.qmd#several-variables) med $z=x^2+y^2$? Begge kvadratene er minst i origo, altså i $(0,0)$. Denne gangen lar vi flaten fortsette uten kant, slik at vi kan bruke alle verdier av $x$ og $y$. Flytt nå skålen 2 cm til høyre langs $x$-aksen og løft den 3 cm. Vi måler alle lengdene i centimeter.
 
 $$
 f(x,y)=(x-2)^2+y^2+3.
@@ -47,15 +49,6 @@ Hvor er bunnen nå? Vi kan finne den med oppskriften over.
 **Punktet** er $(2,0)$. **Høyden** er $3$ cm. Begge kvadratene er alltid større enn eller lik null. Dermed kan ingen andre punkter gi en lavere verdi.
 
 Et *lokalt minimum* betyr at ingen punkter i nærheten har lavere verdi. Her gjelder det på hele flaten. Da har vi også et *globalt minimum*.
-
-```{.math-exercise}
-#| label: felles-extrema-shifted-bowl
-#| partial-credit: true
-#| field-labels: x-koordinat, y-koordinat, Minste verdi
-Hvor ligger bunnen av $g(x,y)=(x+1)^2+(y-4)^2+6$?
-$x=$ _[-1] og $y=$ _[4]
-Minste verdi av $g$ er _[6].
-```
 
 I koden er `X` og `Y` koordinatene til punktene i et rutenett. Hva tror du `Z.min()` skriver ut for skålen med bunn i $(2,0)$?
 
@@ -77,11 +70,24 @@ plt.show()
 
 Bytt `49` til `48`. Hvorfor blir den laveste høyden litt større enn $3$? Med et partall punkter på denne aksen havner $0$ mellom to målepunkter. Koden sammenligner bare høydene den faktisk har regnet ut.
 
-### Snu skålen opp ned {#local-maximum}
+```{.math-exercise}
+#| label: felles-extrema-shifted-bowl
+#| partial-credit: true
+#| field-labels: x-koordinat, y-koordinat, Minste verdi
+Hvor ligger bunnen av $g(x,y)=(x+1)^2+(y-4)^2+6$?
+$x=$ _[-1] og $y=$ _[4]
+Minste verdi av $g$ er _[6].
+```
+
+#### Topp – snu skålen opp ned {#local-maximum}
 
 For $f(x,y)=-x^2-y^2$ er $f_x=-2x$ og $f_y=-2y$. Begge er null i origo. Nå gir hvert kvadrat et fratrekk. Ingen høyde blir større enn $f(0,0)=0$.
 
-Origo gir et *lokalt maksimum* fordi ingen punkter i nærheten ligger høyere. Det er også et globalt maksimum. Hva skjer med høyden på toppen hvis du legger til $5$ i uttrykket for `Z`? Flytter toppen seg i $xy$-planet?
+Origo gir et *lokalt maksimum* fordi ingen punkter i nærheten ligger høyere. Det er også et globalt maksimum.
+
+::: {.details title="Fordypning · Flytt toppen i Python"}
+
+Hva skjer med høyden på toppen hvis du legger til $5$ i uttrykket for `Z`? Flytter toppen seg i $xy$-planet?
 
 ```{.pyodide-python}
 #| label: felles-extrema-local-maximum
@@ -100,8 +106,9 @@ plt.show()
 ```
 
 Hele flaten løftes like mye. Begge de partiellderiverte er uendret, siden den deriverte av en konstant er null.
+:::
 
-### Et fjellpass er et sadelpunkt {#saddle-point}
+#### Sadel – tilbake til fjellpasset {#saddle-point}
 
 Bytt fortegn på bare ett av kvadratene. For $f(x,y)=x^2-y^2$ er $f_x=2x$ og $f_y=-2y$. Begge er null i origo. Vi prøver et lite skritt $t$ langs hver akse.
 
@@ -130,7 +137,7 @@ print("Langs y-aksen:", f(0, t))
 
 Høydeforskjellene blir mindre, men fortegnene holder seg. Uansett hvor nær origo vi ser, finner vi punkter som ligger høyere og punkter som ligger lavere. Et slikt stasjonært punkt kaller vi et *sadelpunkt*.
 
-### Gjør fjellpasset om til en skål {#saddle-slices}
+### Utforsk snittene i de tre flatene {#saddle-slices}
 
 I figuren kan du velge tallene $a$ og $c$ i $z=ax^2+cy^2$. Kurven langs hver akse kaller vi et *snitt*. Den heltrukne kurven følger $x$-aksen. Den stiplede følger $y$-aksen. Start med $a=1$ og $c=-1$.
 
@@ -140,7 +147,9 @@ I figuren kan du velge tallene $a$ og $c$ i $z=ax^2+cy^2$. Kurven langs hver aks
 
 {{< include /_includes/felles/g/03-extrema/explore.html >}}
 
-Romfiguren viser bare høyder fra $-2$ til $2$. Prøv $a=c=2$. Hvorfor ser vi ikke hjørnet med $x=y=1$? Begge snittene vises fortsatt i sin helhet.
+**Les av høydeaksen.** Romfiguren viser bare høyder fra $-2$ til $2$. Prøv $a=c=2$. Hvorfor ser vi ikke hjørnet med $x=y=1$? Begge snittene vises fortsatt i sin helhet.
+
+#### Hva forteller de andrederiverte?
 
 Langs $x$-aksen har vi $z=ax^2$. Deriver én gang og få $2ax$. Deriver én gang til og få $2a$. Langs $y$-aksen får vi på samme måte $2c$ som andrederivert. Det er disse to tallene du finner på hoveddiagonalen i hessematrisen, fra øverst til venstre til nederst til høyre,
 
@@ -148,19 +157,27 @@ $$
 H=\begin{pmatrix}2a&0\\0&2c\end{pmatrix}.
 $$
 
-I figuren står det også et tall $\Delta$. Her er det produktet av de to tallene på diagonalen. Vi bruker det i [neste fane](#second-derivative-test).
+| Fortegn for $2a$ og $2c$ | Snittene | Form i origo |
+|---|---|---|
+| Begge positive | Begge bøyer oppover | Bunn |
+| Begge negative | Begge bøyer nedover | Topp |
+| Ulike fortegn | Ett bøyer oppover og ett nedover | Sadel |
 
-Er begge tallene positive, bøyer begge snittene oppover. Er begge negative, bøyer de nedover. Ulike fortegn gir en sadel. Når $a=1$ og $c=0$, er høyden $x^2$ uansett hva $y$ er. Hele $y$-aksen er da bunnen av en dal.
+Når $a=1$ og $c=0$, er høyden $x^2$ uansett hva $y$ er. Hele $y$-aksen er da bunnen av en dal.
+
+Tallet $\Delta$ i figuren er her produktet av de to tallene på diagonalen. I [3.2](#second-derivative-test) bruker vi det til å kjenne igjen en sadel også når den ligger på skrå.
 
 ```{.math-exercise}
 #| label: felles-extrema-axis-curvature
 #| partial-credit: true
 #| field-labels: Andrederivert langs x, Andrederivert langs y
-Still inn $a=-2$ og $c=1$ eller regn direkte. Hva er de to andrederiverte for $f(x,y)=-2x^2+y^2$?
+Regn ut de to andrederiverte for $f(x,y)=-2x^2+y^2$.
 $f_{xx}=$ _[-4] og $f_{yy}=$ _[2]
 ```
 
-Prøv de samme tallene i koden. Hvilket av snittene krummer mest? Bytt bare fortegn på `a` og forklar hva som skjer med origo.
+::: {.details title="Fordypning · Tegn snittene i Python"}
+
+Bruk $a=-2$ og $c=1$. Hvilket av snittene krummer mest i origo? Bytt bare fortegn på `a` og forklar hva som skjer med origo.
 
 ```{.pyodide-python}
 #| label: felles-extrema-saddle-surface
@@ -182,10 +199,11 @@ plt.show()
 ```
 
 Snittet langs $x$-aksen har størst utslag for like lange skritt. Med $a=2$ og $c=1$ får vi en bunn i origo.
+:::
 
-### Når andrederivertstesten ikke gir svar {#inconclusive-test}
+### Når alle de andrederiverte er null {#inconclusive-test}
 
-Hva om begge de andrederiverte er null? Sammenlign tre funksjoner i origo. Alle de første og andre partiellderiverte er null der.
+Kan vi avgjøre formen hvis alle de andrederiverte er null? Sammenlign disse tre funksjonene. I origo er alle de første og andre partiellderiverte null.
 
 | Funksjon | Hva kan verdiene bli? | Punktet i origo |
 |---|---|---|
@@ -193,7 +211,7 @@ Hva om begge de andrederiverte er null? Sammenlign tre funksjoner i origo. Alle 
 | $-x^4-y^4$ | Alltid høyst $0$ | Topp |
 | $x^3+y^3$ | Både positive og negative | Sadel |
 
-Den siste raden kan du sjekke langs $x$-aksen alene. Hva skjer når du går like langt til venstre som til høyre?
+Vi får tre forskjellige svar. Når testen ikke avgjør typen, kan vi noen ganger lese den av formelen. I den siste raden holder det å undersøke $x$-aksen. Hva skjer når du går like langt til venstre som til høyre?
 
 ```{.pyodide-python}
 #| label: felles-extrema-flat-point
@@ -206,7 +224,7 @@ for x in [-0.1, 0, 0.1]:
 
 Bytt begge eksponentene fra `3` til `4`. Verdiene langs aksen viser nå en bunn. At det er en bunn på **hele flaten**, vet vi fordi begge fjerdepotensene er minst null for alle $x$ og $y$.
 
-### Flere topper på samme flate
+::: {.details title="Fordypning · Flere topper på samme flate"}
 
 For $f(x,y)=\sin x+\cos y$ kan vi undersøke de to leddene hver for seg. Deriver og sett hver derivert lik null.
 
@@ -249,5 +267,6 @@ plt.show()
 ```
 
 Bytt `+` til `-` i `hoyde`. Hvilket av de tre punktene blir nå en topp? I det siste punktet gir $1-(-1)=2$ størst mulig verdi.
+:::
 
-Her var $x$ og $y$ i hver sitt ledd. [Hva om de ganges sammen?](#hessian)
+**Ta med deg videre.** Når begge de første partiellderiverte er null, kan vi stå på en topp, i en bunn eller i en sadel. [Hva skjer når vi får et ledd med $xy$?](#hessian)

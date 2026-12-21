@@ -8,7 +8,7 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 #### 1. Den partiellderiverte med hensyn på x
 
-Den partiellderiverte $\frac{\partial f}{\partial x}$ er stigningen til flaten i $x$-retningen (fane 2.2). La $f(x,y)=x^2+3xy$. Finn $\frac{\partial f}{\partial x}$ for hånd. Deriver hvert ledd med hensyn på $x$ og behandle $y$ som en konstant, som i regnestykket med rektangelet i fane 2.2. Fullfør så `fx(x, y)` slik at den returnerer verdien av $\frac{\partial f}{\partial x}$ i punktet $(x,y)$ som et tall. For eksempel skal `fx(3, 2)` gi 12.
+Den partiellderiverte $\frac{\partial f}{\partial x}$ er stigningen til flaten i $x$-retningen ([fane 2.2](#constant-factor)). La $f(x,y)=x^2+3xy$. Finn $\frac{\partial f}{\partial x}$ for hånd. Deriver hvert ledd med hensyn på $x$ og behandle $y$ som en konstant, som i regnestykket med rektangelet i [fane 2.2](#constant-factor). Fullfør så `fx(x, y)` slik at den returnerer verdien av $\frac{\partial f}{\partial x}$ i punktet $(x,y)$ som et tall. For eksempel skal `fx(3, 2)` gi 12.
 
 ```{.py-exercise}
 #| label: felles-partials-partial-in-x
@@ -37,7 +37,7 @@ def fx(x, y):
 
 #### 2. Gradienten i et punkt
 
-Gradienten samler de to partiellderiverte i en vektor, $\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)$ (fane 2.3). La $f(x,y)=x^2+2y^2$. Finn de to partiellderiverte for hånd, på samme måte som i oppgave 1. Fullfør så `gradient(x, y)` slik at den returnerer gradienten i punktet $(x,y)$ som et par `(a, b)`. Her er `a` verdien av $\frac{\partial f}{\partial x}$ og `b` verdien av $\frac{\partial f}{\partial y}$. For eksempel skal `gradient(1, 2)` gi `(2, 8)`.
+Gradienten samler de to partiellderiverte i en vektor, $\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)$ ([fane 2.3](#gradient-at-point)). La $f(x,y)=x^2+2y^2$. Finn de to partiellderiverte for hånd, på samme måte som i oppgave 1. Fullfør så `gradient(x, y)` slik at den returnerer gradienten i punktet $(x,y)$ som et par `(a, b)`. Her er `a` verdien av $\frac{\partial f}{\partial x}$ og `b` verdien av $\frac{\partial f}{\partial y}$. For eksempel skal `gradient(1, 2)` gi `(2, 8)`.
 
 ```{.py-exercise}
 #| label: felles-partials-point-gradient
@@ -66,7 +66,7 @@ def gradient(x, y):
 
 #### 3. Stigningen i mange retninger
 
-Vi vil regne ut stigningen i mange retninger fra samme punkt på én gang. I fane 2.1 så vi at stigningen avhenger av hvilken vei vi går. Retningen med vinkel $v$ fra positiv $x$-akse, mot klokka, er enhetsvektoren $(\cos v,\sin v)$. Hvis gradienten er $(g_x,g_y)$, skrevet `(gx, gy)` i Python, er stigningen i denne retningen skalarproduktet $g_x\cos v+g_y\sin v$ (fane 2.3).
+Vi vil regne ut stigningen i mange retninger fra samme punkt på én gang. I [fane 2.1](#east-profile) så vi at stigningen avhenger av hvilken vei vi går. Retningen med vinkel $v$ fra positiv $x$-akse, mot klokka, er enhetsvektoren $(\cos v,\sin v)$. Hvis gradienten er $(g_x,g_y)$, skrevet `(gx, gy)` i Python, er stigningen i denne retningen skalarproduktet $g_x\cos v+g_y\sin v$ ([fane 2.3](#directional-derivative)).
 
 Fullfør `stigninger(gx, gy, v)`. Her er `gx` og `gy` tall, og `v` er en NumPy-array med vinkler i radianer. Returner en NumPy-array med én stigning for hver vinkel i `v`. Bruk `np.cos` og `np.sin`. De virker på hele arrayen på én gang, slik at vi slipper å skrive en løkke. For eksempel skal `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` gi en array med tallene 3 og 4. Vinkelen 0 er $x$-retningen og vinkelen $\pi/2$ er $y$-retningen, så der får du de to partiellderiverte.
 
@@ -84,7 +84,7 @@ def stigninger(gx, gy, v):
 
 ## TESTS ##
 all(check(np.asarray(stigninger(3, 4, np.linspace(0, np.pi / 2, 2)), dtype=float), [3, 4], 'Vinkelen 0 er x-retningen og vinkelen π/2 er y-retningen. Der er stigningen gx og gy. `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` skal gi en array med 3 og 4.') for np in [__import__('numpy')])
-all(check(np.shape(stigninger(1, -2, np.linspace(0, 2 * np.pi, 5))), (5,), 'Returner én stigning for hver vinkel i v. Med fem vinkler skal svaret være en array med fem tall.') for np in [__import__('numpy')])
+all(check(isinstance(a, np.ndarray) and a.shape == (5,), True, 'Returner en endimensjonal NumPy-array med én stigning for hver av de fem vinklene.') for np in [__import__('numpy')] for a in [stigninger(1, -2, np.linspace(0, 2 * np.pi, 5))])
 all(check(np.asarray(stigninger(1, -2, np.linspace(0, 2 * np.pi, 5)), dtype=float), [1, -2, -1, 2, 1], 'Med gradienten (1, -2) og vinklene 0, π/2, π, 3π/2 og 2π skal du få 1, -2, -1, 2 og 1. Når du snur deg 180°, skifter stigningen fortegn.') for np in [__import__('numpy')])
 all(check(np.asarray(stigninger(-np.cos(2), 2 * np.cos(2), np.linspace(-np.pi / 4, 3 * np.pi / 4, 2)), dtype=float), [0.88278, -0.88278], 'I fane 2.2 deriverte vi sin(xy). I punktet (2, -1) er gradienten (-cos 2, 2 cos 2). Med vinklene -π/4 og 3π/4 skal svaret være omtrent `[0.8828, -0.8828]`.', tol=1e-05) for np in [__import__('numpy')])
 
@@ -107,9 +107,9 @@ def stigninger(gx, gy, v):
 
 #### 4. Deriver én gang til
 
-I fane 2.5 finner vi den andrederiverte $\frac{\partial^2 f}{\partial x^2}$ ved å derivere $\frac{\partial f}{\partial x}$ én gang til med hensyn på $x$. Her er $f(x,y)=x^3+xy$. Da er $\frac{\partial f}{\partial x}=3x^2+y$.
+I [fane 2.5](#changing-slope) finner vi den andrederiverte $\frac{\partial^2 f}{\partial x^2}$ ved å derivere $\frac{\partial f}{\partial x}$ én gang til med hensyn på $x$. Her er $f(x,y)=x^3+xy$. Da er $\frac{\partial f}{\partial x}=3x^2+y$.
 
-Startkoden finner en tilnærmet verdi for $\frac{\partial f}{\partial x}$ med samme metode som kodevinduet i fane 2.2. Den regner ut $f$ i $x+h$ (`hoyre`) og i $x-h$ (`venstre`), der $h=0{,}001$ er et lite steg. Så regner den ut `hoyre - venstre` og deler på $2h$. Verdien av $y$ holdes fast. Nå gir `derivert(3, 1)` omtrent 28, som er $3\cdot 3^2+1$.
+Startkoden finner en tilnærmet verdi for $\frac{\partial f}{\partial x}$ med samme metode som kodevinduet i [fane 2.2](#slope-measurements). Den regner ut $f$ i $x+h$ (`hoyre`) og i $x-h$ (`venstre`), der $h=0{,}001$ er et lite steg. Så regner den ut `hoyre - venstre` og deler på $2h$. Verdien av $y$ holdes fast. Nå gir `derivert(3, 1)` omtrent 28, som er $3\cdot 3^2+1$.
 
 Endre `derivert(x, y)` slik at den returnerer $\frac{\partial^2 f}{\partial x^2}$ i punktet $(x,y)$ som et tall. Bytt ut uttrykket for $f$ med uttrykket for $\frac{\partial f}{\partial x}$ i linjene `hoyre` og `venstre`. Da deriverer programmet $\frac{\partial f}{\partial x}$ én gang til. Etter endringen skal `derivert(3, 1)` gi 18. Behold `y` som argument, selv om svaret ikke avhenger av $y$.
 
@@ -151,11 +151,11 @@ def derivert(x, y):
 
 #### 5. Stigningen i den bratteste retningen
 
-Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet $(x,y)$ på flaten $f(x,y)=x^2y$ fra fane 2.3. Startkoden prøver retningene $(\cos v,\sin v)$ for 361 vinkler $v$ fra $0$ til $2\pi$, med én grad mellom hver. I hver retning regner den ut høyden et lite steg $h$ foran punktet (`foran`) og et lite steg $h$ bak punktet (`bak`). Vi anslår stigningen med (`foran` − `bak`) delt på $2h$, som i fane 2.2. Til slutt returnerer den det største anslaget med `.max()`.
+Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet $(x,y)$ på flaten $f(x,y)=x^2y$ fra [fane 2.3](#gradient-at-point). Startkoden prøver retningene $(\cos v,\sin v)$ for 361 vinkler $v$ fra $0$ til $2\pi$, med én grad mellom hver. I hver retning regner den ut høyden et lite steg $h$ foran punktet (`foran`) og et lite steg $h$ bak punktet (`bak`). Vi anslår stigningen med (`foran` − `bak`) delt på $2h$, som i fane 2.2. Til slutt returnerer den det største anslaget med `.max()`.
 
 Feilen er at startkoden bare flytter $x$. Når vi går et steg $h$ i retningen $(\cos v,\sin v)$, kommer vi til punktet $(x+h\cos v,\ y+h\sin v)$. Et steg bakover går til punktet $(x-h\cos v,\ y-h\sin v)$. I koden er $\cos v$ og $\sin v$ lagret i arrayene `nx` og `ny`. Endre linjene `foran` og `bak` slik at begge koordinatene flyttes.
 
-Nå gir `bratteste(2, 1)` omtrent 4. Det er bare stigningen i $x$-retningen. Etter rettingen skal `bratteste(2, 1)` gi et tall som er omtrent 5,657. Den bratteste retningen kan ligge mellom to av vinklene. Sammenlign derfor anslaget med lengden av gradienten $(4,4)$. I fane 2.3 ser du hvorfor den største stigningen er lengden av gradienten.
+Nå gir `bratteste(2, 1)` omtrent 4. Det er bare stigningen i $x$-retningen. Etter rettingen skal `bratteste(2, 1)` gi et tall som er omtrent 5,657. Den bratteste retningen kan ligge mellom to av vinklene. Sammenlign derfor anslaget med lengden av gradienten $(4,4)$. I [fane 2.3](#gradient-field) ser du hvorfor den største stigningen er lengden av gradienten.
 
 ```{.py-exercise}
 #| label: felles-partials-steepest-slope

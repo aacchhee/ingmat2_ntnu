@@ -4,7 +4,9 @@ py-exercise:
   forbidden-imports: [sympy]
 ---
 
-[Ukesoppgave · Sykkelveien](#bike-slopes) – Hvilken vei renner vannet?
+::: {.foundation-intro}
+**Hvor bratt er bakken der du står, og hvilken vei går det brattest opp?** Følg først én sti. Bruk så to stigninger til å finne gradienten. Til slutt undersøker vi hvordan stigningen selv endrer seg.
+:::
 
 ::: {.panel-tabset}
 
@@ -28,6 +30,9 @@ py-exercise:
 
 ## 2.7 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g/02-partials/07-basic-python.md >}}
+
+## 2.8 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g/02-partials/08-weekly-problem.md >}}
 
 :::
 

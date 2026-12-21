@@ -69,7 +69,7 @@ def andre_feil(a, n):
 
 ## TESTS ##
 check(andre_feil(1, 3), [0.13212055882855767, 0, 0.2182818284590451], 'Husk faktoren 1/2 foran x² i P_2, og bruk absoluttverdien. andre_feil(1, 3) skal gi tre feil, omtrent [0.1321, 0, 0.2183].')
-check(__import__('numpy').shape(andre_feil(0.5, 11)), (11,), 'andre_feil(0.5, 11) skal gi 11 tall, ett for hvert punkt fra np.linspace(-a, a, n).')
+all(check(isinstance(a, np.ndarray) and a.shape == (11,), True, 'Returner en endimensjonal NumPy-array med én feil for hvert av de elleve punktene.') for np in [__import__('numpy')] for a in [andre_feil(0.5, 11)])
 check(andre_feil(0.5, 5), [0.018469340287366576, 0.0024492169285951215, 0, 0.0027754166877413944, 0.023721270700128194], 'andre_feil(0.5, 5) skal gi omtrent [0.01847, 0.00245, 0, 0.00278, 0.02372]. Ikke rund av feilene.')
 check(andre_feil(2, 5), [0.8646647167633873, 0.13212055882855767, 0, 0.2182818284590451, 2.3890560989306504], 'andre_feil(2, 5) skal gi omtrent [0.8647, 0.1321, 0, 0.2183, 2.3891]. Punktene går fra -a til a.')
 
@@ -169,7 +169,7 @@ def tangentplan(verdi, gradient, steg):
     return anslag
 
 ## TESTS ##
-check(tangentplan(4, [2, -3], [0.5, 1]), 2, 'Hvert ledd skal bruke sin egen partiellderiverte, gradient[i] ganget med steg[i]. tangentplan(4, [2, -3], [0.5, 1]) skal gi 2.')
+check(tangentplan(4, [2, -3], [0.5, 1]), 2, 'tangentplan(4, [2, -3], [0.5, 1]) skal gi 2.')
 check(tangentplan(2, [-1, -0.5], [0.123, 0.0456]), 1.8542, 'tangentplan(2, [-1, -0.5], [0.123, 0.0456]) skal gi 1.8542. Det er tangentplanet til halvkulen i fane 4.3 ved punktet (2, 1).')
 check(tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4]), 1.1, 'Funksjonen skal virke for alle lengder. tangentplan(1, [3, -2, 0.5], [0.1, 0.2, 0.4]) skal gi 1.1.')
 check([tangentplan(4, [2, -3], [0, 0]), tangentplan(1, [0.5], [0.123])], [4, 1.0615], 'Uten forflytning skal anslaget være verdi, og med én variabel får du tangentlinjen. tangentplan(4, [2, -3], [0, 0]) skal gi 4, og tangentplan(1, [0.5], [0.123]) skal gi 1.0615.')
@@ -201,12 +201,12 @@ Funksjonen `sinus_taylor(x, k)` skal returnere $P_{2k}(x)$ som et tall. Vinkelen
 
 Startkoden legger sammen `k` ledd, men bruker feil potenser. For eksempel gir `sinus_taylor(1, 2)` nå $1-1=0$. Vi vil ha $1-1/3!\approx0{,}8333$.
 
-Endre linjen som regner ut `ledd`. Når `j` går fra 0 til `k - 1`, skal både eksponenten og tallet vi tar fakultet av være `2*j + 1`. Husk at `math.factorial(m)` gir $m!$. Med `sinus_taylor(1, 4)` skal du få omtrent $0{,}8414682540$.
+Skriv ned eksponenten i formelen for `j` lik 0, 1 og 2. Hvilke tall får du i startkoden? Sammenlign også nevnerne. Rett beregningen av `ledd`. Husk at `math.factorial(m)` gir $m!$. Med `sinus_taylor(1, 4)` skal du få omtrent $0{,}8414682540$.
 
 ```{.py-exercise}
 #| label: felles-taylor-sine-polynomial
 #| caption: Taylorpolynomet til sinus
-#| task: Bruk vanlig Python uten SymPy. Vi bruker en for-løkke til å summere k ledd. Prøv små positive heltall for k. Fakultetene i nevnerne vokser fort. Funksjonen skal regne ut Taylorpolynomet til sinus rundt x0=0, som i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med k ledd er P_2k(x) = summen for j=0, ..., k-1 av (-1)^j * x^(2j+1)/(2j+1)! = x - x^3/3! + x^5/5! - ... . Funksjonen sinus_taylor(x, k) skal returnere P_2k(x) som et tall. Startkoden går gjennom j=0, 1, ..., k-1 og legger til ett ledd hver gang. Men leddet har potensen x^j og j! i nevneren, så programmet bruker feil potenser. For eksempel gir sinus_taylor(1, 2) nå 1-1=0, men svaret skal være 1 - 1/3! ≈ 0,8333. Endre linjen som regner ut ledd, slik at ledd nummer j blir (-1)^j * x^(2j+1)/(2j+1)!. Husk gangetegnet og skriv 2*j + 1 i Python. math.factorial(m) gir m!. Med sinus_taylor(1, 4) skal du få 0,8414682540, som i fane 4.2.
+#| task: Bruk vanlig Python uten SymPy. Vi bruker en for-løkke til å summere k ledd. Prøv små positive heltall for k. Fakultetene i nevnerne vokser fort. Funksjonen skal regne ut Taylorpolynomet til sinus rundt x0=0, som i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med k ledd er P_2k(x) = summen for j=0, ..., k-1 av (-1)^j * x^(2j+1)/(2j+1)! = x - x^3/3! + x^5/5! - ... . Funksjonen sinus_taylor(x, k) skal returnere P_2k(x) som et tall. Startkoden går gjennom j=0, 1, ..., k-1 og legger til ett ledd hver gang. Men leddet har potensen x^j og j! i nevneren, så programmet bruker feil potenser. For eksempel gir sinus_taylor(1, 2) nå 1-1=0, men svaret skal være 1 - 1/3! ≈ 0,8333. Sammenlign potensene og nevnerne i formelen og koden for j lik 0, 1 og 2. Rett beregningen av ledd. math.factorial(m) gir m!. Med sinus_taylor(1, 4) skal du få 0,8414682540, som i fane 4.2.
 import math
 
 def sinus_taylor(x, k):
@@ -217,7 +217,7 @@ def sinus_taylor(x, k):
     return summen
 
 ## TESTS ##
-check(sinus_taylor(1, 2), 0.8333333333333334, 'Ledd nummer j skal ha potensen 2*j + 1 og (2*j + 1)! i nevneren. sinus_taylor(1, 2) skal gi 1 − 1/6 ≈ 0.8333.')
+check(sinus_taylor(1, 2), 0.8333333333333334, 'sinus_taylor(1, 2) skal gi 1 − 1/6 ≈ 0.8333.')
 check(sinus_taylor(1, 4), 0.841468253968254, 'sinus_taylor(1, 4) skal gi 0.8414682540, som P_8(1) i fane 4.2.')
 check(sinus_taylor(0.5, 1), 0.5, 'Med k = 1 er bare leddet x med, så sinus_taylor(0.5, 1) skal gi 0.5.')
 check(sinus_taylor(-2, 3), -0.9333333333333333, 'x kan være negativ. sinus_taylor(-2, 3) skal gi −2 + 8/6 − 32/120 ≈ −0.9333.')

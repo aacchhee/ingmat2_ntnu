@@ -47,7 +47,7 @@ $z=$ __[(1-t)**2+4*t]
 Hvor høyt er spissen etter 2 sekunder? _[9] cm.
 ```
 
-#### 4. Finn flaten fra to snitt
+#### 4. Finn flaten fra en parabel og en stigning
 
 ```{.math-exercise}
 #| label: felles-surfaces-hand-choose-surface
