@@ -78,21 +78,37 @@ jobs:
       # Any other error stops here, so the main site never replaces the preview by mistake.
       - name: Look for an earlier publish
         id: published
-        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/gh-pages" \
             --jq '[.[] | select(.ref == "refs/heads/gh-pages")] | length')
           echo "exists=$([ "$count" = 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - name: Read the current development preview before replacing the main site
+      - name: Read the previous release for open tabs
         if: steps.published.outputs.exists == 'true'
         uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: published
-          sparse-checkout: previews/courses
+          sparse-checkout: ${{ github.ref == 'refs/heads/dev' && 'previews/courses' || '' }}
           persist-credentials: false
+      # An old tab can still request a worker or a 3D figure after publication.
+      # Carry over only directories missing from this release, for one generation.
+      - name: Keep previous packages available to open pages
+        if: steps.published.outputs.exists == 'true'
+        run: |
+          previous=published
+          if [ "$GITHUB_REF" = refs/heads/dev ]; then previous=published/previews/courses; fi
+          for course in site/ima?????; do
+            old="$previous/${course#site/}"
+            for dir in "$old"/site_libs/* "$old"/site_libs/quarto-contrib/* "$old"/figures/*; do
+              target="$course/${dir#"$old/"}"
+              if [[ -d "$dir" && ! -e "$target" && ! -e "$dir/previous-release.txt" ]]; then
+                mv "$dir" "$target"
+                touch "$target/previous-release.txt"
+              fi
+            done
+          done
       - name: Keep the development preview with the new main site
         if: github.ref == 'refs/heads/main'
         run: |
