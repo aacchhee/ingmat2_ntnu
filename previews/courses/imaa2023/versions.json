@@ -1,0 +1,23 @@
+{
+  "build": 1797893894385,
+  "pages": {
+    "index.html": "959bb371c95e16bf",
+    "pages/felles-01-surfaces.html": "394e3df75675877a",
+    "pages/felles-02-partials.html": "21d9f9eae0c4461e",
+    "pages/felles-03-extrema.html": "7e94517bc03d400c",
+    "pages/felles-04-taylor.html": "9ef9cb3028fa927e",
+    "pages/guide-00-python.html": "3f1a8cde9bac140c",
+    "pages/optimisation-01-cost.html": "1fda57bed1fb22f4",
+    "pages/optimisation-02-minimum.html": "0861b0426aafbf7e",
+    "pages/optimisation-03-capacity.html": "a9aac754b3d452ff",
+    "pages/optimisation-04-profit.html": "bde244186f4b2497",
+    "pages/pde-01-solutions.html": "66697df81bcbde25",
+    "pages/pde-02-grid.html": "72c0d92292065f0c",
+    "pages/pde-03-transport.html": "ef30d971a59584bc",
+    "pages/pde-04-waves.html": "72f6670089f683b0",
+    "pages/pde-05-poisson1d.html": "1403ba155ed1486f",
+    "pages/pde-06-heat1d.html": "fc3c896f390a2e46",
+    "pages/pde-07-poisson2d.html": "0fb3249456cd302c",
+    "pages/pde-08-heat2d.html": "1d908c8d6c5d8f34"
+  }
+}

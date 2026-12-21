@@ -1,0 +1,23 @@
+{
+  "build": 1797893894385,
+  "pages": {
+    "index.html": "a298ee2eea6819ed",
+    "pages/discrete-01-pairs.html": "97a8064ddc4e2ccd",
+    "pages/discrete-02-choices.html": "4f580832342f08e5",
+    "pages/discrete-03-paths.html": "8458f5fcb88aa938",
+    "pages/discrete-04-sequence.html": "ec034b40853f339c",
+    "pages/felles-01-surfaces.html": "3c0fc3c7d4c3af6e",
+    "pages/felles-02-partials.html": "b1d09dc8771e9053",
+    "pages/felles-03-extrema.html": "592bad92ae25b069",
+    "pages/felles-04-taylor.html": "7ad07fc476560328",
+    "pages/guide-00-python.html": "9765f3ca697a7177",
+    "pages/pde-01-solutions.html": "abe76ba200c441b7",
+    "pages/pde-02-grid.html": "77c8e3ae81706fb7",
+    "pages/pde-03-transport.html": "ef7b31ac39175bed",
+    "pages/pde-04-waves.html": "13136872ff391134",
+    "pages/pde-05-poisson1d.html": "6d30892c163a15b8",
+    "pages/pde-06-heat1d.html": "e7bfa4adf8549576",
+    "pages/pde-07-poisson2d.html": "c074efea9661ff3d",
+    "pages/pde-08-heat2d.html": "edfbc175be783a20"
+  }
+}
