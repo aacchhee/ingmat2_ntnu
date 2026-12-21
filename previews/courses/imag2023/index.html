@@ -174,7 +174,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Partielle differensialligninger (prøveinnhold)</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -182,26 +182,38 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/pde-01-field.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperaturfelt</span></a>
+  <a href="./pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/pde-02-mesh.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Avstand mellom målepunkter</span></a>
+  <a href="./pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/pde-03-slope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Endring langs en stav</span></a>
+  <a href="./pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/pde-04-diffusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varmefordeling</span></a>
+  <a href="./pages/pde-04-rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/pde-05-flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/pde-06-string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -293,7 +305,7 @@ ul.task-list li input[type="checkbox"] {
 
 <p><a href="../" class="all-courses">← Alle emner</a></p>
 <p><a href="./pages/guide-00-python.html">Python i nettleseren</a> · <a href="#felles">Fellesmodul</a> · <a href="#pde">Partielle differensialligninger</a> · <a href="#optimisation">Optimering</a></p>
-<p>Velg et kapittel i tabellene. I <strong>Basic python</strong> kan du prøve deg på oppgavene og få tilbakemelding. Modulene merket <em>Prøveinnhold</em> er under utvikling.</p>
+<p>Velg et kapittel i tabellene. I <strong>Basic python</strong> kan du prøve deg på oppgavene og få tilbakemelding.</p>
 <div class="course-overview">
 <section id="felles" class="level2">
 <h2 class="anchored" data-anchor-id="felles">Fellesmodul</h2>
@@ -331,7 +343,6 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="pde" class="level2">
 <h2 class="anchored" data-anchor-id="pde">Partielle differensialligninger</h2>
-<p><em>Prøveinnhold · Kapitlene er under utvikling og dekker ennå ikke pensum.</em></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -342,24 +353,34 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/pde-01-field.html" aria-label="Partielle differensialligninger 1 – Temperaturfelt">1</a></td>
-<td style="text-align: left;"><strong>Hvordan varierer temperaturen langs en stav?</strong></td>
-<td style="text-align: left;">En temperatur kan avhenge av både sted og tid.</td>
+<td style="text-align: left;"><a href="./pages/pde-01-readings.html" aria-label="Partielle differensialligninger 1 – Partielle differensialligninger og løsninger">1</a></td>
+<td style="text-align: left;"><strong>Hvorfor kan den ene enden av en stav være kald når den andre er varm?</strong></td>
+<td style="text-align: left;">Vi utleder varmeligningen og sjekker en foreslått løsning mot ligningen, starttemperaturen og verdiene ved endene.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/pde-02-mesh.html" aria-label="Partielle differensialligninger 2 – Avstand mellom målepunkter">2</a></td>
-<td style="text-align: left;"><strong>Hvor langt er det mellom målepunktene?</strong></td>
-<td style="text-align: left;">Vi deler en strekning i like lange intervaller.</td>
+<td style="text-align: left;"><a href="./pages/pde-02-grid.html" aria-label="Partielle differensialligninger 2 – Endelige differanser og Poissons ligning">2</a></td>
+<td style="text-align: left;"><strong>Hvordan kan vi finne temperaturen mellom to målepunkter?</strong></td>
+<td style="text-align: left;">Vi undersøker feilen i endelige differanser og løser Poissons ligning for en stav med ujevn oppvarming.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/pde-03-slope.html" aria-label="Partielle differensialligninger 3 – Endring langs en stav">3</a></td>
-<td style="text-align: left;"><strong>Hvor raskt endrer temperaturen seg fra sted til sted?</strong></td>
-<td style="text-align: left;">Vi deler temperaturforskjellen på avstanden mellom målepunktene.</td>
+<td style="text-align: left;"><a href="./pages/pde-03-plate.html" aria-label="Partielle differensialligninger 3 – Laplaces og Poissons ligninger i en plate">3</a></td>
+<td style="text-align: left;"><strong>Hvor bør vi plassere et varmeelement for å varme opp midten av en plate?</strong></td>
+<td style="text-align: left;">Vi setter opp og løser ligningssystemer for Laplaces og Poissons ligninger og kontrollerer temperaturkartet.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/pde-04-diffusion.html" aria-label="Partielle differensialligninger 4 – Varmefordeling">4</a></td>
-<td style="text-align: left;"><strong>Hva kan målinger på hver side fortelle oss?</strong></td>
-<td style="text-align: left;">Ved jevn varmeledning uten varmekilder i en ensartet stav i likevekt varierer temperaturen lineært.</td>
+<td style="text-align: left;"><a href="./pages/pde-04-rod.html" aria-label="Partielle differensialligninger 4 – Varmeligningen og Eulers metode">4</a></td>
+<td style="text-align: left;"><strong>Hvor raskt kjøles ulike materialer ned?</strong></td>
+<td style="text-align: left;">Vi velger stabile tidssteg for Eulers metode og sammenligner med en analytisk løsning av varmeligningen.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/pde-05-flow.html" aria-label="Partielle differensialligninger 5 – Transportligningen og oppstrømsmetoden">5</a></td>
+<td style="text-align: left;"><strong>Vil en måler i et rør varsle når et utslipp passerer?</strong></td>
+<td style="text-align: left;">Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/pde-06-string.html" aria-label="Partielle differensialligninger 6 – Bølgeligningen og stående bølger">6</a></td>
+<td style="text-align: left;"><strong>Kan en streng være rett og likevel være i bevegelse?</strong></td>
+<td style="text-align: left;">Vi beregner utslag fra startform og starthastighet, studerer refleksjon og finner knutepunkter i stående bølger.</td>
 </tr>
 </tbody>
 </table>

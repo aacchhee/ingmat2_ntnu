@@ -30,7 +30,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../pages/pde-01-field.html" rel="next">
+<link href="../pages/pde-01-readings.html" rel="next">
 <link href="../pages/felles-03-extrema.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -318,7 +318,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">Partielle differensialligninger (prøveinnhold)</span></a>
+ <span class="menu-text">Partielle differensialligninger</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -326,26 +326,38 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/pde-01-field.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Temperaturfelt</span></a>
+  <a href="../pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/pde-02-mesh.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Avstand mellom målepunkter</span></a>
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/pde-03-slope.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Endring langs en stav</span></a>
+  <a href="../pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../pages/pde-04-diffusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Varmefordeling</span></a>
+  <a href="../pages/pde-04-rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
   </div>
 </li>
       </ul>
@@ -1010,7 +1022,7 @@ P_{2k}(x)=\sum_{j=0}^{k-1}(-1)^j\frac{x^{2j+1}}{(2j+1)!}=x-\frac{x^3}{3!}+\frac{
 </div>
 </div>
 <div class="lesson-related">
-<p><strong>Se også</strong> · <a href="../pages/felles-02-partials.html#gradient">Gradient</a> · <a href="../pages/felles-03-extrema.html#critical-points">Kritiske punkter</a></p>
+<p><strong>Se også</strong> · <a href="../pages/felles-02-partials.html#gradient">Gradient</a> · <a href="../pages/felles-03-extrema.html#critical-points">Kritiske punkter</a> · <a href="../pages/pde-02-grid.html#second-derivative">Numerisk derivasjon</a></p>
 </div>
 
 
@@ -1576,8 +1588,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../pages/pde-01-field.html" class="pagination-link" aria-label="1 – Temperaturfelt">
-        <span class="nav-page-text">1 – Temperaturfelt</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../pages/pde-01-readings.html" class="pagination-link" aria-label="1 – Partielle differensialligninger og løsninger">
+        <span class="nav-page-text">1 – Partielle differensialligninger og løsninger</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
