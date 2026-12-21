@@ -42,7 +42,7 @@ $f(0,1)=$ _[1] cm.
 
 #### Tre steder langs en rett linje
 
-Du kan kjøre koden her på siden. Se [Kjør Python-kode](guide-00-python.qmd#run) i matematikkverkstedet hvis du trenger hjelp til å komme i gang.
+Du kan kjøre koden her på siden. Se [Python i nettleseren](guide-00-python.qmd#run) hvis du trenger hjelp til å komme i gang.
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}
