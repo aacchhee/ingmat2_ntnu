@@ -187,7 +187,7 @@ Gå tilbake til platen. Bruk tallet du fant foran $h^3$ til å legge ett ledd ti
 | 2 | 1,04875 | $+0{,}0588$ |
 | 3 | 1,0488125 | $-0{,}0037$ |
 
-Her kommer vi innenfor én millimeter med andre orden. Er det alltid lurt å ta med flere ledd?
+Her kommer vi innenfor én millimeter med andre orden. Nær utviklingspunktet gir flere ledd ofte et bedre anslag. Lenger unna kan feilen øke når vi tar med et ledd til.
 
 ::: {.reading-step title="Gå i dybden · Når gir tangenten et bedre anslag enn andre orden?"}
 

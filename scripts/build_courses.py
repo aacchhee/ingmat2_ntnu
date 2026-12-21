@@ -97,6 +97,7 @@ def prepare(code, work, modules, pages, preview=False):
         shutil.copytree(ROOT / folder, work / folder)
     (work / "scripts").mkdir()
     shutil.copy2(ROOT / "scripts/figure-scripts.lua", work / "scripts")
+    shutil.copy2(ROOT / "scripts/reading-modes.lua", work / "scripts")
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
     if not any(m["name"] == "felles/g" for m in modules):

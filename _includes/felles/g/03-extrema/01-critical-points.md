@@ -237,11 +237,13 @@ $$
 
 Tallene $n$ og $m$ kan være hvilke som helst heltall. Vi kan kombinere hver løsning for $x$ med hver løsning for $y$.
 
+::: {.table-responsive}
 | Punkt | $\sin x$ | $\cos y$ | Sum | Hva ser vi? |
 |---|---:|---:|---:|---|
 | $(\pi/2,0)$ | $1$ | $1$ | $2$ | To topper gir en topp |
 | $(-\pi/2,-\pi)$ | $-1$ | $-1$ | $-2$ | To bunner gir en bunn |
 | $(\pi/2,-\pi)$ | $1$ | $-1$ | $0$ | Topp i ett snitt og bunn i det andre gir en sadel |
+:::
 
 Se for deg de tre høydene før du kjører. I koden hører første tall i `xp` til første tall i `yp`, og slik fortsetter det.
 

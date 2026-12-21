@@ -160,6 +160,12 @@ Legg to linjaler gjennom $(2,3)$ på kartet, én parallelt med hver akse. Vri de
 
 Langs disse to linjalene krummer flaten minst og mest. Målt med samme lengdeenhet er de andrederiverte $-1$ og $-3$. Disse tallene kalles *egenverdiene* til hessematrisen. Pilene langs de to linjalene kalles *egenvektorer*. Begge snittene krummer nedover. Høyden faller mest langs den andre linjalen.
 
+Når vi ganger en *egenvektor* $\vec v$ med matrisen $H$, får vi samme pil ganget med et tall $\lambda$. Tallet kalles *egenverdien*. Vi skriver
+
+$$
+H\vec v=\lambda\vec v,\qquad \vec v\ne\vec 0.
+$$
+
 For en symmetrisk hessematrise kan vi alltid velge to slike akser. I det valgte punktet blir de blandede andrederiverte null i de nye koordinatene. Det å velge akser på denne måten kalles *diagonalisering*.
 
 ::: {.reading-step title="Gå i dybden · Sjekk retningene med matrisen"}
@@ -176,7 +182,7 @@ $$
 \end{aligned}
 $$
 
-Vi fikk den samme pilen ganget med et tall. Når dette skjer for en pil med lengde større enn null, kalles pilen en *egenvektor* og tallet en *egenverdi*. Her er egenverdien $-1$.
+Her er egenverdien $-1$. Pilen snur og beholder lengden.
 
 Prøv samme regnestykke med den andre pilen.
 

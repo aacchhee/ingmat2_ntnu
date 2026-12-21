@@ -4,7 +4,7 @@
 
 ### Hvordan måler vi temperaturen på platen? {#electrical}
 
-På [temperaturkartet](#match-maps) har mange steder samme temperatur. Hvordan kan vi sjekke modellen i ett bestemt punkt? Vi fester en elektrisk føler der og måler spenningen over den.
+I [modellen for platen](#match-maps) har mange steder samme temperatur. Hvordan kan vi sjekke modellen i ett bestemt punkt? Vi fester en elektrisk føler der og måler spenningen over den.
 
 Strømmen gjennom føleren er $0{,}01$ ampere (A). Voltmeteret viser $1{,}10$ volt (V). Vi trenger to regnestykker for å gå fra volt til grader.
 

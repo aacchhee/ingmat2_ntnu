@@ -182,7 +182,7 @@ $$
 T(x,y)=40-(x-1)^2-(y+1)^2.
 $$
 
-Her er $x$ og $y$ målt i cm, og $T$ er målt i °C. Begge kvadratene er minst null. Den største temperaturen får vi når begge er null samtidig. Løs $x-1=0$ og $y+1=0$ før du ser på kartet. I hvilken del av platen venter du å finne det varmeste punktet?
+Her er $x$ og $y$ målt i cm, og $T$ er målt i °C. Begge kvadratene er minst null. Den største temperaturen får vi når begge er null samtidig. Hvor ligger det varmeste punktet? Merk det av på en skisse av platen.
 
 ::: {.reading-step title="Gå i dybden · Flytt den varmeste delen av platen"}
 

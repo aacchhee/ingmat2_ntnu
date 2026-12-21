@@ -1,5 +1,6 @@
 ---
 title: "1 – Funksjoner av flere variabler"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---

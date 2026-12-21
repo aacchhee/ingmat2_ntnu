@@ -44,7 +44,7 @@ $$
 | $1$ | $0$ | Vannrett tangent |
 | $2$ | $3$ | Høyre endepunkt |
 
-Punktet $x=-1/3$ er en lokal topp fordi $f''(-1/3)=6(-1/3)-2=-4$. Den ligger på omtrent $1{,}19$, lavere enn høyden $3$ helt til høyre. Den globale minimumsverdien er $-9$ og den globale maksimumsverdien er $3$.
+Ved $x=-1/3$ er $f''(-1/3)=-4$. Her har vi en lokal topp. Den ligger på omtrent $1{,}19$, lavere enn høyden $3$ helt til høyre. Den globale minimumsverdien er $-9$ og den globale maksimumsverdien er $3$.
 
 I koden er `kandidater` den første kolonnen i tabellen. NumPy regner ut $f$ for alle fire i ett kall. Hvilke to prikker venter du å finne øverst og nederst?
 

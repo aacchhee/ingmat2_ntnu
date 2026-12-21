@@ -1,5 +1,6 @@
 ---
 title: "3 – Kritiske punkter og optimering"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---

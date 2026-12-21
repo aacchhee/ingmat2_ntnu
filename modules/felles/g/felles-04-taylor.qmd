@@ -1,5 +1,6 @@
 ---
 title: "4 – Taylors teorem"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---
