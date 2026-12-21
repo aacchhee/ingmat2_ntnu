@@ -21,7 +21,7 @@ py-exercise:
   feedback: true
 
 ai-feedback:
-  policy-files: feedback/basic-python.yml
+  policy-files: [feedback/basic-python.yml, feedback/investigations.yml]
   policy:
     py-exercise: basic-python
 

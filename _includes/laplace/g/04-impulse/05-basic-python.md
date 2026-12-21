@@ -197,7 +197,7 @@ Signalet i fane 4.3 hopper fra 0 til 1 ved $t=0$. Programmet finner transformen 
 ```{.pyodide-python}
 #| label: laplace-impulse-debug
 #| task: "Signalet i fane 4.3 hopper fra 0 til 1 ved t = 0. Programmet finner transformen av den deriverte f' på to måter. Den første bruker regelen for derivasjon med F(s) fra fane 4.3. Den andre leser av den skrå delen og impulsene 1, 3 og -8 i figuren der. De to tallene skal være like for hver s. For store s teller nesten bare det som skjer ved t = 0, så begge skal nærme seg 1. Startkoden gir i stedet en forskjell på nøyaktig 1. Hvilket signal har transform 1? Kjør også med s = 0,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

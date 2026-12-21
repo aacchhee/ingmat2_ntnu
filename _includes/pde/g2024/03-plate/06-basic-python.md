@@ -347,7 +347,7 @@ Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperat
 ```{.pyodide-python}
 #| label: pde-plate-debug
 #| task: "Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

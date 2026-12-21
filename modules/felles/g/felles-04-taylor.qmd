@@ -4,6 +4,8 @@ py-exercise:
   forbidden-imports: [sympy]
 ---
 
+[Ukesoppgave · Sykkelveien](#bike-error) – Hvor langt holder en rett linje?
+
 ::: {.panel-tabset}
 
 ## 4.1 Taylorpolynomer {#polynomials}

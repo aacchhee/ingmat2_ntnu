@@ -4,6 +4,8 @@ py-exercise:
   forbidden-imports: [sympy]
 ---
 
+[Ukesoppgave · Sykkelveien](#bike-readings) – Hvor ligger dammen?
+
 ::: {.panel-tabset}
 
 ## 1.1 Definisjoner {#definitions}

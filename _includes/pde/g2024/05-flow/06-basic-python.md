@@ -303,7 +303,7 @@ Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer kla
 ```{.pyodide-python}
 #| label: pde-flow-debug
 #| task: "Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 u = [0, 0, 0, 1, 0]
 print("Start:", u)

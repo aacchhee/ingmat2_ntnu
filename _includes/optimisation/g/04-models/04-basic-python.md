@@ -239,7 +239,7 @@ Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. 
 ```{.pyodide-python}
 #| label: optimisation-models-debug
 #| task: "Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

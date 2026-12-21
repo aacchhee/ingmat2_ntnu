@@ -253,7 +253,7 @@ Finn feilen og rett programmet. Kontroller at anslaget er null i startpunktet, p
 ```{.pyodide-python}
 #| label: felles-taylor-log-step-debug
 #| task: "Programmet skal anslå ln(x) med Taylorpolynomet av andre orden rundt x0 = 1. Det gir 0,5 i startpunktet og positive svar på begge sider av 1. Finn feilen og test fortegnene. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Anslaget ved x = 1 skulle vært null.
 def log_anslag(x):
     h = x

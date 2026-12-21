@@ -232,7 +232,7 @@ Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekke
 ```{.pyodide-python}
 #| label: laplace-filters-debug
 #| task: "Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

@@ -303,7 +303,7 @@ Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i mid
 ```{.pyodide-python}
 #| label: pde-string-debug
 #| task: "Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er ν=1, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Etter rettingen kan du la løkken gå til og med steg 8. Da skal strengen ha samme form som ved start. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 forrige = [0, 0, 2, 0, 0]
 u = [0, 1, 0, 1, 0]

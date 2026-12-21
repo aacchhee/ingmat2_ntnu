@@ -247,7 +247,7 @@ Programmet spalter $Y(s)=(2s^2+7s+9)/(s(s+1)(s+3))$ fra fane 3.2 i delbrøker. D
 ```{.pyodide-python}
 #| label: laplace-inverse-debug
 #| task: "Programmet spalter Y(s)=(2s^2+7s+9)/(s(s+1)(s+3)) fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i y(0)=2 med stigning y'(0)=-1 og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise y(0)=0 og y'(0)=0. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import math
 

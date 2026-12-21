@@ -18,7 +18,7 @@ Listen `naboer` inneholder bare indre naboer. For hvert punkt er resten av de fi
 ```{.pyodide-python}
 #| label: pde-plate-source-position
 #| task: "En plate på 4 cm × 4 cm har 20 °C på alle kanter, h=1 cm og ni indre punkter. Sammenlign en varmekilde med q=30 °C/cm² i punkt 0, 1 eller 4. Hvilke gir minst 30 grader i midten? Finn q for 30 grader med kilden i punkt 1."
-#| feedback-policy: basic-python
+#| feedback-policy: pde-investigation
 import numpy as np
 
 naboer = [[1, 3],    [0, 2, 4],    [1, 5],

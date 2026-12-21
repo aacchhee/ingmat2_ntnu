@@ -277,8 +277,8 @@ Quarto kjører modelløsningen og hver vanlig feil mot testene når siden bygges
 også i `quarto preview`, og stopper med oppgavens etikett hvis de ikke stemmer.
 
 Skriv én test per linje under `## TESTS ##`, for eksempel
-`check(dobbel(3), 6)`. Legg til et hint når det forklarer fremgangsmåten:
-`check(dobbel(3), 6, "Legg tallet til seg selv.")`. Uten hint viser
+`check(dobbel(3), 6)`. En kort melding kan si hvilken kontroll som feilet.
+`check(dobbel(3), 6, "Kontroller resultatet for inndata 3.")`. Uten melding viser
 oppgaven forventet verdi og hva funksjonen ga. Bruk `tol=` for å
 endre toleransen. Den er vanligvis `1e-8` ganger den største av 1 og
 absoluttverdien av fasiten. Hver setning der teller
@@ -308,11 +308,13 @@ en knapp for KI-tilbakemelding. Behold `#| task:` og legg den matematiske
 beskrivelsen rett før kodeblokken under samme overskrift. Det gjelder også
 feilsøking og ukesoppgaver.
 
-[`feedback/basic-python.yml`](feedback/basic-python.yml) beskriver fire nivåer
-av hjelp. Alle `py-exercise`-oppgaver bruker disse nivåene. I kodevinduene
-for feilsøking og i de seks ukesoppgavene i PDE på Gjøvik velger du
-samme opplegg med `#| feedback-policy: basic-python`. De gjennomgåtte
-eksemplene bruker standardinnstillingene i CTM.
+[`feedback/basic-python.yml`](feedback/basic-python.yml) gir fire nivåer
+av hjelp for vurderte Python-oppgaver. I kodevinduer velger du en av
+[veiledningene for åpne oppgaver](feedback/investigations.yml) med
+`#| feedback-policy:`. Bruk `python-debugging` til feilsøking,
+`measurement-study` til målingene på sykkelveien og `pde-investigation`
+til ukesoppgavene i PDE på Gjøvik. De gjennomgåtte eksemplene bruker
+standardinnstillingene i CTM.
 
 `reset-on-run: false` lar studenten prøve koden mellom hintene. Etter nivå
 fire gjentas samme nivå. På alle nivåer ber vi KI om å veilede studenten

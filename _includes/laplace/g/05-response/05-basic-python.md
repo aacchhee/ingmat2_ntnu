@@ -237,7 +237,7 @@ Programmet skal finne forsterkningen $K$ og faseforskyvningen når en sinus med 
 ```{.pyodide-python}
 #| label: laplace-response-debug
 #| task: "Programmet skal finne forsterkningen K og faseforskyvningen når en sinus med vinkelfrekvens ω går gjennom systemet H(s)=10/(s^2+4s+4) fra fane 5.4. Utskriften skal stemme med tabellen der. For ω=1 skal K bli 2 og fasen -53,1 grader. For ω=2 skal K bli 1,25 og fasen -90 grader. Finn ut hvorfor bare raden for ω=0 stemmer, og hvorfor fasen alltid blir null. Kjør også med ω=4. Da skal K bli 0,5 og fasen ligge mellom -90 og -180 grader. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import math
 

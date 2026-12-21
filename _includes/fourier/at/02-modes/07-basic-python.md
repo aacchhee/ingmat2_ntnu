@@ -217,7 +217,7 @@ Strengen i fane 2.4 er festet i begge ender. Den starter med formen $g(x)=\sin(4
 ```{.pyodide-python}
 #| label: fourier-modes-debug
 #| task: "Strengen i fane 2.4 er festet i begge ender. Den starter med formen g(x) = sin(4πx) - 3 sin(πx) for 0 < x < 1. Der leste vi av b_1 = -3 og b_4 = 1, mens b_2 og b_3 er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til a = 1. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen g(x) = x/2 fra fane 2.5. Da skal du få omtrent 0,318 for n = 1 og -0,159 for n = 2. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

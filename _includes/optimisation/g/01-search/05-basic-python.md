@@ -253,7 +253,7 @@ Vi bruker gittersøket fra fane 1.3 på skålen fra oppgave 5, $f(x,y)=(x-1)^2+(
 ```{.pyodide-python}
 #| label: optimisation-search-debug
 #| task: "Vi bruker gittersøket fra fane 1.3 på skålen fra oppgave 5, $f(x,y)=(x-1)^2+(y-2)^2+4$. Bunnen ligger i $(1,2)$ og har høyden 4. Ingen punkter i skålen ligger lavere. Med fem verdier fra $-1$ til $3$ på hver akse er bunnen med i gitteret. Programmet skal derfor finne høyden 4, men skriver ut 0. Finn ut hvorfor søket svarer med en høyde som ingen av punktene i gitteret har. Kjør også med `n = 4`. Da ligger bunnen mellom gitterpunktene, og svaret skal bli større enn 4. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 import numpy as np
 

@@ -49,7 +49,9 @@ plt.show()
 
 `"o-"` ber Python tegne både prikker og linjer. De fire prikkene gir bare tre mellomrom. Bytt ut `4` med `31`. Nå er det 30 mellomrom på 3 sekunder, altså $0{,}1$ s mellom hvert bilde. Hvor på kurven ser du forskjellen best?
 
-#### Hvorfor blir det en dam på sykkelveien? {#bike-readings}
+#### Ukesoppgave · Sykkelveien {#bike-readings}
+
+**Hvor ligger dammen?**
 
 Etter regn blir det stående vann langs kanten av en sykkelvei. Før kommunen legger ny asfalt, vil den vite hvor søkket ligger. Vi setter et merke for hver meter målt vannrett langs kanten og bruker en laser til å måle høydene over et fast referansenivå.
 
@@ -63,6 +65,8 @@ Med `np.array` kan du skrive inn tallene fra måleboka. Første avstand hører s
 
 ```{.pyodide-python}
 #| label: felles-surfaces-bike-readings
+#| task: "Les fem simulerte høyder i mm med én meters mellomrom langs en sykkelvei. Finn laveste merke og høydeforskjellen fra start. Undersøk hva som skjer med grafen når alle høydene øker med 50 mm. Skill måling fra antatt forløp mellom merkene."
+#| feedback-policy: measurement-study
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -76,9 +80,9 @@ plt.grid()
 plt.show()
 ```
 
-Ved 2 m får vi $-16$ mm. Legg 50 til alle høydene ved å skrive `h = h + 50` før `print`. Hvorfor blir grafen den samme? Prikkene viser det vi har målt. Mellom prikkene vet vi foreløpig bare hva vi har tegnet.
+Legg 50 til alle høydene ved å skrive `h = h + 50` før `print`. Hva endrer seg i figuren? Forklar hvorfor. Hvilken del av grafen viser målinger, og hvilken del har vi lagt til selv?
 
-Vi følger søkket videre i uke 2, 3 og 4. Du kan også prøve med egne høyder målt med én meters mellomrom.
+Ta vare på skissen. Vi følger søkket videre i uke 2, 3 og 4. Du kan også prøve med egne høyder målt med én meters mellomrom.
 
 #### En hel runde
 

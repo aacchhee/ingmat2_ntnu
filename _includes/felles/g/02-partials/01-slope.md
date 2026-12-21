@@ -52,14 +52,18 @@ $$
 g'(s)=-0{,}06-0{,}06s,\qquad g'(0)=-0{,}06.
 $$
 
-#### Sykkelveien · hvilken vei renner vannet? {#bike-slopes}
+#### Ukesoppgave · Sykkelveien {#bike-slopes}
 
-Vi går langs kanten av sykkelveien fra uke 1. Se bare på fallet langs kanten. Fra første til andre merke går vi $1004-1016=-12$ mm på én meter. Hva skjer på den andre siden av dammen?
+**Hvilken vei renner vannet?**
+
+Vi går langs kanten av sykkelveien fra uke 1. Se bare på fallet langs kanten. Hvor mange millimeter endrer høyden seg fra første til andre merke? Hva skjer på den andre siden av dammen?
 
 `np.diff(h)` trekker hver høyde fra den neste. Gjett hvor mange svar du får fra fem målinger før du kjører koden.
 
 ```{.pyodide-python}
 #| label: felles-partials-bike-slopes
+#| task: "Bruk fem høyder i mm og avstander i m til å finne stigningen på hvert intervall og hvor vannet samler seg langs kanten. Skill gjennomsnitt fra lokal stigning. Undersøk hva som endres når den midterste høyden øker fra 1000 til 1005 mm."
+#| feedback-policy: measurement-study
 import numpy as np
 
 x = np.array([0, 1, 2, 3, 4])                 # m
@@ -68,7 +72,7 @@ stigning = np.diff(h) / np.diff(x)
 print("Stigning (mm/m):", stigning)
 ```
 
-Vi får fire stigningstall, ett per strekning. De to første er negative og de to siste positive. Følger vi de rette linjene mellom merkene, renner vannet mot merket ved 2 m fra begge sider. Er $-4$ eller $7$ stigningen akkurat ved merket? Begge er gjennomsnitt over en hel meter. De to linjestykkene møtes i en knekk. Målingene alene forteller oss ikke hvor bratt veien er akkurat der.
+Tegn en pil for hver meter som viser hvilken vei vannet vil renne hvis veien er rett mellom merkene. Hvor møtes pilene? Kan du bruke noen av stigningstallene som stigning **akkurat** i dette punktet? Begrunn svaret.
 
 Bytt den midterste høyden fra 1000 til 1005. Hvilke to stigningstall endrer seg? Hvor samler vannet seg nå?
 

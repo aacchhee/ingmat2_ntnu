@@ -207,7 +207,7 @@ Finn feilen og rett den. Kontroller alle tre målingene. Hvorfor ville det vært
 ```{.pyodide-python}
 #| label: felles-surfaces-debug
 #| task: "Programmet skal vise x, y og høyden g(x,y) = x^2 + 2y i cm. Det skriver 6 cm i stedet for 5 cm ved (1,2). Finn feilen og sjekk alle tre målingene. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Høyden i punktet (1, 2) blir feil.
 def mal(x, y):
     return x**2 + 2*y

@@ -4,6 +4,8 @@ py-exercise:
   forbidden-imports: [sympy]
 ---
 
+[Ukesoppgave · Sykkelveien](#bike-slopes) – Hvilken vei renner vannet?
+
 ::: {.panel-tabset}
 
 ## 2.1 Stigning langs en retning {#slope}

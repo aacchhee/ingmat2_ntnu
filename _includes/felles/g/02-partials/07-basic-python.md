@@ -217,7 +217,7 @@ I et punkt er gradienten $(3,4)$. En landmåler tegner først pilen $(3,4)$ og d
 ```{.pyodide-python}
 #| label: felles-partials-debug
 #| task: "I et punkt er gradienten (3,4). Programmet skal regne ut stigningen per meter. Pilene (3,4) og (6,8) peker samme vei, men vi får 1.0 og 0.5. Finn feilen, rett den og sjekk svaret mot lengden av gradienten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Programmet gir ulik stigning for to piler i samme retning.
 def stigning_per_meter(vx, vy):
     lengde = vx**2 + vy**2

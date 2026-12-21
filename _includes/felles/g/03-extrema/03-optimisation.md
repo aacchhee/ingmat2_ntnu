@@ -81,18 +81,22 @@ Se på $f(x)=1/x$ for $0<x<1$. Velg for eksempel $x=1/2$. Da er verdien $2$.
 
 Begge grepene virker for **hvert eneste** tillatte $x$. Derfor finnes verken en største eller en minste verdi. Dette intervallet er åpent, så ekstremalverdisetningen gir oss ingen garanti.
 
-#### Sykkelveien · hvor skal vi måle tettere? {#bike-minimum}
+#### Ukesoppgave · Sykkelveien {#bike-minimum}
 
-Merket ved 2 m lå lavest av de fem langs veikanten. En ingeniør foreslår en glatt modell for høyden i millimeter når $x$ er avstanden i meter,
+**Hvor bør vi måle tettere?**
+
+Finn det laveste av de fem merkene langs veikanten ved hjelp av målingene i koden. En ingeniør foreslår en glatt modell for høyden i millimeter når $x$ er avstanden i meter,
 
 $$
 H(x)=1000+5(x-1{,}8)^2,\qquad 0\le x\le 4.
 $$
 
-Hvor har modellen sitt minimum? Se etter hvor kvadratet blir null. Sjekk så hvor godt modellen passer til de fem simulerte målingene. Hva betyr et positivt avvik her?
+Hvor har modellen sitt minimum? Sjekk så hvor godt modellen passer til de fem simulerte målingene. Hva betyr et positivt avvik her?
 
 ```{.pyodide-python}
 #| label: felles-extrema-bike-minimum
+#| task: "Sammenlign fem målte høyder i mm med H(x) = 1000 + 5*(x - 1.8)**2 for x fra 0 til 4 m. Finn minimum og tolk avvik og avrunding. Vurder om målinger ved 1.6, 1.8 og 2.0 m med en oppløsning på én mm skiller høydene."
+#| feedback-policy: measurement-study
 import numpy as np
 
 x = np.array([0, 1, 2, 3, 4])
@@ -103,7 +107,9 @@ print("Målt minus modell (mm):", np.round(avvik, 1))
 print("Største absolutte avvik (mm):", round(np.max(abs(avvik)), 1))
 ```
 
-Ved 1 m ligger målingen $0{,}8$ mm over modellen. Avrunding til nærmeste millimeter kan forklare høyst $0{,}5$ mm av dette. Selv om alle avvikene er under én millimeter, ligger modellens bunn 20 cm før det laveste merket. Hvor ville du målt på nytt? Prøv for eksempel 1,6 m, 1,8 m og 2,0 m i formelen. De to ytterste høydene ligger bare $0{,}2$ mm over bunnen. Hva skjer hvis vi avrunder alle tre til nærmeste millimeter?
+Hvilket merke gir størst absolutt avvik? Kan avrunding til nærmeste millimeter alene forklare avviket?
+
+Kommunen vil måle på nytt ved 1,6 m, 1,8 m og 2,0 m. Bytt ut den første tallrekken i koden med disse tre avstandene. Fjern linjene fra og med `avvik =` og skriv ut `modell`. Sammenlign høydene før og etter avrunding til nærmeste millimeter. Hva vil du anbefale kommunen å gjøre?
 
 ### Fra et intervall til et område {#two-variables}
 

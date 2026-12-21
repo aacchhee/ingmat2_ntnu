@@ -4,6 +4,8 @@ py-exercise:
   forbidden-imports: [sympy]
 ---
 
+[Ukesoppgave · Sykkelveien](#bike-minimum) – Hvor bør vi måle tettere?
+
 ::: {.panel-tabset}
 
 ## 3.1 Kritiske punkter {#critical-points}

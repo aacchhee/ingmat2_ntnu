@@ -290,7 +290,7 @@ Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være
 ```{.pyodide-python}
 #| label: pde-grid-second-difference-debug
 #| task: "Kurven er $u(x)=x^2$. Vi anslår den andrederiverte ved $x=1$. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til $u(x)=x^4$. Da skal anslagene nærme seg $u''(1)=12$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 def andregrad(x):
     return x**2

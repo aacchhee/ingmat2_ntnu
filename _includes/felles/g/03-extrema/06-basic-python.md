@@ -269,7 +269,7 @@ I [3.2](#hessian) fant vi et sadelpunkt i origo for $f(x,y)=x^2+3xy+y^2$. Progra
 ```{.pyodide-python}
 #| label: felles-extrema-debug
 #| task: "Programmet klassifiserer origo for f(x,y)=x^2+3xy+y^2. Det skriver Lokalt minimum selv om svaret skal være Sadelpunkt. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
-#| feedback-policy: basic-python
+#| feedback-policy: python-debugging
 # Feilsøking. Startkoden har én feil.
 a, b, c = 2, 3, 2
 delta = a*c - b
