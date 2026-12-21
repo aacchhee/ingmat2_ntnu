@@ -1,0 +1,33 @@
+---
+title: "4 – Varmeligningen og Eulers metode"
+---
+
+Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.
+
+Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
+
+::: {.panel-tabset}
+
+## 4.1 Eulers metode {#euler}
+{{< include /_includes/pde/g/04-rod/01-euler.md >}}
+
+## 4.2 En varm flekk {#hot-spot}
+{{< include /_includes/pde/g/04-rod/02-hot-spot.md >}}
+
+## 4.3 Stabilitet {#stability}
+{{< include /_includes/pde/g/04-rod/03-stability.md >}}
+
+## 4.4 Måling av feil {#error}
+{{< include /_includes/pde/g/04-rod/04-error.md >}}
+
+## 4.5 Ukesoppgave {#weekly-problem}
+{{< include /_includes/pde/g/04-rod/05-weekly-problem.md >}}
+
+## 4.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/pde/g/04-rod/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Målinger](pde-01-readings.qmd#space-time) · [Transport i et rør](pde-05-flow.qmd#moving-profile)
+:::

@@ -1,1 +1,0 @@
-Staven er 8 meter lang. Ved start er temperaturen 10 °C i venstre ende og øker med 2 grader per meter. Vi holder tiden fast på $t=0$ og får startprofilen $u(x,0)=10+2x$. Ved høyre ende er temperaturen altså $10+2\cdot 8=26$ °C.
