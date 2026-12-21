@@ -2,6 +2,8 @@ import { chart, panel, slider, button, samples, axes, fmt, ink, rust, teal } fro
 
 const {sin, cos, sqrt, PI, abs, hypot} = Math;
 const degrees = PI / 180;
+// The lesson text and the Python cells call the tangent-plane mesh orange.
+const orange = "#cc6600";
 const scenes = {
   level: {
     title: "Skål og vannkant", view: "Skål", graph: "Vannkant sett ovenfra",
@@ -187,7 +189,7 @@ function surface(c, kind, view) {
         const x = a+k*step;
         for (const swap of [true,false]) {
           c.line([a-4*step,a+4*step].map(y =>
-            project(swap?x:y,swap?y:x,s.tangent(x,y))),rust,1.4);
+            project(swap?x:y,swap?y:x,s.tangent(x,y))),orange,1.4);
         }
       }
     }
