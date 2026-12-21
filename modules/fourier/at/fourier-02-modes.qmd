@@ -1,0 +1,34 @@
+---
+title: "2 – Sinusrekker, bølger og varme"
+---
+
+**Uke 2 av 5** · Vi kjenner formen på en streng mellom to faste ender. Hva kan en speiling av kurven fortelle oss om bevegelsen etter at vi slipper den? Vi skal også bruke den samme startformen i et forsøk med en metallstav.
+
+::: {.panel-tabset}
+
+## 2.1 Speiling {#reflection}
+{{< include /_includes/fourier/at/02-modes/01-reflection.md >}}
+
+## 2.2 Firkantbølge {#square-wave}
+{{< include /_includes/fourier/at/02-modes/02-square-wave.md >}}
+
+## 2.3 Trekant {#triangle}
+{{< include /_includes/fourier/at/02-modes/03-triangle.md >}}
+
+## 2.4 Streng {#string}
+{{< include /_includes/fourier/at/02-modes/04-string.md >}}
+
+## 2.5 Stav {#rod}
+{{< include /_includes/fourier/at/02-modes/05-rod.md >}}
+
+## 2.6 Plate {#plate}
+{{< include /_includes/fourier/at/02-modes/06-plate.md >}}
+
+## 2.7 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/fourier/at/02-modes/07-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Summen ved et sprang](fourier-01-series.qmd#jumps) · [Komplekse rekker](fourier-03-spectrum.qmd#complex-series) · [Plate med sinuskurve langs øvre kant](pde-07-poisson2d.qmd#matrix)
+:::

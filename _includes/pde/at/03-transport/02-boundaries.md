@@ -20,14 +20,14 @@ f(x-at) & x>at.
 \end{cases}
 $$
 
-I forsøket under er $f(x)=\sin x$ og $h(t)=2+\sin t$. I koden kaller vi $h$ for `randverdi`. Da er $f(0)=0$ og $h(0)=2$. Spranget mellom dem forplanter seg langs $x=at$. På hver side kan vi kontrollere ligningen ved å derivere. På selve linjen er løsningen diskontinuerlig. Vi får likevel en **svak løsning** fordi [bevaringsloven](pde-04-waves.qmd#pde-6-1) med fluks $au$ holder også når spranget passerer gjennom et intervall.
+I forsøket under er $f(x)=\sin x$ og $h(t)=2+\sin t$. I koden kaller vi $h$ for `randverdi`. Da er $f(0)=0$ og $h(0)=2$. Spranget mellom dem forplanter seg langs $x=at$. På hver side kan vi kontrollere ligningen ved å derivere. På selve linjen er løsningen diskontinuerlig. Vi får likevel en **svak løsning** fordi [bevaringsloven](pde-04-waves.qmd#conservation) med fluks $au$ holder også når spranget passerer gjennom et intervall.
 
 ### Oppgave om startverdier og randverdier
 
 Når merker vi endringen midt på strekningen? Sett $x=1/2$ i $x=at$. Signalet når midten ved $t=1/(2a)$, altså $t=0{,}5$ når $a=1$. Finn punktet i figuren. Hvilken av de to funksjonene bestemmer verdien like før og like etter dette tidspunktet?
 
-```{pyodide-python}
-#| label: pde-at-transport-boundary-values
+```{.pyodide-python}
+#| label: pde-transport-boundary-values
 import numpy as np
 import matplotlib.pyplot as plt
 

@@ -6,16 +6,16 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 
 ::: {.panel-tabset}
 
-## 5.1 Randverdier {#pde-8-1}
+## 5.1 Randverdier {#boundary-values}
 {{< include /_includes/pde/at/05-poisson1d/01-boundary-data.md >}}
 
-## 5.2 Fra punkter til matrise {#pde-8-2}
+## 5.2 Fra punkter til matrise {#matrix}
 {{< include /_includes/pde/at/05-poisson1d/02-matrix.md >}}
 
-## 5.3 Faste randverdier {#pde-8-4}
+## 5.3 Faste randverdier {#fixed-boundaries}
 {{< include /_includes/pde/at/05-poisson1d/03-fixed-boundaries.md >}}
 
-## 5.4 Kontroll mot kjent løsning {#pde-8-5}
+## 5.4 Kontroll mot kjent løsning {#exact-check}
 {{< include /_includes/pde/at/05-poisson1d/04-exact-solution.md >}}
 
 ## 5.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ Kjør eksemplene i hver teorifane ovenfra og ned. Etter omstart begynner du øve
 :::
 
 ::: {.lesson-related}
-**Se også** · [Numerisk derivasjon](pde-02-grid.qmd#pde-2-3) · [Fra Poissonligningen til varmeligningen](pde-06-heat1d.qmd#pde-9-2) · [Poisson i 2D](pde-07-poisson2d.qmd#pde-10-1)
+**Se også** · [Numerisk derivasjon](pde-02-grid.qmd#differences) · [Fra Poissonligningen til varmeligningen](pde-06-heat1d.qmd#space-to-time) · [Poisson i 2D](pde-07-poisson2d.qmd#grid)
 :::

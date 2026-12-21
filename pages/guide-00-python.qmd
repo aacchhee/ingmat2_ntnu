@@ -4,20 +4,20 @@ title: "Python i nettleseren"
 
 ::: {.panel-tabset}
 
-## Kjør Python-kode {#python-i-nettleseren}
+## Kjør Python-kode {#run}
 {{< include /_includes/site/all/00-python/01-run.md >}}
 
-## Svar i Basic python
+## Svar i Basic python {#exercises}
 {{< include /_includes/site/all/00-python/02-exercises.md >}}
 
-## Lagre og eksportere
+## Lagre og eksportere {#export}
 {{< include /_includes/site/all/00-python/03-export.md >}}
 
-## Feil og forbedringsforslag {#tilbakemelding}
+## Feil og forbedringsforslag {#feedback}
 {{< include /_includes/site/all/00-python/04-contribute.md >}}
 
 :::
 
 ::: {.lesson-related}
-**Se også** · [Kurveplott og flater](felles-01-surfaces.qmd#visualisering) · [Rutenett i NumPy](pde-02-grid.qmd#pde-2-2)
+**Se også** · [Kurveplott og flater](felles-01-surfaces.qmd#plotting) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
 :::

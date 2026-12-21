@@ -6,16 +6,16 @@ Når vi har transformert en ligning, kan vi ofte løse den ved å flytte ledd og
 
 ::: {.panel-tabset}
 
-## 3.1 Fra ligning til brøk {#ligning}
+## 3.1 Fra ligning til brøk {#fractions}
 {{< include /_includes/laplace/g/03-inverse/01-fractions.md >}}
 
-## 3.2 Ulike poler {#poler}
+## 3.2 Ulike poler {#distinct-poles}
 {{< include /_includes/laplace/g/03-inverse/02-distinct-poles.md >}}
 
-## 3.3 Gjentatte poler {#gjentatte}
+## 3.3 Gjentatte poler {#repeated-poles}
 {{< include /_includes/laplace/g/03-inverse/03-repeated-poles.md >}}
 
-## 3.4 Komplekse poler {#komplekse}
+## 3.4 Komplekse poler {#complex-poles}
 {{< include /_includes/laplace/g/03-inverse/04-complex-poles.md >}}
 
 ## 3.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ Når vi har transformert en ligning, kan vi ofte løse den ved å flytte ledd og
 :::
 
 ::: {.lesson-related}
-**Se også** · [Derivasjon i tid](laplace-02-rules.qmd#derivasjon) · [Enhetsimpulsen](laplace-04-impulse.qmd#dirac)
+**Se også** · [Derivasjon i tid](laplace-02-rules.qmd#differentiation) · [Enhetsimpulsen](laplace-04-impulse.qmd#dirac)
 :::

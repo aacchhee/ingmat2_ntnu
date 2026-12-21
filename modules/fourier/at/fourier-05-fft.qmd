@@ -1,0 +1,34 @@
+---
+title: "5 – Diskret fouriertransform og lyd"
+---
+
+**Uke 5 av 5** · Et opptak er en liste med tall. Hvordan kan vi finne ut hvilke toner som er med, og velge hvilken vi vil høre? Vi begynner med tre tall vi kan regne på for hånd. Deretter gjør vi det samme med 8000 lydprøver.
+
+::: {.panel-tabset}
+
+## 5.1 Prøvetaking {#sampling}
+{{< include /_includes/fourier/at/05-fft/01-sampling.md >}}
+
+## 5.2 DFT og invers {#dft}
+{{< include /_includes/fourier/at/05-fft/02-dft.md >}}
+
+## 5.3 Fra sum til integral {#integral}
+{{< include /_includes/fourier/at/05-fft/03-integral.md >}}
+
+## 5.4 Energi og konvolusjon {#energy}
+{{< include /_includes/fourier/at/05-fft/04-energy.md >}}
+
+## 5.5 Lytt til tonene {#listening}
+{{< include /_includes/fourier/at/05-fft/05-listening.md >}}
+
+## 5.6 Filtrering {#filtering}
+{{< include /_includes/fourier/at/05-fft/06-filtering.md >}}
+
+## 5.7 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/fourier/at/05-fft/07-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Effekt i en motstand](fourier-01-series.qmd#power) · [Konvolusjon](fourier-04-convolution.qmd#convolution)
+:::

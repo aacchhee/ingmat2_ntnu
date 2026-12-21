@@ -2,19 +2,18 @@
 
 Fullfør `lengde(a, b)`. Returner samlet lengde i km av to etapper på a og b km. Bytt ut `pass` med en linje som begynner med `return`.
 
-```{py-exercise}
-#| label: discrete-g-paths
+```{.py-exercise}
+#| label: discrete-paths-route-length
 #| caption: Veier i en graf
 #| task: Fullfør lengde(a, b). Returner samlet lengde i km av to etapper på a og b km.
-#| show-test-hints: true
 def lengde(a, b):
     pass
 
 ## TESTS ##
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 5) < 1e-8)(lengde(2, 3)), "Sjekk verdien av lengde(2, 3)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 6) < 1e-8)(lengde(5, 1)), "Sjekk verdien av lengde(5, 1)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 8) < 1e-8)(lengde(4, 4)), "Sjekk verdien av lengde(4, 4)."
-assert (lambda v: isinstance(v, __import__("numbers").Real) and not isinstance(v, bool) and abs(v - 3.5) < 1e-8)(lengde(1.5, 2)), "Ta med den halve kilometeren i summen."
+check(lengde(2, 3), 5, 'Her skal du finne hvor lang ruten er, ikke hvor mange kombinasjoner det finnes.')
+check(lengde(5, 1), 6)
+check(lengde(4, 4), 8)
+check(lengde(1.5, 2), 3.5, 'Ta med den halve kilometeren i summen.')
 
 ## RIGHT ##
 def lengde(a, b):
@@ -22,5 +21,5 @@ def lengde(a, b):
 
 ## WRONG ##
 def lengde(a, b):
-    return -1
+    return a*b
 ```

@@ -1,6 +1,6 @@
 ### Hvilken spenning får vi over kondensatoren?
 
-En kilde på 10 V kobles inn ved $t=0$. Før innkoblingen er strømmen i spolen og spenningen over kondensatoren null. Motstandene har $R_1=R_2=1\,\Omega$, induktansen er $L=1$ H og kapasitansen $C=1$ F.
+En kilde på 10 V kobles inn ved $t=0$. Før innkoblingen er strømmen i spolen og spenningen over kondensatoren null. Motstandene har $R_1=R_2=1\,\Omega$, induktansen er $L=1$ H og kapasitansen $C=1$ F. Verdiene er valgt for å gi enkle tall. Med $R_1=R_2=1\,\mathrm k\Omega$, $L=1$ H og $C=1\,\mu\mathrm F$ får vi de samme kurvene, men med tiden i millisekunder og strømmen i milliampere.
 
 ![](/_includes/laplace/g/04-impulse/rlc-circuit.svg){fig-alt="Kilde på 10 volt i serie med R1 og L, deretter R2 og C i parallell. Spenningen måles fra toppen av C til returledningen." width=527}
 
@@ -46,16 +46,18 @@ i_C(t)&=10e^{-t}\sin t.
 \end{aligned}
 $$
 
-[**Når slutter spenningen å stige?**]{#strom-og-spenning} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
+[**Når slutter spenningen å stige?**]{#current-voltage} I den første figuren ser du spenningen over tid. I den andre er den vannrette aksen spenningen og den loddrette aksen strømmen. Punktene viser samme tidspunkt. Sammenlign $t=\pi/4$ og $t=\pi$. Hva skjer med spenningen mens strømmen avtar og fortsatt er positiv?
 
 {{< include /_includes/laplace/g/04-impulse/circuit.html >}}
 
 Spenningen har sin første topp når strømmen skifter fortegn ved $t=\pi$. Strømmen selv har topp når $\cos t-\sin t$ først blir null, ved $t=\pi/4$. Senere topper er mindre på grunn av faktoren $e^{-t}$. Toppverdiene er omtrent $5{,}22$ V og $3{,}22$ A.
 
+Her er $3{,}22$ A bare strømmen inn i kondensatoren. Strømmen fra kilden går gjennom spolen og kan derfor ikke hoppe. Den starter på null, stiger til omtrent $6{,}04$ A ved $t=\pi/2$ og nærmer seg deretter $10/(R_1+R_2)=5$ A. Spenningen $v_C$ kan heller ikke hoppe, så ved start får verken $R_2$ eller kondensatoren strøm.
+
 Tegn først de to formlene mot tid. Finn punktet der strømmen går fra positiv til negativ. Hvor på spenningskurven er du da?
 
-```{pyodide-python}
-#| label: laplace-kretskurver
+```{.pyodide-python}
+#| label: laplace-impulse-circuit-curves
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -75,10 +77,10 @@ plt.show()
 
 `signal.step` ganger selv med transformen $1/s$ av et enhetssprang. Vi gir derfor SciPy $sV_C=10/(s^2+2s+2)$ og $sI_C=10s/(s^2+2s+2)$. Slik blir kildens faktor 10 med én gang, og telleren $10s+0$ skrives `[10, 0]`. Listene gir koeffisientene fra høyeste potens til konstantledd.
 
-Kjør hele vinduet som det står. `tid, svar` tar imot tidspunktene og de beregnede verdiene. `[::40]` velger hvert førtiende punkt fra det første. Prøv så med 81 tidspunkter i stedet for 801. Hvorfor blir tidene for toppene litt annerledes?
+Kjør hele vinduet som det står. `tid, svar` tar imot tidspunktene og de beregnede verdiene. `:.2f` skriver et tall med to desimaler. `ax.plot` gir en liste med én linje, og `linje, =` henter den ut slik at punktene kan få samme farge. `[::40]` velger hvert førtiende punkt fra det første. Prøv så med 81 tidspunkter i stedet for 801. Hvorfor blir tidene for toppene litt annerledes?
 
-```{pyodide-python}
-#| label: laplace-kondensator
+```{.pyodide-python}
+#| label: laplace-impulse-scipy-step-check
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal

@@ -1,6 +1,6 @@
 ### Fra et forholdstall til en skala
 
-Ved vinkelfrekvens $\omega$ er forholdet mellom utgangs- og inngangsamplituden $K=|H(j\omega)|$. Vinkelfrekvensen i rad/s er $2\pi$ ganger frekvensen i hertz. I [forrige kapittel](laplace-05-response.qmd#fase) fikk vi for $H(s)=1/(s^2+3s+2)$ og $\omega=2$ at
+Ved vinkelfrekvens $\omega$ er forholdet mellom utgangs- og inngangsamplituden $K=|H(j\omega)|$. Vinkelfrekvensen i rad/s er $2\pi$ ganger frekvensen i hertz. I [forrige kapittel](laplace-05-response.qmd#gain-phase) fikk vi for $H(s)=1/(s^2+3s+2)$ og $\omega=2$ at
 
 $$
 K=\frac1{2\sqrt{10}}\approx 0{,}158,\qquad
@@ -15,6 +15,8 @@ $$
 K_{\mathrm{dB}}=20\log_{10}K,\qquad
 K=10^{K_{\mathrm{dB}}/20}.
 $$
+
+Desibel er egentlig definert for effektforhold, $10\log_{10}(P_{\mathrm{ut}}/P_{\mathrm{inn}})$. Effekten i en motstand er proporsjonal med amplituden i andre. Over like store motstander blir effektforholdet derfor $K^2$, og $10\log_{10}K^2=20\log_{10}K$.
 
 Forsterkningen i eksempelet blir omtrent $-16$ dB. Ved $0$ dB er amplitudene like. Ved $-20$ dB er utgangsamplituden en tidel av inngangsamplituden. Når $K$ nærmer seg null, går desibeltallet mot minus uendelig.
 

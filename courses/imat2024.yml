@@ -1,4 +1,4 @@
 modules:
-- felles
+- felles/at
 - pde/at
 - discrete/at

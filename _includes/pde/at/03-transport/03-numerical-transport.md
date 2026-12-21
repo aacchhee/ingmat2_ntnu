@@ -18,8 +18,8 @@ Koden under er laget for innstrømning fra venstre. Derfor krever vi $0<r\leq 1$
 
 Kjør kodevinduene ovenfra og ned. Først definerer vi ett tidssteg. Så lager vi rutenettet og beregner løsningen for alle tidspunktene. Til slutt viser vi en animasjon.
 
-```{pyodide-python}
-#| label: pde-at-transport-lax-friedrichs
+```{.pyodide-python}
+#| label: pde-transport-lax-friedrichs-step
 import numpy as np
 
 # Funksjon som gjennomfører ett tidssteg med Lax–Friedrichs-metoden
@@ -59,8 +59,8 @@ def laxfrid(a, fa, ui, h, k, t):
 
 Her blir `u` en tabell med `n` tidspunkter og `m` posisjoner. `range(1, n)` gir indeksene 1 til og med `n-1`. Første gang gjennom løkken bruker vi rad 0 til å beregne rad 1.
 
-```{pyodide-python}
-#| label: pde-at-transport-numerical-solution
+```{.pyodide-python}
+#| label: pde-transport-numerical-solution
 # Kjør først vinduet der laxfrid er definert.
 import numpy as np
 
@@ -101,8 +101,8 @@ print("Ved høyre ende når t = 0,5:", u[n//2, -1])
 
 Hvor høy er bølgen ved høyre ende når $t=0{,}5$? Se først på utskriften og animasjonen med `n = 201`. Indeksen `n//2` velger den midterste raden i tid, og `-1` velger siste kolonne. Velg så `n = 161` i vinduet over og kjør de to siste vinduene på nytt. Da er $r=1$, så hvert steg kopierer verdien fra venstre nabo. Hvilken forskjell venter du ved toppen?
 
-```{pyodide-python}
-#| label: pde-at-transport-numerical-animation
+```{.pyodide-python}
+#| label: pde-transport-numerical-animation
 # Kjør først tidsløkken som beregner u.
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

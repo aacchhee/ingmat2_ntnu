@@ -16,13 +16,13 @@ $$
 h=\frac{1}{m+1},\qquad x_i=ih,\qquad i=0,\ldots,m+1.
 $$
 
-I hvert indre punkt har vi én nabo på hver side. Anta at $u$ har fire kontinuerlige deriverte på intervallet. Legger vi sammen [Taylorpolynomene](felles-04-taylor.qmd#tema-4-1-3) av grad tre for $u(x_i+h)$ og $u(x_i-h)$, faller leddene med $h$ og $h^3$ bort. Hvert [restledd](felles-04-taylor.qmd#tema-4-2-3) er i absoluttverdi høyst $\max |u^{(4)}| h^4/24$. Vi trekker fra $2u(x_i)$ og deler på $h^2$. Da får vi
+I hvert indre punkt har vi én nabo på hver side. Anta at $u$ har fire kontinuerlige deriverte på intervallet. Legger vi sammen [Taylorpolynomene](felles-04-taylor.qmd#any-degree) av grad tre for $u(x_i+h)$ og $u(x_i-h)$, faller leddene med $h$ og $h^3$ bort. Hvert [restledd](felles-04-taylor.qmd#error-bounds) er i absoluttverdi høyst $\max |u^{(4)}| h^4/24$. Vi trekker fra $2u(x_i)$ og deler på $h^2$. Da får vi
 
 $$
 u_{xx}(x_i)=\frac{u(x_i+h)-2u(x_i)+u(x_i-h)}{h^2}+O(h^2).
 $$
 
-Her betyr $O(h^2)$ at absoluttverdien av feilen i differanseformelen er høyst $C h^2$ for små $h$, med en konstant $C$ som er uavhengig av $h$. Vi kan bruke $C=\max |u^{(4)}|/12$. Når et ledd proporsjonalt med $h^2$ dominerer feilen, venter vi omtrent en firedel så stor feil når vi halverer $h$. I [5.4](#pde-8-5) undersøker vi om feilen i selve løsningen også følger dette mønsteret.
+Her betyr $O(h^2)$ at absoluttverdien av feilen i differanseformelen er høyst $C h^2$ for små $h$, med en konstant $C$ som er uavhengig av $h$. Vi kan bruke $C=\max |u^{(4)}|/12$. Når et ledd proporsjonalt med $h^2$ dominerer feilen, venter vi omtrent en firedel så stor feil når vi halverer $h$. I [5.4](#exact-check) undersøker vi om feilen i selve løsningen også følger dette mønsteret.
 
 Vi bruker $U_i$ som tilnærming til $u(x_i)$ for $i=1,\ldots,m$. Verdiene $U_0=a$ og $U_{m+1}=b$ er kjent. Hver ligning blir da
 
@@ -42,14 +42,14 @@ L=\frac{1}{h^2}
 \end{pmatrix}.
 $$
 
-Rad 2 gir for eksempel $(U_1-2U_2+U_3)/h^2$. For å få med begge endepunktene må vi legge $a/h^2$ til første komponent av $L\vec{U}$ og $b/h^2$ til siste. I [5.3](#pde-8-4) flytter vi disse kjente leddene over på høyre side.
+Rad 2 gir for eksempel $(U_1-2U_2+U_3)/h^2$. For å få med begge endepunktene må vi legge $a/h^2$ til første komponent av $L\vec{U}$ og $b/h^2$ til siste. I [5.3](#fixed-boundaries) flytter vi disse kjente leddene over på høyre side.
 
 ### Matrisen bygd med diagonaler
 
 Med `np.diag` kan vi fylle ut én diagonal om gangen. Sammenlign matrisen som skrives ut med uttrykket over. Husk faktoren $1/h^2$.
 
-```{pyodide-python}
-#| label: pde-at-poisson1d-diagonals
+```{.pyodide-python}
+#| label: pde-poisson1d-matrix-diagonals
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -58,11 +58,9 @@ import matplotlib.pyplot as plt
 # Endepunktene x = 0 og x = 1 er randpunkter.
 # De m indre punktene brukes som ukjente i det lineære systemet.
 
-# begin: romgitter
 m = 4                              # antall indre punkter
 x = np.linspace(0, 1, m + 2)       # inkluderer randpunktene
 h = x[1] - x[0]                    # steglengde i rom
-# end
 
 print("Romgitter x:")
 print(x)
@@ -74,13 +72,11 @@ print("Steglengde h =", h)
 #    1 på overdiagonalen og underdiagonalen
 # Matrisen har størrelse m x m, siden vi kun har m indre punkter.
 
-# begin: matrise
 L = (1 / h**2) * (
     np.diag((m - 1) * [1], -1) +
     np.diag(m * [-2], 0) +
     np.diag((m - 1) * [1], 1)
 )
-# end
 
 print("\nDiskret Laplace-matrise L:")
 print(L)
@@ -99,12 +95,12 @@ plt.legend()
 plt.show()
 ```
 
-### Matrisen bygd med løkker {#pde-8-3}
+### Matrisen bygd med løkker {#matrix-loop}
 
-Vi kan også fylle ut matrisen med en `for`-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med `m = 4` gir `range(m - 1)` indeksene 0, 1 og 2. Første runde setter vi $-2$ på plass `[0, 0]` og $1$ på plassene `[0, 1]` og `[1, 0]`. Hvilke tre plasser fyller vi i neste runde? I [kapittel 7](pde-07-poisson2d.qmd#pde-10-2) bruker vi løkker for å holde styr på naboer i to retninger.
+Vi kan også fylle ut matrisen med en `for`-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med `m = 4` gir `range(m - 1)` indeksene 0, 1 og 2. Første runde setter vi $-2$ på plass `[0, 0]` og $1$ på plassene `[0, 1]` og `[1, 0]`. Hvilke tre plasser fyller vi i neste runde? I [kapittel 7](pde-07-poisson2d.qmd#row-by-row) bruker vi løkker for å holde styr på naboer i to retninger.
 
-```{pyodide-python}
-#| label: pde-at-poisson1d-matrix-loop
+```{.pyodide-python}
+#| label: pde-poisson1d-matrix-loop
 # Kjør først vinduet som lager gitteret x.
 import numpy as np
 import matplotlib.pyplot as plt

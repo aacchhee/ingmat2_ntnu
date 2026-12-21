@@ -1,154 +1,253 @@
 ### Varme og tidssteg
 
-De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#feilsoking) skal du finne og rette en feil i et program.
+De fem første oppgavene er uavhengige av hverandre. Bruk `return` for å gi svaret tilbake. **Sjekk** tester svaret ditt med flere verdier. I [oppgave 6](#debugging) skal du finne og rette en feil i et program.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
 Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
 
-#### 1. Tidspunkt i simuleringen
+#### 1. Tallet r og tidssteget
 
-Fullfør `tid(t0, n, dt)` som gir tiden etter $n$ steg av lengde `dt` fra starttidspunktet `t0`.
+Tallet $r$ fra fane 6.3 forteller om forlengs Euler er stabil for staven. Fullfør `r_verdi(c, dt, h)` slik at den returnerer $r=c^2\Delta t/h^2$ som et tall. Her er $c^2$ diffusjonskoeffisienten, `dt` er tidssteget $\Delta t$ og `h` er avstanden mellom nabopunktene på staven. Funksjonen får `c`, så du må selv kvadrere den. Alle tre tallene er positive. Måler vi $c^2$ i $\mathrm{m}^2/\mathrm{s}$, `dt` i sekunder og `h` i meter, er $r$ et rent tall uten enhet. For eksempel skal `r_verdi(1, 0.001, 0.05)` gi 0,4, siden $0{,}001/0{,}05^2=0{,}001/0{,}0025=0{,}4$. Forlengs Euler er stabil når $r\le 0{,}5$.
 
-```{py-exercise}
-#| label: pde-6-tid
-#| caption: Tidspunkt i simuleringen
-#| task: Fullfør tid(t0, n, dt) som gir tiden etter n steg av lengde dt fra starttidspunktet t0.
-#| show-test-hints: true
-def tid(t0, n, dt):
+```{.py-exercise}
+#| label: pde-heat1d-stability-number
+#| caption: Tallet r og tidssteget
+#| task: "Tallet r fra fane 6.3 forteller om forlengs Euler er stabil for staven. Fullfør r_verdi(c, dt, h) slik at den returnerer r = c^2*dt/h^2 som et tall. Her er c^2 diffusjonskoeffisienten, dt er tidssteget Δt og h er avstanden mellom nabopunktene på staven. Funksjonen får c, så du må selv kvadrere den. Alle tre tallene er positive. Måler vi c^2 i m^2/s, dt i sekunder og h i meter, er r et rent tall uten enhet. For eksempel skal r_verdi(1, 0.001, 0.05) gi 0,4, siden 0,001/0,05^2 = 0,001/0,0025 = 0,4. Forlengs Euler er stabil når r <= 0,5."
+def r_verdi(c, dt, h):
+    # Kvadrer c og h.
+    # Regn ut r og returner tallet.
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(tid(2, 0, 0.1)), "Ta med starttidspunktet også når n er null."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (1)) < 1e-8)(tid(0, 4, 0.25)), "Fire steg på 0,25 sekunder tar til sammen ett sekund."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(tid(-1, 3, 0.5)), "Legg tre halve sekunder til starttiden −1."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-0.75)) < 1e-8)(tid(-1, 1, 0.25)), "Ett steg fra −1 mot null kan fortsatt gi et negativt tidspunkt."
+check(r_verdi(1, 0.001, 0.05), 0.4, 'r er c**2 ganger dt delt på h**2. Husk å kvadrere h. r_verdi(1, 0.001, 0.05) skal gi 0.4.')
+check(r_verdi(3, 0.001, 0.15), 0.4, 'Diffusjonskoeffisienten er c**2, ikke c. r_verdi(3, 0.001, 0.15) skal gi 9*0.001/0.0225 = 0.4.')
+check(r_verdi(0.5, 0.004, 0.06), 0.25 * 0.004 / 0.0036, 'r_verdi(0.5, 0.004, 0.06) skal gi 0.25*0.004/0.0036, omtrent 0.2778, siden c**2 = 0.25 og h**2 = 0.0036. Ikke rund av svaret.')
+check(r_verdi(3, 0.001, 0.07), 9 * 0.001 / 0.0049, 'r_verdi(3, 0.001, 0.07) skal gi 9*0.001/0.0049, omtrent 1.837. Da er r større enn 0,5, og forlengs Euler er ikke stabil.')
 
 ## RIGHT ##
-def tid(t0, n, dt):
-    return t0 + n*dt
+def r_verdi(c, dt, h):
+    return c**2*dt/h**2
 
 ## WRONG ##
-def tid(t0, n, dt):
-    return n*dt
+def r_verdi(c, dt, h):
+    return c*dt/h**2
 ```
+#### 2. Avvik fra den eksakte løsningen
 
-#### 2. Ett Euler-steg
+I fane 6.3 starter staven med temperaturen $\sin(\pi x)$, og vi kjenner den eksakte løsningen $u(x,t)=e^{-\pi^2 t}\sin(\pi x)$. Fullfør `avvik(u, t)` slik at den måler hvor langt en numerisk løsning ligger fra den eksakte. Her er `u` en NumPy-array med temperaturene i de $m$ indre punktene ved tiden $t\ge 0$, slik som en rad `u[i]` i fane 6.3. Da er `m = len(u)`, og punktene er `x[1:-1]` med `x = np.linspace(0, 1, m + 2)`. Regn ut $e^{-\pi^2 t}\sin(\pi x)$ i de samme punktene med `np.exp`, `np.sin` og `np.pi`. Returner det største absolutte avviket som et tall, med `np.max(np.abs(...))` som i fane 5.4. For eksempel skal `avvik(np.array([0.5, 0.7, 0.5]), 0)` gi 0,3. Ved $t=0$ er den eksakte verdien 1 i midtpunktet $x=0{,}5$, og der er avviket størst.
 
-I nettleseren vurderes hver oppgave for seg. I en Jupyter-notatbok deler cellene navn. Vi kaller derfor ett steg `euler_steg`, slik at du fortsatt kan bruke `euler` fra [6.3](#pde-9-3) til å beregne en hel tidsserie. Hvis du har et lagret svar med det gamle navnet `euler`, bytter du bare navnet i `def`-linjen.
+```{.py-exercise}
+#| label: pde-heat1d-exact-deviation
+#| caption: Avvik fra den eksakte løsningen
+#| task: "I fane 6.3 starter staven med temperaturen sin(pi*x), og vi kjenner den eksakte løsningen u(x,t) = e^(-pi^2*t)*sin(pi*x). Fullfør avvik(u, t) slik at den måler hvor langt en numerisk løsning ligger fra den eksakte. Her er u en NumPy-array med temperaturene i de m indre punktene ved tiden t >= 0, slik som en rad u[i] i fane 6.3. Da er m = len(u), og punktene er x[1:-1] med x = np.linspace(0, 1, m + 2). Regn ut e^(-pi^2*t)*sin(pi*x) i de samme punktene med np.exp, np.sin og np.pi. Returner det største absolutte avviket som et tall, med np.max(np.abs(...)) som i fane 5.4. For eksempel skal avvik(np.array([0.5, 0.7, 0.5]), 0) gi 0,3. Ved t = 0 er den eksakte verdien 1 i midtpunktet x = 0,5, og der er avviket størst."
+import numpy as np
 
-Fullfør `euler_steg(u, rate, dt)` som returnerer temperaturen etter ett steg med Eulers metode forover. `u` er temperaturen nå, `rate` er temperaturendringen per sekund og `dt` er antall sekunder i steget. For eksempel skal `euler_steg(20, -1, 0.5)` gi 19,5.
-
-```{py-exercise}
-#| label: pde-6-euler
-#| caption: Ett Euler-steg
-#| task: Fullfør euler_steg(u, rate, dt) som returnerer temperaturen etter ett steg med Eulers metode forover. u er temperaturen nå, rate er temperaturendringen per sekund og dt er antall sekunder i steget. For eksempel skal euler_steg(20, -1, 0.5) gi 19,5.
-#| show-test-hints: true
-def euler_steg(u, rate, dt):
+def avvik(u, t):
+    # Lag de m indre punktene på staven.
+    # Regn ut den eksakte løsningen i disse punktene.
+    # Returner det største absolutte avviket fra u.
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (19)) < 1e-8)(euler_steg(20, -2, 0.5)), "Gang endringen per sekund med antall sekunder."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (10)) < 1e-8)(euler_steg(4, 3, 2)), "Sjekk verdien av euler_steg(4, 3, 2)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (5)) < 1e-8)(euler_steg(5, 0, 0.1)), "Sjekk verdien av euler_steg(5, 0, 0.1)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (19.75)) < 1e-8)(euler_steg(20,-1,.25)), "euler_steg(20,-1,.25) skal gi 19.75."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(euler_steg(0, -2, 0.5)), "Fra null grader kan temperaturen synke under null."
+check(avvik(__import__('numpy').array([0.5, 0.7, 0.5]), 0), 0.3, 'Med m indre punkter har gitteret m + 2 punkter, og du skal bare bruke de indre. avvik(np.array([0.5, 0.7, 0.5]), 0) skal gi 0.3, for i x = 0,5 er den eksakte verdien sin(π/2) = 1.')
+all(check(avvik(np.exp(-np.pi ** 2 * 0.1) * np.sin(np.pi * np.linspace(0, 1, 6)[1:-1]) + np.array([0, 0.01, -0.02, 0]), 0.1), 0.02, 'Ta med faktoren e^(-π²t), og bruk absoluttverdien. Når u er den eksakte løsningen ved t = 0,1 pluss [0, 0.01, -0.02, 0], skal avvik(u, 0.1) gi 0.02.') for np in [__import__('numpy')])
+all(check(avvik(np.array([0.5]), 0.1), 0.5 - np.exp(-np.pi ** 2 * 0.1), 'Med ett indre punkt ligger det i x = 0,5. avvik(np.array([0.5]), 0.1) skal gi 0.5 - e^(-π²·0,1), omtrent 0.1273.') for np in [__import__('numpy')])
+all(check(avvik(np.zeros(9), 0.05), np.exp(-np.pi ** 2 * 0.05), 'Avviket skal være positivt også når u ligger under den eksakte løsningen. avvik(np.zeros(9), 0.05) skal gi e^(-π²·0,05), omtrent 0.6105.') for np in [__import__('numpy')])
 
 ## RIGHT ##
-def euler_steg(u, rate, dt):
-    return u + dt*rate
+import numpy as np
+
+def avvik(u, t):
+    m = len(u)
+    x = np.linspace(0, 1, m + 2)
+    eksakt = np.exp(-np.pi**2*t)*np.sin(np.pi*x[1:-1])
+    return np.max(np.abs(u - eksakt))
 
 ## WRONG ##
-def euler_steg(u, rate, dt):
-    return u + rate
+import numpy as np
+
+def avvik(u, t):
+    m = len(u)
+    x = np.linspace(0, 1, m)
+    eksakt = np.exp(-np.pi**2*t)*np.sin(np.pi*x)
+    return np.max(np.abs(u - eksakt))
 ```
+#### 3. Ett Euler-steg for hele staven
 
-#### 3. Endring per sekund
+I fane 6.3 skriver vi ett steg med forlengs Euler i et indre punkt som $u_i^{n+1}=r\,u_{i-1}^n+(1-2r)\,u_i^n+r\,u_{i+1}^n$, der $r$ er tallet fra oppgave 1. Fullfør `varmesteg(u, r)` slik at den tar ett slikt steg for hele staven på én gang. Her er `u` en NumPy-array med temperaturene langs staven, også i endene `u[0]` og `u[-1]`, og $r\ge 0$. Endene holdes på fast temperatur. Returner en ny NumPy-array med like mange tall som `u`. Endene skal ha samme verdi som i `u`, og de indre punktene får verdien fra formelen. Bruk utsnittene `u[:-2]` for venstre nabo, `u[1:-1]` for punktet selv og `u[2:]` for høyre nabo. Kall arrayen med de nye indre verdiene `indre`, og sett endene på plass med `np.concatenate(([u[0]], indre, [u[-1]]))`, slik `profil` gjør i fane 6.3. For eksempel skal `varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25)` gi `[0, 0.75, 1, 0.75, 0]`. Det første indre punktet får $0{,}25\cdot 0+0{,}5\cdot 1+0{,}25\cdot 1=0{,}75$.
 
-For ett punkt i systemet $u_t=Au-F$ får du verdien av $Au$ i `au` og av $F$ i `f`. Fullfør `rate(au, f)` som returnerer endringen per sekund. En negativ verdi betyr at temperaturen synker.
+```{.py-exercise}
+#| label: pde-heat1d-euler-step
+#| caption: Ett Euler-steg for hele staven
+#| task: "I fane 6.3 skriver vi ett steg med forlengs Euler i et indre punkt som u_i^(n+1) = r*u_(i-1)^n + (1-2r)*u_i^n + r*u_(i+1)^n, der r er tallet fra oppgave 1. Fullfør varmesteg(u, r) slik at den tar ett slikt steg for hele staven på én gang. Her er u en NumPy-array med temperaturene langs staven, også i endene u[0] og u[-1], og r >= 0. Endene holdes på fast temperatur. Returner en ny NumPy-array med like mange tall som u. Endene skal ha samme verdi som i u, og de indre punktene får verdien fra formelen. Bruk utsnittene u[:-2] for venstre nabo, u[1:-1] for punktet selv og u[2:] for høyre nabo. Kall arrayen med de nye indre verdiene indre, og sett endene på plass med np.concatenate(([u[0]], indre, [u[-1]])), slik profil gjør i fane 6.3. For eksempel skal varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25) gi [0, 0.75, 1, 0.75, 0]. Det første indre punktet får 0,25*0 + 0,5*1 + 0,25*1 = 0,75."
+import numpy as np
 
-```{py-exercise}
-#| label: pde-6-rate
-#| caption: Endring per sekund
-#| task: For ett punkt i systemet u_t=Au-F får du verdien av Au i au og av F i f. Fullfør rate(au, f) som returnerer endringen per sekund. En negativ verdi betyr at temperaturen synker.
-#| show-test-hints: true
-def rate(au, f):
+def varmesteg(u, r):
+    # Regn ut de nye indre verdiene med de tre utsnittene.
+    # Sett endene fra u foran og bak.
+    # Returner den nye arrayen.
     pass
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(rate(5, 2)), "Sjekk fortegnet til F i ligningen."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(rate(-1, -3)), "Sjekk verdien av rate(-1, -3)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0)) < 1e-8)(rate(4, 4)), "Sjekk verdien av rate(4, 4)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(rate(.5,0)), "rate(.5,0) skal gi 0.5."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-2)) < 1e-8)(rate(1, 3)), "rate(1, 3) skal gi -2."
+check(varmesteg(__import__('numpy').array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25), [0, 0.75, 1, 0.75, 0], 'Hvert indre punkt får r ganger hver nabo pluss (1 - 2r) ganger sin egen verdi, og endene beholder verdien sin. varmesteg(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25) skal gi [0, 0.75, 1, 0.75, 0].')
+check(varmesteg(__import__('numpy').linspace(1, 2, 6), 0.3), __import__('numpy').linspace(1, 2, 6), 'Svaret skal ha like mange tall som u, med endene på plass. En rett linje fra 1 til 2 er en likevekt, så varmesteg(np.linspace(1, 2, 6), 0.3) skal gi den samme linjen tilbake.')
+check(varmesteg(__import__('numpy').array([2.0, 0.0, 0.0, 4.0]), 0.5), [2, 1, 2, 4], 'Endene beholder temperaturen sin også når den ikke er null. Med r = 0,5 blir hvert indre punkt gjennomsnittet av naboene, så varmesteg(np.array([2.0, 0.0, 0.0, 4.0]), 0.5) skal gi [2, 1, 2, 4].')
+check(varmesteg(__import__('numpy').array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1), [1, 2.7, 2.4, 4.2, 0], 'varmesteg(np.array([1.0, 3.0, 2.0, 5.0, 0.0]), 0.1) skal gi [1, 2.7, 2.4, 4.2, 0]. Punktet i midten får 0.1*3 + 0.8*2 + 0.1*5 = 2.4.')
 
 ## RIGHT ##
-def rate(au, f):
-    return au-f
+import numpy as np
+
+def varmesteg(u, r):
+    indre = r*u[:-2] + (1 - 2*r)*u[1:-1] + r*u[2:]
+    return np.concatenate(([u[0]], indre, [u[-1]]))
 
 ## WRONG ##
-def rate(au, f):
-    return au+f
-```
+import numpy as np
 
+def varmesteg(u, r):
+    ny = np.zeros(len(u))
+    ny[1:-1] = r*u[:-2] + (1 - 2*r)*u[1:-1] + r*u[2:]
+    return ny
+```
 **Oppgave 4–5 · Endre startkoden**
 
-#### 4. Juster tidssteget
+#### 4. Mange Euler-steg etter hverandre
 
-I tre nabopunkter er temperaturene `v` til venstre, `m` i midten og `h` til høyre. Startkoden bruker faktoren 0,25. Endre `oppdater(v, m, h, r)` slik at den bruker faktoren `r` og returnerer den nye temperaturen i midten.
+Programmet under kjøler ned staven med forlengs Euler. Det bruker formelen fra fane 6.3 og oppgave 3: $u_i^{n+1}=r\,u_{i-1}^n+(1-2r)\,u_i^n+r\,u_{i+1}^n$. Her er `u0` en NumPy-array med starttemperaturen langs hele staven, også i endene. Tallet $r$ er ikke negativt, og `antall` er antall steg, et heltall $\ge 0$. Endene holdes fast. Funksjonen `avkjol(u0, r, antall)` skal returnere en NumPy-array med temperaturene etter `antall` steg. Nå skriver den indre løkken den nye verdien rett inn i `u[i]`. Når løkken kommer til punkt `i`, er `u[i-1]` derfor allerede ny. Forlengs Euler skal bare bruke temperaturene fra forrige tidspunkt. Endre innholdet i den ytre løkken slik at alle nye verdier regnes ut fra de gamle. Du kan for eksempel lage en ny array `ny = np.zeros(len(u))` i hvert steg, slik som `unext` i `laxfrid` i fane 3.3. Sett endene og de indre verdiene i `ny`, og sett `u = ny` til slutt i steget. Du kan også bruke utsnittene fra oppgave 3. For eksempel gir `avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1)` nå `[0, 0.75, 0.9375, 0.734375, 0]`. Det skal gi `[0, 0.75, 1, 0.75, 0]`, som er symmetrisk slik som staven.
 
-```{py-exercise}
-#| label: pde-6-oppdater
-#| caption: Juster tidssteget
-#| task: I tre nabopunkter er temperaturene v til venstre, m i midten og h til høyre. Startkoden bruker faktoren 0,25. Endre oppdater(v, m, h, r) slik at den bruker faktoren r og returnerer den nye temperaturen i midten.
-#| show-test-hints: true
-def oppdater(v, m, h, r):
-    return m + 0.25*(v-2*m+h)
+```{.py-exercise}
+#| label: pde-heat1d-many-steps
+#| caption: Mange Euler-steg etter hverandre
+#| task: "Programmet under kjøler ned staven med forlengs Euler. Det bruker formelen fra fane 6.3 og oppgave 3: u_i^(n+1) = r*u_(i-1)^n + (1-2r)*u_i^n + r*u_(i+1)^n. Her er u0 en NumPy-array med starttemperaturen langs hele staven, også i endene. Tallet r er ikke negativt, og antall er antall steg, et heltall >= 0. Endene holdes fast. Funksjonen avkjol(u0, r, antall) skal returnere en NumPy-array med temperaturene etter antall steg. Nå skriver den indre løkken den nye verdien rett inn i u[i]. Når løkken kommer til punkt i, er u[i-1] derfor allerede ny. Forlengs Euler skal bare bruke temperaturene fra forrige tidspunkt. Endre innholdet i den ytre løkken slik at alle nye verdier regnes ut fra de gamle. Du kan for eksempel lage en ny array ny = np.zeros(len(u)) i hvert steg, slik som unext i laxfrid i fane 3.3. Sett endene og de indre verdiene i ny, og sett u = ny til slutt i steget. Du kan også bruke utsnittene fra oppgave 3. For eksempel gir avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1) nå [0, 0.75, 0.9375, 0.734375, 0]. Det skal gi [0, 0.75, 1, 0.75, 0], som er symmetrisk slik som staven."
+import numpy as np
 
-## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (8)) < 1e-8)(oppdater(0, 10, 0, 0.1)), "Med to kalde naboer og r = 0,1 skal temperaturen i midten synke fra 10 til 8."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (4)) < 1e-8)(oppdater(5, 1, 3, 0.5)), "Når r = 0,5, blir svaret gjennomsnittet av naboverdiene."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (2)) < 1e-8)(oppdater(2, 2, 2, 0.3)), "Tre like temperaturer skal gi uendret temperatur."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (3)) < 1e-8)(oppdater(1, 3, 0, 0)), "Sjekk verdien av oppdater(1, 3, 0, 0)."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.5)) < 1e-8)(oppdater(0,1,0,.25)), "oppdater(0,1,0,.25) skal gi 0.5."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (-1)) < 1e-8)(oppdater(-2, 0, -2, 0.25)), "Naboene har begge temperatur under null. Hvilket fortegn får den nye temperaturen?"
-
-## RIGHT ##
-def oppdater(v, m, h, r):
-    return m + r*(v-2*m+h)
-
-## WRONG ##
-def oppdater(v, m, h, r):
-    return m + 0.25*(v-2*m+h)
-```
-
-#### 5. Ta hensyn til romsteget
-
-Startkoden antar at avstanden mellom nabopunktene er 1. Endre `faktor(dt, dx)` slik at den returnerer tidssteget `dt` delt på kvadratet av avstanden `dx`. Dette er faktoren i varmeligningen når diffusjonskoeffisienten er 1. Her er `dx` positiv. Faktoren er den samme som `r` i oppgave 4. Halverer du `dx` uten å endre `dt`, blir faktoren fire ganger så stor.
-
-```{py-exercise}
-#| label: pde-6-faktor
-#| caption: Ta hensyn til romsteget
-#| task: Startkoden antar at avstanden mellom nabopunktene er 1. Endre faktor(dt, dx) slik at den returnerer tidssteget dt delt på kvadratet av avstanden dx. Dette er faktoren i varmeligningen når diffusjonskoeffisienten er 1. Her er dx positiv. Faktoren er den samme som r i oppgave 4. Halverer du dx uten å endre dt, blir faktoren fire ganger så stor.
-#| show-test-hints: true
-def faktor(dt, dx):
-    return dt
+def avkjol(u0, r, antall):
+    # Lag en kopi av starttemperaturen med flyttall.
+    u = np.array(u0, dtype=float)
+    for steg in range(antall):
+        # Ett Euler-steg. Endene u[0] og u[-1] holdes fast.
+        for i in range(1, len(u) - 1):
+            u[i] = r*u[i-1] + (1 - 2*r)*u[i] + r*u[i+1]
+    return u
 
 ## TESTS ##
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.1)) < 1e-8)(faktor(0.1, 1)), "Når dx er 1, er faktoren lik tidssteget."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.4)) < 1e-8)(faktor(0.1, 0.5)), "Når romsteget halveres med samme tidssteg, blir faktoren fire ganger så stor."
-assert (lambda resultat: isinstance(resultat, __import__("numbers").Real) and not isinstance(resultat, bool) and abs(resultat - (0.25)) < 1e-8)(faktor(1, 2)), "Sjekk verdien av faktor(1, 2)."
+check(avkjol(__import__('numpy').array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1), [0, 0.75, 1, 0.75, 0], 'Forlengs Euler bruker bare verdiene fra forrige steg, også for naboen til venstre. Staven er symmetrisk, så avkjol(np.array([0.0, 1.0, 1.0, 1.0, 0.0]), 0.25, 1) skal gi [0, 0.75, 1, 0.75, 0].')
+check(avkjol(__import__('numpy').array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2), [1, 0.5, 1, 1.5, 3], 'Med r = 0,5 blir hvert indre punkt gjennomsnittet av de gamle verdiene til naboene. Første steg gir [1, 0.5, 0, 1.5, 3], så avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.5, 2) skal gi [1, 0.5, 1, 1.5, 3].')
+all(all((check(resultat, start, 'Svaret skal ha like mange tall som u0. Med antall = 0 skal du få starttemperaturen tilbake, og en konstant temperatur eller en rett linje mellom endene skal ikke endre seg.') for start, resultat in [(np.array([0.0, 1.0, 0.5, 0.0]), avkjol(np.array([0.0, 1.0, 0.5, 0.0]), 0.3, 0)), (np.array([2.0, 2.0, 2.0, 2.0]), avkjol(np.array([2.0, 2.0, 2.0, 2.0]), 0.4, 5)), (np.linspace(1, 3, 6), avkjol(np.linspace(1, 3, 6), 0.25, 4))])) for np in [__import__('numpy')])
+check(avkjol(__import__('numpy').array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2), [1, 0.375, 0.25, 1.125, 3], 'Det andre steget skal starte fra resultatet av det første. avkjol(np.array([1.0, 0.0, 0.0, 0.0, 3.0]), 0.25, 2) skal gi [1, 0.375, 0.25, 1.125, 3].')
+all(all((check(r, r[::-1], 'Med u0 = sin(πx) i 11 punkter, r = 0,4 og 50 steg er t = 50·0,4·0,1² = 0,2. Svaret skal være symmetrisk og ligge nær den eksakte løsningen fra fane 6.3, med avvik under 0,005.', tol=1e-10) and check(r, np.exp(-np.pi ** 2 * 0.2) * np.sin(np.pi * x), tol=0.005) for x in [np.linspace(0, 1, 11)] for r in [avkjol(np.sin(np.pi * x), 0.4, 50)])) for np in [__import__('numpy')])
 
 ## RIGHT ##
-def faktor(dt, dx):
-    return dt/dx**2
+import numpy as np
+
+def avkjol(u0, r, antall):
+    # Lag en kopi av starttemperaturen med flyttall.
+    u = np.array(u0, dtype=float)
+    for steg in range(antall):
+        # Ett Euler-steg. Endene u[0] og u[-1] holdes fast.
+        ny = np.zeros(len(u))
+        ny[0] = u[0]
+        ny[-1] = u[-1]
+        for i in range(1, len(u) - 1):
+            ny[i] = r*u[i-1] + (1 - 2*r)*u[i] + r*u[i+1]
+        u = ny
+    return u
 
 ## WRONG ##
-def faktor(dt, dx):
-    return dt
-```
+import numpy as np
 
-### 6. Feilsøking – en stav som nesten ikke kjøles ned {#feilsoking}
+def avkjol(u0, r, antall):
+    # Lag en kopi av starttemperaturen med flyttall.
+    u = np.array(u0, dtype=float)
+    for steg in range(antall):
+        # Ett Euler-steg. Endene u[0] og u[-1] holdes fast.
+        gammel = u
+        for i in range(1, len(u) - 1):
+            u[i] = r*gammel[i-1] + (1 - 2*r)*gammel[i] + r*gammel[i+1]
+    return u
+```
+#### 5. Baklengs Euler med store tidssteg
+
+Programmet under løser $u_t=u_{xx}$ for en stav med `m` indre punkter, slik som i fane 6.2 og 6.3 med $c=1$. Endene holdes på temperaturene `a` og `b`. Programmet bygger matrisen $A$ og vektoren $\vec F$ fra fane 6.2 og tar `antall` tidssteg. Tidssteget `dt` er $\Delta t$ i formlene og er positivt. Her er `u0` en NumPy-array med starttemperaturen i de `m` indre punktene. Funksjonen `baklengs(u0, a, b, dt, antall)` skal returnere en NumPy-array med de `m` temperaturene etter `antall` steg. Nå bruker løkken forlengs Euler, $\vec u_{n+1}=\vec u_n+\Delta t\,(A\vec u_n-\vec F)$, som blir ustabil når tidssteget er for stort. Endre linjen i løkken slik at hvert steg bruker baklengs Euler fra fane 6.3. Da finner vi de nye temperaturene ved å løse det lineære systemet $(I-\Delta t\,A)\,\vec u_{n+1}=\vec u_n-\Delta t\,\vec F$. Bruk `np.eye(m)` for $I$ og `np.linalg.solve(M, v)` for å løse et system $M\vec u=\vec v$. Begge brukes i fane 5.3, der `np.linalg.solve` heter `la.solve`. For eksempel gir `baklengs(np.array([1.0]), 0, 0, 0.5, 1)` nå `[-3]`, altså kaldere enn begge endene. Det skal gi `[0.2]`. Med ett indre punkt er $h=0{,}5$ og $A=-2/h^2=-8$, så vi løser $(1+0{,}5\cdot 8)\,u=1$.
+
+```{.py-exercise}
+#| label: pde-heat1d-backward-euler
+#| caption: Baklengs Euler med store tidssteg
+#| task: "Programmet under løser u_t = u_xx for en stav med m indre punkter, slik som i fane 6.2 og 6.3 med c = 1. Endene holdes på temperaturene a og b. Programmet bygger matrisen A og vektoren F fra fane 6.2 og tar antall tidssteg. Tidssteget dt er Δt i formlene og er positivt. Her er u0 en NumPy-array med starttemperaturen i de m indre punktene. Funksjonen baklengs(u0, a, b, dt, antall) skal returnere en NumPy-array med de m temperaturene etter antall steg. Nå bruker løkken forlengs Euler, u_(n+1) = u_n + dt*(A u_n - F), som blir ustabil når tidssteget er for stort. Endre linjen i løkken slik at hvert steg bruker baklengs Euler fra fane 6.3. Da finner vi de nye temperaturene ved å løse det lineære systemet (I - dt*A) u_(n+1) = u_n - dt*F. Bruk np.eye(m) for I og np.linalg.solve(M, v) for å løse et system M u = v. Begge brukes i fane 5.3, der np.linalg.solve heter la.solve. For eksempel gir baklengs(np.array([1.0]), 0, 0, 0.5, 1) nå [-3], altså kaldere enn begge endene. Det skal gi [0.2]. Med ett indre punkt er h = 0,5 og A = -2/h^2 = -8, så vi løser (1 + 0,5*8)*u = 1."
+import numpy as np
+
+def baklengs(u0, a, b, dt, antall):
+    m = len(u0)
+    h = 1/(m + 1)
+    # Matrisen A = c**2 L fra fane 6.2, med c = 1.
+    A = (1 / h**2) * (
+        np.diag((m - 1) * [1], -1) +
+        np.diag(m * [-2], 0) +
+        np.diag((m - 1) * [1], 1)
+    )
+    # Randtemperaturene a og b flyttes over i F. Her er f = 0.
+    F = np.zeros(m)
+    F[0] -= a / h**2
+    F[-1] -= b / h**2
+    u = u0
+    for steg in range(antall):
+        # Forlengs Euler
+        u = u + dt * (A @ u - F)
+    return u
+
+## TESTS ##
+check(baklengs(__import__('numpy').array([1.0]), 0, 0, 0.5, 1), [0.2], 'Løs (I - dt*A) u_ny = u - dt*F med np.linalg.solve i hvert steg. baklengs(np.array([1.0]), 0, 0, 0.5, 1) skal gi [0.2].')
+check(baklengs(__import__('numpy').array([0.0]), 1, 3, 0.5, 2), [1.92], 'Høyresiden er u - dt*F, og F inneholder randtemperaturene. baklengs(np.array([0.0]), 1, 3, 0.5, 2) skal gi [1.92]. Det første steget gir (0 + 8)/5 = 1.6, og det andre steget starter derfra.')
+check(baklengs(__import__('numpy').array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1), [1, 2, 1], 'Svaret skal ha m tall. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 1) skal gi [1, 2, 1].')
+check(baklengs(__import__('numpy').array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2), [8 / 7, 10 / 7, 8 / 7], 'Hvert steg skal starte fra resultatet av forrige steg. baklengs(np.array([0.0, 4.0, 0.0]), 1, 1, 0.0625, 2) skal gi [8/7, 10/7, 8/7], omtrent [1.143, 1.429, 1.143].')
+all(all((all(check(np.shape(verdi) == np.shape(fasit) and np.isrealobj(verdi) and np.allclose(verdi, fasit, rtol=0, atol=1e-06), True, 'Baklengs Euler er stabil for alle tidssteg. Med 9 indre punkter, u0 = sin(πx), a = 1, b = 2, dt = 1 og 20 steg skal temperaturene ligge nær likevekten, den rette linjen 1 + x, med avvik under 1e-6.') for verdi, fasit in [(baklengs(np.sin(np.pi * x), 1, 2, 1.0, 20), 1 + x)]) for x in [np.linspace(0, 1, 11)[1:-1]])) for np in [__import__('numpy')])
+
+## RIGHT ##
+import numpy as np
+
+def baklengs(u0, a, b, dt, antall):
+    m = len(u0)
+    h = 1/(m + 1)
+    # Matrisen A = c**2 L fra fane 6.2, med c = 1.
+    A = (1 / h**2) * (
+        np.diag((m - 1) * [1], -1) +
+        np.diag(m * [-2], 0) +
+        np.diag((m - 1) * [1], 1)
+    )
+    # Randtemperaturene a og b flyttes over i F. Her er f = 0.
+    F = np.zeros(m)
+    F[0] -= a / h**2
+    F[-1] -= b / h**2
+    u = u0
+    for steg in range(antall):
+        # Baklengs Euler: løs (I - dt*A) u_ny = u - dt*F.
+        u = np.linalg.solve(np.eye(m) - dt * A, u - dt * F)
+    return u
+
+## WRONG ##
+import numpy as np
+
+def baklengs(u0, a, b, dt, antall):
+    m = len(u0)
+    h = 1/(m + 1)
+    # Matrisen A = c**2 L fra fane 6.2, med c = 1.
+    A = (1 / h**2) * (
+        np.diag((m - 1) * [1], -1) +
+        np.diag(m * [-2], 0) +
+        np.diag((m - 1) * [1], 1)
+    )
+    # Randtemperaturene a og b flyttes over i F. Her er f = 0.
+    F = np.zeros(m)
+    F[0] -= a / h**2
+    F[-1] -= b / h**2
+    u = u0
+    for steg in range(antall):
+        # Baklengs Euler: løs (I - dt*A) u_ny = u.
+        u = np.linalg.solve(np.eye(m) - dt * A, u)
+    return u
+```
+### 6. Feilsøking – en stav som nesten ikke kjøles ned {#debugging}
 
 **Startkoden inneholder én feil.** Bruk **Kjør** for å undersøke hva som skjer. Du kan endre og kjøre koden så mange ganger du vil.
 
@@ -158,8 +257,8 @@ Se på `u[10]` før du kjører med 20 delintervaller. Verdien er 1, og begge nab
 
 Kjør koden. Ved $t=0{,}1$ skal temperaturen i midten være omtrent 0,373. Programmet gir et annet svar selv om tidssteget er lite. Finn faktoren som er feil i Euler-steget. Kontroller at feilen er under 0,002 med både 20 og 40 delintervaller.
 
-```{pyodide-python}
-#| label: debug-pde-6
+```{.pyodide-python}
+#| label: pde-heat1d-debug
 #| task: Sammenlign temperaturen i midten med den eksakte løsningen på begge rutenettene. Bruk oppgaveteksten og elevens nåværende kode. Gi et hint uten å skrive rettingen. Hvis feilen allerede er rettet, bekreft det og foreslå en kontroll.
 #| feedback-policy: basic-python
 # Feilsøking 6. Startkoden har én feil.

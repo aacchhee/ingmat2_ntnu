@@ -13,7 +13,7 @@ Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er p
 
 ### Hvorfor hjelper det å bruke begge sider?
 
-La $H=u(x+h)$, $M=u(x)$ og $V=u(x-h)$. Anta at $u$ har seks kontinuerlige deriverte på et intervall rundt $x$. Bruk [Taylors formel med restledd](felles-04-taylor.qmd#tema-4-2-3) om $x$ for å tilnærme $H$ og $V$ med samme polynom av grad høyst fem. Når vi legger sammen, forsvinner leddene med $h$, $h^3$ og $h^5$ fordi de har motsatt fortegn. Vi får
+La $H=u(x+h)$, $M=u(x)$ og $V=u(x-h)$. Anta at $u$ har seks kontinuerlige deriverte på et intervall rundt $x$. Bruk [Taylors formel med restledd](felles-04-taylor.qmd#error-bounds) om $x$ for å tilnærme $H$ og $V$ med samme polynom av grad høyst fem. Når vi legger sammen, forsvinner leddene med $h$, $h^3$ og $h^5$ fordi de har motsatt fortegn. Vi får
 
 $$
 \begin{aligned}
@@ -22,7 +22,7 @@ H+V={}&2M+h^2u''(x)\\
 \end{aligned}
 $$
 
-Her er $R$ summen av de to restleddene. For små $h$ er $|R|\le C h^6$, der $C$ er uavhengig av $h$. Trekk fra $2M$ og del på $h^2$. Da er bidraget fra $R$ høyst $C h^4$ i absoluttverdi.
+Her er $R$ summen av de to restleddene. For små $h$ er $|R|$ høyst $h^6$ ganger et tall som ikke avhenger av $h$. Trekk fra $2M$ og del på $h^2$. Da er bidraget fra $R$ i absoluttverdi høyst $h^4$ ganger det samme tallet.
 
 Det første leddet vi utelater når vi bruker differansen som anslag for $u''$, er $h^2u^{(4)}(x)/12$. Når dette leddet dominerer, vil en halvering av $h$ omtrent dele feilen på fire. Vi kaller dette **andre ordens nøyaktighet**.
 
@@ -30,8 +30,8 @@ Det første leddet vi utelater når vi bruker differansen som anslag for $u''$, 
 
 La $u(x)=x^4$. Vi vet at $u''(x)=12x^2$, så den nøyaktige verdien ved $x=1$ er 12. Hvilket av de tre anslagene kommer nærmest?
 
-```{pyodide-python}
-#| label: rod-g-kontroll
+```{.pyodide-python}
+#| label: pde-grid-curvature-check
 def fjerdegrad(x):
     return x**4
 

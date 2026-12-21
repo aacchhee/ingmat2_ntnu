@@ -34,8 +34,8 @@ Vi kjenner igjen kondensatorens impedans $Z_C=1/(sC)$. Startspenningen kommer me
 
 La en konstant kilde på $5$ V lade en kondensator gjennom en motstand på $2$ ohm. Hvor stor er startstrømmen dersom kondensatoren allerede holder $3$ V? Regn først på spenningsfallet i motstanden. Undersøk så hva som skjer hvis startspenningen er større enn kildespenningen.
 
-```{pyodide-python}
-#| label: laplace-lading
+```{.pyodide-python}
+#| label: laplace-rules-capacitor-charging
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -54,4 +54,4 @@ ax.grid()
 plt.show()
 ```
 
-Koden bruker $v_C(t)=5+(v_C(0)-5)e^{-t/(RC)}$. Du kan kontrollere uttrykket ved å sette inn $i=Cv_C'$ i $5=Ri+v_C$. I neste kapittel finner vi slike tidsfunksjoner direkte fra brøkene i $s$.
+Koden bruker $v_C(t)=5+(v_C(0)-5)e^{-t/(RC)}$ med $C=0{,}5$ F, så $RC=1$ s. Verdiene er valgt for å gi enkle tall. Med $R=2\,\mathrm k\Omega$ og $C=0{,}5\,\mu\mathrm F$ får vi de samme kurvene, men med tiden i millisekunder og strømmen i milliampere. Du kan kontrollere uttrykket ved å sette inn $i=Cv_C'$ i $5=Ri+v_C$. I neste kapittel finner vi slike tidsfunksjoner direkte fra brøkene i $s$.

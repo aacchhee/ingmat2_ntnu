@@ -32,8 +32,8 @@ Når vi øker $b$ med en halv grad, øker alle de fem avvikene med en halv grad.
 
 Her starter vi med `b = 0.5`. `np.array` samler målingene i en talltabell, slik at `modell - maalt` trekker fra én måling om gangen. Prøv `b = 1`.
 
-```{pyodide-python}
-#| label: opti-g-fit-tall
+```{.pyodide-python}
+#| label: optimisation-fit-squared-residuals
 import numpy as np
 
 t = np.array([1, 2, 3, 4, 5])
@@ -47,8 +47,8 @@ print("Kvadratsum:", sum(avvikene**2))
 
 Tegnekoden starter med `b = 0` for å gjenskape figuren ved tabellen. `ax.vlines` tegner en loddrett strek fra hver måling til linjen. Endre `b` til `0.5` som i regneeksemplet over. Hvilke streker forsvinner?
 
-```{pyodide-python}
-#| label: opti-g-fit-avvik
+```{.pyodide-python}
+#| label: optimisation-fit-residual-plot
 import numpy as np
 import matplotlib.pyplot as plt
 

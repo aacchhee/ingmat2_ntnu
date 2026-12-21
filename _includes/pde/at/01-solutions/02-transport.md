@@ -22,8 +22,8 @@ Vi tegner profilen ved en rekke tidspunkter med $g(x)=\sin x$ og $c=1$. Kjør f�
 
 **Slik leser du animasjonen.** Rad `i` i tabellen `u` viser hele profilen ved tiden `t[i]`. I `u[i, :]` betyr `:` alle kolonnene. `ax.plot` tegner rad 0. Matplotlib kaller så `animate(i)` for hvert bilde for å bytte ut høydene på kurven og vise tiden med to desimaler.
 
-```{pyodide-python}
-#| label: pde-at-pde-moving-profile
+```{.pyodide-python}
+#| label: pde-solutions-moving-profile
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation

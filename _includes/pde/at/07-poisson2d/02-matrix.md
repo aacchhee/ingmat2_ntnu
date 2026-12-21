@@ -1,6 +1,6 @@
 ### Nabopunkter og matriserader
 
-I [én dimensjon](pde-05-poisson1d.qmd#pde-8-2) fant vi naboene på plassen rett før og rett etter hvert punkt. Hvor ligger de fire naboene når vi har lagt hele rutenettet i én vektor?
+I [én dimensjon](pde-05-poisson1d.qmd#matrix) fant vi naboene på plassen rett før og rett etter hvert punkt. Hvor ligger de fire naboene når vi har lagt hele rutenettet i én vektor?
 
 I matematikken starter de indre indeksene på 1. Verdien $U_{i,j}$ ligger derfor i `U[i-1, j-1]` i en NumPy-tabell med bare de indre punktene. Før denne verdien ligger $i-1$ hele rader med $n$ tall i hver, og deretter $j-1$ tall i samme rad. Indeksen i Python-vektoren blir
 
@@ -18,12 +18,12 @@ Med to rader og tre kolonner er indeksene `[0, 1, 2]` i første rad og `[3, 4, 5
 | Ned og opp ($y$) | $p-1$ og $p+1$ | $1/k^2$ |
 | Selve punktet | $p$ | $-2/h^2-2/k^2$ |
 
-Vi tar bare med en nabo i $L$ hvis den er et indre punkt. Når `j == n - 1`, vil `p + 1` enten starte på neste rad eller gå utenfor vektoren. Naboen over oss ligger da på randen, og den kjente verdien der gir et bidrag til høyre side. Vi regner ut bidraget i [7.3](#pde-10-4).
+Vi tar bare med en nabo i $L$ hvis den er et indre punkt. Når `j == n - 1`, vil `p + 1` enten starte på neste rad eller gå utenfor vektoren. Naboen over oss ligger da på randen, og den kjente verdien der gir et bidrag til høyre side. Vi regner ut bidraget i [7.3](#edge-values).
 
 I figuren under har vi to indre $x$-verdier og tre indre $y$-verdier. Finn naboene til punkt 1 i figuren og sammenlign med `L_for[1]`. Steglengdene $h$ og $k$ heter `dx` og `dy` i koden.
 
-```{pyodide-python}
-#| label: pde-at-poisson2d-matrix-loop
+```{.pyodide-python}
+#| label: pde-poisson2d-matrix-loop
 import numpy as np
 import matplotlib.pyplot as plt
 

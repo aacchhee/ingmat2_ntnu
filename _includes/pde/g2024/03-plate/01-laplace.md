@@ -1,12 +1,12 @@
 ### Et punkt midt i platen
 
-Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
+Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. I dette kapitlet antar vi, som for [staven](pde-01-readings.qmd#heat-flow), at det ikke lekker varme ut gjennom de to store flatene av platen. Varmen strømmer bare langs platen. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
 
 $$
 u_{xx}+u_{yy}=0.
 $$
 
-Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](pde-02-grid.qmd#pde-2-3) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
+Her er $u(x,y)$ temperaturen og $x,y$ er avstander langs to retninger i platen. Vi bruker [andre differanser](pde-02-grid.qmd#second-derivative) i begge retninger med samme avstand $h$. Kall temperaturen i midten $M$ og de andre temperaturene $V,H,O,U$.
 
 $$
 \begin{aligned}
@@ -21,8 +21,8 @@ Regelen binder punktene sammen. Uten en kilde kan et indre punkt ikke være varm
 
 ### Endre den varme kanten
 
-```{pyodide-python}
-#| label: plate-g-midt
+```{.pyodide-python}
+#| label: pde-plate-neighbour-average
 venstre_kant = 20
 hoyre = 20
 over = 80

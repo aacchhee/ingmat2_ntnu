@@ -16,7 +16,7 @@ De to leddene i ligningen opphever hverandre. På hver rette del av trekanten ka
 
 ### Hva ser vi hvis vi følger vannet?
 
-Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. I løpet av $\Delta t$ sekunder flytter vi oss $c\Delta t$ meter. I $(x,t)$-planet blir forflytningen $\Delta t\,(c,1)$. Der $u$ er deriverbar, gir [formelen for den retningsderiverte i 2.3](felles-02-partials.qmd#tema-2-3-2) følgende endring i fargestyrke per sekund langs banen
+Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. I løpet av $\Delta t$ sekunder flytter vi oss $c\Delta t$ meter. I $(x,t)$-planet blir forflytningen $\Delta t\,(c,1)$. Der $u$ er deriverbar, gir [formelen for den retningsderiverte i 2.3](felles-02-partials.qmd#directional-derivative) følgende endring i fargestyrke per sekund langs banen
 
 $$
 \begin{aligned}
@@ -33,8 +33,8 @@ La $c=2$ m/s og se på $x=3$ m etter 2 s. Regner vi oss helt tilbake til start, 
 
 Et instrument ved $x=8$ m står helt stille. Kjør koden og les av når det registrerer farge. Flytt så instrumentet til 6 m.
 
-```{pyodide-python}
-#| label: flow-g-maaler
+```{.pyodide-python}
+#| label: pde-flow-fixed-sensor
 import numpy as np
 import matplotlib.pyplot as plt
 

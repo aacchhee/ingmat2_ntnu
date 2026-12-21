@@ -14,8 +14,8 @@ I $(3,2)$ er lengden $\sqrt{2^2+6^2}=\sqrt{40}\approx6{,}32$. Vi vil stoppe når
 
 Vi sjekker lengden før hvert steg. `break` avslutter løkken. For å unngå at vi fortsetter i det uendelige, setter vi også en grense på 30 steg. Prøv først `tol = 0.001` og deretter `alfa = 1`.
 
-```{pyodide-python}
-#| label: opti-g-descent-toleranse
+```{.pyodide-python}
+#| label: optimisation-descent-stopping-tolerance
 from math import sqrt
 
 x, y = 3, 2

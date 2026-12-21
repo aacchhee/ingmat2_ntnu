@@ -10,8 +10,8 @@ Fem målepunkter gir fire mellomrom. Når vi deler en stav med lengde $L$ i $n$ 
 
 `np.linspace` fordeler et gitt antall punkter jevnt mellom to ender. Prøv først fem punkter og deretter ni.
 
-```{pyodide-python}
-#| label: rod-g-gitter
+```{.pyodide-python}
+#| label: pde-grid-measuring-points
 import numpy as np
 
 L = 4
@@ -21,4 +21,4 @@ print("Posisjoner i cm:", x)
 print("Avstand i cm:", x[1] - x[0])
 ```
 
-Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet i listen.
+Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at `x[1]` er det andre punktet fordi Python teller fra null.

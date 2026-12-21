@@ -6,16 +6,16 @@ En hytte ligger på en holme. En rett vei går forbi på land. Hvor på veien er
 
 ::: {.panel-tabset}
 
-## 5.1 Nærmeste punkt på veien {#veien}
+## 5.1 Nærmeste punkt på veien {#nearest-point}
 {{< include /_includes/optimisation/g/05-constraints/01-nearest-point.md >}}
 
 ## 5.2 Lagranges metode {#lagrange}
 {{< include /_includes/optimisation/g/05-constraints/02-lagrange.md >}}
 
-## 5.3 På en sirkel {#sirkel}
+## 5.3 På en sirkel {#circle}
 {{< include /_includes/optimisation/g/05-constraints/03-circle.md >}}
 
-## 5.4 Inne i et område {#skive}
+## 5.4 Inne i et område {#region}
 {{< include /_includes/optimisation/g/05-constraints/04-region.md >}}
 
 ## 5.5 Basic python {#basicpython quiz=basic-python}
@@ -24,5 +24,5 @@ En hytte ligger på en holme. En rett vei går forbi på land. Hvor på veien er
 :::
 
 ::: {.lesson-related}
-**Se også** · [Ekstremalpunkter](felles-03-extrema.qmd) · [Lineær programmering](optimisation-06-linear.qmd#opti-g-produksjon)
+**Se også** · [Ekstremalpunkter](felles-03-extrema.qmd) · [Lineær programmering](optimisation-06-linear.qmd#model)
 :::

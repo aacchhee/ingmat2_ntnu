@@ -1,4 +1,4 @@
-I [innføringen](pde-01-solutions.qmd#pde-1-2) kalte vi ligningen
+I [innføringen](pde-01-solutions.qmd#transport) kalte vi ligningen
 
 $$
 u_x = u_y
@@ -10,9 +10,9 @@ $$
 u_t + a u_x = 0
 $$
 
-for en konstant $a$. Legg merke til fortegnet. I [1.2](pde-01-solutions.qmd#pde-1-2) skrev vi $u_t=c u_x$. Flytter vi alt over på venstre side, ser vi at $a=-c$.
+for en konstant $a$. Legg merke til fortegnet. I [1.2](pde-01-solutions.qmd#transport) skrev vi $u_t=c u_x$. Flytter vi alt over på venstre side, ser vi at $a=-c$.
 
-Med konstant hastighet kan vi også skrive ligningen som $u_t+(au)_x=0$. Dette er et eksempel på en [bevaringslov](pde-04-waves.qmd#pde-6-1) med fluks $au$.
+Med konstant hastighet kan vi også skrive ligningen som $u_t+(au)_x=0$. Dette er et eksempel på en [bevaringslov](pde-04-waves.qmd#conservation) med fluks $au$.
 
 ### Oppgave om transport med konstant hastighet
 
@@ -36,8 +36,8 @@ $$
 
 Hva betyr det? Punktet som startet ved $x_0$, ligger ved $x=x_0+at$ etter tiden $t$. Profilen flytter seg mot høyre når $a>0$ og mot venstre når $a<0$. Kjør de to første vinduene med $a=1$. Hvor langt vil en topp flytte seg på én tidsenhet?
 
-```{pyodide-python}
-#| label: pde-at-transport-initial-profile
+```{.pyodide-python}
+#| label: pde-transport-initial-profile
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -69,8 +69,8 @@ plt.show()
 
 Den røde kurven viser startprofilen. Hvilken vei går den blå kurven hvis du endrer bare `a = 1` til `a = -1` i det første vinduet? Kjør begge vinduene igjen. Sett så `a = 1` tilbake og kjør det første vinduet før du tegner nivåkurvene. Du kan også prøve å doble utslaget med `return 2*np.sin(x)`.
 
-```{pyodide-python}
-#| label: pde-at-transport-exact-animation
+```{.pyodide-python}
+#| label: pde-transport-exact-animation
 # Kjør først vinduet som beregner u fra startprofilen f.
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
@@ -126,8 +126,8 @@ Følg linjen $x-at=x_0$ i $(x,t)$-planet. Langs denne linjen er $u(x,t)=f(x_0)$ 
 
 Følg den svarte, stiplede linjen i konturplottet ned til $t=0$. Hvor startet signalet? Noen linjer fortsetter ut av figuren. Her kjenner vi startprofilen på hele tallinjen. Hva må vi vite hvis vi bare kjenner den på et intervall?
 
-```{pyodide-python}
-#| label: pde-at-transport-characteristics
+```{.pyodide-python}
+#| label: pde-transport-characteristic-lines
 # Bruk rutenettet og løsningen fra det første kodevinduet.
 import matplotlib.pyplot as plt
 

@@ -51,14 +51,36 @@ I figuren til venstre bruker vi forlengs Euler med 1000 tidspunkter, altså 999 
 
 **Før du kjører.** Finn `for r in [0.44, 0.60]`. Hvilken av de to feilkurvene tror du vokser? Bruk stabilitetsgrensen til å begrunne svaret.
 
-```{pyodide-python}
-#| label: pde-at-heat1d-euler
+```{.pyodide-python}
+#| label: pde-heat1d-euler-stability
 import numpy as np
 import matplotlib.pyplot as plt
 
-# reuse: stav
+# Vi har m indre punkter og to endepunkter.
+m = 20
+x = np.linspace(0, 1, m + 2)
+h = x[1] - x[0]
 
-# begin: varme
+c = 1.0  # diffusjonskoeffisienten er c**2
+a = 0.0  # temperatur ved x = 0
+b = 0.0  # temperatur ved x = 1
+
+# L tilnærmer den andrederiverte på de indre punktene.
+L = (1 / h**2) * (
+    np.diag((m - 1) * [1], -1) +
+    np.diag(m * [-2], 0) +
+    np.diag((m - 1) * [1], 1)
+)
+A = c**2 * L
+
+# I systemet u' = A @ u - F trekker vi fra F.
+def f(x):
+    return 0.0 * x
+
+F = np.broadcast_to(f(x[1:-1]), (m,)).astype(float)
+F[0] -= c**2 * a / h**2
+F[-1] -= c**2 * b / h**2
+
 def euler(g, u0, t0, t1, N):
     """Løs u' = g(u,t) med forlengs Euler ved N tidspunkter."""
     t = np.linspace(t0, t1, N)
@@ -81,7 +103,6 @@ u, t = euler(g, u0, 0.0, 1.0, 1000)
 # Når vi tegner staven, tar vi med begge endene.
 def profil(i):
     return np.concatenate(([a], u[i], [b]))
-# end
 
 dt = t[1] - t[0]
 print("dt =", dt)

@@ -55,8 +55,8 @@ $$
 
 Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?
 
-```{pyodide-python}
-#| label: laplace-frekvenser
+```{.pyodide-python}
+#| label: laplace-response-sine-steady-state
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import signal
@@ -69,7 +69,7 @@ varig_del = 5 + 1.2*np.sin(t) - 1.6*np.cos(t) - 5*np.sin(2*t)
 fig, ax = plt.subplots()
 ax.plot(tid, y, label="Full respons")
 ax.plot(t, varig_del, "--", label="Stasjonær respons")
-ax.set_xlabel("Tid (s)")
+ax.set(xlabel="Tid (s)", ylabel="Respons")
 ax.legend()
 ax.grid()
 plt.show()

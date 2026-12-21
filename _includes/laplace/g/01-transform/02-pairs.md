@@ -1,6 +1,6 @@
 ### Hvor kommer sinus og cosinus fra?
 
-Eulers formel gir $e^{jbt}=\cos(bt)+j\sin(bt)$ for reelt $b$. Setter vi $a=-jb$ i integralet fra forrige fane, får vi for $\operatorname{Re}(s)>0$
+Eulers formel gir $e^{jbt}=\cos(bt)+j\sin(bt)$ for reelt $b$. Setter vi $a=-jb$ i integralet fra forrige fane, er $\operatorname{Re}(a)=0$. For $\operatorname{Re}(s)>0$ får vi da
 
 $$
 \frac{1}{s-jb}=\frac{s+jb}{s^2+b^2}.
@@ -29,7 +29,7 @@ Her er $a,b,k$ reelle konstanter og $n=0,1,2,\ldots$. Fakultetet $n!$ er produkt
 | $1-e^{-at}$ | $a/(s(s+a))$ |
 :::
 
-I siste rad må begge leddene konvergere. For eksempel gir $n=2$ og $a=3$ at $t^2e^{-3t}\longleftrightarrow 2/(s+3)^3$. Vi utleder radene med en faktor $t$ i [kapittel 2](laplace-02-rules.qmd#skalering). For å ta med demping erstatter vi deretter $s$ med $s+a$, slik vi gjør i neste fane.
+I siste rad må begge leddene konvergere, altså $\operatorname{Re}(s)>0$ og $\operatorname{Re}(s)>-a$. Raden med $t^ne^{-at}$ gir for eksempel $t^2e^{-3t}\longleftrightarrow 2/(s+3)^3$ når $n=2$ og $a=3$. Vi utleder radene med en faktor $t$ i [kapittel 2](laplace-02-rules.qmd#scaling). For å ta med demping erstatter vi deretter $s$ med $s+a$, slik vi gjør i neste fane.
 
 ### Når kan vi regne ledd for ledd?
 
@@ -59,4 +59,4 @@ F(s)&=\frac1s-\frac{s+1}{D}+\frac6D\\
 \end{aligned}
 $$
 
-**Hva med produkter?** Slå sammen eksponentene først i $e^t e^{-4t}=e^{-3t}$. Transformen blir $1/(s+3)$. Ganger du derimot $1/(s-1)$ med $1/(s+4)$, får du en annen brøk. I [kapittel 5](laplace-05-response.qmd#system) ser vi hvilken regneoperasjon i tid som gir et produkt i $s$.
+**Hva med produkter?** Slå sammen eksponentene først i $e^t e^{-4t}=e^{-3t}$. Transformen blir $1/(s+3)$. Ganger du derimot $1/(s-1)$ med $1/(s+4)$, får du en annen brøk. I [kapittel 5](laplace-05-response.qmd#transfer-function) ser vi hvilken regneoperasjon i tid som gir et produkt i $s$.

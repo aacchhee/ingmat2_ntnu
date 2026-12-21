@@ -18,7 +18,7 @@ Vi trenger tre opplysninger i tillegg til ligningen.
 
 ### Fra krefter til bølgefart
 
-Tenk på en kort bit av strengen med lengde $h$, masse per lengdeenhet $\mu$ og tilnærmet konstant strekkraft $S$. For små helninger er den vertikale delen av kraften omtrent strekkraften ganger helningen. Endene av biten trekkes i motsatt retning. Sett $a=u_x(x,t)$ og $b=u_x(x+h,t)$ for helningene i endene av biten. Med alle lengder i meter gir Newtons andre lov
+Tenk på en kort bit av strengen med lengde $h$, masse per lengdeenhet $\mu$ og tilnærmet konstant strekkraft $S$. Vi ser bort fra tyngden. For små helninger er delen av kraften på tvers av strengen omtrent strekkraften ganger helningen. Endene av biten trekkes i motsatt retning. Sett $a=u_x(x,t)$ og $b=u_x(x+h,t)$ for helningene i endene av biten. Med alle lengder i meter gir Newtons andre lov
 
 $$
 \mu h\,u_{tt}\approx S(b-a).
@@ -28,12 +28,12 @@ Del på $h$ og la $h$ gå mot null. Vi får $\mu u_{tt}=S u_{xx}$, altså $c=\sq
 
 ### Se på første bevegelse
 
-Vi bruker en 10 m lang modellstreng. Vi trekker opp en liten trekant rundt midten. Avstanden mellom målepunktene er $h=1$ m. Vi velger $c=1$ m/s og $\Delta t=1$ s, slik at bølgen beveger seg ett mellomrom per steg.
+Vi bruker en 10 m lang modellstreng med $c=1$ m/s, slik at vi kan følge bevegelsen med øynene. Med så liten bølgefart ville en streng spent opp i luften ha hengt langt ned på midten. Tenk derfor på et langt tau som ligger på et glatt gulv og beveger seg sidelengs. Gulvet bærer tyngden, og positive utslag går nå til den ene siden. Vi trekker strengen ut til en liten trekant rundt midten. Avstanden mellom målepunktene er $h=1$ m. Med $\Delta t=1$ s beveger bølgen seg ett mellomrom per steg.
 
-Med null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Koden viser utslagene ved fem av punktene rundt midten.
+Med null starthastighet blir første anslag for et indre punkt gjennomsnittet av de to naboene ved start. Vi begrunner dette i neste fane. Listen `start` har fem punkter rundt midten. Koden regner ut nye utslag i de tre indre punktene.
 
-```{pyodide-python}
-#| label: string-g-start
+```{.pyodide-python}
+#| label: pde-string-first-step
 start = [0, 0, 2, 0, 0]
 for i in [1, 2, 3]:
     ny = (start[i-1] + start[i+1])/2

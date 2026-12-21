@@ -8,19 +8,19 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 
 ::: {.panel-tabset}
 
-## 4.1 Eulers metode {#oppdater}
+## 4.1 Eulers metode {#euler}
 {{< include /_includes/pde/g2024/04-rod/01-euler.md >}}
 
-## 4.2 En varm flekk {#varme}
+## 4.2 En varm flekk {#hot-spot}
 {{< include /_includes/pde/g2024/04-rod/02-hot-spot.md >}}
 
-## 4.3 Stabilitet {#stabilitet}
+## 4.3 Stabilitet {#stability}
 {{< include /_includes/pde/g2024/04-rod/03-stability.md >}}
 
-## 4.4 Måling av feil {#sammenligning}
+## 4.4 Måling av feil {#error}
 {{< include /_includes/pde/g2024/04-rod/04-error.md >}}
 
-## 4.5 Ukesoppgave {#ukesoppgave}
+## 4.5 Ukesoppgave {#weekly-problem}
 {{< include /_includes/pde/g2024/04-rod/05-weekly-problem.md >}}
 
 ## 4.6 Basic python {#basicpython quiz=basic-python}
@@ -29,5 +29,5 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 :::
 
 ::: {.lesson-related}
-**Se også** · [Målinger](pde-01-readings.qmd#maaling) · [Transport i et rør](pde-05-flow.qmd#flekk)
+**Se også** · [Målinger](pde-01-readings.qmd#space-time) · [Transport i et rør](pde-05-flow.qmd#moving-profile)
 :::

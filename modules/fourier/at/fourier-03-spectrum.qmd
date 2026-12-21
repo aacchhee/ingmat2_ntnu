@@ -1,0 +1,34 @@
+---
+title: "3 – Fouriertransformen og pulser"
+---
+
+**Uke 3 av 5** · Et signal er på i to sekunder og kommer aldri tilbake. Hvilken periode skal vi velge? Vi begynner med å gjenta pulsen. Så lar vi avstanden mellom pulsene vokse og ser hva som skjer med frekvensene.
+
+::: {.panel-tabset}
+
+## 3.1 Komplekse tall {#euler}
+{{< include /_includes/fourier/at/03-spectrum/01-complex-numbers.md >}}
+
+## 3.2 Komplekse rekker {#complex-series}
+{{< include /_includes/fourier/at/03-spectrum/02-complex-series.md >}}
+
+## 3.3 Én puls {#pulse}
+{{< include /_includes/fourier/at/03-spectrum/03-pulse.md >}}
+
+## 3.4 Invers transform {#inverse}
+{{< include /_includes/fourier/at/03-spectrum/04-inverse.md >}}
+
+## 3.5 Transformpar {#pairs}
+{{< include /_includes/fourier/at/03-spectrum/05-pairs.md >}}
+
+## 3.6 Impuls og sprang {#impulse-step}
+{{< include /_includes/fourier/at/03-spectrum/06-impulse-step.md >}}
+
+## 3.7 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/fourier/at/03-spectrum/07-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Fourierkoeffisienter](fourier-01-series.qmd#coefficients) · [Forsinkelse](fourier-04-convolution.qmd#delay)
+:::
