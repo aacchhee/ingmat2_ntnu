@@ -8,12 +8,12 @@ $$
 k=-\frac{\ln\big((\text{maalt}-20)/60\big)}{t}.
 $$
 
-Returner $k$ som et tall. Bruk `math.log` for den naturlige logaritmen $\ln$. Tiden `t` er positiv, og `maalt` ligger mellom 20 og 80. For eksempel skal `rate_fra_maaling(10, 42)` gi omtrent 0,1003, som i fane 4.2.
+Returner $k$ som et tall. Bruk `math.log` for den naturlige logaritmen $\ln$. Tiden `t` er positiv, og `maalt` er større enn 20 og mindre enn 80. For eksempel skal `rate_fra_maaling(10, 42)` gi omtrent 0,1003, som i fane 4.2.
 
 ```{.py-exercise}
 #| label: optimisation-models-rate-from-reading
 #| caption: Rate fra én måling
-#| task: "Funksjonen rate_fra_maaling(t, maalt) skal gi et første anslag på avkjølingsraten k fra én måling, slik vi gjør med kalkulator i fane 4.2. Målingen maalt er temperaturen i °C etter t minutter. Modellen er T(t) = 20 + 60e^(-kt). Løser vi maalt = 20 + 60e^(-kt) for k, får vi k = -ln((maalt - 20)/60)/t. Returner k som et tall. Bruk math.log for den naturlige logaritmen ln. Tiden t er positiv, og maalt ligger mellom 20 og 80. For eksempel skal rate_fra_maaling(10, 42) gi omtrent 0,1003, som i fane 4.2."
+#| task: "Funksjonen rate_fra_maaling(t, maalt) skal gi et første anslag på avkjølingsraten k fra én måling, slik vi gjør med kalkulator i fane 4.2. Målingen maalt er temperaturen i °C etter t minutter. Modellen er T(t) = 20 + 60e^(-kt). Løser vi maalt = 20 + 60e^(-kt) for k, får vi k = -ln((maalt - 20)/60)/t. Returner k som et tall. Bruk math.log for den naturlige logaritmen ln. Tiden t er positiv, og maalt er større enn 20 og mindre enn 80. For eksempel skal rate_fra_maaling(10, 42) gi omtrent 0,1003, som i fane 4.2."
 import math
 
 def rate_fra_maaling(t, maalt):
@@ -41,7 +41,7 @@ def rate_fra_maaling(t, maalt):
 ```
 #### 2. Én rate for hver måling
 
-Funksjonen `alle_rater(t, maalt)` skal regne ut ett anslag på $k$ fra hver måling. Da ser vi hvor mye anslagene varierer, som i fane 4.2. `t` og `maalt` er NumPy-arrayer med tider i minutter og temperaturer i °C, og den første målingen er ved $t=0$. Måling nummer $i$ gir anslaget
+Funksjonen `alle_rater(t, maalt)` skal regne ut ett anslag på $k$ fra hver måling. Da ser vi hvor mye anslagene varierer, som i fane 4.2. `t` og `maalt` er NumPy-arrayer med tider i minutter og temperaturer i °C, og den første målingen er ved $t=0$. For alle senere målinger er $t[i]>0$ og $20<\text{maalt}[i]<80$. Måling nummer $i$ gir anslaget
 
 $$
 -\frac{\ln\big((\text{maalt}[i]-20)/60\big)}{t[i]}.
@@ -52,7 +52,7 @@ Måling nummer 0 gir ingen rate, fordi vi ikke kan dele på $t=0$. Returner en l
 ```{.py-exercise}
 #| label: optimisation-models-rate-per-reading
 #| caption: Én rate for hver måling
-#| task: "Funksjonen alle_rater(t, maalt) skal regne ut ett anslag på k fra hver måling. Da ser vi hvor mye anslagene varierer, som i fane 4.2. t og maalt er NumPy-arrayer med tider i minutter og temperaturer i °C, og den første målingen er ved t = 0. Måling nummer i gir anslaget -ln((maalt[i] - 20)/60)/t[i]. Måling nummer 0 gir ingen rate, fordi vi ikke kan dele på t = 0. Returner en liste med ett anslag for hver av de andre målingene, i samme rekkefølge. Med fem målinger får du altså fire tall. Bruk en for-løkke over range(1, len(t)). Den gir tallene 1, 2, ..., len(t) - 1. Legg til hvert anslag med append, og bruk np.log for ln. Du kan også returnere en NumPy-array. For eksempel skal alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42])) gi omtrent [0.0967, 0.1003]. Det er de to anslagene fra fane 4.2."
+#| task: "Funksjonen alle_rater(t, maalt) skal regne ut ett anslag på k fra hver måling. Da ser vi hvor mye anslagene varierer, som i fane 4.2. t og maalt er NumPy-arrayer med tider i minutter og temperaturer i °C, og den første målingen er ved t = 0. For alle senere målinger er t[i] > 0 og 20 < maalt[i] < 80. Måling nummer i gir anslaget -ln((maalt[i] - 20)/60)/t[i]. Måling nummer 0 gir ingen rate, fordi vi ikke kan dele på t = 0. Returner en liste med ett anslag for hver av de andre målingene, i samme rekkefølge. Med fem målinger får du altså fire tall. Bruk en for-løkke over range(1, len(t)). Den gir tallene 1, 2, ..., len(t) - 1. Legg til hvert anslag med append, og bruk np.log for ln. Du kan også returnere en NumPy-array. For eksempel skal alle_rater(np.array([0, 5, 10]), np.array([80, 57, 42])) gi omtrent [0.0967, 0.1003]. Det er de to anslagene fra fane 4.2."
 import numpy as np
 
 def alle_rater(t, maalt):
@@ -128,12 +128,12 @@ def sum_kvadrater(t, maalt, k):
 
 Funksjonen `parabel_anslag(t, maalt, t_ny)` skal tilpasse en parabel til målingene og bruke den til å anslå temperaturen ved en ny tid `t_ny`, som i fane 4.1. Nå gjør koden dette med en rett linje i stedet. Den lager én rad $[t_i, 1]$ for hver måling, finner $a$ og $b$ i linjen $at+b$ med `np.linalg.lstsq` og returnerer $a\cdot t_\text{ny}+b$.
 
-Endre koden slik at den tilpasser parabelen $at^2+bt+c$ og returnerer tallet $a\cdot t_\text{ny}^2+b\cdot t_\text{ny}+c$. For parabelen blir raden $[t_i^2, t_i, 1]$, som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. `t` og `maalt` er NumPy-arrayer med minst tre målinger. Målingene 1, 2 og 5 ved $t=0, 1, 2$ ligger nøyaktig på parabelen $t^2+1$. For dem gir `parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3)` nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi $3^2+1=10$.
+Endre koden slik at den tilpasser parabelen $at^2+bt+c$ og returnerer tallet $a\cdot t_\text{ny}^2+b\cdot t_\text{ny}+c$. For parabelen blir raden $[t_i^2, t_i, 1]$, som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. `t` og `maalt` er NumPy-arrayer med målinger ved minst tre ulike tidspunkter. Målingene 1, 2 og 5 ved $t=0, 1, 2$ ligger nøyaktig på parabelen $t^2+1$. For dem gir `parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3)` nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi $3^2+1=10$.
 
 ```{.py-exercise}
 #| label: optimisation-models-parabola-estimate
 #| caption: Parabel i stedet for linje
-#| task: "Funksjonen parabel_anslag(t, maalt, t_ny) skal tilpasse en parabel til målingene og bruke den til å anslå temperaturen ved en ny tid t_ny, som i fane 4.1. Nå gjør koden dette med en rett linje i stedet. Den lager én rad [t_i, 1] for hver måling, finner a og b i linjen at + b med np.linalg.lstsq og returnerer a*t_ny + b. Endre koden slik at den tilpasser parabelen at^2 + bt + c og returnerer tallet a*t_ny^2 + b*t_ny + c. For parabelen blir raden [t_i^2, t_i, 1], som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. t og maalt er NumPy-arrayer med minst tre målinger. Målingene 1, 2 og 5 ved t = 0, 1, 2 ligger nøyaktig på parabelen t^2 + 1. For dem gir parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi 3^2 + 1 = 10."
+#| task: "Funksjonen parabel_anslag(t, maalt, t_ny) skal tilpasse en parabel til målingene og bruke den til å anslå temperaturen ved en ny tid t_ny, som i fane 4.1. Nå gjør koden dette med en rett linje i stedet. Den lager én rad [t_i, 1] for hver måling, finner a og b i linjen at + b med np.linalg.lstsq og returnerer a*t_ny + b. Endre koden slik at den tilpasser parabelen at^2 + bt + c og returnerer tallet a*t_ny^2 + b*t_ny + c. For parabelen blir raden [t_i^2, t_i, 1], som i fane 4.1. Du må endre tre ting: raden, hvor mange koeffisienter du henter ut, og det som returneres. t og maalt er NumPy-arrayer med målinger ved minst tre ulike tidspunkter. Målingene 1, 2 og 5 ved t = 0, 1, 2 ligger nøyaktig på parabelen t^2 + 1. For dem gir parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) nå linjens anslag, omtrent 6,67. Det skal gi parabelens verdi 3^2 + 1 = 10."
 import numpy as np
 
 def parabel_anslag(t, maalt, t_ny):
@@ -148,7 +148,7 @@ def parabel_anslag(t, maalt, t_ny):
 
 ## TESTS ##
 check(parabel_anslag(__import__('numpy').array([0, 1, 2]), __import__('numpy').array([1, 2, 5]), 3), 10, 'Målingene 1, 2 og 5 ligger på parabelen t² + 1, så parabel_anslag(np.array([0, 1, 2]), np.array([1, 2, 5]), 3) skal gi 10. Har hver rad tre tall, og bruker du alle tre koeffisientene?', tol=1e-06 / 10)
-check(parabel_anslag(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42]), 5), 57, 'Gjennom tre målinger går det nøyaktig én parabel. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57.', tol=1e-06 / 57)
+check(parabel_anslag(__import__('numpy').array([0, 5, 10]), __import__('numpy').array([80, 57, 42]), 5), 57, 'Tre målinger ved ulike tider bestemmer ett polynom av grad høyst to. Derfor skal parabel_anslag(np.array([0, 5, 10]), np.array([80, 57, 42]), 5) gi selve målingen 57.', tol=1e-06 / 57)
 check(parabel_anslag(__import__('numpy').array([0, 5, 10, 15, 20]), __import__('numpy').array([80, 57, 42, 33, 28]), 35), 53, 'Med de fem målingene fra fane 4.1 skal parabelens anslag ved t_ny = 35 bli 53 grader. Linjen gir −16 grader.', tol=1e-06 / 53)
 check(parabel_anslag(__import__('numpy').array([0, 2, 4, 6]), __import__('numpy').array([80, 70, 64, 62]), 10), 70, 'Målingene 80, 70, 64 og 62 ved t = 0, 2, 4, 6 ligger på parabelen 0,5t² − 6t + 80, så anslaget ved t_ny = 10 skal bli 70. Står koeffisientene i samme rekkefølge som tallene i raden?', tol=1e-06 / 70)
 

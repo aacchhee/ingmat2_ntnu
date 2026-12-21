@@ -13,7 +13,7 @@ def fase(w, d):
     pass
 
 ## TESTS ##
-check(fase(3, 2), -6, 'Et signal som kommer senere, får faseendringen -ω·d, altså et negativt tall.')
+check(fase(3, 2), -6, 'Her er både ω og d positive, så faseendringen −ω·d er negativ.')
 check(fase(4.5, 1.75), -7.875, 'Behold hele faseendringen, også når den er større enn 2π i absoluttverdi.')
 all((check(fase(w, d), r) for w, d, r in ((0.35, 1.5, -0.525), (-2, 2, 4))))
 all((check(fase(w, d), 0, 'Uten frekvens eller uten forsinkelse endres ikke fasen.') for w, d in ((0, 1), (1, 0))))
@@ -50,7 +50,7 @@ def modulert(w, a):
 ## TESTS ##
 check(modulert(__import__('numpy').array([0, 2]), 2), (0.4, 1.0588235294117647), 'Cosinus gir to kopier, flyttet a mot høyre og a mot venstre, og hver har vekten 1/2.')
 check(__import__('numpy').shape(modulert(__import__('numpy').linspace(-12, 12, 1201), 6)), (1201,), '`modulert(np.linspace(-12, 12, 1201), 6)` skal gi 1201 tall, ett for hver vinkelfrekvens i `w`. Regn med hele arrayen på én gang.')
-check(modulert(__import__('numpy').array([6, -6, 0]), 6), (1.006896551724138, 1.006896551724138, 0.05405405405405406), 'Toppene skal ligge ved a og ved -a.')
+check(modulert(__import__('numpy').array([6, -6, 0]), 6), (1.006896551724138, 1.006896551724138, 0.05405405405405406), 'Ved w = a er argumentene i de to kopiene 0 og 2a. Ved w = −a er de −2a og 0.')
 check(modulert(__import__('numpy').array([0.3]), 1.2), (0.8601784955376116,), 'Ikke rund av svaret.')
 check(modulert(__import__('numpy').array([1, 3]), 0), (1, 0.2), 'Med a = 0 flyttes ingenting, og du skal få F(w) tilbake.')
 

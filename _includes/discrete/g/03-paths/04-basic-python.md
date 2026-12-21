@@ -11,7 +11,7 @@ def lengde(a, b):
 
 ## TESTS ##
 check(lengde(2, 3), 5, 'Her skal du finne hvor lang ruten er, ikke hvor mange kombinasjoner det finnes.')
-check(lengde(5, 1), 6)
+check(lengde(2, 1.5), 3.5, 'Husk desimalene også på den andre etappen.')
 check(lengde(4, 4), 8)
 check(lengde(1.5, 2), 3.5, 'Ta med den halve kilometeren i summen.')
 

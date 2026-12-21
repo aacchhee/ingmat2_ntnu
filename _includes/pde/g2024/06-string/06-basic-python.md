@@ -34,7 +34,7 @@ def forste(V, H):
 ```
 #### 2. Første rad for hele strengen
 
-Fullfør `forste_rad(start)`. Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. Det er det koden i fane 6.1 og 6.3 gjør. `start` er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, $\nu=1$, og begge endene står fast på null. Returner en NumPy-array `ny` med like mange tall som `start`:
+Fullfør `forste_rad(start)`. Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. `start` er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, $\nu=1$, og begge endene står fast på null. Returner en NumPy-array `ny` med like mange tall som `start`:
 
 - `ny[0]` og `ny[-1]` er 0.
 - I hvert indre punkt `i` er `ny[i] = (start[i-1] + start[i+1])/2`, som i oppgave 1.
@@ -44,7 +44,7 @@ Lag `ny` med `np.zeros(len(start))`. Bruk så en `for`-løkke over de indre punk
 ```{.py-exercise}
 #| label: pde-string-first-row
 #| caption: Første rad for hele strengen
-#| task: "Fullfør forste_rad(start). Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. Det er det koden i fane 6.1 og 6.3 gjør. start er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, ν = 1, og begge endene står fast på null. Returner en NumPy-array ny med like mange tall som start: ny[0] og ny[-1] er 0, og i hvert indre punkt i er ny[i] = (start[i-1] + start[i+1])/2, som i oppgave 1. Lag ny med np.zeros(len(start)). Bruk så en for-løkke over de indre punktene, i = 1, 2, ..., len(start)-2, som i fane 6.3. For eksempel skal forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0])) gi [0, 1, 0, 1, 0]. Toppen i midten deler seg i to mindre topper."
+#| task: "Fullfør forste_rad(start). Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. start er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, ν = 1, og begge endene står fast på null. Returner en NumPy-array ny med like mange tall som start: ny[0] og ny[-1] er 0, og i hvert indre punkt i er ny[i] = (start[i-1] + start[i+1])/2, som i oppgave 1. Lag ny med np.zeros(len(start)). Bruk så en for-løkke over de indre punktene, i = 1, 2, ..., len(start)-2, som i fane 6.3. For eksempel skal forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0])) gi [0, 1, 0, 1, 0]. Toppen i midten deler seg i to mindre topper."
 import numpy as np
 
 def forste_rad(start):
@@ -55,7 +55,7 @@ def forste_rad(start):
 
 ## TESTS ##
 check(forste_rad(__import__('numpy').array([0.0, 0.0, 2.0, 0.0, 0.0])), [0, 1, 0, 1, 0], 'Hvert indre punkt får gjennomsnittet av naboene ved start, og endene er 0.')
-check(forste_rad(__import__('numpy').array([0.0, 1.0, 2.0, 4.0, 3.0, 1.0, 0.0])), [0, 1, 2.5, 2.5, 2.5, 1.5, 0], 'Bruk vanlig divisjon med `/`.')
+check(forste_rad(__import__('numpy').array([0, 1, 2, 4, 3, 1, 0])), [0, 1, 2.5, 2.5, 2.5, 1.5, 0], 'Bruk vanlig divisjon med `/`.')
 check(forste_rad(__import__('numpy').array([0.0, 1.0, 0.0, 0.0, 3.0, 0.0, 0.0])), [0, 0, 0.5, 1.5, 0, 1.5, 0], 'Ta med det siste indre punktet, i = len(start)-2, og la endene være 0. Husk at `range` stopper før det siste tallet.')
 check(forste_rad(__import__('numpy').array([0.0, 1.0, 2.0, 2.0, 1.0, 0.0])), [0, 1, 1.5, 1.5, 1, 0], 'Svaret skal ha like mange tall som `start`, og endene skal være 0.')
 

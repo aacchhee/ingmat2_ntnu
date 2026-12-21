@@ -24,7 +24,7 @@ for i in range(1, 40):
     u[i] = (start[i-1] + start[i+1])/2
 
 bilder = [start, u]
-for steg in range(47):
+for steg in range(2, 81):  # Fra steg 2 til steg 80, altså 20 s i alt
     forrige = bilder[-2]
     ny = [0]*41
     for i in range(1, 40):

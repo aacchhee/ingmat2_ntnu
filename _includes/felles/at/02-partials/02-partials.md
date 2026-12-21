@@ -1,6 +1,6 @@
 ### Derivasjon i koordinatretningene {#coordinate-directions}
 
-De retningsderiverte i de positive koordinatretningene kalles *partiellderiverte*. Vi skal se på hvordan vi beregner og tolker dem. I 2.3 bruker vi dem til å finne den deriverte i andre retninger for deriverbare funksjoner.
+De retningsderiverte langs enhetsvektorene i de positive koordinatretningene kalles *partiellderiverte*. Vi skal se på hvordan vi beregner og tolker dem. I 2.3 bruker vi dem til å finne den deriverte i andre retninger for deriverbare funksjoner.
 
 ### Grafisk tolkning av partiellderiverte
 

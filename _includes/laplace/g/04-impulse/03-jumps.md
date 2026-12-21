@@ -49,7 +49,7 @@ $$
 
 Les av hoppene og arealene til pilene i hver sin figur. Den skrå linjen i den øverste figuren gir i tillegg det konstante bidraget 2 til den deriverte på intervallet $(2,4)$.
 
-I den første løkken får `x` og `y` hver sin liste med koordinater. I den neste får `tid` og `pilvekt` ett tall hver. Det første paret `(0, 1)` gir en pil med vekt 1 ved tid 0. `hopp.annotate` tegner en pil uten tekst fra det andre punktet `(tid, 0)` til det første `(tid, pilvekt)`, og `arrowprops` velger pilspiss og farge.
+I den første løkken får `x` og `y` hver sin liste med koordinater. I den neste får `tid` og `pilvekt` ett tall hver. Det første paret `(0, 1)` gir en pil med vekt 1 ved tid 0. `ax_hopp.annotate` tegner en pil uten tekst fra det andre punktet `(tid, 0)` til det første `(tid, pilvekt)`, og `arrowprops` velger pilspiss og farge.
 
 ```{.pyodide-python}
 #| label: laplace-impulse-jump-impulses

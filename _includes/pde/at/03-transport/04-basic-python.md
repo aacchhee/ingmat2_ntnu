@@ -23,7 +23,7 @@ def fot(x, t, a):
 check(fot(3, 2, 1), 1, 'Signalet har flyttet seg a*t siden start. Trekk denne forflytningen fra x.')
 check(fot(-2, 1, -3), 1, 'Med a = -3 går signalet mot venstre, så det startet til høyre for x.')
 check(fot(1, 0.5, 3), -0.5)
-all((check(fot(x, 0, a), x, 'Ved t = 0 har signalet ikke flyttet seg: `fot(4, 0, 3)` skal gi 4.') for x, a in ((4, 3), (-2.5, -1))))
+all((check(fot(x, 0, a), x, 'Ved t = 0 er startposisjonen lik x, også når x er negativ.') for x, a in ((4, 3), (-2.5, -1))))
 
 ## RIGHT ##
 def fot(x, t, a):

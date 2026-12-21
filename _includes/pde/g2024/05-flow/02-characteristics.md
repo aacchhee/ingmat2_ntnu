@@ -16,7 +16,7 @@ De to leddene i ligningen opphever hverandre. På hver rette del av trekanten ka
 
 ### Hva ser vi hvis vi følger vannet?
 
-Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. I løpet av $\Delta t$ sekunder flytter vi oss $c\Delta t$ meter. I $(x,t)$-planet blir forflytningen $\Delta t\,(c,1)$. Der $u$ er deriverbar, gir [formelen for den retningsderiverte i 2.3](felles-02-partials.qmd#directional-derivative) følgende endring i fargestyrke per sekund langs banen
+Tenk deg at vi slipper en liten måler i vannet ved $x_0$. Ved tiden $t$ er den ved $x(t)=x_0+ct$. I løpet av $\Delta t$ sekunder flytter vi oss $c\Delta t$ meter. I $(x,t)$-planet blir forflytningen $\Delta t\,(c,1)$. Der $u$ er deriverbar, gir [kjerneregelen i 2.4](felles-02-partials.qmd#chain-rule) endringen i fargestyrke per sekund langs banen. Siden $x'(t)=c$, får vi
 
 $$
 \begin{aligned}

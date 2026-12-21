@@ -48,7 +48,7 @@ $$
 Setter vi inn for $t=0$ får vi at den retningsderiverte er
 
 $$
-\left.\frac{d}{dt}f(\vec{x} + t\vec{n})\right|_{t=0} = -\frac{3}{\sqrt{2}}\cos\left(-2\right)=-\frac{3}{\sqrt{2}}\cos\left(2\right)\approx 0.8828.
+\left.\frac{d}{dt}f(\vec{x} + t\vec{n})\right|_{t=0} = -\frac{3}{\sqrt{2}}\cos\left(-2\right)=-\frac{3}{\sqrt{2}}\cos\left(2\right)\approx 0{,}8828.
 $$
 
 [**Snu retningen.**]{#reverse-direction} Vi blir stående i $(2,-1)$. Vinkelen måles fra positiv $x$-akse, mot klokka. Retningen i regnestykket svarer til $-45^\circ$. Følg den heltrukne kurven i retning av økende $t$. Hva skjer med stigningstallet til den stiplede tangenten når du snur deg $180^\circ$?
@@ -111,7 +111,7 @@ plt.show()
 Tangenten stiger mot høyre. Det stemmer med det positive stigningstallet vi regnet ut,
 
 $$
-g'(0)=D_{\vec{n}}f(\vec{x})\approx 0.8828.
+g'(0)=D_{\vec{n}}f(\vec{x})\approx 0{,}8828.
 $$
 
 For et nytt punkt eller en ny retning må vi finne et nytt uttrykk for $g(t)$. I 2.3 skal vi se hvordan vi kan bruke gradienten til å finne stigningstallet direkte.

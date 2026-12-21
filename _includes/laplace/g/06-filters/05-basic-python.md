@@ -2,12 +2,12 @@ I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `ret
 
 #### 1. Til desibel
 
-Fullfør `desibel(K)`, som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er $K>0$ forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, $20\log_{10}K$. Bruk `math.log10`. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, $10\log_{10}(P_{\mathrm{ut}}/P_{\mathrm{inn}})$. Effekten er proporsjonal med amplituden i andre. For et amplitudeforhold blir det derfor $10\log_{10}(K^2)=20\log_{10}K$. For eksempel skal `desibel(0.1)` gi $-20$, fordi $\log_{10}0{,}1=-1$.
+Fullfør `desibel(K)`, som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er $K>0$ forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, $20\log_{10}K$. Bruk `math.log10`. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, $10\log_{10}(P_{\mathrm{ut}}/P_{\mathrm{inn}})$. Her sammenligner vi spenningsamplituder over like store motstander. Da er effektforholdet lik kvadratet av amplitudeforholdet. Vi får $10\log_{10}(K^2)=20\log_{10}K$. For eksempel skal `desibel(0.1)` gi $-20$, fordi $\log_{10}0{,}1=-1$.
 
 ```{.py-exercise}
 #| label: laplace-filters-to-decibels
 #| caption: Til desibel
-#| task: "Fullfør desibel(K), som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er K > 0 forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, 20·log10(K). Bruk math.log10. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, 10·log10(P_ut/P_inn). Effekten er proporsjonal med amplituden i andre. For et amplitudeforhold blir det derfor 10·log10(K²) = 20·log10(K). For eksempel skal desibel(0.1) gi -20, fordi log10(0,1) = -1."
+#| task: "Fullfør desibel(K), som gjør om et amplitudeforhold til desibel slik fane 6.1 viser. Her er K > 0 forholdet mellom utgangs- og inngangsamplituden. Returner ett tall, 20·log10(K). Bruk math.log10. Hvorfor 20 og ikke 10? Desibel er egentlig definert for et forhold mellom effekter, 10·log10(P_ut/P_inn). Her sammenligner vi spenningsamplituder over like store motstander. Da er effektforholdet lik kvadratet av amplitudeforholdet. Vi får 10·log10(K²) = 20·log10(K). For eksempel skal desibel(0.1) gi -20, fordi log10(0,1) = -1."
 import math
 
 def desibel(K):
@@ -168,7 +168,7 @@ def grensefrekvens(w0):
     k = np.argmin(np.abs(KdB) - grense)
     return w[k]
 ```
-#### 5. Forsterkning ved resonans
+#### 5. Forsterkning ved egenfrekvensen
 
 Funksjonen `resonansforsterkning(L, C, motstander)` skal vise hva som skjer med filteret fra fane 6.2 når vi gjør dempingen mindre og mindre. Spolen $L$ (i henry) og kondensatoren $C$ (i farad) er faste, og `motstander` er en liste med motstander $R$ i ohm. For hver $R$ setter programmet $s=j\omega_0$ inn i
 
@@ -180,7 +180,7 @@ der $\omega_0=1/\sqrt{LC}$ er egenvinkelfrekvensen i rad/s. Så legger det forst
 
 ```{.py-exercise}
 #| label: laplace-filters-resonance-gain
-#| caption: Forsterkning ved resonans
+#| caption: Forsterkning ved egenfrekvensen
 #| task: "Funksjonen resonansforsterkning(L, C, motstander) skal vise hva som skjer med filteret fra fane 6.2 når vi gjør dempingen mindre og mindre. Spolen L (i henry) og kondensatoren C (i farad) er faste, og motstander er en liste med motstander R i ohm. For hver R setter programmet s = jω0 inn i H(s) = s²/(s² + s/(RC) + 1/(LC)), der ω0 = 1/√(LC) er egenvinkelfrekvensen i rad/s. Så legger det forsterkningen 20·log10|H(jω0)| i desibel til i en liste, og til slutt returnerer det listen. Fane 6.4 viser at H(jω0) = j/(2ζ). Svaret skal derfor bli 20·log10(1/(2ζ)), der ζ er dempingen fra oppgave 2. Stor R gir liten demping og stor forsterkning. For eksempel er ω0 = 1000 rad/s med L = 0.008 og C = 0.000125 fra fane 6.3. Da skal resonansforsterkning(0.008, 0.000125, [8, 80, 800]) gi [0, 20, 40]. Dempingen er da ζ = 0,5, 0,05 og 0,005, så |H(jω0)| = 1/(2ζ) er 1, 10 og 100. Startkoden gir i stedet omtrent [-31.8, -31.7, -31.7], nesten det samme for alle motstandene. Da kan ikke s være jω0. Regn ut ω0 = 1/√(LC) for eksempelet selv, og sammenlign med tallet som linjen for w0 gir. Hvilken størrelse fra fane 6.1 regner den linjen ut?"
 import numpy as np
 

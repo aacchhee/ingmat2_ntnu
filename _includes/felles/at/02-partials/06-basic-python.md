@@ -23,7 +23,7 @@ def fx(x, y):
 check(fx(3, 2), 12, 'Behandle y som en konstant. Leddet 3xy er da en konstant ganger x.')
 check(fx(0, -1), -3, 'Leddet 3xy gir et bidrag også når x = 0.')
 check(fx(-1, -2), -8)
-check(fx(0.5, 1), 4)
+check(fx(0.5, 0.25), 1.75)
 all((check(fx(x, 0), 2 * x, 'På x-aksen er y = 0. Der skal `fx(-2, 0)` gi -4 og `fx(0.25, 0)` gi 0.5.') for x in (-2, 0.25)))
 
 ## RIGHT ##
@@ -64,7 +64,7 @@ def gradient(x, y):
 ```
 #### 3. Stigningen i mange retninger
 
-Vi vil regne ut stigningen i mange retninger fra samme punkt på én gang. I fane 2.1 så vi at stigningen avhenger av hvilken vei vi går. Retningen med vinkel $v$ fra positiv $x$-akse, mot klokka, er enhetsvektoren $(\cos v,\sin v)$. Hvis gradienten i punktet er `(gx, gy)`, er stigningen i denne retningen skalarproduktet $gx\cdot\cos v+gy\cdot\sin v$ (fane 2.3).
+Vi vil regne ut stigningen i mange retninger fra samme punkt på én gang. I fane 2.1 så vi at stigningen avhenger av hvilken vei vi går. Retningen med vinkel $v$ fra positiv $x$-akse, mot klokka, er enhetsvektoren $(\cos v,\sin v)$. Hvis gradienten er $(g_x,g_y)$, skrevet `(gx, gy)` i Python, er stigningen i denne retningen skalarproduktet $g_x\cos v+g_y\sin v$ (fane 2.3).
 
 Fullfør `stigninger(gx, gy, v)`. Her er `gx` og `gy` tall, og `v` er en NumPy-array med vinkler i radianer. Returner en NumPy-array med én stigning for hver vinkel i `v`. Bruk `np.cos` og `np.sin`. De virker på hele arrayen på én gang, som i kodevinduene i fane 2.1. For eksempel skal `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` gi en array med tallene 3 og 4. Vinkelen 0 er $x$-retningen og vinkelen $\pi/2$ er $y$-retningen, så der får du de to partiellderiverte.
 
@@ -147,16 +147,16 @@ def derivert(x, y):
 ```
 #### 5. Stigningen i den bratteste retningen
 
-Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet $(x,y)$ på flaten $f(x,y)=x^2y$ fra eksempel 1 i fane 2.3. Startkoden prøver retningene $(\cos v,\sin v)$ for 361 vinkler $v$ fra $0$ til $2\pi$, med én grad mellom hver. I hver retning regner den ut høyden et lite steg $h$ foran punktet (`foran`) og et lite steg $h$ bak punktet (`bak`). Stigningen er (`foran` − `bak`) delt på $2h$, som i fane 2.1. Til slutt returnerer den den største stigningen med `.max()`.
+Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet $(x,y)$ på flaten $f(x,y)=x^2y$ fra eksempel 1 i fane 2.3. Startkoden prøver retningene $(\cos v,\sin v)$ for 361 vinkler $v$ fra $0$ til $2\pi$, med én grad mellom hver. I hver retning regner den ut høyden et lite steg $h$ foran punktet (`foran`) og et lite steg $h$ bak punktet (`bak`). Vi anslår stigningen med (`foran` − `bak`) delt på $2h$, som i fane 2.1. Til slutt returnerer den det største anslaget med `.max()`.
 
 Feilen er at startkoden bare flytter $x$. Når vi går et steg $h$ i retningen $(\cos v,\sin v)$, kommer vi til punktet $(x+h\cos v,\ y+h\sin v)$. Et steg bakover går til punktet $(x-h\cos v,\ y-h\sin v)$. I koden er $\cos v$ og $\sin v$ lagret i arrayene `nx` og `ny`. Endre linjene `foran` og `bak` slik at begge koordinatene flyttes.
 
-Nå gir `bratteste(2, 1)` omtrent 4. Det er bare stigningen i $x$-retningen. Etter rettingen skal `bratteste(2, 1)` gi et tall som er omtrent 5,657. Det er lengden av gradienten $(4,4)$. I fane 2.3 ser du hvorfor den største stigningen er lengden av gradienten.
+Nå gir `bratteste(2, 1)` omtrent 4. Det er bare stigningen i $x$-retningen. Etter rettingen skal `bratteste(2, 1)` gi et tall som er omtrent 5,657. Den bratteste retningen kan ligge mellom to av vinklene. Sammenlign derfor anslaget med lengden av gradienten $(4,4)$. I fane 2.3 ser du hvorfor den største stigningen er lengden av gradienten.
 
 ```{.py-exercise}
 #| label: felles-partials-steepest-slope
 #| caption: Stigningen i den bratteste retningen
-#| task: Bruk Python og NumPy uten SymPy. Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet (x,y) på flaten f(x,y)=x^2*y fra eksempel 1 i fane 2.3. Startkoden prøver retningene (cos v, sin v) for 361 vinkler v fra 0 til 2pi, med én grad mellom hver. I hver retning regner den ut høyden et lite steg h foran punktet (foran) og et lite steg h bak punktet (bak). Stigningen er (foran - bak) delt på 2h, som i fane 2.1. Til slutt returnerer den den største stigningen med .max(). Feilen er at startkoden bare flytter x. Når vi går et steg h i retningen (cos v, sin v), kommer vi til punktet (x + h*cos v, y + h*sin v). Et steg bakover går til punktet (x - h*cos v, y - h*sin v). I koden er cos v og sin v lagret i arrayene nx og ny. Endre linjene foran og bak slik at begge koordinatene flyttes. Nå gir bratteste(2, 1) omtrent 4. Det er bare stigningen i x-retningen. Etter rettingen skal bratteste(2, 1) gi et tall som er omtrent 5,657. Det er lengden av gradienten (4,4). I fane 2.3 ser du hvorfor den største stigningen er lengden av gradienten.
+#| task: Bruk Python og NumPy uten SymPy. Hvor bratt er det i den retningen der terrenget stiger mest? Vi står i punktet (x,y) på flaten f(x,y)=x^2*y fra eksempel 1 i fane 2.3. Startkoden prøver retningene (cos v, sin v) for 361 vinkler v fra 0 til 2pi, med én grad mellom hver. I hver retning regner den ut høyden et lite steg h foran punktet (foran) og et lite steg h bak punktet (bak). Vi anslår stigningen med (foran - bak) delt på 2h, som i fane 2.1. Til slutt returnerer den det største anslaget med .max(). Feilen er at startkoden bare flytter x. Når vi går et steg h i retningen (cos v, sin v), kommer vi til punktet (x + h*cos v, y + h*sin v). Et steg bakover går til punktet (x - h*cos v, y - h*sin v). I koden er cos v og sin v lagret i arrayene nx og ny. Endre linjene foran og bak slik at begge koordinatene flyttes. Nå gir bratteste(2, 1) omtrent 4. Det er bare stigningen i x-retningen. Etter rettingen skal bratteste(2, 1) gi et tall som er omtrent 5,657. Den bratteste retningen kan ligge mellom to av vinklene. Sammenlign derfor anslaget med lengden av gradienten (4,4). I fane 2.3 ser du hvorfor den største stigningen er lengden av gradienten.
 import numpy as np
 
 def bratteste(x, y):
@@ -168,7 +168,7 @@ def bratteste(x, y):
     # Høyden f(x, y) = x**2*y litt foran og litt bak punktet i hver retning
     foran = (x + h*nx)**2*y
     bak = (x - h*nx)**2*y
-    # Stigningen i hver retning og den største av dem
+    # Anslå stigningen i hver retning og finn det største anslaget
     stigning = (foran - bak)/(2*h)
     return stigning.max()
 
@@ -177,7 +177,7 @@ check(bratteste(2, 1), 32 ** 0.5, 'Når du går i retningen (cos v, sin v), skal
 check(bratteste(1, 0), 1, 'Her er gradienten (0, 1), så det er brattest i y-retningen.', tol=0.001)
 check(bratteste(-1, 2), 17 ** 0.5, '`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1).', tol=0.001 / 17 ** 0.5)
 check(bratteste(2, -0.5), 20 ** 0.5, '`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4).', tol=0.001 / 20 ** 0.5)
-check(bratteste(-3, 1), 117 ** 0.5, '`bratteste(-3, 1)` skal gi omtrent 10.817, som er lengden av gradienten (-6, 9).', tol=0.001 / 117 ** 0.5)
+check(bratteste(-3, 1), 117 ** 0.5, '`bratteste(-3, 1)` gir omtrent 10,8165 med én grad mellom vinklene. Den nøyaktige største stigningen er lengden av gradienten (−6, 9), omtrent 10,8167.', tol=0.001 / 117 ** 0.5)
 
 ## RIGHT ##
 import numpy as np

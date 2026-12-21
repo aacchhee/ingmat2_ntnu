@@ -138,7 +138,7 @@ check(streng([-3, 0, 0, 1], 0.5, 0), -3, '`b[0]` er b_1 og hører til sin(πx). 
 check(streng([1, 2], 0.25, 1 / 3), -0.6464466094067258, 'Hvert ledd har sin egen n: b_1 hører til sin(πx) cos(πt) og b_2 til sin(2πx) cos(2πt).')
 check(streng([-3, 0, 0, 1], 0.125, 0.5), 1, 'Ved t = 0,5 er bare den korte bølgen igjen, som i fane 2.4.')
 check(streng([1, 0.5, 0.25], 0.3, 0.2), 0.7775819345574605, 'Alle tallene i listen skal være med, også det siste.')
-check(streng([2], 0.5, 1 / 3), 1, 'Listen kan ha bare ett tall. Da er u = b_1 sin(πx)')
+check(streng([2], 0.5, 1 / 3), 1, 'Listen kan ha bare ett tall. Da er u = b_1 sin(πx) cos(πt). Ved t = 1/3 er tidsfaktoren 1/2.')
 
 ## RIGHT ##
 import numpy as np

@@ -12,7 +12,7 @@ def til_overs(n):
 ## TESTS ##
 check(til_overs(2), 0, 'Finn hvor mange som blir til overs, ikke hvor mange par du kan lage.')
 check(til_overs(5), 1)
-check(til_overs(4), 0)
+check(til_overs(12), 0, 'Også tolv punkter kan deles i par uten at noen blir til overs.')
 check(til_overs(9), 1, 'Lag par av de ni målepunktene. Hvor mange mangler en partner?')
 
 ## RIGHT ##

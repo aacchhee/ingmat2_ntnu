@@ -73,7 +73,7 @@ def profil(t, c, n):
 ```
 #### 3. Eulers metode steg for steg
 
-Her regner du ut tallene fra Eulers metode i fane 1.1. Der ser vi at tallene kan vokse, selv om løsningen av $y'=-100y$ avtar. Med tidssteg $h$ gir ett steg
+Her regner du ut tallene fra Eulers metode i fane 1.1. Der ser vi at absoluttverdiene kan vokse selv om den nøyaktige løsningen av $y'=-100y$ går mot null. Med tidssteg $h$ gir ett steg
 
 $$
 y_{k+1}=y_k-h\cdot 100\,y_k.
@@ -81,12 +81,12 @@ $$
 
 Fullfør `euler_liste(y0, h, n)` slik at den starter med `y0`, tar $n$ steg og returnerer en liste med alle de $n+1$ tallene $y_0, y_1, \ldots, y_n$. Bruk en `for`-løkke med `range(n)`. Med `liste.append(y)` legger du tallet `y` bakerst i listen `liste`. Her er $h>0$, og $n\ge 0$ er et helt tall.
 
-For eksempel skal `euler_liste(1, 0.1, 3)` gi `[1, -9.0, 81.0, -729.0]`. Hvert steg ganger med $1-0{,}1\cdot 100=-9$, som i fane 1.1. Med et mindre steg avtar tallene: `euler_liste(2, 0.001, 2)` skal gi `[2, 1.8, 1.62]`.
+For eksempel skal `euler_liste(1, 0.1, 3)` gi `[1, -9.0, 81.0, -729.0]`. Hvert steg ganger med $1-0{,}1\cdot 100=-9$, som i fane 1.1. Med et tilstrekkelig lite steg avtar absoluttverdiene: `euler_liste(2, 0.001, 2)` skal gi `[2, 1.8, 1.62]`.
 
 ```{.py-exercise}
 #| label: pde-solutions-euler-list
 #| caption: Eulers metode steg for steg
-#| task: "Her regner du ut tallene fra Eulers metode i fane 1.1. Der ser vi at tallene kan vokse, selv om løsningen av y' = -100y avtar. Med tidssteg h gir ett steg y_(k+1) = y_k - h*100*y_k. Fullfør euler_liste(y0, h, n) slik at den starter med y0, tar n steg og returnerer en liste med alle de n + 1 tallene y_0, y_1, ..., y_n. Bruk en for-løkke med range(n). Med liste.append(y) legger du tallet y bakerst i listen liste. Her er h > 0, og n ≥ 0 er et helt tall. For eksempel skal euler_liste(1, 0.1, 3) gi [1, -9.0, 81.0, -729.0]. Hvert steg ganger med 1 - 0,1*100 = -9, som i fane 1.1. Med et mindre steg avtar tallene. euler_liste(2, 0.001, 2) skal gi [2, 1.8, 1.62]."
+#| task: "Her regner du ut tallene fra Eulers metode i fane 1.1. Der ser vi at absoluttverdiene kan vokse selv om den nøyaktige løsningen av y' = -100y går mot null. Med tidssteg h gir ett steg y_(k+1) = y_k - h*100*y_k. Fullfør euler_liste(y0, h, n) slik at den starter med y0, tar n steg og returnerer en liste med alle de n + 1 tallene y_0, y_1, ..., y_n. Bruk en for-løkke med range(n). Med liste.append(y) legger du tallet y bakerst i listen liste. Her er h > 0, og n ≥ 0 er et helt tall. For eksempel skal euler_liste(1, 0.1, 3) gi [1, -9.0, 81.0, -729.0]. Hvert steg ganger med 1 - 0,1*100 = -9, som i fane 1.1. Med et tilstrekkelig lite steg avtar absoluttverdiene. euler_liste(2, 0.001, 2) skal gi [2, 1.8, 1.62]."
 def euler_liste(y0, h, n):
     # Lag en liste som bare inneholder startverdien.
     # Ta n steg. Regn ut ny y fra forrige y, og legg den bakerst i listen.
@@ -176,14 +176,14 @@ def bilder(c, dt, n):
 ```
 #### 5. Er det en løsning?
 
-Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen $u(x,t)=\sin(x+kt)$ løser transportligningen $u_t=c\,u_x$ fra fane 1.2. Her er $k$ og $c$ vanlige tall. Rutenettet lages med `np.linspace` og `np.meshgrid`, som i fane 1.1 og 1.2. `X` og `T` er tabeller med 5 rader, én for hver tid $t$ fra 0 til 1, og 9 kolonner, én for hvert punkt $x$ fra 0 til $2\pi$. Programmet regner ut $u_t$ og $u_x$ i alle punktene og returnerer resten $u_t-c\,u_x$ som en NumPy-array. Er resten null i alle punktene, løser $u$ ligningen.
+Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen $u(x,t)=\sin(x+kt)$ løser transportligningen $u_t=c\,u_x$ fra fane 1.2. Her er $k$ og $c$ vanlige tall. Rutenettet lages med `np.linspace` og `np.meshgrid`, som i fane 1.1 og 1.2. `X` og `T` er tabeller med 5 rader, én for hver tid $t$ fra 0 til 1, og 9 kolonner, én for hvert punkt $x$ fra 0 til $2\pi$. Programmet regner ut $u_t$ og $u_x$ i alle punktene og returnerer resten $u_t-c\,u_x$ som en NumPy-array. Vanligvis er det ikke nok å sjekke noen få punkter. Her er resten $(k-c)\cos(x+kt)$. Er den null i origo, må $k=c$, og da er den null overalt.
 
 Startkoden har glemt den indre deriverte i én av linjene for `ut` og `ux`. Nå blir resten null når $c=1$, uansett hva $k$ er. Deriver $\sin(x+kt)$ med hensyn på $t$ og med hensyn på $x$, slik vi deriverer i eksempel 2 i fane 1.1, og rett linjen som er feil. Da blir resten null akkurat når $k=c$. Behold rutenettet. For eksempel skal `rest(2, 2)` gi bare nuller, fordi $\sin(x+2t)$ løser $u_t=2u_x$. `rest(2, 1)[0, 0]` er resten i punktet $(x,t)=(0,0)$. Den skal være 1, men startkoden gir 0.
 
 ```{.py-exercise}
 #| label: pde-solutions-transport-residual
 #| caption: Er det en løsning?
-#| task: "Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen u(x,t) = sin(x + kt) løser transportligningen u_t = c u_x fra fane 1.2. Her er k og c vanlige tall. Rutenettet lages med np.linspace og np.meshgrid, som i fane 1.1 og 1.2. X og T er tabeller med 5 rader, én for hver tid t fra 0 til 1, og 9 kolonner, én for hvert punkt x fra 0 til 2π. Programmet regner ut u_t og u_x i alle punktene og returnerer resten u_t - c u_x som en NumPy-array. Er resten null i alle punktene, løser u ligningen. Startkoden har glemt den indre deriverte i én av linjene for ut og ux. Nå blir resten null når c = 1, uansett hva k er. Deriver sin(x + kt) med hensyn på t og med hensyn på x, slik vi deriverer i eksempel 2 i fane 1.1, og rett linjen som er feil. Da blir resten null akkurat når k = c. Behold rutenettet. For eksempel skal rest(2, 2) gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x. rest(2, 1)[0, 0] er resten i punktet (x,t) = (0,0). Den skal være 1, men startkoden gir 0."
+#| task: "Programmet sjekker ved innsetting, som i fane 1.1, om funksjonen u(x,t) = sin(x + kt) løser transportligningen u_t = c u_x fra fane 1.2. Her er k og c vanlige tall. Rutenettet lages med np.linspace og np.meshgrid, som i fane 1.1 og 1.2. X og T er tabeller med 5 rader, én for hver tid t fra 0 til 1, og 9 kolonner, én for hvert punkt x fra 0 til 2π. Programmet regner ut u_t og u_x i alle punktene og returnerer resten u_t - c u_x som en NumPy-array. Vanligvis er det ikke nok å sjekke noen få punkter. Her er resten (k-c)cos(x+kt). Er den null i origo, må k=c, og da er den null overalt. Startkoden har glemt den indre deriverte i én av linjene for ut og ux. Nå blir resten null når c = 1, uansett hva k er. Deriver sin(x + kt) med hensyn på t og med hensyn på x, slik vi deriverer i eksempel 2 i fane 1.1, og rett linjen som er feil. Da blir resten null akkurat når k = c. Behold rutenettet. For eksempel skal rest(2, 2) gi bare nuller, fordi sin(x + 2t) løser u_t = 2u_x. rest(2, 1)[0, 0] er resten i punktet (x,t) = (0,0). Den skal være 1, men startkoden gir 0."
 import numpy as np
 
 def rest(k, c):

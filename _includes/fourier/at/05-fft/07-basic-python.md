@@ -160,35 +160,42 @@ def syklisk(f, g):
 ```
 #### 5. Lavpassfilter med FFT
 
-I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen `filtrer(lyd, rate, grense)` får prøvene `lyd`, prøvingsraten `rate` i prøver per sekund og avskjæringsfrekvensen `grense` i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn `grense`, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som `lyd`. Hver tone gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null.
+I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen `filtrer(lyd, rate, grense)` får prøvene `lyd`, prøvingsraten `rate` i prøver per sekund og avskjæringsfrekvensen `grense` i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn `grense`, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som `lyd`. Hver av tonene på 1 Hz og 3 Hz i eksemplet nedenfor gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null.
+
+Med `N` prøver er frekvensen til ledd nummer `k` lik `k*rate/N`. Vi bruker `np.rint` for å få heltallene `k` med riktig fortegn før vi regner om til Hz. Da unngår vi at for eksempel 800 Hz blir 800,0000000000001 Hz og havner på feil side av grensen.
 
 For eksempel gir `t = np.arange(8)/8` og `lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t)` to toner på 1 Hz og 3 Hz med `rate = 8`. Da skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, altså `np.cos(2*np.pi*t)`. Nå gir koden `np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)`.
 
 ```{.py-exercise}
 #| label: fourier-fft-cutoff-filter
 #| caption: Lavpassfilter med FFT
-#| task: "I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen filtrer(lyd, rate, grense) får prøvene lyd, prøvingsraten rate i prøver per sekund og avskjæringsfrekvensen grense i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn grense, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som lyd. Hver tone gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null. For eksempel gir t = np.arange(8)/8 og lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t) to toner på 1 Hz og 3 Hz med rate = 8. Da skal filtrer(lyd, 8, 2) gi bare tonen på 1 Hz, altså np.cos(2*np.pi*t). Nå gir koden np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)."
+#| task: "I fane 5.6 fjerner vi de høye tonene i et opptak. Funksjonen filtrer(lyd, rate, grense) får prøvene lyd, prøvingsraten rate i prøver per sekund og avskjæringsfrekvensen grense i Hz. Alle bidrag der frekvensen i absoluttverdi er større enn grense, skal settes til null. Funksjonen skal returnere den filtrerte lyden som en NumPy-array med like mange tall som lyd. Hver av tonene på 1 Hz og 3 Hz i eksemplet nedenfor gir to topper i spekteret, én ved positiv og én ved negativ frekvens. Nå fjerner koden bare toppen ved den positive frekvensen. Da blir en høy tone bare halvert i stedet for å forsvinne. Rett linjen som velger hvilke bidrag som settes til null. Med N prøver bruker vi np.rint for å få heltallene k med riktig fortegn før vi regner om til Hz med k*rate/N. For eksempel gir t = np.arange(8)/8 og lyd = np.cos(2*np.pi*t) + np.cos(2*np.pi*3*t) to toner på 1 Hz og 3 Hz med rate = 8. Da skal filtrer(lyd, 8, 2) gi bare tonen på 1 Hz, altså np.cos(2*np.pi*t). Nå gir koden np.cos(2*np.pi*t) + 0.5*np.cos(2*np.pi*3*t)."
 import numpy as np
 
 def filtrer(lyd, rate, grense):
     F = np.fft.fft(lyd)
-    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    N = len(lyd)
+    k = np.rint(N*np.fft.fftfreq(N))
+    hz = k*rate/N
     F[hz > grense] = 0
     return np.fft.ifft(F).real
 
 ## TESTS ##
-all(all((check(filtrer(np.cos(2 * np.pi * t) + np.cos(2 * np.pi * 3 * t), 8, 2), np.cos(2 * np.pi * t), 'Hver tone gir to topper, ved +3 Hz og −3 Hz. Begge må settes til null, ellers blir tonen bare halvert. Med tonene på 1 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, `np.cos(2*np.pi*t)`.') for t in [np.arange(8) / 8])) for np in [__import__('numpy')])
+all(all((check(filtrer(np.cos(2 * np.pi * t) + np.cos(2 * np.pi * 3 * t), 8, 2), np.cos(2 * np.pi * t), 'Tonen på 3 Hz gir to topper, ved +3 Hz og −3 Hz. Begge må settes til null, ellers blir tonen bare halvert. Med tonene på 1 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 1 Hz, `np.cos(2*np.pi*t)`.') for t in [np.arange(8) / 8])) for np in [__import__('numpy')])
 all(check(filtrer(np.array([1, 2, 3, 4]), 4, 2), [1, 2, 3, 4], 'Svaret skal ha like mange tall som `lyd`, og lyd uten frekvenser over grensen skal komme uendret tilbake.') and check(filtrer(np.sin(2 * np.pi * np.arange(8) / 8), 8, 3), np.sin(2 * np.pi * np.arange(8) / 8)) for np in [__import__('numpy')])
 all(all((check(filtrer(np.sin(2 * np.pi * 4 * t) + 0.5 * np.sin(2 * np.pi * 30 * t), 80, 20), np.sin(2 * np.pi * 4 * t), 'Som i fane 5.6 skal den høye tonen forsvinne helt. Med `t = np.arange(80)/80` og `lyd = np.sin(2*np.pi*4*t) + 0.5*np.sin(2*np.pi*30*t)` skal `filtrer(lyd, 80, 20)` gi `np.sin(2*np.pi*4*t)`.') for t in [np.arange(80) / 80])) for np in [__import__('numpy')])
 all(check(filtrer(3 + 2 * np.cos(2 * np.pi * np.arange(8) / 8) + np.sin(4 * np.pi * np.arange(8) / 8), 8, 0), [3] * 8, 'Med `grense = 0` blir bare gjennomsnittet igjen. For `lyd = 3 + 2*np.cos(2*np.pi*t) + np.sin(2*np.pi*2*t)` med `t = np.arange(8)/8` skal `filtrer(lyd, 8, 0)` gi 3 i alle punktene.') for np in [__import__('numpy')])
 all(all((check(filtrer(np.cos(2 * np.pi * 2 * t) + np.cos(2 * np.pi * 3 * t), 8, 2), np.cos(2 * np.pi * 2 * t), 'Bare frekvenser over grensen skal fjernes, så en tone akkurat på grensen blir igjen. Med tonene på 2 Hz og 3 Hz skal `filtrer(lyd, 8, 2)` gi bare tonen på 2 Hz, `np.cos(2*np.pi*2*t)`.') for t in [np.arange(8) / 8])) for np in [__import__('numpy')])
+all(all(check(filtrer(lyd, 8000, 800), lyd, 'Med 110 prøver er frekvensen til ledd 11 lik 11·8000/110 = 800 Hz. Behold begge bidragene på grensen.') for lyd in [np.cos(2*np.pi*800*np.arange(110)/8000)]) for np in [__import__('numpy')])
 
 ## RIGHT ##
 import numpy as np
 
 def filtrer(lyd, rate, grense):
     F = np.fft.fft(lyd)
-    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    N = len(lyd)
+    k = np.rint(N*np.fft.fftfreq(N))
+    hz = k*rate/N
     F[abs(hz) > grense] = 0
     return np.fft.ifft(F).real
 
@@ -197,7 +204,9 @@ import numpy as np
 
 def filtrer(lyd, rate, grense):
     F = np.fft.fft(lyd)
-    hz = np.fft.fftfreq(len(lyd), d=1/rate)
+    N = len(lyd)
+    k = np.rint(N*np.fft.fftfreq(N))
+    hz = k*rate/N
     F[hz < -grense] = 0
     return np.fft.ifft(F).real
 ```

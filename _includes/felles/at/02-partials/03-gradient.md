@@ -252,9 +252,9 @@ $$
 4
 \end{pmatrix}
 = \begin{pmatrix}
-3.12 \\
-4.16
+3{,}12 \\
+4{,}16
 \end{pmatrix}.
 $$
 
-Steget har lengde $h\|\nabla f(3,4)\|=5/25=0.2$. Vi kan nå beregne gradienten på nytt i det nye punktet og ta et nytt steg. I denne brønnen fortsetter vi i samme retning, mens retningen i andre landskap kan endre seg fra steg til steg.
+Steget har lengde $h\|\nabla f(3,4)\|=5/25=0{,}2$. Vi kan nå beregne gradienten på nytt i det nye punktet og ta et nytt steg. I denne brønnen fortsetter vi i samme retning, mens retningen i andre landskap kan endre seg fra steg til steg.
