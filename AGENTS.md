@@ -31,6 +31,9 @@ og hvordan vi kan kontrollere den.
 
 ## Oppgaver og hint
 
+La studenten skrive inn et tall eller et matematisk uttrykk når svaret kan
+gis slik. Unngå flervalg og oppgaver der studenten skriver nummeret på et svar.
+
 Unngå som hovedregel fasit og ferdig utregnede løsninger i oppgaveteksten.
 La studenten be om hint gjennom CTMs KI-tilbakemelding. Bruk `#| task:` til
 å beskrive målet og velg `#| feedback-policy:` etter oppgavetypen.
