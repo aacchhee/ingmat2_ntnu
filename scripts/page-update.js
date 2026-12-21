@@ -31,8 +31,14 @@
     update.type = "button";
     update.textContent = "Oppdater nå";
     update.onclick = () => {
-      // Use the current tab and fragment, even if the student navigated since the notice.
+      // A Bootstrap tab click can leave the previous tab's fragment in the URL.
+      // Keep deeper anchors in the active pane, including exercise links.
       const url = new URL(location.href);
+      const tab = document.querySelector("main .tab-pane.active > .ctm-tab-target[id]");
+      const linkedPane = document.getElementById(url.hash.slice(1))?.closest(".tab-pane");
+      if (tab && (!url.hash || (linkedPane && !linkedPane.classList.contains("active")))) {
+        url.hash = tab.id;
+      }
       url.searchParams.set("page-update", next);
       location.replace(url);
     };
