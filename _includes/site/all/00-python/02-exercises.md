@@ -1,4 +1,6 @@
-I automatisk vurderte oppgaver betyr **Sjekk** at Python tester svaret ditt med flere verdier. **Shift + Enter** gjør det samme. Du kan rette svaret og prøve igjen. Bruk de nummererte rutene til å hoppe mellom oppgavene. En grønn rute viser at du klarte alle testene. Du får også delpoeng. Hvis du klarer én av fire tester i en oppgave, får du 0,25 poeng.
+I automatisk vurderte kodeoppgaver betyr **Sjekk** at Python tester svaret ditt med flere verdier. **Shift + Enter** gjør det samme. Du kan rette svaret og prøve igjen. Bruk de nummererte rutene til å hoppe mellom oppgavene. En grønn rute viser at du klarte alle testene. Testene sjekker utvalgte eksempler. De kan godta riktige tall selv om du for eksempel leverer en liste der oppgaven ber om en NumPy-array. Sjekk derfor også framgangsmåten og typen på svaret. Du får også delpoeng. Hvis du klarer én av fire tester i en oppgave, får du 0,25 poeng.
+
+I noen kapitler skal du også dra kort på plass. Les først om alle kortene skal brukes, eller om noen skal bli liggende igjen.
 
 I kapitler med en egen oppgave i feilsøking bruker du **Kjør koden** (på små skjermer **Kjør**). Der undersøker du et program med en feil. Du kan kjøre det så ofte du vil uten å få en vurdering.
 

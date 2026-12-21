@@ -72,12 +72,12 @@ def mengde(M0, inn, ut, dt):
 ```
 #### 3. Startprofil med sprang på et rutenett
 
-I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved $x=0$, med verdien `v` til venstre og verdien `h` til høyre. Fullfør `startprofil(v, h, n)` som lager rutenettet og startverdiene for et slikt forsøk på intervallet $[-1,1]$. Skriv `import numpy as np` som første linje i funksjonen. Lag `x` med `np.linspace(-1, 1, n)`, der `n` er et helt tall, minst 2. Lag så `u` med `np.where`, slik `u0` lages i fane 4.4. `u` skal være `v` der $x<0$ og `h` der $x\ge 0$. Ved $x=0$ bruker vi altså `h`, som i fane 4.3. Returner paret `(x, u)` med to NumPy-arrayer. For eksempel skal `startprofil(0, -1, 5)` gi `x` lik `[-1, -0.5, 0, 0.5, 1]` og `u` lik `[0, 0, -1, -1, -1]`.
+I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved $x=0$, med verdien `v` til venstre og verdien `h` til høyre. Fullfør `startprofil(v, h, n)` som lager rutenettet og startverdiene for et slikt forsøk på intervallet $[-1,1]$. Skriv `import numpy as np` som første linje i funksjonen. Lag `x` med `np.linspace(-1, 1, n)`, der `n` er et helt tall, minst 2. Når `n` er oddetall, skal midtpunktet ligge i origo. Avrunding kan gi et lite negativt tall der. Sett derfor `x[n//2] = 0` når `n % 2 == 1`. Lag så `u` med `np.where`, slik `u0` lages i fane 4.4. `u` skal være `v` der $x<0$ og `h` der $x\ge 0$. Ved $x=0$ bruker vi altså `h`, som i fane 4.3. Returner paret `(x, u)` med to NumPy-arrayer. For eksempel skal `startprofil(0, -1, 5)` gi `x` lik `[-1, -0.5, 0, 0.5, 1]` og `u` lik `[0, 0, -1, -1, -1]`.
 
 ```{.py-exercise}
 #| label: pde-waves-jump-profile
 #| caption: Startprofil med sprang på et rutenett
-#| task: "I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved x = 0, med verdien v til venstre og verdien h til høyre. Fullfør startprofil(v, h, n) som lager rutenettet og startverdiene for et slikt forsøk på intervallet [-1, 1]. Skriv import numpy as np som første linje i funksjonen. Lag x med np.linspace(-1, 1, n), der n er et helt tall, minst 2. Lag så u med np.where, slik u0 lages i fane 4.4. u skal være v der x < 0 og h der x >= 0. Ved x = 0 bruker vi altså h, som i fane 4.3. Returner paret (x, u) med to NumPy-arrayer. For eksempel skal startprofil(0, -1, 5) gi x lik [-1, -0.5, 0, 0.5, 1] og u lik [0, 0, -1, -1, -1]."
+#| task: "I fane 4.4 og 4.5 er startprofilen for Burgers ligning et sprang ved x = 0, med verdien v til venstre og verdien h til høyre. Fullfør startprofil(v, h, n) som lager rutenettet og startverdiene for et slikt forsøk på intervallet [-1, 1]. Skriv import numpy as np som første linje i funksjonen. Lag x med np.linspace(-1, 1, n), der n er et helt tall, minst 2. Når n er oddetall, skal midtpunktet ligge i origo. Avrunding kan gi et lite negativt tall der. Sett derfor x[n//2] = 0 når n % 2 == 1. Lag så u med np.where, slik u0 lages i fane 4.4. u skal være v der x < 0 og h der x >= 0. Ved x = 0 bruker vi altså h, som i fane 4.3. Returner paret (x, u) med to NumPy-arrayer. For eksempel skal startprofil(0, -1, 5) gi x lik [-1, -0.5, 0, 0.5, 1] og u lik [0, 0, -1, -1, -1]."
 def startprofil(v, h, n):
     # Importer NumPy og lag rutenettet x med n punkter fra -1 til 1.
     # Lag u: v der x er negativ, ellers h.
@@ -87,6 +87,7 @@ def startprofil(v, h, n):
 ## TESTS ##
 check(startprofil(0, -1, 5), ([-1, -0.5, 0, 0.5, 1], [0, 0, -1, -1, -1]), 'Returner paret (x, u). Bruk v der x < 0 og h der x >= 0.')
 check(startprofil(2, 1, 8), (list(__import__('numpy').linspace(-1, 1, 8)), [2, 2, 2, 2, 1, 1, 1, 1]), '`startprofil(2, 1, 8)` skal gi 8 jevnt fordelte punkter fra -1 til 1 i x og u = [2, 2, 2, 2, 1, 1, 1, 1].')
+check(startprofil(0, -1, 99)[1], [0]*49 + [-1]*50, 'Med 99 punkter er plass 49 midtpunktet. Sett x[49] til 0 før du velger side.')
 check(startprofil(-1, 0, 3), ([-1, 0, 1], [-1, 0, 0]), 'Ved x = 0 skal du bruke h.')
 check(startprofil(1, 3, 9), ([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1], [1, 1, 1, 1, 3, 3, 3, 3, 3]), '`startprofil(1, 3, 9)` skal gi u = [1, 1, 1, 1, 3, 3, 3, 3, 3], med verdien h også ved x = 0.')
 
@@ -94,6 +95,8 @@ check(startprofil(1, 3, 9), ([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1], [1
 def startprofil(v, h, n):
     import numpy as np
     x = np.linspace(-1, 1, n)
+    if n % 2 == 1:
+        x[n//2] = 0
     u = np.where(x < 0, v, h)
     return x, u
 
@@ -116,12 +119,12 @@ Nå behandler koden alle tilfeller som et sjokk som går med farten $s=(v+h)/2$.
 - $u=x/t$ der $v\,t\le x\le h\,t$,
 - $u=h$ der $x>h\,t$.
 
-Endre koden slik at den bruker sjokket når $v>h$ og fortynningsbølgen ellers. Legg til en `if`-test på `v` og `h`, og gå gjennom alle `j` i begge tilfellene. For eksempel gir `eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1)` nå `[-1, -1, 1, 1, 1]`. Det skal gi `[-1, -0.5, 0, 0.5, 1]`, fordi viften går fra $x=-4$ til $x=4$ og $u=x/4$ der.
+Endre koden slik at den bruker sjokket når $v>h$ og formelen for fortynningsbølgen ellers. Når de to startverdiene er like, gir denne formelen en konstant løsning. Legg til en `if`-test på `v` og `h`, og gå gjennom alle `j` i begge tilfellene. For eksempel gir `eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1)` nå `[-1, -1, 1, 1, 1]`. Det skal gi `[-1, -0.5, 0, 0.5, 1]`, fordi viften går fra $x=-4$ til $x=4$ og $u=x/4$ der.
 
 ```{.py-exercise}
 #| label: pde-waves-exact-riemann
 #| caption: Sjokk eller fortynningsbølge
-#| task: "Funksjonen eksakt(x, t, v, h) skal gi den eksakte løsningen av Burgers ligning ved tiden t > 0, slik fane 4.4 og 4.5 beskriver den. Startprofilen er v for x < 0 og h for x >= 0. x er en NumPy-array med posisjoner, og funksjonen returnerer en NumPy-array med like mange verdier. Nå behandler koden alle tilfeller som et sjokk som går med farten s = (v + h)/2. Det stemmer bare når v > h, som i fane 4.4. Når v < h, går karakteristikkene fra hverandre, og vi får en fortynningsbølge som i fane 4.5: u = v der x < v*t, u = x/t der v*t <= x <= h*t, og u = h der x > h*t. Endre koden slik at den bruker sjokket når v > h og fortynningsbølgen ellers. Legg til en if-test på v og h, og gå gjennom alle j i begge tilfellene. For eksempel gir eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1) nå [-1, -1, 1, 1, 1]. Det skal gi [-1, -0.5, 0, 0.5, 1], fordi viften går fra x = -4 til x = 4 og u = x/4 der."
+#| task: "Funksjonen eksakt(x, t, v, h) skal gi den eksakte løsningen av Burgers ligning ved tiden t > 0, slik fane 4.4 og 4.5 beskriver den. Startprofilen er v for x < 0 og h for x >= 0. x er en NumPy-array med posisjoner, og funksjonen returnerer en NumPy-array med like mange verdier. Nå behandler koden alle tilfeller som et sjokk som går med farten s = (v + h)/2. Det stemmer bare når v > h, som i fane 4.4. Når v < h, går karakteristikkene fra hverandre, og vi får en fortynningsbølge som i fane 4.5: u = v der x < v*t, u = x/t der v*t <= x <= h*t, og u = h der x > h*t. Endre koden slik at den bruker sjokket når v > h og formelen for fortynningsbølgen ellers. Når de to startverdiene er like, gir denne formelen en konstant løsning. Legg til en if-test på v og h, og gå gjennom alle j i begge tilfellene. For eksempel gir eksakt(np.array([-6.0, -2.0, 0.0, 2.0, 6.0]), 4, -1, 1) nå [-1, -1, 1, 1, 1]. Det skal gi [-1, -0.5, 0, 0.5, 1], fordi viften går fra x = -4 til x = 4 og u = x/4 der."
 def eksakt(x, t, v, h):
     import numpy as np
     u = np.zeros(len(x))

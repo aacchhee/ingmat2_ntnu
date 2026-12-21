@@ -20,7 +20,7 @@ def hoyde(x, y):
 
 ## TESTS ##
 check(hoyde(2, 3), 10, 'hoyde(2, 3) skal gi 2**2 + 2*3 = 10. Returnerer funksjonen tallet med return, og ikke bare med print?')
-check(hoyde(-3, 1), 11, 'hoyde(-3, 1) skal gi (-3)**2 + 2*1 = 11.')
+check(hoyde(-3, 0.25), 9.5, 'hoyde(-3, 0.25) skal gi (-3)**2 + 2*0.25 = 9.5.')
 check(hoyde(1, -2), -3, 'hoyde(1, -2) skal gi 1**2 + 2*(-2) = -3.')
 check(hoyde(0.5, 0), 0.25, 'hoyde(0.5, 0) skal gi 0.5**2 = 0.25.')
 
@@ -61,12 +61,12 @@ def punkt(t):
 ```
 #### 3. Nivåkurven gjennom et punkt
 
-Fullfør `nivaakurve(x, y)` slik at den finner nivåkurven gjennom punktet $(x,y)$ for skålen $z=x^2+y^2$ fra fane 1.2. Fyller vi skålen med vann til høyden $c\ge 0$, er vannkanten nivåkurven $x^2+y^2=c$. Det er en sirkel med sentrum i origo og radius $\sqrt{c}$. Regn først ut nivåverdien $c=x^2+y^2$ i punktet. Regn så ut radien $r=\sqrt{c}$. Kvadratroten av `c` kan du skrive som `c**0.5`. Returner paret `(c, r)`, med $c$ først. For eksempel skal `nivaakurve(3, 4)` gi `(25, 5.0)`, fordi $3^2+4^2=25$ og $\sqrt{25}=5$.
+Fullfør `nivaakurve(x, y)` slik at den finner nivåkurven gjennom punktet $(x,y)$ for skålen $z=x^2+y^2$ fra fane 1.2. Fyller vi skålen med vann til høyden $c\ge 0$, er vannkanten nivåkurven $x^2+y^2=c$. For $c>0$ er dette en sirkel med sentrum i origo og radius $\sqrt{c}$. For $c=0$ får vi bare origo. Regn først ut nivåverdien $c=x^2+y^2$ i punktet. Regn så ut radien $r=\sqrt{c}$. Kvadratroten av `c` kan du skrive som `c**0.5`. Returner paret `(c, r)`, med $c$ først. For eksempel skal `nivaakurve(3, 4)` gi `(25, 5.0)`, fordi $3^2+4^2=25$ og $\sqrt{25}=5$.
 
 ```{.py-exercise}
 #| label: felles-surfaces-level-curve-radius
 #| caption: Nivåkurven gjennom et punkt
-#| task: Bruk vanlig Python uten SymPy. Fullfør nivaakurve(x, y) slik at den finner nivåkurven gjennom punktet (x, y) for skålen z = x^2 + y^2 fra fane 1.2. Fyller vi skålen med vann til høyden c >= 0, er vannkanten nivåkurven x^2 + y^2 = c. Det er en sirkel med sentrum i origo og radius kvadratroten av c. Regn først ut nivåverdien c = x^2 + y^2 i punktet. Regn så ut radien r = kvadratroten av c. Kvadratroten av c kan du skrive som c**0.5. Returner paret (c, r), med c først. For eksempel skal nivaakurve(3, 4) gi (25, 5.0), fordi 3^2 + 4^2 = 25 og kvadratroten av 25 er 5.
+#| task: Bruk vanlig Python uten SymPy. Fullfør nivaakurve(x, y) slik at den finner nivåkurven gjennom punktet (x, y) for skålen z = x^2 + y^2 fra fane 1.2. Fyller vi skålen med vann til høyden c >= 0, er vannkanten nivåkurven x^2 + y^2 = c. For c > 0 er dette en sirkel med sentrum i origo og radius kvadratroten av c. For c = 0 får vi bare origo. Regn først ut nivåverdien c = x^2 + y^2 i punktet. Regn så ut radien r = kvadratroten av c. Kvadratroten av c kan du skrive som c**0.5. Returner paret (c, r), med c først. For eksempel skal nivaakurve(3, 4) gi (25, 5.0), fordi 3^2 + 4^2 = 25 og kvadratroten av 25 er 5.
 def nivaakurve(x, y):
     # Regn ut nivåverdien c i punktet (x, y).
     # Regn ut radien r til sirkelen.

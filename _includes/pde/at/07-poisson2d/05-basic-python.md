@@ -22,7 +22,7 @@ check(indeks(1, 2, 3), 5, 'Før rad 1 ligger hele rad 0 med 3 verdier. Derfor sk
 check(indeks(0, 3, 4), 3, 'I rad 0 er plassen lik kolonneindeksen j.', tol=0)
 check(indeks(1, 0, 4), 4, 'Den første verdien i rad 1 kommer rett etter de fire verdiene i rad 0.', tol=0)
 check(indeks(3, 1, 2), 7, 'Før rad 3 ligger tre rader med to verdier i hver.', tol=0)
-check(indeks(2, 1, 3), 7, tol=0)
+check(indeks(2, 1, 3), 7, tol=0) and check(list(range(8))[indeks(2, 1, 3)], 7, 'Svaret skal kunne brukes som indeks i en liste.', tol=0)
 
 ## RIGHT ##
 def indeks(i, j, n):
@@ -193,12 +193,12 @@ def maksfeil(U):
 
 Programmet bygger matrisen $L$ fra [fane 7.2](#row-by-row) med en løkke over alle de $mn$ ukjente. Her er `m` antall indre punkter i $x$-retningen og `n` antall indre punkter i $y$-retningen. `h` er steglengden i $x$-retningen og `k` steglengden i $y$-retningen. Punktet på plass `p` står i rad `i = p // n` og kolonne `j = p % n` i tabellen. Naboene i $x$-retningen har plassene `p - n` og `p + n`. Naboene i $y$-retningen har plassene `p - 1` og `p + 1`. En nabo skal bare være med i $L$ hvis den er et indre punkt.
 
-Startkoden tar med `p - 1` og `p + 1` så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når `j == n - 1`, er `p + 1` det første punktet i neste rad. Det er ikke en nabo, for den virkelige naboen ligger på randen. På samme måte er `p - 1` ikke en nabo når `j == 0`. Endre de to betingelsene for naboene i $y$-retningen. Funksjonen skal fortsatt returnere en NumPy-array med $mn$ rader og $mn$ kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når `m = n = 2`. Derfor skal `laplacematrise(2, 2, 1, 1)[1, 2]` være 0. Startkoden gir 1.
+Startkoden tar med `p - 1` og `p + 1` så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når `j == n - 1`, er `p + 1` det første punktet i neste rad. Det er ingen nabo i y-retningen. Naboen i den retningen ligger på randen. På samme måte er `p - 1` ingen nabo i y-retningen når `j == 0`. Endre de to betingelsene for naboene i $y$-retningen. Funksjonen skal fortsatt returnere en NumPy-array med $mn$ rader og $mn$ kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når `m = n = 2`. Derfor skal `laplacematrise(2, 2, 1, 1)[1, 2]` være 0. Startkoden gir 1.
 
 ```{.py-exercise}
 #| label: pde-poisson2d-laplace-matrix
 #| caption: Bare ekte naboer i matrisen
-#| task: "Programmet bygger matrisen L fra fane 7.2 med en løkke over alle de mn ukjente. Her er m antall indre punkter i x-retningen og n antall indre punkter i y-retningen. h er steglengden i x-retningen og k steglengden i y-retningen. Punktet på plass p står i rad i = p // n og kolonne j = p % n i tabellen. Naboene i x-retningen har plassene p - n og p + n. Naboene i y-retningen har plassene p - 1 og p + 1. En nabo skal bare være med i L hvis den er et indre punkt. Startkoden tar med p - 1 og p + 1 så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når j == n - 1, er p + 1 det første punktet i neste rad. Det er ikke en nabo, for den virkelige naboen ligger på randen. På samme måte er p - 1 ikke en nabo når j == 0. Endre de to betingelsene for naboene i y-retningen. Funksjonen skal fortsatt returnere en NumPy-array med mn rader og mn kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når m = n = 2. Derfor skal laplacematrise(2, 2, 1, 1)[1, 2] være 0. Startkoden gir 1."
+#| task: "Programmet bygger matrisen L fra fane 7.2 med en løkke over alle de mn ukjente. Her er m antall indre punkter i x-retningen og n antall indre punkter i y-retningen. h er steglengden i x-retningen og k steglengden i y-retningen. Punktet på plass p står i rad i = p // n og kolonne j = p % n i tabellen. Naboene i x-retningen har plassene p - n og p + n. Naboene i y-retningen har plassene p - 1 og p + 1. En nabo skal bare være med i L hvis den er et indre punkt. Startkoden tar med p - 1 og p + 1 så lenge plassen finnes i vektoren. Men når punktet står sist i en rad, altså når j == n - 1, er p + 1 det første punktet i neste rad. Det er ingen nabo i y-retningen. Naboen i den retningen ligger på randen. På samme måte er p - 1 ingen nabo i y-retningen når j == 0. Endre de to betingelsene for naboene i y-retningen. Funksjonen skal fortsatt returnere en NumPy-array med mn rader og mn kolonner. For eksempel står punkt 1 sist i rad 0 og punkt 2 først i rad 1 når m = n = 2. Derfor skal laplacematrise(2, 2, 1, 1)[1, 2] være 0. Startkoden gir 1."
 import numpy as np
 
 def laplacematrise(m, n, h, k):

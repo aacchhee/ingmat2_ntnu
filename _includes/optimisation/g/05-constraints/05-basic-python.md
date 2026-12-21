@@ -174,6 +174,7 @@ def kravstatus(x, y):
     return status
 
 ## TESTS ##
+check(kravstatus(1e-9, 1e-9), ['brutt', 'inaktiv', 'inaktiv'], 'Bare slakk med absoluttverdi strengt mindre enn 1e-9 regnes som null.')
 check(kravstatus(1, 0), ['brutt', 'aktiv', 'aktiv'], 'Punktet (1, 0) har x > 0, så slakken −x er negativ og det første kravet er brutt. Negativ slakk betyr brutt, ikke aktiv.')
 all((check(kravstatus(x, y), svar, "Punkter i området har bare aktive og inaktive krav. kravstatus(0, 1) skal gi ['aktiv', 'inaktiv', 'aktiv'], som i fane 5.4. Slakk med abs(s) < 1e-9 regnes som null.") for x, y, svar in [(0, 1, ['aktiv', 'inaktiv', 'aktiv']), (-0.5, 0.5, ['inaktiv', 'inaktiv', 'inaktiv']), (-1, 0, ['inaktiv', 'aktiv', 'aktiv']), (1e-12, 1, ['aktiv', 'inaktiv', 'aktiv'])]))
 all((check(kravstatus(x, y), svar, "Negativ slakk betyr at kravet er brutt. Punktet (0, 2) ligger utenfor sirkelen, så kravstatus(0, 2) skal gi ['aktiv', 'inaktiv', 'brutt']. Punktet (−0,5; −0,5) ligger under x-aksen, så kravstatus(-0.5, -0.5) skal gi ['inaktiv', 'brutt', 'inaktiv'].") for x, y, svar in [(0, 2, ['aktiv', 'inaktiv', 'brutt']), (-0.5, -0.5, ['inaktiv', 'brutt', 'inaktiv'])]))
@@ -210,11 +211,11 @@ def kravstatus(x, y):
 
 **Startkoden har én feil.** Bruk **Kjør** for å prøve programmet. Denne oppgaven gir ikke poeng.
 
-Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$.
+Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Vi bruker $x$ som parameter og måler endringen per kilometer i $x$-retningen. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$.
 
 ```{.pyodide-python}
 #| label: optimisation-constraints-debug
-#| task: "Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| task: "Hytta ligger i origo og veien er $x+y=c$ med $c=2$, som i fane 5.1. Programmet går langs veien fra $(0,2)$ mot $(3,-1)$. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Vi bruker $x$ som parameter og måler endringen per kilometer i $x$-retningen. Denne raten er skalarproduktet av gradienten $(2x,2y)^T$ og en tangentvektor $(v_x,v_y)^T$ til veien. Før det nærmeste punktet $(1,1)$ skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med $c=4$. Da skal raten være null i $(2,2)$. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: basic-python
 # Feilsøking. Startkoden har én feil.
 c = 2

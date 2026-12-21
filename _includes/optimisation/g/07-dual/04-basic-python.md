@@ -28,12 +28,12 @@ def tilbud(u, v):
 ```
 #### 2. Er prisene tillatt?
 
-Et pristilbud gir bare en øvre grense hvis ingen pris er negativ og prisene dekker begge kassetypene, som i fane 7.1 og 7.2. Fullfør `priser(u, v)` så den returnerer `True` når prisene er tillatt, og ellers `False`. Prisene er tillatt når alle fire kravene gjelder: $u\ge 0$, $v\ge 0$, $u+20v\ge 25$ for ølglass og $u+12v\ge 20$ for champagneglass. Sjekk hvert krav for seg og koble dem med `and`. Det holder ikke å se på hele tilbudet $120u+1800v$. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal `priser(12.5, 0.625)` gi `True`, fordi $12{,}5+20\cdot 0{,}625=25$ og $12{,}5+12\cdot 0{,}625=20$. Likhet er tillatt.
+Når begge prisene er ikke-negative og dekker begge kassetypene, gir tilbudet en øvre grense for inntekten, slik vi viste i fane 7.1 og 7.2. Fullfør `priser(u, v)` så den returnerer `True` når prisene er tillatt, og ellers `False`. Prisene er tillatt når alle fire kravene gjelder: $u\ge 0$, $v\ge 0$, $u+20v\ge 25$ for ølglass og $u+12v\ge 20$ for champagneglass. Sjekk hvert krav for seg og koble dem med `and`. Det holder ikke å se på hele tilbudet $120u+1800v$. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal `priser(12.5, 0.625)` gi `True`, fordi $12{,}5+20\cdot 0{,}625=25$ og $12{,}5+12\cdot 0{,}625=20$. Likhet er tillatt.
 
 ```{.py-exercise}
 #| label: optimisation-dual-feasible-prices
 #| caption: Er prisene tillatt?
-#| task: "Et pristilbud gir bare en øvre grense hvis ingen pris er negativ og prisene dekker begge kassetypene, som i fane 7.1 og 7.2. Fullfør priser(u, v) så den returnerer True når prisene er tillatt, og ellers False. Prisene er tillatt når alle fire kravene gjelder: u >= 0, v >= 0, u + 20*v >= 25 for ølglass og u + 12*v >= 20 for champagneglass. Sjekk hvert krav for seg og koble dem med and. Det holder ikke å se på hele tilbudet 120*u + 1800*v. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal priser(12.5, 0.625) gi True, fordi 12,5 + 20*0,625 = 25 og 12,5 + 12*0,625 = 20. Likhet er tillatt."
+#| task: "Når begge prisene er ikke-negative og dekker begge kassetypene, gir tilbudet en øvre grense for inntekten, slik vi viste i fane 7.1 og 7.2. Fullfør priser(u, v) så den returnerer True når prisene er tillatt, og ellers False. Prisene er tillatt når alle fire kravene gjelder: u >= 0, v >= 0, u + 20*v >= 25 for ølglass og u + 12*v >= 20 for champagneglass. Sjekk hvert krav for seg og koble dem med and. Det holder ikke å se på hele tilbudet 120*u + 1800*v. Et tilbud kan være stort til sammen og likevel ikke dekke én av kassetypene. For eksempel skal priser(12.5, 0.625) gi True, fordi 12,5 + 20*0,625 = 25 og 12,5 + 12*0,625 = 20. Likhet er tillatt."
 def priser(u, v):
     # Sjekk at begge prisene er minst null.
     # Sjekk priskravet for ølglass og priskravet for champagneglass.
@@ -171,10 +171,10 @@ def beste_planer(pris1, pris2):
     return planer
 
 ## TESTS ##
-check(sorted((tuple((int(t) for t in p)) for p in beste_planer(400, 200))), [(1, 2), (2, 0)], 'Både (1, 2) og (2, 0) gir 800 kr, så `beste_planer(400, 200)` skal gi begge. En plan som gir like mye som `best`, skal legges til i listen.')
-check(sorted((tuple((int(t) for t in p)) for p in beste_planer(200, 200))), [(0, 3), (1, 2)], 'Både (0, 3) og (1, 2) gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt.')
-all((check(sorted((tuple((int(t) for t in p)) for p in beste_planer(*a))), e, 'Når én plan er best, skal listen bare ha den: `beste_planer(500, 200)` skal gi [(2, 0)], `beste_planer(100, 300)` [(0, 3)] og `beste_planer(300, 200)` [(1, 2)].') for a, e in [((500, 200), [(2, 0)]), ((100, 300), [(0, 3)]), ((300, 200), [(1, 2)])]))
-check(sorted((tuple((int(t) for t in p)) for p in beste_planer(0, 0))), [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0)], '`beste_planer(0, 0)` skal gi alle de 8 tillatte planene, fordi alle gir 0 kr. Hver plan skal stå én gang.')
+check(sorted(tuple(p) for p in beste_planer(400, 200)), [(1, 2), (2, 0)], 'Både (1, 2) og (2, 0) gir 800 kr, så `beste_planer(400, 200)` skal gi begge. En plan som gir like mye som `best`, skal legges til i listen.', tol=0)
+check(sorted(tuple(p) for p in beste_planer(200, 200)), [(0, 3), (1, 2)], 'Både (0, 3) og (1, 2) gir 600 kr. Når en plan gir mer enn `best`, skal listen begynne på nytt.', tol=0)
+all((check(sorted(tuple(p) for p in beste_planer(*a)), e, 'Når én plan er best, skal listen bare ha den: `beste_planer(500, 200)` skal gi [(2, 0)], `beste_planer(100, 300)` [(0, 3)] og `beste_planer(300, 200)` [(1, 2)].', tol=0) for a, e in [((500, 200), [(2, 0)]), ((100, 300), [(0, 3)]), ((300, 200), [(1, 2)])]))
+check(sorted(tuple(p) for p in beste_planer(0, 0)), [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (2, 0)], '`beste_planer(0, 0)` skal gi alle de 8 tillatte planene, fordi alle gir 0 kr. Hver plan skal stå én gang.', tol=0)
 
 ## RIGHT ##
 import numpy as np

@@ -11,7 +11,7 @@ def transform(s):
 
 ## TESTS ##
 check(transform(2), 0.5, 'Signalet og vekten e^(-st) er begge positive. Hvilket fortegn må arealet da få?')
-check(transform(5), 0.2)
+check(transform(1.5), 2 / 3)
 check(transform(4), 0.25)
 check(transform(3), 1 / 3, 'Bruk brøken uten å runde av.')
 

@@ -30,7 +30,7 @@ def lax_friedrichs_step(u, dx, dt, venstre, hoyre):
     return ((venstre_nabo + hoyre_nabo)/2
             - dt/(2*dx) * (flux_burgers(hoyre_nabo) - flux_burgers(venstre_nabo)))
 
-# Partall gir like mange punkter på hver side av spranget ved x = 0.
+# Partall gir like mange punkter på hver side av toppen ved x = 0.
 T = 1.6
 nt = 201
 xmin, xmax = -4.0, 4.0

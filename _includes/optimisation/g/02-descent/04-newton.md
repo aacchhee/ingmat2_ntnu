@@ -79,7 +79,7 @@ Alle deriverte regnes ut i punktet der vi står. Tallene på venstre side er de 
 
 ### Et regnestykke med et blandet ledd
 
-Prøv $f(x,y)=x^2+xy+y^2-4x-5y$. Vi starter i $(0,0)$. De partiellderiverte er $2x+y-4$ og $x+2y-5$. I startpunktet er de $-4$ og $-5$. Deriverer vi én gang til, får vi 2 i begge hovedretningene og 1 i de blandede leddene.
+Prøv $f(x,y)=x^2+xy+y^2-4x-5y$. Vi starter i $(0,0)$. De partiellderiverte er $2x+y-4$ og $x+2y-5$. I startpunktet er de $-4$ og $-5$. De rene andrederiverte er begge 2, og de blandede er begge 1.
 
 $$
 \begin{aligned}

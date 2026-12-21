@@ -1,6 +1,6 @@
 ### Fra et forholdstall til en skala
 
-Ved vinkelfrekvens $\omega$ er forholdet mellom utgangs- og inngangsamplituden $K=|H(j\omega)|$. Vinkelfrekvensen i rad/s er $2\pi$ ganger frekvensen i hertz. I [forrige kapittel](laplace-05-response.qmd#gain-phase) fikk vi for $H(s)=1/(s^2+3s+2)$ og $\omega=2$ at
+Her sammenligner vi amplituder av samme slag i samme enhet, for eksempel to spenninger. Da er forholdet mellom dem uten enhet. Ved vinkelfrekvens $\omega$ er forholdet mellom utgangs- og inngangsamplituden $K=|H(j\omega)|$. Vinkelfrekvensen i rad/s er $2\pi$ ganger frekvensen i hertz. I [forrige kapittel](laplace-05-response.qmd#gain-phase) fikk vi for $H(s)=1/(s^2+3s+2)$ og $\omega=2$ at
 
 $$
 K=\frac1{2\sqrt{10}}\approx 0{,}158,\qquad

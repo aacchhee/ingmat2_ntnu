@@ -12,7 +12,7 @@ def endring(a, b):
 ## TESTS ##
 check(endring(2, 3), 1, 'Tenk på fortegnet: øker eller synker spenningen fra a til b?')
 check(endring(2, 1.5), -0.5, 'Spenningen kan falle med mindre enn én volt.')
-check(endring(5, 1), -4)
+check(endring(1.5, 2), 0.5)
 check(endring(4, 4), 0)
 
 ## RIGHT ##

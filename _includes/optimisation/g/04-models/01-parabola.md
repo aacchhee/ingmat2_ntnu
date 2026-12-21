@@ -1,6 +1,6 @@
 ### Se på temperaturfallet
 
-Her er et tenkt forsøk i et rom som holder 20 °C. Det er lite kaffe i den tynne koppen, så avkjølingen går raskt. En full kopp bruker flere ganger så lang tid på å kjøles ned.
+Her er et tenkt forsøk i et rom som holder 20 °C. Det er lite kaffe i den tynne koppen, så avkjølingen går raskt. Med mer kaffe i koppen kan avkjølingen ta lengre tid.
 
 | Tid i minutter | 0 | 5 | 10 | 15 | 20 |
 |:---|---:|---:|---:|---:|---:|
