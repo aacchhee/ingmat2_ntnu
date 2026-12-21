@@ -47,7 +47,7 @@ $z=$ __[(1-t)**2+4*t]
 Hvor høyt er spissen etter 2 sekunder? _[9] cm.
 ```
 
-#### 4. Finn flaten fra to snitt
+#### 4. Finn flaten fra en parabel og en stigning
 
 ```{.math-exercise}
 #| label: felles-surfaces-hand-choose-surface
@@ -113,7 +113,7 @@ Marker bare den delen av parabelen som gir nivået 1. Bruk en åpen ring ved ori
 
 #### 8. Hvor ligger sirkelen? {#hand-circle}
 
-Se gjerne på [eksemplet med et skjult kvadrat](#hidden-square). Bruk samme metode med $x$ i stedet for $y$.
+Bruk kvadratsetningen $(x+c)^2=x^2+2cx+c^2$. Se gjerne på [et annet eksempel med et skjult kvadrat](#hidden-square).
 
 ```{.math-exercise}
 #| label: felles-surfaces-hand-hidden-circle

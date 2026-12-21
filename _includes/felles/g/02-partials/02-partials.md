@@ -1,3 +1,7 @@
+::: {.lesson-jumps}
+[Øst og nord](#coordinate-directions) · [Produkter](#constant-factor) · [Sinus](#sine-derivatives) · [To målinger](#slope-measurements)
+:::
+
 ### Hold én koordinat fast {#coordinate-directions}
 
 Du står i $P=(1,1)$ og ser mot øst. Legger du linjalen rett øst på kartet, følger hele linjalen streken $y=1$. Langs den streken er høyden
@@ -9,7 +13,7 @@ $$
 
 Her kan $x$ variere fritt. Deriverer vi med hensyn på $x$, får vi $-0{,}06x$. Setter vi så inn $x=1$, får vi $-0{,}06$. Det er de samme $-6\,\%$ som i [høydeprofilen](#east-profile).
 
-Hva om vi skal gjøre dette på hver eneste østgående vei på kartet? Vi kan beholde bokstaven $y$ og behandle den som et fast tall. Det spiller ingen rolle om det faste tallet er 1, 2 eller 17. Når vi endrer $x$, står leddet $-0{,}04y^2$ helt stille.
+Flytt linjalen nordover uten å vri den. På den nye linjen har $y$ en annen verdi. Vi kan like gjerne beholde bokstaven $y$ og behandle den som et fast tall. Når vi endrer $x$, står leddet $-0{,}04y^2$ helt stille.
 
 Vi kaller resultatet den **partiellderiverte med hensyn på $x$**. Vi skriver $h_x$ eller $\frac{\partial h}{\partial x}$. Symbolet $\partial$ minner oss om at vi lar én variabel endre seg om gangen.
 
@@ -31,7 +35,7 @@ Mot øst _[12] %
 Mot nord _[-8] %
 ```
 
-### Hva betyr «hold fast» i et produkt?
+### Fast ledd eller fast faktor? {#constant-factor}
 
 Et rektangel har bredde $x$ meter og lengde $y$ meter. Øk bredden med én meter. Den ekstra stripen får areal $1\cdot y$ kvadratmeter. Øker du i stedet lengden med én meter, får du en stripe med areal $x$ kvadratmeter.
 
@@ -59,9 +63,19 @@ $p_x(x,y)=$ __[3*x**2*y**2]
 $p_y(x,y)=$ __[2*x**3*y]
 ```
 
-### Sjekk stigningen med to målinger
+### Sinus av et produkt {#sine-derivatives}
 
-Hvis du bare kjenner noen få høyder, kan du likevel anslå stigningen. Mål like langt på hver side av punktet. Er avstanden til hver side $\delta$, er det **$2\delta$ mellom målingene**. Vi får da
+I $q(x,y)=\sin(xy)$ ligger produktet $xy$ inni sinus. Her trenger vi kjerneregelen for én variabel. Først deriverer vi sinus og beholder innholdet. Deretter ganger vi med den deriverte av innholdet. Vi fant nettopp de to deriverte av $xy$,
+
+$$
+q_x=\cos(xy)\cdot y,\qquad q_y=\cos(xy)\cdot x.
+$$
+
+Hvilken vei forandrer $q$ seg hvis vi står i $(1,0)$? Setter vi inn tallene, får vi $q_x(1,0)=0$ og $q_y(1,0)=1$. Vi kan kontrollere dette direkte. Langs $y=0$ er $\sin(x\cdot 0)$ alltid null. Langs $x=1$ får vi den vanlige sinuskurven, som har stigning 1 i origo.
+
+### Stigning fra to målinger {#slope-measurements}
+
+En landmåler har gjerne en liste med høyder. Hvordan kan vi anslå stigningen mot øst fra en slik liste? Bruk to målinger like langt øst og vest for punktet. Er avstanden til hver side $\delta$, er det **$2\delta$ mellom målingene**. Vi får da
 
 $$
 f_x(x,y)\approx \frac{f(x+\delta,y)-f(x-\delta,y)}{2\delta}.
@@ -69,20 +83,20 @@ $$
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}
-Vi bruker `d` for $\delta$ i koden. For $f(x,y)=x^3y^2$ fant vi
+Prøv metoden på $f(x,y)=x^3y$. Da har vi en formel å kontrollere mot. Deriverer vi med hensyn på $x$, får vi
 
 $$
-f_x(1,2)=3\cdot1^2\cdot2^2=12.
+f_x(1,2)=3\cdot1^2\cdot2=6.
 $$
 
-Hvilket steg tror du gir det minste avviket fra 12? Les av størrelsen på steget i første kolonne og anslaget i andre kolonne.
+Vi bruker `d` for $\delta$. Hvilket steg tror du gir det minste avviket fra 6? Les av størrelsen på steget i første kolonne og anslaget i andre kolonne.
 :::
 
 ::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-partials-slope-estimate
 def f(x, y):
-    return x**3*y**2
+    return x**3*y
 
 x, y = 1, 2
 for d in [0.1, 0.01, 0.001]:
@@ -93,14 +107,6 @@ for d in [0.1, 0.01, 0.001]:
 :::
 :::::
 
-Endre bare fortegnet til `y`, slik at linjen blir `x, y = 1, -2`. Hvorfor blir svarene de samme? Hvilken forskjell ville du ventet om vi hadde målt i $y$-retningen?
+Endre bare fortegnet til `y`, slik at linjen blir `x, y = 1, -2`. Hva skjer med fortegnet til stigningen? Forklar det med uttrykket for $f_x$.
 
-### Når en funksjon ligger inni en annen
-
-I $q(x,y)=\sin(xy)$ ligger produktet $xy$ inni sinus. Her trenger vi kjerneregelen for én variabel. Først deriverer vi sinus og beholder innholdet. Deretter ganger vi med den deriverte av innholdet. Vi fant nettopp de to deriverte av $xy$,
-
-$$
-q_x=\cos(xy)\cdot y,\qquad q_y=\cos(xy)\cdot x.
-$$
-
-Hvilken vei forandrer $q$ seg hvis vi står i $(1,0)$? Setter vi inn tallene, får vi $q_x(1,0)=0$ og $q_y(1,0)=1$. Vi kan kontrollere dette direkte. Langs $y=0$ er $\sin(x\cdot 0)$ alltid null. Langs $x=1$ får vi den vanlige sinuskurven, som har stigning 1 i origo.
+Vi har nå to måter å finne stigningen langs en akse på. Vi kan derivere en formel eller anslå stigningen fra målinger. Men hva gjør vi når stien går [på skrå mellom aksene](#direction)?

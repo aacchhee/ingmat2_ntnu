@@ -131,7 +131,7 @@ def banetabell(T):
 
 ## TESTS ##
 check(banetabell(2), (-1, -0.75, 0, 1.25, 3), 'banetabell(2) skal gi de fem høydene [-1, -0.75, 0, 1.25, 3] fra t = 0 til t = 2. Fem punkter fra 0 til 2 gir fire mellomrom på 0,5.')
-check(__import__('numpy').shape(banetabell(3)), (7,), 'banetabell(3) skal gi 7 tall, ett for hvert halve sekund fra og med 0 til og med 3.')
+all(check(isinstance(a, np.ndarray) and a.shape == (7,), True, 'Returner en endimensjonal NumPy-array med én høyde for hvert halve sekund fra 0 til 3.') for np in [__import__('numpy')] for a in [banetabell(3)])
 check(banetabell(1), (-1, -0.75, 0))
 check(banetabell(4), (-1, -0.75, 0, 1.25, 3, 5.25, 8, 11.25, 15), 'banetabell(4) skal gi 9 tall, fra -1 for t = 0 til 15 for t = 4.')
 all((check((r[0], r[-1]), (-1, T * T - 1), 'Tabellen skal begynne med -1 for t = 0 og slutte med T**2 - 1 for t = T.') for T in (1, 2, 3) for r in [banetabell(T)]))
@@ -200,17 +200,17 @@ def storste_hoyde(n):
 
 ### Feilsøking uten poeng
 
-Programmet skal skrive ut $x$, $y$ og høyden $g(x,y)=x^2+2y$ i cm. Første måling ser riktig ut. Men i $(1,2)$ skriver programmet 6 cm, mens vi regner ut 5 cm på papir.
+Programmet skal skrive ut $x$, $y$ og høyden $g(x,y)=x^2+y$ i cm. Første måling ser riktig ut. Men i $(1,2)$ skriver programmet 5 cm, mens vi regner ut 3 cm på papir.
 
 Finn feilen og rett den. Kontroller alle tre målingene. Hvorfor ville det vært vanskelig å oppdage feilen med bare det første punktet?
 
 ```{.pyodide-python}
 #| label: felles-surfaces-debug
-#| task: "Programmet skal vise x, y og høyden g(x,y) = x^2 + 2y i cm. Det skriver 6 cm i stedet for 5 cm ved (1,2). Finn feilen og sjekk alle tre målingene. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| task: "Programmet skal vise x, y og høyden g(x,y) = x^2 + y i cm. Det skriver 5 cm i stedet for 3 cm ved (1,2). Finn feilen og sjekk alle tre målingene. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
 #| feedback-policy: python-debugging
 # Feilsøking. Høyden i punktet (1, 2) blir feil.
 def mal(x, y):
-    return x**2 + 2*y
+    return x**2 + y
 
 for x, y in [(1, 1), (1, 2), (2, 1)]:
     print(x, y, mal(y, x))

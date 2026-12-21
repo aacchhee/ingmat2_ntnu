@@ -1,16 +1,14 @@
 ::: {.lesson-jumps}
-[To koordinater](#several-variables) · [Tillatte verdier](#domain-range) · [Tre målinger](#finite-sets) · [En pil som svar](#linear-maps) · [Endring over tid](#differential-equations)
+[Fra sted til høyde](#several-variables) · [Tillatte verdier](#domain-range) · [En grense i formelen](#root-domain) · [Forflytning](#linear-maps)
 :::
 
-### Hvor høyt over bunnen? {#several-variables}
-
-Hvor bred er vannflaten når vannet står 4 cm over bunnen av en skål? Svaret avhenger av formen på skålen. Først finner vi ut hvordan vi kan beskrive formen med en formel. I [fane 1.2](#water-level) kan du fylle skålen og undersøke svaret.
+### Fra sted til høyde {#several-variables}
 
 På verkstedet skal vi kontrollere innsiden av en skål. En målespiss kan flyttes til høyre og venstre, fram og tilbake, opp og ned. Vi setter spissen i bunnen og nullstiller alle tre målerne.
 
 Vi vil måle 1 cm til høyre og 2 cm fram fra midten. Hvor høyt over bunnen skal spissen være når den treffer innsiden av skålen akkurat der?
 
-På tegningen står det at vi skal kvadrere de to avstandene og legge sammen tallene. Alle målene er oppgitt i centimeter. Vi regner ut $1^2+2^2=1+4=5$. Måleren for høyden skal vise **5 cm**.
+Tegningen fra verkstedet gir oss en regel for akkurat denne skålen. Mål begge avstandene i centimeter, gang hvert tall med seg selv og legg sammen. Da får vi høyden i centimeter. Vi regner ut $1^2+2^2=1+4=5$. Måleren for høyden skal vise **5 cm**.
 
 Vi gir målene navn. Da kan vi bruke samme regnestykke overalt i skålen.
 
@@ -24,7 +22,7 @@ Paret $(1,2)$ angir stedet sett ovenfra. Det første tallet er alltid $x$, det a
 
 #### To tall inn, ett tall ut
 
-Hvert sted har én høyde. En slik regel kalles en **funksjon**. Vi kaller regelen $f$ og skriver
+På hvert sted i skålen treffer spissen overflaten i én bestemt høyde. Når hvert tillatt tallpar gir nøyaktig ett svar, har vi en **funksjon** av to variabler. Vi kaller regelen $f$ og skriver
 
 $$
 z=f(x,y)=x^2+y^2.
@@ -42,11 +40,15 @@ Skyv deretter spissen inn til $x=0$ uten å endre $y$.
 $f(0,1)=$ _[1] cm.
 ```
 
-#### Fra formel til Python
+#### Tre steder langs en rett linje
+
+Du kan kjøre koden her på siden. Se [Python i nettleseren](guide-00-python.qmd#run) hvis du trenger hjelp til å komme i gang.
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}
-I Python skriver vi $x^2$ som `x**2`. Hvilke av de tre stedene tror du har samme høyde?
+Hold $y=2$ fast. Hvilke av stedene med $x=-1$, $0$ og $1$ tror du har samme høyde?
+
+I Python skriver vi $x^2$ som `x**2`.
 
 Les én linje om gangen. `def` gir regelen et navn. `return` gir resultatet tilbake. `print` viser det.
 :::
@@ -63,13 +65,11 @@ for x in [-1, 0, 1]:
 :::
 :::::
 
-Har du ikke kjørt et kodevindu før? Du kan prøve [Python i nettleseren](guide-00-python.qmd#run).
+Løkken `for` bruker én $x$-verdi om gangen. Les av $x$ i første kolonne og høyden i den andre. Bytt ut `2` med `0` i den siste linjen. Hvor mange centimeter lavere kommer spissen i hver av de tre posisjonene? Se på leddet $y^2$ for å forklare svaret.
 
-Løkken `for` bruker først $x=-1$, så $0$, så $1$. Den andre kolonnen viser høydene $5$, $4$ og $5$ cm. Bytt ut `2` med `0` i den siste linjen. Hvor mange centimeter lavere kommer spissen i hver av de tre posisjonene? Se på leddet $y^2$ for å forklare svaret.
+I skålen er $f(1,2)=f(2,1)$ fordi vi kvadrerer begge tallene. Kan vi alltid bytte om koordinatene? Prøv med $g(x,y)=x^2+2y$. Hvilket tall skal kvadreres i $g(1,2)$, og hvilket i $g(2,1)$?
 
-Rekkefølgen kan være lett å glemme når $f(1,2)=f(2,1)$. Prøv samme bytte i en annen regel, $g(x,y)=x^2+2y$. Nå får vi $g(1,2)=5$, men $g(2,1)=6$.
-
-### Hvor kan vi måle, og hvilke svar kan vi få? {#domain-range}
+### Fra bunnen til kanten {#domain-range}
 
 Formelen $x^2+y^2$ virker for alle tallpar. Den virkelige skålen tar slutt ved kanten. Tenk deg at kanten er en sirkel med radius 3 cm, sett ovenfra. Treffer vi skålen hvis vi går 2 cm til høyre og 2 cm fram?
 
@@ -87,16 +87,16 @@ Ved $(2,2)$ får vi $r^2=8$. Siden $8<3^2$, er avstanden mindre enn 3 cm. Vi er 
 #| partial-credit: true
 Ved $(1,2)$ er høyden $1^2+2^2=5$. Skriv for eksempel `sqrt(3)` for $\sqrt{3}$.
 Hvor langt fra midten er punktet sett ovenfra? _[sqrt(5)] cm.
-Hvor høyt over bunnen ligger selve kanten når radien er 3 cm? _[9] cm.
+En annen skål følger samme formel og har radius 4 cm. Hvor høyt over bunnen ligger kanten på denne skålen? _[16] cm.
 ```
 
-Vi skiller mellom tre mengder. En *mengde* er en samling, for eksempel alle stedene vi kan måle i skålen.
+#### Definisjonsmengde og verdimengde
+
+En *mengde* er en samling. Når vi skal beskrive en funksjon, trenger vi å skille mellom stedene vi kan velge og svarene vi kan få.
 
 - **Definisjonsmengden** $D_f$ består av alle tillatte tallpar. Her er det hele sirkelskiven, med kanten.
 - **Verdimengden** $V_f$ består av alle svarene vi faktisk får. Her får vi alle høyder fra 0 til 9 cm. For å treffe en høyde $h$ i dette intervallet kan vi velge $x=\sqrt h$ og $y=0$.
 - **Verdiområdet** forteller hvilken mengde vi har valgt å oppgi svarene i. Vi kan velge alle reelle tall, selv om måleren aldri viser en negativ høyde i skålen.
-
-#### Slik leser du symbolene
 
 Vi bruker $\mathbb R$ om alle reelle tall, altså tallene på tallinja. $\mathbb R^2$ er alle par av slike tall, ett par for hvert punkt i planet. $\mathbb R^3$ er alle talltripler, ett for hvert punkt i rommet.
 
@@ -109,11 +109,26 @@ Les $\in$ som «tilhører» og streken $\mid$ som «slik at». Her står det «a
 
 Vi skriver $f\colon D_f\to\mathbb R$. Til venstre for pila står definisjonsmengden. Til høyre står verdiområdet. Funksjonen gir ett tall, en *skalar*, for hvert punkt. Vi kaller den derfor en **skalar funksjon**.
 
-En måler inne i et rom kan også trenge avstanden over gulvet. Da kan temperaturen $T(x,y,z)$ i grader celsius avhenge av **tre** variabler. Svaret er fortsatt ett tall.
+Temperaturen $T(x,y,z)$ i et rom er også en skalar funksjon. Her trenger vi **tre** koordinater for å angi stedet. Svaret er fortsatt ett tall, temperaturen i grader celsius.
 
-#### Når selve formelen setter en grense
+#### Tre målinger og to ulike svar {#finite-sets}
 
-Prøv å sette $x=4$ og $y=2$ inn i
+La oss begrense målingene til de tre stedene fra kodevinduet med $y=2$. Nå består definisjonsmengden av $(-1,2)$, $(0,2)$ og $(1,2)$. Det er en *endelig mengde*. Høydene blir $5$, $4$ og $5$ cm. Siden vi tar med hver verdi bare én gang, er verdimengden $\{4,5\}$.
+
+Kan du bruke høyden alene til å finne stedet? Når måleren viser 4 cm, vet du hvor spissen er. Når den viser 5 cm, står du igjen med to muligheter.
+
+::: {.reading-step title="Gå i dybden · Tre navn på hvordan en funksjon treffer"}
+
+En funksjon er *injektiv* når ulike inndata alltid gir ulike svar. De to målingene med høyde 5 viser at funksjonen vår ikke er injektiv.
+
+En funksjon er *surjektiv* når den treffer hele det valgte verdiområdet. Velger vi $\{4,5\}$, er funksjonen surjektiv. Velger vi $\{4,5,6\}$, mangler vi et treff på 6.
+
+En *bijektiv* funksjon er både injektiv og surjektiv. Måler vi bare ved $x=0$ og $x=1$ med $y=2$, og velger $\{4,5\}$ som verdiområde, treffer vi begge høydene nøyaktig én gang. Da kan vi gå begge veier mellom sted og høyde.
+:::
+
+### Når formelen setter en grense {#root-domain}
+
+I skålen avgjorde kanten hvilke steder vi kunne velge. I andre oppgaver kan vi lese av begrensningene i selve formelen. Prøv å sette $x=4$ og $y=2$ inn i
 
 $$
 q(x,y)=\frac{y}{\sqrt{x-y^2}}.
@@ -133,27 +148,11 @@ Hva står under rottegnet etter innsetting? _[x-4]
 Gå til $x=5$. Hva blir $q(5,-2)$? _[-2]
 ```
 
-### Tre målinger og to ulike svar {#finite-sets}
+### Fra et sted til en forflytning {#linear-maps}
 
-En robot stopper bare ved $x=-1$, $0$ og $1$ langs linjen $y=0$. Det gir en *endelig mengde* med tre steder. Høydene blir $1$, $0$ og $1$. Høyden 1 dukker opp to ganger, men vi tar den bare med én gang i verdimengden $\{0,1\}$.
+Tilbake på verkstedet vil vi styre målespissen med to motorer. Nå skal vi beregne hvor langt spissen flytter seg i to retninger. Ett trinn med den første flytter den 1 mm til høyre og 1 mm fram. Ett trinn med den andre flytter den 1 mm til høyre og 1 mm bakover.
 
-Kan du bruke høyden alene til å finne stedet? Når du får 0, vet du hvor spissen er. Når du får 1, står du igjen med to muligheter.
-
-::: {.callout-note collapse="true"}
-### Fordypning · tre navn på hvordan en funksjon treffer
-
-En funksjon er *injektiv* når ulike inndata alltid gir ulike svar. De to målingene med høyde 1 viser at funksjonen vår ikke er injektiv.
-
-En funksjon er *surjektiv* når den treffer hele det valgte verdiområdet. Velger vi $\{0,1\}$, er funksjonen surjektiv. Velger vi $\{0,1,2\}$, mangler vi et treff på 2.
-
-En *bijektiv* funksjon er både injektiv og surjektiv. Lar vi roboten bare måle ved $x=0$ og $x=1$, og velger $\{0,1\}$ som verdiområde, treffer vi begge høydene nøyaktig én gang. Da kan vi gå begge veier mellom sted og høyde.
-:::
-
-Du har nå det du trenger for å [tegne et snitt gjennom skålen](#vertical-sections). De to siste eksemplene her viser andre typer funksjoner vi møter senere.
-
-### Når svaret har to deler {#linear-maps}
-
-Tenk deg at to motorer flytter spissen. Ett trinn med den første flytter den 1 mm til høyre og 1 mm fram. Ett trinn med den andre flytter den 1 mm til høyre og 1 mm bakover. Kjører vi den første 3 trinn og den andre 1 trinn, flytter vi oss $3+1=4$ mm til høyre og $3-1=2$ mm fram.
+Kjører vi den første 3 trinn og den andre 1 trinn, flytter vi oss $3+1=4$ mm til høyre og $3-1=2$ mm fram.
 
 La $a$ og $b$ være antall trinn for hver motor. Vi kan skrive hele forflytningen i millimeter som et par
 
@@ -163,12 +162,7 @@ $$
 
 Et slikt par som forteller hvor langt og i hvilken retning vi flytter oss, kalles en **vektor**. Tenk på en pil fra start til slutt. Pila $(4,2)$ har lengde $\sqrt{4^2+2^2}=\sqrt{20}$ mm, igjen ved Pytagoras. Lengden kalles også vektorens *norm*.
 
-Funksjonen $L$ er *vektorvaluert*. Den gir én pil som svar. Den er også en **lineær avbildning**. Det kan du se på to måter.
-
-- Dobler vi begge motortallene, får vi $(8,4)$ i stedet for $(4,2)$. Pila blir dobbelt så lang. Mer generelt får vi samme resultat enten vi ganger begge motortallene med en faktor først, eller ganger begge tallene i svaret med den samme faktoren etterpå.
-- Kjører vi først motorene med innstillingene $(3,1)$ og deretter $(1,1)$, får vi pilene $(4,2)$ og $(2,0)$. Til sammen flytter vi oss $(6,2)$. Vi får samme svar om vi summerer innstillingene først, for $L(4,2)=(6,2)$.
-
-Disse to reglene gjelder for alle innstillinger i modellen, også for brøkdeler av trinn. Et negativt antall trinn betyr at motoren går motsatt vei. Ganger vi begge tallene med $-2$, blir pila dobbelt så lang og peker motsatt vei.
+Funksjonen $L$ er *vektorvaluert*. Den gir én pil som svar, og begge tallene trengs for å beskrive pila.
 
 ```{.math-exercise}
 #| label: felles-surfaces-motor-displacement
@@ -179,7 +173,17 @@ Hvor langt flytter spissen seg mot høyre? _[4] mm.
 Hvor langt flytter den seg framover? _[0] mm.
 ```
 
-### Når vi kjenner endringen {#differential-equations}
+::: {.reading-step title="Gå i dybden · Hva gjør motorstyringen lineær?"}
+
+Vi kaller $L$ en **lineær avbildning** fordi den har to egenskaper.
+
+- Dobler vi begge motortallene, får vi $(8,4)$ i stedet for $(4,2)$. Pila blir dobbelt så lang. Mer generelt får vi samme resultat enten vi ganger begge motortallene med en faktor først, eller ganger begge tallene i svaret med den samme faktoren etterpå.
+- Kjører vi først motorene med innstillingene $(3,1)$ og deretter $(1,1)$, får vi pilene $(4,2)$ og $(2,0)$. Til sammen flytter vi oss $(6,2)$. Vi får samme svar om vi summerer innstillingene først, for $L(4,2)=(6,2)$.
+
+Disse to reglene gjelder for alle innstillinger i modellen, også for brøkdeler av trinn. Et negativt antall trinn betyr at motoren går motsatt vei. Ganger vi begge tallene med $-2$, blir pila dobbelt så lang og peker motsatt vei.
+:::
+
+::: {#differential-equations .reading-step title="Gå i dybden · Når vi kjenner starthøyden og farten"}
 
 Vi kan også beskrive en funksjon ved å oppgi hvor vi starter og hvordan verdien endrer seg. Hvis spissen starter 1 cm over bunnen og løftes 2 cm hvert sekund, er den 7 cm over bunnen etter 3 sekunder. Etter $t$ sekunder er høyden $h(t)=1+2t$.
 
@@ -190,5 +194,6 @@ h(0)=1,\qquad h'(t)=2.
 $$
 
 Det første forteller hvor spissen starter. Det andre er et enkelt eksempel på en *differensialligning*, en ligning som inneholder en funksjons endringsfart. Uten starthøyden ville også $h(t)=5+2t$ passet med farten.
+:::
 
-Nå lar vi spissen følge skålens innside. Hva skjer med høyden om vi kjører rett gjennom bunnen fra venstre mot høyre? Hva om vi kjører i en sirkel rundt midten? I [neste fane](#plotting) tegner vi begge banene.
+Nå lar vi spissen følge skålens innside. Hvordan endrer høyden seg når vi går rett gjennom bunnen fra venstre mot høyre? I [neste fane](#vertical-sections) tegner vi snittet og undersøker hvor bred vannflaten blir når vi fyller skålen.

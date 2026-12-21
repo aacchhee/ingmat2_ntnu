@@ -1,12 +1,12 @@
 ::: {.lesson-jumps}
-[Tre valg](#three-settings) · [En kurve av punkter](#critical-curve) · [Tre egenverdier](#three-eigenvalues) · [Størst mulig eske](#box-volume)
+[Avstand](#three-settings) · [Stasjonære punkter](#critical-curve) · [Egenverdier](#three-eigenvalues) · [Volum](#box-volume)
 :::
 
-### Tre valg og ett resultat {#three-settings}
+### Hvor er avstanden minst? {#three-settings}
 
-En sensor kan flyttes til høyre og venstre, fram og tilbake, og opp og ned. Vi trenger tre tall for å angi posisjonen, $(x,y,z)$. Målingen i den posisjonen er ett tall, $f(x,y,z)$. Nå er $z$ en av koordinatene vi velger.
+Så langt har vi valgt to koordinater og fått en høyde. Nå kan vi også velge høyden. Tenk på en sensor som kan flyttes til høyre og venstre, fram og tilbake, og opp og ned. Vi trenger tre tall for å angi posisjonen, $(x,y,z)$.
 
-Tenk deg at målingen er avstanden fra sensoren til et merke i $(2,1,3)$, målt i meter. Vi vil finne den minste avstanden. Det er lettere å regne med **kvadratet** av avstanden,
+Sensoren måler avstanden i meter til et merke i $(2,1,3)$. Vi vil finne den minste avstanden. Det er lettere å regne med **kvadratet** av avstanden,
 
 $$
 f(x,y,z)=(x-2)^2+(y-1)^2+(z-3)^2.
@@ -31,11 +31,16 @@ Kvadratet av avstanden er _[25] kvadratmeter.
 Avstanden er _[5] meter.
 ```
 
-Hva om sensoren bare kan bevege seg inne i en lukket kasse? Ligger merket i kassen, kan vi fortsatt få avstand null. Ligger det utenfor kassen, må vi undersøke randen. På hver av de seks sideflatene er én koordinat fast. Det gir en oppgave i to variabler som vi kan løse med [samme metode som for rektangelet](#quadratic-example). Slik får vi også med de tolv kantene og de åtte hjørnene.
+::: {.reading-step title="Gå i dybden · Sensoren er inne i en kasse"}
+
+Hva om sensoren bare kan bevege seg inne i en lukket kasse? Ligger merket i kassen, kan vi fortsatt få avstand null. Ligger det utenfor kassen, må vi undersøke randen.
+
+På hver av de seks sideflatene er én koordinat fast. Det gir en oppgave i to variabler som vi kan løse med [samme metode som for rektangelet](#quadratic-example). Slik får vi også med de tolv kantene og de åtte hjørnene.
+:::
 
 ### Kan en hel kurve bestå av stasjonære punkter? {#critical-curve}
 
-Se på produktet
+For sensoren ga de tre ligningene ett eneste punkt. Hvor mange løsninger får vi når vi prøver samme metode på produktet nedenfor?
 
 $$
 f(x,y,z)=(x+y)(xy+z).
@@ -69,16 +74,28 @@ $y=$ _[2] og $z=$ _[4]
 $f(x,y,z)=$ _[0]
 ```
 
-### Tre egenverdier i stedet for to {#three-eigenvalues}
+#### Hva slags punkt er origo?
 
-Vi kan sjekke origo med to korte turer. Hold $y=0$ fast. Da er $f(x,0,z)=xz$.
+Prøv to korte skritt fra origo. Hold $y=0$ fast. Da er $f(x,0,z)=xz$.
 
 - Gå til $(h,0,h)$. Verdien blir $h^2$.
 - Gå til $(h,0,-h)$. Verdien blir $-h^2$.
 
-Så nær origo vi vil, får vi både større og mindre verdier enn $0$. Origo er et sadelpunkt. Klarer testen å vise det samme?
+Så nær origo vi vil, får vi både større og mindre verdier enn $0$. Origo er et sadelpunkt.
 
-Vi lager én rad i hessematrisen for hver av de tre partiellderiverte. Første rad får vi ved å skrive ut $f_x=2xy+y^2+z$. Deriver dette uttrykket med hensyn på først $x$, så $y$ og til slutt $z$, hver gang fra samme uttrykk. Det gir $2y$, $2x+2y$ og $1$. Fortsett med $f_y$ og $f_z$ på samme måte.
+### Tre egenverdier i stedet for to {#three-eigenvalues}
+
+Kan vi oppdage sadelen ved hjelp av de andrederiverte? Regelen med $\Delta$ og $a$ i [3.2](#second-derivative-test) gjaldt to variabler. Regelen med [egenverdier](#diagonalisation) virker også for tre.
+
+#### Sett opp hessematrisen
+
+Vi lager én rad for hver av de tre partiellderiverte. I første rad starter vi med $f_x=2xy+y^2+z$.
+
+- Deriver $f_x$ med hensyn på $x$. Vi får $2y$.
+- Deriver det samme uttrykket med hensyn på $y$. Vi får $2x+2y$.
+- Deriver $f_x$ med hensyn på $z$. Vi får $1$.
+
+Fortsett med $f_y$ og $f_z$ på samme måte. Da får vi hele hessematrisen,
 
 $$
 H(x,y,z)=\begin{pmatrix}
@@ -98,14 +115,16 @@ H(t,-t,t^2)=\begin{pmatrix}
 \end{pmatrix}.
 $$
 
-Regelen med $\Delta$ og $a$ i [3.2](#second-derivative-test) gjaldt to variabler. Regelen med **egenverdier** virker også for tre. Som før forutsetter vi at punktet er stasjonært og at de andrederiverte er kontinuerlige i nærheten.
+#### Les av fortegnene
+
+Som før forutsetter vi at punktet er stasjonært og at de andrederiverte er kontinuerlige i nærheten.
 
 | Egenverdier | Konklusjon |
 |---|---|
 | Alle tre positive | Lokalt minimum |
 | Alle tre negative | Lokalt maksimum |
 | Minst én positiv og minst én negativ | Sadelpunkt, også når den tredje er null |
-| Minst én null og ingen med motsatt fortegn av hverandre | Testen gir ikke svar |
+| Alle andre tilfeller | Testen gir ikke svar |
 
 For $t=0$ vet vi allerede at vi har en sadel. Hvilke fortegn venter du å se? I koden lager vi matrisen rad for rad. `egenverdier[0]` er den minste og `egenverdier[-1]` den største.
 
@@ -128,9 +147,11 @@ I origo er de eksakte egenverdiene $-\sqrt{2}$, $0$ og $\sqrt{2}$. Midterste tal
 
 Prøv `t = 1` og `t = -2`. Hva skjer med fortegnene til det minste og det største tallet?
 
-#### Hvorfor gjelder svaret for alle punktene på kurven?
+En positiv og en negativ egenverdi er nok til å slå fast at vi har en sadel. For denne funksjonen kan vi også vise det direkte for alle punktene på kurven.
 
-Noen få forsøk i Python dekker bare noen få punkter. Vi kan sjekke hele kurven ved å flytte oss fra $(t,-t,t^2)$ langs én akse om gangen. Startverdien er alltid null.
+::: {.reading-step title="Gå i dybden · Hvorfor er alle punktene på kurven sadelpunkter?"}
+
+I Python undersøkte vi tre punkter. Vi kan sjekke hele kurven ved å flytte oss fra $(t,-t,t^2)$ langs én akse om gangen. Startverdien er alltid null.
 
 $$
 \begin{aligned}
@@ -139,11 +160,14 @@ f(t,-t+h,t^2)&=h\big(t(-t+h)+t^2\big)=th^2.
 \end{aligned}
 $$
 
-Når $t\ne 0$, har svarene motsatt fortegn for hvert skritt $h\ne 0$. Tilfellet $t=0$ sjekket vi med de to turene gjennom origo. **Alle punktene på kurven er sadelpunkter.**
+Når $t\ne 0$, har svarene motsatt fortegn for hvert skritt $h\ne 0$. Tilfellet $t=0$ sjekket vi med de to turene gjennom origo. Dermed har vi undersøkt alle punktene.
+:::
 
 ### En eske med fast diagonal {#box-volume}
 
-Du skal lage en rettvinklet eske med størst mulig volum. Avstanden mellom to motsatte hjørner gjennom esken skal være $6\sqrt{3}$ cm. Hvilke mål skal du velge?
+Du skal lage en rettvinklet eske med størst mulig volum. Avstanden mellom to motsatte hjørner gjennom esken skal være $6\sqrt{3}$ cm. Da har vi tre sidelengder, men vi kan bare velge to av dem fritt. Hvordan utnytter vi det?
+
+#### 1. Skriv volumet ved hjelp av to lengder
 
 Kall sidelengdene i centimeter for $x$, $y$ og $z$. Volumet er $V=xyz$. Pytagoras gir først $x^2+y^2$ som kvadratet av diagonalen i bunnen. Tar vi med høyden, får vi
 
@@ -157,7 +181,11 @@ $$
 F(x,y)=V^2=x^2y^2(108-x^2-y^2).
 $$
 
+#### 2. Undersøk randen
+
 Tar vi med tilfellene der en side er null, får vi et lukket, begrenset område gitt ved $x\geq0$, $y\geq0$, $x^2+y^2\leq108$. På hele randen er minst én sidelengde null. Der blir volumet null. Et positivt maksimum må derfor ligge inne i området.
+
+#### 3. Finn det stasjonære punktet
 
 Bruk produktregelen på $F$ og trekk ut de felles faktorene.
 
@@ -178,6 +206,8 @@ $$
 Trekk den andre ligningen fra den første. Da står det $x^2-y^2=0$, så $x=y$. Sett inn i den første ligningen. Da er $3x^2=108$, altså $x^2=36$. Vi får $x=y=6$ og $z^2=108-36-36=36$.
 
 Esken med størst volum er en kube. Volumet er $6\cdot6\cdot6=216$ cm³.
+
+#### 4. Prøv en annen høyde
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}

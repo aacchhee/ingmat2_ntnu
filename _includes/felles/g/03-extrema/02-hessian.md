@@ -1,8 +1,8 @@
 ::: {.lesson-jumps}
-[Testen](#second-derivative-test) · [Egenverdier](#diagonalisation) · [Sinus av et produkt](#sine-product) · [Begrunnelse](#test-justification)
+[Testen](#second-derivative-test) · [Eksempel](#quadratic-peak) · [Egenverdier](#diagonalisation) · [Når testen ikke gir svar](#sine-product)
 :::
 
-### Kan to snitt vise en bunn selv om vi står i et fjellpass?
+### En sadel på skrå
 
 Se på $f(x,y)=x^2+3xy+y^2$. Langs $x$-aksen er $y=0$, så vi ser bare $x^2$. Langs $y$-aksen ser vi bare $y^2$. Begge snittene viser en bunn i origo.
 
@@ -43,7 +43,9 @@ $$
 \Delta=2\cdot 2-3\cdot 3=-5.
 $$
 
-Minustegnet forteller at vi har en sadel. Her er regelen du kan bruke i andre oppgaver.
+Minustegnet bekrefter det vi så på skrå gjennom origo. Vi har en sadel.
+
+#### Slik bruker du testen
 
 **Før du bruker testen**, sjekk at punktet er stasjonært. Vi forutsetter også at alle andrederiverte er kontinuerlige i nærheten av punktet. Det gjelder blant annet for polynomer. Da er $f_{xy}=f_{yx}$.
 
@@ -76,7 +78,7 @@ Hva blir determinanten når $b=-2$? _[8]
 
 Hva forteller testen om punktet når $b=-2$? Endrer konklusjonen seg hvis du bytter til $b=2$? Prøv så med $b=4$.
 
-### Eksempel 1 – hvor ligger toppen?
+### Eksempel 1 – hvor ligger toppen? {#quadratic-peak}
 
 Vi følger hele regnestykket for
 
@@ -84,7 +86,9 @@ $$
 f(x,y)=xy-x^2-y^2+x+4y.
 $$
 
-**Finn punktet.** Hold $y$ fast når du deriverer med hensyn på $x$. Da gir $xy$ bidraget $y$. Bytt roller når du finner $f_y$.
+#### 1. Finn punktet
+
+Hold $y$ fast når du deriverer med hensyn på $x$. Da gir $xy$ bidraget $y$. Bytt roller når du finner $f_y$.
 
 $$
 \begin{aligned}
@@ -102,7 +106,9 @@ $$
 
 Vi får $x=2$ og dermed $y=2\cdot 2-1=3$.
 
-**Bestem typen.** Deriver de to uttrykkene én gang til.
+#### 2. Bestem typen
+
+Deriver de to uttrykkene én gang til.
 
 $$
 H=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},
@@ -111,11 +117,15 @@ $$
 
 Først ser vi at $\Delta>0$. Så ser vi at $f_{xx}=-2<0$. Punktet $(2,3)$ er et lokalt maksimumspunkt.
 
-**Finn høyden.** Vi setter punktet inn i $f$ og får
+#### 3. Finn høyden
+
+Vi setter punktet inn i $f$ og får
 
 $$
 f(2,3)=2\cdot3-2^2-3^2+2+4\cdot3=7.
 $$
+
+::: {.reading-step title="Gå i dybden · Mål fallet ved siden av toppen"}
 
 Hva tror du koden skriver ut for punktet rett ved siden av toppen? Kjør, og prøv deretter med `steg = 0.1`.
 
@@ -140,12 +150,27 @@ plt.show()
 ```
 
 Det korte skrittet gir mindre fall. Setter vi $x=2+t$ og $y=3$ i formelen, får vi akkurat $7-t^2$.
+:::
 
-### Egenverdier – hvilke veier krummer flaten mest og minst? {#diagonalisation}
+### Egenverdier og krumning {#diagonalisation}
 
-Tenk deg to linjaler som krysser hverandre i rett vinkel i $(2,3)$. Vri dem sammen en åttendedels omdreining. Den ene peker nå én enhet til høyre og én opp på kartet. Den andre peker én til venstre og én opp.
+Andrederivertstesten viste at vi sto på en topp. Hvilken vei synker høyden mest hvis vi tar ett lite skritt?
 
-En slik pil kalles en *vektor*. Vi kan skrive de to skrittene i en kolonne. For å gange en matrise med en kolonne regner vi ut ett tall per rad. Vi ganger sammen tall som står på samme plass, og legger sammen produktene.
+Legg to linjaler gjennom $(2,3)$ på kartet, én parallelt med hver akse. Vri dem sammen en åttendedels omdreining mot klokka. Den ene peker nå én enhet til høyre og én opp på kartet. Den andre peker én til venstre og én opp.
+
+Langs disse to linjalene krummer flaten minst og mest. Målt med samme lengdeenhet er de andrederiverte $-1$ og $-3$. Disse tallene kalles *egenverdiene* til hessematrisen. Pilene langs de to linjalene kalles *egenvektorer*. Begge snittene krummer nedover. Høyden faller mest langs den andre linjalen.
+
+Når vi ganger en *egenvektor* $\vec v$ med matrisen $H$, får vi samme pil ganget med et tall $\lambda$. Tallet kalles *egenverdien*. Vi skriver
+
+$$
+H\vec v=\lambda\vec v,\qquad \vec v\ne\vec 0.
+$$
+
+For en symmetrisk hessematrise kan vi alltid velge to slike akser. I det valgte punktet blir de blandede andrederiverte null i de nye koordinatene. Det å velge akser på denne måten kalles *diagonalisering*.
+
+::: {.reading-step title="Gå i dybden · Sjekk retningene med matrisen"}
+
+Vi skriver skrittene i en pil som to tall i en kolonne. For å gange en matrise med en kolonne regner vi ut ett tall per rad. Vi ganger sammen tall som står på samme plass, og legger sammen produktene.
 
 $$
 \begin{aligned}
@@ -157,7 +182,7 @@ $$
 \end{aligned}
 $$
 
-Vi fikk den samme pilen ganget med et tall. Når dette skjer for en pil med lengde større enn null, kalles pilen en *egenvektor* og tallet en *egenverdi*. Her er egenverdien $-1$.
+Her er egenverdien $-1$. Pilen snur og beholder lengden.
 
 Prøv samme regnestykke med den andre pilen.
 
@@ -168,11 +193,12 @@ $$
 =-3\begin{pmatrix}-1\\1\end{pmatrix}.
 $$
 
-Begge pilene har lengde $\sqrt{1^2+1^2}=\sqrt{2}$. Deler vi hver pil på $\sqrt{2}$, får vi en lengdeenhet langs hver av de nye aksene. Målt langs disse aksene blir de andrederiverte $-1$ og $-3$, og de blandede andrederiverte blir null. Det å velge akser på denne måten kalles *diagonalisering*.
+Begge pilene har lengde $\sqrt{1^2+1^2}=\sqrt{2}$. Deler vi hver pil på $\sqrt{2}$, får vi en lengdeenhet langs hver av de nye aksene.
+:::
 
-Begge snittene krummer nedover. For like lange skritt fra toppen faller høyden raskest langs den andre linjalen. For en symmetrisk hessematrise kan vi alltid finne slike akser.
+#### Finn egenverdiene for hånd
 
-**Kan vi finne egenverdiene for hånd?** Trekk det ukjente tallet $\lambda$ fra begge tallene på hoveddiagonalen. Sett så determinanten lik null. Dette er ligningen for egenverdiene.
+Trekk det ukjente tallet $\lambda$ fra begge tallene på hoveddiagonalen. Sett så determinanten lik null. Dette er ligningen for egenverdiene.
 
 $$
 \begin{aligned}
@@ -182,11 +208,20 @@ $$
 \end{aligned}
 $$
 
-Vi får tilbake $\lambda=-3$ og $\lambda=-1$. To negative egenverdier betyr topp. To positive betyr bunn, og en av hvert fortegn betyr sadel. Med en egenverdi lik null gir testen i to variabler ikke svar.
+Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.1](#saddle-slices) kan vi bruke fortegnene til å finne formen.
+
+| De to egenverdiene | Konklusjon i et stasjonært punkt |
+|---|---|
+| Begge negative | Lokalt maksimum |
+| Begge positive | Lokalt minimum |
+| Én positiv og én negativ | Sadelpunkt |
+| Minst én null | Testen gir ikke svar |
+
+#### Sjekk med Python
 
 ::::: {.grid}
 ::: {.g-col-12 .g-col-lg-5}
-**I Python** skriver vi $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne med egenvektorer hører til én egenverdi. Hvilken egenverdi kommer først?
+Vi skriver $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne med egenvektorer hører til én egenverdi. Hvilken egenverdi kommer først?
 
 Skrivemåten `[:, 0]` henter alle radene i den første kolonnen.
 :::
@@ -208,7 +243,33 @@ print("Andre pil:", egenvektorer[:, 1])
 
 Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Endre `b` til `3`. Da prøver du en ny hessematrise. Hva forteller fortegnene om et stasjonært punkt med denne matrisen? Sammenlign med $\Delta=4-3^2$.
 
-### Eksempel 2 – sinus av et produkt {#sine-product}
+#### Hvorfor gir begge metodene samme svar? {#test-justification}
+
+Determinanten er produktet av egenverdiene. I eksemplet vårt gir $(-3)\cdot(-1)=3$ den samme positive determinanten som vi fant da vi klassifiserte toppen.
+
+::: {.reading-step title="Gå i dybden · Sammenhengen mellom determinanten og egenverdiene"}
+
+Når vi trekker $\lambda$ fra begge diagonaltallene i $H$ og regner ut determinanten, får vi
+
+$$
+(a-\lambda)(c-\lambda)-b^2
+=\lambda^2-(a+c)\lambda+\Delta.
+$$
+
+Egenverdiene $\lambda_1$ og $\lambda_2$ er nullpunktene til polynomet. Skriver vi polynomet som $(\lambda-\lambda_1)(\lambda-\lambda_2)$, ser vi at konstantleddet er $\lambda_1\lambda_2=\Delta$.
+
+- Et negativt produkt betyr ulike fortegn. Flaten krummer opp langs én av de nye aksene og ned langs den andre.
+- Et positivt produkt betyr like fortegn. Begge krummer samme vei. Da holder det å sjekke én retning, for eksempel den opprinnelige $x$-aksen der den andrederiverte er $a$.
+- Et produkt lik null betyr at minst én retning har andrederivert null. Da kan tredje- og fjerdepotenser få siste ord, slik vi så i [3.1](#inconclusive-test).
+
+I [neste kapittel](felles-04-taylor.qmd#several-variables) ser vi hvordan andrederiverte gir en tilnærming til selve flaten rundt punktet.
+:::
+
+### Eksempel 2 – når testen ikke gir svar {#sine-product}
+
+En determinant lik null kan skjule både topper og bunner. Vi kan fortsatt komme i mål ved å undersøke selve funksjonen. Det skal vi gjøre for sinus av et produkt.
+
+#### Finn de stasjonære punktene
 
 For $f(x,y)=\sin(xy)$ gir kjerneregelen
 
@@ -221,6 +282,19 @@ Begge uttrykkene skal være null. Vi må passe på at vi ikke deler bort en muli
 - Er $\cos(xy)$ forskjellig fra null, må både $x$ og $y$ være null. Det gir origo.
 - Er $\cos(xy)=0$, er begge uttrykkene allerede null. Det skjer langs kurvene $xy=\pi/2+n\pi$ for hvert heltall $n$.
 
+#### Prøv testen
+
+I origo er $\sin(0)=0$ og $\cos(0)=1$. De to rene andrederiverte blir null, mens den blandede blir $1$. Derfor får vi
+
+$$
+H(0,0)=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad \Delta=0\cdot0-1^2=-1.
+$$
+
+Origo er et sadelpunkt. Langs kurvene med $\cos(xy)=0$ får vi derimot $\Delta=0$. Der gir testen ikke svar.
+
+::: {.reading-step title="Gå i dybden · Regn ut de andrederiverte til sinus av et produkt"}
+
 For å finne $f_{xy}$ deriverer vi $y\cos(xy)$ med hensyn på $y$. Produktregelen gir ett ledd fra hver faktor.
 
 $$
@@ -231,20 +305,18 @@ f_{yy}&=-x^2\sin(xy).
 \end{aligned}
 $$
 
-I origo er $\sin(0)=0$ og $\cos(0)=1$. Derfor får vi
-
-$$
-H(0,0)=\begin{pmatrix}0&1\\1&0\end{pmatrix},
-\qquad \Delta=0\cdot0-1^2=-1.
-$$
-
-Origo er et sadelpunkt. På kurvene der $\cos(xy)=0$, blir derimot
+På kurvene der $\cos(xy)=0$, forsvinner det første leddet i $f_{xy}$. Setter vi de tre andrederiverte inn i formelen for determinanten, får vi
 
 $$
 \Delta=x^2y^2\sin^2(xy)-\big(-xy\sin(xy)\big)^2=0.
 $$
+:::
 
-Her må vi se på funksjonen selv. Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
+#### Bruk det vi vet om sinus
+
+Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
+
+::: {.reading-step title="Gå i dybden · Tegn punktene der sinus er størst"}
 
 Hvor på flaten tror du høyden er $1$? Koden markerer to punkter der produktet er $\pi/2$. Bytt `produkt` til `-np.pi/2` og følg punktene.
 
@@ -266,20 +338,6 @@ ax.plot(x, y, np.sin(x*y), "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
 plt.show()
 ```
+:::
 
-### Fordypning – hvorfor virker testen? {#test-justification}
-
-Når vi trekker $\lambda$ fra begge diagonaltallene i $H$ og regner ut determinanten, får vi
-
-$$
-(a-\lambda)(c-\lambda)-b^2
-=\lambda^2-(a+c)\lambda+\Delta.
-$$
-
-Egenverdiene $\lambda_1$ og $\lambda_2$ er nullpunktene til polynomet. Skriver vi polynomet som $(\lambda-\lambda_1)(\lambda-\lambda_2)$, ser vi at konstantleddet er $\lambda_1\lambda_2=\Delta$.
-
-- Et negativt produkt betyr ulike fortegn. Flaten krummer opp langs én av de nye aksene og ned langs den andre.
-- Et positivt produkt betyr like fortegn. Begge krummer samme vei. Da holder det å sjekke én retning, for eksempel den opprinnelige $x$-aksen der den andrederiverte er $a$.
-- Et produkt lik null betyr at minst én retning har andrederivert null. Da kan tredje- og fjerdepotenser få siste ord, slik vi så i [3.1](#inconclusive-test).
-
-I [neste kapittel](felles-04-taylor.qmd#several-variables) ser vi hvordan andrederiverte gir en tilnærming til selve flaten rundt punktet.
+Vi har undersøkt formen nær ett punkt om gangen. [Hvordan finner vi største og minste verdi på et helt område?](#optimisation)

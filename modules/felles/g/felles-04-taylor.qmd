@@ -1,10 +1,16 @@
 ---
 title: "4 – Taylors teorem"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---
 
-[Ukesoppgave · Sykkelveien](#bike-error) – Hvor langt holder en rett linje?
+::: {.foundation-intro}
+**Hvor nær kommer vi kvadratroten av 1,1 med blyant og papir?** Start med en tangent og undersøk hvor stor feilen blir. Bruk deretter den samme ideen på en flate.
+:::
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -22,6 +28,9 @@ py-exercise:
 
 ## 4.5 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g/04-taylor/05-basic-python.md >}}
+
+## 4.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g/04-taylor/06-weekly-problem.md >}}
 
 :::
 

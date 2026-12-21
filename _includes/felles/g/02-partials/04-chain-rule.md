@@ -1,6 +1,12 @@
-### Hva viser termometeret på en drone?
+::: {.lesson-jumps}
+[Temperatur](#drone-temperature) · [Kjerneregelen](#moving-point) · [Sirkelbane](#circle-path)
+:::
 
-Denne fanen er en fordypning. Vil du først øve på å derivere en gang til, kan du gå videre til [andrederiverte](#second-derivatives).
+Denne fanen er en fordypning. Du kan gå rett til [andrederiverte](#second-derivatives) hvis du vil fortsette med stigningen i bakken.
+
+### Temperatur langs en flyrute {#drone-temperature}
+
+I bakken skilte vi mellom høydeendring per meter og per sekund. Nå gjør vi det samme med temperatur.
 
 En drone flyr over et anlegg. Der den er nå, blir lufta $0{,}2$ grader varmere per meter mot øst og $0{,}1$ grader kaldere per meter mot nord. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
 
@@ -13,13 +19,7 @@ Dronen flyr 3 meter østover og 4 meter nordover per sekund. Tror du termometere
 
 Termometeret viser stigende temperatur. Til sammen får vi $0{,}2$ °C/s akkurat nå. Farten er $\sqrt{3^2+4^2}=5$ m/s. Deler vi $0{,}2$ °C/s på 5 m/s, får vi $0{,}04$ °C/m i flyretningen.
 
-```{.math-exercise}
-#| label: felles-partials-drone-descent
-Dronen passerer samme punkt med samme fart østover og nordover. Nå går den samtidig 2 meter ned per sekund. Lufta blir $0{,}05$ grader kaldere for hver meter opp.
-Hvor fort endrer temperaturen på termometeret seg nå? _[3/10] °C/s
-```
-
-### Kjerneregelen langs en kurve
+### Kjerneregelen langs en kurve {#moving-point}
 
 Dronen kan også svinge. Vi beskriver banen ved å gi posisjonen for hvert tidspunkt $t$. Holder dronen samme høyde, trenger vi bare to koordinater $x(t)$ og $y(t)$.
 
@@ -36,9 +36,18 @@ F'(t)=f_x\big(x(t),y(t)\big)x'(t)
      +f_y\big(x(t),y(t)\big)y'(t).
 $$
 
-Dette er akkurat regnestykket i tabellen. Vi bruker stigningene der dronen er akkurat nå, og ganger med farten i hver retning. Hvis høyden $z$ også endrer seg, kommer bidraget $f_z\,z'(t)$ i tillegg. Derfor bruker vi **hele hastighetsvektoren** når vi vil vite endringen per sekund.
+Les formelen som tabellen over. Hver partiellderivert måles i °C/m. Vi ganger den med hastigheten langs den tilhørende aksen i m/s. Da får begge bidragene enheten °C/s.
 
-### Kontroller svaret på to måter
+Hvis høyden $z$ også endrer seg, kommer bidraget $f_z\,z'(t)$ i tillegg. Derfor bruker vi **hele hastighetsvektoren** når vi vil vite endringen per sekund.
+
+```{.math-exercise}
+#| label: felles-partials-drone-descent
+Dronen flyr 3 m/s østover, 4 m/s nordover og 2 m/s nedover.
+Lufta blir $0{,}2$ grader varmere per meter østover, $0{,}1$ grader kaldere per meter nordover og $0{,}05$ grader kaldere per meter oppover.
+Hvor fort endrer temperaturen på termometeret seg nå? _[3/10] °C/s
+```
+
+### En sirkelbane, to regnemåter {#circle-path}
 
 La dronen fly i en sirkel med radius én meter. Med $t$ målt i sekunder og vinkelen i radianer bruker vi
 
@@ -48,13 +57,17 @@ $$
 
 På denne turen er temperaturen i grader celsius gitt ved $f(x,y)=15+2x^2+y$. Ved $t=0$ er dronen i $(1,0)$ og flyr mot nord. Hvilken av de to partiellderiverte kan da påvirke temperaturen på termometeret akkurat nå?
 
-**Bruk kjerneregelen.** Først finner vi de to stigningene $f_x=4x$ og $f_y=1$. Så finner vi farten langs hver akse, $x'(t)=-\sin t$ og $y'(t)=\cos t$. Det gir
+#### Bruk kjerneregelen langs banen
+
+Først finner vi de to stigningene $f_x=4x$ og $f_y=1$. Så finner vi farten langs hver akse, $x'(t)=-\sin t$ og $y'(t)=\cos t$. Det gir
 
 $$
 F'(t)=4\cos t\cdot(-\sin t)+1\cdot\cos t.
 $$
 
-**Sett inn banen først.** Vi får $F(t)=15+2\cos^2 t+\sin t$. Bruker vi kjerneregelen for én variabel på $2\cos^2t$, får vi $4\cos t\cdot(-\sin t)$. Den deriverte av $\sin t$ er $\cos t$. Begge måter gir altså samme svar.
+#### Sett inn banen først
+
+Vi får $F(t)=15+2\cos^2 t+\sin t$. Bruker vi kjerneregelen for én variabel på $2\cos^2t$, får vi $4\cos t\cdot(-\sin t)$. Den deriverte av $\sin t$ er $\cos t$. Begge måter gir altså samme svar.
 
 Ved $t=0$ bidrar bare bevegelsen nordover, og temperaturen stiger med 1 °C/s. Hva tror du skjer på motsatt side av sirkelen? Bytt `t = 0` med `t = pi`. Sammenlign svarene fra formelen og fra to målinger med kort tid imellom.
 
@@ -73,8 +86,7 @@ print("Fra formelen (°C/s)", fra_formel)
 print("Fra målingene (°C/s)", fra_malinger)
 ```
 
-::: {.callout-note collapse="true"}
-### To nye koordinater og Jacobimatrisen
+::: {.reading-step title="Gå i dybden · Polarkoordinater og Jacobimatrisen"}
 
 Tenk deg at radaren gir avstand $r$ og vinkel $\theta$ i stedet for $x$ og $y$. Vi vil vite hvor mye temperaturen endres når vi endrer bare $r$, eller bare $\theta$. Vi bruker polarkoordinatene
 

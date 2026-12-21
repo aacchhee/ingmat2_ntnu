@@ -1,10 +1,16 @@
 ---
 title: "3 – Kritiske punkter og optimering"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---
 
-[Ukesoppgave · Sykkelveien](#bike-minimum) – Hvor bør vi måle tettere?
+::: {.foundation-intro}
+**Kan det være flatt akkurat der du står, med både motbakke og nedoverbakke rett ved?** Begynn med å finne punkter der stigningen er null. Undersøk formen rundt hvert punkt før du sammenligner med kanten av området.
+:::
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -25,6 +31,9 @@ py-exercise:
 
 ## 3.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g/03-extrema/06-basic-python.md >}}
+
+## 3.7 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g/03-extrema/07-weekly-problem.md >}}
 
 :::
 

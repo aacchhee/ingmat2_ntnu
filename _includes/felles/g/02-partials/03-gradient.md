@@ -1,8 +1,8 @@
 ::: {.lesson-jumps}
-[To bidrag](#direction) · [På skrå](#directional-derivative) · [Gradienten](#gradient-at-point) · [Bratteste vei](#gradient-field) · [Et steg opp](#along-gradient)
+[Tangentplan](#direction) · [På skrå](#directional-derivative) · [Gradient](#gradient-at-point) · [Brattest opp](#gradient-field) · [Nivåkurver](#gradient-map) · [Ett steg](#along-gradient)
 :::
 
-### To målinger i stedet for en ny profil hver gang {#direction}
+### Fra to stigninger til et tangentplan {#direction}
 
 Du har målt bakken i $P=(1,1)$. Den faller 6 cm per meter østover og 8 cm per meter nordover. Nå vil du anslå høyden på et punkt 10 cm lenger øst og 10 cm lenger nord. Hvor mye bidrar hver del av turen?
 
@@ -25,7 +25,7 @@ $$
 
 ### Stigningen på skrå {#directional-derivative}
 
-Hent fram stien mot skiltet i [fane 2.1](#map-step). For hver meter går vi $3/5$ meter vestover og $4/5$ meter sørover. Hva blir stigningen på platen per meter i denne retningen?
+Gå tilbake til startpunktet og se langs [stien mot skiltet](#map-step). For hver meter går vi $3/5$ meter vestover og $4/5$ meter sørover. Hva blir stigningen på platen per meter i denne retningen?
 
 $$
 \begin{aligned}
@@ -60,35 +60,54 @@ $$
 (a,b)\cdot(c,d)=ac+bd.
 $$
 
-Med denne skrivemåten blir hele regnestykket for stigningen kort,
+I formelen for stigning på skrå ser vi akkurat disse to produktene. Med gradienten kan vi derfor skrive
 
 $$
 \boxed{D_{\vec n}f(P)=\nabla f(P)\cdot\vec n.}
 $$
 
-**Prøv et nytt landskap.** La $f(x,y)=x^2y$ og $P=(1,1)$. Vi peker i retningen $\vec v=(3,-4)$.
+::: {.reading-step title="Gå i dybden · Når virker tangentplanet?"}
 
-1. Finn de to stigningene. Vi får $f_x=2xy$ og $f_y=x^2$, så $\nabla f(1,1)=(2,1)$.
-2. Finn en pil med lengde 1. Her er $\|\vec v\|=5$, så $\vec n=(3/5,-4/5)$.
-3. Regn ut skalarproduktet. Vi får
+For en funksjon av $m$ variabler kan vi sette alle de partiellderiverte på én rad, $Df(P)=(f_{x_1}(P),\ldots,f_{x_m}(P))$. Gradienten er den samme listen skrevet som kolonne, $\nabla f(P)=Df(P)^T$. Ganger vi raden med en liten forflytning $\vec u$ skrevet som en kolonne, får vi anslaget
 
 $$
-\begin{aligned}
-D_{\vec n}f(P)&=2\cdot\frac35+1\cdot\left(-\frac45\right)\\
-&=\frac65-\frac45=\frac25.
-\end{aligned}
+f(P+\vec u)-f(P)\approx Df(P)\vec u
+=\sum_{i=1}^m f_{x_i}(P)u_i.
 $$
+
+Denne regelen som ganger med faste tall og legger sammen, er en *lineær avbildning*. For en differensierbar funksjon blir feilen delt på lengden av forflytningen så liten vi vil når forflytningen blir kort nok, uansett retning.
+
+To målinger langs aksene alene er ingen garanti. Ta $f(x,y)=x^3/(x^2+y^2)$ utenfor origo og sett $f(0,0)=0$. Langs aksene har vi $f(x,0)=x$ og $f(0,y)=0$. Et plan med de stigningene ville gitt høyde $t$ i $(t,t)$. Men den virkelige høyden der er $t^3/(2t^2)=t/2$ for $t\ne0$. Feilen er alltid halvparten av anslaget i denne retningen. Funksjonen er ikke differensierbar i origo.
+:::
+
+#### Fra pil til stigning
+
+Vi prøver metoden på flaten $f(x,y)=x^2y$ i punktet $P=(1,1)$. Pilen $\vec v=(4,-3)$ peker mot høyre og nedover på kartet. Går vi opp eller ned i terrenget?
+
+1. Finn gradienten. Vi har $f_x=2xy$ og $f_y=x^2$, så $\nabla f(1,1)=(2,1)$.
+2. Finn enhetsvektoren. Lengden er $\|\vec v\|=\sqrt{4^2+(-3)^2}=5$, så $\vec n=(4/5,-3/5)$.
+3. Ta skalarproduktet.
+
+$$
+D_{\vec n}f(P)=2\cdot\frac45+1\cdot\left(-\frac35\right)=1.
+$$
+
+Vi går altså oppover. Økningen langs $x$ er større enn fallet langs $y$.
 
 ```{.math-exercise}
 #| label: felles-partials-same-heading
 #| partial-credit: true
 #| field-labels: Vektorlengde, Stigning per lengdeenhet
-Du blir stående i $(1,1)$ på flaten $f(x,y)=x^2y$. Noen tegner en dobbelt så lang pil, $\vec v=(6,-8)$.
+Du står fortsatt i $(1,1)$ på flaten $f(x,y)=x^2y$. Nå følger du pilen $\vec v=(6,-8)$.
 $\|\vec v\|=$ _[10]
 Hva er stigningen per lengdeenhet i retningen til denne pilen? _[2/5]
 ```
 
-Vi kan kontrollere svaret med høydeprofilen. I Python deler `v / np.linalg.norm(v)` begge tallene i pilen på lengden. `P + d*n` er et punkt like foran oss. Forventer du et positivt eller negativt svar hvis du snur pilen fra `[3, -4]` til `[-3, 4]`?
+::: {.reading-step title="Gå i dybden · Endre lengden på pilen i Python"}
+
+Koden beregner stigningen både fra høydeprofilen og fra gradienten. `v / np.linalg.norm(v)` deler begge tallene i pilen på lengden. `P + d*n` er et punkt like foran oss.
+
+Start med pilen fra eksemplet. Bytt deretter `[4, -3]` med `[8, -6]`. Hvilke av tallene på skjermen tror du vil endre seg?
 
 ```{.pyodide-python}
 #| label: felles-partials-check-direction
@@ -99,7 +118,7 @@ def f(p):
     return x**2*y
 
 P = np.array([1, 1])
-v = np.array([3, -4])
+v = np.array([4, -3])
 n = v / np.linalg.norm(v)
 d = 0.001
 print("Pil for én enhet", n)
@@ -107,7 +126,10 @@ print("Fra profilen", (f(P + d*n) - f(P - d*n))/(2*d))
 print("Fra gradienten", 2*n[0] + n[1])
 ```
 
-### Hvilken vei går det brattest opp? {#gradient-field}
+Snu pilen til `[-4, 3]`. Sammenlign det du ser med det som skjedde da du [snudde deg i bakken](#reverse-direction).
+:::
+
+### Hvilken vei er brattest? {#gradient-field}
 
 Tilbake i bakken vår peker $\nabla h(1,1)=(-0{,}06,-0{,}08)$ mot sørvest. Lengden er $\sqrt{0{,}06^2+0{,}08^2}=0{,}10$. Deler vi pilen på lengden, får vi $(-3/5,-4/5)$. Det er jo retningen mot skiltet! Kan det finnes en enda brattere vei?
 
@@ -129,7 +151,7 @@ Cosinus kan aldri bli større enn 1. **Gradienten peker brattest oppover. Lengde
 
 Prøv å finne den bratteste veien i [figuren](#reverse-direction). Kontroller svaret med **Brattest opp**. Vinkelen i figuren måles fra øst, mens $\alpha$ ovenfor måles fra gradienten. Hvorfor er vinkelen i figuren omtrent $233^\circ$ når $\alpha=0^\circ$?
 
-### Hva kan vi lese av kartet?
+### Nivåkurver og gradientpiler {#gradient-map}
 
 Følger vi en nivåkurve, holder vi samme høyde. Stigningen langs kurvens tangent må derfor være null. Tabellen viser at **gradienten står vinkelrett på nivåkurven** der gradienten er ulik null.
 
@@ -158,16 +180,17 @@ Bytt `gx, gy` til `-gx, -gy` i kallet til `ax.quiver`. Hvilken vei ville vann re
 
 ### Ett steg mot toppen {#along-gradient}
 
-For å komme oppover kan vi legge et positivt tall $h$ ganger gradienten til punktet der vi står. Tallet $h$ kalles en **skrittfaktor**. Nå bruker vi $f$ som navn på funksjonen.
+Hva om vi vil følge pilene på kartet? Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
 
 $$
 P_{\text{ny}}=P+h\nabla f(P).
 $$
 
-Et steg har lengde $h\|\nabla f(P)\|$. I bakken vår måler vi stigning i meter per meter. Derfor har $h$ enhet meter. Fra $(1,1)$ gir $h=10$ et steg på $10\cdot0{,}10=1$ meter til $(0{,}4,\,0{,}2)$. Der regner vi ut gradienten på nytt før vi tar neste steg. Bruker vi minustegn i stedet for pluss, går vi nedover. Begge deler forutsetter at gradienten er ulik null og at steget er kort nok. Vi så jo at hele turen mot skiltet endte lavere enn vi startet.
+Steget har lengde $h\|\nabla f(P)\|$. I bakken vår måler vi stigning i meter per meter. Derfor har $h$ enhet meter. Fra $(1,1)$ gir $h=10$ et steg på $10\cdot0{,}10=1$ meter til $(0{,}4,\,0{,}2)$. Der finner vi gradienten på nytt før vi tar neste steg.
 
-::: {.callout-note collapse="true"}
-### Fordypning i et eksempel fra fysikken
+Bruker vi minustegn i stedet for pluss, går vi nedover. Begge deler forutsetter at gradienten er ulik null og at steget er kort nok. Hele turen mot skiltet endte jo lavere enn vi startet.
+
+::: {.reading-step title="Gå i dybden · Gradienten i et gravitasjonsfelt"}
 
 I en modell for et gravitasjonsfelt er potensialet $f(x,y)=-1/r$ når vi har valgt passende enheter. Her er $r=\sqrt{x^2+y^2}$ avstanden til origo. Ved $r=0$ er funksjonen ikke definert. Skriv $f=-(x^2+y^2)^{-1/2}$ og bruk kjerneregelen,
 
@@ -196,19 +219,4 @@ ax.plot_surface(X, Y, -1/R)
 ax.set(xlabel="x", ylabel="y", zlabel="Potensial")
 plt.show()
 ```
-:::
-
-::: {.callout-note collapse="true"}
-### Fordypning i hva differensierbarhet betyr
-
-For en funksjon av $m$ variabler kan vi sette alle de partiellderiverte på én rad, $Df(P)=(f_{x_1}(P),\ldots,f_{x_m}(P))$. Gradienten er den samme listen skrevet som kolonne, $\nabla f(P)=Df(P)^T$. Ganger vi raden med en liten forflytning $\vec u$ skrevet som en kolonne, får vi anslaget
-
-$$
-f(P+\vec u)-f(P)\approx Df(P)\vec u
-=\sum_{i=1}^m f_{x_i}(P)u_i.
-$$
-
-Denne regelen som ganger med faste tall og legger sammen, er en *lineær avbildning*. For en differensierbar funksjon blir feilen delt på lengden av forflytningen så liten vi vil når forflytningen blir kort nok, uansett retning.
-
-To målinger langs aksene alene er ingen garanti. Ta $f(x,y)=x^3/(x^2+y^2)$ utenfor origo og sett $f(0,0)=0$. Langs aksene har vi $f(x,0)=x$ og $f(0,y)=0$. Et plan med de stigningene ville gitt høyde $t$ i $(t,t)$. Men den virkelige høyden der er $t^3/(2t^2)=t/2$ for $t\ne0$. Feilen er alltid halvparten av anslaget i denne retningen. Funksjonen er ikke differensierbar i origo.
 :::

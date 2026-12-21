@@ -1,10 +1,16 @@
 ---
 title: "1 – Funksjoner av flere variabler"
+foundation-modes: true
 py-exercise:
   forbidden-imports: [sympy]
 ---
 
-[Ukesoppgave · Sykkelveien](#bike-readings) – Hvor ligger dammen?
+::: {.foundation-intro}
+**Hvor bred er vannflaten når vannet står 4 cm over bunnen av en skål?** Begynn med to mål på en skål. Tegn deretter formen fra siden og ovenfra. I anvendelsene kan du velge et eksempel fra ditt eget fag.
+:::
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -22,6 +28,9 @@ py-exercise:
 
 ## 1.5 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g/01-surfaces/05-basic-python.md >}}
+
+## 1.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g/01-surfaces/06-weekly-problem.md >}}
 
 :::
 

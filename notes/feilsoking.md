@@ -14,7 +14,7 @@ oppdaterer du tabellen her.
 
 | Fane | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |
-| [felles/g/01-surfaces/05-basic-python.md](../_includes/felles/g/01-surfaces/05-basic-python.md) | `print(x, y, mal(y, x))` | `print(x, y, mal(x, y))` | «1 1 3 / 1 2 5 / 2 1 6» |
+| [felles/g/01-surfaces/05-basic-python.md](../_includes/felles/g/01-surfaces/05-basic-python.md) | `print(x, y, mal(y, x))` | `print(x, y, mal(x, y))` | «1 1 2 / 1 2 3 / 2 1 5» |
 | [felles/g/02-partials/07-basic-python.md](../_includes/felles/g/02-partials/07-basic-python.md) | `lengde = vx**2 + vy**2` | `lengde = (vx**2 + vy**2)**0.5` | «5.0 / 5.0» |
 | [felles/g/03-extrema/06-basic-python.md](../_includes/felles/g/03-extrema/06-basic-python.md) | `delta = a*c - b` | `delta = a*c - b**2` | «Sadelpunkt» |
 | [felles/g/04-taylor/05-basic-python.md](../_includes/felles/g/04-taylor/05-basic-python.md) | `h = x` | `h = x - 1` | «1.0 0.0 / 1.1 0.095 / 0.9 -0.105» |

@@ -257,7 +257,11 @@ I fellesmodulen sperrer `py-exercise.forbidden-imports` import av SymPy
 i de vurderte oppgavene. Studentene kan fortsatt bruke SymPy i kodevinduene.
 
 På Gjøvik har fellesmodulen korte spørsmål i fagfanene og åtte oppgaver i
-**Regn for hånd** før **Basic python**. Bruk `{.math-exercise}` med én unik
+**Regn for hånd** før **Basic python**. Den siste fanen, **Ukesoppgave**,
+følger målinger langs en sykkelvei. Lenk dit fra det relevante fagavsnittet.
+Bruk `::: {.reading-step title="Gå i dybden · …"}` til valgfrie utledninger
+og forsøk. La spørsmålene og det studenten trenger for å besvare dem være
+synlige i **Hovedløp**. Bruk `{.math-exercise}` med én unik
 etikett per oppgave. Overskriften `## 1.4 Regn for hånd {#by-hand quiz=by-hand}`
 gir oppgavene en egen framdriftslinje. Kapitlene i `modules/felles/g/` bruker
 bare faner i `_includes/felles/g/`. Bygg alle fire emnene med
