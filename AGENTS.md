@@ -1,5 +1,19 @@
 # Arbeid med Matematikk for ingeniørfag 2
 
+## Fra redigering til publisering
+
+`dev` er standardgrenen. Små språkrettinger kan legges direkte i `dev`.
+For andre endringer følger vi denne arbeidsflyten.
+
+1. Lag en arbeidsgren fra oppdatert `dev`. Kjør kontrollene og bygg berørte emner.
+2. Åpne en pull request til `dev`. Gå gjennom endringene og vent på grønne
+   kontroller før du slår sammen.
+3. Vent til **Build and publish** og GitHub Pages er ferdige. Kontroller de
+   endrede sidene i [forhåndsvisningen](https://aacchhee.github.io/ingmat2_ntnu/previews/courses/).
+4. La eieren vurdere forhåndsvisningen. Når eieren er fornøyd og vil publisere,
+   åpner du en pull request fra `dev` til `main`. Den tar med alle endringer
+   siden forrige publisering. Kontroller hele forskjellen og behold `dev`.
+
 ## Kursdesign
 
 «Se det, se det i kode» er utgangspunktet. Vis ideen først som matematikk

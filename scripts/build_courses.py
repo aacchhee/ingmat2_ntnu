@@ -59,6 +59,11 @@ def plan(code):
 
 def homepage(code, modules):
     note = " Modulene merket *Prøveinnhold* er under utvikling." if any(m.get("draft") for m in modules) else ""
+    practice = ""
+    if any(m["name"] == "felles/g" for m in modules):
+        practice = (" I fellesmodulen kan du sjekke svaret underveis. "
+                    "I **Regn for hånd** får du åtte oppgaver per kapittel. "
+                    "Skriv mellomregningene på papir og sjekk svarene på skjermen.")
     links = [f"[Python i nettleseren](pages/{GUIDE.name})"]
     links.extend(f'[{m["title"]}](#{m["key"]})' for m in modules)
     return f"""---
@@ -71,7 +76,7 @@ subtitle: "{CAMPUS[code[3]]}"
 {' · '.join(links)}
 
 Velg et kapittel i tabellene. I **Basic python** kan du prøve deg på oppgavene
-og få tilbakemelding.{note}
+og få tilbakemelding.{practice}{note}
 
 {tables(modules)}
 ## Arbeid med Python
@@ -93,6 +98,8 @@ def prepare(code, work, modules, pages, preview=False):
     shutil.copy2(ROOT / "scripts/figure-scripts.lua", work / "scripts")
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
+    if not any(m["name"] == "felles/g" for m in modules):
+        config["project"]["resources"].remove("figures/jsxgraph3d/*")
     # The root project renders modules/ for quarto preview; a course renders its own pages/ copy.
     config["project"]["render"] = ["index.qmd", "pages/*.qmd"]
     config["project"].pop("pre-render", None)
@@ -279,6 +286,12 @@ def check(output, code, modules, pages, preview=False):
         copy = output / "figures" / script.name
         if not copy.is_file() or copy.read_bytes() != script.read_bytes():
             raise ValueError(f"{code}: figures/{script.name} er ikke kopiert til emnet (se resources i _quarto.yml)")
+    if any(m["name"] == "felles/g" for m in modules):
+        # The applets load the board and its local assets at run time.
+        for asset in (ROOT / "figures/jsxgraph3d").iterdir():
+            copy = output / asset.relative_to(ROOT)
+            if asset.is_file() and (not copy.is_file() or copy.read_bytes() != asset.read_bytes()):
+                raise ValueError(f"{code}: mangler uendret kopi av {asset.name}")
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)

@@ -1,0 +1,253 @@
+::: {.lesson-jumps}
+[Null stigning](#zero-gradient) · [Bunn](#local-minimum) · [Topp](#local-maximum) · [Sadel](#saddle-point) · [Prøv selv](#saddle-slices) · [Når testen svikter](#inconclusive-test)
+:::
+
+### Hvor renner vannet?
+
+Tenk deg at du står i et fjellpass. Veien stiger opp til passet og faller ned på den andre siden. Går du av veien, stiger terrenget opp mot en fjelltopp på hver side.
+
+Er du på en topp eller i en bunn? Sett fra veien er du på en topp. Sett fra stien mellom fjelltoppene er du i en bunn. Akkurat der du står, er veien vannrett. En vanndråpe som kommer ørlite ut på den ene siden av passet, renner likevel nedover veien.
+
+I dette kapitlet skal du lære å finne slike punkter, avgjøre hvilken form flaten har der og finne største og minste verdi på et avgrenset område.
+
+### Når begge stigningene er null {#zero-gradient}
+
+Tenk først på en glatt vei. I et toppunkt midt på veien er tangenten vannrett. Den deriverte er null. Det samme gjelder i et bunnpunkt.
+
+La nå $f(x,y)$ være høyden i et landskap. Legg to veier gjennom det samme punktet.
+
+- Følg først en vei parallelt med $x$-aksen. Da holder du $y$ fast. Stigningen er $f_x$.
+- Følg så en vei parallelt med $y$-aksen. Nå holder du $x$ fast. Stigningen er $f_y$.
+
+På en glatt topp inne i området må **begge** veiene være vannrette i punktet. Det samme gjelder i en glatt bunn. Vi leter derfor etter løsninger av to ligninger samtidig,
+
+$$
+f_x(x,y)=0,\qquad f_y(x,y)=0.
+$$
+
+De to tallene utgjør [gradienten](felles-02-partials.qmd#gradient). Når begge er null, skriver vi $\nabla f=(0,0)$. Vi kaller et slikt indre punkt der funksjonen er differensierbar, et *stasjonært punkt*. Der er tangentplanet vannrett.
+
+I dette kapitlet bruker vi også *kritisk punkt* om et stasjonært punkt. Noen bruker «kritiske punkter» om alle steder vi må undersøke, også spisser og punkter på kanten. Vi tar med alle disse når vi [leter etter største og minste verdi](#optimisation).
+
+### En skål med bunnen litt til siden {#local-minimum}
+
+Husker du [skålen fra kapittel 1](felles-01-surfaces.qmd#several-variables) med $z=x^2+y^2$? Begge kvadratene er minst i origo, altså i $(0,0)$. Flytt nå skålen 2 cm til høyre langs $x$-aksen og løft den 3 cm. Vi måler alle lengdene i centimeter.
+
+$$
+f(x,y)=(x-2)^2+y^2+3.
+$$
+
+Hvor er bunnen nå? Vi kan finne den med oppskriften over.
+
+1. Deriver med hensyn på $x$. Da er $y^2+3$ konstant, så $f_x=2(x-2)$.
+2. Deriver med hensyn på $y$. Da er $(x-2)^2+3$ konstant, så $f_y=2y$.
+3. Løs $2(x-2)=0$ og $2y=0$. Vi får $x=2$ og $y=0$.
+4. Sett tallene inn i **selve funksjonen**. Vi får $f(2,0)=0^2+0^2+3=3$.
+
+**Punktet** er $(2,0)$. **Høyden** er $3$ cm. Begge kvadratene er alltid større enn eller lik null. Dermed kan ingen andre punkter gi en lavere verdi.
+
+Et *lokalt minimum* betyr at ingen punkter i nærheten har lavere verdi. Her gjelder det på hele flaten. Da har vi også et *globalt minimum*.
+
+```{.math-exercise}
+#| label: felles-extrema-shifted-bowl
+#| partial-credit: true
+#| field-labels: x-koordinat, y-koordinat, Minste verdi
+Hvor ligger bunnen av $g(x,y)=(x+1)^2+(y-4)^2+6$?
+$x=$ _[-1] og $y=$ _[4]
+Minste verdi av $g$ er _[6].
+```
+
+I koden er `X` og `Y` koordinatene til punktene i et rutenett. Hva tror du `Z.min()` skriver ut for skålen med bunn i $(2,0)$?
+
+```{.pyodide-python}
+#| label: felles-extrema-local-minimum
+import numpy as np
+import matplotlib.pyplot as plt
+
+akse = np.linspace(-3, 3, 49)
+X, Y = np.meshgrid(akse, akse)
+Z = (X - 2)**2 + Y**2 + 3
+
+print("Laveste høyde i cm:", Z.min())
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, Z, alpha=0.7)
+ax.set(xlabel="x (cm)", ylabel="y (cm)", zlabel="Høyde (cm)")
+plt.show()
+```
+
+Bytt `49` til `48`. Hvorfor blir den laveste høyden litt større enn $3$? Med et partall punkter på denne aksen havner $0$ mellom to målepunkter. Koden sammenligner bare høydene den faktisk har regnet ut.
+
+### Snu skålen opp ned {#local-maximum}
+
+For $f(x,y)=-x^2-y^2$ er $f_x=-2x$ og $f_y=-2y$. Begge er null i origo. Nå gir hvert kvadrat et fratrekk. Ingen høyde blir større enn $f(0,0)=0$.
+
+Origo gir et *lokalt maksimum* fordi ingen punkter i nærheten ligger høyere. Det er også et globalt maksimum. Hva skjer med høyden på toppen hvis du legger til $5$ i uttrykket for `Z`? Flytter toppen seg i $xy$-planet?
+
+```{.pyodide-python}
+#| label: felles-extrema-local-maximum
+import numpy as np
+import matplotlib.pyplot as plt
+
+akse = np.linspace(-3, 3, 49)
+X, Y = np.meshgrid(akse, akse)
+Z = -X**2 - Y**2
+
+print("Største høyde i rutenettet:", Z.max())
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, Z)
+ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
+plt.show()
+```
+
+Hele flaten løftes like mye. Begge de partiellderiverte er uendret, siden den deriverte av en konstant er null.
+
+### Et fjellpass er et sadelpunkt {#saddle-point}
+
+Bytt fortegn på bare ett av kvadratene. For $f(x,y)=x^2-y^2$ er $f_x=2x$ og $f_y=-2y$. Begge er null i origo. Vi prøver et lite skritt $t$ langs hver akse.
+
+| Vei fra origo | Høyde etter skrittet | For $t\ne 0$ |
+|---|---|---|
+| Langs $x$-aksen | $f(t,0)=t^2$ | Høyere enn $0$ |
+| Langs $y$-aksen | $f(0,t)=-t^2$ | Lavere enn $0$ |
+
+::::: {.grid}
+::: {.g-col-12 .g-col-lg-5}
+I koden regner vi ut $f(t,0)$ og $f(0,t)$. Gjett fortegnene før du kjører. Bytt så `t` fra `1` til `0.1` og `0.01`. Hva endrer seg når du tar kortere skritt?
+:::
+
+::: {.g-col-12 .g-col-lg-7}
+```{.pyodide-python}
+#| label: felles-extrema-saddle-sections
+def f(x, y):
+    return x**2 - y**2
+
+t = 1
+print("Langs x-aksen:", f(t, 0))
+print("Langs y-aksen:", f(0, t))
+```
+:::
+:::::
+
+Høydeforskjellene blir mindre, men fortegnene holder seg. Uansett hvor nær origo vi ser, finner vi punkter som ligger høyere og punkter som ligger lavere. Et slikt stasjonært punkt kaller vi et *sadelpunkt*.
+
+### Gjør fjellpasset om til en skål {#saddle-slices}
+
+I figuren kan du velge tallene $a$ og $c$ i $z=ax^2+cy^2$. Kurven langs hver akse kaller vi et *snitt*. Den heltrukne kurven følger $x$-aksen. Den stiplede følger $y$-aksen. Start med $a=1$ og $c=-1$.
+
+1. Hold $a=1$ fast. Hva må du endre $c$ til for at begge snittene skal bøye oppover?
+2. Sett $c=0$. Følg $y$-aksen. Hvor mange steder har du nå den laveste høyden?
+3. Still inn en topp. Hvilket fortegn valgte du for hvert tall?
+
+{{< include /_includes/felles/g/03-extrema/explore.html >}}
+
+Romfiguren viser bare høyder fra $-2$ til $2$. Prøv $a=c=2$. Hvorfor ser vi ikke hjørnet med $x=y=1$? Begge snittene vises fortsatt i sin helhet.
+
+Langs $x$-aksen har vi $z=ax^2$. Deriver én gang og få $2ax$. Deriver én gang til og få $2a$. Langs $y$-aksen får vi på samme måte $2c$ som andrederivert. Det er disse to tallene du finner på hoveddiagonalen i hessematrisen, fra øverst til venstre til nederst til høyre,
+
+$$
+H=\begin{pmatrix}2a&0\\0&2c\end{pmatrix}.
+$$
+
+I figuren står det også et tall $\Delta$. Her er det produktet av de to tallene på diagonalen. Vi bruker det i [neste fane](#second-derivative-test).
+
+Er begge tallene positive, bøyer begge snittene oppover. Er begge negative, bøyer de nedover. Ulike fortegn gir en sadel. Når $a=1$ og $c=0$, er høyden $x^2$ uansett hva $y$ er. Hele $y$-aksen er da bunnen av en dal.
+
+```{.math-exercise}
+#| label: felles-extrema-axis-curvature
+#| partial-credit: true
+#| field-labels: Andrederivert langs x, Andrederivert langs y
+Still inn $a=-2$ og $c=1$ eller regn direkte. Hva er de to andrederiverte for $f(x,y)=-2x^2+y^2$?
+$f_{xx}=$ _[-4] og $f_{yy}=$ _[2]
+```
+
+Prøv de samme tallene i koden. Hvilket av snittene krummer mest? Bytt bare fortegn på `a` og forklar hva som skjer med origo.
+
+```{.pyodide-python}
+#| label: felles-extrema-saddle-surface
+import numpy as np
+import matplotlib.pyplot as plt
+
+a, c = -2, 1
+akse = np.linspace(-2, 2, 49)
+X, Y = np.meshgrid(akse, akse)
+Z = a*X**2 + c*Y**2
+
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, Z, alpha=0.55)
+ax.plot(akse, 0*akse, a*akse**2, label="y = 0")
+ax.plot(0*akse, akse, c*akse**2, "--", label="x = 0")
+ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
+ax.legend()
+plt.show()
+```
+
+Snittet langs $x$-aksen har størst utslag for like lange skritt. Med $a=2$ og $c=1$ får vi en bunn i origo.
+
+### Når andrederivertstesten ikke gir svar {#inconclusive-test}
+
+Hva om begge de andrederiverte er null? Sammenlign tre funksjoner i origo. Alle de første og andre partiellderiverte er null der.
+
+| Funksjon | Hva kan verdiene bli? | Punktet i origo |
+|---|---|---|
+| $x^4+y^4$ | Alltid minst $0$ | Bunn |
+| $-x^4-y^4$ | Alltid høyst $0$ | Topp |
+| $x^3+y^3$ | Både positive og negative | Sadel |
+
+Den siste raden kan du sjekke langs $x$-aksen alene. Hva skjer når du går like langt til venstre som til høyre?
+
+```{.pyodide-python}
+#| label: felles-extrema-flat-point
+def g(x, y):
+    return x**3 + y**3
+
+for x in [-0.1, 0, 0.1]:
+    print(x, g(x, 0))
+```
+
+Bytt begge eksponentene fra `3` til `4`. Verdiene langs aksen viser nå en bunn. At det er en bunn på **hele flaten**, vet vi fordi begge fjerdepotensene er minst null for alle $x$ og $y$.
+
+### Flere topper på samme flate
+
+For $f(x,y)=\sin x+\cos y$ kan vi undersøke de to leddene hver for seg. Deriver og sett hver derivert lik null.
+
+$$
+\begin{aligned}
+f_x=\cos x=0 &\quad\Rightarrow\quad x=\pi/2+n\pi,\\
+f_y=-\sin y=0 &\quad\Rightarrow\quad y=m\pi.
+\end{aligned}
+$$
+
+Tallene $n$ og $m$ kan være hvilke som helst heltall. Vi kan kombinere hver løsning for $x$ med hver løsning for $y$.
+
+| Punkt | $\sin x$ | $\cos y$ | Sum | Hva ser vi? |
+|---|---:|---:|---:|---|
+| $(\pi/2,0)$ | $1$ | $1$ | $2$ | To topper gir en topp |
+| $(-\pi/2,-\pi)$ | $-1$ | $-1$ | $-2$ | To bunner gir en bunn |
+| $(\pi/2,-\pi)$ | $1$ | $-1$ | $0$ | Topp i ett snitt og bunn i det andre gir en sadel |
+
+Se for deg de tre høydene før du kjører. I koden hører første tall i `xp` til første tall i `yp`, og slik fortsetter det.
+
+```{.pyodide-python}
+#| label: felles-extrema-sine-cosine
+import numpy as np
+import matplotlib.pyplot as plt
+
+def hoyde(x, y):
+    return np.sin(x) + np.cos(y)
+
+akse = np.linspace(-5*np.pi/3, 5*np.pi/3, 41)
+X, Y = np.meshgrid(akse, akse)
+xp = np.array([np.pi/2, -np.pi/2, np.pi/2])
+yp = np.array([0, -np.pi, -np.pi])
+print("Høyder:", np.round(hoyde(xp, yp), 3))
+
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, hoyde(X, Y), alpha=0.6)
+ax.plot(xp, yp, hoyde(xp, yp), "ro", zorder=5)
+ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
+plt.show()
+```
+
+Bytt `+` til `-` i `hoyde`. Hvilket av de tre punktene blir nå en topp? I det siste punktet gir $1-(-1)=2$ størst mulig verdi.
+
+Her var $x$ og $y$ i hver sitt ledd. [Hva om de ganges sammen?](#hessian)

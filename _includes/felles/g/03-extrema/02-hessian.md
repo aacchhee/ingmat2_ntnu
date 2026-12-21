@@ -1,0 +1,282 @@
+::: {.lesson-jumps}
+[Testen](#second-derivative-test) · [Egenverdier](#diagonalisation) · [Sinus av et produkt](#sine-product) · [Begrunnelse](#test-justification)
+:::
+
+### Kan to snitt vise en bunn selv om vi står i et fjellpass?
+
+Se på $f(x,y)=x^2+3xy+y^2$. Langs $x$-aksen er $y=0$, så vi ser bare $x^2$. Langs $y$-aksen ser vi bare $y^2$. Begge snittene viser en bunn i origo.
+
+Hva om du går på skrå? Sett $x=t$ og gå like langt i negativ $y$-retning, slik at $y=-t$. Nå bidrar også *kryssleddet* $3xy$.
+
+$$
+f(t,-t)=t^2-3t^2+t^2=-t^2.
+$$
+
+Du kommer **lavere** enn i origo, uansett hvor lite skritt du tar. Langs $x$-aksen kommer du høyere. De partiellderiverte $f_x=2x+3y$ og $f_y=3x+2y$ er begge null i origo. Vi har altså funnet et sadelpunkt.
+
+```{.math-exercise}
+#| label: felles-extrema-diagonal-section
+#| vars: t
+#| field-labels: Høyde på linjen y lik x
+Gå langs den andre diagonalen. Sett $x=t$ og $y=t$ i $f(x,y)=x^2+3xy+y^2$.
+$f(t,t)=$ _[5*t**2]
+```
+
+Hvordan kan vi fange opp det som skjer på skrå uten å gjette hvilken vei vi skal gå?
+
+### Andrederivertstesten {#second-derivative-test}
+
+Deriver $f_x=2x+3y$ én gang til. Med hensyn på $x$ får vi $2$. Med hensyn på $y$ får vi $3$. Det siste tallet måler hvordan stigningen i $x$-retningen endrer seg når vi går i $y$-retningen. Det er den *blandede andrederiverte*.
+
+Gjør det samme med $f_y=3x+2y$. Skriv de to svarene i raden under den første. Tabellen over andrederiverte heter *hessematrisen*.
+
+$$
+H=\begin{pmatrix}
+ f_{xx}& f_{xy}\\ f_{yx}& f_{yy}
+\end{pmatrix}
+=\begin{pmatrix}2&3\\3&2\end{pmatrix}.
+$$
+
+Vi ganger først de to tallene på hoveddiagonalen. Deretter trekker vi fra produktet av de to andre tallene. Resultatet kalles *determinanten* og skrives $\det H$ eller $\Delta$.
+
+$$
+\Delta=2\cdot 2-3\cdot 3=-5.
+$$
+
+Minustegnet forteller at vi har en sadel. Her er regelen du kan bruke i andre oppgaver.
+
+**Før du bruker testen**, sjekk at punktet er stasjonært. Vi forutsetter også at alle andrederiverte er kontinuerlige i nærheten av punktet. Det gjelder blant annet for polynomer. Da er $f_{xy}=f_{yx}$.
+
+Sett koordinatene til punktet inn i de andrederiverte. Kall de tre tallene $a=f_{xx}$, $b=f_{xy}$ og $c=f_{yy}$. I denne regelen er $a$ og $c$ de ferdig deriverte tallene.
+
+$$
+H=\begin{pmatrix}a&b\\b&c\end{pmatrix},
+\qquad \Delta=ac-b^2.
+$$
+
+| Se først på $\Delta$ | Se så på $a$ | Konklusjon |
+|---|---|---|
+| $\Delta<0$ | Uansett fortegn | Sadelpunkt |
+| $\Delta>0$ | $a>0$ | Lokalt minimum |
+| $\Delta>0$ | $a<0$ | Lokalt maksimum |
+| $\Delta=0$ | Uansett fortegn | Testen gir ikke svar |
+
+Når $b=0$, er $\Delta=ac$. Vi kjenner igjen regelen fra [snittene i figuren](#saddle-slices). Ulike fortegn gir en sadel. To positive tall gir en bunn, og to negative gir en topp.
+
+```{.math-exercise}
+#| label: felles-extrema-negative-mixed
+#| partial-credit: true
+#| field-labels: Determinant, Nummer på konklusjon
+I et stasjonært punkt er $f_{xx}=4$, $f_{xy}=-2$ og $f_{yy}=3$.
+$\Delta=$ _[8]
+Velg 1 for bunn, 2 for topp, 3 for sadel eller 4 hvis testen ikke gir svar.
+Konklusjon nummer _[1]
+```
+
+### Eksempel 1 – hvor ligger toppen?
+
+Vi følger hele regnestykket for
+
+$$
+f(x,y)=xy-x^2-y^2+x+4y.
+$$
+
+**Finn punktet.** Hold $y$ fast når du deriverer med hensyn på $x$. Da gir $xy$ bidraget $y$. Bytt roller når du finner $f_y$.
+
+$$
+\begin{aligned}
+f_x&=y-2x+1=0,\\
+f_y&=x-2y+4=0.
+\end{aligned}
+$$
+
+Den første ligningen gir $y=2x-1$. Sett det inn for $y$ i den andre.
+
+$$
+x-2(2x-1)+4=0
+\quad\Rightarrow\quad -3x+6=0.
+$$
+
+Vi får $x=2$ og dermed $y=2\cdot 2-1=3$.
+
+**Bestem typen.** Deriver de to uttrykkene én gang til.
+
+$$
+H=\begin{pmatrix}-2&1\\1&-2\end{pmatrix},
+\qquad \Delta=(-2)(-2)-1^2=3.
+$$
+
+Først ser vi at $\Delta>0$. Så ser vi at $f_{xx}=-2<0$. Punktet $(2,3)$ er et lokalt maksimumspunkt.
+
+**Finn høyden.** Vi setter punktet inn i $f$ og får
+
+$$
+f(2,3)=2\cdot3-2^2-3^2+2+4\cdot3=7.
+$$
+
+Hva tror du koden skriver ut for punktet rett ved siden av toppen? Kjør, og prøv deretter med `steg = 0.1`.
+
+```{.pyodide-python}
+#| label: felles-extrema-quadratic-peak
+import numpy as np
+import matplotlib.pyplot as plt
+
+def f(x, y):
+    return x*y - x**2 - y**2 + x + 4*y
+
+steg = 0.5
+print("På toppen:", f(2, 3))
+print("Ved siden av:", f(2 + steg, 3))
+
+X, Y = np.meshgrid(np.linspace(1, 3, 49), np.linspace(2, 4, 49))
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, f(X, Y))
+ax.plot([2], [3], [f(2, 3)], "ro", zorder=5)
+ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
+plt.show()
+```
+
+Det korte skrittet gir mindre fall. Setter vi $x=2+t$ og $y=3$ i formelen, får vi akkurat $7-t^2$.
+
+### Egenverdier – hvilke veier krummer flaten mest og minst? {#diagonalisation}
+
+Tenk deg to linjaler som krysser hverandre i rett vinkel i $(2,3)$. Vri dem sammen en åttendedels omdreining. Den ene peker nå én enhet til høyre og én opp på kartet. Den andre peker én til venstre og én opp.
+
+En slik pil kalles en *vektor*. Vi kan skrive de to skrittene i en kolonne. For å gange en matrise med en kolonne regner vi ut ett tall per rad. Vi ganger sammen tall som står på samme plass, og legger sammen produktene.
+
+$$
+\begin{aligned}
+\begin{pmatrix}-2&1\\1&-2\end{pmatrix}
+\begin{pmatrix}1\\1\end{pmatrix}
+&=\begin{pmatrix}-2\cdot1+1\cdot1\\1\cdot1-2\cdot1\end{pmatrix}\\
+&=\begin{pmatrix}-1\\-1\end{pmatrix}
+=-1\begin{pmatrix}1\\1\end{pmatrix}.
+\end{aligned}
+$$
+
+Vi fikk den samme pilen ganget med et tall. Når dette skjer for en pil med lengde større enn null, kalles pilen en *egenvektor* og tallet en *egenverdi*. Her er egenverdien $-1$.
+
+Prøv samme regnestykke med den andre pilen.
+
+$$
+\begin{pmatrix}-2&1\\1&-2\end{pmatrix}
+\begin{pmatrix}-1\\1\end{pmatrix}
+=\begin{pmatrix}3\\-3\end{pmatrix}
+=-3\begin{pmatrix}-1\\1\end{pmatrix}.
+$$
+
+Begge pilene har lengde $\sqrt{1^2+1^2}=\sqrt{2}$. Deler vi hver pil på $\sqrt{2}$, får vi en lengdeenhet langs hver av de nye aksene. Målt langs disse aksene blir de andrederiverte $-1$ og $-3$, og de blandede andrederiverte blir null. Det å velge akser på denne måten kalles *diagonalisering*.
+
+Begge snittene krummer nedover. For like lange skritt fra toppen faller høyden raskest langs den andre linjalen. For en symmetrisk hessematrise kan vi alltid finne slike akser.
+
+**Kan vi finne egenverdiene for hånd?** Trekk det ukjente tallet $\lambda$ fra begge tallene på hoveddiagonalen. Sett så determinanten lik null. Dette er ligningen for egenverdiene.
+
+$$
+\begin{aligned}
+(-2-\lambda)^2-1^2&=0,\\
+(-2-\lambda)^2&=1,\\
+-2-\lambda&=1\quad\text{eller}\quad -1.
+\end{aligned}
+$$
+
+Vi får tilbake $\lambda=-3$ og $\lambda=-1$. To negative egenverdier betyr topp. To positive betyr bunn, og en av hvert fortegn betyr sadel. Med en egenverdi lik null gir testen i to variabler ikke svar.
+
+::::: {.grid}
+::: {.g-col-12 .g-col-lg-5}
+**I Python** skriver vi $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne med egenvektorer hører til én egenverdi. Hvilken egenverdi kommer først?
+
+Skrivemåten `[:, 0]` henter alle radene i den første kolonnen.
+:::
+
+::: {.g-col-12 .g-col-lg-7}
+```{.pyodide-python}
+#| label: felles-extrema-hessian-eigenvalues
+import numpy as np
+
+b = 1
+H = np.array([[-2, b], [b, -2]])
+egenverdier, egenvektorer = np.linalg.eigh(H)
+print("Egenverdier:", egenverdier)
+print("Første pil:", egenvektorer[:, 0])
+print("Andre pil:", egenvektorer[:, 1])
+```
+:::
+:::::
+
+Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Endre `b` til `3`. Da prøver du en ny hessematrise. Hva forteller fortegnene om et stasjonært punkt med denne matrisen? Sammenlign med $\Delta=4-3^2$.
+
+### Eksempel 2 – sinus av et produkt {#sine-product}
+
+For $f(x,y)=\sin(xy)$ gir kjerneregelen
+
+$$
+f_x=y\cos(xy),\qquad f_y=x\cos(xy).
+$$
+
+Begge uttrykkene skal være null. Vi må passe på at vi ikke deler bort en mulig løsning.
+
+- Er $\cos(xy)$ forskjellig fra null, må både $x$ og $y$ være null. Det gir origo.
+- Er $\cos(xy)=0$, er begge uttrykkene allerede null. Det skjer langs kurvene $xy=\pi/2+n\pi$ for hvert heltall $n$.
+
+For å finne $f_{xy}$ deriverer vi $y\cos(xy)$ med hensyn på $y$. Produktregelen gir ett ledd fra hver faktor.
+
+$$
+\begin{aligned}
+f_{xy}&=\cos(xy)-xy\sin(xy),\\
+f_{xx}&=-y^2\sin(xy),\\
+f_{yy}&=-x^2\sin(xy).
+\end{aligned}
+$$
+
+I origo er $\sin(0)=0$ og $\cos(0)=1$. Derfor får vi
+
+$$
+H(0,0)=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad \Delta=0\cdot0-1^2=-1.
+$$
+
+Origo er et sadelpunkt. På kurvene der $\cos(xy)=0$, blir derimot
+
+$$
+\Delta=x^2y^2\sin^2(xy)-\big(-xy\sin(xy)\big)^2=0.
+$$
+
+Her må vi se på funksjonen selv. Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
+
+Hvor på flaten tror du høyden er $1$? Koden markerer to punkter der produktet er $\pi/2$. Bytt `produkt` til `-np.pi/2` og følg punktene.
+
+```{.pyodide-python}
+#| label: felles-extrema-sine-product
+import numpy as np
+import matplotlib.pyplot as plt
+
+akse = np.linspace(-2, 2, 49)
+X, Y = np.meshgrid(akse, akse)
+produkt = np.pi/2
+x = np.array([-1, 1])
+y = produkt/x
+print("Høyder:", np.sin(x*y))
+
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, np.sin(X*Y), alpha=0.65)
+ax.plot(x, y, np.sin(x*y), "ro", zorder=5)
+ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
+plt.show()
+```
+
+### Fordypning – hvorfor virker testen? {#test-justification}
+
+Når vi trekker $\lambda$ fra begge diagonaltallene i $H$ og regner ut determinanten, får vi
+
+$$
+(a-\lambda)(c-\lambda)-b^2
+=\lambda^2-(a+c)\lambda+\Delta.
+$$
+
+Egenverdiene $\lambda_1$ og $\lambda_2$ er nullpunktene til polynomet. Skriver vi polynomet som $(\lambda-\lambda_1)(\lambda-\lambda_2)$, ser vi at konstantleddet er $\lambda_1\lambda_2=\Delta$.
+
+- Et negativt produkt betyr ulike fortegn. Flaten krummer opp langs én av de nye aksene og ned langs den andre.
+- Et positivt produkt betyr like fortegn. Begge krummer samme vei. Da holder det å sjekke én retning, for eksempel den opprinnelige $x$-aksen der den andrederiverte er $a$.
+- Et produkt lik null betyr at minst én retning har andrederivert null. Da kan tredje- og fjerdepotenser få siste ord, slik vi så i [3.1](#inconclusive-test).
+
+I [neste kapittel](felles-04-taylor.qmd#several-variables) ser vi hvordan andrederiverte gir en tilnærming til selve flaten rundt punktet.

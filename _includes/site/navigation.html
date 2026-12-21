@@ -27,15 +27,20 @@ document.addEventListener("DOMContentLoaded", () => {
 // Keep CTM's live quiz controls next to the questions on every screen size.
 // Move the panel, not its responsive parent, which CTM positions on resize.
 window.CTMLayout?.ready(() => {
-  const slot = document.querySelector('#basicpython.ctm-progress-slot');
-  const panel = document.querySelector('.ctm-progress[data-ctm-quiz="basic-python"]');
-  if (!slot || !panel) return;
-  const total = panel.querySelector('.ctm-progress-total');
-  if (total) {
-    total.classList.remove('ctm-sr-only');
-    total.setAttribute('aria-live', 'polite');
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
   }
-  slot.append(panel);
-  document.body.classList.add('practice-progress-inline');
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
 });
 </script>
