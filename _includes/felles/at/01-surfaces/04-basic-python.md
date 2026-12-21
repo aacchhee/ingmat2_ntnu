@@ -6,6 +6,14 @@
 
 Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom. I Python skriver du $x^2$ som `x**2`. Du kan returnere et par med `return (a, b)`.
 
+#### 0. Mattetest
+
+```{.math-exercise}
+#| label: sympy-exponential
+#| vars: x
+Differentiate $e^{3x}$: __[3*exp(3*x)]
+```
+
 #### 1. Høyden i et punkt
 
 En funksjon av to variabler kan gi høyden over et kart, som i fane 1.1. Fullfør `hoyde(x, y)` slik at den returnerer høyden $z=x^2+2y$ i punktet $(x,y)$ som et tall. I Python skriver du $x^2$ som `x**2` og $2y$ som `2*y`. For eksempel skal `hoyde(2, 3)` gi $2^2+2\cdot 3=10$. Bruk `return`. Det holder ikke å skrive ut tallet med `print`.
