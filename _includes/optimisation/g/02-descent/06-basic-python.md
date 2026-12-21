@@ -173,20 +173,20 @@ def newton_iterasjon(x, n):
 ```
 #### 5. Gradientmetoden med halvering
 
-Funksjonen `gradientmetoden(x, y, b, tol)` skal kjøre hele gradientmetoden, med stopptesten fra [fane 2.2](#stopping) og halveringen fra [fane 2.3](#shorter-steps) i samme løkke. Den bruker skålen $f(x,y)=(x-2)^2+b(y+1)^2+5$ fra [fane 2.5](#descent-path), der $b$ er et positivt tall. Gradienten er $(2(x-2),\,2b(y+1))$. Funksjonen starter i $(x,y)$ og skal returnere antall steg før lengden av gradienten blir mindre enn den positive toleransen `tol`. Hvis vi når grensen på 100 steg, returnerer den 100. I programmet er punktet `punkt` og gradienten `g` NumPy-arrayer, og `gammel` er høyden i punktet der vi står.
+Funksjonen `gradientmetoden(x, y, b, tol)` skal kjøre hele gradientmetoden, med stopptesten fra [fane 2.2](#stopping) og halveringen fra [fane 2.3](#shorter-steps) i samme løkke. Den bruker skålen $f(x,y)=(x-2)^2+b(y+1)^2+5$ fra [fane 2.5](#descent-path), der $b$ er et positivt tall. Gradienten er $(2(x-2),\,2b(y+1))$. Funksjonen starter i $(x,y)$ og skal returnere antall steg før lengden av gradienten blir mindre enn den positive toleransen `tol`. Hvis vi når grensen på 100 steg, returnerer den 100. Hvis ingen av de 30 forsøkene i et steg gir lavere høyde, skal funksjonen returnere −1. Da vet vi at den stoppet uten å finne et nytt punkt. I programmet er punktet `punkt` og gradienten `g` NumPy-arrayer, og `gammel` er høyden i punktet der vi står.
 
-Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på ett steg. For $b=2$ hopper $y$ fram og tilbake, og startkoden når grensen. Bytt ut linjen `punkt = punkt - alfa*g` med halveringen fra fane 2.3. Prøv punktet `punkt - alfa*g`. Høyden der regner du ut med samme formel som `gammel`. Hvis den er strengt lavere enn `gammel`, flytter vi dit. Ellers halverer vi `alfa` og prøver på nytt fra det samme punktet. Bruk en `for`-løkke med 30 forsøk og `break`. Behold linjen `alfa = 0.5` der den står, foran den nye løkken. Da starter hvert nytt steg med 0,5.
+Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på ett steg. I eksemplet med $b=2$ hopper $y$ fram og tilbake, og startkoden når grensen. Bytt ut linjen `punkt = punkt - alfa*g` med halveringen fra fane 2.3. Prøv punktet `punkt - alfa*g`. Høyden der regner du ut med samme formel som `gammel`. Hvis den er strengt lavere enn `gammel`, flytter vi dit. Ellers halverer vi `alfa` og prøver på nytt fra det samme punktet. Bruk en `for`-løkke med 30 forsøk og `break`. En `else` på samme innrykksnivå som `for` kjøres bare hvis løkken avsluttes uten `break`. Behold linjen `alfa = 0.5` der den står, foran den nye løkken. Da starter hvert nytt steg med 0,5.
 
 For eksempel skal `gradientmetoden(3, 2, 2, 0.01)` gi 2. I det første steget går vi fra $(3,2)$ til $(2,-4)$, og høyden synker fra 24 til 23. I det andre steget gir $\alpha=0{,}5$ punktet $(2,2)$, som også har høyde 23. Da halverer vi, og $\alpha=0{,}25$ gir bunnen $(2,-1)$. Startkoden hopper i stedet mellom $(2,-4)$ og $(2,2)$ og gir 100.
 
 ```{.py-exercise}
 #| label: optimisation-descent-halving-loop
 #| caption: Gradientmetoden med halvering
-#| task: "Funksjonen gradientmetoden(x, y, b, tol) skal kjøre hele gradientmetoden, med stopptesten fra fane 2.2 og halveringen fra fane 2.3 i samme løkke. Den bruker skålen $f(x,y)=(x-2)^2+b(y+1)^2+5$ fra fane 2.5, der $b$ er et positivt tall. Gradienten er $(2(x-2),\\,2b(y+1))$. Funksjonen starter i $(x,y)$ og skal returnere antall steg før lengden av gradienten blir mindre enn den positive toleransen tol. Hvis vi når grensen på 100 steg, returnerer den 100. I programmet er punktet punkt og gradienten g NumPy-arrayer, og gammel er høyden i punktet der vi står. Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på ett steg. For $b=2$ hopper $y$ fram og tilbake, og startkoden når grensen. Bytt ut linjen punkt = punkt - alfa*g med halveringen fra fane 2.3. Prøv punktet punkt - alfa*g. Høyden der regner du ut med samme formel som gammel. Hvis den er strengt lavere enn gammel, flytter vi dit. Ellers halverer vi alfa og prøver på nytt fra det samme punktet. Bruk en for-løkke med 30 forsøk og break. Behold linjen alfa = 0.5 der den står, foran den nye løkken. Da starter hvert nytt steg med 0,5. For eksempel skal gradientmetoden(3, 2, 2, 0.01) gi 2. I det første steget går vi fra $(3,2)$ til $(2,-4)$, og høyden synker fra 24 til 23. I det andre steget gir $\\alpha=0{,}5$ punktet $(2,2)$, som også har høyde 23. Da halverer vi, og $\\alpha=0{,}25$ gir bunnen $(2,-1)$. Startkoden hopper i stedet mellom $(2,-4)$ og $(2,2)$ og gir 100."
+#| task: "Funksjonen gradientmetoden(x, y, b, tol) skal kjøre hele gradientmetoden, med stopptesten fra fane 2.2 og halveringen fra fane 2.3 i samme løkke. Den bruker skålen $f(x,y)=(x-2)^2+b(y+1)^2+5$ fra fane 2.5, der $b$ er et positivt tall. Gradienten er $(2(x-2),\\,2b(y+1))$. Funksjonen starter i $(x,y)$ og skal returnere antall steg før lengden av gradienten blir mindre enn den positive toleransen tol. Hvis vi når grensen på 100 steg, returnerer den 100. Hvis ingen av de 30 forsøkene i et steg gir lavere høyde, skal funksjonen returnere −1. Da vet vi at den stoppet uten å finne et nytt punkt. I programmet er punktet punkt og gradienten g NumPy-arrayer, og gammel er høyden i punktet der vi står. Startkoden bruker alltid skrittfaktoren 0,5. For $b=1$ treffer vi da bunnen på ett steg. I eksemplet med $b=2$ hopper $y$ fram og tilbake, og startkoden når grensen. Bytt ut linjen punkt = punkt - alfa*g med halveringen fra fane 2.3. Prøv punktet punkt - alfa*g. Høyden der regner du ut med samme formel som gammel. Hvis den er strengt lavere enn gammel, flytter vi dit. Ellers halverer vi alfa og prøver på nytt fra det samme punktet. Bruk en for-løkke med 30 forsøk og break. En else på samme innrykksnivå som for kjøres bare hvis løkken avsluttes uten break. Behold linjen alfa = 0.5 der den står, foran den nye løkken. Da starter hvert nytt steg med 0,5. For eksempel skal gradientmetoden(3, 2, 2, 0.01) gi 2. I det første steget går vi fra $(3,2)$ til $(2,-4)$, og høyden synker fra 24 til 23. I det andre steget gir $\\alpha=0{,}5$ punktet $(2,2)$, som også har høyde 23. Da halverer vi, og $\\alpha=0{,}25$ gir bunnen $(2,-1)$. Startkoden hopper i stedet mellom $(2,-4)$ og $(2,2)$ og gir 100."
 import numpy as np
 
 def gradientmetoden(x, y, b, tol):
-    punkt = np.array([x, y])
+    punkt = np.array([x, y], dtype=float)
     maks_steg = 100
     for k in range(maks_steg):
         x, y = punkt
@@ -201,6 +201,7 @@ def gradientmetoden(x, y, b, tol):
 ## TESTS ##
 check(gradientmetoden(3, 2, 2, 0.01), 2, 'Halver alfa til høyden i prøvepunktet blir strengt lavere, og start hvert forsøk fra det samme punktet.', tol=0)
 check(gradientmetoden(5, 0, 3, 0.01), 10, 'Fra (5, 0) gir alfa = 0,5 punktet (2, −3), som har samme høyde 17 som startpunktet. Samme høyde er ikke nedgang.', tol=0)
+check(gradientmetoden(2.000000001, -1, 1, 1e-11), -1, 'Rett ved bunnen kan avrunding gi samme høyde i alle forsøkene. Returner −1 hvis ingen av dem gir en strengt lavere verdi.', tol=0)
 check(gradientmetoden(5, 0, 9, 0.01), 17, 'Hvert nytt steg skal prøve `alfa = 0.5` først, også etter at alfa er halvert i forrige steg.', tol=0)
 check(gradientmetoden(5, 0, 3, 0.001), 14, 'Med den strengere toleransen trenger vi fire steg mer enn med `tol = 0.01`.', tol=0)
 all((check(gradientmetoden(*a), s, 'Når b = 1, treffer alfa = 0,5 bunnen på ett steg, og fra bunnen (2, −1) skal svaret være 0.', tol=0) for a, s in [((3, 2, 1, 0.01), 1), ((5, 0, 0.5, 0.01), 7), ((2, -1, 3, 0.01), 0)]))
@@ -209,7 +210,7 @@ all((check(gradientmetoden(*a), s, 'Når b = 1, treffer alfa = 0,5 bunnen på et
 import numpy as np
 
 def gradientmetoden(x, y, b, tol):
-    punkt = np.array([x, y])
+    punkt = np.array([x, y], dtype=float)
     maks_steg = 100
     for k in range(maks_steg):
         x, y = punkt
@@ -222,16 +223,18 @@ def gradientmetoden(x, y, b, tol):
             prove = punkt - alfa*g
             ny_x, ny_y = prove
             if (ny_x-2)**2 + b*(ny_y+1)**2 + 5 < gammel:
+                punkt = prove
                 break
             alfa = alfa/2
-        punkt = prove
+        else:
+            return -1
     return maks_steg
 
 ## WRONG ##
 import numpy as np
 
 def gradientmetoden(x, y, b, tol):
-    punkt = np.array([x, y])
+    punkt = np.array([x, y], dtype=float)
     maks_steg = 100
     for k in range(maks_steg):
         x, y = punkt
@@ -244,9 +247,11 @@ def gradientmetoden(x, y, b, tol):
             prove = punkt - alfa*g
             ny_x, ny_y = prove
             if (ny_x-2)**2 + b*(ny_y+1)**2 + 5 <= gammel:
+                punkt = prove
                 break
             alfa = alfa/2
-        punkt = prove
+        else:
+            return -1
     return maks_steg
 ```
 ### 6. Feilsøking – Nede i dalen uten å stoppe {#debugging}

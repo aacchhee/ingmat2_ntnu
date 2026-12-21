@@ -39,7 +39,7 @@ u_n(x,t)=\sin(n\pi x)\cos(n\pi t).
 $$
 Enten vi deriverer to ganger i $x$ eller to ganger i $t$, får vi faktoren $-(n\pi)^2$. Ved $t=0$ er cosinus lik 1 og den deriverte av den lik 0. Sjekk selv endene.
 
-Leddet $u_n$ gjentar seg etter tiden $2/n$. For en streng med lengde $a$ og bølgefart $c$ er frekvensen $nc/(2a)$. Det er $n$ ganger grunnfrekvensen $c/(2a)$. Derfor gjentar hele bevegelsen seg etter tiden $2a/c$, og vi hører én tone.
+Leddet $u_n$ gjentar seg etter tiden $2/n$. For en streng med lengde $a$ og bølgefart $c$ er frekvensen $nc/(2a)$. Det er $n$ ganger grunnfrekvensen $c/(2a)$. Derfor gjentar hele bevegelsen seg etter tiden $2a/c$. Svingningene kan høres som én tone med en bestemt klang.
 
 ### Bland to svingninger
 

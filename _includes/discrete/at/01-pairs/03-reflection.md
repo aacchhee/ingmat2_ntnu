@@ -1,1 +1,1 @@
-Hvor mange blir til overs med 12 personer?
+Når 12 personer stiller seg sammen to og to, hvor mange blir til overs?

@@ -11,7 +11,7 @@ def rest(m):
 
 ## TESTS ##
 check(rest(2), 1.0, 'Ved eksponentiell nedgang forsvinner en fast andel av massen, ikke et fast antall gram.')
-check(rest(5), 2.5)
+check(rest(3.5), 1.75)
 check(rest(4), 2.0)
 
 ## RIGHT ##

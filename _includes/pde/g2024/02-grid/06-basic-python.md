@@ -258,10 +258,10 @@ Uttrykkene nedenfor ligner dem du har programmert denne uken. Sorter dem etter h
 #|   - name: den sentrale differansen regnet som første orden
 #|     answers: {anslag: {"$u'$, første orden": [fram, bak, sentral], "$u'$, andre orden": [], "$u''$, andre orden": [andre, nestet]}}
 #|     expect: partial
-#|   - name: nevneren h i stedet for 2h, som i startkoden til oppgave 4
+#|   - name: nevneren h i stedet for 2h i den sentrale differansen
 #|     answers: {anslag: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral, dobbel], "$u''$, andre orden": [andre, nestet]}}
 #|     expect: partial
-#|   - name: delt på h bare én gang, som i startkoden til oppgave 5
+#|   - name: delt på h bare én gang i andre differanse
 #|     answers: {anslag: {"$u'$, første orden": [fram, bak], "$u'$, andre orden": [sentral], "$u''$, andre orden": [andre, nestet, liten]}}
 #|     expect: partial
 #|   - name: forover og bakover byttet med sentral

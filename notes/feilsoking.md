@@ -15,12 +15,12 @@ oppdaterer du tabellen her. Det er 32 feilsøkingsoppgaver i alt.
 | Fane | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |
 | [pde/at/01-solutions/05-basic-python.md](../_includes/pde/at/01-solutions/05-basic-python.md) | `u = np.exp(-(x - 2*t)**2)` | `u = np.exp(-(x + 2*t)**2)` | `bolgetopp(0.5)` gir −1 og `bolgetopp(0.25)` gir −0.5 |
-| [pde/at/02-grid/05-basic-python.md](../_includes/pde/at/02-grid/05-basic-python.md) | `uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dx)` | `uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dy)` | `sjekk_stigning(21, 41)` og `sjekk_stigning(41, 21)` gir 0 (med lik avstand, 21 og 21, synes ikke feilen) |
+| [pde/at/02-grid/05-basic-python.md](../_includes/pde/at/02-grid/05-basic-python.md) | `uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dx)` | `uy = (u[2:, 1:-1] - u[:-2, 1:-1]) / (2*dy)` | `sjekk_stigning(21, 41)` og `sjekk_stigning(41, 21)` gir tilnærmet 0 (med lik avstand, 21 og 21, synes ikke feilen) |
 | [pde/at/03-transport/04-basic-python.md](../_includes/pde/at/03-transport/04-basic-python.md) | `ny[-1] = 0` og `ny[0] = n * dt` | `ny[-1] = n * dt` | `signal_midt(60)` gir 0.1, og utskriften blir «Venstre og høyre ende: 0.0 0.6» |
 | [pde/at/04-waves/06-basic-python.md](../_includes/pde/at/04-waves/06-basic-python.md) | `return u**2` | `return u**2 / 2` | `sjokkposisjon(100)` gir 0.2 og `sjokkposisjon(50)` gir 0.1 (±0.02) |
 | [pde/at/05-poisson1d/05-basic-python.md](../_includes/pde/at/05-poisson1d/05-basic-python.md) | `rhs[0] += a` | `rhs[0] -= a` | `feil_kurve(9)` og `feil_kurve(19)` gir 0 |
 | [pde/at/06-heat1d/05-basic-python.md](../_includes/pde/at/06-heat1d/05-basic-python.md) | `r = dt / dx` | `r = dt / dx**2` | `stav_midt(20)` og `stav_midt(40)` gir e^(−0,1π²) ≈ 0.373 (±0.002) |
-| [pde/at/07-poisson2d/05-basic-python.md](../_includes/pde/at/07-poisson2d/05-basic-python.md) | `vy = vx` | `vy = 1 / (y[1] - y[0])**2` | `feil_rutenett(10, 5)` og `feil_rutenett(5, 10)` gir 0 (med lik avstand synes ikke feilen) |
+| [pde/at/07-poisson2d/05-basic-python.md](../_includes/pde/at/07-poisson2d/05-basic-python.md) | `vy = vx` | `vy = 1 / (y[1] - y[0])**2` | `feil_rutenett(10, 5)` og `feil_rutenett(5, 10)` gir tilnærmet 0 (med lik avstand synes ikke feilen) |
 | [pde/at/08-heat2d/04-basic-python.md](../_includes/pde/at/08-heat2d/04-basic-python.md) | `ny = np.zeros_like(u)` | `ny = u.copy()` | `plate_endring(1)` og `plate_endring(50)` gir 0 |
 
 ## PDE · IMAG2024 (`pde/g2024`)

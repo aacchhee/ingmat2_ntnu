@@ -136,4 +136,4 @@ else:
     plt.show()
 ```
 
-Langs den øvre kanten brukte vi én sinuskurve. Hva tror du skjer med temperaturen inne i platen hvis vi legger sammen to sinuskurver på kanten? Tenk på hvordan vi regner ut bidraget fra hver av dem.
+Langs den øvre kanten brukte vi én sinuskurve. Hva tror du skjer med temperaturen inne i platen hvis vi legger sammen to sinuskurver på kanten? Tenk på hvordan vi regner ut bidraget fra hver av dem. Ta med starttemperaturen $y$ i det indre bare én gang. Hvilken starttemperatur kan du bruke for bidraget fra den andre sinuskurven?

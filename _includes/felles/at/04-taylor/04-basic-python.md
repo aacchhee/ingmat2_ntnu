@@ -76,12 +76,12 @@ Vi vil finne en øvre grense for feilen i anslaget fra oppgave 1. Feilen er rest
 $$
 |R_2(1+h)|\le\frac{h^2}{2!}\,M,
 $$
-der $M$ er den største verdien av $|f''(t)|$ for $t$ mellom 1 og $1+h$. Fullfør `feilgrense(h)` slik at den returnerer feilgrensen som et tall. Finn $M$ med NumPy. Lag 101 punkter `t` fra 1 til $1+h$ med `np.linspace(1, 1 + h, 101)`. Regn ut $|f''(t)|$ i alle punktene med `abs`, og ta den største verdien med `np.max`. Anta at $1+h>0$. Tallet $h$ kan være negativt. For eksempel skal `feilgrense(0.1)` gi $\frac{0{,}1^2}{2}\cdot\frac14=0{,}00125$. Den faktiske feilen er $|\sqrt{1{,}1}-1{,}05|\approx0{,}00119$, så grensen holder.
+der $M$ er den største verdien av $|f''(t)|$ for $t$ mellom 1 og $1+h$. Fullfør `feilgrense(h)` slik at den returnerer feilgrensen som et tall. Vanligvis kan vi gå glipp av en topp mellom målepunktene. Her avtar $|f''(t)|=1/(4t^{3/2})$ for $t>0$. Dermed får vi med maksimum når vi tar med begge endepunktene. Finn $M$ med NumPy. Lag 101 punkter `t` fra 1 til $1+h$ med `np.linspace(1, 1 + h, 101)`. Regn ut $|f''(t)|$ i alle punktene med `abs`, og ta den største verdien med `np.max`. Anta at $1+h>0$. Tallet $h$ kan være negativt. For eksempel skal `feilgrense(0.1)` gi $\frac{0{,}1^2}{2}\cdot\frac14=0{,}00125$. Den faktiske feilen er $|\sqrt{1{,}1}-1{,}05|\approx0{,}00119$, så grensen holder.
 
 ```{.py-exercise}
 #| label: felles-taylor-error-bound
 #| caption: Feilgrense for tangentlinjen
-#| task: Bruk vanlig Python uten SymPy. Vi vil finne en øvre grense for feilen i anslaget fra oppgave 1. Feilen er restleddet R_2(1+h) = sqrt(1+h) - (1+h/2). Taylors teorem i fane 4.2 gir en grense for den uten at vi kjenner sqrt(1+h). For f(t)=sqrt(t) er f''(t) = -(1/4)*t^(-3/2), og |R_2(1+h)| ≤ h^2/2! * M, der M er den største verdien av |f''(t)| for t mellom 1 og 1+h. Fullfør feilgrense(h) slik at den returnerer feilgrensen som et tall. Finn M med NumPy. Lag 101 punkter t fra 1 til 1+h med np.linspace(1, 1 + h, 101). Regn ut |f''(t)| i alle punktene med abs, og ta den største verdien med np.max. Anta at 1+h>0. Tallet h kan være negativt. For eksempel skal feilgrense(0.1) gi 0,1^2/2 * 1/4 = 0,00125. Den faktiske feilen er |sqrt(1,1) - 1,05| ≈ 0,00119, så grensen holder.
+#| task: Bruk vanlig Python uten SymPy. Vi vil finne en øvre grense for feilen i anslaget fra oppgave 1. Feilen er restleddet R_2(1+h) = sqrt(1+h) - (1+h/2). Taylors teorem i fane 4.2 gir en grense for den uten at vi kjenner sqrt(1+h). For f(t)=sqrt(t) er f''(t) = -(1/4)*t^(-3/2), og |R_2(1+h)| ≤ h^2/2! * M, der M er den største verdien av |f''(t)| for t mellom 1 og 1+h. Fullfør feilgrense(h) slik at den returnerer feilgrensen som et tall. Her avtar |f''(t)| for t > 0. Dermed får vi med maksimum når vi tar med begge endepunktene. Finn M med NumPy. Lag 101 punkter t fra 1 til 1+h med np.linspace(1, 1 + h, 101). Regn ut |f''(t)| i alle punktene med abs, og ta den største verdien med np.max. Anta at 1+h>0. Tallet h kan være negativt. For eksempel skal feilgrense(0.1) gi 0,1^2/2 * 1/4 = 0,00125. Den faktiske feilen er |sqrt(1,1) - 1,05| ≈ 0,00119, så grensen holder.
 import numpy as np
 
 def feilgrense(h):
@@ -151,7 +151,7 @@ def tangentplan(verdi, gradient, steg):
 ```
 #### 5. Taylorpolynomet til sinus
 
-Med en `for`-løkke kan Python legge sammen så mange Taylorledd vi vil. Funksjonen skal regne ut Taylorpolynomet til sinus rundt $x_0=0$, som i eksempel 3 i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med `k` ledd er
+Vi bruker en `for`-løkke til å summere `k` ledd. Prøv små positive heltall for `k`. Fakultetene i nevnerne vokser fort. Funksjonen skal regne ut Taylorpolynomet til sinus rundt $x_0=0$, som i eksempel 3 i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med `k` ledd er
 $$
 P_{2k}(x)=\sum_{j=0}^{k-1}(-1)^j\frac{x^{2j+1}}{(2j+1)!}=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots.
 $$
@@ -160,7 +160,7 @@ Funksjonen `sinus_taylor(x, k)` skal returnere $P_{2k}(x)$ som et tall. Startkod
 ```{.py-exercise}
 #| label: felles-taylor-sine-polynomial
 #| caption: Taylorpolynomet til sinus
-#| task: Bruk vanlig Python uten SymPy. Med en for-løkke kan Python legge sammen så mange Taylorledd vi vil. Funksjonen skal regne ut Taylorpolynomet til sinus rundt x0=0, som i eksempel 3 i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med k ledd er P_2k(x) = summen for j=0, ..., k-1 av (-1)^j * x^(2j+1)/(2j+1)! = x - x^3/3! + x^5/5! - ... . Funksjonen sinus_taylor(x, k) skal returnere P_2k(x) som et tall. Startkoden går gjennom j=0, 1, ..., k-1 og legger til ett ledd hver gang. Men leddet har potensen x^j og j! i nevneren, så programmet bruker feil potenser. For eksempel gir sinus_taylor(1, 2) nå 1-1=0, men svaret skal være 1 - 1/3! ≈ 0,8333. Endre linjen som regner ut ledd, slik at ledd nummer j blir (-1)^j * x^(2j+1)/(2j+1)!. Husk gangetegnet og skriv 2*j + 1 i Python. math.factorial(m) gir m!. Med sinus_taylor(1, 4) skal du få 0,8414682540, som i fane 4.2.
+#| task: Bruk vanlig Python uten SymPy. Vi bruker en for-løkke til å summere k ledd. Prøv små positive heltall for k. Fakultetene i nevnerne vokser fort. Funksjonen skal regne ut Taylorpolynomet til sinus rundt x0=0, som i eksempel 3 i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med k ledd er P_2k(x) = summen for j=0, ..., k-1 av (-1)^j * x^(2j+1)/(2j+1)! = x - x^3/3! + x^5/5! - ... . Funksjonen sinus_taylor(x, k) skal returnere P_2k(x) som et tall. Startkoden går gjennom j=0, 1, ..., k-1 og legger til ett ledd hver gang. Men leddet har potensen x^j og j! i nevneren, så programmet bruker feil potenser. For eksempel gir sinus_taylor(1, 2) nå 1-1=0, men svaret skal være 1 - 1/3! ≈ 0,8333. Endre linjen som regner ut ledd, slik at ledd nummer j blir (-1)^j * x^(2j+1)/(2j+1)!. Husk gangetegnet og skriv 2*j + 1 i Python. math.factorial(m) gir m!. Med sinus_taylor(1, 4) skal du få 0,8414682540, som i fane 4.2.
 import math
 
 def sinus_taylor(x, k):

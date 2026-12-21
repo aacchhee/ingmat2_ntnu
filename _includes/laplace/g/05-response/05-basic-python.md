@@ -173,7 +173,7 @@ For pådraget $\sin t+4\sin(2t)$ gir $K$ og $\varphi$ fra tabellen i fane 5.4
 
 $$
 \begin{aligned}
-y_{\mathrm{ss}}(t)&=2\sin(t-53{,}13^\circ)+5\sin(2t-90^\circ)\\
+y_{\mathrm{ss}}(t)&=2\sin(t-\arctan(4/3))+5\sin(2t-\pi/2)\\
 &=1{,}2\sin t-1{,}6\cos t-5\cos(2t).
 \end{aligned}
 $$
@@ -183,7 +183,7 @@ Derfor skal `flere_frekvenser([(1, 1), (4, 2)], np.array([0.0]))` gi `[-6.6]`, m
 ```{.py-exercise}
 #| label: laplace-response-several-frequencies
 #| caption: Flere frekvenser samtidig
-#| task: "Programmet flere_frekvenser(ledd, t) skal finne den varige svingningen når pådraget er en sum av sinusledd, som i «Flere frekvenser samtidig» i fane 5.4. Systemet er H(s) = 10/(s^2+4s+4) fra samme fane. ledd er en liste med par (A, w), ett for hvert ledd A sin(ωt) i pådraget, med A > 0 og ω > 0 i rad/s. t er en NumPy-array med tider i sekunder. Vi regner for hver frekvens for seg og legger sammen. Hvert ledd gir bidraget A K sin(ωt + φ), der K = |H(jω)| og φ er vinkelen til H(jω). Funksjonen skal returnere summen av alle bidragene som en NumPy-array med én verdi for hver tid i t. I koden lager np.zeros(len(t)) en array med nuller som er like lang som t. Løkken regner ut H(jω), K, φ og bidraget for hvert ledd. For pådraget sin(t) + 4sin(2t) gir K og φ fra tabellen i fane 5.4 y_ss(t) = 2sin(t - 53,13°) + 5sin(2t - 90°) = 1,2sin(t) - 1,6cos(t) - 5cos(2t). Derfor skal flere_frekvenser([(1, 1), (4, 2)], np.array([0.0])) gi [-6.6], men nå gir koden [-5.0]. Prøv koden med ett ledd om gangen og sammenlign. Rett programmet slik at alle bidragene kommer med i svaret."
+#| task: "Programmet flere_frekvenser(ledd, t) skal finne den varige svingningen når pådraget er en sum av sinusledd, som i «Flere frekvenser samtidig» i fane 5.4. Systemet er H(s) = 10/(s^2+4s+4) fra samme fane. ledd er en liste med par (A, w), ett for hvert ledd A sin(ωt) i pådraget, med A > 0 og ω > 0 i rad/s. t er en NumPy-array med tider i sekunder. Vi regner for hver frekvens for seg og legger sammen. Hvert ledd gir bidraget A K sin(ωt + φ), der K = |H(jω)| og φ er vinkelen til H(jω). Funksjonen skal returnere summen av alle bidragene som en NumPy-array med én verdi for hver tid i t. I koden lager np.zeros(len(t)) en array med nuller som er like lang som t. Løkken regner ut H(jω), K, φ og bidraget for hvert ledd. For pådraget sin(t) + 4sin(2t) gir K og φ fra tabellen i fane 5.4 y_ss(t) = 2sin(t - arctan(4/3)) + 5sin(2t - π/2) = 1,2sin(t) - 1,6cos(t) - 5cos(2t). Derfor skal flere_frekvenser([(1, 1), (4, 2)], np.array([0.0])) gi [-6.6], men nå gir koden [-5.0]. Prøv koden med ett ledd om gangen og sammenlign. Rett programmet slik at alle bidragene kommer med i svaret."
 import numpy as np
 
 def flere_frekvenser(ledd, t):
