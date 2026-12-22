@@ -1,5 +1,5 @@
 {
-  "build": 1797954325797,
+  "build": 1797958838846,
   "pages": {
     "index.html": "ee55f8356b7b5999",
     "pages/felles-01-surfaces.html": "1a0694b569f8456a",
@@ -11,7 +11,7 @@
     "pages/fourier-03-spectrum.html": "a434e1774b7ee804",
     "pages/fourier-04-convolution.html": "80ceedb3791120d1",
     "pages/fourier-05-fft.html": "e9ad962de6850405",
-    "pages/guide-00-python.html": "f8a5c841ed9c70a7",
+    "pages/guide-00-python.html": "bdaa12f838e842a2",
     "pages/pde-01-solutions.html": "9bcbd7c35c047323",
     "pages/pde-02-grid.html": "6c81c832bf89a726",
     "pages/pde-03-transport.html": "64bacb88441b5e7c",
