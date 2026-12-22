@@ -390,6 +390,11 @@ ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 ### 3D-figurene i fellesmodulen på Gjøvik
 
 `figures/felles3d.js` kobler en roterbar flate til en tegning og en avlesning.
+I starten av første kapittel kobler [målespissen](figures/jsxgraph3d/probe.js)
+skålen til et kart. Velg et sted med skyveknappene eller dra punktet i kartet.
+**Senk spissen** måler høyden over bunnen. Flytter du punktet, løftes spissen
+før neste måling.
+
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
 filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/1502c6f84be85665f7b7f61c88e506c82b8d44f5)
 som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/da69716a8231e7eb61d2dd90d3886114c4dc6d70/surface-runtime.json)
