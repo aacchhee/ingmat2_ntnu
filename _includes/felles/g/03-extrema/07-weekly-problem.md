@@ -1,8 +1,40 @@
 ### Sykkelveien · Hvor bør vi måle tettere? {#bike-minimum}
 
-I [uke 2](felles-02-partials.qmd#bike-slopes) brukte vi stigningen mellom merkene til å undersøke hvor vannet samler seg langs sykkelveien. Kan bunnen ligge mellom to merker? En ingeniør foreslår en glatt høydekurve som vi kan sammenligne med de fem opprinnelige målingene.
+Før kommunen bestemmer seg for asfalt eller et nytt sluk, får dere gjøre fire målinger til. Hvor vil dere måle for å finne bunnen av søkket?
 
-#### 1. Finn bunnen
+I [uke 2](felles-02-partials.qmd#bike-slopes) trakk vi rette linjer mellom merkene. Men en buet vei kan ha bunnen **mellom** to merker. Bruk første del av dobbeltimen til å prøve flere kurver på de fem opprinnelige målingene. I andre del velger dere hvor målelaget skal gå. Kjør vinduene ovenfra og ned i denne fanen.
+
+#### Kom i gang · Flytt bunnen
+
+Vi måler avstanden $x$ i meter langs kanten og høyden i millimeter. En ingeniør foreslår modellen
+
+$$
+H_a(x)=1000+5(x-a)^2.
+$$
+
+Tallet $a$ sier hvor mange meter fra start bunnen ligger. De svarte prikkene er simulerte målinger, avrundet til hele millimeter. Hvilken vei vil kurven flytte seg om du øker `a` fra `1.8` til `2.0`? Kjør begge forsøkene. Se først på merket ved 2 m, så på merkene lengst ute.
+
+```{.pyodide-python}
+#| label: felles-extrema-bike-minimum
+#| task: "Sammenlign fem simulerte høyder i mm med H_a(x) = 1000 + 5*(x - a)**2 for x fra 0 til 4 m. Varier a fra 1.8 til 2.0 m. Skill mellom modellens bunn og laveste målte punkt."
+#| feedback-policy: measurement-study
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.array([0, 1, 2, 3, 4])
+h = np.array([1016, 1004, 1000, 1007, 1024])
+a = 1.8
+t = np.linspace(0, 4, 201)
+
+plt.plot(t, 1000 + 5*(t - a)**2, label="Modell")
+plt.plot(x, h, "ko", label="Simulerte målinger")
+plt.xlabel("Langs kanten (m)")
+plt.ylabel("Høyde (mm)")
+plt.legend()
+plt.show()
+```
+
+Gå tilbake til det første forsøket. Hvor godt kan du lese av de to stedene i figuren?
 
 ```{.math-exercise}
 #| label: felles-extrema-bike-positions
@@ -16,9 +48,29 @@ Hvor ligger det laveste merket ifølge målingene?
 $x=$ _[2] m
 ```
 
-#### 2. Sammenlign modellen med målingene
+#### Skriv koden · Hvilke kurver passer?
 
-Vi finner avviket ved å trekke modellens høyde fra målt høyde ved samme merke. Hva betyr et positivt avvik her?
+Ved hvert merke trekker vi modellens høyde fra den målte høyden. Vi kaller forskjellen et avvik. Når modellen ligger over målingen, hvilket fortegn får avviket da?
+
+Kommunen vil godta en kurve hvis den bommer med **høyst 1 mm ved hvert merke**. Derfor ser vi på det største avviket uten hensyn til fortegn.
+
+1. Erstatt `pass` med kode som returnerer dette ene tallet. Sammenlign ved de fem avstandene i `x`. `abs` fjerner fortegnet og `np.max` finner det største tallet.
+2. Skriv ut alle fem avvikene for `a = 1.8`. Python kan vise mange desimaler. Rund av til én desimal når du fyller inn feltene under. Kan avrunding til nærmeste hele millimeter alene forklare det største avviket?
+3. Prøv alle verdiene i `kandidater`. Bruk en løkke. Med `avvik.append(tall)` legger du ett nytt tall bakerst i listen. Tegn største avvik i mm mot `a` i meter. Hvilke plasseringer godtar kommunen? Hvor ligger bunnpunktet på den nye grafen, og hva betyr det for veien?
+
+```{.pyodide-python}
+#| label: felles-extrema-bike-fit
+#| task: "Skriv storste_avvik(a, x, h) for modellen 1000 + 5*(x - a)**2. Finn største absolutte avvik i mm ved de fem målestedene x, h fra første vindu. Sammenlign 21 plasseringer av bunnen og undersøk grensen på 1 mm."
+#| feedback-policy: measurement-study
+def storste_avvik(a, x, h):
+    pass
+
+print("Prøve (mm)", storste_avvik(1.8, x, h))
+kandidater = np.linspace(1.70, 1.90, 21)
+avvik = []
+
+# Prøv én kandidat om gangen. Tegn grafen her.
+```
 
 ```{.math-exercise}
 #| label: felles-extrema-bike-deviation
@@ -31,28 +83,26 @@ Merket ligger ved $x=$ _[1] m.
 Det største absolutte avviket er _[4/5] mm.
 ```
 
-Sjekk svaret med koden. `abs` gir størrelsen på hvert avvik uten fortegn.
+#### Åpent forsøk · Hvor vil dere sende målelaget?
+
+Tenk dere at to kurver passer nesten like godt. Vil måleren vise forskjell på dem hvis dere måler nær bunnen? Programmet under prøver tre steder på én kurve. `np.round` runder av høydene til hele millimeter, slik måleren gjør.
 
 ```{.pyodide-python}
-#| label: felles-extrema-bike-minimum
-#| task: "Sammenlign fem målte høyder i mm med H(x) = 1000 + 5*(x - 1.8)**2 for x fra 0 til 4 m. Finn minimum og tolk avvik og avrunding. Vurder om målinger ved 1.6, 1.8 og 2.0 m med en oppløsning på én mm skiller høydene."
+#| label: felles-extrema-bike-sampling
+#| task: "Velg fire målesteder på en 4 m lang kant. Sammenlign minst to mulige bunnpunkt a i H_a(x) = 1000 + 5*(x - a)**2 mm. Undersøk hva måleren kan skille etter avrunding. Begrunn valget og beskriv hva en ny måling kan endre."
 #| feedback-policy: measurement-study
 import numpy as np
 
-x = np.array([0, 1, 2, 3, 4])
-h = np.array([1016, 1004, 1000, 1007, 1024])
-modell = 1000 + 5*(x - 1.8)**2
-avvik = h - modell
-print("Målt minus modell (mm):", np.round(avvik, 1))
-print("Største absolutte avvik (mm):", round(np.max(abs(avvik)), 1))
+steder = np.array([1.6, 1.8, 2.0])  # m
+print("Måleren viser (mm)", np.round(1000 + 5*(steder - 1.8)**2))
 ```
 
-Målingene er avrundet til nærmeste millimeter. Kan avrundingen alene forklare det største avviket? Begrunn svaret.
+Velg to ulike verdier av $a$ som kommunen godtar. Lag deres egen liste med fire steder mellom 0 og 4 m. Endre programmet slik at dere kan sammenligne de to kurvene før og etter avrunding. Velg en retning for forsøket, eller prøv en egen idé.
 
-#### 3. Planlegg neste måling
+- Flytt noen av målingene fra bunnen og ut på sidene. Hvor ofte viser måleren forskjell på kurvene?
+- Dere kan låne en måler som viser tidels millimeter. `np.round(tall, 1)` gir én desimal. Ville dere valgt andre steder med den nye måleren?
+- Kanskje søkket er litt slakere eller brattere. Prøv for eksempel 4,9 eller 5,1 i stedet for 5 i modellen. Sjekk først om kurven fortsatt passer med de gamle målingene.
 
-Kommunen vil måle på nytt ved 1,6 m, 1,8 m og 2,0 m. Behold de fem målingene. Lag en ny tallrekke med de tre avstandene nederst i koden. Bruk desimalpunktum i Python, for eksempel `1.6`. Regn ut høydene i modellen for de nye avstandene. Sammenlign høydene før og etter avrunding til nærmeste millimeter. Hva vil du anbefale kommunen å gjøre?
-
-I [uke 4](felles-04-taylor.qmd#bike-error) undersøker vi hvor langt vi kan gå fra bunnen før høydeforskjellen blir stor nok til å måle med en vannrett laser.
+**Gi målelaget** fire avstander og vis hva dere venter å lese av på hvert sted for begge kurvene. Hvilken avlesning ville fått dere til å revurdere hvor bunnen ligger?
 
 [Tilbake til fagstoffet · Minste verdi på et intervall](#one-variable)
