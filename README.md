@@ -410,7 +410,7 @@ Bruk et eget engelsk navn etter `#` for hver figur. Med
 `fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
 
 Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
-[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/57931ec056b5f3e7393e886d2e72e63a2f5a7b26)
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/6c1b4a741e7e1ff1e1017d160095843605b32bc1)
 ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 [Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
 
@@ -423,15 +423,15 @@ skålen til et kart. Velg et sted med skyveknappene eller dra punktet i kartet.
 før neste måling.
 
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/1bf29b66454119efefa952cc07e98f1262f76a0d)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/57931ec056b5f3e7393e886d2e72e63a2f5a7b26/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/d3bfe81f3714772360028e7bf12a4204c852c002)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/6c1b4a741e7e1ff1e1017d160095843605b32bc1/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
 [Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/57931ec056b5f3e7393e886d2e72e63a2f5a7b26/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/6c1b4a741e7e1ff1e1017d160095843605b32bc1/docs/surface.md).
 Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
 mappene kjører du følgende fra denne prosjektmappen.
 
