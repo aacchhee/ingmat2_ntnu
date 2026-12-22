@@ -80,7 +80,7 @@ kjøre dem selv (se [Forhåndsvis kapitlene](#forhåndsvis-kapitlene)).
   modelløsningen etter `## RIGHT ##` og hver vanlig feil etter `## WRONG ##`
   mot testene.
 - **Etikettene.** Hvert kodevindu har en `#| label:`, og ingen etikett er brukt
-  to ganger på samme side. Da beholder studentene koden de har lagret.
+  to ganger på samme side. Se [hva som skjer med lagrede svar](#lagrede-svar-ved-redigering).
 - **Fanenumrene.** En fanetittel i et fagkapittel begynner med kapittel- og
   fanenummer, for eksempel `## 4.3 Fra hopp til impulser`. En `##`-overskrift
   i en fanefil blir en ekstra fane uten nummer, så kontrollen melder fra om den.
@@ -238,6 +238,33 @@ dem i Jupyter.
 og ned, slik en student gjør, og stopper ved første feil i fanen. Skal et
 vindu vise en feil, for eksempel `ZeroDivisionError`, skriver du linjen
 `# forventet feil` i vinduet. Da kjøres det, men feilen meldes ikke.
+
+### Lagrede svar ved redigering
+
+Nettleseren lagrer svar lokalt i den profilen studenten bruker. CTM finner
+et svar igjen ved hjelp av emne, sidesti og `#| label:`. Forhåndsvisningen
+og den publiserte utgaven har hver sin emnenøkkel. Flytter du oppgaven til
+en annen side eller gir den en ny etikett, finner CTM ikke det gamle svaret
+på det nye stedet. Du kan endre rekkefølge og flytte oppgaven mellom faner
+på samme side så lenge etiketten og innholdet nedenfor er de samme.
+
+| Hva endrer du? | Hva får studenten tilbake? |
+|:--|:--|
+| Navigasjon, stil eller tekst utenfor oppgaven | Svaret og resultatet kommer normalt tilbake. Se unntaket for vanlige kodevinduer. |
+| Tekst, svarfelt, fasit eller en `#\|`-linje i en vanlig `math-exercise` | Den nye oppgaven har tomme felt. Det gamle svaret kan leses under **Vis svaret ditt**. Selv en språkretting inne i blokken kan utløse dette. |
+| Opplysninger i en `py-exercise`, inkludert `task`, startkode, tester eller regler for tillatt kode | Den nye startkoden vises. Studenten kan hente frem sin tidligere kode. Endrer du bare de skjulte modelleksemplene etter testene, beholdes svaret. |
+| Kode eller innstillinger i et vanlig `pyodide-python`-vindu | Tidligere kode tilbys separat. Dette kan også skje når du endrer tekst som automatisk inngår i konteksten for KI-tilbakemelding. |
+| Vurderingskoden får en ny versjon mens selve oppgaven er uendret | Svaret fylles inn. Det gamle resultatet merkes som utdatert. |
+
+Utdaterte resultater teller først etter en ny **Sjekk**. Lagringen er ingen
+versjonshistorikk. Be studenten kopiere det gamle svaret før det lagres et
+nytt. [Matematikkverkstedet](pages/guide-00-python.qmd#export) forklarer dette
+for studentene.
+
+For å kontrollere en endring kan du sammenligne `ctm-store-manifest` i
+gammel og ny HTML. Finn samme `id` på samme side og sjekk `source` for
+oppgaveinnholdet og `grader` for vurderingskoden. For oppgaver med flere
+varianter sjekker CTM også hvilken variant studenten fikk.
 
 ## Basic python
 

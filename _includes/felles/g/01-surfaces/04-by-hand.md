@@ -1,6 +1,6 @@
 ### Fra et punkt til et kart
 
-Regn på papir først. Tegn en liten skisse når du skal finne formen på en kurve. Skriv bare svaret i hvert felt og velg **Sjekk**. Skriv for eksempel `x^2` for $x^2$, `2*x` for $2x$ og `sqrt(7)` for $\sqrt 7$. Alle oppgavene kan løses hver for seg.
+Regn på papir først. Tegn en liten skisse når du skal finne formen på en kurve. Skriv bare svaret i hvert felt og velg **Sjekk**. Du kan skrive både `x^2` og `x**2` for $x^2$. Se [hvordan du skriver brøker, røtter og andre uttrykk](guide-00-python.qmd#math-answers). Alle oppgavene kan løses hver for seg.
 
 #### 1. To steder på en prøveplate
 
