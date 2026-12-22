@@ -1,0 +1,140 @@
+```{=html}
+<div class="lesson-figure" data-probe role="group" aria-label="Mål høyden i skålen">
+  <div class="probe-views">
+    <div class="probe-bowl">
+      <strong>Skålen i 3D</strong>
+      <iframe title="Skålen med en loddrett målespiss" tabindex="-1"></iframe>
+      <div class="probe-turn">
+        <button type="button" data-turn="-1" aria-label="Drei skålen til venstre">↶</button>
+        <span>Drei skålen</span>
+        <button type="button" data-turn="1" aria-label="Drei skålen til høyre">↷</button>
+      </div>
+    </div>
+    <div>
+      <strong>Sett ovenfra</strong>
+      <svg viewBox="-131 -146 310 292" role="img" aria-label="Skålen sett ovenfra. Hver rute er én centimeter bred.">
+        <defs>
+          <pattern id="probe-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M36 0 H0 V36" stroke="#a8c6ce" stroke-width="1.5" fill="none"/>
+          </pattern>
+        </defs>
+        <circle r="108" fill="#e3f1f4"/>
+        <path fill="url(#probe-grid)" d="M-108 -108 H108 V108 H-108 Z"/>
+        <circle r="108" stroke="#38697a" stroke-width="2" fill="none"/>
+        <path d="M-109 0 H119 M0 109 V-119 M114 -5 L119 0 114 5 M-5 -114 L0 -119 5 -114" fill="none" stroke="#3c5e6b" stroke-width="1.6"/>
+        <g font-size="16" font-weight="600" text-anchor="middle" fill="#19394b">
+          <text y="-128">Fram</text>
+          <text x="124" y="6" text-anchor="start">Høyre</text>
+          <text y="135" x="18" font-weight="400">1 cm</text>
+        </g>
+        <path stroke="#3c5e6b" stroke-width="1.5" d="M0 113 V121 M0 117 H36 M36 113 V121"/>
+        <g stroke-width="5" stroke-linecap="round">
+          <line data-side x2="36" stroke="#1862b1"/>
+          <line data-forward x1="36" x2="36" y2="-72" stroke="#00765e"/>
+        </g>
+        <circle r="4.5" fill="#19394b" stroke="white" stroke-width="1.5"/>
+        <circle data-tip cx="36" cy="-72" r="8" fill="#bf203c" stroke="white" stroke-width="2.5"/>
+      </svg>
+      <span>Dra det røde punktet.</span>
+    </div>
+  </div>
+  <div class="probe-inputs">
+    <label><span></span><input type="range" aria-label="Til venstre eller høyre" min="-3" max="3" step="0.5" value="1"></label>
+    <label><span></span><input type="range" aria-label="Bakover eller fram" min="-3" max="3" step="0.5" value="2"></label>
+  </div>
+  <div class="probe-actions">
+    <button type="button" data-measure>Senk spissen</button>
+    <output aria-live="polite" aria-atomic="true">Høyde over bunnen: ?</output>
+    <button type="button" data-reset>Start på nytt</button>
+  </div>
+</div>
+<style>
+[data-probe] {
+  background: #f4f8fa;
+  border: 1px solid #c4d7df;
+  border-radius: .6rem;
+  padding: .9rem;
+}
+.probe-views, .probe-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.probe-views > div {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: auto 1fr 44px;
+}
+.probe-views iframe, .probe-views svg {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  aspect-ratio: 1;
+  height: auto;
+  border: 0;
+}
+.probe-views svg { touch-action: none; cursor: crosshair; }
+.probe-views [data-tip] { cursor: grab; }
+.probe-views svg:active { cursor: grabbing; }
+.probe-views span { font-size: .9rem; }
+.probe-turn, .probe-actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+.probe-turn button { width: 44px; padding: 0; font-size: 1.4rem; line-height: 1; }
+.probe-inputs { margin: .75rem 0 .5rem; }
+.probe-inputs label { display: grid; gap: 0; font-weight: 600; }
+.probe-inputs label:first-child { color: #1862b1; }
+.probe-inputs label:last-child { color: #00765e; }
+.probe-inputs input { width: 100%; margin: 0; accent-color: currentColor; color: inherit; }
+.probe-actions {
+  border-top: 1px solid #c4d7df;
+  padding-top: .8rem;
+}
+.probe-actions output {
+  flex: 1 1 10rem;
+  text-align: center;
+  font-weight: 600;
+  color: #a14007;
+  font-variant-numeric: tabular-nums;
+}
+.probe-actions [data-measure] {
+  color: white;
+  background: #006560;
+  border-color: #006560;
+  font-weight: 600;
+  min-width: 8rem;
+}
+.probe-actions [data-measure]:hover { background: #004c48; }
+.probe-actions [data-measure]:disabled { background: #566872; border-color: #566872; }
+@media (max-width: 660px) {
+  [data-probe] { padding: .6rem; }
+  .probe-views, .probe-inputs { gap: .5rem; }
+  .probe-inputs label, .probe-views strong { font-size: .85rem; }
+  .probe-views svg text { font-size: 19px; }
+  .probe-views svg text[text-anchor] { font-size: 17px; }
+  .probe-views span { font-size: .8rem; text-align: center; }
+  .probe-turn span { display: none; }
+  .probe-actions output { order: -1; flex-basis: 100%; }
+}
+@media (max-width: 540px) {
+  [data-probe] { margin-inline: -.85rem; padding: .5rem; }
+  .probe-views { grid-template-columns: 1fr; }
+  .probe-views > div { grid-template-rows: auto 1fr auto; }
+  .probe-bowl { position: relative; }
+  .probe-bowl iframe, .probe-views svg { max-width: 220px; }
+  .probe-turn { display: contents; }
+  .probe-turn button { position: absolute; bottom: .2rem; }
+  .probe-turn button:first-child { left: 0; }
+  .probe-turn button:last-child { right: 0; }
+  .probe-actions button { padding-inline: .5rem; font-size: .85rem; }
+  .probe-actions [data-measure] { min-width: auto; }
+  .probe-inputs span { font-size: .8rem; }
+}
+</style>
+<script type="module" src="../figures/felles3d.js"></script>
+```

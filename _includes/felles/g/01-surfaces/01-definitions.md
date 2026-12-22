@@ -4,11 +4,19 @@
 
 ### Fra sted til høyde {#several-variables}
 
-På verkstedet skal vi kontrollere innsiden av en skål. En målespiss kan flyttes til høyre og venstre, fram og tilbake, opp og ned. Vi setter spissen i bunnen og nullstiller alle tre målerne.
+På verkstedet skal vi kontrollere innsiden av en skål. Vi setter målespissen i bunnen og nullstiller målerne. Så løfter vi spissen og flytter den **1 cm til høyre** og **2 cm fram**.
 
-Vi vil måle 1 cm til høyre og 2 cm fram fra midten. Hvor høyt over bunnen skal spissen være når den treffer innsiden av skålen akkurat der?
+Gjett hvor høyt spissen treffer skålen. Velg **Senk spissen** og se hva høydemåleren viser.
 
-Tegningen fra verkstedet gir oss en regel for akkurat denne skålen. Mål begge avstandene i centimeter, gang hvert tall med seg selv og legg sammen. Da får vi høyden i centimeter. Vi regner ut $1^2+2^2=1+4=5$. Måleren for høyden skal vise **5 cm**.
+{{< include /_includes/felles/g/01-surfaces/probe.html >}}
+
+Den oransje streken viser høyden. Den går loddrett fra spissen ned til samme nivå som bunnen.
+
+Bytt om de to målene med skyveknappene. Blir høyden større, mindre eller den samme når du måler **2 cm til høyre** og **1 cm fram**?
+
+#### Fra måling til regnestykke
+
+For akkurat denne skålen kan vi finne høyden uten å måle. Bruk centimeter, gang hvert av de to tallene med seg selv og legg sammen. For det første stedet får vi $1^2+2^2=5$. Høyden er 5 cm.
 
 Vi gir målene navn. Da kan vi bruke samme regnestykke overalt i skålen.
 
@@ -67,7 +75,7 @@ for x in [-1, 0, 1]:
 
 Løkken `for` bruker én $x$-verdi om gangen. Les av $x$ i første kolonne og høyden i den andre. Bytt ut `2` med `0` i den siste linjen. Hvor mange centimeter lavere kommer spissen i hver av de tre posisjonene? Se på leddet $y^2$ for å forklare svaret.
 
-I skålen er $f(1,2)=f(2,1)$ fordi vi kvadrerer begge tallene. Kan vi alltid bytte om koordinatene? Prøv med $g(x,y)=x^2+2y$. Hvilket tall skal kvadreres i $g(1,2)$, og hvilket i $g(2,1)$?
+Husker du de to målingene i skålen? Vi får $f(1,2)=f(2,1)$ fordi vi kvadrerer begge tallene. Kan vi alltid bytte om koordinatene? Prøv med $g(x,y)=x^2+2y$. Hvilket tall skal kvadreres i $g(1,2)$, og hvilket i $g(2,1)$?
 
 ### Fra bunnen til kanten {#domain-range}
 
