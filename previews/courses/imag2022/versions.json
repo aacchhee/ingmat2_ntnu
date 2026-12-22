@@ -1,7 +1,7 @@
 {
-  "build": 1797943512379,
+  "build": 1797944446210,
   "pages": {
-    "index.html": "f1da4351c94d48d0",
+    "index.html": "5b970d40cf1c117c",
     "pages/felles-01-surfaces.html": "903469dc10548edb",
     "pages/felles-02-partials.html": "eab9598cf009a0ac",
     "pages/felles-03-extrema.html": "29b536b34c68f7d7",
@@ -11,7 +11,7 @@
     "pages/fourier-03-spectrum.html": "479902b9caa51ac2",
     "pages/fourier-04-convolution.html": "76c935a9b79e4fca",
     "pages/fourier-05-fft.html": "b8e63b15fc75c2a5",
-    "pages/guide-00-python.html": "f3892a5e01eebaa2",
+    "pages/guide-00-python.html": "32325c5477997d76",
     "pages/pde-01-readings.html": "f6786a8188d995e7",
     "pages/pde-02-grid.html": "1ed5a87a0460b258",
     "pages/pde-03-plate.html": "83743b928cde3195",
