@@ -1,5 +1,5 @@
 {
-  "build": 1797944446210,
+  "build": 1797945366430,
   "pages": {
     "index.html": "15284a8c4782cc5f",
     "pages/discrete-01-pairs.html": "87a52e966ac1dec9",
@@ -10,7 +10,7 @@
     "pages/felles-02-partials.html": "6b3341624ecd2b85",
     "pages/felles-03-extrema.html": "7b7ef53ee5a63a38",
     "pages/felles-04-taylor.html": "c22e9882af7e05bb",
-    "pages/guide-00-python.html": "91785979abb2410e",
+    "pages/guide-00-python.html": "e68ed5b0f4a06c26",
     "pages/pde-01-solutions.html": "3082b56c2fbd8ee9",
     "pages/pde-02-grid.html": "50606e63db2be26e",
     "pages/pde-03-transport.html": "d54c394e3ab85342",
