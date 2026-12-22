@@ -16,11 +16,14 @@ title: "Matematikkverksted"
 ## Skriv matematiske svar {#math-answers}
 {{< include /_includes/site/all/00-python/04-math-answers.md >}}
 
+## Få KI-hjelp {#ai-help}
+{{< include /_includes/site/all/00-python/05-ai-help.md >}}
+
 ## Lagre og eksportere {#export}
-{{< include /_includes/site/all/00-python/05-export.md >}}
+{{< include /_includes/site/all/00-python/06-export.md >}}
 
 ## Meld fra {#feedback}
-{{< include /_includes/site/all/00-python/06-contribute.md >}}
+{{< include /_includes/site/all/00-python/07-contribute.md >}}
 
 :::
 

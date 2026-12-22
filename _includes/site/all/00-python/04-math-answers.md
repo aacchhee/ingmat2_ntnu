@@ -2,7 +2,7 @@
 
 Regn på papir først. Står det $x=$ foran feltet og cm etter, skriver du bare tallet. Har du fått $2{,}5$ cm, skriver du `2.5`. Står det ett felt for $x$ og ett for $y$, skriver du én koordinat i hvert felt.
 
-I et matematikkfelt skriver du et tall eller et uttrykk med tastaturet. Velg **Inntastingshjelp** ved oppgaven for å se skrivemåtene, og **Sjekk** når du er klar.
+I et matematikkfelt skriver du et tall eller et uttrykk med tastaturet. Velg **Inntastingshjelp** ved oppgaven for å se skrivemåtene, og **Sjekk** når du er klar. Står du fast, kan du [be om et hint](#ai-help).
 
 ### Fra papir til tastatur
 
