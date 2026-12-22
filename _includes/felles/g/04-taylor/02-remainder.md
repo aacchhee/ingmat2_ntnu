@@ -24,7 +24,8 @@ Når vi skal avgjøre om siden er innenfor toleransen, trenger vi størrelsen p�
 #| label: felles-taylor-signed-remainder
 #| field-labels: Restledd, Absolutt feil
 #| partial-credit: true
-En måling gir $12$ mm. Et polynom av andre orden gir $12{,}3$ mm. Bruk målingen som riktig verdi.
+Vi måler en lengde til $12$ mm. Et Taylorpolynom av andre orden gir anslaget $12{,}3$ mm.
+Bruk målingen som riktig verdi. Finn først restleddet (måling minus anslag), så den absolutte feilen.
 $R_3=$ _[-3/10] mm
 $\lvert R_3\rvert=$ _[3/10] mm
 ```
@@ -61,7 +62,8 @@ Feilen er høyst $1{,}25$ mm. Denne grensen er for stor til at vi kan garantere 
 ```{.math-exercise}
 #| label: felles-taylor-halved-bound
 #| field-labels: Faktor for feilgrensen
-Behold $M$ og halver steget. Hvilken brøkdel av den gamle feilgrensen får du når du bruker $Mh^2/2$?
+Vi anslår en funksjonsverdi med tangenten. Feilgrensen er $Mh^2/2$, der $h$ er steget og $M>0$ er en øvre grense for $\lvert f''(t)\rvert$ på hele intervallet.
+Halver et steg $h>0$ og behold samme $M$. Hvilken brøkdel av den gamle feilgrensen får du?
 Ny grense delt på gammel grense er _[1/4].
 ```
 
@@ -83,16 +85,12 @@ $$
 
 Feilen er høyst $0{,}0625$ mm. **Andre orden holder** for toleransen på én millimeter. Fortegnet forteller oss også at anslaget $P_2(1{,}1)=1{,}04875$ m er litt for lavt.
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
 **Sammenlign grensen med den faktiske feilen.**
 
-Hvilket tall i utskriften skal være størst? Kontroller først for $h=0{,}1$.
+Hvilket tall tror du er størst, den absolutte feilen eller feilgrensen? Kontroller først for $h=0{,}1$.
 
 Bytt så til `h = -0.1`. I koden velger `min` det minste av de to endepunktene. Hvorfor trenger vi det?
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-taylor-bound-vs-error
 from math import sqrt
@@ -103,11 +101,10 @@ M = 3/(8*t**2.5)
 grense = M*abs(h)**3/6
 p2 = 1 + h/2 - h**2/8
 feil = abs(sqrt(1 + h) - p2)
+print("M:", M)
 print("Grense i mm:", 1000*grense)
 print("Feil i mm:", 1000*feil)
 ```
-:::
-:::::
 
 Stegene er like lange. Sammenlign verdiene av $M$ for å forklare hvorfor grensen likevel endrer seg.
 
@@ -156,18 +153,21 @@ Selv om vi trekker grensen fra eller legger den til anslaget, blir vi mellom $0{
 
 Vi har brukt et ukjent punkt $a$ i hvert restledd. Ideen er lettest å se hvis vi bare kjenner startverdien $P_0$. Da er restleddet hele endringen.
 
-En vogn beveger seg framover og har posisjon $f(t)=t^2$ meter etter $t$ sekunder. Fra $t=1$ til $t=3$ går den fra 1 til 9 meter. Linjen gjennom disse to punktene på grafen kalles en *sekant*. Stigningstallet er gjennomsnittsfarten i meter per sekund.
+Tenk på en vogn som kjører framover. Vi finner endringen i posisjon ved å gange gjennomsnittsfarten med tiden som har gått. Har vognen akkurat denne farten på noe tidspunkt?
+
+Vognen har posisjon $f(t)=t^2$ meter etter $t$ sekunder. Fra $t=1$ til $t=3$ går den fra 1 til 9 meter. Linjen gjennom disse to punktene på grafen kalles en *sekant*. Stigningstallet er gjennomsnittsfarten i meter per sekund.
 
 $$
 \frac{f(3)-f(1)}{3-1}=\frac{9-1}{2}=4.
 $$
 
-På et bestemt tidspunkt er farten stigningstallet til tangenten, $f'(t)=2t$. Når viser speedometeret akkurat gjennomsnittsfarten?
+På et bestemt tidspunkt er farten stigningstallet til tangenten. Når speedometeret viser gjennomsnittsfarten, er tangenten derfor parallell med sekanten.
 
 ```{.math-exercise}
 #| label: felles-taylor-parallel-time
 #| field-labels: Tid i sekunder
-Når er tangenten parallell med sekanten? Løs $2t=4$.
+En vogn har posisjon $f(t)=t^2$ meter og fart $f'(t)=2t$ m/s etter $t$ sekunder.
+Fra $t=1$ til $t=3$ er gjennomsnittsfarten $4$ m/s. Når i dette intervallet viser speedometeret akkurat gjennomsnittsfarten?
 $t=$ _[2] sekunder
 ```
 
@@ -193,7 +193,19 @@ plt.show()
 print("Tid i sekunder:", a)
 ```
 
-Endre `b` til 5. Sammenlign avstanden fra $a$ til hvert av endepunktene. For denne parabelen ligger $a$ alltid midt i intervallet. For $f(t)=t^3$ på $[1,3]$ er gjennomsnittsstigningen $13$, mens $f'(2)=12$. Da må vi lete et annet sted.
+Endre `b` til 5. Sammenlign avstanden fra $a$ til hvert av endepunktene. For denne parabelen ligger $a$ alltid midt i intervallet. Gjelder det også hvis farten øker på en annen måte?
+
+```{.math-exercise}
+#| label: felles-taylor-cubic-speed
+#| field-labels: Gjennomsnittsfart i meter per sekund, Fart i midten av tidsintervallet i meter per sekund
+#| partial-credit: true
+En vogn har posisjon $f(t)=t^3$ meter etter $t$ sekunder.
+Finn gjennomsnittsfarten fra $t=1$ til $t=3$ og farten midt i tidsintervallet.
+Gjennomsnittsfarten er _[13] m/s.
+$f'(2)=$ _[12] m/s
+```
+
+Sammenlign de to fartene. Når tror du vognen har akkurat gjennomsnittsfarten, før eller etter $t=2$? Begrunn svaret ut fra hvordan farten endrer seg.
 
 **Middelverdisetningen** gir oss minst ett punkt der tangenten er parallell med sekanten. Den gjelder når $f$ er kontinuerlig på det lukkede intervallet mellom $x_0$ og $x$ og deriverbar i det indre. For $x\ne x_0$ finnes det da et tall $a$ strengt mellom endepunktene slik at
 
@@ -209,7 +221,9 @@ $$
 
 ::: {#cauchy-mean-value .reading-step title="Gå i dybden · Hvordan får vi restleddet for alle ordener?"}
 
-**Beviset er ikke pensum.** Cauchys middelverdisetning sammenligner endringene i to funksjoner $u$ og $v$. Anta at begge er kontinuerlige på intervallet mellom $x_0$ og $x$ og deriverbare i det indre, og at $v'$ aldri er null der. For $x\ne x_0$ finnes et tall $a$ strengt mellom endepunktene slik at
+**Beviset er ikke pensum.** For å gå fra $k=1$ til høyere ordener vil vi sammenligne restleddet med potensen $h^k$. Da trenger vi en variant av middelverdisetningen der begge størrelsene kan variere.
+
+Cauchys middelverdisetning sammenligner endringene i to funksjoner $u$ og $v$. Anta at begge er kontinuerlige på det lukkede intervallet mellom $x_0$ og $x$ og deriverbare i det indre, og at $v'$ aldri er null der. For $x\ne x_0$ finnes et tall $a$ strengt mellom endepunktene slik at
 
 $$
 \frac{u(x)-u(x_0)}{v(x)-v(x_0)}=\frac{u'(a)}{v'(a)}.

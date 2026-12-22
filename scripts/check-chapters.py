@@ -129,6 +129,9 @@ def check(source):
             problems += [f"{name}:{inner}: «{text.strip()}» blir en egen fane uten nummer – "
                          "bruk ### for overskrifter i en fane"
                          for inner, text in top_level(content) if tab and text.startswith("## ")]
+            problems += [f"{name}:{inner}: bruk én kolonne og legg kodevinduet under forklaringen"
+                         for inner, text in enumerate(content, 1)
+                         if re.match(r":{3,}\s*\{[^}]*\.(?:grid|columns|g-col-\S+)\b", text)]
             shown, wrong = references(enumerate(content, 1), source, name)
             seen.update(figure for _, _, figure in shown)
             problems += wrong + elsewhere(shown, source, name, f"{where} i {chapter}")

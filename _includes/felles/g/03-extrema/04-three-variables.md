@@ -26,7 +26,8 @@ I et stasjonært punkt skal **alle tre** være null. Det gir $x=2$, $y=1$ og $z=
 #| label: felles-extrema-sensor-distance
 #| partial-credit: true
 #| field-labels: Kvadrert avstand i kvadratmeter, Avstand i meter
-Flytt sensoren til $(5,5,3)$. Merket står i $(2,1,3)$.
+En sensor står i $(5,5,3)$ og et merke i $(2,1,3)$. Alle koordinatene er i meter.
+Finn avstanden i rett linje fra sensoren til merket.
 Kvadratet av avstanden er _[25] kvadratmeter.
 Avstanden er _[5] meter.
 ```
@@ -40,7 +41,7 @@ På hver av de seks sideflatene er én koordinat fast. Det gir en oppgave i to v
 
 ### Kan en hel kurve bestå av stasjonære punkter? {#critical-curve}
 
-For sensoren ga de tre ligningene ett eneste punkt. Hvor mange løsninger får vi når vi prøver samme metode på produktet nedenfor?
+For sensoren ga de tre ligningene ett eneste punkt. Hva skjer når flere variabler inngår i samme ledd? Vi undersøker om vi fortsatt får én løsning når vi setter alle de partiellderiverte lik null for funksjonen
 
 $$
 f(x,y,z)=(x+y)(xy+z).
@@ -69,7 +70,8 @@ Vi kan velge $x$ fritt. Kall tallet vi velger for $t$. Punktet er da $(t,-t,t^2)
 #| label: felles-extrema-curve-point
 #| partial-credit: true
 #| field-labels: y-koordinat, z-koordinat, Funksjonsverdi
-Finn punktet på kurven når $x=-2$. Bruk deretter $f(x,y,z)=(x+y)(xy+z)$.
+De stasjonære punktene til $f(x,y,z)=(x+y)(xy+z)$ ligger på kurven $(x,y,z)=(t,-t,t^2)$, der $t$ er et reelt tall.
+Finn punktet på kurven der $x=-2$. Regn så ut funksjonsverdien i dette punktet.
 $y=$ _[2] og $z=$ _[4]
 $f(x,y,z)=$ _[0]
 ```
@@ -165,7 +167,9 @@ Når $t\ne 0$, har svarene motsatt fortegn for hvert skritt $h\ne 0$. Tilfellet 
 
 ### En eske med fast diagonal {#box-volume}
 
-Du skal lage en rettvinklet eske med størst mulig volum. Avstanden mellom to motsatte hjørner gjennom esken skal være $6\sqrt{3}$ cm. Da har vi tre sidelengder, men vi kan bare velge to av dem fritt. Hvordan utnytter vi det?
+Vi har lett etter stasjonære punkter ved å variere én koordinat om gangen. Hva om valget av to lengder bestemmer den tredje?
+
+Du skal lage en rettvinklet eske med størst mulig volum. Avstanden mellom to motsatte hjørner gjennom esken skal være $6\sqrt{3}$ cm. Vi bruker denne opplysningen til å gjøre oppgaven om til [optimering i to variabler](#two-variables).
 
 #### 1. Skriv volumet ved hjelp av to lengder
 
@@ -209,14 +213,19 @@ Esken med størst volum er en kube. Volumet er $6\cdot6\cdot6=216$ cm³.
 
 #### 4. Prøv en annen høyde
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
-Hva koster det i volum å gjøre esken én centimeter høyere? Hold bunnen kvadratisk og behold den samme diagonalen. Da er $2x^2=108-z^2$, og arealet av bunnen er $x^2$.
+```{.math-exercise}
+#| label: felles-extrema-box-volume-loss
+#| partial-credit: true
+#| field-labels: Grunnflate i kvadratcentimeter, Volum i kubikkcentimeter, Tapt volum i kubikkcentimeter
+En kube har volum $216$ cm³ og romdiagonal $6\sqrt{3}$ cm. Vi lager en eske med samme romdiagonal, kvadratisk bunn og høyde $7$ cm.
+Sidelengden $x$ i bunnen og høyden $z$ målt i cm oppfyller $2x^2+z^2=108$. Skriv brøk eller bruk punktum i desimaltall.
+Arealet av den nye bunnen er _[59/2] cm².
+Volumet av esken er _[413/2] cm³.
+Hvor mye mindre rommer esken enn kuben? _[19/2] cm³
+```
 
-I koden finner vi først arealet. Så ganger vi med høyden for å få volumet.
-:::
+Hva om vi gjør esken én centimeter lavere enn kuben i stedet? I koden finner vi først arealet av bunnen. Så ganger vi med høyden for å få volumet.
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-extrema-box-volume
 for z in [5, 6, 7]:
@@ -224,7 +233,5 @@ for z in [5, 6, 7]:
     volum = areal*z
     print("Høyde i cm:", z, "Volum i cm³:", volum)
 ```
-:::
-:::::
 
-Sammenlign høydene $6$ og $7$ cm. Ved $7$ cm blir grunnflaten mindre. Vi mister $216-206{,}5=9{,}5$ cm³ selv om esken blir høyere.
+Sammenlign volumtapet ved høydene $5$ og $7$ cm. Hvordan endrer grunnflaten seg i de to tilfellene?

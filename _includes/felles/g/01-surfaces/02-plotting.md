@@ -46,22 +46,37 @@ Sammenlign høydeforskjellene mellom kurvene ved $x=0$. Hvorfor er den ene forsk
 #| vars: y
 #| field-labels: Høyde i snittet, Minste høyde
 #| partial-credit: true
-Snu snittet en kvart omdreining og legg det ved $x=-1$. Nå kan $y$ variere.
+Innsiden av en skål har høyden $z=x^2+y^2$ over bunnen. Alle mål er i cm.
+
+Se skålen ovenfra. Start 1 cm til venstre for midten. Flytt målespissen rett fram og tilbake uten å flytte den sideveis. Da holder vi $x=-1$ fast og lar $y$ variere.
+
+Spissen følger innsiden av skålen opp og ned. Kurven den tegner, kaller vi et **loddrett snitt** gjennom skålen.
+
 Skriv høyden som et uttrykk i $y$. $z=$ _[1+y**2]
-Hvor høyt ligger det laveste punktet i dette snittet? _[1] cm.
+Hvor mange centimeter over bunnen av skålen ligger det laveste punktet i dette snittet? _[1] cm.
 ```
 
 ### Vannkanten sett ovenfra {#level-curves}
 
 [**Hold høyden fast.**]{#water-level} Fyll skålen til vannet står 1 cm over bunnen. Nå får vi et vannrett snitt. Langs hele vannkanten er $z=1$, så $x^2+y^2=1$. [Pytagoras](#domain-range) gir oss avstanden fra midten, $r=\sqrt{x^2+y^2}$. Sett ovenfra ligger dermed alle punktene på vannkanten 1 cm fra midten. De danner en sirkel.
 
-**Hva skjer med bredden når vannstanden øker fra 1 til 4 cm?** Bruk skyveknappen til å endre høyden $c$. Følg vannkanten fra skålen til kartet. Der viser den stiplede linjen radien. Prøv også høyden 0.
+**Hva skjer med bredden når vannstanden øker fra 1 til 4 cm?** Bruk skyveknappen til å endre høyden $c$. Følg vannkanten fra skålen til kartet. På kartet viser den stiplede linjen radien. I 3D-figuren er det den skjulte delen av vannkanten som er stiplet. Prøv også høyden 0.
 
 Figuren viser de nederste 4 cm av skålen. Det vannrette planet fortsetter utenfor skålen for å vise snittet. Bare den delen som ligger innenfor vannkanten, er vannflaten.
 
 {{< include /_includes/felles/g/01-surfaces/explore.html >}}
 
-For å gå fra radius til bredde må vi ta med begge halvdelene av vannflaten. Ved 4 cm får vi $r^2=4$, altså $r=2$ cm. Vannflaten er **4 cm bred**. Fire ganger så høy vannstand ga dobbelt så stor bredde.
+```{.math-exercise}
+#| label: felles-surfaces-water-width
+#| field-labels: Bredde ved én centimeter, Bredde ved fire centimeter
+#| partial-credit: true
+I en skål er vannkanten en sirkel med radius $r$ når vannstanden over bunnen er $c=r^2$. Alle mål er i cm.
+Hvor bred er vannflaten tvers gjennom midten?
+Ved $c=1$ er bredden _[2] cm.
+Ved $c=4$ er bredden _[4] cm.
+```
+
+Ble vannflaten fire ganger så bred da vannstanden ble fire ganger så høy? Forklar med egne ord.
 
 #### Fra vannkant til nivåkurve
 
@@ -75,7 +90,7 @@ Dobbeltpila betyr at de to ligningene sier det samme. Hver positiv høyde opp ti
 
 ### Fra rutenett til flate {#surface-plot}
 
-Nå vil vi tegne flere høyder på én gang. Velg tre verdier for $x$ og tre for $y$. Hver rad gir tre punkter i ett loddrett snitt. Til sammen har vi ni punkter. Bruk $z=x^2+y^2$ og fyll ut den nederste raden på papir før du kjører koden.
+Nå vil vi tegne flere høyder på én gang. Velg tre verdier for $x$ og tre for $y$. Hver rad gir tre punkter i ett loddrett snitt. Til sammen har vi ni punkter. Prøv å fylle ut den nederste raden før du kjører koden.
 
 ::: {.table-responsive}
 | $z$ | $x=-1$ | $x=0$ | $x=1$ |
@@ -84,6 +99,14 @@ Nå vil vi tegne flere høyder på én gang. Velg tre verdier for $x$ og tre for
 | $y=0$ | 1 | 0 | 1 |
 | $y=1$ | ? | ? | ? |
 :::
+
+```{.math-exercise}
+#| label: felles-surfaces-grid-row
+#| field-labels: Venstre høyde, Midtre høyde, Høyre høyde
+#| partial-credit: true
+I et rutenett på skålen $z=x^2+y^2$ følger vi raden med $y=1$. Alle mål er i cm.
+Finn høyden når $x=-1$ _[2] cm, når $x=0$ _[1] cm og når $x=1$ _[2] cm.
+```
 
 Med `np.array` velger vi selv tallene langs hver akse. Deretter lager `np.meshgrid` to tabeller med koordinater, én for $x$ og én for $y$. Les `X` og `Y` på samme plass for å få ett punkt. Nederst til venstre finner du $x=-1$ i `X` og $y=1$ i `Y`.
 
@@ -176,13 +199,19 @@ Les først skalaen ved siden av kartet. Mørkt i midten betyr lavt. Den samme fa
 
 #### Fra høyde til temperatur
 
-Vi kan bruke de samme kartene til å vise temperaturen på en prøveplate. En ingeniør bruker modellen
+På kartet over skålen viste fargen høyden. La nå fargen vise hvor varm en prøveplate er. Vi vil finne det varmeste stedet før vi tegner kartet.
 
-$$
-T(x,y)=40-(x-1)^2-(y+1)^2.
-$$
+```{.math-exercise}
+#| label: felles-surfaces-plate-hottest
+#| field-labels: x-koordinat på platen, y-koordinat på platen
+#| partial-credit: true
+Temperaturen i °C på en prøveplate er gitt ved $T(x,y)=40-(x-1)^2-(y+1)^2$. Vi måler $x$ og $y$ i cm.
+Begge kvadratene er minst null. Temperaturen er høyest når begge er null samtidig.
+Hvor ligger det varmeste punktet?
+$x=$ _[1] cm og $y=$ _[-1] cm.
+```
 
-Her er $x$ og $y$ målt i cm, og $T$ er målt i °C. Begge kvadratene er minst null. Den største temperaturen får vi når begge er null samtidig. Hvor ligger det varmeste punktet? Merk det av på en skisse av platen.
+Merk punktet på en skisse av platen. Hvilken form tror du linjene med samme temperatur har?
 
 ::: {.reading-step title="Gå i dybden · Flytt den varmeste delen av platen"}
 
@@ -202,12 +231,18 @@ plt.axis("scaled")
 plt.show()
 ```
 
-Den varmeste delen ligger rundt $(1,-1)$, til høyre og nedenfor midten. Der er temperaturen 40 °C. Bytt `Y + 1` med `Y - 1`. Hvilken vei flytter den varmeste delen seg? Hvor mange centimeter?
+Sammenlign den varmeste delen av kartet med punktet på skissen din. Bytt `Y + 1` med `Y - 1`. Hvilken vei flytter den varmeste delen seg? Hvor mange centimeter?
 :::
 
 #### Hvor holder platen 36 °C? {#match-maps}
 
-Bruk modellen for platen. Sett $T=36$ og flytt begge kvadratene over på den andre siden av likhetstegnet. Da får vi
+Vi leter etter alle stedene der temperaturen er 36 °C. I modellen vår betyr det at
+
+$$
+40-(x-1)^2-(y+1)^2=36.
+$$
+
+Flytter vi begge kvadratene over på den andre siden av likhetstegnet, får vi
 
 $$
 (x-1)^2+(y+1)^2=40-36=4.
@@ -223,7 +258,7 @@ $$
 #| label: felles-surfaces-plate-level
 #| field-labels: Radius, Største x
 #| partial-credit: true
-Gå til 39 °C på den samme platen, der $T=40-(x-1)^2-(y+1)^2$.
+På en plate er temperaturen i °C gitt ved $T(x,y)=40-(x-1)^2-(y+1)^2$. Alle avstander er i cm. Punktene med temperatur 39 °C danner en sirkel.
 Hva blir radien? _[1] cm.
 Hvilken $x$-verdi har punktet lengst til høyre på denne sirkelen? _[2] cm.
 ```
@@ -268,7 +303,7 @@ Hvordan får vi et kvadrat her? Siden $(y-3)^2=y^2-6y+9$, legger vi til 9 på be
 
 ### Parameterkurver · følg et punkt i bevegelse {#curves}
 
-Hittil har vi valgt et sted $(x,y)$ og funnet høyden der. Nå spør vi hvor målespissen er på et bestemt tidspunkt. Vi starter med ett tall, tiden $t$, og får to koordinater tilbake.
+For å lage et slikt kart med målinger må vi flytte en føler fra sted til sted. Hvordan beskriver vi hele turen? Gå tilbake til målespissen på verkstedet. Nå spør vi hvor spissen er på et bestemt tidspunkt. Vi starter med ett tall, tiden $t$, og får to koordinater tilbake.
 
 Tenk deg at vi filmer spissen. På hvert bilde setter vi et merke der spissen er. Legger vi bildene oppå hverandre, ser vi en rekke prikker. Forbinder vi prikkene i tidsrekkefølge, får vi et bilde av **banen**.
 
@@ -354,7 +389,7 @@ Hvor stopper du? $x=$ _[0] cm og $y=$ _[-2] cm.
 
 ::: {#space-curve .reading-step title="Gå i dybden · Løft sirkelen til en skruelinje"}
 
-Bruk sirkelen med radius 1 cm fra kodevinduet. Hva skjer hvis vi løfter prikken mens den går rundt? La høyden i cm være $z=t/(2\pi)$. Hver gang vinkelen øker med $2\pi$, øker høyden med 1 cm. Tenk deg gjengene på en skrue. Hvor mange runder får vi fra $t=0$ til $t=6\pi$?
+Bruk sirkelen med radius 1 cm fra kodevinduet. Hva skjer hvis vi løfter prikken mens den går rundt? La høyden i cm være $z=t/(2\pi)$. Hver gang vinkelen øker med $2\pi$, øker høyden med 1 cm. Tenk deg gjengene på en skrue. Hvor mange runder får vi fra $t=0$ til $t=6\pi$? Gjett hvordan sporet ser ut fra siden.
 
 ```{.pyodide-python}
 #| label: felles-surfaces-space-curve
@@ -393,3 +428,5 @@ plt.show()
 
 Kurven ligner et liggende åttetall. Stopp ved `np.pi` i stedet for `2*np.pi`. Nå ser du hvilken løkke punktet fulgte først. Samme sted kan forekomme ved flere tider. Hvert tidspunkt har likevel bare én posisjon.
 :::
+
+Vi kan nå beskrive både målepunktene og veien mellom dem. Men hvordan finner vi ut om temperaturkartet stemmer med virkeligheten? I [neste fane](#electrical) setter vi en føler på platen.

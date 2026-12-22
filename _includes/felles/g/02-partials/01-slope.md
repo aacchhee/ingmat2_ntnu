@@ -6,6 +6,8 @@
 
 Du står i en bakke. En venn ringer og spør hvor bratt det er det siste stykket fram til deg. Du ser nedover veien. Så oppdager du at vennen kommer på en sti tvers over bakken. Hva svarer du nå?
 
+I [uke 1](felles-01-surfaces.qmd#geomatics) sammenlignet vi stier ved å dele høydeforskjellen på den vannrette avstanden. Nå vil vi vite hvor bratt det er akkurat der du står.
+
 Finn stedet ditt på kartet og legg en linjal langs stien. Les av høyden på flere steder langs linjalen. Tegner du høyden mot avstanden, får du en **høydeprofil**. Drei linjalen om stedet der du står. Du får en ny profil gjennom det samme punktet. Hvilken vei du går, avgjør hvor bratt det er.
 
 #### Den første meteren mot øst
@@ -74,7 +76,9 @@ Prøv også nord, $90^\circ$. Hvilken av de tre veiene går brattest ned fra sta
 
 ### Én meter på skrå {#map-step}
 
-En sti går fra $P=(1,1)$ mot et skilt i $Q=(-2,-3)$. Tegn begge punktene på rutepapir. For å komme til skiltet må du 3 meter vestover og 4 meter sørover. Hvis du går rett mot skiltet, hvor langt er det da?
+For å måle stigningen på skrå trenger vi å vite hvor mye både $x$ og $y$ endrer seg for hver meter på kartet.
+
+En sti går fra $P=(1,1)$ mot et skilt i $Q=(-2,-3)$. Tegn begge punktene på rutepapir. For å komme til skiltet må du 3 meter vestover og 4 meter sørover. Vi finner først den vannrette avstanden rett til skiltet.
 
 Tegn først en vannrett strek på arket mot venstre og så en loddrett strek ned. De to strekene står vinkelrett på hverandre. Veien rett fra $P$ til $Q$ er den lange siden i trekanten. **Pytagoras** gir
 
@@ -83,7 +87,13 @@ $$
 \text{avstand}=\sqrt{25}=5\ \text{m}.
 $$
 
-Sammenlign skissen din med kartet i koden. Den stiplede veien går først vestover og så sørover. Hvor mange meter sparer du på å gå rett mot skiltet? Kjør koden og følg begge rutene fra $P$ til $Q$.
+```{.math-exercise}
+#| label: felles-partials-shortcut
+En sti går 3 m vestover og så 4 m sørover til et skilt. En annen sti går rett fra samme startpunkt til skiltet. Alle avstander måles vannrett.
+Hvor mye kortere er den rette stien? _[2] m
+```
+
+Den stiplede stien i koden følger rutene på kartet. Hvor tror du avstanden mellom stiene er størst? Kjør koden og sammenlign kartet med skissen din.
 
 ```{.pyodide-python}
 #| label: felles-partials-map-triangle
@@ -123,13 +133,15 @@ Den peker samme vei som $\vec v$ og har lengde $\sqrt{9/25+16/25}=1$. En pil med
 #| label: felles-partials-unit-return
 #| partial-credit: true
 #| vecdir: row
-Nå står du ved skiltet og skal tilbake. Fyll inn de to tallene i pilen for én meter mot $P$. Du kan skrive brøker som `2/3`.
+#| field-labels: Endring i x, Endring i y
+Du står ved et skilt i $Q=(-2,-3)$ og skal rett mot $P=(1,1)$. Kartkoordinatene er i meter.
+Finn enhetsvektoren som viser hvordan $x$ og $y$ endrer seg den første meteren på kartet. Du kan skrive brøker som `2/3`.
 $\vec n_{\mathrm{tilbake}}=$ vec[3/5,4/5]
 ```
 
 ### Hvorfor blir det en rett linje? {#straight-line}
 
-Start igjen i $P$. Etter én meter har vi lagt til én kopi av $\vec n$. Vi legger sammen de to $x$-tallene og de to $y$-tallene hver for seg,
+Start igjen i $P=(1,1)$ og gå **mot skiltet**. Etter én meter har vi lagt til én kopi av $\vec n=(-3/5,-4/5)$. Vi legger sammen de to $x$-tallene og de to $y$-tallene hver for seg,
 
 $$
 P+\vec n=(1-3/5,\ 1-4/5)=(0{,}4,\,0{,}2).
@@ -156,6 +168,8 @@ På kartet går vi rett fram. Kan turen likevel gå både oppover og nedover?
 
 ::: {.reading-step title="Gå i dybden · Tegn stien i terrenget"}
 
+På kartet kjenner vi nå både $x$ og $y$ etter $s$ meter. Setter vi dem inn i $h(x,y)=10-0{,}03x^2-0{,}04y^2$, får vi også høyden.
+
 Gjett om skiltet ligger høyere eller lavere enn startpunktet før du kjører koden. Her tegner `plot_surface` bakken og `plot` turen oppå den.
 
 ```{.pyodide-python}
@@ -177,7 +191,7 @@ ax.plot_surface(X, Y, hoyde(X, Y), alpha=0.4)
 ax.plot(x, y, hoyde(x, y), color="darkred", lw=3)
 ax.set(xlabel="Øst (m)", ylabel="Nord (m)", zlabel="Høyde (m)")
 plt.show()
-print("Høyde ved skiltet (m)", hoyde(-2, -3))
+print("Høyde ved start og slutt (m)", hoyde(x[0], y[0]), hoyde(x[-1], y[-1]))
 ```
 
 Bytt `5` i `np.linspace(0, 5, 101)` med `1` for å tegne bare den første meteren av stien. Hvilken vei heller den?
@@ -202,9 +216,18 @@ $$
 D_{\vec n}h(P)=g'(0).
 $$
 
+Tangenten starter i samme høyde som profilen og fortsetter med den samme stigningen hele veien. Hvor godt kan den forutsi høyden lenger framme?
+
+```{.math-exercise}
+#| label: felles-partials-tangent-error
+Langs en sti er høyden $g(s)=9{,}93+0{,}10s-0{,}0364s^2$. Tangenten ved start gir anslaget $T(s)=9{,}93+0{,}10s$. Høydene og den vannrette avstanden $s$ måles i meter.
+Et skilt står ved $s=5$. Finn anslått høyde minus faktisk høyde ved skiltet. Ta med fortegnet.
+$T(5)-g(5)=$ _[91/100] m
+```
+
 ::: {.reading-step title="Gå i dybden · Sammenlign stien med tangenten"}
 
-Tangenten starter i samme høyde som profilen og fortsetter med den samme stigningen hele veien. Den gir anslaget $9{,}93+0{,}10s$. Tror du den anslår for stor eller for liten høyde ved skiltet? Tegn begge grafene. Bytt så `slutt = 5` til `slutt = 0.1`. Hvorfor er tangenten mer nyttig for et kort steg?
+Tegn profilen og tangenten. Hvor ser du forskjellen du fant ved skiltet? Bytt så `slutt = 5` til `slutt = 0.1`. Hvorfor er tangenten mer nyttig for et kort steg?
 
 ```{.pyodide-python}
 #| label: felles-partials-section-tangent
@@ -240,9 +263,9 @@ Når $t$ måles i sekunder, er syklisten i $P+t(-3,-4)$. Deriverer du høyden la
 
 ```{.math-exercise}
 #| label: felles-partials-east-speed
-En løper passerer $P$ på vei rett østover. Farten på kartet er 3 m/s. Bakken har en stigning på $-6\,\%$ i denne retningen.
-Hvor fort endrer høyden seg akkurat da? Husk fortegnet.
-Høydeendring per sekund er _[-18] cm/s.
+Du løper rett østover med en vannrett fart på 3 m/s. Der du er nå, er stigningen mot øst $-6\,\%$.
+Hvor fort endrer høyden seg akkurat nå? Husk fortegnet.
+Høyden endrer seg med _[-18] cm/s.
 ```
 
 ::: {.reading-step title="Gå i dybden · Definisjonen med grenseverdi"}
@@ -254,7 +277,9 @@ D_{\vec n}f(P)=\frac{\partial f}{\partial\vec n}(P)
 =g'(0)=\lim_{s\to 0}\frac{f(P+s\vec n)-f(P)}{s}.
 $$
 
-Les brøken først. Telleren er høydeforskjellen, og nevneren er avstanden med fortegn når $\vec n$ har lengde 1. Tegnet $\lim_{s\to 0}$ spør hvilket tall brøken nærmer seg når $s$ kommer stadig nærmere null fra begge sider. Vi bruker hele tiden $s\ne 0$. Hvis sidene gir ulike svar, finnes det ingen slik derivert. Prøv å tegne profilen $g(s)=|s|$ og sammenlign stigningene på hver side av spissen.
+Les brøken først. Telleren er høydeforskjellen, og nevneren er avstanden med fortegn når $\vec n$ har lengde 1. Tegnet $\lim_{s\to 0}$ spør hvilket tall brøken nærmer seg når $s$ kommer stadig nærmere null fra begge sider. Vi bruker hele tiden $s\ne 0$. Hvis sidene gir ulike svar, finnes det ingen slik derivert.
+
+Tegn profilen $g(s)=|s|$ og gå i retning av økende $s$. Sammenlign stigningene på hver side av $s=0$. Hva forteller de om tangenten i spissen?
 :::
 
 For hver ny retning har vi hittil laget en ny høydeprofil. Snart kan vi regne ut stigningen i alle retninger ved hjelp av bare to tall. Først finner vi [stigningen mot øst og mot nord](#coordinate-directions).

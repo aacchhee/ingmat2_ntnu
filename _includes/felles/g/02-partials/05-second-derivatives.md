@@ -26,15 +26,16 @@ Vi kaller $h_{xx}$ en **andrederivert**. At den er negativ, betyr at stigningsta
 ```{.math-exercise}
 #| label: felles-partials-north-bend
 #| partial-credit: true
-#| field-labels: Endring i stigning nordover, Endring i stigning østover
-For bakken vår er $h_y=-0{,}08y$. Hvor mye endres denne stigningen per meter når vi går nordover? Hva om vi går østover? Svar i prosentpoeng per meter.
-Nordover _[-8]
-Østover _[0]
+#| field-labels: Endring per meter mot nord, Endring per meter mot øst
+I en bakke øker $x$ mot øst og $y$ mot nord. Alle mål er i meter. Stigningen mot nord i m/m er $h_y(x,y)=-0{,}08y$.
+Du måler alltid stigningen mot nord. Hvor mye endrer den seg når du flytter deg én meter i hver av retningene under?
+Én meter mot nord _[-8] prosentpoeng
+Én meter mot øst _[0] prosentpoeng
 ```
 
 ### Blandede deriverte {#mixed-derivatives}
 
-Mål stigningen mot øst. Gå så én meter nordover og mål mot øst på nytt. Kan de to målingene bli forskjellige?
+Bytt om på retningene. Mål stigningen mot øst, gå én meter nordover og mål mot øst på nytt. Kan de to målingene bli forskjellige hvis $x$ og $y$ opptrer i samme produkt?
 
 På flaten $f(x,y)=x^2y$ er stigningen mot øst $f_x=2xy$. Når $x=1$ og $y=1$, er den 2. Flytter vi oss nordover til $y=2$, blir den 4. Her påvirker altså $y$ stigningen i $x$-retningen.
 
@@ -78,13 +79,13 @@ Når alle første- og andrederiverte er kontinuerlige i et område, skriver vi $
 ```{.math-exercise}
 #| label: felles-partials-hessian-point
 #| partial-credit: true
-Sett inn $x=-2$ og $y=3$ i hessematrisen til $f(x,y)=x^2y$.
+Finn hessematrisen til $f(x,y)=x^2y$ i punktet $(-2,3)$. Bruk rekkefølgen $x,y$ for både rader og kolonner.
 $H_f(-2,3)=$ mat[6,-4;-4,0]
 ```
 
 ::: {.reading-step title="Gå i dybden · Hessematrisen i tre variabler"}
 
-For $f(x,y,z)=x^2yz$ har vi tre stigninger,
+Hvordan holder vi orden på de andrederiverte når også $z$ kan variere? Vi trenger én rad og én kolonne for hver variabel. For $f(x,y,z)=x^2yz$ har vi tre stigninger,
 
 $$
 f_x=2xyz,\qquad f_y=x^2z,\qquad f_z=x^2y.
@@ -101,7 +102,7 @@ H_f(x,y,z)=
 \end{pmatrix}.
 $$
 
-Hvilke to ledd på diagonalen er alltid null? Når blir også det tredje null?
+Hvilke ledd på diagonalen er null i alle punkter? Forklar det ut fra hvordan $y$ og $z$ inngår i $f$. Hva må til for at hele diagonalen skal bli null?
 :::
 
 ::: {.reading-step title="Gå i dybden · Når rekkefølgen har betydning"}
@@ -129,16 +130,18 @@ Begge finnes, men de er ulike. Kravet om kontinuerlige andrederiverte beskytter 
 
 ### Tre målinger langs en linje {#three-heights}
 
+Har vi bare målte høyder, kan vi likevel undersøke hvordan stigningen endrer seg. Vi prøver metoden på to flater der vi kjenner formen.
+
 Tenk deg et loddrett snitt gjennom bunnen av en skål. Snittet krummer oppover uansett hvilken retning du velger. I en hestesadel krummer ett snitt gjennom midten oppover og et annet nedover. Hvordan kan vi oppdage det med noen få høydemålinger?
 
-Vi kan sjekke krumningen med tre målinger på linje. La $d$ være avstanden mellom nabopunktene. Sammenlign stigningen fra venstre inn mot midten med stigningen videre mot høyre. Endringen i stigning delt på $d$ gir
+Vi kan sjekke krumningen med tre målinger på linje. La $d$ være avstanden mellom nabopunktene. I $x$-retningen sammenligner vi stigningen fra venstre inn mot midten med stigningen videre mot høyre. Endringen i stigning delt på $d$ gir
 
 $$
 f_{xx}(x,y)\approx
 \frac{f(x+d,y)-2f(x,y)+f(x-d,y)}{d^2}.
 $$
 
-Start med skålen $f(x,y)=x^2+y^2$. Koden gjør én måling i midten og to på hver akse. Hva skjer med de to svarene dersom du bare bytter `+ y**2` med `- y**2`?
+I $y$-retningen flytter vi i stedet $y$ med $\pm d$. Start med skålen $f(x,y)=x^2+y^2$. Koden bruker høyden i origo og to høyder til på hver akse. Hva skjer med de to svarene dersom du bare bytter `+ y**2` med `- y**2`?
 
 ```{.pyodide-python}
 #| label: felles-partials-three-heights
@@ -157,6 +160,8 @@ print("Andrederivert langs y", fyy)
 For skålen er begge de andrederiverte langs aksene positive. På sadelflaten $z=x^2-y^2$ har de motsatt fortegn. Begge flatene har likevel vannrett tangentplan i $(0,0)$. I [neste kapittel](felles-03-extrema.qmd#critical-points) bruker vi hessematrisen til å skille mellom slike punkter.
 
 ::: {.reading-step title="Gå i dybden · Den andrederiverte på skrå"}
+
+På en sti som går på skrå, endrer vi begge koordinatene samtidig. Da kan også de blandede deriverte bidra.
 
 La $\vec n$ og $\vec m$ være to faste enhetsvektorer og $f\in C^2$. Vi ser først i retningen $\vec n$ og måler stigningen. Så går vi i retningen $\vec m$ og undersøker hvordan den første stigningen endrer seg. Da kan vi bruke hessematrisen,
 

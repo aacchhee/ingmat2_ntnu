@@ -17,9 +17,9 @@ For andre endringer følger vi denne arbeidsflyten.
 ## Kursdesign
 
 «Se det, se det i kode» er utgangspunktet. Vis ideen først som matematikk
-og deretter i et kodevindu som forklarer regnestykket. Sett formelen og
-vinduet ved siden av hverandre der plassen tillater det. Spør hva studenten
-venter å se før studenten kjører koden. Be studenten endre én størrelse og
+og deretter i et kodevindu som forklarer regnestykket. Bruk én kolonne i alle emner, også på
+brede skjermer. La forklaring, formel og spørsmål stå over kodevinduet.
+Gi vinduet hele bredden. Spør hva studenten venter å se før koden kjøres. Be studenten endre én størrelse og
 forklare forskjellen med ord, enheter og fortegn.
 
 I kapitlet om varmeledning kan studenten først lese av temperaturen til
@@ -33,6 +33,10 @@ og hvordan vi kan kontrollere den.
 
 La studenten skrive inn et tall eller et matematisk uttrykk når svaret kan
 gis slik. Unngå flervalg og oppgaver der studenten skriver nummeret på et svar.
+
+Hver oppgave skal kunne leses for seg. Oppgi nødvendige data, formler og
+enheter, og si hva hvert felt spør etter. Når du skifter eksempel eller fagfelt,
+forklar kort hva vi vil finne ut og hvordan det nye eksemplet hjelper oss.
 
 Unngå som hovedregel fasit og ferdig utregnede løsninger i oppgaveteksten.
 La studenten be om hint gjennom CTMs KI-tilbakemelding. Bruk `#| task:` til

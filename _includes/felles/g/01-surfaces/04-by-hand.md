@@ -9,8 +9,8 @@ Regn på papir først. Tegn en liten skisse når du skal finne formen på en kur
 #| field-labels: Temperatur i A, Temperatur i B, Endring fra A til B
 #| partial-credit: true
 En modell gir temperaturen i °C som $T(x,y)=30-x^2+2y$. Punktene er $A=(-2,1)$ og $B=(1,-2)$.
-Hva viser måleren i $A$? _[28] °C.
-Hva viser måleren i $B$? _[25] °C.
+Hvilken temperatur gir modellen i $A$? _[28] °C.
+Hvilken temperatur gir modellen i $B$? _[25] °C.
 Finn endringen når vi går fra $A$ til $B$. Ta med fortegnet. _[-3] °C.
 ```
 
@@ -66,7 +66,7 @@ Hva er $z$ når $(x,y)=(2,3)$? _[-2]
 #| label: felles-surfaces-hand-water-depth
 #| field-labels: Radius, Første vannstand, Ny vannstand
 #| partial-credit: true
-En annen skål følger $z=(x^2+y^2)/4$. Vi måler alt i cm. Det er 4 cm tvers over vannflaten, gjennom midten.
+Innsiden av en skål følger $z=(x^2+y^2)/4$. Vi måler alt i cm. Det er 4 cm tvers over vannflaten, gjennom midten.
 Hva er radien? _[2] cm.
 Hvor høyt står vannet over bunnen? _[1] cm.
 Vi fyller på til diameteren er 6 cm. Finn den nye vannstanden. _[9/4] cm.
