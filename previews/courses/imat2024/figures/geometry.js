@@ -137,6 +137,43 @@ function surface(c, kind, view) {
     const u = (x-cx)/scale, v = (y-cy)/scale;
     return [180+104*(ux*u-uy*v), 194-49*(uy*u+ux*v)-99*(z-low)/(high-low)];
   }
+  // Follow the ray towards the eye. Each step keeps both coordinates in
+  // project() fixed. A change of side means the ray crossed the surface
+  // before reaching the viewer. Skip the starting point on the surface.
+  function hidden([x,y,z]) {
+    const step = scale/36; // half a mesh interval
+    let previous;
+    for (let i = 1; i <= 128; i++) {
+      const a = x - i*step*uy, b = y - i*step*ux;
+      if (kind === "plane") {
+        if (a*a + b*b > 9) continue;
+      } else if (abs(a-cx) > scale || abs(b-cy) > scale) break;
+      const delta = f(a,b) - z - i*step*49*(high-low)/(99*scale);
+      if (previous !== undefined && previous*delta <= 0) return true;
+      previous = delta;
+    }
+    return false;
+  }
+
+  function trace(path, color, width, halo = false) {
+    let obscured = hidden(path[0]), points = [project(...path[0])];
+    function stroke() {
+      const dash = obscured ? [4,4] : [];
+      if (halo) c.line(points, "white", obscured ? 3.5 : 5, dash);
+      c.line(points, color, obscured ? width*0.7 : width, dash);
+    }
+    for (const p of path.slice(1)) {
+      const next = hidden(p);
+      points.push(project(...p));
+      if (next !== obscured) {
+        stroke();
+        points = [points.at(-1)];
+        obscured = next;
+      }
+    }
+    if (points.length > 1) stroke();
+  }
+
   function vertex(i,j) {
     let x = cx + scale*(i/18-1), y = cy + scale*(j/18-1);
     if (kind === "plane") {
@@ -188,22 +225,22 @@ function surface(c, kind, view) {
       for (let k=-4;k<=4;k++) {
         const x = a+k*step;
         for (const swap of [true,false]) {
-          c.line([a-4*step,a+4*step].map(y =>
-            project(swap?x:y,swap?y:x,s.tangent(x,y))),orange,1.4);
+          trace(samples(y => [swap?x:y,swap?y:x,s.tangent(x,y)],
+            a-4*step, a+4*step, 48), orange, 1.4);
         }
       }
     }
-    const trace = s.path.map(p=>project(...p));
-    c.line(trace,"white",5);
-    c.line(trace,rust,2.8);
-    c.dot(project(...s.mark));
+    trace(s.path, rust, 2.8, true);
+    const mark = project(...s.mark);
+    if (hidden(s.mark)) c.dot(mark, "white", 5, rust);
+    else c.dot(mark);
   };
 }
 
 function setup(root) {
   const kind = root.dataset.explore, def = scenes[kind];
   const report = panel(root,def.title);
-  const left = chart(root,def.view,def.alt);
+  const left = chart(root,def.view,def.alt + " Skjulte deler er stiplet. Et skjult punkt vises med åpen ring.");
   const right = chart(root,def.graph,def.description);
   const angle = def.range[0].startsWith("Retning");
   const control = slider(root,...def.range,draw,angle ? n=>n+"°" : fmt);

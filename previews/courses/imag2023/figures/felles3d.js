@@ -222,7 +222,7 @@ function addGraph(view, gl, scene, model) {
   const { domain, height, unit } = scene;
   view.create("glbox3d", [], { grid: 4 });
   const [lo, hi] = height;
-  view.create("glsurface3d", [(x,y) => model().f(x,y), domain, domain], {
+  const surface = view.create("glsurface3d", [(x,y) => model().f(x,y), domain, domain], {
     resolution: 64, zClip: height, dataKey: () => model().overlay ? 0 : model().key,
     colorMap: (_x,_y,z) => {
       const t = Math.max(0, Math.min(1, (z-lo)/(hi-lo)));
@@ -233,31 +233,44 @@ function addGraph(view, gl, scene, model) {
   if (model().overlay) {
     view.create("glsurface3d", [(x,y) => model().overlay(x,y), domain, domain], {
       resolution: 40, zClip: height, dataKey: () => model().key,
-      colorMap: "#ef9a54", fillOpacity: 0.48, polygonOffset: -1,
+      colorMap: "#ef9a54", fillOpacity: 0.48, occluder: false, polygonOffset: -1,
       wire: { lines: 8 }, wireframe: { lines: 8, strokeColor: rust }
     });
   }
+  // A section lies on the surface. Compare mesh coordinates there to avoid
+  // self-occlusion. Tangents, approximations and distances need the depth test.
+  const onSurface = { on: surface, uv: s => s.p.slice(0,2) };
+  const behind = { dash: [5,4], width: 0.75, opacity: 0.68 };
+  const free = { bias: 0.00015 };
   model().paths.forEach((_, i) => {
+    // The second curve already uses dashes to identify it. Keep that pattern
+    // and use the renderer's thinner, fainter stroke for its hidden parts.
+    const where = i === 0 || scene === scenes.extrema ? onSurface : free;
     view.create("polyline3d", [() => model().paths[i]], {
       strokeColor: i || model().paths.length === 1 ? rust : teal,
-      strokeWidth: 3, dash: i ? dashed : 0, zClip: height, halo: true
+      strokeWidth: 3, dash: i ? dashed : 0, zClip: height, halo: true,
+      occlusion: i ? where : { ...where, ...behind }
     });
   });
   if (model().arrow) {
     view.create("arrow3d", [() => model().mark, () => model().arrow], {
-      strokeColor: rust, strokeWidth: 2, headSize: 8
+      strokeColor: rust, strokeWidth: 2, headSize: 8, occlusion: { ...free, ...behind }
     });
   }
   // Point3D prepends a homogeneous coordinate to its input. Give each
   // point a copy to keep the shared arrow and polyline coordinates intact.
   function point(coords, color, size) {
     view.create("point3d", [() => coords().slice()], {
-      name: "", fixed: true, withLabel: false, size, strokeColor: "white", fillColor: color
+      name: "", fixed: true, withLabel: false, size, strokeColor: "white", fillColor: color,
+      gradient: "none", occlusion: {
+        on: surface, uv: () => coords().slice(0,2),
+        hiddenFill: "none", hiddenStroke: color, hiddenStrokeWidth: 2, opacity: 1
+      }
     });
   }
   if (model().gap) {
     view.create("polyline3d", [() => model().gap], {
-      strokeColor: ink, strokeWidth: 2, zClip: height, halo: true
+      strokeColor: ink, strokeWidth: 2, zClip: height, halo: true, occlusion: { ...free, ...behind }
     });
     point(() => model().gap[0], teal, 3);
   }
