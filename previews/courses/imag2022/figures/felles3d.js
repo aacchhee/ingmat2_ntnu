@@ -1,6 +1,7 @@
 // The board lives in its own frame so that the pinned GL3D build can coexist
 // with other JSXGraph versions. Both views use the same model in world units.
 import { chart, panel, slider, button, samples, axes, fmt, ink, rust, teal } from "./charts.js";
+import { mountProbe } from "./jsxgraph3d/probe.js";
 
 const { sin, cos, sqrt, abs, PI } = Math;
 const range = [-1, -0.5, 0, 0.5, 1];
@@ -155,18 +156,70 @@ const scenes = {
   }
 };
 
-function initBoard(frame, scene, model) {
+function initBoard(frame, { box3D, boxAspect, azimuth = -0.55, elevation = 0.52, extent = 1.85 }, build) {
   const { JXG, document } = frame.contentWindow;
   const board = JXG.JSXGraph.initBoard("board", {
-    boundingbox: [-1.85, 1.85, 1.85, -1.85], axis: false,
+    boundingbox: [-extent, extent, extent, -extent], axis: false,
     registerEvents: false, showNavigation: false, showCopyright: false,
     pan: { enabled: false }, zoom: { enabled: false }
   });
-  const { domain, height, unit, azimuth = -0.55 } = scene;
   const view = JXG.GL3D.createSurfaceView(board, {
-    box3D: [domain, domain, height], boxAspect: [1, 1, 0.85], camera: { azimuth }
+    box3D, boxAspect, camera: { azimuth, elevation }
   });
   board.suspendUpdate();
+  const axes3D = build(view, JXG.GL3D);
+  board.unsuspendUpdate();
+  // Leave room for the units below the middle ticks on x and y.
+  if (axes3D) {
+    for (const name of axes3D.names.slice(0, 2)) name.rendNode.style.transform = "translateY(10px)";
+  }
+
+  const box = document.getElementById("board");
+  box.removeAttribute("tabindex");
+  let angle = azimuth;
+  function rotate(delta) {
+    // View3D uses az = π − azimuth. Keep the near side moving with
+    // the pointer and the rotation buttons, as in the surface explorer.
+    angle = delta === undefined ? azimuth : angle - delta;
+    const { az, el } = JXG.GL3D.toViewAngles({ azimuth: angle, elevation });
+    view.setView(az, el);
+  }
+  let last;
+  box.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    box.setPointerCapture(e.pointerId);
+    last = e.clientX;
+  };
+  box.onpointermove = e => {
+    if (!box.hasPointerCapture(e.pointerId) || !e.isPrimary) return;
+    rotate((e.clientX-last)*PI/box.clientWidth);
+    last = e.clientX;
+  };
+  return { board, rotate };
+}
+
+function attachBoard(frame, options, build) {
+  let spatial;
+  // Quarto tabs can start at width zero. Wait for layout before creating
+  // the view and keep its SVG axes and GL canvas aligned after a resize.
+  frame.onload = () => {
+    const resize = new ResizeObserver(() => {
+      const w = frame.clientWidth, h = frame.clientHeight;
+      if (!w || !h) return;
+      if (!spatial) spatial = initBoard(frame, options, build);
+      else spatial.board.resizeContainer(w, h, true);
+    });
+    resize.observe(frame);
+  };
+  frame.src = new URL("./jsxgraph3d/board.html", import.meta.url);
+  return {
+    rotate: delta => spatial?.rotate(delta),
+    update: () => spatial?.board.update()
+  };
+}
+
+function addGraph(view, gl, scene, model) {
+  const { domain, height, unit } = scene;
   view.create("glbox3d", [], { grid: 4 });
   const [lo, hi] = height;
   view.create("glsurface3d", [(x,y) => model().f(x,y), domain, domain], {
@@ -209,36 +262,10 @@ function initBoard(frame, scene, model) {
     point(() => model().gap[0], teal, 3);
   }
   point(() => model().mark, ink, 4);
-  const axes3D = JXG.GL3D.createBoxAxes(view, {
+  return gl.createBoxAxes(view, {
     names: ["x","y",scene === scenes.slope ? "h" : "z"].map(n => unit ? n + " (" + unit + ")" : n),
     fmt, nameStyle: { fontSize: 13 }, labelStyle: { fontSize: 12, strokeColor: ink }
   });
-  board.unsuspendUpdate();
-  // Leave room for the units below the middle ticks on x and y.
-  for (const name of axes3D.names.slice(0, 2)) name.rendNode.style.transform = "translateY(10px)";
-
-  const box = document.getElementById("board");
-  box.removeAttribute("tabindex");
-  let angle = azimuth;
-  function rotate(delta) {
-    // View3D uses az = π − azimuth. Keep the near side moving with
-    // the pointer and the rotation buttons, as in the surface explorer.
-    angle = delta === undefined ? azimuth : angle - delta;
-    const { az, el } = JXG.GL3D.toViewAngles({ azimuth: angle });
-    view.setView(az, el);
-  }
-  let last;
-  box.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    box.setPointerCapture(e.pointerId);
-    last = e.clientX;
-  };
-  box.onpointermove = e => {
-    if (!box.hasPointerCapture(e.pointerId) || !e.isPrimary) return;
-    rotate((e.clientX-last)*PI/box.clientWidth);
-    last = e.clientX;
-  };
-  return { board, rotate };
 }
 
 function mount(root) {
@@ -263,7 +290,7 @@ function mount(root) {
     model = scene.model(...sliders.map(s => s.value));
     model.draw(profile);
     read(model.text);
-    spatial?.board.update();
+    spatial?.update();
   }
   if (scene === scenes.slope) {
     const angle = root.querySelector("input");
@@ -288,18 +315,11 @@ function mount(root) {
   });
   draw();
 
-  // Quarto tabs can start at width zero. Wait for layout before creating
-  // the view and keep its SVG axes and GL canvas aligned after a resize.
-  frame.onload = () => {
-    const resize = new ResizeObserver(() => {
-      const w = frame.clientWidth, h = frame.clientHeight;
-      if (!w || !h) return;
-      if (!spatial) spatial = initBoard(frame, scene, () => model);
-      else spatial.board.resizeContainer(w, h, true);
-    });
-    resize.observe(frame);
-  };
-  frame.src = new URL("./jsxgraph3d/board.html", import.meta.url);
+  const { domain, height, azimuth } = scene;
+  spatial = attachBoard(frame, {
+    box3D: [domain, domain, height], boxAspect: [1, 1, 0.85], azimuth
+  }, (view, gl) => addGraph(view, gl, scene, () => model));
 }
 
 document.querySelectorAll("[data-felles3d]").forEach(mount);
+document.querySelectorAll("[data-probe]").forEach(root => mountProbe(root, attachBoard));
