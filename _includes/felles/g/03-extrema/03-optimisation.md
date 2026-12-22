@@ -10,7 +10,7 @@ En tomt ligger i en jevn motbakke. Du går oppover helt til gjerdet. Bak gjerdet
 
 ### Begynn med én variabel {#one-variable}
 
-For $f(x)=x$ på intervallet $[0,5]$ er stigningen $1$ hele veien. Likevel finner vi den minste verdien ved $x=0$ og den største ved $x=5$. Her består randen av to endepunkter.
+Følg en rett sti opp bakken fra det ene gjerdet til det andre. Langs stien trenger vi bare én variabel for å angi hvor vi er. For $f(x)=x$ på intervallet $[0,5]$ er stigningen $1$ hele veien. Likevel finner vi den minste verdien ved $x=0$ og den største ved $x=5$. Her består randen av to endepunkter.
 
 En kontinuerlig funksjon på et lukket, begrenset intervall $[a,b]$ har alltid en største og en minste verdi. Dette kalles *ekstremalverdisetningen*. «Lukket» betyr at vi tar med begge endepunktene. «Begrenset» betyr at intervallet har endelig lengde.
 
@@ -46,7 +46,19 @@ $$
 
 Ved $x=-1/3$ er $f''(-1/3)=-4$. Her har vi en lokal topp. Den ligger på omtrent $1{,}19$, lavere enn høyden $3$ helt til høyre. Den globale minimumsverdien er $-9$ og den globale maksimumsverdien er $3$.
 
-I koden er `kandidater` den første kolonnen i tabellen. NumPy regner ut $f$ for alle fire i ett kall. Hvilke to prikker venter du å finne øverst og nederst?
+Hva skjer med maksimumet hvis vi flytter det høyre endepunktet nærmere den lokale toppen?
+
+```{.math-exercise}
+#| label: felles-extrema-shorter-interval
+#| partial-credit: true
+#| field-labels: Verdi i høyre endepunkt, x der funksjonen er størst
+Hvor er $f(x)=x^3-x^2-x+1$ størst på intervallet $-2\le x\le 3/2$?
+De stasjonære punktene har $x=-1/3$ og $x=1$. Sammenlign verdiene der med verdiene i begge endepunktene.
+$f(3/2)=$ _[5/8]
+Funksjonen er størst ved $x=$ _[-1/3].
+```
+
+I koden er `kandidater` den første kolonnen i tabellen. NumPy regner ut $f$ for alle fire i ett kall. Kjør først med `b` lik `2` og bytt så til `1.5`. Hvilken av prikkene flytter seg?
 
 ```{.pyodide-python}
 #| label: felles-extrema-interval-extremes
@@ -70,7 +82,7 @@ plt.ylabel("f(x)")
 plt.show()
 ```
 
-Bytt høyre endepunkt fra `2` til `1.5`. Nå er $f(1{,}5)=0{,}625$. Hvorfor blir den lokale toppen nå også høyest på hele intervallet?
+Forklar hvordan maksimumet kan endre seg selv om formelen for $f$ er den samme.
 
 I [ukesoppgaven om sykkelveien](#bike-minimum) kan du sammenligne det laveste punktet i en modell med det laveste punktet vi har målt.
 
@@ -165,9 +177,21 @@ Vi har ett punkt inne i rektangelet, to punkter på sidene mellom hjørnene og f
 
 Største verdi er $10$ i $(3,0)$. Minste verdi er $0$ i $(1,1)$. Vi kan sjekke minimumet ved å skrive $f=(x-y)^2+(y-1)^2$. Ingen av kvadratene kan bli negative. Begge blir null når $x=y=1$.
 
+```{.math-exercise}
+#| label: felles-extrema-corner-minimum
+#| partial-credit: true
+#| field-labels: Feil med bare hjørnene, Feil med hele randen
+Høyden er $f(x,y)=x^2-2xy+2y^2-2y+1$ på rektangelet $0\le x\le 3$, $0\le y\le 2$.
+Vi vil anslå den minste høyden. Sammenlign hvert anslag med den faktiske høyden i bunnpunktet $(1,1)$.
+Hvor mye for høyt blir anslaget hvis vi bare undersøker de fire hjørnene? _[1]
+Hvor mye for høyt blir det hvis vi undersøker hele randen, men hopper over det indre? _[1/2]
+```
+
+Hvorfor går det bedre å bruke bare hjørnene når vi skal finne maksimumet i dette eksemplet?
+
 ::: {.reading-step title="Gå i dybden · Hva overser vi hvis vi bare sjekker hjørnene?"}
 
-I koden står koordinatene på hver sin linje. Les tallene som står rett over hverandre som ett punkt. Hvilke verdier går vi glipp av hvis vi bare sjekker hjørnene?
+I koden står koordinatene på hver sin linje. Les tallene som står rett over hverandre som ett punkt. De fire siste punktene er hjørnene. Sammenlign den minste verdien i de to utskriftene.
 
 ```{.pyodide-python}
 #| label: felles-extrema-rectangle-extremes
@@ -185,13 +209,14 @@ print("Bare hjørnene:", verdier[3:])
 
 X, Y = np.meshgrid(np.linspace(0, 3, 49), np.linspace(0, 2, 49))
 ax = plt.axes(projection="3d")
+ax.view_init(elev=42, azim=-60)
 ax.plot_surface(X, Y, f(X, Y), alpha=0.6)
 ax.plot(x, y, verdier, "ro", zorder=5)
 ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
 plt.show()
 ```
 
-`verdier[3:]` begynner på plass nummer fire fordi Python teller fra null. Blant hjørnene er den minste verdien $1$. Bare å sjekke hjørnene ville gitt oss feil minimum.
+`verdier[3:]` begynner på plass nummer fire fordi Python teller fra null. Hvorfor gir det mening å undersøke sidene i tillegg til hjørnene og det indre punktet?
 :::
 
 #### Prøv selv på en ny flate
@@ -201,8 +226,8 @@ plt.show()
 #| partial-credit: true
 #| vars: x
 #| field-labels: Funksjon langs øverste side, x der den deriverte er null
-Vi bytter til $g(x,y)=x^2-xy+y^2$ på kvadratet $0\le x\le 3$, $0\le y\le 3$.
-Finn uttrykket langs den øverste siden.
+Vi undersøker $g(x,y)=x^2-xy+y^2$ på kvadratet $0\le x\le 3$, $0\le y\le 3$.
+På den øverste siden er $y=3$. Skriv funksjonen der som et uttrykk i $x$.
 $g(x,3)=$ __[x**2-3*x+9]
 Den deriverte langs siden er null ved $x=$ _[3/2].
 ```
@@ -245,9 +270,22 @@ Langs sirkelen er $-2\leq x\leq 2$. Kvadratet $x^2$ varierer derfor fra $0$ til 
 
 Husk spissen inne i skiven. Hele skiven har minste verdi $0$ i origo og største verdi $\sqrt{8}$ i de to punktene på $x$-aksen.
 
+Hva skjer med høydene langs kanten når vi halverer radiusen?
+
+```{.math-exercise}
+#| label: felles-extrema-unit-circle-heights
+#| partial-credit: true
+#| field-labels: Minste høyde på sirkelen, Største høyde på sirkelen
+Finn ekstremalverdiene til $f(x,y)=\sqrt{2x^2+y^2}$ langs sirkelen $x^2+y^2=1$. Skriv kvadratrøtter med sqrt, for eksempel sqrt(3).
+Minste høyde er _[1].
+Største høyde er _[sqrt(2)].
+```
+
 ::: {.reading-step title="Gå i dybden · Endre radius og følg høyden langs kanten"}
 
-For å tegne skiven lar vi avstanden $r$ fra sentrum gå fra $0$ til $2$. Vinkelen går én hel runde. Koden tegner en mørk kurve langs randen. Hvor mange ulike steder når den sin største høyde på én runde?
+For å tegne skiven lar vi avstanden $r$ fra sentrum gå fra $0$ til $2$. Vinkelen går én hel runde. Koden tegner en mørk kurve langs randen.
+
+Kjør først med `radius = 2` og deretter med `radius = 1`. Sammenlign de to utskriftene for randen.
 
 ```{.pyodide-python}
 #| label: felles-extrema-disk-extremes
@@ -271,7 +309,7 @@ print("Hele skiven:", Z.min(), Z.max())
 print("Bare randen:", Z[:, -1].min(), Z[:, -1].max())
 ```
 
-Endre `radius` fra `2` til `1`. Hvilke av de fire tallene halveres? Forklar hvorfor minimumet på hele skiven fortsatt ligger i spissen.
+Hvilke av de fire tallene endrer seg? Forklar hvorfor minimumet på hele skiven fortsatt ligger i spissen.
 :::
 
 #### Prøv selv på en større skive
@@ -280,8 +318,7 @@ Endre `radius` fra `2` til `1`. Hvilke av de fire tallene halveres? Forklar hvor
 #| label: felles-extrema-boundary-minimum
 #| partial-credit: true
 #| field-labels: Minste verdi langs sirkelen, Minste verdi på hele skiven
-Nå er radiusen $3$, og vi løfter flaten slik at $g(x,y)=4+\sqrt{2x^2+y^2}$.
-Hva er den minste verdien av $g$?
+Flaten har høyden $g(x,y)=4+\sqrt{2x^2+y^2}$. Finn den minste høyden først på kanten av en skive med radius $3$ og så på hele skiven.
 Langs sirkelen $x^2+y^2=9$ er den _[7].
 På hele skiven $x^2+y^2\leq 9$ er den _[4].
 ```

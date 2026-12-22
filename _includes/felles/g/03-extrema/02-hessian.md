@@ -4,7 +4,7 @@
 
 ### En sadel på skrå
 
-Se på $f(x,y)=x^2+3xy+y^2$. Langs $x$-aksen er $y=0$, så vi ser bare $x^2$. Langs $y$-aksen ser vi bare $y^2$. Begge snittene viser en bunn i origo.
+På flaten $z=x^2+y^2$ fant vi en bunn i origo. Legg til et ledd som avhenger av begge koordinatene. Nå er høyden $f(x,y)=x^2+3xy+y^2$. Langs $x$-aksen er $y=0$, så vi ser bare $x^2$. Langs $y$-aksen ser vi bare $y^2$. Begge snittene viser fortsatt en bunn i origo.
 
 Hva om du går på skrå? Sett $x=t$ og gå like langt i negativ $y$-retning, slik at $y=-t$. Nå bidrar også *kryssleddet* $3xy$.
 
@@ -18,7 +18,7 @@ Du kommer **lavere** enn i origo, uansett hvor lite skritt du tar. Langs $x$-aks
 #| label: felles-extrema-diagonal-section
 #| vars: t
 #| field-labels: Høyde på linjen y lik x
-Gå langs den andre diagonalen. Sett $x=t$ og $y=t$ i $f(x,y)=x^2+3xy+y^2$.
+Flaten har høyden $f(x,y)=x^2+3xy+y^2$. Følg diagonalen $y=x$ gjennom origo. Sett $x=y=t$ og skriv høyden som et uttrykk i $t$.
 $f(t,t)=$ _[5*t**2]
 ```
 
@@ -80,8 +80,8 @@ Når $b=0$, er $\Delta=ac$. Vi kjenner igjen regelen fra [snittene i figuren](#s
 #| partial-credit: true
 #| vars: b
 #| field-labels: Determinant som funksjon av b, Determinant når b er minus to
-I et stasjonært punkt er $f_{xx}=4$, $f_{xy}=b$ og $f_{yy}=3$.
-Skriv determinanten som et uttrykk i $b$.
+I et stasjonært punkt er $f_{xx}=4$, $f_{xy}=f_{yx}=b$ og $f_{yy}=3$.
+Skriv determinanten til hessematrisen som et uttrykk i $b$.
 $\Delta=$ __[12-b**2]
 Hva blir determinanten når $b=-2$? _[8]
 ```
@@ -90,7 +90,7 @@ Hva forteller testen om punktet når $b=-2$? Endrer konklusjonen seg hvis du byt
 
 ### Eksempel 1 – hvor ligger toppen? {#quadratic-peak}
 
-Vi følger hele regnestykket for
+Vi har brukt testen i origo. Nå skal vi finne et stasjonært punkt som ligger et annet sted, avgjøre typen og regne ut høyden. Vi bruker flaten
 
 $$
 f(x,y)=xy-x^2-y^2+x+4y.
@@ -135,9 +135,19 @@ $$
 f(2,3)=2\cdot3-2^2-3^2+2+4\cdot3=7.
 $$
 
+```{.math-exercise}
+#| label: felles-extrema-peak-step
+#| partial-credit: true
+#| field-labels: Høyde etter skrittet, Fall fra toppen
+På flaten $f(x,y)=xy-x^2-y^2+x+4y$ har toppen i $(2,3)$ høyden $7$.
+Gå fra $x=2$ til $x=5/2$ mens du holder $y=3$ fast.
+Ny høyde er _[27/4].
+Hvor mye har høyden falt? Skriv et positivt tall. _[1/4]
+```
+
 ::: {.reading-step title="Gå i dybden · Mål fallet ved siden av toppen"}
 
-Hva tror du koden skriver ut for punktet rett ved siden av toppen? Kjør, og prøv deretter med `steg = 0.1`.
+Sjekk høydene i Python. Hva skjer med fallet når du endrer `steg` fra `0.5` til `0.1`?
 
 ```{.pyodide-python}
 #| label: felles-extrema-quadratic-peak
@@ -159,7 +169,7 @@ ax.set(xlabel="x", ylabel="y", zlabel="Høyde")
 plt.show()
 ```
 
-Det korte skrittet gir mindre fall. Setter vi $x=2+t$ og $y=3$ i formelen, får vi akkurat $7-t^2$.
+Sett $x=2+t$ og $y=3$ i formelen. Hvordan avhenger fallet av skrittlengden $t$?
 :::
 
 ### Egenverdier og krumning {#diagonalisation}
@@ -194,17 +204,19 @@ $$
 
 Her er egenverdien $-1$. Pilen snur og beholder lengden.
 
-Prøv samme regnestykke med den andre pilen.
-
-$$
-\begin{pmatrix}-2&1\\1&-2\end{pmatrix}
-\begin{pmatrix}-1\\1\end{pmatrix}
-=\begin{pmatrix}3\\-3\end{pmatrix}
-=-3\begin{pmatrix}-1\\1\end{pmatrix}.
-$$
-
 Begge pilene har lengde $\sqrt{1^2+1^2}=\sqrt{2}$. Deler vi hver pil på $\sqrt{2}$, får vi en lengdeenhet langs hver av de nye aksene.
 :::
+
+```{.math-exercise}
+#| label: felles-extrema-eigenvector-product
+#| partial-credit: true
+#| field-labels: Første komponent, Andre komponent
+La $H=\begin{pmatrix}-2&1\\1&-2\end{pmatrix}$ og $\vec v=\begin{pmatrix}-1\\1\end{pmatrix}$.
+Gang matrisen med vektoren.
+$H\vec v=$ vec[3,-3]
+```
+
+Hvordan ser du av produktet at $\vec v$ er en egenvektor?
 
 #### Finn egenverdiene for hånd
 
@@ -229,14 +241,10 @@ Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.1](#saddle-slices
 
 #### Sjekk med Python
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
-Vi skriver $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne med egenvektorer hører til én egenverdi. Hvilken egenverdi kommer først?
+Vi skriver $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne i `egenvektorer` hører til én egenverdi. Hvilken av de to linjalene venter du at den første pilen følger?
 
 Skrivemåten `[:, 0]` henter alle radene i den første kolonnen.
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-extrema-hessian-eigenvalues
 import numpy as np
@@ -248,14 +256,25 @@ print("Egenverdier:", egenverdier)
 print("Første pil:", egenvektorer[:, 0])
 print("Andre pil:", egenvektorer[:, 1])
 ```
-:::
-:::::
 
-Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Endre `b` til `3`. Da prøver du en ny hessematrise. Hva forteller fortegnene om et stasjonært punkt med denne matrisen? Sammenlign med $\Delta=4-3^2$.
+Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Hva om vi øker den blandede andrederiverte?
+
+```{.math-exercise}
+#| label: felles-extrema-mixed-eigenvalues
+#| partial-credit: true
+#| field-labels: Minste egenverdi, Største egenverdi, Determinant
+I et stasjonært punkt er hessematrisen $H=\begin{pmatrix}-2&3\\3&-2\end{pmatrix}$.
+Finn egenverdiene til $H$ og regn ut determinanten.
+Minste egenverdi er _[-5].
+Største egenverdi er _[1].
+$\det H=$ _[-5]
+```
+
+Endre `b` fra `1` til `3` i koden og sjekk egenverdiene. Hva forteller fortegnene om punktet? Sammenlign med konklusjonen du får fra determinanten.
 
 #### Hvorfor gir begge metodene samme svar? {#test-justification}
 
-Determinanten er produktet av egenverdiene. I eksemplet vårt gir $(-3)\cdot(-1)=3$ den samme positive determinanten som vi fant da vi klassifiserte toppen.
+Determinanten er produktet av egenverdiene. For toppen i $(2,3)$ med $b=1$ gir $(-3)\cdot(-1)=3$ den samme determinanten som i andrederivertstesten.
 
 ::: {.reading-step title="Gå i dybden · Sammenhengen mellom determinanten og egenverdiene"}
 
@@ -326,9 +345,19 @@ $$
 
 Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
 
+```{.math-exercise}
+#| label: felles-extrema-sine-peak-curve
+#| partial-credit: true
+#| field-labels: y når x er minus én, y når x er én
+På flaten $z=\sin(xy)$ gir alle punktene på kurven $xy=\pi/2$ størst mulig høyde.
+Finn to punkter på denne kurven. Skriv pi for $\pi$.
+Når $x=-1$, er $y=$ _[-pi/2].
+Når $x=1$, er $y=$ _[pi/2].
+```
+
 ::: {.reading-step title="Gå i dybden · Tegn punktene der sinus er størst"}
 
-Hvor på flaten tror du høyden er $1$? Koden markerer to punkter der produktet er $\pi/2$. Bytt `produkt` til `-np.pi/2` og følg punktene.
+Koden markerer de to punktene. Bytt `produkt` til `-np.pi/2`. Hvordan flytter punktene seg i $xy$-planet, og hva skjer med høydene?
 
 ```{.pyodide-python}
 #| label: felles-extrema-sine-product

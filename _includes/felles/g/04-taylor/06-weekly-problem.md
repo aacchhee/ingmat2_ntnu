@@ -1,14 +1,39 @@
 ### Sykkelveien · Hvor langt holder en rett linje? {#bike-error}
 
-Bunnen i [modellen for sykkelveien](felles-03-extrema.qmd#bike-minimum) ligger 1000 mm over referansenivået. Der er stigningen null, så tangenten er vannrett. Vi stiller inn en vannrett laserstråle 1000 mm høyere, altså 2000 mm over referansenivået.
+I [forrige ukes målinger](felles-03-extrema.qmd#bike-minimum) lette vi etter bunnen av sykkelveien. Nå vil vi vite hvor langt vi kan følge den vannrette tangenten der før den avviker fra modellen med mer enn én millimeter.
+
+For å måle avviket setter vi en vannrett laserstråle én meter over tangenten. I bunnen er avstanden opp til strålen 1000 mm. Når veien stiger, blir denne avstanden mindre.
 
 #### 1. Finn grensen på papir
 
-Hvor langt kan du gå fra bunnen før avstanden opp til strålen ifølge modellen blir mindre enn 999 mm?
+Nå måler vi vannrett avstand fra bunnen i stedet for fra det første merket. Hvordan henger [restleddet](#taylor-error) for tangenten sammen med avstanden opp til strålen?
 
-La $s$ være avstanden i meter fra bunnen mot høyre. Modellen gir høyden $1000+5s^2$ mm. Hvordan henger restleddet sammen med avstanden opp til laserstrålen? Prøv å finne grensen for $s$ på papir først.
+```{.math-exercise}
+#| label: felles-taylor-bike-laser-limit
+#| vars: s
+#| field-labels: Avstand til laserstrålen i millimeter, Avstand fra bunnen i meter
+#| partial-credit: true
+La $s$ være vannrett avstand i meter mot høyre fra bunnen av en sykkelvei.
+Modellen gir veihøyden $1000+5s^2$ mm. En vannrett laserstråle ligger 2000 mm over samme referansenivå.
+Skriv den loddrette avstanden fra veien opp til strålen som et uttrykk i $s$.
+$d(s)=$ __[1000-5*s**2] mm
+Hvor langt fra bunnen er det akkurat 999 mm opp til strålen? Svar eksakt. Du kan skrive `sqrt(3)` for $\sqrt{3}$.
+$s=$ _[sqrt(1/5)] m
+```
 
 #### 2. Undersøk avstanden til laserstrålen
+
+```{.math-exercise}
+#| label: felles-taylor-bike-laser-interval
+#| field-labels: Siste avstand med minst 999 mm klaring, Første avstand med under 999 mm klaring
+#| partial-credit: true
+En sykkelvei har høyde $1000+5s^2$ mm. Her er $s$ vannrett avstand i meter mot høyre fra bunnen.
+En laserstråle ligger 2000 mm over samme referansenivå. Vi måler ved $s=0$, $0{,}2$, $0{,}4$, $0{,}5$ og $1$ m.
+Ved hvilket av disse punktene er det for siste gang minst 999 mm opp til strålen? $s=$ _[2/5] m
+Ved hvilket punkt er det for første gang mindre enn 999 mm opp til strålen? $s=$ _[1/2] m
+```
+
+Kontroller de to målepunktene i Python. Hvordan kan du bruke raden med restleddene til å se hvor grensen passeres?
 
 ```{.pyodide-python}
 #| label: felles-taylor-bike-error
@@ -24,7 +49,7 @@ print("Restledd (mm):", np.round(modell - tangent, 2))
 print("Til laseren (mm):", np.round(2000 - modell, 2))
 ```
 
-Hvilke to avstander i tabellen ligger på hver sin side av grensen? Bytt ut `0.5` med `0.45` og sammenlign med svaret ditt fra papir.
+Bytt ut `0.5` med `0.45`. På hvilken side av grensen ligger det nye punktet? Sammenlign med svaret ditt fra papir.
 
 #### 3. Vurder hva modellen kan fortelle
 

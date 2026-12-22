@@ -4,9 +4,11 @@
 
 ### Hvordan måler vi temperaturen på platen? {#electrical}
 
-I [modellen for platen](#match-maps) har mange steder samme temperatur. Hvordan kan vi sjekke modellen i ett bestemt punkt? Vi fester en elektrisk føler der og måler spenningen over den.
+[Temperaturkartet](#match-maps) viser hva vi forventer å måle. La oss sjekke ett punkt. Vi fester en temperaturføler på prøveplaten 1 cm til venstre og 2 cm opp på kartet, i $(-1,2)$. Vi venter til føleren har samme temperatur som platen.
 
-Strømmen gjennom føleren er $0{,}01$ ampere (A). Voltmeteret viser $1{,}10$ volt (V). Vi trenger to regnestykker for å gå fra volt til grader.
+Inne i føleren er det en tynn metalltråd. Jo varmere tråden blir, desto større blir den elektriske motstanden. Sender vi en **fast strøm** gjennom tråden, øker spenningen over den når motstanden øker. Et voltmeter kan derfor fortelle oss noe om temperaturen.
+
+Vi holder strømmen på $0{,}01$ ampere (A). Voltmeteret viser $1{,}10$ volt (V). For å sammenligne med kartet må vi finne motstanden og så regne om til grader.
 
 **1. Finn motstanden.** Ifølge Ohms lov er spenningen $U$ lik strømmen $I$ ganget med motstanden $R$. Vi skriver $U(I,R)=IR$. Deler vi på strømmen, får vi
 
@@ -16,20 +18,29 @@ $$
 
 **2. Finn temperaturen.** Vi har testet føleren i vannbad. I temperaturområdet vi bruker, er motstanden omtrent 100 ohm ved 0 °C og øker med $0{,}4$ ohm for hver grad. De 10 ekstra ohmene svarer til $10/0{,}4=25$ grader. Vi anslår temperaturen til **25 °C**.
 
+Stemmer målingen med kartet?
+
+```{.math-exercise}
+#| label: felles-surfaces-plate-comparison
+#| field-labels: Modellens temperatur, Måling minus modell
+#| partial-credit: true
+Temperaturmodellen for en plate er $T(x,y)=40-(x-1)^2-(y+1)^2$ i °C, med $x$ og $y$ i cm. En føler i $(-1,2)$ måler 25 °C.
+Hvilken temperatur gir modellen i dette punktet? _[27] °C.
+Regn ut målt temperatur minus modellens temperatur. Ta med fortegnet. _[-2] °C.
+```
+
+Hva forteller fortegnet om hvilken temperatur som er høyest? Hvordan ville du undersøkt om avviket er like stort andre steder på platen?
+
 #### Hva bør voltmeteret vise?
 
 Regn nå andre veien. Når temperaturen $T$ er målt i grader celsius, er motstanden i ohm gitt ved $R(T)=100+0{,}4T$. Sett dette uttrykket inn i Ohms lov. Da kan vi beregne spenningen for ulike temperaturer og strømmer.
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
 $$
 U(I,T)=I(100+0{,}4T).
 $$
 
 Temperaturen øker fra 25 til 50 °C. Tror du spenningen blir dobbelt så stor?
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-surfaces-sensor-voltage
 I = 0.01
@@ -38,8 +49,6 @@ for T in [0, 25, 50]:
     U = I*R
     print(T, "°C", round(U, 2), "V")
 ```
-:::
-:::::
 
 `round(U, 2)` avrunder til to desimaler. Les av spenningen ved 0 °C. Hvordan kan denne målingen hjelpe deg å forklare forskjellen mellom de to neste?
 
@@ -49,7 +58,7 @@ Bytt bare strømmen til `0.02`. Hva skjer med spenningene? Bruk formelen til å 
 #| label: felles-surfaces-sensor-reading
 #| field-labels: Motstand i ohm, Temperatur i grader
 #| partial-credit: true
-Nå viser voltmeteret $2{,}32$ V mens strømmen er $0{,}02$ A.
+I en temperaturføler er spenningen $U=2{,}32$ V og strømmen $I=0{,}02$ A. Motstanden $R$ måles i ohm og temperaturen $T$ i °C.
 Finn først motstanden $R=U/I$. _[116] ohm.
 Bruk så $R=100+0{,}4T$. Hvilken temperatur måler vi? _[40] °C.
 ```
@@ -84,7 +93,7 @@ der $x$ er kjørelengden i km og $n$ er antall stopp. Antallet stopp må være e
 #| label: felles-surfaces-delivery-budget
 #| field-labels: Kostnad for stopp, Kjørelengde
 #| partial-credit: true
-Du har 400 kr og må gjøre 6 stopp. Bruk $K(x,n)=10x+50n$.
+En tur på $x$ km med $n$ stopp koster $K(x,n)=10x+50n$ kr. Du har 400 kr og må gjøre 6 stopp.
 Hva koster stoppene alene? _[300] kr.
 Hvor langt kan du da kjøre for resten av pengene? _[10] km.
 ```
@@ -97,7 +106,7 @@ For en bestemt mengde luft gir den ideelle gassloven modellen $p(T,V)=kT/V$. Her
 
 ### Kart og felt {#maps-fields}
 
-Velg et sted på et kart. Er det nok med ett tall for å beskrive det vi vil vite der?
+På prøveplaten var ett tall nok for hvert sted, nemlig temperaturen. Hva om vi i stedet vil beskrive en farge eller en bevegelse?
 
 #### Informatikk · verdien i en piksel {#computer-science}
 
@@ -121,4 +130,16 @@ Tenk deg to filmer av bekken. Den ene følger korken. Den andre viser alle pilen
 
 På et turkart ser vi to nivåkurver med 5 meter i høydeforskjell. To stier går fra den nedre kurven til den øvre. Målt vannrett er det 100 meter langs den ene stien og 25 meter langs den andre.
 
-Den første stiger i gjennomsnitt $5/100=0{,}05$, altså 5 %. Den andre stiger $5/25=0{,}20$, altså 20 %. Den andre stien er fire ganger så bratt i gjennomsnitt. I [neste kapittel](felles-02-partials.qmd#slope) skal vi finne stigningen på et bestemt sted.
+For å sammenligne stiene deler vi høydeforskjellen på den vannrette avstanden. Ganger vi resultatet med 100, får vi stigningen i prosent.
+
+```{.math-exercise}
+#| label: felles-surfaces-trail-grades
+#| field-labels: Lang sti, Kort sti, Forhold mellom stigningene
+#| partial-credit: true
+To stier stiger begge 5 m. Finn gjennomsnittlig stigning i prosent ved å dele høydeforskjellen på vannrett avstand og gange med 100.
+Med 100 m vannrett avstand er stigningen _[5] %.
+Med 25 m vannrett avstand er stigningen _[20] %.
+Hvor mange ganger så bratt er den korte stien som den lange i gjennomsnitt? _[4]
+```
+
+Selv på en slak sti kan det være en bratt kneik. I [neste kapittel](felles-02-partials.qmd#slope) skal vi finne stigningen på et bestemt sted.

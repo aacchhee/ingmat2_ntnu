@@ -10,7 +10,7 @@ Gjett hvor høyt spissen treffer skålen. Velg **Senk spissen** og se hva høyde
 
 {{< include /_includes/felles/g/01-surfaces/probe.html >}}
 
-Den oransje streken viser høyden. Den går loddrett fra spissen ned til samme nivå som bunnen.
+Etter målingen viser den oransje streken høyden. Den går loddrett fra spissen ned til samme nivå som bunnen. Der skålen skjuler streken, er den stiplet. Drei skålen og se hva som skjer.
 
 Bytt om de to målene med skyveknappene. Blir høyden større, mindre eller den samme når du måler **2 cm til høyre** og **1 cm fram**?
 
@@ -42,7 +42,7 @@ Les $f(1,2)$ som «høyden når $x$ er 1 og $y$ er 2». Bokstavene $x$ og $y$ ka
 #| label: felles-surfaces-probe-height
 #| field-labels: Høyde til venstre, Høyde rett fram
 #| partial-credit: true
-Flytt spissen til venstre for midten. Husk at $(-2)^2=(-2)\cdot(-2)$.
+Høyden i skålen er $f(x,y)=x^2+y^2$. Alle mål er i cm. Flytt spissen 2 cm til venstre og 1 cm fram fra midten.
 $f(-2,1)=$ _[5] cm.
 Skyv deretter spissen inn til $x=0$ uten å endre $y$.
 $f(0,1)=$ _[1] cm.
@@ -52,16 +52,12 @@ $f(0,1)=$ _[1] cm.
 
 Du kan kjøre koden her på siden. Se [Python i nettleseren](guide-00-python.qmd#run) hvis du trenger hjelp til å komme i gang.
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
 Hold $y=2$ fast. Hvilke av stedene med $x=-1$, $0$ og $1$ tror du har samme høyde?
 
 I Python skriver vi $x^2$ som `x**2`.
 
 Les én linje om gangen. `def` gir regelen et navn. `return` gir resultatet tilbake. `print` viser det.
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-surfaces-point-height
 def skaal(x, y):
@@ -70,10 +66,17 @@ def skaal(x, y):
 for x in [-1, 0, 1]:
     print(x, skaal(x, 2))
 ```
-:::
-:::::
 
-Løkken `for` bruker én $x$-verdi om gangen. Les av $x$ i første kolonne og høyden i den andre. Bytt ut `2` med `0` i den siste linjen. Hvor mange centimeter lavere kommer spissen i hver av de tre posisjonene? Se på leddet $y^2$ for å forklare svaret.
+Løkken `for` bruker én $x$-verdi om gangen. Les av $x$ i første kolonne og høyden i den andre. Bytt ut `2` med `0` i den siste linjen. Sammenlign utskriftene.
+
+```{.math-exercise}
+#| label: felles-surfaces-height-drop
+#| field-labels: Fall i høyde
+I skålen er høyden $z=x^2+y^2$, målt i cm. Hold $x$ fast og flytt spissen fra $y=2$ til $y=0$.
+Hvor mange centimeter lavere kommer spissen? _[4] cm.
+```
+
+Hvordan ser du av formelen at fallet blir det samme for alle tre verdiene av $x$?
 
 Husker du de to målingene i skålen? Vi får $f(1,2)=f(2,1)$ fordi vi kvadrerer begge tallene. Kan vi alltid bytte om koordinatene? Prøv med $g(x,y)=x^2+2y$. Hvilket tall skal kvadreres i $g(1,2)$, og hvilket i $g(2,1)$?
 
@@ -93,8 +96,8 @@ Ved $(2,2)$ får vi $r^2=8$. Siden $8<3^2$, er avstanden mindre enn 3 cm. Vi er 
 #| label: felles-surfaces-rim-reach
 #| field-labels: Avstand fra midten, Høyde over bunnen
 #| partial-credit: true
-Ved $(1,2)$ er høyden $1^2+2^2=5$. Skriv for eksempel `sqrt(3)` for $\sqrt{3}$.
-Hvor langt fra midten er punktet sett ovenfra? _[sqrt(5)] cm.
+I en skål er høyden $z=x^2+y^2$. Alle mål er i cm. Spissen er i $(1,2)$ sett ovenfra. Skriv for eksempel `sqrt(3)` for $\sqrt{3}$.
+Hvor langt fra midten $(0,0)$ ligger spissen på kartet? _[sqrt(5)] cm.
 En annen skål følger samme formel og har radius 4 cm. Hvor høyt over bunnen ligger kanten på denne skålen? _[16] cm.
 ```
 
@@ -117,11 +120,11 @@ Les $\in$ som «tilhører» og streken $\mid$ som «slik at». Her står det «a
 
 Vi skriver $f\colon D_f\to\mathbb R$. Til venstre for pila står definisjonsmengden. Til høyre står verdiområdet. Funksjonen gir ett tall, en *skalar*, for hvert punkt. Vi kaller den derfor en **skalar funksjon**.
 
-Temperaturen $T(x,y,z)$ i et rom er også en skalar funksjon. Her trenger vi **tre** koordinater for å angi stedet. Svaret er fortsatt ett tall, temperaturen i grader celsius.
+Hva om vi løfter målespissen fra skålen og måler lufttemperaturen rundt den? Da trenger vi også høyden for å angi stedet. Temperaturen $T(x,y,z)$ er fortsatt ett tall, målt i grader celsius.
 
 #### Tre målinger og to ulike svar {#finite-sets}
 
-La oss begrense målingene til de tre stedene fra kodevinduet med $y=2$. Nå består definisjonsmengden av $(-1,2)$, $(0,2)$ og $(1,2)$. Det er en *endelig mengde*. Høydene blir $5$, $4$ og $5$ cm. Siden vi tar med hver verdi bare én gang, er verdimengden $\{4,5\}$.
+Tilbake i skålen måler vi nå høyden bare på de tre stedene fra kodevinduet med $y=2$. Nå består definisjonsmengden av $(-1,2)$, $(0,2)$ og $(1,2)$. Det er en *endelig mengde*. Høydene blir $5$, $4$ og $5$ cm. Siden vi tar med hver verdi bare én gang, er verdimengden $\{4,5\}$.
 
 Kan du bruke høyden alene til å finne stedet? Når måleren viser 4 cm, vet du hvor spissen er. Når den viser 5 cm, står du igjen med to muligheter.
 
@@ -156,9 +159,20 @@ Hva står under rottegnet etter innsetting? _[x-4]
 Gå til $x=5$. Hva blir $q(5,-2)$? _[-2]
 ```
 
+Hva endrer seg når kvadratroten er selve høyden og ikke står i en nevner?
+
+```{.math-exercise}
+#| label: felles-surfaces-roof-domain
+#| field-labels: Under roten i første punkt, Under roten i andre punkt
+#| partial-credit: true
+Høyden på et kuppeltak er $z=\sqrt{4-x^2-y^2}$. Regn ut tallet **under rottegnet**, også når tallet er negativt.
+Ved $(1,1)$ får du _[2].
+Ved $(2,1)$ får du _[-1].
+```
+
 ::: {.reading-step title="Gå i dybden · Hvor slutter flaten?"}
 
-Tenk deg et kuppeltak med høyde $z=\sqrt{4-x^2-y^2}$. Hvorfor mangler det tak over hjørnene på kartet? Prøv først $(1,1)$ og deretter $(2,1)$ med **Sett punkt** under kartet. Hva står under rottegnet på de to stedene?
+Tenk deg et kuppeltak med høyde $z=\sqrt{4-x^2-y^2}$. Hvorfor mangler det tak over hjørnene på kartet? Prøv først $(1,1)$ og deretter $(2,1)$ med **Sett punkt** under kartet. Sammenlign det du ser med det du får når du setter inn koordinatene i formelen.
 
 ```{.jsxgraph #surface-dome scene="explorer" expression="sqrt(4-x^2-y^2)" x="1" y="1" fallback="En halvkule og kartet over den på området fra −2 til 2 langs begge aksene. Undersøk hvor kvadratroten av 4 − x² − y² er definert."}
 ```
@@ -170,17 +184,29 @@ Du kan tegne egne flater i [matematikkverkstedet](guide-00-python.qmd#surface-ex
 
 ### Fra et sted til en forflytning {#linear-maps}
 
-Tilbake på verkstedet vil vi styre målespissen med to motorer. Nå skal vi beregne hvor langt spissen flytter seg i to retninger. Ett trinn med den første flytter den 1 mm til høyre og 1 mm fram. Ett trinn med den andre flytter den 1 mm til høyre og 1 mm bakover.
+Til nå har vi valgt hvor vi vil måle. Hvordan får vi spissen dit? På verkstedet flytter to motorer spissen på skrå. Se bevegelsen ovenfra. Nå måler vi i **millimeter**.
 
-Kjører vi den første 3 trinn og den andre 1 trinn, flytter vi oss $3+1=4$ mm til høyre og $3-1=2$ mm fram.
+- Motor 1 flytter spissen 1 mm til høyre og 1 mm fram per trinn.
+- Motor 2 flytter spissen 1 mm til høyre og 1 mm bakover per trinn.
 
-La $a$ og $b$ være antall trinn for hver motor. Vi kan skrive hele forflytningen i millimeter som et par
+Kjør motor 1 tre trinn. Før du kjører motor 2 ett trinn, gjett hva som skjer med avstanden framover. Følg pilene og se hvilke tall som endrer seg.
+
+{{< include /_includes/felles/g/01-surfaces/motors.html >}}
+
+Les av forflytningen i figuren. Begge motorene har flyttet spissen mot høyre, til sammen $3+1=4$ mm. Det siste trinnet gikk samtidig 1 mm bakover. Da står vi $3-1=2$ mm foran startpunktet.
+
+La $a$ være antall trinn med motor 1 og $b$ antall trinn med motor 2.
+
+- **Mot høyre** bidrar begge motorene med 1 mm per trinn. Vi legger sammen og får $a+b$.
+- **Framover** virker motorene hver sin vei. Vi trekker fra trinnene som går bakover og får $a-b$. Er tallet negativt, har spissen flyttet seg bakover.
+
+Vi skriver forflytningen som et par med antall millimeter mot høyre først og antall millimeter framover sist.
 
 $$
 L(a,b)=(a+b,a-b).
 $$
 
-Et slikt par som forteller hvor langt og i hvilken retning vi flytter oss, kalles en **vektor**. Tenk på en pil fra start til slutt. Pila $(4,2)$ har lengde $\sqrt{4^2+2^2}=\sqrt{20}$ mm, igjen ved Pytagoras. Lengden kalles også vektorens *norm*.
+Et slikt par som forteller hvor langt og i hvilken retning vi flytter oss, kalles en **vektor**. Tenk på en pil fra start til slutt. I forsøket fikk vi $L(3,1)=(4,2)$. Pila $(4,2)$ har lengde $\sqrt{4^2+2^2}=\sqrt{20}$ mm, igjen ved Pytagoras. Lengden kalles også vektorens *norm*.
 
 Funksjonen $L$ er *vektorvaluert*. Den gir én pil som svar, og begge tallene trengs for å beskrive pila.
 
@@ -188,7 +214,7 @@ Funksjonen $L$ er *vektorvaluert*. Den gir én pil som svar, og begge tallene tr
 #| label: felles-surfaces-motor-displacement
 #| field-labels: Mot høyre, Framover
 #| partial-credit: true
-Begge motorene går 2 trinn. Bruk $L(a,b)=(a+b,a-b)$.
+Motor 1 går $a$ trinn og motor 2 går $b$ trinn. Forflytningen $L(a,b)=(a+b,a-b)$ viser antall millimeter mot høyre og framover, i den rekkefølgen. Begge motorene går 2 trinn.
 Hvor langt flytter spissen seg mot høyre? _[4] mm.
 Hvor langt flytter den seg framover? _[0] mm.
 ```
@@ -197,7 +223,7 @@ Hvor langt flytter den seg framover? _[0] mm.
 
 Vi kaller $L$ en **lineær avbildning** fordi den har to egenskaper.
 
-- Dobler vi begge motortallene, får vi $(8,4)$ i stedet for $(4,2)$. Pila blir dobbelt så lang. Mer generelt får vi samme resultat enten vi ganger begge motortallene med en faktor først, eller ganger begge tallene i svaret med den samme faktoren etterpå.
+- Dobler vi trinntallene fra $(2,1)$ til $(4,2)$, får vi $(6,2)$ i stedet for $(3,1)$. Pila blir dobbelt så lang. Mer generelt får vi samme resultat enten vi ganger begge motortallene med en faktor først, eller ganger begge tallene i svaret med den samme faktoren etterpå.
 - Kjører vi først motorene med innstillingene $(3,1)$ og deretter $(1,1)$, får vi pilene $(4,2)$ og $(2,0)$. Til sammen flytter vi oss $(6,2)$. Vi får samme svar om vi summerer innstillingene først, for $L(4,2)=(6,2)$.
 
 Disse to reglene gjelder for alle innstillinger i modellen, også for brøkdeler av trinn. Et negativt antall trinn betyr at motoren går motsatt vei. Ganger vi begge tallene med $-2$, blir pila dobbelt så lang og peker motsatt vei.

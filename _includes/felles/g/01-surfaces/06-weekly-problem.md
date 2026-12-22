@@ -1,5 +1,7 @@
 ### Sykkelveien · Hvor ligger dammen? {#bike-readings}
 
+På verkstedet kjente vi formelen for skålens høyde. Hvordan finner vi bunnen når vi bare har målinger?
+
 Etter regn blir det stående vann langs kanten av en sykkelvei. Før kommunen legger ny asfalt, vil den vite hvor søkket ligger. Vi setter et merke for hver meter målt vannrett langs kanten og bruker en laser til å måle høydene over et fast referansenivå.
 
 Her er fem **simulerte målinger**, avrundet til nærmeste millimeter.
@@ -14,7 +16,16 @@ Her er fem **simulerte målinger**, avrundet til nærmeste millimeter.
 
 #### 1. Les målingene
 
-Hvilket merke ligger lavest? Hvor mye lavere ligger det enn det første?
+```{.math-exercise}
+#| label: felles-surfaces-bike-lowest
+#| field-labels: Avstand fra start, Høydeforskjell
+#| partial-credit: true
+Ved 0, 1, 2, 3 og 4 m langs sykkelveien er de målte høydene henholdsvis 1016, 1004, 1000, 1007 og 1024 mm.
+Hvor langt fra start er det laveste **målte** punktet? _[2] m.
+Hvor mange millimeter lavere ligger det enn startpunktet? _[16] mm.
+```
+
+Kan du ut fra disse målingene være sikker på hvor selve bunnen ligger?
 
 #### 2. Tegn høydeprofilen
 

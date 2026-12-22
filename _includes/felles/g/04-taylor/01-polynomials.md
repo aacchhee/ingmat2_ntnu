@@ -4,6 +4,8 @@
 
 ### Hvor lang blir siden?
 
+I [kapittel 3](felles-03-extrema.qmd#zero-gradient) brukte vi stigningstallet til å finne mulige topper og bunner. Nå skal vi bruke det til å anslå hvor mye en lengde endrer seg.
+
 En kvadratisk plate har areal $1\ \mathrm{m}^2$. Hver side er én meter. Vi vil lage en ny kvadratisk plate med **10 prosent større areal**. Hvor mye lengre må hver side bli?
 
 Prøv med 10 cm ekstra. Arealet blir $1{,}10\cdot 1{,}10=1{,}21$ kvadratmeter. Det er for mye. Hva om vi prøver med halvparten?
@@ -11,7 +13,7 @@ Prøv med 10 cm ekstra. Arealet blir $1{,}10\cdot 1{,}10=1{,}21$ kvadratmeter. D
 ```{.math-exercise}
 #| label: felles-taylor-square-area
 #| field-labels: Areal i kvadratmeter
-Siden er nå $1{,}05$ m. Bruk punktum som desimaltegn i svarfeltet.
+En kvadratisk plate har sidelengde $1{,}05$ m. Finn arealet. Bruk punktum som desimaltegn i svarfeltet.
 Arealet er _[441/400] $\mathrm{m}^2$.
 ```
 
@@ -50,21 +52,18 @@ Prøv metoden på en mindre plate før du sjekker begge lengdene i Python.
 #| label: felles-taylor-signed-step
 #| field-labels: Steg fra utviklingspunktet, Sidelengde i meter
 #| partial-credit: true
-Vi reduserer arealet fra $1$ til $0{,}96$ kvadratmeter. Bruk punktum i svarene.
-Hvor stort er steget? $h=$ _[-1/25]
-Hvilken sidelengde gir tangenten? $1+h/2=$ _[49/50] m
+En kvadratisk plate har areal $x$ i kvadratmeter og sidelengde $\sqrt{x}$ i meter.
+Vi reduserer arealet fra $x_0=1$ til $x=0{,}96$. Bruk punktum i svarene.
+Finn steget med fortegn. $h=x-x_0=$ _[-1/25] $\mathrm{m}^2$
+Hvilken sidelengde gir tangenten ved $x_0$? $1+h/2=$ _[49/50] m
 ```
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
 **Hvor mange millimeter bommer vi?**
 
 Koden regner ut kvadratroten og trekker fra anslaget. Vi ganger med 1000 for å gå fra meter til millimeter.
 
 Stigningstallet til kvadratroten avtar når $x$ øker. Hvilket fortegn venter du på avviket?
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-taylor-side-length
 from math import sqrt
@@ -76,8 +75,6 @@ avvik_mm = (sqrt(x) - p1)*1000
 print("Anslag i meter:", p1)
 print("Avvik i mm:", round(avvik_mm, 3))
 ```
-:::
-:::::
 
 Les av avviket ved `x = 1.1` og sammenlign med grensen på én millimeter. Bytt til `x = 0.96`. Steget skifter fortegn. Gjør avviket det samme?
 
@@ -129,7 +126,8 @@ Produktet skrives $3!$ og leses «tre fakultet». Derfor deler vi den tredjederi
 ```{.math-exercise}
 #| label: felles-taylor-cubic-coefficient
 #| field-labels: Koeffisient foran tredje potens
-For $f(x)=\sqrt{x}$ er $f^{(3)}(1)=3/8$. Hvilket tall skal stå foran $h^3$?
+Vi lager Taylorpolynomet av tredje orden til $f(x)=\sqrt{x}$ rundt $x_0=1$. Sett $h=x-1$.
+Vi vet at $f^{(3)}(1)=3/8$. Hvilket tall skal stå foran $h^3$ i polynomet?
 $c=$ _[1/16]
 ```
 
@@ -145,20 +143,21 @@ Les $\sum$ som «legg sammen». Start med $j=0$, der $f^{(0)}$ betyr $f$ og ledd
 
 #### Fra sum til løkke i Python
 
-For $f(x)=e^x$ får vi $e^x$ hver gang vi deriverer. Ved $x_0=0$ er alle verdiene lik 1. Et Taylorpolynom rundt null kalles også et *Maclaurinpolynom*.
+Hvordan kan vi få Python til å legge sammen leddene? Vi prøver med $f(x)=e^x$, som gir oss det samme uttrykket hver gang vi deriverer. Ved $x_0=0$ er alle verdiene lik 1. Et Taylorpolynom rundt null kalles også et *Maclaurinpolynom*.
 
 $$
 P_k(x)=\sum_{j=0}^k\frac{x^j}{j!},\qquad P_2(x)=1+x+\frac{x^2}{2}.
 $$
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
-Regn ut $P_2(2)$ før du kjører koden.
+```{.math-exercise}
+#| label: felles-taylor-exp-second-order
+#| field-labels: Anslag for eksponentialfunksjonen
+Taylorpolynomet av andre orden til $e^x$ rundt null er $P_2(x)=1+x+x^2/2$.
+Hvilket anslag gir det for $e^2$? $P_2(2)=$ _[5]
+```
 
 `range(k + 1)` gir heltallene fra 0 til og med `k`. Variabelen `anslag` tar vare på summen så langt. Finn igjen potensen og fakultetet i linjen som regner ut `ledd`.
-:::
 
-::: {.g-col-12 .g-col-lg-7}
 ```{.pyodide-python}
 #| label: felles-taylor-exp-sum
 from math import exp, factorial
@@ -172,14 +171,24 @@ for j in range(k + 1):
     print("Orden", j, "gir", anslag)
 print("Absolutt feil:", abs(exp(x) - anslag))
 ```
-:::
-:::::
 
 Øk `k` fra 2 til 7. Hva skjer med feilen? Behold så `k = 7` og sett `x = 6`. Se på hvor mye det siste leddet endrer summen. Hvorfor kan vi trenge flere ledd når vi går lenger fra null?
 
 ### Hvor nøyaktig er anslaget? {#accuracy}
 
-Gå tilbake til platen. Bruk tallet du fant foran $h^3$ til å legge ett ledd til $P_2(1{,}1)$. Sammenlign med anslagene i tabellen. Avvikene er avrundet.
+Gå tilbake til platen. Kan tredjegradsleddet gjøre avviket i sidelengden enda mindre?
+
+```{.math-exercise}
+#| label: felles-taylor-cubic-correction
+#| field-labels: Endring i anslått sidelengde i millimeter
+En kvadratisk plate har areal $x$ i kvadratmeter og sidelengde $\sqrt{x}$ i meter.
+Vi går fra $x_0=1$ til $x=1{,}1$. Sett $h=x-1$.
+Finn tredjegradsleddet i Taylorpolynomet til $f(x)=\sqrt{x}$ rundt $x_0=1$. Bruk $f^{(3)}(1)=3/8$.
+Hvor mye endres anslaget når vi tar med dette leddet? Oppgi endringen med fortegn i millimeter.
+$P_3(1{,}1)-P_2(1{,}1)$ svarer til _[1/16] mm.
+```
+
+Sammenlign anslagene i tabellen. Avvikene er avrundet.
 
 | Orden | Anslag i meter | Riktig lengde minus anslag i mm |
 |:--|--:|--:|
@@ -189,9 +198,22 @@ Gå tilbake til platen. Bruk tallet du fant foran $h^3$ til å legge ett ledd ti
 
 Her kommer vi innenfor én millimeter med andre orden. Nær utviklingspunktet gir flere ledd ofte et bedre anslag. Lenger unna kan feilen øke når vi tar med et ledd til.
 
+Prøv den naturlige logaritmen for å se hva som kan skje når vi går langt fra utviklingspunktet.
+
+```{.math-exercise}
+#| label: felles-taylor-log-estimates
+#| field-labels: Anslag av første orden, Anslag av andre orden
+#| partial-credit: true
+For $f(x)=\ln x$ rundt $x_0=1$ har vi $P_1(x)=x-1$ og $P_2(x)=(x-1)-(x-1)^2/2$.
+Hva gir de to anslagene ved $x=3$?
+$P_1(3)=$ _[2] og $P_2(3)=$ _[0]
+```
+
+Sammenlign avstanden fra hvert anslag til $\ln 3\approx1{,}099$. Hvilket anslag treffer best her?
+
 ::: {.reading-step title="Gå i dybden · Når gir tangenten et bedre anslag enn andre orden?"}
 
-Prøv den naturlige logaritmen $f(x)=\ln x$ med $x_0=1$. Siden $f'(x)=1/x$ og $f''(x)=-1/x^2$, får vi $f(1)=0$, $f'(1)=1$ og $f''(1)=-1$.
+Vi følger de to anslagene for $\ln x$ fra utviklingspunktet $x_0=1$ ut til $x=3$. Siden $f'(x)=1/x$ og $f''(x)=-1/x^2$, får vi $f(1)=0$, $f'(1)=1$ og $f''(1)=-1$.
 
 $$
 P_1(x)=x-1,\qquad P_2(x)=(x-1)-\frac{(x-1)^2}{2}.
@@ -236,14 +258,14 @@ plt.legend()
 plt.show()
 ```
 
-Les av begge anslagene ved $x=3$. Sammenlign avstanden fra hvert anslag til $\ln 3\approx1{,}099$. Et ekstra ledd hjelper ofte nær utviklingspunktet. Langt unna kan det gjøre anslaget dårligere.
+Finn igjen anslagene ved $x=3$ i figuren. Hva skjer med avstanden til grafen for $\ln x$ når du følger kurvene tilbake mot $x=1$?
 :::
 
 ::: {.reading-step title="Gå i dybden · Hva om vi fortsetter uten å stoppe?"}
 
 Når vi fortsetter med alle leddene, får vi en *Taylorrekke*. Med startpunkt null kalles den en *Maclaurinrekke*. For $e^x$ kan vi komme så nær funksjonsverdien vi vil for hvert fast $x$ ved å ta med nok ledd. Andre rekker virker bare på et begrenset intervall.
 
-Se på rekken $1+x/2+x^2/4+x^3/8+\cdots$. Vi ganger med $x/2$ for å få neste ledd. Dette er en geometrisk rekke. Når $-2<x<2$, er summen
+For å se hvorfor avstanden fra null betyr noe, tar vi en rekke der forholdet mellom leddene er lett å se. I $1+x/2+x^2/4+x^3/8+\cdots$ ganger vi med $x/2$ for å få neste ledd. Dette er en geometrisk rekke. Når $-2<x<2$, er summen
 
 $$
 \frac{1}{1-x/2}=\frac{2}{2-x}.
@@ -252,4 +274,4 @@ $$
 Ved $x=1$ får vi $1+1/2+1/4+\cdots$, som nærmer seg 2. Ved $x=3$ får vi derimot $1+1{,}5+2{,}25+\cdots$. Leddene blir større og større. Uansett hvor mange vi tar med, kan vi aldri komme nær funksjonsverdien $2/(2-3)=-2$.
 :::
 
-Vi brukte en kalkulator for å finne avvikene i tabellen. I [fane 4.2](#remainder) skal vi finne en grense for feilen **uten** å kjenne kvadratroten på forhånd.
+For å finne avvikene i tabellen måtte vi kjenne den riktige sidelengden. I [fane 4.2](#remainder) skal vi finne en grense for feilen **uten** å kjenne kvadratroten på forhånd.

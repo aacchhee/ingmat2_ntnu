@@ -6,9 +6,9 @@ Denne fanen er en fordypning. Du kan gå rett til [andrederiverte](#second-deriv
 
 ### Temperatur langs en flyrute {#drone-temperature}
 
-I bakken skilte vi mellom høydeendring per meter og per sekund. Nå gjør vi det samme med temperatur.
+I bakken skilte vi mellom høydeendring per meter og per sekund. Nå bruker vi temperaturgradienten til å finne hvor raskt temperaturen på et termometer endrer seg når vi flytter det.
 
-En drone flyr over et anlegg. Der den er nå, blir lufta $0{,}2$ grader varmere per meter mot øst og $0{,}1$ grader kaldere per meter mot nord. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
+En drone flyr i fast høyde over et anlegg. Der den er nå, blir lufta $0{,}2$ grader varmere per meter mot øst og $0{,}1$ grader kaldere per meter mot nord. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
 
 Dronen flyr 3 meter østover og 4 meter nordover per sekund. Tror du termometeret om bord viser stigende eller synkende temperatur?
 
@@ -29,7 +29,7 @@ $$
 F(t)=f\big(x(t),y(t)\big).
 $$
 
-Først bruker vi tiden til å finne posisjonen. Så bruker vi posisjonen til å finne temperaturen. Vi har satt sammen funksjoner. **Kjerneregelen** sier at vi skal ta med ett bidrag fra hver koordinat som endrer seg. For deriverbare funksjoner får vi
+Først bruker vi tiden til å finne posisjonen. Så bruker vi posisjonen til å finne temperaturen. Vi har satt sammen funksjoner. **Kjerneregelen** sier at vi skal ta med ett bidrag fra hver koordinat som endrer seg. Når temperaturen er en differensierbar funksjon av stedet og banen er deriverbar, får vi
 
 $$
 F'(t)=f_x\big(x(t),y(t)\big)x'(t)
@@ -42,14 +42,16 @@ Hvis høyden $z$ også endrer seg, kommer bidraget $f_z\,z'(t)$ i tillegg. Derfo
 
 ```{.math-exercise}
 #| label: felles-partials-drone-descent
-Dronen flyr 3 m/s østover, 4 m/s nordover og 2 m/s nedover.
-Lufta blir $0{,}2$ grader varmere per meter østover, $0{,}1$ grader kaldere per meter nordover og $0{,}05$ grader kaldere per meter oppover.
-Hvor fort endrer temperaturen på termometeret seg nå? _[3/10] °C/s
+En drone flyr 3 m/s østover, 4 m/s nordover og 2 m/s nedover. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
+Der dronen er nå, blir lufta $0{,}2$ °C varmere per meter østover, $0{,}1$ °C kaldere per meter nordover og $0{,}05$ °C kaldere per meter oppover.
+Hvor fort endrer temperaturen på dronens termometer seg akkurat nå? Ta med fortegnet. _[3/10] °C/s
 ```
 
 ### En sirkelbane, to regnemåter {#circle-path}
 
-La dronen fly i en sirkel med radius én meter. Med $t$ målt i sekunder og vinkelen i radianer bruker vi
+Når vi kjenner både banen og temperaturen som funksjon av stedet, kan vi kontrollere kjerneregelen ved å regne på to måter.
+
+La dronen fly i en vannrett sirkel med radius én meter. Vi måler $x$ mot øst og $y$ mot nord i meter. Vinkelen øker med én radian per sekund mot klokka. Med $t$ i sekunder er banen
 
 $$
 x(t)=\cos t,\qquad y(t)=\sin t.
@@ -69,7 +71,16 @@ $$
 
 Vi får $F(t)=15+2\cos^2 t+\sin t$. Bruker vi kjerneregelen for én variabel på $2\cos^2t$, får vi $4\cos t\cdot(-\sin t)$. Den deriverte av $\sin t$ er $\cos t$. Begge måter gir altså samme svar.
 
-Ved $t=0$ bidrar bare bevegelsen nordover, og temperaturen stiger med 1 °C/s. Hva tror du skjer på motsatt side av sirkelen? Bytt `t = 0` med `t = pi`. Sammenlign svarene fra formelen og fra to målinger med kort tid imellom.
+Ved $t=0$ bidrar bare bevegelsen nordover, og temperaturen stiger med 1 °C/s. Hva skjer på motsatt side av sirkelen?
+
+```{.math-exercise}
+#| label: felles-partials-circle-opposite
+En drone flyr langs $x(t)=\cos t$, $y(t)=\sin t$. Posisjonen måles i meter, tiden $t$ i sekunder og vinkelen i radianer. Lufttemperaturen i °C er $f(x,y)=15+2x^2+y$.
+Temperaturen som dronen måler, er $F(t)=f(x(t),y(t))$. Hvor fort endrer den seg ved $t=\pi$? Ta med fortegnet.
+$F'(\pi)=$ _[-1] °C/s
+```
+
+Kjør koden først med `t = 0` og så med `t = pi`. Sammenlign svarene fra formelen og fra to målinger med kort tid imellom. Hvordan forklarer flyretningen forskjellen mellom de to stedene?
 
 ```{.pyodide-python}
 #| label: felles-partials-circle-temperature
@@ -88,7 +99,7 @@ print("Fra målingene (°C/s)", fra_malinger)
 
 ::: {.reading-step title="Gå i dybden · Polarkoordinater og Jacobimatrisen"}
 
-Tenk deg at radaren gir avstand $r$ og vinkel $\theta$ i stedet for $x$ og $y$. Vi vil vite hvor mye temperaturen endres når vi endrer bare $r$, eller bare $\theta$. Vi bruker polarkoordinatene
+På sirkelbanen er avstanden til sentrum fast, mens vinkelen endrer seg. Tenk deg at en radar i sentrum gir oss nettopp avstand $r$ og vinkel $\theta$. Vi vil vite hvor mye temperaturen endres når vi endrer bare $r$, eller bare $\theta$. Vi bruker polarkoordinatene
 
 $$
 x=r\cos\theta,\qquad y=r\sin\theta.
@@ -125,5 +136,5 @@ $$
 \end{pmatrix}.
 $$
 
-Prøv $T(r,\theta)=\cos\theta$. Da er $T_r=0$ og $T_\theta=-\sin\theta$. Første kolonne gir $f_x=\sin^2\theta/r$. Den andre gir $f_y=-\sin\theta\cos\theta/r$.
+Vi prøver den inverse matrisen på en enklere temperaturmodell som bare avhenger av retningen, $T(r,\theta)=\cos\theta$. Da er $T_r=0$ og $T_\theta=-\sin\theta$. Første kolonne gir $f_x=\sin^2\theta/r$. Den andre gir $f_y=-\sin\theta\cos\theta/r$.
 :::

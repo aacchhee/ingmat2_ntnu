@@ -82,7 +82,7 @@ og få tilbakemelding.{practice}{note}
 {tables(modules)}
 ## Matematikkverksted {{#arbeid-med-python}}
 
-[Utforsk flater](pages/{GUIDE.name}#surface-explorer) i 3D eller [prøv Python](pages/{GUIDE.name}#run) i nettleseren.
+[Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
@@ -309,7 +309,8 @@ def check(output, code, modules, pages, preview=False):
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
         if source == ROOT / "modules/felles/g/felles-01-surfaces.qmd":
-            for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure")]:
+            for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure"),
+                              ("div", "data-motors"), ("circle", "data-position"), ("button", "data-motor")]:
                 if not re.search(rf"<{tag} [^>]*\b{attr}\b", text):
                     raise ValueError(f"{code}: kontroller målespissen i {source.name} ({attr})")
         if source == GUIDE or source.parent == ROOT / "modules/felles/g":
