@@ -6,7 +6,7 @@ Du kan få hint direkte på siden med en personlig API-nøkkel fra NTNU. Nøkkel
 
 ### 1. Skaff en nøkkel fra NTNU
 
-Alle NTNU-studenter kan be om, få og bruke en personlig API-nøkkel. Tjenesten virker bare fra NTNUs nettverk. **Er du hjemme, kobler du til NTNU med VPN** før du henter nøkkelen eller ber om et hint. La VPN være tilkoblet mens du arbeider.
+Alle NTNU-studenter kan be om, få og bruke en personlig API-nøkkel. Tilgang til Idun krever at du er på NTNUs nettverk. **Er du hjemme, kobler du til NTNU med VPN** før du henter nøkkelen eller ber om et hint. La VPN være tilkoblet mens du arbeider.
 
 - [Be om en personlig API-nøkkel](https://ai.hpc.ntnu.no/api-key) hos NTNU.
 - [Les NTNUs veiledning om Idun og språkmodellene](https://www.hpc.ntnu.no/idun/documentation/ai-coding-assistant-and-large-language-models-llms-on-idun/#ib-toc-anchor-0) hvis du vil vite mer om tjenesten.
@@ -23,6 +23,12 @@ Hold nøkkelen hemmelig som et passord. Lim den bare inn i nøkkelfeltet for NTN
 6. Velg **Denne fanen** under **Lagring** hvis du vil bruke nøkkelen til du lukker fanen. Bruk **Husk på denne enheten** bare på din egen maskin. Velg **Lagre innstillinger**.
 
 Får du ingen liste? Sjekk at du er på NTNUs nettverk eller har VPN tilkoblet. Se etter `/v1` sist i adressen, kontroller nøkkelen og prøv **Hent modeller** på nytt.
+
+#### Vil du heller bruke Claude?
+
+Du kan også bruke Claude med en egen [API-nøkkel fra Anthropic](https://platform.claude.com/settings/keys). API-bruk koster penger og faktureres separat fra et eventuelt Claude-abonnement. Når du ber om et hint fra Claude, sendes oppgaven og forsøket ditt til Anthropic.
+
+Velg **Direkte API** og åpne lista ved **API-adresse**. Velg **Claude (Anthropic)** før du limer inn nøkkelen fra Anthropic. Bruk NTNU-nøkkelen bare med Idun. Trykk **Hent modeller**, velg en Claude-modell under **Modell** og trykk **Lagre innstillinger**.
 
 ### 3. Bruk hintet
 
