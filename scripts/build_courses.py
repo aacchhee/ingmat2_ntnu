@@ -82,7 +82,7 @@ og få tilbakemelding.{practice}{note}
 {tables(modules)}
 ## Matematikkverksted {{#arbeid-med-python}}
 
-[Utforsk flater](pages/{GUIDE.name}#surface-explorer) i 3D, [prøv Python](pages/{GUIDE.name}#run) i nettleseren eller se [hvordan du skriver matematiske svar](pages/{GUIDE.name}#math-answers).
+[Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med

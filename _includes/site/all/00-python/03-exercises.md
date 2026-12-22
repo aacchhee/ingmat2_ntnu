@@ -6,7 +6,7 @@ I kapitler med en egen oppgave i feilsøking bruker du **Kjør koden** (på små
 
 ### Be om et hint
 
-Velg **Tilbakemelding** ved oppgaven hvis du står fast. I kodevinduet for feilsøking kan du bruke snakkeboblen. På et lite skjermbilde finner du flere valg under **•••**. **Sjekk** og **Kjør** fungerer også uten KI.
+Se [Få KI-hjelp](#ai-help) for å hente en API-nøkkel fra NTNU og velge modell. Velg **Tilbakemelding** ved oppgaven hvis du står fast. I kodevinduet for feilsøking kan du bruke snakkeboblen. På et lite skjermbilde finner du flere valg under **•••**. **Sjekk** og **Kjør** fungerer også uten KI.
 
 I **Basic python** får du gradvis mer hjelp. Først ser du på hva programmet skal gjøre. Deretter følger du ett eksempel, undersøker en bestemt del av koden og får til slutt en plan for å komme videre. Du kan kjøre eller sjekke koden mellom hintene. Etter det fjerde hintet fortsetter hjelpen på samme nivå. KI blir bedt om å la deg finne løsningen selv.
 
