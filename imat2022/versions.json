@@ -1,0 +1,24 @@
+{
+  "build": 1797917838971,
+  "pages": {
+    "index.html": "d3269e348285a38d",
+    "pages/felles-01-surfaces.html": "083769725d1550f7",
+    "pages/felles-02-partials.html": "897bb29ed249e8b8",
+    "pages/felles-03-extrema.html": "94c9ed835b94bdd9",
+    "pages/felles-04-taylor.html": "ba4bbd1d5ccfc0bf",
+    "pages/fourier-01-series.html": "b19bf4566a9b6976",
+    "pages/fourier-02-modes.html": "d22c0556dfa54e25",
+    "pages/fourier-03-spectrum.html": "024f45f51e562cc7",
+    "pages/fourier-04-convolution.html": "a6569e0d72d51174",
+    "pages/fourier-05-fft.html": "a07acb099d021aee",
+    "pages/guide-00-python.html": "b94af8b207edbbc8",
+    "pages/pde-01-solutions.html": "ad60163a677e9c4a",
+    "pages/pde-02-grid.html": "70f045a98ea3c5a9",
+    "pages/pde-03-transport.html": "8e9eac1f73f79e7e",
+    "pages/pde-04-waves.html": "9805b0b91466ccb7",
+    "pages/pde-05-poisson1d.html": "dbfe333d881dad92",
+    "pages/pde-06-heat1d.html": "11be1ec1b0e74a69",
+    "pages/pde-07-poisson2d.html": "2960c209d5dbf00d",
+    "pages/pde-08-heat2d.html": "a97fe97e2fbb3cd9"
+  }
+}

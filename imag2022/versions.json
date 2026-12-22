@@ -1,0 +1,22 @@
+{
+  "build": 1797917838971,
+  "pages": {
+    "index.html": "0e9c8b354eb9ea6d",
+    "pages/felles-01-surfaces.html": "f0bce3133adb1c96",
+    "pages/felles-02-partials.html": "1306360a9a697f01",
+    "pages/felles-03-extrema.html": "d9b98439be46bb06",
+    "pages/felles-04-taylor.html": "2da01c5412cdda66",
+    "pages/fourier-01-series.html": "29e39eec5d6fa841",
+    "pages/fourier-02-modes.html": "c700ce77983a9325",
+    "pages/fourier-03-spectrum.html": "84038185d0af2688",
+    "pages/fourier-04-convolution.html": "850b2ee6e92a6dc6",
+    "pages/fourier-05-fft.html": "941f06e919c1f245",
+    "pages/guide-00-python.html": "982433faa68e5ba7",
+    "pages/pde-01-readings.html": "8e87641a7957a271",
+    "pages/pde-02-grid.html": "ab3ca5b9004f2816",
+    "pages/pde-03-plate.html": "9ebcd86d80b42190",
+    "pages/pde-04-rod.html": "e877ed1ef767365a",
+    "pages/pde-05-flow.html": "581a639a4f4a7172",
+    "pages/pde-06-string.html": "1463edb3c50ba250"
+  }
+}
