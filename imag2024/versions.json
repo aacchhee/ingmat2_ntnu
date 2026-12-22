@@ -1,21 +1,21 @@
 {
-  "build": 1797935536645,
+  "build": 1797946113164,
   "pages": {
-    "index.html": "66839f5d17159e7c",
-    "pages/discrete-01-pairs.html": "e0ef919be5146a1e",
-    "pages/discrete-02-choices.html": "83d07227d7161ca4",
-    "pages/discrete-03-paths.html": "fd20d2d3a74fb028",
-    "pages/discrete-04-sequence.html": "886027c85be29ad4",
-    "pages/felles-01-surfaces.html": "7cf9648114745993",
-    "pages/felles-02-partials.html": "b121269bd998d74a",
-    "pages/felles-03-extrema.html": "e6235021cdda55e4",
-    "pages/felles-04-taylor.html": "3f85b9953861e1af",
-    "pages/guide-00-python.html": "5e73c7f44be3c95e",
-    "pages/pde-01-readings.html": "06ffa0bac22d736e",
-    "pages/pde-02-grid.html": "e750c8615202287a",
-    "pages/pde-03-plate.html": "95fb744e034bffb3",
-    "pages/pde-04-rod.html": "f271c0239e20cad7",
-    "pages/pde-05-flow.html": "f206d39d5eb41c0f",
-    "pages/pde-06-string.html": "ea2b12459ada2d4f"
+    "index.html": "07e88ab7e3d8df32",
+    "pages/discrete-01-pairs.html": "f38c25037e6732b9",
+    "pages/discrete-02-choices.html": "e121a44ba5d5e7ab",
+    "pages/discrete-03-paths.html": "70884127d35ccaea",
+    "pages/discrete-04-sequence.html": "a245874b0f3a6f88",
+    "pages/felles-01-surfaces.html": "c6a6c927eeeb537a",
+    "pages/felles-02-partials.html": "2662ae6d37693cb4",
+    "pages/felles-03-extrema.html": "fbd626c7c508dcd8",
+    "pages/felles-04-taylor.html": "5801747f893218ba",
+    "pages/guide-00-python.html": "a1650feb93c6c7a9",
+    "pages/pde-01-readings.html": "e4d74884ada434bf",
+    "pages/pde-02-grid.html": "97598c6b9de4f15e",
+    "pages/pde-03-plate.html": "1a2598dc96b53db4",
+    "pages/pde-04-rod.html": "04ee359138298194",
+    "pages/pde-05-flow.html": "0702e02e0dd50a7a",
+    "pages/pde-06-string.html": "f187561230db74b7"
   }
 }

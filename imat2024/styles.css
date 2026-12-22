@@ -129,7 +129,6 @@ main .tab-pane :is(h3, h4, h5) {
   font-weight: 600;
 }
 @media (max-width: 767px) {
-  .foundation-intro ~ .panel-tabset .grid { column-gap: .4rem; }
   .foundation-intro ~ .panel-tabset > .nav-tabs > li:nth-child(n) {
     flex-basis: calc(50% - .25rem);
   }

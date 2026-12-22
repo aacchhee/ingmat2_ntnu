@@ -8,35 +8,43 @@ const height = (x, y) => x*x + y*y;
 
 function drawBowl(view, tip) {
   // Polar parameters give the bowl a circular rim exactly at r = 3, z = 9.
-  view.create("glsurface3d", [
+  const bowl = view.create("glsurface3d", [
     (r,t) => r*cos(t), (r,t) => r*sin(t), r => r*r, [0,radius], [0,2*PI]
   ], {
     resolution: [48, 96], seam: { v: "periodic" },
     colorMap: (_x,_y,z) => [65 + 9*z, 144 + 7*z, 172 + 6*z],
-    fillOpacity: 0.48, wire: { visible: false },
+    fillOpacity: 0.48, occluder: true, wire: { visible: false },
     wireframe: { lines: 8, strokeColor: "#7aa7b7" }
   });
 
+  // The bowl stays translucent. Only the portions behind the wall are dashed.
+  const hidden = { dash: [5,4], opacity: 0.75, width: 0.8 };
   const line = (path, strokeColor, strokeWidth, options) => view.create("polyline3d", [path], {
-    strokeColor, strokeWidth, occlusion: false, ...options
+    strokeColor, strokeWidth, occlusion: hidden, ...options
   });
   const circle = (r, z) => samples(t => [r*cos(t), r*sin(t), z], 0, 2*PI);
-  line(circle(radius, 9), "#38697a", 2);
+  line(circle(radius, 9), "#38697a", 2, { occlusion: false });
   // A vertical section through the selected spot makes the contact visible
   // through the near wall. At the bottom every section has the same profile.
   line(() => {
     const angle = Math.atan2(tip.y, tip.x);
     return samples(r => [r*cos(angle), r*sin(angle), r*r], -radius, radius);
-  }, "#326f85", 1.8);
+  }, "#326f85", 1.8, {
+    occlusion: {
+      ...hidden, on: bowl,
+      // Parameters of the polar mesh, including the opposite half of the section.
+      uv: ({p: [x,y]}) => [Math.hypot(x,y), (Math.atan2(y,x) + 2*PI) % (2*PI)]
+    }
+  });
 
   // The two moves lie in a horizontal reference plane through the bottom.
   const origin = [0,0,0];
-  line(circle(radius, 0), "#809da9", 1, { dash: [4,4] });
+  line(circle(radius, 0), "#809da9", 1, { dash: [4,4], occlusion: false });
   line(() => [origin, [tip.x,0,0]], blue, 4, { halo: true });
   line(() => [[tip.x,0,0], [tip.x,tip.y,0]], green, 4, { halo: true });
   const position = () => [tip.x,tip.y,tip.z];
   const vertical = () => [[tip.x,tip.y,0], position()];
-  line(() => tip.contact ? [] : vertical(), "#486679", 1.6, { dash: [4,4] });
+  line(() => tip.contact ? [] : vertical(), "#486679", 1.6, { dash: [4,4], occlusion: false });
   line(() => tip.contact ? vertical() : [], orange, 4, { halo: true });
   line(() => [position(), [tip.x,tip.y,12.4]], ink, 4, { halo: true });
   line(() => [[tip.x,tip.y,11.6], [tip.x,tip.y,12.4]], ink, 9);
