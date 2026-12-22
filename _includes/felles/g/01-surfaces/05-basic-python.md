@@ -8,9 +8,9 @@ Behold linjen med `def`. Bytt ut `pass` med din egen kode og behold innrykket p�
 
 #### 1. Høyden i et punkt
 
-Bruk høydeformelen $z=x^2+2y$ fra [fane 1.1](#several-variables). Fullfør `hoyde(x, y)` slik at den returnerer høyden som ett tall. Skriv $x^2$ som `x**2` og $2y$ som `2*y`.
+I [fane 1.1](#several-variables) skrev vi en funksjon for en skål. Prøv nå en ny flate med høyde $z=x^2+2y$. Fullfør `hoyde(x, y)` slik at den returnerer høyden som ett tall. Skriv $x^2$ som `x**2` og $2y$ som `2*y`.
 
-Prøv punktet $(2,3)$. Vi får $2^2+2\cdot3=10$, så `hoyde(2, 3)` skal gi `10`.
+Prøv punktet $(2,3)$ på papir før du kjører `hoyde(2, 3)`.
 
 ```{.py-exercise}
 #| label: felles-surfaces-height-function

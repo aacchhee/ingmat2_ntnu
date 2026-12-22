@@ -4,7 +4,7 @@
 
 ### Fra to stigninger til et tangentplan {#direction}
 
-Du har målt bakken i $P=(1,1)$. Den faller 6 cm per meter østover og 8 cm per meter nordover. Nå vil du anslå høyden på et punkt 10 cm lenger øst og 10 cm lenger nord. Hvor mye bidrar hver del av turen?
+Hvordan kan vi bruke de to stigningene langs aksene når vi går på skrå? I $P=(1,1)$ faller bakken 6 cm per meter østover og 8 cm per meter nordover. Nå vil du anslå høydeendringen fram til et punkt 10 cm lenger øst og 10 cm lenger nord. Hvor mye bidrar hver del av turen?
 
 - Østover får vi omtrent $-0{,}06\cdot0{,}10=-0{,}006$ m.
 - Nordover får vi omtrent $-0{,}08\cdot0{,}10=-0{,}008$ m.
@@ -68,6 +68,8 @@ $$
 
 ::: {.reading-step title="Gå i dybden · Når virker tangentplanet?"}
 
+I tangentplanet la vi sammen ett bidrag fra hver av to variabler. Når kan vi bruke samme framgangsmåte med flere variabler?
+
 For en funksjon av $m$ variabler kan vi sette alle de partiellderiverte på én rad, $Df(P)=(f_{x_1}(P),\ldots,f_{x_m}(P))$. Gradienten er den samme listen skrevet som kolonne, $\nabla f(P)=Df(P)^T$. Ganger vi raden med en liten forflytning $\vec u$ skrevet som en kolonne, får vi anslaget
 
 $$
@@ -77,12 +79,14 @@ $$
 
 Denne regelen som ganger med faste tall og legger sammen, er en *lineær avbildning*. For en differensierbar funksjon blir feilen delt på lengden av forflytningen så liten vi vil når forflytningen blir kort nok, uansett retning.
 
-To målinger langs aksene alene er ingen garanti. Ta $f(x,y)=x^3/(x^2+y^2)$ utenfor origo og sett $f(0,0)=0$. Langs aksene har vi $f(x,0)=x$ og $f(0,y)=0$. Et plan med de stigningene ville gitt høyde $t$ i $(t,t)$. Men den virkelige høyden der er $t^3/(2t^2)=t/2$ for $t\ne0$. Feilen er alltid halvparten av anslaget i denne retningen. Funksjonen er ikke differensierbar i origo.
+To målinger langs aksene alene er ingen garanti. Ta $f(x,y)=x^3/(x^2+y^2)$ utenfor origo og sett $f(0,0)=0$. Langs aksene har vi $f(x,0)=x$ og $f(0,y)=0$. Et plan med de stigningene ville gitt høyde $t$ i $(t,t)$. Men den virkelige høyden der er $t^3/(2t^2)=t/2$ for $t\ne0$. Avstanden til origo er $\sqrt{2}|t|$. Deler vi absoluttfeilen $|t|/2$ på avstanden, får vi $1/(2\sqrt{2})$ uansett hvor lite $|t|$ blir. Funksjonen er ikke differensierbar i origo.
 :::
 
 #### Fra pil til stigning
 
-Vi prøver metoden på flaten $f(x,y)=x^2y$ i punktet $P=(1,1)$. Pilen $\vec v=(4,-3)$ peker mot høyre og nedover på kartet. Går vi opp eller ned i terrenget?
+Ved starten av stien mot skiltet trakk både bevegelsen vestover og bevegelsen sørover oss oppover. Hva skjer når ett bidrag trekker opp og det andre ned?
+
+La $f(x,y)=x^2y$ og start i $P=(1,1)$. Pilen $\vec v=(4,-3)$ peker mot høyre og nedover på kartet. Går vi opp eller ned i terrenget?
 
 1. Finn gradienten. Vi har $f_x=2xy$ og $f_y=x^2$, så $\nabla f(1,1)=(2,1)$.
 2. Finn enhetsvektoren. Lengden er $\|\vec v\|=\sqrt{4^2+(-3)^2}=5$, så $\vec n=(4/5,-3/5)$.
@@ -98,16 +102,19 @@ Vi går altså oppover. Økningen langs $x$ er større enn fallet langs $y$.
 #| label: felles-partials-same-heading
 #| partial-credit: true
 #| field-labels: Vektorlengde, Stigning per lengdeenhet
-Du står fortsatt i $(1,1)$ på flaten $f(x,y)=x^2y$. Nå følger du pilen $\vec v=(6,-8)$.
+På et kart er høyden gitt ved $f(x,y)=x^2y$. Du starter i $(1,1)$ og går i retningen til pilen $\vec v=(6,-8)$.
+Finn først lengden av pilen.
 $\|\vec v\|=$ _[10]
-Hva er stigningen per lengdeenhet i retningen til denne pilen? _[2/5]
+Hva er stigningen ved start per lengdeenhet på kartet i denne retningen? _[2/5]
 ```
 
 ::: {.reading-step title="Gå i dybden · Endre lengden på pilen i Python"}
 
-Koden beregner stigningen både fra høydeprofilen og fra gradienten. `v / np.linalg.norm(v)` deler begge tallene i pilen på lengden. `P + d*n` er et punkt like foran oss.
+To piler kan ha ulik lengde og likevel peke samme vei. Vi undersøker hva det betyr for stigningen på flaten $f(x,y)=x^2y$ i $(1,1)$, der gradienten er $(2,1)$.
 
-Start med pilen fra eksemplet. Bytt deretter `[4, -3]` med `[8, -6]`. Hvilke av tallene på skjermen tror du vil endre seg?
+Koden anslår stigningen fra to høyder og beregner den nøyaktig fra gradienten. `v / np.linalg.norm(v)` deler begge tallene i pilen på lengden. `P + d*n` er et punkt like foran oss.
+
+Start med pilen $(4,-3)$. Bytt deretter `[4, -3]` med `[8, -6]`. Hvilke av tallene på skjermen tror du vil endre seg?
 
 ```{.pyodide-python}
 #| label: felles-partials-check-direction
@@ -165,7 +172,7 @@ På kartet står du i $(1,1)$ i den samme bakken. Dra i håndtaket på kartet ti
 Flytt deg til $(-1,1)$ og behold vinkelen. Hvilken av de to komponentene i gradienten skifter fortegn? Hvordan må du snu deg for å gå på tvers av gradienten igjen?
 :::
 
-Tegn gradienten i mange punkter. Samlingen av piler kalles et **vektorfelt**. I koden tegner `contour` høydekurvene og `quiver` pilene. Hvor tror du pilene blir lengst?
+Én gradient viser hvor det går brattest opp fra ett sted. For å planlegge en hel rute kan vi tegne gradienten i mange punkter. Samlingen av piler kalles et **vektorfelt**. I koden tegner `contour` høydekurvene og `quiver` pilene. Hvor tror du pilene blir lengst?
 
 ```{.pyodide-python}
 #| label: felles-partials-gradient-field
@@ -186,11 +193,11 @@ ax.set(xlabel="Øst (m)", ylabel="Nord (m)", aspect="equal")
 plt.show()
 ```
 
-Bytt `gx, gy` til `-gx, -gy` i kallet til `ax.quiver`. Hvilken vei ville vann rent? Sammenlign pilene der det er tett og der det er langt mellom høydekurvene.
+Bytt `gx, gy` til `-gx, -gy` i kallet til `ax.quiver`. Hvordan viser pilene hvilken vei vannet vil renne? Sammenlign pilene der det er tett og der det er langt mellom høydekurvene.
 
 ### Ett steg mot toppen {#along-gradient}
 
-Hva om vi vil følge pilene på kartet? Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
+Nå vil vi oppover. Gå tilbake til pilene som viser gradienten. Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
 
 $$
 P_{\text{ny}}=P+h\nabla f(P).
@@ -198,9 +205,21 @@ $$
 
 Steget har lengde $h\|\nabla f(P)\|$. I bakken vår måler vi stigning i meter per meter. Derfor har $h$ enhet meter. Fra $(1,1)$ gir $h=10$ et steg på $10\cdot0{,}10=1$ meter til $(0{,}4,\,0{,}2)$. Der finner vi gradienten på nytt før vi tar neste steg.
 
+```{.math-exercise}
+#| label: felles-partials-next-step
+#| partial-credit: true
+#| field-labels: Ny x-koordinat i meter, Ny y-koordinat i meter
+I en bakke er gradienten $\nabla f(x,y)=(-0{,}06x,-0{,}08y)$. Du står i $P=(0{,}4,\,0{,}2)$ målt i meter.
+Ta ett steg etter regelen $P_{\mathrm{ny}}=P+h\nabla f(P)$ med skrittfaktor $h=10$ m. Hvor ender du?
+$x_{\mathrm{ny}}=$ _[4/25] m
+$y_{\mathrm{ny}}=$ _[1/25] m
+```
+
 Bruker vi minustegn i stedet for pluss, går vi nedover. Begge deler forutsetter at gradienten er ulik null og at steget er kort nok. Hele turen mot skiltet endte jo lavere enn vi startet.
 
 ::: {.reading-step title="Gå i dybden · Gradienten i et gravitasjonsfelt"}
+
+På kartet peker den negative gradienten brattest nedover. I fysikken kan en slik pil også vise hvilken vei en gjenstand akselererer. Da bytter vi ut høyden på kartet med et **potensial**, altså potensiell energi per masseenhet.
 
 I en modell for et gravitasjonsfelt er potensialet $f(x,y)=-1/r$ når vi har valgt passende enheter. Her er $r=\sqrt{x^2+y^2}$ avstanden til origo. Ved $r=0$ er funksjonen ikke definert. Skriv $f=-(x^2+y^2)^{-1/2}$ og bruk kjerneregelen,
 
@@ -209,7 +228,9 @@ f_x=\tfrac12(x^2+y^2)^{-3/2}\cdot2x=\frac{x}{r^3},
 \qquad f_y=\frac{y}{r^3}.
 $$
 
-Gradienten $(x,y)/r^3$ peker utover og har lengde $r/r^3=1/r^2$. Akselerasjonen er den **negative** gradienten og peker innover. Hvor mye større blir den når avstanden halveres?
+Gradienten $(x,y)/r^3$ peker utover og har lengde $r/r^3=1/r^2$. Akselerasjonen er den **negative** gradienten og peker innover.
+
+Hvordan endrer størrelsen på akselerasjonen seg når du halverer avstanden til sentrum? Forklar det med uttrykket for lengden av gradienten.
 
 Tegn potensialet som en brønn. Vi lager sirkler med radius fra $0{,}1$ til $1{,}25$. Hva skjer med den dypeste delen av figuren om du bytter $0{,}1$ med $0{,}05$?
 

@@ -309,7 +309,8 @@ def check(output, code, modules, pages, preview=False):
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
         if source == ROOT / "modules/felles/g/felles-01-surfaces.qmd":
-            for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure")]:
+            for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure"),
+                              ("div", "data-motors"), ("circle", "data-position"), ("button", "data-motor")]:
                 if not re.search(rf"<{tag} [^>]*\b{attr}\b", text):
                     raise ValueError(f"{code}: kontroller målespissen i {source.name} ({attr})")
         if source == GUIDE or source.parent == ROOT / "modules/felles/g":

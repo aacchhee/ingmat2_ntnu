@@ -4,6 +4,8 @@
 
 ### Ett steg mot høyre og ett fram
 
+Med én variabel anslo vi endringen ved å gange stigningstallet med steget. Kan vi legge sammen to slike anslag når vi flytter oss i to retninger på en flate?
+
 Vi bruker målespissen fra [kapittel 1](felles-01-surfaces.qmd#several-variables) på en ny flate. Spissen står 5 cm over bordet. Akkurat her synker flaten med 3 cm per cm mot høyre. Rett fram er stigningen null.
 
 Flytt spissen $0{,}1$ cm mot høyre. Bruker vi stigningstallet i startpunktet, må vi senke spissen $3\cdot 0{,}1=0{,}3$ cm. Vi anslår høyden til $5-0{,}3=4{,}7$ cm.
@@ -36,11 +38,13 @@ Grafen $z=P_1(x,y)$ er et plan. I startpunktet har det samme høyde og samme sti
 
 ```{.math-exercise}
 #| label: felles-taylor-plane-shift
-#| field-labels: Steg mot høyre, Steg framover, Høyde fra tangentplanet
+#| field-labels: Steg i x-retningen, Steg i y-retningen, Høyde fra tangentplanet
 #| partial-credit: true
-Gå fra $(2,-1)$ til $(1{,}9\,;\,-0{,}8)$. Bruk punktum i svarene.
+En målespiss følger en flate. I $(2,-1)$ er høyden $5$ cm. Stigningstallene er $-3$ i $x$-retningen og $0$ i $y$-retningen.
+Flytt spissen til $(1{,}9\,;\,-0{,}8)$. Alle mål er i centimeter. Bruk punktum i svarene.
+Finn steget $h_1$ i $x$-retningen og steget $h_2$ i $y$-retningen. Ta med fortegn.
 $h_1=$ _[-1/10] cm og $h_2=$ _[1/5] cm
-Hvilken høyde gir planet? $P_1=$ _[53/10] cm
+Bruk tangentplanet fra $(2,-1)$. Hvilken høyde anslår du i den nye posisjonen? $P_1=$ _[53/10] cm
 ```
 
 ::: {.reading-step title="Gå i dybden · Se hvor planet treffer flaten"}
@@ -52,7 +56,7 @@ Se på flaten fra siden. Slå **Tangentplan** av og på. Ligger planet over elle
 
 Figuren beregner stigningene med små steg. Ser du et tall som `1,78E−11` foran $y$? Det betyr $1{,}78\cdot 10^{-11}$. Her skyldes det lille avviket fra null avrunding.
 
-Sett så $P$ i $(0,0)$. Hvordan har helningen endret seg? Bruk uttrykkene for $f_x$ og $f_y$ i tabellen til å forklare det du ser.
+Flytt kontaktpunktet $P$ til $(0,0)$. Hvordan har helningen endret seg? Bruk uttrykkene for $f_x$ og $f_y$ i tabellen til å forklare det du ser.
 :::
 
 #### Slik setter du opp planet i et nytt punkt
@@ -109,13 +113,15 @@ Hvorfor får $f_{xy}$ en faktor 2? Vi kan derivere først i $x$ og så i $y$, el
 ```{.math-exercise}
 #| label: felles-taylor-mixed-term
 #| field-labels: Bidrag fra blandet ledd
-For flaten med målespissen er $f_{xy}=-1$. Prøv $h_1=0{,}1$ og $h_2=-0{,}2$.
-Hva blir bidraget fra det blandede leddet med fortegn? _[1/50] cm
+Høyden på en flate er $f(x,y)=8-x^2-xy-y^2$. Alle mål er i centimeter. Den blandede deriverte er $f_{xy}=-1$.
+Vi tar stegene $h_1=0{,}1$ i $x$-retningen og $h_2=-0{,}2$ i $y$-retningen.
+Hvor mye bidrar det blandede leddet i Taylorpolynomet av andre orden til høyden? Ta med fortegnet.
+$f_{xy}h_1h_2=$ _[1/50] cm
 ```
 
 ::: {.reading-step title="Gå i dybden · Slik leser du formelen med hessematrisen"}
 
-I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
+Vi kan samle de tre andregradsleddene i ett produkt. I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
 
 $$
 \begin{aligned}
@@ -139,7 +145,7 @@ Gang det øverste uttrykket med $h_1$ og det nederste med $h_2$. Legg sammen og 
 
 For målespissen treffer $P_2$ nøyaktig overalt fordi selve funksjonen er et andregradspolynom. Hvor godt følger det en rund flate?
 
-På den øvre halvdelen av en kuleflate med radius 3 er høyden
+Vi velger en kule med radius 3 og måler alle lengdene i samme enhet. På den øvre halvdelen av kuleflaten er høyden
 
 $$
 f(x,y)=\sqrt{9-x^2-y^2},\qquad x^2+y^2\le9.
@@ -161,7 +167,7 @@ Steget $h$ inneholder allerede kvadrater. Neste ledd i kvadratrotformelen ville 
 #### Sammenlign anslagene i figuren
 
 1. Start med utviklingspunktet $(a,a)=(0,0)$ og målepunktet $(x,x)=(1,1)$. Les av feilen med første orden.
-2. Bytt til andre orden. Hvor mye mindre blir feilen? Følg den stiplede kurven i snittet langs diagonalen $x=y$.
+2. Bytt til andre orden. Sammenlign feilene og følg den stiplede kurven i snittet langs diagonalen $x=y$.
 3. Hold målepunktet fast og flytt utviklingspunktet til $(1,1)$. Hva skjer med feilen for begge ordener?
 
 {{< include /_includes/felles/g/04-taylor/explore.html >}}
@@ -170,18 +176,22 @@ Romfiguren viser høyder fra 0 til 4. Går polynomet utenfor dette området, kan
 
 #### Kontroller feilen i Python
 
-::::: {.grid}
-::: {.g-col-12 .g-col-lg-5}
 Vi starter igjen i $(0,0)$ og sammenligner
 
 $$
 P_1=3,\quad P_2=3-\frac{x^2+y^2}{6}.
 $$
 
-Sjekk tallene fra figuren ved $x=y=1$. Halver så `t`. Da halverer du begge koordinatene samtidig. Hvilken av de to feilene tror du avtar raskest?
-:::
+```{.math-exercise}
+#| label: felles-taylor-hemisphere-error
+#| field-labels: Reduksjon i absolutt feil
+Halvkulen har høyde $f(x,y)=\sqrt{9-x^2-y^2}$. Rundt origo er $P_1=3$ og $P_2=3-(x^2+y^2)/6$.
+I $(1,1)$ ligger begge anslagene over flaten. Finn forskjellen mellom de absolutte feilene i dette punktet.
+Når vi går fra første til andre orden, avtar feilen med _[1/3] lengdeenheter. Svar med en brøk.
+```
 
-::: {.g-col-12 .g-col-lg-7}
+Sjekk tallene fra figuren ved $x=y=1$. Halver så `t`. Da halverer du begge koordinatene samtidig. Hvilken av de to feilene tror du avtar raskest?
+
 ```{.pyodide-python}
 #| label: felles-taylor-approximation-error
 from math import sqrt
@@ -193,8 +203,6 @@ p2 = 3 - (x**2 + y**2)/6
 print("Feil med plan:", abs(3 - hoyde))
 print("Feil med P2:", abs(p2 - hoyde))
 ```
-:::
-:::::
 
 Begge feilene avtar når vi nærmer oss toppen. Ved selve utviklingspunktet må begge anslagene gi riktig høyde.
 
@@ -216,8 +224,9 @@ $$
 ```{.math-exercise}
 #| label: felles-taylor-diagonal-height
 #| field-labels: Høyde fra tangentplanet langs diagonalen
-Gå fra $(2,2)$ til $(1{,}9\,;\,1{,}9)$. Begge koordinatene minker med $0{,}1$.
-Hvilken høyde gir tangentplanet? _[7/5]
+På halvkulen $z=\sqrt{9-x^2-y^2}$ er høyden $1$ i $(2,2)$. Begge stigningstallene der er $-2$.
+Bruk tangentplanet fra $(2,2)$ til å anslå høyden i $(1{,}9\,;\,1{,}9)$.
+$P_1(1{,}9\,;\,1{,}9)=$ _[7/5] lengdeenheter
 ```
 
 Sjekk anslaget i figuren ved å bruke første orden og sette $a=2$ og $x=1{,}9$.
@@ -247,7 +256,7 @@ plt.show()
 
 Ved $a=2$ synker planet både når $x$ øker og når $y$ øker. Langs diagonalen øker begge samtidig. Der endrer planhøyden seg med $-4$ per enhet økning i $x$.
 
-Gå tilbake til utviklingspunktet $(0,0)$. Nå tegner vi den absolutte feilen med andre orden som en egen høyde. Hvor i kvadratet fra $-1$ til $1$ langs hver akse tror du feilen blir størst?
+Hittil har vi målt feilen langs diagonalen. Hvordan fordeler den seg over et helt område? Gå tilbake til utviklingspunktet $(0,0)$. Nå tegner vi den absolutte feilen med andre orden som en egen høyde. Hvor i kvadratet fra $-1$ til $1$ langs hver akse tror du feilen blir størst?
 
 ```{.pyodide-python}
 #| label: felles-taylor-quadratic-surface
@@ -283,11 +292,23 @@ På toppen av halvkulen er begge de første partiellderiverte null. I slike stas
 
 Når de andrederiverte er kontinuerlige nær punktet, blir resten liten sammenlignet med $h_1^2+h_2^2$ for små steg. Hvis andregradsleddene har samme strenge fortegn i alle retninger, avgjør de derfor om vi har en topp eller en bunn. Dette er ideen bak [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#hessian).
 
-Hvis andregradsleddene forsvinner helt, kan vi trenge flere ledd. I origo har både $x^4+y^4$ og $x^4-y^4$ Taylorpolynom $P_2=0$. Bare den første funksjonen har en bunn der. Prøv å gå langs $y$-aksen for å se forskjellen.
+Hvis andregradsleddene forsvinner helt, kan vi trenge flere ledd. Vi kan se hvorfor ved å sammenligne to flater langs aksene.
+
+```{.math-exercise}
+#| label: felles-taylor-fourth-order-slices
+#| vars: y
+#| field-labels: Snitt gjennom den første flaten, Snitt gjennom den andre flaten
+#| partial-credit: true
+Funksjonene $f(x,y)=x^4+y^4$ og $g(x,y)=x^4-y^4$ har begge Taylorpolynom $P_2=0$ i origo.
+Følg $y$-aksen. Skriv høydene som uttrykk i $y$.
+$f(0,y)=$ __[y**4] og $g(0,y)=$ __[-y**4]
+```
+
+Langs $x$-aksen har begge flatene høyde $x^4$. Hvilken flate har et sadelpunkt i origo? Hvordan kan du vise at den andre har en bunn?
 
 ::: {#remainder-several .reading-step title="Gå i dybden · Restleddet langs en rett linje"}
 
-**Dette avsnittet er ikke pensum.** Vi kan følge en rett linje fra startpunktet til målepunktet. La $t$ fortelle hvor stor del av veien vi har gått.
+**Dette avsnittet er ikke pensum.** Hvor mye kan tangentplanet bomme når vi tar to steg samtidig? Vi kan bruke restleddet fra én variabel ved å følge en rett linje fra startpunktet $p=(x_0,y_0)$ til målepunktet $(x_0+h_1,y_0+h_2)$. La $t$ fortelle hvor stor del av veien vi har gått.
 
 $$
 g(t)=f(x_0+t h_1,y_0+t h_2),\qquad 0\le t\le1.

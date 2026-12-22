@@ -1,5 +1,7 @@
 ### Taylorpolynomer og feil
 
+I [Regn for hånd](#by-hand) fant du anslag i ett punkt om gangen. Med en funksjon i Python kan du prøve mange steg og undersøke hvordan feilen endrer seg.
+
 **Bruk vanlig Python uten SymPy.** Regn først ut ett eksempel for hånd. Skriv så beregningen i Python. Hver oppgave virker for seg selv. **Sjekk** prøver koden din med flere verdier. Bruk `return` for å gi svaret tilbake.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
@@ -8,18 +10,18 @@ Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold i
 
 #### 1. Lineær tilnærming til kvadratroten
 
-Vi skal bruke tangentlinjen fra [fane 4.1](#tangent-line) til å anslå sidelengden på platen. For $f(x)=\sqrt{x}$ er $f(1)=1$ og $f'(1)=1/2$. Når arealet endrer seg med $h$, gir tangenten
+En kvadratisk plate har areal $1$ m². Vi endrer arealet med $h$ m². Bruk [tangenten fra fane 4.1](#tangent-line) til å anslå den nye sidelengden i meter. For $f(x)=\sqrt{x}$ er $f(1)=1$ og $f'(1)=1/2$. Da får vi
 
 $$
 \sqrt{1+h}\approx f(1)+f'(1)h.
 $$
 
-Fullfør `lineaer(h)` slik at den returnerer dette anslaget som et tall. Anta at $1+h>0$. Steget $h$ kan være negativt. For eksempel skal `lineaer(0.1)` gi $1{,}05$. Hvilket anslag venter du med `lineaer(-0.1)`?
+Fullfør `lineaer(h)` slik at den returnerer dette anslaget som et tall. Anta at $1+h>0$. Steget $h$ kan være negativt. Hvordan tror du anslaget endrer seg når du bytter fra `lineaer(0.1)` til `lineaer(-0.1)`?
 
 ```{.py-exercise}
 #| label: felles-taylor-sqrt-tangent-estimate
 #| caption: Lineær tilnærming til kvadratroten
-#| task: Bruk vanlig Python uten SymPy. Tangentlinjen gir et raskt anslag for en kvadratrot, som i innledningen til fane 4.1. For f(x)=sqrt(x) er f(1)=1 og f'(1)=1/2. Når vi går h bort fra utviklingspunktet x0=1, gir tangentlinjen anslaget sqrt(1+h) ≈ f(1) + f'(1)*h. Fullfør lineaer(h) slik at den returnerer dette anslaget som et tall. Anta at 1+h>0. Tallet h kan være negativt. For eksempel skal lineaer(0.1) gi 1,05. Det er et anslag for sqrt(1,1) ≈ 1,0488.
+#| task: Bruk vanlig Python uten SymPy. Arealet til en kvadratisk plate endres fra 1 til 1+h kvadratmeter. Anslå sidelengden i meter med tangenten. For f(x)=sqrt(x) er f(1)=1 og f'(1)=1/2. Når vi går h bort fra utviklingspunktet x0=1, gir tangentlinjen anslaget sqrt(1+h) ≈ f(1) + f'(1)*h. Fullfør lineaer(h) slik at den returnerer dette anslaget som et tall. Anta at 1+h>0. Tallet h kan være negativt.
 def lineaer(h):
     # Regn ut anslaget fra tangentlinjen og returner det.
     pass
@@ -41,7 +43,7 @@ def lineaer(h):
 
 #### 2. Feilen i andregradstilnærmingen
 
-Hvor godt treffer $P_2$ for $e^x$ rundt null? For $f(x)=e^x$ er $f(0)=f'(0)=f''(0)=1$. Formelen fra [fane 4.1](#second-order) gir
+Nå skal vi måle feilen i flere punkter samtidig. Vi bruker $e^x$ siden vi lett kan regne ut både funksjonsverdien og anslaget. For $f(x)=e^x$ er $f(0)=f'(0)=f''(0)=1$. Formelen fra [fane 4.1](#second-order) gir
 
 $$
 P_2(x)=f(0)+f'(0)x+\frac{f''(0)}2x^2.
@@ -53,12 +55,12 @@ Fullfør `andre_feil(a, n)`. Anta at $a>0$ og at `n` er et heltall med $n\ge2$.
 2. Regn ut polynomet i alle punktene. Husk at $x^2$ skrives `x**2`.
 3. Bruk `np.exp` og `abs` til å finne $\lvert e^x-P_2(x)\rvert$. Returner en NumPy-array med én feil for hvert punkt.
 
-For eksempel gir `andre_feil(1, 3)` punktene $-1$, $0$ og $1$. Feilene skal være omtrent `[0.1321, 0, 0.2183]`. Hvorfor er det midterste tallet null?
+Med `andre_feil(1, 3)` bruker du punktene $-1$, $0$ og $1$. I hvilket punkt venter du minst feil? Hvorfor?
 
 ```{.py-exercise}
 #| label: felles-taylor-exp-quadratic-error
 #| caption: Feilen i andregradstilnærmingen
-#| task: Bruk vanlig Python uten SymPy. Vi vil se hvor godt Taylorpolynomet av orden 2 treffer e^x nær x0=0. Derfor regner vi ut feilen i mange punkter på én gang med NumPy, slik vi regnet ut den absolutte feilen i fane 4.3. For f(x)=e^x er f(0)=f'(0)=f''(0)=1. Formelen fra fane 4.1 gir P_2(x) = f(0) + f'(0)*x + f''(0)/2*x^2. Fullfør andre_feil(a, n). Lag n punkter x fra -a til a med np.linspace(-a, a, n). Returner en NumPy-array med den absolutte feilen |e^x - P_2(x)| i hvert punkt. Bruk np.exp og abs. Anta at a>0 og at n er et helt tall med n≥2. For eksempel gir andre_feil(1, 3) punktene -1, 0 og 1. Da skal svaret være omtrent [0.1321, 0, 0.2183]. Feilen er null i utviklingspunktet og vokser når vi går bort fra det.
+#| task: Bruk vanlig Python uten SymPy. Vi vil se hvor godt Taylorpolynomet av orden 2 treffer e^x nær x0=0. Derfor regner vi ut feilen i mange punkter på én gang med NumPy, slik vi regnet ut den absolutte feilen i fane 4.3. For f(x)=e^x er f(0)=f'(0)=f''(0)=1. Formelen fra fane 4.1 gir P_2(x) = f(0) + f'(0)*x + f''(0)/2*x^2. Fullfør andre_feil(a, n). Lag n punkter x fra -a til a med np.linspace(-a, a, n). Returner en NumPy-array med den absolutte feilen |e^x - P_2(x)| i hvert punkt. Bruk np.exp og abs. Anta at a>0 og at n er et heltall med n≥2.
 import numpy as np
 
 def andre_feil(a, n):
@@ -92,7 +94,7 @@ def andre_feil(a, n):
 
 #### 3. Feilgrense for tangentlinjen
 
-Hvor mye kan anslaget i oppgave 1 bomme? For $f(t)=\sqrt{t}$ er $f''(t)=-t^{-3/2}/4$. I [fane 4.2](#error-bounds) fant vi
+For å regne ut den faktiske feilen måtte vi kjenne funksjonsverdien. Gå tilbake til platen. Hvor mye kan tangentens anslag for $\sqrt{1+h}$ bomme når arealet endres fra $1$ til $1+h$ kvadratmeter? For $f(t)=\sqrt{t}$ er $f''(t)=-t^{-3/2}/4$. I [fane 4.2](#error-bounds) fant vi
 
 $$
 \lvert R_2(1+h)\rvert\le\frac{h^2}{2!}M,
@@ -104,14 +106,14 @@ Fullfør `feilgrense(h)`. Anta at $1+h>0$. Steget $h$ kan være negativt.
 
 1. Lag 101 punkter fra 1 til $1+h$ med `np.linspace(1, 1 + h, 101)`.
 2. Bruk `abs` til å finne $\lvert f''(t)\rvert$ i alle punktene. Velg den største verdien med `np.max`.
-3. Returner feilgrensen som et tall.
+3. Returner feilgrensen i meter som et tall.
 
-For eksempel skal `feilgrense(0.1)` gi $0{,}00125$. Den faktiske feilen er omtrent $0{,}00119$, så grensen holder.
+Hvorfor kan feilgrensene for `h = 0.1` og `h = -0.1` være ulike selv om stegene er like lange?
 
 ```{.py-exercise}
 #| label: felles-taylor-error-bound
 #| caption: Feilgrense for tangentlinjen
-#| task: Bruk vanlig Python uten SymPy. Vi vil finne en øvre grense for feilen i anslaget fra oppgave 1. Feilen er restleddet R_2(1+h) = sqrt(1+h) - (1+h/2). Taylors teorem i fane 4.2 gir en grense for den uten at vi kjenner sqrt(1+h). For f(t)=sqrt(t) er f''(t) = -(1/4)*t^(-3/2), og |R_2(1+h)| ≤ h^2/2! * M, der M er den største verdien av |f''(t)| for t mellom 1 og 1+h. Fullfør feilgrense(h) slik at den returnerer feilgrensen som et tall. Her avtar |f''(t)| for t > 0. Dermed får vi med maksimum når vi tar med begge endepunktene. Finn M med NumPy. Lag 101 punkter t fra 1 til 1+h med np.linspace(1, 1 + h, 101). Regn ut |f''(t)| i alle punktene med abs, og ta den største verdien med np.max. Anta at 1+h>0. Tallet h kan være negativt. For eksempel skal feilgrense(0.1) gi 0,1^2/2 * 1/4 = 0,00125. Den faktiske feilen er |sqrt(1,1) - 1,05| ≈ 0,00119, så grensen holder.
+#| task: Bruk vanlig Python uten SymPy. Vi vil finne en øvre grense for feilen i tangentens anslag for sidelengden i meter når arealet til en kvadratisk plate endres fra 1 til 1+h kvadratmeter. Feilen er restleddet R_2(1+h) = sqrt(1+h) - (1+h/2). Taylors teorem i fane 4.2 gir en grense for den uten at vi kjenner sqrt(1+h). For f(t)=sqrt(t) er f''(t) = -(1/4)*t^(-3/2), og |R_2(1+h)| ≤ h^2/2! * M, der M er den største verdien av |f''(t)| for t mellom 1 og 1+h. Fullfør feilgrense(h) slik at den returnerer feilgrensen som et tall. Her avtar |f''(t)| for t > 0. Dermed får vi med maksimum når vi tar med begge endepunktene. Finn M med NumPy. Lag 101 punkter t fra 1 til 1+h med np.linspace(1, 1 + h, 101). Regn ut |f''(t)| i alle punktene med abs, og ta den største verdien med np.max. Anta at 1+h>0. Tallet h kan være negativt.
 import numpy as np
 
 def feilgrense(h):
@@ -150,18 +152,14 @@ def feilgrense(h):
 
 I [fane 4.3](#tangent-plane) fant vi et anslag ved å legge til ett bidrag fra hver koordinatretning. Vi starter med funksjonsverdien `verdi`. Listene `gradient` og `steg` er like lange. Vi ganger hvert stigningstall med steget i samme retning.
 
-For eksempel skal `tangentplan(4, [2, -3], [0.5, 1])` gi
+Regn ut anslaget for `tangentplan(4, [2, -3], [0.5, 1])` for hånd.
 
-$$
-4+2\cdot0{,}5+(-3)\cdot1=2.
-$$
-
-Startkoden gir 7. Følg løkken for hånd når `i` er 0 og når `i` er 1. Hvilket stigningstall brukes i andre runde? Rett programmet slik at `tangentplan(verdi, gradient, steg)` returnerer anslaget som et tall for lister av alle lengder.
+Følg så løkken i startkoden når `i` er 0 og når `i` er 1. Hvilket stigningstall brukes i andre runde? Rett programmet slik at `tangentplan(verdi, gradient, steg)` returnerer anslaget som et tall for lister av alle lengder.
 
 ```{.py-exercise}
 #| label: felles-taylor-tangent-plane-estimate
 #| caption: Anslag med tangentplanet
-#| task: Bruk vanlig Python uten SymPy. Tangentplanet gir et anslag for en funksjon av flere variabler, som i fane 4.3. I utviklingspunktet kjenner vi funksjonsverdien verdi og gradienten gradient. Vi flytter oss med forflytningen steg, som heter h i fane 4.3. Anslaget er P_1 = verdi + (gradienten prikket med h). Prikkproduktet har ett ledd for hver variabel, så anslaget er verdi + gradient[0]*steg[0] + gradient[1]*steg[1] + ... Funksjonen tangentplan(verdi, gradient, steg) får gradient og steg som to like lange lister. Den skal returnere anslaget som et tall. I startkoden går for-løkken gjennom indeksene i = 0, 1, ... for alle komponentene og legger til ett ledd om gangen. Men programmet gir feil svar. For eksempel gir tangentplan(4, [2, -3], [0.5, 1]) nå 7, mens anslaget skal være 4 + 2*0,5 + (-3)*1 = 2. Regn ut leddene i løkken for hånd, og se hvilken komponent av gradienten startkoden bruker. Rett programmet slik at det virker for lister av alle lengder.
+#| task: Bruk vanlig Python uten SymPy. Funksjonen tangentplan(verdi, gradient, steg) får startverdien og to like lange lister med stigningstall og steg. Den skal returnere verdien i tangentplanet som et tall. Legg skalarproduktet av gradient og steg til startverdien. Startkoden gir et feil anslag for tangentplan(4, [2, -3], [0.5, 1]). Følg løkken for hånd. Rett programmet slik at det virker for lister av alle lengder.
 def tangentplan(verdi, gradient, steg):
     anslag = verdi
     for i in range(len(steg)):
@@ -191,7 +189,7 @@ def tangentplan(verdi, gradient, steg):
 
 #### 5. Taylorpolynomet til sinus
 
-I [fane 4.2](#sine-accuracy) så vi at bare de odde potensene er med for sinus rundt $x_0=0$. Med `k` ledd får vi
+Da vi fant høyden i tangentplanet, la løkken til ett bidrag fra hver retning. Nå skal den summere leddene i [Taylorpolynomet til sinus](#sine-accuracy) rundt $x_0=0$. Bare de odde potensene er med. Med `k` ledd får vi
 
 $$
 P_{2k}(x)=\sum_{j=0}^{k-1}(-1)^j\frac{x^{2j+1}}{(2j+1)!}.
@@ -199,14 +197,14 @@ $$
 
 Funksjonen `sinus_taylor(x, k)` skal returnere $P_{2k}(x)$ som et tall. Vinkelen `x` er i radianer. Prøv små positive heltall for `k`. Fakultetene i nevnerne vokser fort.
 
-Startkoden legger sammen `k` ledd, men bruker feil potenser. For eksempel gir `sinus_taylor(1, 2)` nå $1-1=0$. Vi vil ha $1-1/3!\approx0{,}8333$.
+Startkoden legger sammen `k` ledd, men bruker feil potenser. Regn ut hva `sinus_taylor(1, 2)` skal gi, og sammenlign med det programmet regner ut.
 
-Skriv ned eksponenten i formelen for `j` lik 0, 1 og 2. Hvilke tall får du i startkoden? Sammenlign også nevnerne. Rett beregningen av `ledd`. Husk at `math.factorial(m)` gir $m!$. Med `sinus_taylor(1, 4)` skal du få omtrent $0{,}8414682540$.
+Skriv ned eksponenten i formelen for `j` lik 0, 1 og 2. Hvilke tall får du i startkoden? Sammenlign også nevnerne. Rett beregningen av `ledd`. Husk at `math.factorial(m)` gir $m!$. Kontroller `sinus_taylor(1, 4)` mot anslaget i [fane 4.2](#sine-accuracy).
 
 ```{.py-exercise}
 #| label: felles-taylor-sine-polynomial
 #| caption: Taylorpolynomet til sinus
-#| task: Bruk vanlig Python uten SymPy. Vi bruker en for-løkke til å summere k ledd. Prøv små positive heltall for k. Fakultetene i nevnerne vokser fort. Funksjonen skal regne ut Taylorpolynomet til sinus rundt x0=0, som i fane 4.2. Bare de odde potensene er med, og Taylorpolynomet med k ledd er P_2k(x) = summen for j=0, ..., k-1 av (-1)^j * x^(2j+1)/(2j+1)! = x - x^3/3! + x^5/5! - ... . Funksjonen sinus_taylor(x, k) skal returnere P_2k(x) som et tall. Startkoden går gjennom j=0, 1, ..., k-1 og legger til ett ledd hver gang. Men leddet har potensen x^j og j! i nevneren, så programmet bruker feil potenser. For eksempel gir sinus_taylor(1, 2) nå 1-1=0, men svaret skal være 1 - 1/3! ≈ 0,8333. Sammenlign potensene og nevnerne i formelen og koden for j lik 0, 1 og 2. Rett beregningen av ledd. math.factorial(m) gir m!. Med sinus_taylor(1, 4) skal du få 0,8414682540, som i fane 4.2.
+#| task: Bruk vanlig Python uten SymPy. Funksjonen sinus_taylor(x, k) skal returnere Taylorpolynomet til sinus rundt null som et tall. Vinkelen x er i radianer og k er et lite positivt heltall. Summer (-1)^j * x^(2j+1)/(2j+1)! for j fra 0 til k-1. Startkoden bruker feil potenser. Sammenlign potensene og nevnerne i formelen og koden for j lik 0, 1 og 2. Rett beregningen av ledd. math.factorial(m) gir m!.
 import math
 
 def sinus_taylor(x, k):
@@ -246,7 +244,7 @@ def sinus_taylor(x, k):
 
 ### Feilsøking uten poeng
 
-Programmet skal anslå $\ln x$ med et Taylorpolynom av andre orden rundt $x_0=1$. I startpunktet skal polynomet gi $\ln(1)=0$, men programmet gir $0{,}5$. Det gir også positive svar på begge sider av 1.
+For sinus utviklet vi polynomet rundt null. Nå skal vi undersøke et program som bruker et annet utviklingspunkt. Programmet skal anslå $\ln x$ med et Taylorpolynom av andre orden rundt $x_0=1$. I startpunktet skal polynomet gi $\ln(1)=0$, men programmet gir $0{,}5$. Det gir også positive svar på begge sider av 1.
 
 Finn feilen og rett programmet. Kontroller at anslaget er null i startpunktet, positivt ved $1{,}1$ og negativt ved $0{,}9$. Forklar hvorfor disse tre kontrollene er nyttige.
 

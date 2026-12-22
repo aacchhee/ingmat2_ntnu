@@ -1,0 +1,67 @@
+```{=html}
+<div class="lesson-figure" data-motors role="group" aria-label="Flytt målespissen med to motorer">
+  <strong>Sett ovenfra · én rute er 1 mm</strong>
+  <svg viewBox="-48 -174 370 346" role="img" aria-label="Rød spiss med en pil for hvert motortrinn. Start i origo.">
+    <defs>
+      <pattern id="motor-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" stroke="#acc7ce" stroke-width="1.5" fill="none"/>
+      </pattern>
+    </defs>
+    <rect y="-128" width="256" height="256" fill="url(#motor-grid)" stroke="#acc7ce"/>
+    <g stroke="#3c5e6b" stroke-width="1.5" fill="none">
+      <path d="M0 138V-142M-5 -136L0 -142L5 -136M0 0H270M264 -5L270 0L264 5"/>
+      <path data-guide stroke-dasharray="4 4"/>
+    </g>
+    <g fill="#19394b" font-size="15" font-weight="600">
+      <text x="0" y="-152" text-anchor="middle">Fram</text>
+      <text x="316" y="-10" text-anchor="end">Høyre</text>
+      <text x="0" y="161" text-anchor="middle">Bakover</text>
+      <g data-ticks font-weight="400" text-anchor="middle"/>
+    </g>
+    <g data-steps stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+    <circle r="4" fill="#19394b"/>
+    <circle data-position r="7" fill="#bf203c" stroke="white" stroke-width="2"/>
+  </svg>
+  <div class="adjust">
+    <button type="button" data-motor="1">Motor 1</button>
+    <button type="button" data-motor="2">Motor 2</button>
+    <button type="button" data-undo>Angre trinn</button>
+    <button type="button" data-reset>Start på nytt</button>
+  </div>
+  <output aria-live="polite" aria-atomic="true"></output>
+  <small>Hvert trykk gir ett trinn. Prøv opptil fire trinn med hver motor.</small>
+</div>
+<style>
+[data-motors] {
+  background: #f4f8fa;
+  border: 1px solid #c4d7df;
+  border-radius: .6rem;
+  padding: .75rem;
+  text-align: center;
+}
+[data-motors] svg { display: block; width: min(100%, 410px); margin: .3rem auto; }
+[data-motors] .adjust { justify-content: center; }
+[data-motors] [data-motor] { font-weight: 600; font-size: 1rem; color: white; }
+[data-motors] [data-motor="1"] { background: #1862b1; }
+[data-motors] [data-motor="2"] { background: #00765e; }
+[data-motors] [data-motor]::after {
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  margin-left: .5em;
+  background: currentColor;
+  clip-path: polygon(0 88%, 71% 17%, 22% 17%, 22% 0, 100% 0, 100% 78%, 83% 78%, 83% 29%, 12% 100%);
+}
+[data-motors] [data-motor="2"]::after { transform: rotate(90deg); }
+[data-motors] button:disabled { background: #dde6eb; color: #4b6071; }
+[data-motors] output {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  white-space: pre-line;
+  line-height: 1.6;
+  margin: .5rem auto;
+}
+</style>
+<script type="module" src="../figures/motors.js"></script>
+```
