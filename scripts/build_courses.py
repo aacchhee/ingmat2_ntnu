@@ -300,7 +300,11 @@ def check(output, code, modules, pages, preview=False):
                 raise ValueError(f"{code}: mangler uendret kopi av {asset.name}")
     # The workshop is shared by all campuses. Quarto installs the lazy scene
     # resources separately from the Gjøvik boards, even in the other courses.
-    linked = output / "site_libs/quarto-contrib/jsxgraph-linked-1"
+    # The scene filter fingerprints its complete runtime before page stamping.
+    loaders = list(output.glob("site_libs/quarto-contrib/jsxgraph-linked-*/linked-loader.js"))
+    if len(loaders) != 1:
+        raise ValueError(f"{code}: forventet én versjon av flateutforskeren, fant {len(loaders)}")
+    linked = loaders[0].parent
     for asset in ("jsxgraphcore.js", "jsxgraph.css", "jsxgraph-surface.js", "explorer.css", "scenes.json"):
         copy = linked / asset
         if not copy.is_file() or copy.read_bytes() != (ROOT / "figures/jsxgraph3d" / asset).read_bytes():
