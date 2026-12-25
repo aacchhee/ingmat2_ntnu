@@ -410,7 +410,7 @@ Bruk et eget engelsk navn etter `#` for hver figur. Med
 `fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
 
 Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
-[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/453b1c91e7adf6efd24a40f6008a8d1b88b7942d)
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/94f5ae8fc79949f76570d910bf488019515d7c96)
 ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 [Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
 
@@ -423,8 +423,8 @@ skålen til et kart. Velg et sted med skyveknappene eller dra punktet i kartet.
 før neste måling.
 
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/77c7b9952fec08d8e30dff3c7a882a39ce1d767b)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/453b1c91e7adf6efd24a40f6008a8d1b88b7942d/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/c2e6cd5cdf156354f78f49d831f2665605eb7d02)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/94f5ae8fc79949f76570d910bf488019515d7c96/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
@@ -435,7 +435,7 @@ Etter installasjonen kan du bygge alle tolv emner uten nett med
 `python scripts/build_courses.py`.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/453b1c91e7adf6efd24a40f6008a8d1b88b7942d/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/94f5ae8fc79949f76570d910bf488019515d7c96/docs/surface.md).
 Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
 mappene kjører du følgende fra denne prosjektmappen.
 
