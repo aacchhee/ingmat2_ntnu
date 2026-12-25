@@ -59,6 +59,9 @@ main mjx-container[display="true"] {
 
 main { overflow-wrap: anywhere; }
 
+/* Let inline code wrap in list items as it already does in paragraphs. */
+main li > code { white-space: pre-wrap; }
+
 .lesson-jumps, .lesson-related {
   font-size: .92em;
   line-height: 1.9;
@@ -357,6 +360,11 @@ main .lesson-bar .lesson-more {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: .65rem;
+}
+@media print {
+  [data-felles3d] {
+    break-inside: avoid;
+  }
 }
 .lesson-figure .views > div {
   padding-top: .5rem;

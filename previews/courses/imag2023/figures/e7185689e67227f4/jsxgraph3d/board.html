@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="nb">
+<meta charset="utf-8">
+<title>Roterbar flate</title>
+<link rel="stylesheet" href="jsxgraph.css">
+<script src="jsxgraphcore.js"></script>
+<script src="jsxgraph-surface.js"></script>
+<style>
+  html, body, #board { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+  #board {
+    position: relative;
+    user-select: none;
+    touch-action: pan-y pinch-zoom !important;
+    cursor: grab;
+  }
+  #board:active { cursor: grabbing; }
+  @media print {
+    #board > svg { width: 100%; height: 100%; }
+  }
+</style>
+<body>
+<div id="board"></div>
+<script>
+  // Print can narrow the frame before ResizeObserver runs. Keep the axes
+  // and the surface in the same coordinate system throughout the print copy.
+  matchMedia("print").addEventListener("change", ({ matches }) => {
+    const svg = document.querySelector("#board > svg");
+    if (!svg) return;
+    if (matches) svg.setAttribute("viewBox", `0 0 ${svg.width.baseVal.value} ${svg.height.baseVal.value}`);
+    else svg.removeAttribute("viewBox");
+  });
+</script>
+</body>
+</html>
