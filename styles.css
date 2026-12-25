@@ -361,6 +361,11 @@ main .lesson-bar .lesson-more {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: .65rem;
 }
+@media print {
+  [data-felles3d] {
+    break-inside: avoid;
+  }
+}
 .lesson-figure .views > div {
   padding-top: .5rem;
   background: #f3f8f8;
