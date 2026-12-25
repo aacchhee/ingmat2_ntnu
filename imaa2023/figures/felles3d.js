@@ -260,12 +260,14 @@ function addGraph(view, gl, scene, model) {
   // Point3D prepends a homogeneous coordinate to its input. Give each
   // point a copy to keep the shared arrow and polyline coordinates intact.
   function point(coords, color, size) {
-    view.create("point3d", [() => coords().slice()], {
+    const marker = view.create("point3d", [() => coords().slice()], {
       name: "", fixed: true, withLabel: false, size, strokeColor: "white", fillColor: color,
-      gradient: "none", occlusion: {
-        on: surface, uv: () => coords().slice(0,2),
-        hiddenFill: "none", hiddenStroke: color, hiddenStrokeWidth: 2, opacity: 1
-      }
+      gradient: "none"
+    });
+    // Native points opt into the same depth test as the section.
+    gl.occlude(marker, {
+      on: surface, uv: () => coords().slice(0,2),
+      hiddenFill: "none", hiddenStroke: color, hiddenStrokeWidth: 2, opacity: 1
     });
   }
   if (model().gap) {
