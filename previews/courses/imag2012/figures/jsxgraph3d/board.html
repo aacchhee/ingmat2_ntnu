@@ -14,6 +14,8 @@
     cursor: grab;
   }
   #board:active { cursor: grabbing; }
+  /* A click must not frame a line or label. The keyboard still shows the focus. */
+  #board :focus:not(:focus-visible) { outline: none; }
   @media print {
     #board > svg { width: 100%; height: 100%; }
   }

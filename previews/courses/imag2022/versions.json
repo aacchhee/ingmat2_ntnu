@@ -1,11 +1,11 @@
 {
-  "build": 1798232488933,
+  "build": 1798240537613,
   "pages": {
     "index.html": "af87ae486537be06",
-    "pages/felles-01-surfaces.html": "eaad47248fefe85b",
-    "pages/felles-02-partials.html": "26b231d22396d290",
-    "pages/felles-03-extrema.html": "d8af923e76c6e900",
-    "pages/felles-04-taylor.html": "8b4bcd9edb9e2516",
+    "pages/felles-01-surfaces.html": "e399acc4d5e6941e",
+    "pages/felles-02-partials.html": "7331de6c64214314",
+    "pages/felles-03-extrema.html": "e4850129da69c66e",
+    "pages/felles-04-taylor.html": "f8b326fc3490ca9b",
     "pages/fourier-01-series.html": "ee42527234c8bc3f",
     "pages/fourier-02-modes.html": "584eb40bc0b2a570",
     "pages/fourier-03-spectrum.html": "2f684689918265c5",
