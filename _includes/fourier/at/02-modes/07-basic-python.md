@@ -164,7 +164,13 @@ Staven i fane 2.5 har startprofilen $g(x)=x/2$, og endene holdes på referansete
 $$
 u(x,t)=\sum_{n=1}^{N} b_n\sin(n\pi x)\,e^{-(n\pi)^2t}.
 $$
-Funksjonen `stav(x, t, N)` får en NumPy-array `x` med steder mellom 0 og 1, tiden $t\ge0$ og antall ledd $N\ge1$. Den skal returnere en NumPy-array med $u(x,t)$ for hvert sted i `x`. Startkoden regner ut tidsfaktoren `T` én gang, før løkken, med $n=1$. Da dempes alle leddene like raskt. Men hvert ledd skal ha sin egen tidsfaktor $e^{-(n\pi)^2t}$, slik at korte bølger dempes raskere enn lange. Rett programmet. For eksempel skal `stav(np.array([0.25, 0.5]), 0.01, 2)` gi omtrent `[0.0967, 0.2884]`, men startkoden gir `[0.0597, 0.2884]`. Ved $x=0{,}25$ er riktig svar $\frac{1}{\pi}\sin\frac{\pi}{4}\,e^{-\pi^2\cdot0{,}01}-\frac{1}{2\pi}\sin\frac{\pi}{2}\,e^{-4\pi^2\cdot0{,}01}\approx0{,}0967$.
+Funksjonen `stav(x, t, N)` får en NumPy-array `x` med steder mellom 0 og 1, tiden $t\ge0$ og antall ledd $N\ge1$. Den skal returnere en NumPy-array med $u(x,t)$ for hvert sted i `x`. Startkoden regner ut tidsfaktoren `T` én gang, før løkken, med $n=1$. Da dempes alle leddene like raskt. Men hvert ledd skal ha sin egen tidsfaktor $e^{-(n\pi)^2t}$, slik at korte bølger dempes raskere enn lange. Rett programmet. For eksempel skal `stav(np.array([0.25, 0.5]), 0.01, 2)` gi omtrent `[0.0967, 0.2884]`, men startkoden gir `[0.0597, 0.2884]`. Ved $x=0{,}25$ er riktig svar
+$$
+\begin{aligned}
+&\frac{1}{\pi}\sin\frac{\pi}{4}\,e^{-\pi^2\cdot0{,}01}\\
+&\quad-\frac{1}{2\pi}\sin\frac{\pi}{2}\,e^{-4\pi^2\cdot0{,}01}\approx0{,}0967.
+\end{aligned}
+$$
 
 ```{.py-exercise}
 #| label: fourier-modes-rod-temperature
