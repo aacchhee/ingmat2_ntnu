@@ -16,7 +16,7 @@ I et matematikkfelt skriver du et tall eller et uttrykk med tastaturet. Velg **I
 | $\sqrt{1+x^2}$ | `sqrt(1+x^2)` |
 | $\pi$ og $\sin(\pi/4)$ | `pi` og `sin(pi/4)` |
 | $\cos(2x)$ | `cos(2*x)` |
-| $e$ og $e^x$ | `E` og `exp(x)` |
+| $e$ og $e^x$ | `e` eller `E` og `e^x` eller `exp(x)` |
 | $\ln(x)$ | `ln(x)` |
 | $\lvert x\rvert$ | `Abs(x)` |
 
