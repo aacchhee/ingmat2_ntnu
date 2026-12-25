@@ -1,17 +1,17 @@
 {
   "repository": "aacchhee/jsxgraph",
-  "commit": "bd60c2adf2aa366cb1854f7160a5059a9a517a9e",
+  "commit": "358ffb52bf7716bc07ed3d719af057783f9a0d1e",
   "sha256": {
-    "jsxgraphcore.js": "ecc36a3f3d270651ed2922f897a4f2a4996d9874da6448e48f8180292e491920",
+    "jsxgraphcore.js": "87dd45cf5a1fea600f5ca75cee23ceb8329b04a01c3f2a15bfd8f209a333f26e",
     "jsxgraph.css": "03899cf509a058c131b898f3ffaf01e99f26bd91c681515647c76ded470562ee",
-    "jsxgraph-surface.js": "9393b742f16d8699c310b9d6d00d7cdbc781191909fa8fbbd9a52a62c0e02972",
+    "jsxgraph-surface.js": "84e6dac8ea89a40c7cb8e9896452fa5fb9b88d30181199163188a2c5368d9432",
     "LICENSE.MIT": "43e325001487de7f09745fbe086b054bb1b70d4ab58060e87153849365b23ff1",
-    "explorer.css": "18de4fd246a83333bb224d364e75a248c4045d8106d9ab7fae69d3844cc05ed6",
+    "explorer.css": "6ebc9794790e8bf90e7da17ccfa35feadc19da3d25418ffa56b128fa066cd593",
     "scenes.json": "69753f7129cf53d0280f4635adc9baabe80f7c7b4a097177bf04aee6888018b0",
     "jsxgraph-time.js": "74152c16e33526fa39304105d2272f583c510cf9421750916a493b72e6d1fc71"
   },
   "quarto": {
     "repository": "aacchhee/jsxgraph-quarto",
-    "commit": "f8865550aa4e2bac02a8d018adc48de9fe343f84"
+    "commit": "5d504a2dd14300f6b1f562fe0531cf09b10b1a13"
   }
 }

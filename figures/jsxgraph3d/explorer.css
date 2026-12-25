@@ -254,6 +254,14 @@
 .sx-view > svg {
     position: relative;
 }
+@media print {
+    .sx-view > svg[viewBox],
+    .sx-map > svg[viewBox] {
+        max-width: 100%;
+        /* WebKit ignores a percentage height here, since the host's height comes from its ratio. */
+        height: auto;
+    }
+}
 .sx-map [tabindex]:focus {
     outline: none;
 }
