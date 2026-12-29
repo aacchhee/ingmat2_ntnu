@@ -47,7 +47,11 @@ print("Mot nord (mm/m²)", hyy)
 
 Sett `midt` tilbake til `0`. Velg ett av spørsmålstegnene i tabellen. Hvilken måleverdi der ville vist at midten ikke er høyest på platen? Vi undersøker [hva som skjer på skrå](#plate-diagonal) etter at vi har lært å regne med begge retningene samtidig.
 
-#### Fra tre målinger til en hel rad {#row-curvature}
+Vi bruker samme regnestykke i [PDE](pde-02-grid.qmd#second-derivative). Der vil vi trenge tre naboverdier om gangen langs en hel rad.
+
+::: {.reading-step title="Gå i dybden · Fra tre målinger til en hel rad"}
+
+#### Hvordan påvirker én måling naboene? {#row-curvature}
 
 Ta vest, midten og øst fra [tomta](felles-02-partials.qmd#grid-neighbours). Med 3 m mellom punktene er telleren $10{,}10-2\cdot10{,}26+10{,}46=0{,}04$ m. Del på $3^2$ for å anslå den andrederiverte i m$^{-1}$. Hva skjer hvis bare midtmålingen blir 1 cm høyere?
 
@@ -63,7 +67,9 @@ for j in range(1, len(rad) - 1):
     print(j, "Andre (1/m)", round((vest - 2*midt + ost)/d**2, 4))
 ```
 
-Bytt `10.26` til `10.27`. Hvorfor er det bare den andrederiverte som endres ved `j = 1`? Hva skjer ved `j = 2`? Løkken hopper over endene og leser hver gang fra den samme raden. I [PDE](pde-02-grid.qmd#second-derivative) trenger vi de samme tre verdiene. Når vi beregner nye høyder eller temperaturer, må de lagres for seg til hele raden er ferdig.
+Bytt `10.26` til `10.27`. Hvorfor er det bare den andrederiverte som endres ved `j = 1`? Hva skjer ved `j = 2`? Løkken hopper over endene og leser hver gang fra den samme raden. Når vi beregner nye høyder eller temperaturer, må de lagres for seg til hele raden er ferdig.
+
+:::
 
 ### Blir bakken brattere eller slakere? {#changing-slope}
 
@@ -96,7 +102,7 @@ Du måler alltid stigningen mot nord. Hvor mye endrer den seg når du flytter de
 Én meter mot øst _[0] prosentpoeng
 ```
 
-::: {.reading-step title="Prøv selv · Deriver én gang til"}
+::: {.reading-step title="Gå i dybden · Deriver én gang til i Python"}
 
 Hvordan endrer stigningen seg i $x$-retningen? La $f(x,y)=x^3+xy$. Da er $f_x(x,y)=3x^2+y$. Vi vil anslå [den andrederiverte](#changing-slope) $f_{xx}$ ved å måle hvordan $f_x$ endrer seg.
 

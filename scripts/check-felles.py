@@ -103,7 +103,20 @@ def check_curvature():
         np.testing.assert_allclose([plate["hxx"], plate["hyy"]], [expected, expected])
 
     for b, values in [(1, [-3, -1]), (2, [-4, 0]), (3, [-5, 1])]:
-        model, _ = run_examples("03-extrema/03-hessian.md", "plate-diagonal", {"b = 1": f"b = {b}"})
+        model, output = run_examples("03-extrema/03-hessian.md", "plate-diagonal", {
+            "b = 1": f"b = {b}",
+        })
+        assert f"Nordøst (mm) {b - 2}" in output
+        height = model["platehoyde"]
+        t = model["t"]
+        np.testing.assert_allclose(height(t, t, b), (b - 2)*t**2, atol=1e-12)
+        np.testing.assert_allclose(height(t, -t, b), (-b - 2)*t**2, atol=1e-12)
+        if b == 3:
+            estimates = height(0.5, 0.5, b), height(0.5, -0.5, b)
+            errors = np.array([0.20, -0.95]) - estimates
+            np.testing.assert_allclose(errors, [-0.05, 0.30])
+            np.testing.assert_array_equal(abs(errors) <= 0.10, [True, False])
+
         np.testing.assert_allclose(model["egenverdier"], values, atol=1e-12)
         np.testing.assert_allclose(model["H"] @ model["egenvektorer"], model["egenvektorer"] * values, atol=1e-12)
 

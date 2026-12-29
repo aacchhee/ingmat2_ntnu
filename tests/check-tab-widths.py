@@ -29,6 +29,7 @@ def check(browser, course):
             ("felles-02-partials", "measured-gradient"),
             ("felles-02-partials", "different-units"),
             ("felles-03-extrema", "three-heights"),
+            ("felles-03-extrema", "saddle-slices"),
             ("felles-03-extrema", "plate-diagonal"),
             ("felles-03-extrema", "survey-edge"),
             ("felles-04-taylor", "prediction-errors"),

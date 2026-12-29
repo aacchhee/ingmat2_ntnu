@@ -39,6 +39,10 @@ $$
 f(x,y)=(x-2)^2+y^2+3.
 $$
 
+Bunnen ligger i $(2,0)$ og har høyde $3$ cm. Begge kvadratene er null der og kan aldri bli negative.
+
+::: {.reading-step title="Gå i dybden · Finn bunnen ved å derivere"}
+
 Hvor er bunnen nå? Vi kan finne den med oppskriften over.
 
 1. Deriver med hensyn på $x$. Da er $y^2+3$ konstant, så $f_x=2(x-2)$.
@@ -48,7 +52,11 @@ Hvor er bunnen nå? Vi kan finne den med oppskriften over.
 
 **Punktet** er $(2,0)$. **Høyden** er $3$ cm. Begge kvadratene er alltid større enn eller lik null. Dermed kan ingen andre punkter gi en lavere verdi.
 
+:::
+
 Et *lokalt minimum* betyr at ingen punkter i nærheten har lavere verdi. Her gjelder det på hele flaten. Da har vi også et *globalt minimum*.
+
+::: {.reading-step title="Gå i dybden · Hva skjer når vi flytter målepunktene?"}
 
 I koden er `X` og `Y` koordinatene til punktene i et rutenett. `Z.min()` finner den laveste høyden blant disse punktene. Hva må til for at koden skal finne den nøyaktige bunnhøyden?
 
@@ -69,6 +77,8 @@ plt.show()
 ```
 
 Bytt `49` til `48`. Hvorfor blir den laveste høyden litt større enn $3$? Undersøk hvor $0$ ligger i forhold til de to midterste punktene på $y$-aksen.
+
+:::
 
 ```{.math-exercise}
 #| label: felles-extrema-shifted-bowl
@@ -220,7 +230,11 @@ Ta like lange skritt langs de to aksene. Hvordan henger høydeendringene sammen 
 
 ### Når alle de andrederiverte er null {#inconclusive-test}
 
-Kan vi avgjøre formen hvis alle de andrederiverte er null? Sammenlign disse tre funksjonene. I origo er alle de første og andre partiellderiverte null.
+Hvis alle de andrederiverte er null, gir de oss ingen avgjørelse. Da må vi undersøke selve funksjonen. Hva skjer hvis de to snittene langs aksene ser like ut, men flaten [bøyer av på skrå](#hessian)?
+
+::: {.reading-step title="Gå i dybden · Topp, bunn eller sadel med samme hessematrise"}
+
+Sammenlign disse tre funksjonene. I origo er alle de første og andre partiellderiverte null.
 
 | Funksjon | Hva kan verdiene bli? | Punktet i origo |
 |---|---|---|
@@ -240,6 +254,8 @@ for x in [-0.1, 0, 0.1]:
 ```
 
 Bytt begge eksponentene fra `3` til `4`. Verdiene langs aksen viser nå en bunn. At det er en bunn på **hele flaten**, vet vi fordi begge fjerdepotensene er minst null for alle $x$ og $y$.
+
+:::
 
 ::: {.reading-step title="Gå i dybden · Flere topper på samme flate"}
 

@@ -29,7 +29,11 @@ Vi lager en liste over mulige steder, kalt *kandidater*.
 
 #### Eksempel 1 – når endepunktet ligger høyest
 
-Vi bruker $f(x)=x^3-x^2-x+1$ for $-2\leq x\leq 2$. Deriver og faktoriser.
+På intervallet $[-2,2]$ har $f(x)=x^3-x^2-x+1$ en lokal topp ved $x=-1/3$. Likevel er $f(2)=3$ større enn $f(-1/3)=32/27$. Hva skjer hvis vi flytter det høyre endepunktet?
+
+::: {.reading-step title="Gå i dybden · Finn og sammenlign alle kandidatene på intervallet"}
+
+Deriver og faktoriser.
 
 $$
 f'(x)=3x^2-2x-1=(3x+1)(x-1).
@@ -52,7 +56,7 @@ $$
 
 Ved $x=-1/3$ er $f''(-1/3)=-4$. Her har vi en lokal topp. Den ligger på omtrent $1{,}19$, lavere enn høyden $3$ helt til høyre. Den globale minimumsverdien er $-9$ og den globale maksimumsverdien er $3$.
 
-Hva skjer med maksimumet hvis vi flytter det høyre endepunktet nærmere den lokale toppen?
+:::
 
 ```{.math-exercise}
 #| label: felles-extrema-shorter-interval
@@ -64,7 +68,7 @@ $f(3/2)=$ _[5/8]
 Funksjonen er størst ved $x=$ _[-1/3].
 ```
 
-I koden er `kandidater` den første kolonnen i tabellen. NumPy regner ut $f$ for alle fire i ett kall. Kjør først med `b` lik `2` og bytt så til `1.5`. Hvilken av prikkene flytter seg?
+I koden inneholder `kandidater` de to endepunktene og de to stasjonære punktene. NumPy regner ut $f$ for alle fire i ett kall. Kjør først med `b` lik `2` og bytt så til `1.5`. Hvilken av prikkene flytter seg?
 
 ```{.pyodide-python}
 #| label: felles-extrema-interval-extremes
@@ -114,7 +118,11 @@ For å finne verdiene lager vi igjen en liste med kandidater.
 2. **På randen** undersøker vi én del av kanten om gangen. På et rektangel med sider langs aksene varierer bare én koordinat på hver side. Da kan vi bruke metoden for ett intervall.
 3. **Til slutt** sammenligner vi høydene i alle kandidatene. Husk hjørnene. De er endepunktene på sidene.
 
-### Eksempel 3 – et rektangel {#quadratic-example}
+### Hvilke punkter må vi sjekke? {#quadratic-example}
+
+På et rektangel kan det laveste punktet ligge mellom to hjørner eller inne i området. Tegn en skisse. I oppgaven under er $(1,1)$ bunnpunktet. På randen trenger vi de fire hjørnene og punktene $(0,1/2)$ og $(2,2)$. Regn ut høydene og sammenlign.
+
+:::: {.reading-step title="Gå i dybden · Eksempel 3 – finn kandidatene på et rektangel"}
 
 Vi leter etter største og minste verdi av
 
@@ -183,6 +191,8 @@ Vi har ett punkt inne i rektangelet, to punkter på sidene mellom hjørnene og f
 
 Største verdi er $10$ i $(3,0)$. Minste verdi er $0$ i $(1,1)$. Vi kan sjekke minimumet ved å skrive $f=(x-y)^2+(y-1)^2$. Ingen av kvadratene kan bli negative. Begge blir null når $x=y=1$.
 
+::::
+
 ```{.math-exercise}
 #| label: felles-extrema-corner-minimum
 #| partial-credit: true
@@ -193,9 +203,9 @@ Hvor mye for høyt blir anslaget hvis vi bare undersøker de fire hjørnene? _[1
 Hvor mye for høyt blir det hvis vi undersøker hele randen, men hopper over det indre? _[1/2]
 ```
 
-Hvorfor går det bedre å bruke bare hjørnene når vi skal finne maksimumet i dette eksemplet?
-
 ::: {.reading-step title="Gå i dybden · Hva overser vi hvis vi bare sjekker hjørnene?"}
+
+Hvorfor går det bedre å bruke bare hjørnene når vi skal finne maksimumet i dette eksemplet?
 
 I koden står koordinatene på hver sin linje. Les tallene som står rett over hverandre som ett punkt. De fire siste punktene er hjørnene. Sammenlign den minste verdien i de to utskriftene.
 
@@ -238,7 +248,11 @@ $g(x,3)=$ __[x**2-3*x+9]
 Den deriverte langs siden er null ved $x=$ _[3/2].
 ```
 
-### Eksempel 4 – en spiss og en rund kant {#square-root-example}
+### Hva endrer seg når kanten er rund? {#square-root-example}
+
+På en sirkel med radius $r$ kan vi bruke $x^2+y^2=r^2$. Da er $2x^2+y^2=x^2+r^2$. Hvor lite og hvor stort kan $x^2$ bli på sirkelen? Husk at en spiss i midten av skiven også kan gi et minimum.
+
+::: {.reading-step title="Gå i dybden · Eksempel 4 – en spiss og en rund kant"}
 
 Hva gjør vi når ingen av koordinatene er fast langs kanten? Vi prøver på en skive med radius $2$. Det betyr at $x^2+y^2\leq 4$. Vi skal finne største og minste verdi av
 
@@ -276,7 +290,7 @@ Langs sirkelen er $-2\leq x\leq 2$. Kvadratet $x^2$ varierer derfor fra $0$ til 
 
 Husk spissen inne i skiven. Hele skiven har minste verdi $0$ i origo og største verdi $\sqrt{8}$ i de to punktene på $x$-aksen.
 
-Hva skjer med høydene langs kanten når vi halverer radiusen?
+:::
 
 ```{.math-exercise}
 #| label: felles-extrema-unit-circle-heights

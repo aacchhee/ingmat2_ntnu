@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Testen](#second-derivative-test) · [Eksempel](#quadratic-peak) · [Egenverdier](#diagonalisation) · [Når testen ikke gir svar](#sine-product)
+[Testen](#second-derivative-test) · [Egenverdier](#diagonalisation) · [Undersøk gulvplaten](#plate-diagonal) · [Når testen ikke gir svar](#sine-product)
 :::
 
 ### En sadel på skrå
@@ -90,7 +90,17 @@ Hva forteller testen om punktet når $b=-2$? Endrer konklusjonen seg hvis du byt
 
 ### Eksempel 1 – hvor ligger toppen? {#quadratic-peak}
 
-Vi har brukt testen i origo. Nå skal vi finne et stasjonært punkt som ligger et annet sted, avgjøre typen og regne ut høyden. Vi bruker flaten
+For $f(x,y)=xy-x^2-y^2+x+4y$ er begge stigningene null i $(2,3)$. Der er høyden $7$. Deriver $f_x=y-2x+1$ og $f_y=x-2y+4$ én gang til. Sjekk tallene i matrisen,
+
+$$
+H=\begin{pmatrix}-2&1\\1&-2\end{pmatrix}.
+$$
+
+Vi får $\Delta=4-1=3$ og $f_{xx}=-2$. Vi står altså på en topp.
+
+::: {.reading-step title="Gå i dybden · Finn det stasjonære punktet og høyden"}
+
+Hvordan finner vi toppen når vi bare kjenner formelen? Vi bruker flaten
 
 $$
 f(x,y)=xy-x^2-y^2+x+4y.
@@ -98,7 +108,7 @@ $$
 
 #### 1. Finn punktet
 
-Hold $y$ fast når du deriverer med hensyn på $x$. Da gir $xy$ bidraget $y$. Bytt roller når du finner $f_y$.
+Hold $y$ fast når du deriverer med hensyn på $x$. Da gir $xy$ bidraget $y$. Hold i stedet $x$ fast når du finner $f_y$.
 
 $$
 \begin{aligned}
@@ -134,6 +144,8 @@ Vi setter punktet inn i $f$ og får
 $$
 f(2,3)=2\cdot3-2^2-3^2+2+4\cdot3=7.
 $$
+
+:::
 
 ```{.math-exercise}
 #| label: felles-extrema-peak-step
@@ -218,6 +230,8 @@ $H\vec v=$ vec[3,-3]
 
 Hvordan ser du av produktet at $\vec v$ er en egenvektor?
 
+::: {.reading-step title="Gå i dybden · Fra matrisen til en likning"}
+
 #### Finn egenverdiene for hånd
 
 Trekk det ukjente tallet $\lambda$ fra begge tallene på hoveddiagonalen. Sett så determinanten lik null. Dette er ligningen for egenverdiene.
@@ -230,7 +244,10 @@ $$
 \end{aligned}
 $$
 
-Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.2](#saddle-slices) kan vi bruke fortegnene til å finne formen.
+Vi får tilbake $\lambda=-3$ og $\lambda=-1$.
+:::
+
+Akkurat som i [3.2](#saddle-slices) kan vi bruke fortegnene til å finne formen. I et stasjonært punkt med kontinuerlige andrederiverte i nærheten gjelder denne regelen.
 
 | De to egenverdiene | Konklusjon i et stasjonært punkt |
 |---|---|
@@ -239,23 +256,72 @@ Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.2](#saddle-slices
 | Én positiv og én negativ | Sadelpunkt |
 | Minst én null | Testen gir ikke svar |
 
-#### Hvilket hjørne ville du målt? {#plate-diagonal}
+### Undersøk gulvplaten {#plate-diagonal}
 
-På [gulvplaten](#three-heights) målte vi $-1$ mm i alle fire retningene fra midten. Legg origo i midten og mål $x$ og $y$ i meter. Prøv denne modellen for høyden i millimeter,
+**Er det trygt å kalle midten en topp?** To kvadratiske plater har de samme [fem målingene](#three-heights). Alle målingene er simulerte. Midten har høyde 0 mm. Én meter mot øst, vest, nord og sør er høyden $-1$ mm. Tegn et kryss for hver plate og før på tallene. Hvor ville du målt hvis du fikk velge ett punkt til?
+
+#### 1. Finn forskjellen mellom platene
+
+Mål $x$ mot øst og $y$ mot nord i meter fra midten. Vi prøver en modell for høyden i millimeter,
 
 $$
 h(x,y)=-x^2+bxy-y^2.
 $$
 
-Sett inn $(1,0)$ og $(0,1)$. Hvorfor passer **alle** verdier av $b$ med de fem målingene? Går vi én meter øst og én meter nord, får vi derimot $h(1,1)=b-2$. Måler vi $-1$ mm der, får vi $b=1$. Da har vi akkurat den samme hessematrisen som på toppen vi nettopp undersøkte.
+Sett inn $(1,0)$ og $(0,1)$. Hvorfor kan ingen av disse målingene bestemme $b$? I det nordøstre hjørnet får vi derimot $h(1,1)=-1+b-1=b-2$.
 
-Tenk deg at en annen plate gir de samme fem målingene, men **pluss** 1 mm i nordøst. Regn ut $b$ for denne platen. Tegn snittene langs de to diagonalene slik du tror de ser ut. Langs hvilken diagonal ligger hjørnene høyest?
+| Plate | Målt i nordøst | Hva blir $b$? |
+|---|---:|---:|
+| A | $-1$ mm | $-1+2=1$ |
+| B | $+1$ mm | ? |
 
-#### Sjekk med Python
+Regn ut $b$ for B. Se for deg snittene langs $y=x$ og $y=-x$. Skisser dem for begge platene. Hvilket snitt tror du går fra å ha en topp til å ha en bunn i midten?
 
-Vi skriver $H$ som to rader med tall. Funksjonen `np.linalg.eigh` gir oss egenverdiene i stigende rekkefølge. Hver kolonne i `egenvektorer` hører til én egenverdi. Hvilken av de to linjalene venter du at den første pilen følger?
+#### 2. Lag snittene i Python {#plate-profiles}
 
-Skrivemåten `[:, 0]` henter alle radene i den første kolonnen.
+På diagonalen mot nordøst er $x=y=t$. På den andre er $x=t$ og $y=-t$. Sett $t=1$ i begge snittene på A. Hvilken høyde får du i hvert hjørne? Kjør koden og sjekk mot skissen.
+
+```{.pyodide-python}
+#| label: felles-extrema-plate-profiles
+#| feedback-policy: measurement-study
+#| task: To plater har høyde h(x,y) = -x² + bxy - y² i mm med x og y i meter. Finn b fra målingene i (1,1), først -1 mm og så +1 mm. Sammenlign snittene langs y = x og y = -x og prøv modellen mot to nye målinger. Hjelp studenten å skille mellom retningene og finne fortegnsfeil.
+import numpy as np
+import matplotlib.pyplot as plt
+
+def platehoyde(x, y, b):
+    return -x**2 + b*x*y - y**2
+
+b = 1
+print("Nordøst (mm)", platehoyde(1, 1, b))
+
+t = np.linspace(-1, 1, 41)
+plt.figure()
+plt.plot(t, platehoyde(t, t, b), label="Sørvest–nordøst")
+plt.plot(t, platehoyde(t, -t, b), "--", label="Nordvest–sørøst")
+plt.axhline(0, color="gray", linewidth=0.7)
+plt.xlabel("x (m)")
+plt.ylabel("Høyde (mm)")
+plt.legend()
+plt.show()
+```
+
+Følg begge kurvene fra midten mot høyre. Hvilket hjørne ender du i? Her er `t` bare $x$-koordinaten. Legg til en `print`-linje som gir høyden i det sørøstre hjørnet $(1,-1)$. Stemmer den med grafen?
+
+Endre bare `b` til verdien for B. Hvilket snitt bøyer nå den andre veien? Pek ut et punkt som ligger høyere enn midten, og et som ligger lavere.
+
+#### 3. Finn igjen snittene i egenvektorene {#plate-directions}
+
+Sjekk at $h_x=-2x+by$ og $h_y=bx-2y$ begge er null i midten for **begge** platene. Deriver én gang til,
+
+$$
+H=\begin{pmatrix}-2&b\\b&-2\end{pmatrix}.
+$$
+
+For A kjenner vi igjen matrisen fra [toppen i $(2,3)$](#quadratic-peak). Hvilke fortegn venter du for egenverdiene til B? Regn ut $\Delta=4-b^2$ for hånd som kontroll.
+
+##### Sjekk med Python
+
+Dette vinduet kan kjøres for seg. Kjør først med `b = 1`. Sett deretter inn verdien for B. `np.linalg.eigh` gir egenverdiene i stigende rekkefølge. `[:, 0]` henter hele første kolonne, altså pilen til den minste egenverdien.
 
 ```{.pyodide-python}
 #| label: felles-extrema-hessian-eigenvalues
@@ -271,7 +337,7 @@ print("Første pil:", egenvektorer[:, 0])
 print("Andre pil:", egenvektorer[:, 1])
 ```
 
-Pilene kan peke motsatt vei av våre og likevel følge de samme linjene. Hva om vi øker den blandede andrederiverte?
+Har pilen to komponenter med samme fortegn, følger den $y=x$. Med ulike fortegn følger den $y=-x$. Pilen kan snus uten at linjen endres. Pek ut kurven som hører til den **største** egenverdien på B. Hva skjer med høyden når du går fra midten langs denne linjen?
 
 ```{.math-exercise}
 #| label: felles-extrema-mixed-eigenvalues
@@ -284,11 +350,28 @@ Største egenverdi er _[1].
 $\det H=$ _[-5]
 ```
 
-Endre `b` fra `1` til `3`. Hvilken pil peker langs diagonalen der høyden øker? Sammenlign med skissen din. Forklar til en annen student hvorfor tallene på diagonalen i $H$ er de samme for begge platene, selv om bare én av modellene har en topp.
+#### 4. Prøv modellen mot en ny måling {#plate-check}
 
-Prøv til slutt `b = 2`. Hva skjer med den største egenverdien? Sett $y=x$ i formelen for $h$ og undersøk hva testen ikke kan avgjøre alene.
+Bruk plate B. Les av begge kurvene ved $x=0{,}5$ m. Den ene går gjennom $(0{,}5,0{,}5)$, den andre gjennom $(0{,}5,-0{,}5)$ på kartet. Kontroller anslagene ved å sette inn koordinatene i formelen eller ved å endre koordinatene i `print`-linjene i [vinduet med snittene](#plate-profiles).
 
-Egenverdiene beskriver **modellen**. En ny måling kan avsløre at den passer dårlig. Velg et sted dere ikke har brukt, og skriv ned hvilken høyde dere venter å måle der.
+Skriv ned begge høydene i millimeter før du åpner målingene. Vi godtar et avvik på høyst $0{,}10$ mm i absoluttverdi.
+
+::: {.details title="Vis kontrollmålingene for plate B"}
+
+| Sted | Målt høyde |
+|---|---:|
+| Halvveis mot nordøst | $0{,}20$ mm |
+| Halvveis mot sørøst | $-0{,}95$ mm |
+
+Regn ut **måling minus anslag** begge steder. Hvor holder modellen kravet?
+:::
+
+Hvor ville du målt på nytt? Begrunn valget med et avvik. Forklar hvordan de fem første målingene kunne skjule en sadel. Hva vet du sikkert om **modellen**, og hva krever flere målinger på selve platen?
+
+::: {.reading-step title="Gå i dybden · Mellom topp og sadel"}
+
+Finn først en verdi av `b` som gjør snittet langs $y=x$ vannrett. Prøv så `b = 2` i begge vinduene. Hva skjer med den største egenverdien? Sett $y=x$ i formelen for $h$ og undersøk hva testen ikke kan avgjøre alene.
+:::
 
 #### Hvorfor gir begge metodene samme svar? {#test-justification}
 
@@ -314,7 +397,9 @@ I [neste kapittel](felles-04-taylor.qmd#several-variables) ser vi hvordan andred
 
 ### Eksempel 2 – når testen ikke gir svar {#sine-product}
 
-En determinant lik null kan skjule både topper og bunner. Vi kan fortsatt komme i mål ved å undersøke selve funksjonen. Det skal vi gjøre for sinus av et produkt.
+Når $\Delta=0$, kan vi fortsatt undersøke selve funksjonen. For $f(x,y)=\sin(xy)$ vet vi at høyden aldri overstiger $1$. Langs hele kurven $xy=\pi/2$ er høyden akkurat $1$.
+
+::: {.reading-step title="Gå i dybden · Finn de stasjonære punktene til sinus av et produkt"}
 
 #### Finn de stasjonære punktene
 
@@ -340,7 +425,7 @@ $$
 
 Origo er et sadelpunkt. Langs kurvene med $\cos(xy)=0$ får vi derimot $\Delta=0$. Der gir testen ikke svar.
 
-::: {.reading-step title="Gå i dybden · Regn ut de andrederiverte til sinus av et produkt"}
+#### Regn ut de andrederiverte
 
 For å finne $f_{xy}$ deriverer vi $y\cos(xy)$ med hensyn på $y$. Produktregelen gir ett ledd fra hver faktor.
 
@@ -357,11 +442,12 @@ På kurvene der $\cos(xy)=0$, forsvinner det første leddet i $f_{xy}$. Setter v
 $$
 \Delta=x^2y^2\sin^2(xy)-\big(-xy\sin(xy)\big)^2=0.
 $$
-:::
 
 #### Bruk det vi vet om sinus
 
 Når $xy=\pi/2$, er $\sin(xy)=1$. Det er så høyt sinus kan komme. **Alle** punkter langs denne kurven gir et globalt maksimum. Når $xy=-\pi/2$, får vi på samme måte et globalt minimum. Generelt gir partall $n$ en topp og oddetall $n$ en bunn.
+
+:::
 
 ```{.math-exercise}
 #| label: felles-extrema-sine-peak-curve

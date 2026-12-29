@@ -6,7 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Er midten av platen en topp?** Vi måler [i to retninger](#three-heights) og velger selv hvor vi vil måle neste gang. Med [egenverdiene](#diagonalisation) kan vi finne retninger som avslører en sadel. På [tomta](#survey-edge) må vi også undersøke randen.
+**Er midten av platen en topp?** Vi starter med [tre målinger på linje](#three-heights). Med [egenverdiene](#diagonalisation) finner vi retninger som kan avsløre en sadel. [Undersøk to gulvplater](#plate-diagonal) og prøv modellen mot nye målinger. På [tomta](#survey-edge) må vi også undersøke randen.
 :::
 
 ::: {.modes}
