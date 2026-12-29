@@ -8,6 +8,8 @@ En tomt ligger i en jevn motbakke. Du går oppover helt til gjerdet. Bak gjerdet
 
 Å finne største eller minste mulige verdi kaller vi *optimering*. Når vi skal finne den største verdien på **hele** tomta, må vi undersøke gjerdet også. Kanten av området kalles *randen*.
 
+På [tomta med 20 målepunkter](felles-01-surfaces.qmd#measured-peak) lå den største avlesningen i det nordøstre hjørnet. Vi kunne sammenligne alle 20 tallene. Hva gjør vi når en formel gir oss uendelig mange steder å velge mellom?
+
 ### Begynn med én variabel {#one-variable}
 
 Følg en rett sti opp bakken fra det ene gjerdet til det andre. Langs stien trenger vi bare én variabel for å angi hvor vi er. For $f(x)=x$ på intervallet $[0,5]$ er stigningen $1$ hele veien. Likevel finner vi den minste verdien ved $x=0$ og den største ved $x=5$. Her består randen av to endepunkter.

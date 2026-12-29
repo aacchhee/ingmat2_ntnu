@@ -251,3 +251,5 @@ ax.set(xlabel="x", ylabel="y", zlabel="Potensial")
 plt.show()
 ```
 :::
+
+På [tomta fra kapittel 1](#measured-gradient) har vi ingen høydeformel. Hvordan finner vi gradienten der?

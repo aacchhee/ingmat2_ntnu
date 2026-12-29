@@ -23,13 +23,16 @@ py-exercise:
 ## 1.3 Anvendelser i ingeniørfag {#applications}
 {{< include /_includes/felles/g2024/01-surfaces/03-applications.md >}}
 
-## 1.4 Regn for hånd {#by-hand quiz=by-hand}
+## 1.4 Fra måletabell til flate {#measured-surface}
+{{< include /_includes/felles/g2024/01-surfaces/03b-measured-surface.md >}}
+
+## 1.5 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/01-surfaces/04-by-hand.md >}}
 
-## 1.5 Basic python {#basicpython quiz=basic-python}
+## 1.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g2024/01-surfaces/05-basic-python.md >}}
 
-## 1.6 Ukesoppgave {#weekly-problem}
+## 1.7 Ukesoppgave {#weekly-problem}
 {{< include /_includes/felles/g2024/01-surfaces/06-weekly-problem.md >}}
 
 :::

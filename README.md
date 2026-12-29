@@ -294,6 +294,9 @@ gir oppgavene en egen framdriftslinje. IMAG2012, IMAG2022 og IMAG2023 bruker
 `modules/felles/g/` og `_includes/felles/g/`. IMAG2024 har egne kapitler i
 `modules/felles/g2024/` og egne faner i `_includes/felles/g2024/`.
 Variantene deler skriptene i `figures/` og kan redigeres uavhengig.
+Se [målingene i IMAG2024](_includes/felles/g2024/README.md) for sammenhengen
+mellom kapitlene. Kjør `python scripts/check-felles.py` for å kontrollere
+emnevalgene, høydene, stigningene og anslagene.
 Bygg alle fire emnene med
 `python scripts/build_courses.py imag2012 imag2022 imag2023 imag2024`.
 

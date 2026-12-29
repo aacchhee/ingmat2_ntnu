@@ -332,4 +332,4 @@ $$
 Dette er negativt overalt utenfor origo der flaten er definert. Det vannrette tangentplanet ligger over flaten, akkurat som vi så i figuren.
 :::
 
-I [Regn for hånd](#by-hand) kan du prøve å bygge et polynom selv. Begynn med å velge utviklingspunktet og skrive ned stegene med fortegn.
+Du kan [sjekke planet mot nye målinger](#prediction-errors) på stien fra kapittel 2. I [Regn for hånd](#by-hand) kan du prøve å bygge et polynom selv. Begynn med å velge utviklingspunktet og skrive ned stegene med fortegn.

@@ -110,7 +110,7 @@ På prøveplaten var ett tall nok for hvert sted, nemlig temperaturen. Hva om vi
 
 #### Informatikk · verdien i en piksel {#computer-science}
 
-Vi tar et bilde av prøveplaten. Vi velger en kolonne $i$ og en rad $j$ i bildet. I et gråtonebilde får vi ett tall for lysstyrken i denne bilderuten, også kalt en *piksel*. I et fargebilde kan vi for eksempel få
+Vi tar et bilde av prøveplaten. Vi velger en rad $i$ og en kolonne $j$ i bildet. I et gråtonebilde får vi ett tall for lysstyrken i denne bilderuten, også kalt en *piksel*. I et fargebilde kan vi for eksempel få
 
 $$
 b(i,j)=(180,60,20).
@@ -142,4 +142,4 @@ Med 25 m vannrett avstand er stigningen _[20] %.
 Hvor mange ganger så bratt er den korte stien som den lange i gjennomsnitt? _[4]
 ```
 
-Selv på en slak sti kan det være en bratt kneik. I [neste kapittel](felles-02-partials.qmd#slope) skal vi finne stigningen på et bestemt sted.
+Selv på en slak sti kan det være en bratt kneik. Først trenger vi et [kart over målte høyder](#measured-surface). I [neste kapittel](felles-02-partials.qmd#slope) skal vi finne stigningen på et bestemt sted.

@@ -23,19 +23,22 @@ py-exercise:
 ## 2.3 Gradient og retningsderiverte {#gradient}
 {{< include /_includes/felles/g2024/02-partials/03-gradient.md >}}
 
-## 2.4 Kjerneregelen {#chain-rule}
+## 2.4 Gradienten fra måledata {#measured-gradient}
+{{< include /_includes/felles/g2024/02-partials/03b-measured-gradient.md >}}
+
+## 2.5 Kjerneregelen {#chain-rule}
 {{< include /_includes/felles/g2024/02-partials/04-chain-rule.md >}}
 
-## 2.5 Andrederiverte {#second-derivatives}
+## 2.6 Andrederiverte {#second-derivatives}
 {{< include /_includes/felles/g2024/02-partials/05-second-derivatives.md >}}
 
-## 2.6 Regn for hånd {#by-hand quiz=by-hand}
+## 2.7 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/02-partials/06-by-hand.md >}}
 
-## 2.7 Basic python {#basicpython quiz=basic-python}
+## 2.8 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g2024/02-partials/07-basic-python.md >}}
 
-## 2.8 Ukesoppgave {#weekly-problem}
+## 2.9 Ukesoppgave {#weekly-problem}
 {{< include /_includes/felles/g2024/02-partials/08-weekly-problem.md >}}
 
 :::

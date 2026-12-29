@@ -23,13 +23,16 @@ py-exercise:
 ## 4.3 Flere variabler {#several-variables}
 {{< include /_includes/felles/g2024/04-taylor/03-several-variables.md >}}
 
-## 4.4 Regn for hånd {#by-hand quiz=by-hand}
+## 4.4 Hvor godt treffer anslaget? {#prediction-errors}
+{{< include /_includes/felles/g2024/04-taylor/03b-prediction-errors.md >}}
+
+## 4.5 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/04-taylor/04-by-hand.md >}}
 
-## 4.5 Basic python {#basicpython quiz=basic-python}
+## 4.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g2024/04-taylor/05-basic-python.md >}}
 
-## 4.6 Ukesoppgave {#weekly-problem}
+## 4.7 Ukesoppgave {#weekly-problem}
 {{< include /_includes/felles/g2024/04-taylor/06-weekly-problem.md >}}
 
 :::
