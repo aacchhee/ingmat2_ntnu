@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4 – Forskyvning og konvolusjon – IMAG2022 · Gjøvik · Forhåndsvisning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav-074134da4dfbf399/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav-074134da4dfbf399/headroom.min.js"></script>
+<script src="../site_libs/clipboard-45ff1f442f789392/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/fuse.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/fourier-05-fft.html" rel="next">
+<link href="../pages/fourier-03-spectrum.html" rel="prev">
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/popper.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/anchor.min.js"></script>
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap-cc842d6794754e13/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap-cc842d6794754e13/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap-cc842d6794754e13/bootstrap-307838c7c37a47cb0435d6966418e516.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0-c98084263b363fe3/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0-265e8a0f8eb65ba1/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0-1c742205d1ddd46c/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0-f53350ff5d03db7f/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0-ac853f1e33aa1e10/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0-eb1c88b3ac620f3a/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0-a6a23c7707da82da/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<meta name="robots" content="noindex">
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js?v=081ecc70e5813a71"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\na = 6\nw = np.linspace(-12, 12, 1201)\n\ndef F(w):\n    return 2/(1+w**2)\n\nflyttet = (F(w-a) + F(w+a))/2\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(w, F(w), \"--\", label=\"Før\")\nax.plot(w, flyttet, label=\"Etter\")\nax.set(xlabel=\"Vinkelfrekvens\", ylabel=\"Transformverdi\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"e93e67444f6dd689","ctm-store-id":"fourier-convolution-carrier-modulation","ctm-store-save":true,"ctm-store-source":"e8c72db0204c2f2e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Legg signalet på en bærebølge\nI en sender kan vi gange signalet med en cosinus. Dette kalles modulasjon. Eulers formel deler cosinus i to rotasjoner med hver sin retning. For \\(g(t)=f(t)\\cos(at)\\) får vi to kopier av spekteret, \\[\nG(\\omega)=\n\\frac{F(\\omega-a)+F(\\omega+a)}2.\n\\]\nHer er \\(f(t)=e^{-|t|}\\). Prøv å redusere a fra 6 til 2. Hva skjer med avstanden mellom de to kopiene?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-convolution-carrier-modulation","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-convolution-carrier-modulation","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nd = 2\nw = np.linspace(-6, 6, 601)\nF_verdier = 1/(1+1j*w)\nG_verdier = np.exp(-1j*w*d)*F_verdier\nfig, (topp, bunn) = plt.subplots(2, 1, figsize=(6, 4), sharex=True)\ntopp.plot(w, abs(F_verdier), label=\"Før\")\ntopp.plot(w, abs(G_verdier), \"--\", label=\"Etter\")\ntopp.set_ylabel(\"Amplitude\")\ntopp.legend()\nbunn.plot(w, F_verdier.real)\nbunn.plot(w, G_verdier.real, \"--\")\nbunn.set(xlabel=\"Vinkelfrekvens\", ylabel=\"Realdel\")\nplt.show()\nprint(\"Største forskjell i amplitude:\", max(abs(abs(G_verdier)-abs(F_verdier))))","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c12ff99f53b8e2d4","ctm-store-id":"fourier-convolution-delay-magnitude-phase","ctm-store-save":true,"ctm-store-source":"9dd3418df666019f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Se på to deler av samme svar"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-convolution-delay-magnitude-phase","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-convolution-delay-magnitude-phase","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = 0.4\nlam = np.linspace(-3, 3, 1201)\npuls = (abs(lam) <= 1)\nsvar = np.where(lam <= t, np.exp(lam-t), 0)\n\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(lam, puls, label=\"Puls\")\nax.plot(lam, svar, label=\"Respons bakover i tid\")\nax.fill_between(lam, 0, puls*svar, alpha=0.3)\nax.set(xlabel=\"Tid for bidraget\", ylabel=\"Verdi\", ylim=(-0.1, 1.55))\nax.legend()\nplt.show()","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"f9a215cab426fbfb","ctm-store-id":"fourier-convolution-pulse-overlap","ctm-store-save":true,"ctm-store-source":"4d219494f6303054","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Finn området der begge bidrar\nVelg en puls med høyde 1 fra \\(-1\\) til 1. La \\(h(t)=u(t)e^{-t}\\), der \\(u\\) er enhetsspranget. I integralet må både \\(-1\\le\\lambda\\le1\\) og \\(\\lambda\\le t\\) være oppfylt. Når du tegner \\(h(t-\\lambda)\\) mot \\(\\lambda\\), er kurven speilet og flyttet.\nI koden inneholder NumPy-tabellen lam verdiene av \\(\\lambda\\). Funksjonen np.where velger i hvert punkt. Der lam <= t er sann, får vi \\(e^{\\lambda-t}\\), ellers får vi 0."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-convolution-pulse-overlap","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-convolution-pulse-overlap","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nN = 40\nbredde = 2/N\nlam = -1 + (np.arange(N)+0.5)*bredde\ntid = np.linspace(-2, 5, 351)\nanslag = []\nfor t in tid:\n    bidrag = np.where(lam <= t, np.exp(lam-t), 0)\n    anslag.append(sum(bidrag)*bredde)\n\nunder = 1-np.exp(-(tid+1))\netter = (1-np.exp(-2))*np.exp(-(tid-1))\ny = np.where(tid < -1, 0, np.where(tid <= 1, under, etter))\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot(tid, y, label=\"Formel\")\nax.plot(tid, anslag, \"--\", label=\"Sum\")\nax.set(xlabel=\"Tid\", ylabel=\"Avlesning\")\nax.legend()\nplt.show()","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"84c2afe8f871e52a","ctm-store-id":"fourier-convolution-riemann-sum","ctm-store-save":true,"ctm-store-source":"32717d01a3bd1635","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign arealet med formelen\nVi deler pulsen i korte intervaller og bruker verdien midt i hvert. Nå inneholder lam midtpunktene. Faktoren bredde gjør summen av høyder til en sum av arealer. For hver tid t legger anslag.append ett nytt areal sist i listen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-convolution-riemann-sum","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-convolution-riemann-sum","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nimport numpy as np\n\ndef impulsrespons(t):\n    return np.where(t >= 0, np.exp(-t), 0)\n\nantall = 2000\ndelbredde = 2/antall\nstottider = -1 + (np.arange(antall)+0.5)*delbredde\nfor lesetid in [-2, 0, 1, 2]:\n    bidragene = impulsrespons(stottider - lesetid)\n    print(\"Tid\", lesetid, \"  Avlesning\", round(sum(bidragene)*delbredde, 3))","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"a869a4c5592c68b0","ctm-store-id":"fourier-convolution-debug","ctm-store-save":true,"ctm-store-source":"a9a9883fd02edd9e","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En måler som reagerer for tidlig\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nProgrammet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"fourier-convolution-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"fourier-convolution-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
+<link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-04-convolution.html" data-version="b6852bd381a13c93" data-build="1798567530421"></script>
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/fourier-01-series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/fourier-04-convolution.html">4 – Forskyvning og konvolusjon</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAG2022 · Gjøvik · Forhåndsvisning</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matematikkverksted</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-readings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Partielle differensialligninger og løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Endelige differanser og Poissons ligning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-plate.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Laplaces og Poissons ligninger i en plate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-rod.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Varmeligningen og Eulers metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-flow.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Transportligningen og oppstrømsmetoden</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-string.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Bølgeligningen og stående bølger</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. I åpne forsøk skal du følge studentens valg og godta ulike metoder. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Ta utgangspunkt i ett punkt eller intervall i forsøket. Spør hva studenten venter å se der, med enhet. Hvis koden bare inneholder pass i en funksjon, spør hva den skal gi tilbake i prøven."},{"step-prompt":"Foreslå én liten endring studenten kan prøve i Python. Spør hva som bør endre seg i utskriften eller figuren, og hva som bør stå stille. La studenten skrive endringen."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Be studenten sammenligne to forsøk. Spør hvilken endring i målingene eller antakelsene som kan få studenten til å endre anbefalingen. La studenten velge en kontroll."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-preview-pr37-imag2022"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/fourier-01-series.html">Fourieranalyse</a></li><li class="breadcrumb-item"><a href="../pages/fourier-04-convolution.html">4 – Forskyvning og konvolusjon</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">4 – Forskyvning og konvolusjon</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Uke 4 av 5</strong> · To mikrofoner tar opp det samme klappet. Lyden kommer litt senere fram til den ene. Hvordan kan vi se det i målingene? Og hva skjer hvis mikrofonen fortsetter å gi utslag etter at lyden er borte?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Modulasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Forsinkelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Fase og dualitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Konvolusjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Konvolusjonsteoremet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Derivasjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-7-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-7" role="tab" aria-controls="tabset-1-7" aria-selected="false" href="">4.7 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="modulation" class="ctm-tab-target">
+
+</div>
+<section id="ett-ledd-om-gangen" class="level3">
+<h3 class="anchored" data-anchor-id="ett-ledd-om-gangen">Ett ledd om gangen</h3>
+<p>La <span class="math inline">\(f(t)\)</span> og <span class="math inline">\(g(t)\)</span> ha transformene <span class="math inline">\(F(\omega)\)</span> og <span class="math inline">\(G(\omega)\)</span>. Integralene kan deles opp, og konstante faktorer kan flyttes ut. Denne egenskapen kalles <strong>linearitet</strong>.</p>
+<p><span class="math display">\[
+\mathcal F\{af+bg\}=aF+bG.
+\]</span></p>
+<p>Bruk <a href="../pages/fourier-03-spectrum.html#impulse-step">tabellen</a>. Konstanten 4 gir <span class="math inline">\(8\pi\delta(\omega)\)</span>. For <span class="math inline">\(5+3\operatorname{sgn}(t)\)</span> får vi <span class="math inline">\(10\pi\delta(\omega)+6/(j\omega)\)</span>.</p>
+</section>
+<section id="en-puls-over-en-tone" class="level3">
+<h3 class="anchored" data-anchor-id="en-puls-over-en-tone">En puls over en tone</h3>
+<p>Et signal er <span class="math inline">\(3+\cos(2t)\)</span> mellom <span class="math inline">\(-1\)</span> og 1 og <span class="math inline">\(\cos(2t)\)</span> ellers. Det er en tone som varer hele tiden, pluss en rektangulær puls med høyde 3. Kall pulsen med høyde 1 på dette intervallet <span class="math inline">\(p(t)\)</span> og skriv <span class="math inline">\(P(\omega)=2\sin(\omega)/\omega\)</span>, med <span class="math inline">\(P(0)=2\)</span>. Da er transformen</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(\omega)&amp;=3P(\omega)\\
+&amp;\quad+\pi[\delta(\omega-2)+\delta(\omega+2)].
+\end{aligned}
+\]</span></p>
+<p>Pulsen fordeler bidraget sitt over mange frekvenser. Tonen bidrar bare ved to.</p>
+</section>
+<section id="en-ekstra-rotasjon" class="level3">
+<h3 class="anchored" data-anchor-id="en-ekstra-rotasjon">En ekstra rotasjon</h3>
+<p>Gang signalet med <span class="math inline">\(e^{jat}\)</span>. Inne i transformintegralet kan vi samle de to eksponentialfaktorene, <span class="math display">\[
+e^{jat}e^{-j\omega t}=e^{-j(\omega-a)t}.
+\]</span> Dermed får vi <strong>første skiftteorem</strong> <span class="math display">\[
+e^{jat} f(t)\longleftrightarrow F(\omega-a).
+\]</span></p>
+<p>Hvis <span class="math inline">\(a&gt;0\)</span>, flyttes spekteret mot høyre. En topp som lå ved null, finnes nå ved <span class="math inline">\(\omega=a\)</span>. Dermed gir <span class="math inline">\(e^{2jt}\)</span> en pil med vekt <span class="math inline">\(2\pi\)</span> ved 2. Signalet <span class="math inline">\(4e^{-3jt}\)</span> gir <span class="math inline">\(8\pi\delta(\omega+3)\)</span>. Ganger vi den korte pulsen <span class="math inline">\(p(t)\)</span> med <span class="math inline">\(e^{-3jt}\)</span>, får vi i stedet den forskjøvne kurven <span class="math inline">\(P(\omega+3)\)</span>.</p>
+</section>
+<section id="legg-signalet-på-en-bærebølge" class="level3">
+<h3 class="anchored" data-anchor-id="legg-signalet-på-en-bærebølge">Legg signalet på en bærebølge</h3>
+<p>I en sender kan vi gange signalet med en cosinus. Dette kalles <strong>modulasjon</strong>. Eulers formel deler cosinus i to rotasjoner med hver sin retning. For <span class="math inline">\(g(t)=f(t)\cos(at)\)</span> får vi to kopier av spekteret, <span class="math display">\[
+G(\omega)=
+\frac{F(\omega-a)+F(\omega+a)}2.
+\]</span></p>
+<p>Her er <span class="math inline">\(f(t)=e^{-|t|}\)</span>. Prøv å redusere <code>a</code> fra 6 til 2. Hva skjer med avstanden mellom de to kopiene?</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved mottak kan vi gange med samme cosinus på nytt. Siden <span class="math inline">\(\cos^2(at)=(1+\cos(2at))/2\)</span>, får vi halvparten av det opprinnelige signalet pluss et ledd flyttet til høye frekvenser. Når frekvensområdene er godt adskilt, kan et <a href="../pages/fourier-05-fft.html#filtering">lavpassfilter</a> fjerne den høye delen. Så ganger vi med to. Dette er et eksempel på demodulasjon.</p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/01-modulation.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="delay" class="ctm-tab-target">
+
+</div>
+<section id="et-klapp-kommer-senere" class="level3">
+<h3 class="anchored" data-anchor-id="et-klapp-kommer-senere">Et klapp kommer senere</h3>
+<p>En forsinkelse <span class="math inline">\(d&gt;0\)</span> gir <span class="math inline">\(g(t)=f(t-d)\)</span>. Bytt variabel til <span class="math inline">\(\tau=t-d\)</span> i integralet. Siden <span class="math inline">\(t=\tau+d\)</span>, får vi faktoren <span class="math inline">\(e^{-j\omega d}\)</span> utenfor integralet. Det gir <strong>andre skiftteorem</strong> <span class="math display">\[
+f(t-d)\longleftrightarrow e^{-j\omega d}F(\omega).
+\]</span></p>
+<p>Faktoren har lengde 1. Den endrer fase med <span class="math inline">\(-\omega d\)</span> radianer. Dermed kan ikke størrelsen alene fortelle hvilken mikrofon som mottok klappet først.</p>
+<p>En puls med høyde 2 fra 2 til 4 er <span class="math inline">\(2p(t-3)\)</span>. Vi flytter <strong>midten</strong> av pulsen tre enheter. Transformen er <span class="math inline">\(2e^{-3j\omega}P(\omega)\)</span>. Et annet eksempel er <span class="math inline">\(u(t-2)e^{-(t-2)}\)</span>. Her er hele den avtakende kurven flyttet to enheter. Transformen blir <span class="math inline">\(e^{-2j\omega}/(1+j\omega)\)</span>.</p>
+</section>
+<section id="se-på-to-deler-av-samme-svar" class="level3">
+<h3 class="anchored" data-anchor-id="se-på-to-deler-av-samme-svar">Se på to deler av samme svar</h3>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Øverst ligger kurvene oppå hverandre. Forskjeller rundt <span class="math inline">\(10^{-16}\)</span> skyldes avrunding. Nederst ser vi at realdelen har endret seg. Prøv <code>d = 0</code> som kontroll.</p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/02-delay.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="phase-duality" class="ctm-tab-target">
+
+</div>
+<section id="fra-fasevinkel-til-forsinkelse" class="level3">
+<h3 class="anchored" data-anchor-id="fra-fasevinkel-til-forsinkelse">Fra fasevinkel til forsinkelse</h3>
+<p>I <span class="math inline">\(4\cos(3t-6)=4\cos(3(t-2))\)</span> er forsinkelsen 2. Start med transformen til <span class="math inline">\(\cos(3t)\)</span>, gang med 4 og bruk tidsforskyvningen. En faktor foran <span class="math inline">\(\delta(\omega-a)\)</span> kan erstattes med verdien sin ved <span class="math inline">\(a\)</span>. Dermed blir svaret</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(\omega)&amp;=4\pi e^{-6j}\delta(\omega-3)\\
+&amp;\quad+4\pi e^{6j}\delta(\omega+3).
+\end{aligned}
+\]</span></p>
+<p>Pilene beholder plasseringen. På de to sidene av null endres fasen med motsatt fortegn.</p>
+</section>
+<section id="når-tabellen-må-leses-baklengs" class="level3">
+<h3 class="anchored" data-anchor-id="når-tabellen-må-leses-baklengs">Når tabellen må leses baklengs</h3>
+<p>For <span class="math inline">\(2u(t)\)</span> gir tabellen <span class="math inline">\(2\pi\delta(\omega)+2/(j\omega)\)</span>. Transformer dette uttrykket én gang til, nå som funksjon av <span class="math inline">\(t\)</span>. Første ledd gir <span class="math inline">\(2\pi\)</span>. Det andre gir <span class="math inline">\(-2\pi\operatorname{sgn}(\omega)\)</span> ved dualitet med fortegnsfunksjonen. Summen er <span class="math inline">\(4\pi u(-\omega)\)</span> i betydningen distribusjoner. Det passer med at to transformasjoner speiler signalet og ganger det med <span class="math inline">\(2\pi\)</span>.</p>
+<p>Prøv til slutt å dele opp <span class="math display">\[
+\begin{aligned}
+f(t)&amp;=\frac{2}{j(t-1)}\\
+&amp;\quad+4\pi[\delta(t+1)+\delta(t-1)].
+\end{aligned}
+\]</span> Den første brøken er en forskjøvet hovedverdi. Vi bruker resultatet over med forsinkelse 1. De to impulsene gir <span class="math inline">\(4\pi(e^{j\omega}+e^{-j\omega})\)</span>. Dermed er <span class="math display">\[
+\begin{aligned}
+F(\omega)&amp;=-2\pi e^{-j\omega}\operatorname{sgn}(\omega)\\
+&amp;\quad+8\pi\cos\omega.
+\end{aligned}
+\]</span></p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/03-phase-duality.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="convolution" class="ctm-tab-target">
+
+</div>
+<section id="legg-sammen-bidragene" class="level3">
+<h3 class="anchored" data-anchor-id="legg-sammen-bidragene">Legg sammen bidragene</h3>
+<p>Et støt ved tiden <span class="math inline">\(\lambda\)</span> har virket i <span class="math inline">\(t-\lambda\)</span> sekunder når vi leser av måleren. La <span class="math inline">\(h\)</span> beskrive responsen på en enhetsimpuls. For en lineær måler som reagerer likt uansett starttid, kan vi legge sammen bidrag fra hele inngangssignalet <span class="math inline">\(f\)</span>. Dette gir <strong>konvolusjonen</strong></p>
+<p><span class="math display">\[
+(f*h)(t)=\int_{-\infty}^\infty f(\lambda)h(t-\lambda)\,d\lambda.
+\]</span></p>
+<p>Her er <span class="math inline">\(t\)</span> avlesningstidspunktet. Vi integrerer over tidspunktene <span class="math inline">\(\lambda\)</span> da signalet virket. Ved å bytte variabel til <span class="math inline">\(\tau=t-\lambda\)</span> får vi også <span class="math inline">\((f*h)(t)=(h*f)(t)\)</span>.</p>
+<p>Her er <span class="math inline">\(h\)</span> impulsresponsen og <span class="math inline">\(y=f*h\)</span> målerens utslag.</p>
+<p>Hvis både <span class="math inline">\(f\)</span> og <span class="math inline">\(h\)</span> er null før tid null, må <span class="math inline">\(\lambda\ge0\)</span> og <span class="math inline">\(t-\lambda\ge0\)</span> for å få et bidrag. For <span class="math inline">\(t\ge0\)</span> holder det da å integrere fra 0 til <span class="math inline">\(t\)</span>.</p>
+</section>
+<section id="finn-området-der-begge-bidrar" class="level3">
+<h3 class="anchored" data-anchor-id="finn-området-der-begge-bidrar">Finn området der begge bidrar</h3>
+<p>Velg en puls med høyde 1 fra <span class="math inline">\(-1\)</span> til 1. La <span class="math inline">\(h(t)=u(t)e^{-t}\)</span>, der <span class="math inline">\(u\)</span> er <a href="../pages/fourier-03-spectrum.html#pairs">enhetsspranget</a>. I integralet må både <span class="math inline">\(-1\le\lambda\le1\)</span> og <span class="math inline">\(\lambda\le t\)</span> være oppfylt. Når du tegner <span class="math inline">\(h(t-\lambda)\)</span> mot <span class="math inline">\(\lambda\)</span>, er kurven speilet og flyttet.</p>
+<p>I koden inneholder NumPy-tabellen <code>lam</code> verdiene av <span class="math inline">\(\lambda\)</span>. Funksjonen <code>np.where</code> velger i hvert punkt. Der <code>lam &lt;= t</code> er sann, får vi <span class="math inline">\(e^{\lambda-t}\)</span>, ellers får vi 0.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv <code>t = -2</code>, <code>0</code> og <code>2</code>. Det fargede arealet er avlesningen. Ved hvilken av de tre tidene er arealet størst?</p>
+</section>
+<section id="før-under-og-etter-pulsen" class="level3">
+<h3 class="anchored" data-anchor-id="før-under-og-etter-pulsen">Før, under og etter pulsen</h3>
+<p>Før <span class="math inline">\(t=-1\)</span> er arealet null. Under pulsen integrerer vi fra <span class="math inline">\(-1\)</span> til <span class="math inline">\(t\)</span>. Etterpå blir øvre grense 1. En antiderivert med hensyn på <span class="math inline">\(\lambda\)</span> er <span class="math inline">\(e^{\lambda-t}\)</span>. Sett <span class="math inline">\(A=1-e^{-2}\)</span>. Da kan vi skrive utslaget <span class="math inline">\(y=f*h\)</span> som</p>
+<p><span class="math display">\[
+y(t)=\begin{cases}
+0 &amp; t&lt;-1,\\
+1-e^{-(t+1)} &amp; -1\le t\le1,\\
+A e^{-(t-1)} &amp; t&gt;1.
+\end{cases}
+\]</span></p>
+<p>Begge uttrykkene ved <span class="math inline">\(t=1\)</span> gir <span class="math inline">\(1-e^{-2}\)</span>. Mens pulsen er på, vokser avlesningen. Etterpå avtar den mot null. For hvert sekund som går, beholder den en andel <span class="math inline">\(e^{-1}\)</span> av forrige verdi.</p>
+</section>
+<section id="sammenlign-arealet-med-formelen" class="level3">
+<h3 class="anchored" data-anchor-id="sammenlign-arealet-med-formelen">Sammenlign arealet med formelen</h3>
+<p>Vi deler pulsen i korte intervaller og bruker verdien midt i hvert. Nå inneholder <code>lam</code> midtpunktene. Faktoren <code>bredde</code> gjør summen av høyder til en sum av arealer. For hver tid <code>t</code> legger <code>anslag.append</code> ett nytt areal sist i listen.</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv med 10 og 200 intervaller. Mellom to midtpunkter avtar de gamle bidragene før neste kommer med. Det forklarer de små hakkene i den beregnede kurven.</p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/04-convolution.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="convolution-theorem" class="ctm-tab-target">
+
+</div>
+<section id="konvolusjonsteoremet" class="level3">
+<h3 class="anchored" data-anchor-id="konvolusjonsteoremet">Konvolusjonsteoremet</h3>
+<p>Når <span class="math inline">\(f\)</span> og <span class="math inline">\(h\)</span> er absolutt integrerbare, er <span class="math display">\[
+\mathcal F\{f*h\}(\omega)=F(\omega)H(\omega).
+\]</span></p>
+<p>For å se hvorfor, hold <span class="math inline">\(\lambda\)</span> fast i integralet fra fane 4.4. Transformen av <span class="math inline">\(h(t-\lambda)\)</span> er <span class="math inline">\(e^{-j\omega\lambda}H(\omega)\)</span>. Vi kan ta <span class="math inline">\(H(\omega)\)</span> utenfor integralet over <span class="math inline">\(\lambda\)</span>. Resten er nettopp <span class="math inline">\(F(\omega)\)</span>.</p>
+<p>Pulsen har <span class="math inline">\(F(\omega)=2\sin(\omega)/\omega\)</span>, og måleren har <span class="math inline">\(H(\omega)=1/(1+j\omega)\)</span>. Utslaget har derfor transformen <span class="math display">\[
+Y(\omega)=\frac{2\sin\omega}{\omega}
+\cdot\frac1{1+j\omega}.
+\]</span> Ved null er verdien 2. Dermed er det samlede arealet under utslaget det samme som under pulsen.</p>
+<p>Lengden <span class="math inline">\(|H(\omega)|=1/\sqrt{1+\omega^2}\)</span> er nær 1 når <span class="math inline">\(|\omega|\)</span> er mye mindre enn 1 rad/s, og liten når <span class="math inline">\(|\omega|\)</span> er mye større. Måleren er altså et lavpassfilter. De bratte kantene på pulsen krever høye frekvenser, og disse dempes. Derfor stiger og synker utslaget gradvis, og det varer en stund etter at pulsen er over.</p>
+</section>
+<section id="gå-motsatt-vei" class="level3">
+<h3 class="anchored" data-anchor-id="gå-motsatt-vei">Gå motsatt vei</h3>
+<p>Hva er inversen av produktet <span class="math display">\[
+\frac2{j\omega}\cdot\frac4{3+j\omega}\,?
+\]</span> Det første leddet er en <a href="../pages/fourier-03-spectrum.html#impulse-step">hovedverdi</a>. I dette eksemplet kan vi fortsatt bruke konvolusjonsteoremet. Den første faktoren svarer til <span class="math inline">\(\operatorname{sgn}(t)\)</span> og den andre til <span class="math inline">\(4u(t)e^{-3t}\)</span>. Dermed kan vi skrive svaret som konvolusjonen av de to. Integralet konvergerer fordi fortegnsfunksjonen er begrenset og eksponentialleddet er integrerbart.</p>
+<p>Som kontroll er svaret <span class="math inline">\(-4/3\)</span> før null. Fra og med null blir det <span class="math inline">\(4/3-(8/3)e^{-3t}\)</span>, siden bidraget skifter fortegn ved <span class="math inline">\(\lambda=t\)</span> når vi integrerer <span class="math inline">\(4e^{-3\lambda}\operatorname{sgn}(t-\lambda)\)</span> fra null til uendelig.</p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/05-theorem.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="differentiation" class="ctm-tab-target">
+
+</div>
+<section id="en-faktor-for-hver-derivasjon" class="level3">
+<h3 class="anchored" data-anchor-id="en-faktor-for-hver-derivasjon">En faktor for hver derivasjon</h3>
+<p>Delvis integrasjon gir <span class="math display">\[
+\begin{aligned}
+\mathcal F\{f'\}(\omega)
+&amp;=[f(t)e^{-j\omega t}]_{-\infty}^{\infty}\\
+&amp;\quad+j\omega F(\omega).
+\end{aligned}
+\]</span></p>
+<p>Når <span class="math inline">\(f\)</span> går mot null i begge retninger, blir grenseleddet null. For en glatt funksjon der de nødvendige integralene finnes og de lavere deriverte går mot null, gir gjentatt bruk av regelen <span class="math display">\[
+\mathcal F\{f^{(n)}\}=(j\omega)^n F(\omega).
+\]</span></p>
+<p>I betydningen distribusjoner gjelder regelen også for toner. For eksempel gir den tredje tidsderiverte av <span class="math inline">\(\cos(2t)\)</span> transformen <span class="math display">\[
+-j\omega^3\pi[\delta(\omega-2)+\delta(\omega+2)].
+\]</span> Sjekk ved å derivere tre ganger først. Du skal få <span class="math inline">\(8\sin(2t)\)</span>.</p>
+<p>Faktoren <span class="math inline">\(j\omega\)</span> har lengde <span class="math inline">\(|\omega|\)</span>. Derivasjon forsterker derfor raske svingninger mer enn langsomme. Den deriverte av <span class="math inline">\(\sin t+0{,}01\sin(50t)\)</span> er <span class="math inline">\(\cos t+0{,}5\cos(50t)\)</span>. Rask støy i en måling blir altså mye tydeligere når vi deriverer.</p>
+</section>
+<section id="to-kurver-fra-samme-gausspuls" class="level3">
+<h3 class="anchored" data-anchor-id="to-kurver-fra-samme-gausspuls">To kurver fra samme gausspuls</h3>
+<p>Sett <span class="math inline">\(q(t)=e^{-t^2}\)</span>. Da er <span class="math inline">\(Q(\omega)=\sqrt{\pi}\,e^{-\omega^2/4}\)</span>. Fordi <span class="math inline">\(q'(t)=-2te^{-t^2}\)</span>, er transformen av denne odde funksjonen <span class="math inline">\(j\omega Q(\omega)\)</span>.</p>
+<p>For <span class="math inline">\(t^2e^{-t^2}\)</span> deriverer vi en gang til. Fra <span class="math inline">\(q''=(4t^2-2)q\)</span> får vi <span class="math inline">\(t^2q=(q''+2q)/4\)</span>. Dermed er transformen <span class="math display">\[
+\frac{2-\omega^2}{4}\sqrt{\pi}\,e^{-\omega^2/4}.
+\]</span> Ved null er svaret positivt, slik arealet under en positiv kurve må være.</p>
+<p>Når du møter en ny funksjon, del den først i ledd og se etter <a href="../pages/fourier-03-spectrum.html#pairs">kjente par</a>. Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens.</p>
+<p>Måleren i fane 4.4 kan beskrives med <span class="math inline">\(y'+y=f\)</span>. Derivasjonsregelen gir <span class="math inline">\((1+j\omega)Y=F\)</span>. Dermed er <span class="math inline">\(Y=HF\)</span> med <span class="math inline">\(H(\omega)=1/(1+j\omega)\)</span>, og impulsresponsen er <span class="math inline">\(h(t)=u(t)e^{-t}\)</span>. En motstand og en kondensator i serie med <span class="math inline">\(RC=1\)</span> s gir samme ligning når <span class="math inline">\(f\)</span> er kildespenningen og <span class="math inline">\(y\)</span> er spenningen over kondensatoren.</p>
+<p><strong>Valgfri sammenligning.</strong> Har du startverdier ved <span class="math inline">\(t=0\)</span>, er laplacetransformen ofte mer praktisk fordi startverdiene inngår direkte i derivasjonsregelen.</p>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/06-differentiation.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+<div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I <a href="#debugging">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<section id="fasen-ved-en-forsinkelse" class="level4">
+<h4 class="anchored" data-anchor-id="fasen-ved-en-forsinkelse">1. Fasen ved en forsinkelse</h4>
+<p>Fullfør <code>fase(w, d)</code>, som gir faseendringen når et signal kommer <code>d</code> sekunder senere. Ifølge andre skiftteorem i fane 4.2 ganges transformen da med <span class="math inline">\(e^{-j\omega d}\)</span>. Denne faktoren har lengde 1, så den endrer bare fasen, og endringen er <span class="math inline">\(-\omega d\)</span> radianer. Her er <code>w</code> vinkelfrekvensen i radianer per sekund, og <code>d</code> er forsinkelsen i sekunder. Returner faseendringen <span class="math inline">\(-w\cdot d\)</span> som et tall. Ikke trekk fra hele omdreininger på <span class="math inline">\(2\pi\)</span>, selv om tallet blir stort. For eksempel skal <code>fase(3, 2)</code> gi <span class="math inline">\(-6\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-delay-phase" data-ctm-runtime-id="ctm-block-5" data-ctm-source="759847f7e56eb9db" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Fasen ved en forsinkelse","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Fasen ved en forsinkelse\nFullfør fase(w, d), som gir faseendringen når et signal kommer d sekunder senere. Ifølge andre skiftteorem i fane 4.2 ganges transformen da med \\(e^{-j\\omega d}\\). Denne faktoren har lengde 1, så den endrer bare fasen, og endringen er \\(-\\omega d\\) radianer. Her er w vinkelfrekvensen i radianer per sekund, og d er forsinkelsen i sekunder. Returner faseendringen \\(-w\\cdot d\\) som et tall. Ikke trekk fra hele omdreininger på \\(2\\pi\\), selv om tallet blir stort. For eksempel skal fase(3, 2) gi \\(-6\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"fourier-convolution-delay-phase","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-delay-phase","name":""},"save":true,"showTestHints":true,"source":"759847f7e56eb9db","starter":"def fase(w, d):\n    # Regn ut faseendringen i radianer og returner den.\n    pass","storeId":"fourier-convolution-delay-phase","task":"\"Fullfør fase(w, d), som gir faseendringen når et signal kommer d sekunder senere. Ifølge andre skiftteorem i fane 4.2 ganges transformen da med e^(-jωd). Denne faktoren har lengde 1, så den endrer bare fasen, og endringen er -ωd radianer. Her er w vinkelfrekvensen i radianer per sekund, og d er forsinkelsen i sekunder. Returner faseendringen -w·d som et tall. Ikke trekk fra hele omdreininger på 2π, selv om tallet blir stort. For eksempel skal fase(3, 2) gi -6.\"","tests":"check(fase(3, 2), -6, 'Her er både ω og d positive, så faseendringen −ω·d er negativ.')\ncheck(fase(4.5, 1.75), -7.875, 'Behold hele faseendringen, også når den er større enn 2π i absoluttverdi.')\nall((check(fase(w, d), r) for w, d, r in ((0.35, 1.5, -0.525), (-2, 2, 4))))\nall((check(fase(w, d), 0, 'Uten frekvens eller uten forsinkelse endres ikke fasen.') for w, d in ((0, 1), (1, 0))))\ncheck(fase(1.2345, 3), -3.7035, 'Ikke rund av svaret inne i funksjonen.')"});
+</script>
+</section>
+<section id="to-kopier-av-spekteret" class="level4">
+<h4 class="anchored" data-anchor-id="to-kopier-av-spekteret">2. To kopier av spekteret</h4>
+<p>Fullfør <code>modulert(w, a)</code>, som regner ut spekteret etter modulasjon for mange vinkelfrekvenser på én gang. Når vi ganger et signal med <span class="math inline">\(\cos(at)\)</span>, får vi to kopier av spekteret (fane 4.1). Den ene kopien er flyttet <code>a</code> mot høyre og den andre <code>a</code> mot venstre, og hver av dem har vekten en halv. Signalet er <span class="math inline">\(e^{-|t|}\)</span> med transformen <span class="math inline">\(F(\omega)=2/(1+\omega^2)\)</span>. Parameteren <code>w</code> er en NumPy-array med vinkelfrekvenser, og <code>a</code> er et tall. Returner en NumPy-array med verdiene <span class="math display">\[
+\frac{F(w-a)+F(w+a)}{2},
+\]</span> ett tall for hver vinkelfrekvens i <code>w</code>. Du trenger ingen løkke. Når <code>w</code> er en array, er <code>w-a</code> en ny array der <code>a</code> er trukket fra hvert tall, og <code>(w-a)**2</code> kvadrerer hvert tall. Du kan lage en hjelpefunksjon <code>F</code> inne i <code>modulert</code>, slik som i kodevinduet i fane 4.1, eller skrive ut uttrykket for <span class="math inline">\(F\)</span> to ganger. For eksempel skal <code>modulert(np.array([0, 2]), 2)</code> gi en array med tallene <span class="math inline">\((F(-2)+F(2))/2=0{,}4\)</span> og <span class="math inline">\((F(0)+F(4))/2\approx1{,}0588\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-modulated-spectrum" data-ctm-runtime-id="ctm-block-6" data-ctm-source="340384bc29df9842" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"To kopier av spekteret","feedbackContext":{"mode":"auto","refs":"auto","text":"2. To kopier av spekteret\nFullfør modulert(w, a), som regner ut spekteret etter modulasjon for mange vinkelfrekvenser på én gang. Når vi ganger et signal med \\(\\cos(at)\\), får vi to kopier av spekteret (fane 4.1). Den ene kopien er flyttet a mot høyre og den andre a mot venstre, og hver av dem har vekten en halv. Signalet er \\(e^{-|t|}\\) med transformen \\(F(\\omega)=2/(1+\\omega^2)\\). Parameteren w er en NumPy-array med vinkelfrekvenser, og a er et tall. Returner en NumPy-array med verdiene \\[\n\\frac{F(w-a)+F(w+a)}{2},\n\\] ett tall for hver vinkelfrekvens i w. Du trenger ingen løkke. Når w er en array, er w-a en ny array der a er trukket fra hvert tall, og (w-a)**2 kvadrerer hvert tall. Du kan lage en hjelpefunksjon F inne i modulert, slik som i kodevinduet i fane 4.1, eller skrive ut uttrykket for \\(F\\) to ganger. For eksempel skal modulert(np.array([0, 2]), 2) gi en array med tallene \\((F(-2)+F(2))/2=0{,}4\\) og \\((F(0)+F(4))/2\\approx1{,}0588\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"fourier-convolution-modulated-spectrum","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-modulated-spectrum","name":""},"save":true,"showTestHints":true,"source":"340384bc29df9842","starter":"import numpy as np\n\ndef modulert(w, a):\n    # Regn ut kopien som er flyttet a mot høyre, F(w-a), for hele arrayen.\n    # Regn ut kopien som er flyttet a mot venstre, F(w+a).\n    # Returner gjennomsnittet av de to kopiene.\n    pass","storeId":"fourier-convolution-modulated-spectrum","task":"\"Fullfør modulert(w, a), som regner ut spekteret etter modulasjon for mange vinkelfrekvenser på én gang. Når vi ganger et signal med cos(at), får vi to kopier av spekteret (fane 4.1). Den ene kopien er flyttet a mot høyre og den andre a mot venstre, og hver av dem har vekten en halv. Signalet er e^(-|t|) med transformen F(ω) = 2/(1+ω²). Parameteren w er en NumPy-array med vinkelfrekvenser, og a er et tall. Returner en NumPy-array med verdiene (F(w-a) + F(w+a))/2, ett tall for hver vinkelfrekvens i w. Du trenger ingen løkke. Når w er en array, er w-a en ny array der a er trukket fra hvert tall, og (w-a)**2 kvadrerer hvert tall. Du kan lage en hjelpefunksjon F inne i modulert, slik som i kodevinduet i fane 4.1, eller skrive ut uttrykket for F to ganger. For eksempel skal modulert(np.array([0, 2]), 2) gi en array med tallene (F(-2) + F(2))/2 = 0,4 og (F(0) + F(4))/2 ≈ 1,0588.\"","tests":"check(modulert(__import__('numpy').array([0, 2]), 2), (0.4, 1.0588235294117647), 'Cosinus gir to kopier, flyttet a mot høyre og a mot venstre, og hver har vekten 1/2.')\ncheck(__import__('numpy').shape(modulert(__import__('numpy').linspace(-12, 12, 1201), 6)), (1201,), '`modulert(np.linspace(-12, 12, 1201), 6)` skal gi 1201 tall, ett for hver vinkelfrekvens i `w`. Regn med hele arrayen på én gang.')\ncheck(modulert(__import__('numpy').array([6, -6, 0]), 6), (1.006896551724138, 1.006896551724138, 0.05405405405405406), 'Ved w = a er argumentene i de to kopiene 0 og 2a. Ved w = −a er de −2a og 0.')\ncheck(modulert(__import__('numpy').array([0.3]), 1.2), (0.8601784955376116,), 'Ikke rund av svaret.')\ncheck(modulert(__import__('numpy').array([1, 3]), 0), (1, 0.2), 'Med a = 0 flyttes ingenting, og du skal få F(w) tilbake.')"});
+</script>
+</section>
+<section id="transformen-til-de-deriverte" class="level4">
+<h4 class="anchored" data-anchor-id="transformen-til-de-deriverte">3. Transformen til de deriverte</h4>
+<p>Fullfør <code>derivasjoner(w, F, n)</code>, som lager en tabell over transformene til <span class="math inline">\(f, f', f'', \dots, f^{(n)}\)</span> ved én vinkelfrekvens. Hver gang vi deriverer et signal, ganges transformen med <span class="math inline">\(j\omega\)</span>. Det er derivasjonsregelen i fane 4.6. Du får vinkelfrekvensen <code>w</code>, transformverdien <code>F</code> til <span class="math inline">\(f\)</span> ved denne frekvensen og et helt tall <code>n</code> <span class="math inline">\(\ge 0\)</span>. Returner en liste med <code>n+1</code> tall. Det første tallet er <code>F</code>, og hvert nye tall er det forrige ganget med <span class="math inline">\(jw\)</span>. I Python skrives <span class="math inline">\(j\)</span> som <code>1j</code>, så <span class="math inline">\(jw\)</span> er <code>1j*w</code>. Bruk en <code>for</code>-løkke med <code>range(n)</code> og <code>append</code>. For eksempel skal <code>derivasjoner(2, 3, 2)</code> gi <code>[3, 6j, -12]</code>, fordi <span class="math inline">\(2j\cdot3=6j\)</span> og <span class="math inline">\(2j\cdot6j=-12\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-derivative-transforms" data-ctm-runtime-id="ctm-block-7" data-ctm-source="432e69a8b00cb444" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Transformen til de deriverte","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Transformen til de deriverte\nFullfør derivasjoner(w, F, n), som lager en tabell over transformene til \\(f, f', f'', \\dots, f^{(n)}\\) ved én vinkelfrekvens. Hver gang vi deriverer et signal, ganges transformen med \\(j\\omega\\). Det er derivasjonsregelen i fane 4.6. Du får vinkelfrekvensen w, transformverdien F til \\(f\\) ved denne frekvensen og et helt tall n \\(\\ge 0\\). Returner en liste med n+1 tall. Det første tallet er F, og hvert nye tall er det forrige ganget med \\(jw\\). I Python skrives \\(j\\) som 1j, så \\(jw\\) er 1j*w. Bruk en for-løkke med range(n) og append. For eksempel skal derivasjoner(2, 3, 2) gi [3, 6j, -12], fordi \\(2j\\cdot3=6j\\) og \\(2j\\cdot6j=-12\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"fourier-convolution-derivative-transforms","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-derivative-transforms","name":""},"save":true,"showTestHints":true,"source":"432e69a8b00cb444","starter":"def derivasjoner(w, F, n):\n    # Lag en liste som bare inneholder F.\n    # Gjenta n ganger: gang det siste tallet med jw og legg svaret til i listen.\n    # Returner listen.\n    pass","storeId":"fourier-convolution-derivative-transforms","task":"\"Fullfør derivasjoner(w, F, n), som lager en tabell over transformene til f, f', f'', ..., f^(n) ved én vinkelfrekvens. Hver gang vi deriverer et signal, ganges transformen med jω. Det er derivasjonsregelen i fane 4.6. Du får vinkelfrekvensen w, transformverdien F til f ved denne frekvensen og et helt tall n ≥ 0. Returner en liste med n+1 tall. Det første tallet er F, og hvert nye tall er det forrige ganget med jw. I Python skrives j som 1j, så jw er 1j*w. Bruk en for-løkke med range(n) og append. For eksempel skal derivasjoner(2, 3, 2) gi [3, 6j, -12], fordi 2j·3 = 6j og 2j·6j = -12.\"","tests":"check(derivasjoner(2, 3, 2), (3 + 0j, 6j, -12 + 0j), 'Hver derivasjon ganger med jω, og j·j = -1.')\ncheck(__import__('numpy').shape(derivasjoner(1, 1, 4)), (5,), '`derivasjoner(1, 1, 4)` skal gi en liste med 5 tall: transformen til f og til de fire første deriverte.')\ncheck(derivasjoner(-1.5, 2.5, 3), (2.5 + 0j, -3.75j, -5.625 + 0j, 8.4375j), 'Her er jw = -1.5j.')\ncheck(derivasjoner(3, 1.2345, 0), (1.2345 + 0j,), 'Med n = 0 deriverer vi ikke, så listen skal bare inneholde F.')\ncheck(derivasjoner(1.1, 0.25, 3), (0.25 + 0j, 0.275j, -0.3025 + 0j, -0.33275j), 'Ikke rund av tallene.')"});
+</script>
+</section>
+<section id="når-pulsen-er-over" class="level4">
+<h4 class="anchored" data-anchor-id="når-pulsen-er-over">4. Når pulsen er over</h4>
+<p>Rett <code>avlesning(t, start, slutt)</code>. Funksjonen skal regne ut hva måleren i fane 4.4 viser ved tiden <code>t</code>, og returnere det som et tall. Måleren har impulsresponsen <span class="math inline">\(g(t)=u(t)e^{-t}\)</span>, og inngangen er en puls med høyde 1 fra <code>start</code> til <code>slutt</code>. Avlesningen er integralet av <span class="math inline">\(e^{\lambda-t}\)</span> over de <span class="math inline">\(\lambda\)</span> der pulsen virker og <span class="math inline">\(\lambda\le t\)</span>. Fra en nedre grense <span class="math inline">\(a\)</span> til en øvre grense <span class="math inline">\(b\)</span> er dette integralet <span class="math inline">\(e^{b-t}-e^{a-t}\)</span>. Koden bruker nedre grense <code>start</code> og øvre grense <code>t</code>. Det stemmer før og under pulsen. Men etter <code>slutt</code> fortsetter avlesningen å vokse, som om pulsen aldri tok slutt. For eksempel gir <code>avlesning(2, -1, 1)</code> nå omtrent 0,950, men svaret skal være <span class="math inline">\((1-e^{-2})e^{-1}\approx0{,}318\)</span>, som formelen i fane 4.4 gir. Rett den øvre grensen. Den skal være <code>t</code> mens pulsen varer og <code>slutt</code> etterpå, altså den minste av de to. Python-funksjonen <code>min(x, y)</code> gir det minste av to tall.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-meter-reading" data-ctm-runtime-id="ctm-block-8" data-ctm-source="01c65a0a95945795" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Når pulsen er over","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Når pulsen er over\nRett avlesning(t, start, slutt). Funksjonen skal regne ut hva måleren i fane 4.4 viser ved tiden t, og returnere det som et tall. Måleren har impulsresponsen \\(g(t)=u(t)e^{-t}\\), og inngangen er en puls med høyde 1 fra start til slutt. Avlesningen er integralet av \\(e^{\\lambda-t}\\) over de \\(\\lambda\\) der pulsen virker og \\(\\lambda\\le t\\). Fra en nedre grense \\(a\\) til en øvre grense \\(b\\) er dette integralet \\(e^{b-t}-e^{a-t}\\). Koden bruker nedre grense start og øvre grense t. Det stemmer før og under pulsen. Men etter slutt fortsetter avlesningen å vokse, som om pulsen aldri tok slutt. For eksempel gir avlesning(2, -1, 1) nå omtrent 0,950, men svaret skal være \\((1-e^{-2})e^{-1}\\approx0{,}318\\), som formelen i fane 4.4 gir. Rett den øvre grensen. Den skal være t mens pulsen varer og slutt etterpå, altså den minste av de to. Python-funksjonen min(x, y) gir det minste av to tall."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"fourier-convolution-meter-reading","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-meter-reading","name":""},"save":true,"showTestHints":true,"source":"01c65a0a95945795","starter":"import math\n\ndef avlesning(t, start, slutt):\n    # Grensene for integralet over lambda\n    nedre = start\n    ovre = t\n    # Før pulsen har måleren ikke fått noe bidrag.\n    if ovre \u003c= nedre:\n        return 0\n    return math.exp(ovre - t) - math.exp(nedre - t)\n\nprint(avlesning(2, -1, 1))","storeId":"fourier-convolution-meter-reading","task":"\"Rett avlesning(t, start, slutt). Funksjonen skal regne ut hva måleren i fane 4.4 viser ved tiden t, og returnere det som et tall. Måleren har impulsresponsen g(t) = u(t)e^(-t), og inngangen er en puls med høyde 1 fra start til slutt. Avlesningen er integralet av e^(λ-t) over de λ der pulsen virker og λ ≤ t. Fra en nedre grense a til en øvre grense b er dette integralet e^(b-t) - e^(a-t). Koden bruker nedre grense start og øvre grense t. Det stemmer før og under pulsen. Men etter slutt fortsetter avlesningen å vokse, som om pulsen aldri tok slutt. For eksempel gir avlesning(2, -1, 1) nå omtrent 0,950, men svaret skal være (1-e^(-2))e^(-1) ≈ 0,318, som formelen i fane 4.4 gir. Rett den øvre grensen. Den skal være t mens pulsen varer og slutt etterpå, altså den minste av de to. Python-funksjonen min(x, y) gir det minste av to tall.\"","tests":"check(avlesning(2, -1, 1), 0.3180923728035784, 'Etter at pulsen er over, kommer det ingen nye bidrag, så integralet skal stoppe ved λ = slutt.')\nall((check(avlesning(t, -1, 1), r, 'Før pulsen skal avlesningen være 0, og under pulsen 1 - e^(start - t). For eksempel skal `avlesning(0, -1, 1)` gi omtrent 0.6321.') for t, r in ((-2, 0), (0, 0.6321205588285577), (1, 0.8646647167633873))))\nall((check(avlesning(t, 2, 4), r, 'En puls fra 2 til 4 er pulsen fra -1 til 1 forsinket 3 sekunder, så avlesningene kommer også 3 sekunder senere.') for t, r in ((3, 0.6321205588285577), (5, 0.3180923728035784))))\nall((check(avlesning(t, 0, 1.5), r, 'For en puls fra 0 til 1,5 skal `avlesning(0.4, 0, 1.5)` gi omtrent 0.329680, og `avlesning(2.7, 0, 1.5)` omtrent 0.233989. Ikke rund av svaret.') for t, r in ((0.4, 0.3296799539643607), (2.7, 0.23398869917245227))))\nall((check(avlesning(t, 0, 0.5), r, 'For en kortere puls fra 0 til 0,5 skal `avlesning(0.25, 0, 0.5)` gi 1 - e^(-0.25), omtrent 0.2212, og `avlesning(1.5, 0, 0.5)` skal gi e^(-1) - e^(-1.5), omtrent 0.1447.') for t, r in ((0.25, 0.22119921692859512), (1.5, 0.14474928102301252))))"});
+</script>
+</section>
+<section id="avlesninger-fra-en-sum" class="level4">
+<h4 class="anchored" data-anchor-id="avlesninger-fra-en-sum">5. Avlesninger fra en sum</h4>
+<p>Rett <code>maalerkurve(tider, N)</code>. Funksjonen skal regne ut avlesningene til måleren i fane 4.4 med en sum, slik som i det siste kodevinduet der, og returnere en liste med én avlesning for hver tid i listen <code>tider</code>. Pulsen har høyde 1 fra <span class="math inline">\(-1\)</span> til 1, og impulsresponsen er <span class="math inline">\(g(t)=u(t)e^{-t}\)</span>. Pulsen deles i <code>N</code> like brede biter med bredde <span class="math inline">\(2/N\)</span>, og arrayen <code>s</code> inneholder midtpunktene <span class="math inline">\(\lambda\)</span>. For en avlesningstid <span class="math inline">\(t\)</span> gir hvert midtpunkt med <span class="math inline">\(\lambda\le t\)</span> bidraget <span class="math inline">\(e^{\lambda-t}\)</span> ganger bredden. Avlesningen er summen av disse bidragene. Nå blir den første avlesningen riktig, men de neste blir for store. For eksempel gir <code>maalerkurve([1, 2], 40)</code> nå omtrent <code>[0.8646, 1.1826]</code>, men svaret skal være omtrent <code>[0.8646, 0.3181]</code>. Hver avlesning er en egen sum. Rett programmet slik at summen starter på null for hver ny tid <code>t</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="fourier-convolution-meter-curve" data-ctm-runtime-id="ctm-block-9" data-ctm-source="e9f1803258bded54" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Avlesninger fra en sum","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Avlesninger fra en sum\nRett maalerkurve(tider, N). Funksjonen skal regne ut avlesningene til måleren i fane 4.4 med en sum, slik som i det siste kodevinduet der, og returnere en liste med én avlesning for hver tid i listen tider. Pulsen har høyde 1 fra \\(-1\\) til 1, og impulsresponsen er \\(g(t)=u(t)e^{-t}\\). Pulsen deles i N like brede biter med bredde \\(2/N\\), og arrayen s inneholder midtpunktene \\(\\lambda\\). For en avlesningstid \\(t\\) gir hvert midtpunkt med \\(\\lambda\\le t\\) bidraget \\(e^{\\lambda-t}\\) ganger bredden. Avlesningen er summen av disse bidragene. Nå blir den første avlesningen riktig, men de neste blir for store. For eksempel gir maalerkurve([1, 2], 40) nå omtrent [0.8646, 1.1826], men svaret skal være omtrent [0.8646, 0.3181]. Hver avlesning er en egen sum. Rett programmet slik at summen starter på null for hver ny tid t."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"fourier-convolution-meter-curve","learnerLevel":"","policySelection":{"exercise":"fourier-convolution-meter-curve","name":""},"save":true,"showTestHints":true,"source":"e9f1803258bded54","starter":"import numpy as np\n\ndef maalerkurve(tider, N):\n    bredde = 2/N\n    s = -1 + (np.arange(N) + 0.5)*bredde   # midtpunktene lambda\n    svar = []\n    total = 0\n    for t in tider:\n        for lam in s:\n            if lam \u003c= t:\n                total = total + np.exp(lam - t)*bredde\n        svar.append(total)\n    return svar\n\nprint(np.round(maalerkurve([1, 2], 40), 4))","storeId":"fourier-convolution-meter-curve","task":"\"Rett maalerkurve(tider, N). Funksjonen skal regne ut avlesningene til måleren i fane 4.4 med en sum, slik som i det siste kodevinduet der, og returnere en liste med én avlesning for hver tid i listen tider. Pulsen har høyde 1 fra -1 til 1, og impulsresponsen er g(t) = u(t)e^(-t). Pulsen deles i N like brede biter med bredde 2/N, og arrayen s inneholder midtpunktene λ. For en avlesningstid t gir hvert midtpunkt med λ ≤ t bidraget e^(λ-t) ganger bredden. Avlesningen er summen av disse bidragene. Nå blir den første avlesningen riktig, men de neste blir for store. For eksempel gir maalerkurve([1, 2], 40) nå omtrent [0.8646, 1.1826], men svaret skal være omtrent [0.8646, 0.3181]. Hver avlesning er en egen sum. Rett programmet slik at summen starter på null for hver ny tid t.\"","tests":"check(maalerkurve([1, 2], 40), (0.864574654089174, 0.3180592405973183), 'Hver avlesning er en egen sum over midtpunktene λ, og den summen skal starte på 0 for hver ny tid.')\ncheck(__import__('numpy').shape(maalerkurve([-2, 0, 1, 2, 3], 40)), (5,), '`maalerkurve([-2, 0, 1, 2, 3], 40)` skal gi en liste med 5 avlesninger, én for hver tid i `tider`.')\nall((check(maalerkurve(tider, 40), r, 'Før pulsen skal avlesningen være 0, og `maalerkurve([0.5], 40)` skal gi omtrent [0.7768].') for tider, r in (([-2, -1.5], (0, 0)), ([0.5], (0.7767889218102343,)))))\ncheck(maalerkurve([0.5, 0.5], 40), (0.7767889218102343, 0.7767889218102343), 'Samme tid to ganger skal gi samme avlesning to ganger.')\ncheck(maalerkurve([-0.5, 0, 0.5], 20), (0.39330544253376637, 0.6318572520623409, 0.7765462384713497), 'Under pulsen vokser avlesningen.')\ncheck(maalerkurve([2, 3, 4], 40), (0.3180592405973183, 0.11700745569035481, 0.04304463741226003), 'Etter pulsen blir avlesningen omtrent e^(-1) ≈ 0,37 ganger så stor for hvert sekund.')"});
+</script>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">6. Feilsøking – En måler som reagerer for tidlig</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/07-basic-python.md">Rediger fanen på GitHub</a></p>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/fourier-03-spectrum.html#pairs">Transformpar</a> · <a href="../pages/fourier-05-fft.html#filtering">Filtrering av lyd</a></p>
+</div>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-pr37-imag2022","exercises":[{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"fourier-convolution-delay-phase","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"759847f7e56eb9db"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"fourier-convolution-modulated-spectrum","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"340384bc29df9842"},{"component":"pyodide-interaktiv","id":"fourier-convolution-carrier-modulation","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"e8c72db0204c2f2e"},{"component":"pyodide-interaktiv","id":"extra:fourier-convolution-carrier-modulation","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"e93e67444f6dd689"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"fourier-convolution-derivative-transforms","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"432e69a8b00cb444"},{"component":"pyodide-interaktiv","id":"fourier-convolution-delay-magnitude-phase","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"9dd3418df666019f"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"fourier-convolution-meter-reading","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"01c65a0a95945795"},{"component":"pyodide-interaktiv","id":"extra:fourier-convolution-delay-magnitude-phase","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"c12ff99f53b8e2d4"},{"component":"py-exercise","grader":"21e91cb7bc55cf3c44f00049ed656b8db707bb4b","id":"fourier-convolution-meter-curve","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"e9f1803258bded54"},{"component":"pyodide-interaktiv","id":"fourier-convolution-pulse-overlap","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"4d219494f6303054"},{"component":"pyodide-interaktiv","id":"extra:fourier-convolution-pulse-overlap","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"f9a215cab426fbfb"},{"component":"pyodide-interaktiv","id":"fourier-convolution-riemann-sum","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"32717d01a3bd1635"},{"component":"pyodide-interaktiv","id":"extra:fourier-convolution-riemann-sum","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"84c2afe8f871e52a"},{"component":"pyodide-interaktiv","id":"fourier-convolution-debug","order":14,"quiz":"basic-python","runtimeId":"ctm-runtime-14","save":true,"source":"a9a9883fd02edd9e"},{"component":"pyodide-interaktiv","id":"extra:fourier-convolution-debug","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"a869a4c5592c68b0"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"4.7 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"py-exercise-2":["numpy"],"py-exercise-3":["numpy"],"py-exercise-5":["numpy"],"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/fourier-03-spectrum.html" class="pagination-link" aria-label="3 – Fouriertransformen og pulser">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Fouriertransformen og pulser</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/fourier-05-fft.html" class="pagination-link" aria-label="5 – Diskret fouriertransform og lyd">
+        <span class="nav-page-text">5 – Diskret fouriertransform og lyd</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-f2a684fa796a5ec0/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
