@@ -1,0 +1,37 @@
+---
+title: "4 – Tallteori og modulær aritmetikk"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Hvorfor blir noen minnefelt aldri brukt?** Følg [skrivepekeren](#buffer) med blyant. Finn perioden med [Euklids algoritme](#euclid). Prøv samme idé på [to utskriftsjobber](#schedule).
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 4.1 Rester og perioder {#buffer}
+{{< include /_includes/discrete/g2024/04-periods/01-buffer.md >}}
+
+## 4.2 Euklids algoritme {#euclid}
+{{< include /_includes/discrete/g2024/04-periods/02-euclid.md >}}
+
+## 4.3 Felles skriver {#schedule}
+{{< include /_includes/discrete/g2024/04-periods/03-schedule.md >}}
+
+## 4.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/04-periods/04-by-hand.md >}}
+
+## 4.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/04-periods/05-basic-python.md >}}
+
+## 4.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/04-periods/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Predikatlogikk og bevis](discrete-03-proof.qmd) · [Grafteori og algoritmer](discrete-05-graphs.qmd) · [Ukens undersøkelse](#weekly-problem)
+:::

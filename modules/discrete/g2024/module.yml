@@ -1,0 +1,23 @@
+title: Diskret matematikk
+chapters:
+- sets
+- logic
+- proof
+- periods
+- graphs
+overview:
+  sets:
+    question: Hvorfor gikk to skadde plater videre til montering?
+    summary: Vi sammenligner to kontrollister, finner avvik og teller mulige innstillinger.
+  logic:
+    question: Kan en rapport bli publisert mens den er sperret?
+    summary: Vi gjør et krav om til en sannhetstabell og bruker den til å rette en regel.
+  proof:
+    question: Kan alle filer åpnes med samme leser?
+    summary: En tabell skiller mellom én felles løsning og en løsning for hvert tilfelle. Vi undersøker hva som krever bevis.
+  periods:
+    question: Hvorfor blir noen minnefelt aldri brukt?
+    summary: Vi følger en skrivepeker og leter etter kollisjoner i en tidsplan. Begge spørsmålene handler om delelighet.
+  graphs:
+    question: Hvor mange brytere må vi slå om for å nå ønsket innstilling?
+    summary: Vi tegner lovlige overganger og finner en korteste vei. Hva skjer når én tilstand forsvinner?

@@ -1,0 +1,37 @@
+---
+title: "3 – Predikatlogikk og bevis"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Kan alle filer åpnes med samme leser?** Velg først [en leser for hver fil](#quantifiers). Prøv å [nå et bestemt format](#transitions). Begrunn deretter en påstand [uten å prøve alle tall](#proofs).
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 3.1 Kvantorer {#quantifiers}
+{{< include /_includes/discrete/g2024/03-proof/01-quantifiers.md >}}
+
+## 3.2 Lovlige steg {#transitions}
+{{< include /_includes/discrete/g2024/03-proof/02-transitions.md >}}
+
+## 3.3 Bevismetoder {#proofs}
+{{< include /_includes/discrete/g2024/03-proof/03-proofs.md >}}
+
+## 3.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/03-proof/04-by-hand.md >}}
+
+## 3.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/03-proof/05-basic-python.md >}}
+
+## 3.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/03-proof/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Utsagnslogikk](discrete-02-logic.qmd) · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd) · [Ukens undersøkelse](#weekly-problem)
+:::
