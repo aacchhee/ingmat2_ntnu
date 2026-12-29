@@ -117,4 +117,27 @@ for d in [0.1, 0.01, 0.001]:
 
 Endre bare fortegnet til `y`, slik at linjen blir `x, y = 1, -2`. Hva skjer med fortegnet til stigningen? Forklar det med uttrykket for $f_x$.
 
-Vi har nå to måter å finne stigningen langs en akse på. Vi kan derivere en formel eller anslå stigningen fra målinger. Men hva gjør vi når stien går [på skrå mellom aksene](#direction)?
+### Hvilken innstilling betyr mest? {#different-units}
+
+Et transportbånd flytter en pakke. Vi måler lengden $s$ i cm ved ulikt pådrag $p$ og ulik kjøretid $t$. Les av to snitt gjennom midten av tabellen.
+
+| Tid | 45 % | 50 % | 55 % |
+|:---|---:|---:|---:|
+| 1,9 s | 51 | 57 | 63 |
+| 2,0 s | 54 | 60 | 66 |
+| 2,1 s | 57 | 63 | 69 |
+
+I midtraden får vi $(66-54)/10=1{,}2$ cm per prosentpoeng. I midtkolonnen får vi $(63-57)/0{,}2=30$ cm/s. Tallene har ulike enheter. Sammenlign i stedet **endringene i cm**. Hva flytter pakken lengst, fem prosentpoeng mer pådrag eller 0,1 sekund ekstra?
+
+```{.pyodide-python}
+#| label: felles-partials-belt-increments
+per_poeng = (66 - 54) / 10
+per_sekund = (63 - 57) / 0.2
+ekstra_tid = 0.1
+print("Mer pådrag (cm)", per_poeng * 5)
+print("Mer tid (cm)", per_sekund * ekstra_tid)
+```
+
+Endre bare `ekstra_tid`. Når blir bidragene like store? Prøv så å kombinere to bidrag med motsatt fortegn [på en varm plate](felles-04-taylor.qmd#physical-increments). Vinduet der kan kjøres for seg.
+
+I [tangentplanet](#direction) legger vi sammen bidragene når begge innstillingene endres samtidig.

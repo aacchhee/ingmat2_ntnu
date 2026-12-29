@@ -1,5 +1,5 @@
 ::: {.lesson-jumps}
-[Tangentplan](#direction) · [På skrå](#directional-derivative) · [Gradient](#gradient-at-point) · [Brattest opp](#gradient-field) · [Nivåkurver](#gradient-map) · [Ett steg](#along-gradient)
+[Tangentplan](#direction) · [På skrå](#directional-derivative) · [Gradient](#gradient-at-point) · [Brattest opp](#gradient-field) · [Nivåkurver](#gradient-map) · [Måledata](#measured-gradient) · [Anslag](#height-prediction) · [To stier](#path-slope) · [Ett steg](#along-gradient)
 :::
 
 ### Fra to stigninger til et tangentplan {#direction}
@@ -195,6 +195,227 @@ plt.show()
 
 Bytt `gx, gy` til `-gx, -gy` i kallet til `ax.quiver`. Hvordan viser pilene hvilken vei vannet vil renne? Sammenlign pilene der det er tett og der det er langt mellom høydekurvene.
 
+### Gradienten fra måledata {#measured-gradient}
+
+#### Hvilken vei stiger bakken? {#grid-neighbours}
+
+Vi skal legge en gangsti fra $P=(3,4)$ på [tomta fra kapittel 1](felles-01-surfaces.qmd#measured-surface). Vi måler $x$ mot øst og $y$ mot nord, begge i meter. Her ser du høyden i startpunktet og i de fire naboene vi trenger. Høydene er simulerte målinger i meter over havet.
+
+| $y$ / $x$ | 0 | 3 | 6 |
+|:---|---:|---:|---:|
+| **0** | | 10,20 | |
+| **4** | 10,10 | **10,26** | 10,46 |
+| **8** | | 10,04 | |
+
+Legg en finger på $P$. Finn naboene rett vest og øst. Det er 3 m til hver av dem. Fra vest til øst stiger bakken 36 cm på 6 m. Gjør så det samme fra sør til nord. Nå er det 4 m på hver side.
+
+$$
+\begin{aligned}
+f_x(P)&\approx\frac{10{,}46-10{,}10}{2\cdot3}\\
+&=0{,}06,\\
+f_y(P)&\approx\frac{10{,}04-10{,}20}{2\cdot4}\\
+&=-0{,}02.
+\end{aligned}
+$$
+
+Begge tallene er i meter per meter. Vi anslår 6 % opp mot øst og 2 % ned mot nord. Husk at nord ligger **nedover i tabellen**.
+
+Vi har brukt [sentraldifferansen](#slope-measurements) to ganger. Fra `z[i, j]` går vi én kolonne til hver side for å finne $f_x$ og én rad til hver side for å finne $f_y$. `dx` og `dy` er avstandene mellom nabopunkter.
+
+**Prøv selv.** Kjør vinduene fra dette avsnittet i rekkefølge. Se hvordan `ost` flytter kolonnen. Erstatt `pass` i `nord` med én `return`-linje som flytter raden. Bruk avstanden langs riktig akse. Før du fyller inn linjen får du `None`.
+
+```{.pyodide-python}
+#| label: felles-partials-grid-gradient
+#| task: "Skriv nord(i, j) med sentraldifferanse i et indre punkt. Bruk radene på hver side, avstanden i nordlig retning og fortegn. Kontroller ved to ulike kolonner."
+#| feedback-policy: measurement-study
+import numpy as np
+
+z = np.array([[10.12, 10.20, 10.35, 10.30, 10.45],
+              [10.10, 10.26, 10.46, 10.36, 10.55],
+              [10.05, 10.04, 10.30, 10.44, 10.60],
+              [10.02, 10.11, 10.33, 10.51, 10.72]])
+dx, dy = 3, 4
+
+def ost(i, j):
+    return (z[i, j+1] - z[i, j-1]) / (2*dx)
+
+def nord(i, j):
+    pass
+
+i, j = 1, 1
+print("Øst (m/m)", ost(i, j))
+print("Nord (m/m)", nord(i, j))
+```
+
+Sjekk begge svarene mot håndregningen. Flytt så til `j = 2`. Hvilke to høyder bruker `nord` nå? Blir fallet mot nord større eller mindre?
+
+Ved sørkanten mangler naboen i sør. Bruker du `i = 0`, henter `i-1` den **siste** raden i Python. Du får et tall, men avstanden og retningen blir feil. Her trenger vi et indre punkt med like langt til hver nabo langs samme akse.
+
+#### Hvilken vei ville du gått?
+
+Tilbake i $P$ peker gradienten mot sørøst. På et tangentplan stiger vi raskest langs denne pila fordi [skalarproduktet](#gradient-field) er størst når retningene er like. Men den største målte høyden ligger **nordøst** for oss. Bakken kan skifte helning på veien. Pila forteller bare om nærområdet.
+
+Velg én liten bevegelse som bør gi større høyde. Skriv ned fortegnene til begge stegene.
+
+### Kan vi forutsi en ny måling? {#height-prediction}
+
+Vi går 30 cm øst og 40 cm nord fra $P$. Begge koordinatene endrer seg. Bruk [tangentplanet](#direction) med de to stigningene vi nettopp anslo. La $\Delta z$ være høydeendringen i planet.
+
+$$
+\begin{aligned}
+f(x+h,y+k)&\approx f(x,y)+\Delta z,\\
+\Delta z&= f_x h+f_y k\\
+&=0{,}018-0{,}008\\
+&=0{,}010\ \text{m}.
+\end{aligned}
+$$
+
+Mot øst får vi $0{,}06\cdot0{,}3=0{,}018$ m og mot nord $-0{,}02\cdot0{,}4=-0{,}008$ m. Vi venter altså en økning på 1 cm. Her er $h$ og $k$ **turen vi vil undersøke**. `dx` og `dy` i [måletabellen](#grid-neighbours) er fortsatt 3 og 4 m.
+
+**Prøv selv.** Erstatt `pass` med én linje som starter med `return`. Funksjonen skal gi den nye høyden i meter, med starthøyden medregnet. Bruk håndregningen for $P$ uansett hvilken kolonne du prøvde sist. Hva bør du få med `h = 0`?
+
+```{.pyodide-python}
+#| label: felles-partials-predict-height
+#| task: "Fullfør ny_hoyde slik at tangentplanet gir høyden i meter etter h meter øst og k meter nord. Bruk starthøyden og gradienten i P. Kontroller fortegn og enheter."
+#| feedback-policy: measurement-study
+gx, gy = 0.06, -0.02  # stigningene i P fra håndregningen
+
+def ny_hoyde(start, gx, gy, h, k):
+    pass
+
+h, k = 0.3, 0.4
+print("Anslag (m)", ny_hoyde(z[1, 1], gx, gy, h, k))
+```
+
+Sett `h` tilbake til `0.3` og skriv ned anslaget før du går videre.
+
+#### Kontroll på et nytt sted
+
+Vi måler høyden i meter tre ganger i $(3{,}3,\,4{,}4)$. Punktet ligger mellom rutelinjene. Ingen av disse målingene inngikk i starthøyden eller i de fire naboene.
+
+| Måling | 1 | 2 | 3 |
+|:---|---:|---:|---:|
+| m | 10,25 | 10,27 | 10,28 |
+
+Sammenlign økningen du ventet med forskjellen mellom høyeste og laveste avlesning. Ville én avlesning på 10,25 m fått deg til å snu? Når avlesningene spriker mer enn den ventede endringen, er det vanskelig å bekrefte stigningen med én måling. I [kapittel 4](felles-04-taylor.qmd#prediction-errors) undersøker vi også et punkt lenger unna.
+
+### Hvilken vei bør platen dreies? {#choose-direction}
+
+En plate får lys fra en lampe. Vi kan svinge den til høyre og vippe den opp. Ved start måler vi 50 lux (lx). Tre nye avlesninger i samme stilling gir 49, 51 og 50 lx. Her er simulerte målinger når vi endrer én vinkel om gangen.
+
+| Vinkel | −5° | 0° | +5° |
+|:---|---:|---:|---:|
+| Sving | 44 | 50 | 56 |
+| Vipp | 53 | 50 | 47 |
+
+For sving får vi $(56-44)/10=1{,}2$ lx per grad. Regn ut tallet for vipp. Hvilken vei bør vi vippe? Prøv å svinge 1° mot høyre og vippe 1° ned. Er økningen større enn spennet i avlesningene ved start?
+
+```{.pyodide-python}
+#| label: felles-partials-light-direction
+sving, vipp = 1, -1  # grader
+bidrag_sving = (56 - 44)/10 * sving
+bidrag_vipp = (47 - 53)/10 * vipp
+print("Anslått endring (lx)", round(bidrag_sving + bidrag_vipp, 2))
+```
+
+Bytt bare fortegnet til `vipp`. Velg én bevegelse, skriv ned forventet lysnivå og forklar hvordan dere ville brukt nye avlesninger før og etter bevegelsen til å teste rådet.
+
+### Stigning langs en sti {#path-slope}
+
+Kjør først vinduene med [måletabellen](#grid-neighbours) og [anslaget](#height-prediction).
+
+To forslag til sti går fra $P=(3,4)$ til $Q=(12,8)$. Alle svingene ligger i målepunkter. Tegn rutene på et ark. Hvilken har den bratteste motbakken?
+
+| Sti | Sving 1 | Sving 2 |
+|:---|:---|:---|
+| A | $(6,8)$ | $(9,8)$ |
+| B | $(6,4)$ | $(9,4)$ |
+
+Første del av A har retningsvektor $(3,4)$. Den **vannrette** lengden er $\sqrt{3^2+4^2}=5$ m. Høydeforskjellen er bare $10{,}30-10{,}26=0{,}04$ m. Vi trenger to ulike regnestykker.
+
+- **Ved start** bruker vi enhetsvektoren $(3/5,4/5)$. Den retningsderiverte anslås til $0{,}06\cdot3/5-0{,}02\cdot4/5=0{,}02$, altså 2 %.
+- **Over hele første del** får vi i gjennomsnitt $0{,}04/5=0{,}008$, altså 0,8 %.
+
+Hvorfor kan begge svarene være rimelige? Prøv også første del av B. Bytt bare `tur` til `(3, 0, 10.46)`.
+
+```{.pyodide-python}
+#| label: felles-partials-path-direction
+from math import sqrt
+
+tur = (3, 4, 10.30)  # øst, nord og slutthøyde i meter
+a, b, slutt = tur
+lengde = sqrt(a**2 + b**2)
+nx, ny = a/lengde, b/lengde
+lokal = gx*nx + gy*ny
+snitt = (slutt - z[1, 1])/lengde
+print("Ved start (%)", round(100*lokal, 2))
+print("Hele første del (%)", round(100*snitt, 2))
+```
+
+### Hvilken sti har den bratteste kneika? {#compare-routes}
+
+Begge stiene stiger til sammen 34 cm fra start til slutt og er $5+3+3=11$ m lange på kartet. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
+
+Finn de fire høydene for hver sti i [måletabellen](#measured-gradient). Koden bruker `np.diff` til å trekke hver høyde fra den neste. Sjekk den andre delen av B for hånd. Hvor i utskriften venter du et negativt tall?
+
+```{.pyodide-python}
+#| label: felles-partials-route-slopes
+import numpy as np
+import matplotlib.pyplot as plt
+
+avstand_A = np.array([0, 5, 8, 11])  # meter fra start langs stien
+avstand_B = np.array([0, 3, 6, 11])
+profil_A = np.array([z[1, 1], z[2, 2], z[2, 3], z[2, 4]])
+profil_B = np.array([z[1, 1], z[1, 2], z[1, 3], z[2, 4]])
+
+def bakker(avstand, profil):
+    return 100 * np.diff(profil) / np.diff(avstand)
+
+for navn, s, profil in [("A", avstand_A, profil_A), ("B", avstand_B, profil_B)]:
+    prosent = bakker(s, profil)
+    print(navn, np.round(prosent, 2), "Brattest opp (%)", round(max(prosent), 2))
+    plt.plot(s, profil, "o-", label=navn)
+
+plt.xlabel("Vannrett avstand langs stien (m)")
+plt.ylabel("Høyde (m)")
+plt.legend()
+plt.show()
+```
+
+Hvilken sti har lavest maksimal **gjennomsnittlig** stigning på delene?
+
+#### Kan rådet endre seg?
+
+Stå nå i første sving på A, i $(6,8)$. Neste del går rett østover. Ved starten anslår vi stigningen fra naboene på begge sider. Over hele delen bruker vi bare start og slutt.
+
+$$
+\begin{aligned}
+\text{Ved start}&\approx\frac{10{,}44-10{,}04}{6},\\
+\text{Hele delen}&=\frac{10{,}44-10{,}30}{3}.
+\end{aligned}
+$$
+
+Regn om til prosent. Prøv så ved **hver** start. Vi bruker retningen ut fra svingen. Fullfør `nord` i [vinduet med måletabellen](#grid-neighbours) før du sammenligner.
+
+```{.pyodide-python}
+#| label: felles-partials-route-directions
+if nord(1, 1) is None:
+    print("Fullfør nord og kjør vinduet med måletabellen på nytt.")
+else:
+    # Skrått mot nordøst gir enhetsvektoren (3/5, 4/5).
+    def skraa(i, j):
+        return ost(i, j)*3/5 + nord(i, j)*4/5
+
+    A = [skraa(1, 1), ost(2, 2), ost(2, 3)]
+    B = [ost(1, 1), ost(1, 2), skraa(1, 3)]
+    print("A ved start (%)", np.round(100*np.array(A), 2))
+    print("B ved start (%)", np.round(100*np.array(B), 2))
+```
+
+Hvilken sti ville du valgt ut fra de lokale anslagene? Forklar hvorfor rådet kan endre seg. Et parti på en halv meter kan være brattere enn alle tallene tyder på. Hvor ville du målt én gang til?
+
+Vi går nå tilbake til [bakken med kjent formel](#gradient-field).
+
 ### Ett steg mot toppen {#along-gradient}
 
 Nå vil vi oppover. Gå tilbake til pilene som viser gradienten. Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
@@ -251,5 +472,3 @@ ax.set(xlabel="x", ylabel="y", zlabel="Potensial")
 plt.show()
 ```
 :::
-
-På [tomta fra kapittel 1](#measured-gradient) har vi ingen høydeformel. Hvordan finner vi gradienten der?

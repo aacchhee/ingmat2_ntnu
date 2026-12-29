@@ -123,31 +123,18 @@ $$
 \lvert R_k(x)\rvert\le \frac{M}{k!}\lvert h\rvert^k.
 $$
 
-### Eksempel · sinus med fire desimaler {#sine-accuracy}
+### Eksempel · Taylorpolynomet til sinus {#sine-accuracy}
 
-For platen målte vi feilen i millimeter. Når vi skal runde av et tall, kan vi bruke feilgrensen til å sjekke om alle mulige verdier rundes av likt.
-
-Vi prøver med $\sin(1)$, der vinkelen er målt i **radianer**. Deriver $\sin x$ én gang om gangen og sett inn $x_0=0$.
-
-| Orden | Funksjon eller derivert | Verdi i 0 |
-|:---|:---|---:|
-| 0 | $\sin x$ | 0 |
-| 1 | $\cos x$ | 1 |
-| 2 | $-\sin x$ | 0 |
-| 3 | $-\cos x$ | $-1$ |
-| 4 | $\sin x$ | 0 |
-
-Mønsteret starter på nytt hver fjerde gang. Alle ledd med partallseksponent forsvinner. Dermed er $P_2(x)=P_1(x)=x$. Det er grunnen til at vi ofte bruker $\sin x\approx x$ for små vinkler.
-
-For å få flere riktige desimaler prøver vi fire ledd med oddetallseksponent.
+For $\sin x$ rundt null veksler de deriverte mellom $\sin x$, $\cos x$, $-\sin x$ og $-\cos x$. Alle ledd med partallseksponent forsvinner. For $x$ i radianer får vi
 
 $$
 P_8(x)=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\frac{x^7}{7!}.
 $$
 
-Ved $x=1$ får vi $P_8(1)\approx0{,}8414682540$. Alle de deriverte til sinus er høyst 1 i absoluttverdi. Med $k=9$ og $M=1$ kan vi derfor bruke grensen $1/9!<0{,}00000276$.
+::: {.reading-step title="Gå i dybden · Holder fire ledd?"}
 
-Selv om vi trekker grensen fra eller legger den til anslaget, blir vi mellom $0{,}84145$ og $0{,}84155$. Alle tallene i dette åpne intervallet avrundes til **0,8415**. Derfor holder fire ledd.
+Ved $x=1$ får vi $P_8(1)\approx0{,}8414682540$. Alle de deriverte er høyst 1 i absoluttverdi. Med $k=9$ og $M=1$ er feilgrensen $1/9!<0{,}00000276$. Legg til og trekk fra grensen. Hvorfor avrundes begge svar til 0,8415?
+:::
 
 ### Middelverdisetningen · hvorfor finnes det et punkt underveis? {#mean-value-theorem}
 

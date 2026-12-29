@@ -1,10 +1,10 @@
 ### Deriverte og gradient
 
-Vi går fra stigning langs én akse til stigning i mange retninger. Finn først uttrykket du trenger på papir. Skriv så beregningen i Python **uten SymPy**. Hver oppgave er uavhengig av de andre. **Sjekk** tester svaret ditt med flere verdier. Bruk `return` for å gi svaret tilbake.
+Regn først på papir. Bruk Python uten SymPy. Hver oppgave kan kjøres for seg. **Sjekk** prøver flere verdier.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
-Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
+Behold `def`. Erstatt `pass` med kode som gir svaret med `return`. Bruk fire mellomrom som innrykk.
 
 #### 1. Den partiellderiverte med hensyn på x
 

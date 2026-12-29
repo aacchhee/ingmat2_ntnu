@@ -6,7 +6,13 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Kan det være flatt akkurat der du står, med både motbakke og nedoverbakke rett ved?** Begynn med å finne punkter der stigningen er null. Undersøk formen rundt hvert punkt før du sammenligner med kanten av området.
+**Uke 3 · Kan vi ha gått forbi toppen?**
+
+**Forelesning · 45 min**
+Vi undersøker [vannrette tangentplan](#zero-gradient), skiller en [sadel fra en topp](#second-derivative-test) og sjekker [randen](#survey-edge). De siste 10 minuttene lager vi [et anslag for et nytt sted](felles-04-taylor.qmd#prediction-errors).
+
+**Veiledet arbeid · 45 min**
+Fortsett i [kapittel 4](felles-04-taylor.qmd#check-heights). Ta med anslaget før dere ser på kontrollmålingene. Etterpå skal hver av dere kunne forklare én grunn til at anslaget bommet.
 :::
 
 ::: {.modes}

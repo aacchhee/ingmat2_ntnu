@@ -6,7 +6,16 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Hvor nær kommer vi kvadratroten av 1,1 med blyant og papir?** Start med en tangent og undersøk hvor stor feilen blir. Bruk deretter den samme ideen på en flate.
+**Uke 3 · Hvor langt kan vi stole på et tangentplan?**
+
+**Siste 10 min av forelesningen i [kapittel 3](felles-03-extrema.qmd#survey-edge)**
+Vi bruker [planet](#tangent-plane) til å [anslå to høyder](#prediction-errors). Skriv ned begge før dere måler.
+
+**Veiledet arbeid · 45 min**
+Regn ut ett [avvik](#check-heights) sammen (5 min). Kontroller begge anslagene i par, endre én måling og [vurder feilen](#measurement-error) (30 min). Bruk de siste 10 minuttene på [tre målinger før PDE](felles-02-partials.qmd#row-curvature).
+
+**Til egen øving**
+Bruk [Taylorpolynomet](#any-degree) og [feilgrensen](#error-bounds) til å forklare hva som skjer når vi halverer steget.
 :::
 
 ::: {.modes}
@@ -20,19 +29,16 @@ py-exercise:
 ## 4.2 Restledd og feilgrenser {#remainder}
 {{< include /_includes/felles/g2024/04-taylor/02-remainder.md >}}
 
-## 4.3 Flere variabler {#several-variables}
+## 4.3 Tangentplan og målinger {#several-variables}
 {{< include /_includes/felles/g2024/04-taylor/03-several-variables.md >}}
 
-## 4.4 Hvor godt treffer anslaget? {#prediction-errors}
-{{< include /_includes/felles/g2024/04-taylor/03b-prediction-errors.md >}}
-
-## 4.5 Regn for hånd {#by-hand quiz=by-hand}
+## 4.4 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/04-taylor/04-by-hand.md >}}
 
-## 4.6 Basic python {#basicpython quiz=basic-python}
+## 4.5 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g2024/04-taylor/05-basic-python.md >}}
 
-## 4.7 Ukesoppgave {#weekly-problem}
+## 4.6 Ukesoppgave {#weekly-problem}
 {{< include /_includes/felles/g2024/04-taylor/06-weekly-problem.md >}}
 
 :::

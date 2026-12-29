@@ -27,11 +27,13 @@ def check(browser, course):
         tabs = [
             ("felles-01-surfaces", "measured-surface"),
             ("felles-02-partials", "measured-gradient"),
+            ("felles-02-partials", "different-units"),
+            ("felles-03-extrema", "survey-edge"),
             ("felles-04-taylor", "prediction-errors"),
         ]
     for chapter, tab in tabs:
         page.goto(f"{course}/pages/{chapter}.html#{tab}")
-        pane = page.locator(f"main .tab-pane.active:has(> #{tab})")
+        pane = page.locator(f"main .tab-pane.active:has(#{tab})")
         pane.wait_for()
         pane.locator("details").evaluate_all("items => items.forEach(item => item.open = true)")
         # A missing typesetter would leave the long formula as wrappable text.

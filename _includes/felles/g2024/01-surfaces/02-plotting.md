@@ -429,4 +429,4 @@ plt.show()
 Kurven ligner et liggende åttetall. Stopp ved `np.pi` i stedet for `2*np.pi`. Nå ser du hvilken løkke punktet fulgte først. Samme sted kan forekomme ved flere tider. Hvert tidspunkt har likevel bare én posisjon.
 :::
 
-Vi kan nå beskrive både målepunktene og veien mellom dem. Men hvordan finner vi ut om temperaturkartet stemmer med virkeligheten? I [neste fane](#electrical) setter vi en føler på platen.
+På [tomta](#measured-surface) kjenner vi bare 20 høyder. Hvordan tegner vi et kart uten en formel?

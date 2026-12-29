@@ -2,13 +2,15 @@
 [Intervall](#one-variable) · [Område](#two-variables) · [Rektangel](#quadratic-example) · [Skive](#square-root-example)
 :::
 
-### Må det høyeste punktet være en topp?
+### Må det høyeste punktet være en topp? {#survey-edge}
 
 En tomt ligger i en jevn motbakke. Du går oppover helt til gjerdet. Bak gjerdet fortsetter bakken å stige. Likevel står du nå på det høyeste stedet på tomta.
 
 Å finne største eller minste mulige verdi kaller vi *optimering*. Når vi skal finne den største verdien på **hele** tomta, må vi undersøke gjerdet også. Kanten av området kalles *randen*.
 
-På [tomta med 20 målepunkter](felles-01-surfaces.qmd#measured-peak) lå den største avlesningen i det nordøstre hjørnet. Vi kunne sammenligne alle 20 tallene. Hva gjør vi når en formel gir oss uendelig mange steder å velge mellom?
+På [tomta med 20 målepunkter](felles-01-surfaces.qmd#measured-peak) lå den største avlesningen i det nordøstre hjørnet. Der målte vi 10,72 m. Kan vi bruke fire naboer til å vise at gradienten er null der? Tegn inn én ekstra måling langs gjerdet som ville endret konklusjonen om hvor det er høyest.
+
+Vi kan altså finne den største avlesningen uten å vite hvor toppen er. Når vi har en formel, kan vi undersøke hele området. Når vi bare har målinger, kan vi [prøve et lokalt anslag på et nytt sted](felles-04-taylor.qmd#prediction-errors).
 
 ### Begynn med én variabel {#one-variable}
 

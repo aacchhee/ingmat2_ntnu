@@ -12,15 +12,21 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-def run_examples(tab):
-    """Run the student windows in order and keep their values for comparison."""
+def run_examples(tab, start, edits=None):
+    """Start at the experiment, just as a student following a link from the lecture would."""
     path = ROOT / "_includes/felles/g2024" / tab
     scope = {}
-    for block in windows(path.read_text(encoding="utf-8"), path):
-        with contextlib.redirect_stdout(io.StringIO()):
-            exec(compile(block.body, str(path), "exec"), scope)
+    text = path.read_text(encoding="utf-8")
+    experiment = text[text.index("{#" + start + "}"):]
+    output = io.StringIO()
+    for block in windows(experiment, path):
+        code = block.body
+        for old, new in (edits or {}).items():
+            code = code.replace(old, new)
+        with contextlib.redirect_stdout(output):
+            exec(compile(code, str(path), "exec"), scope)
         plt.close("all")
-    return scope
+    return scope, output.getvalue()
 
 
 def check_courses():
@@ -38,15 +44,31 @@ def check_courses():
 
 
 def check_measurements():
-    grid = run_examples("01-surfaces/03b-measured-surface.md")
-    slopes = run_examples("02-partials/03b-measured-gradient.md")
-    taylor = run_examples("04-taylor/03b-prediction-errors.md")
+    grid, _ = run_examples("01-surfaces/03-applications.md", "measured-surface")
+    # Leave the exploratory index at column 2. The prediction and both routes still start at P.
+    slopes, _ = run_examples("02-partials/03-gradient.md", "measured-gradient", {
+        "i, j = 1, 1": "i, j = 1, 2",
+        "def nord(i, j):\n    pass": "def nord(i, j):\n    return (z[i+1, j] - z[i-1, j]) / (2*dy)",
+        "    pass": "    return start + gx*h + gy*k",
+    })
+    taylor, results = run_examples("04-taylor/03-several-variables.md", "prediction-errors", {
+        "    pass": "    return per_watt*watt + per_fart*fart",
+    })
+    belt, _ = run_examples("02-partials/02-partials.md", "different-units")
+    np.testing.assert_allclose([belt["per_poeng"]*5, belt["per_sekund"]*belt["ekstra_tid"]], [6, 3])
+    np.testing.assert_allclose(slopes["bidrag_sving"] + slopes["bidrag_vipp"], 1.8)
     z = grid["z"]
     assert z.shape == (len(grid["y"]), len(grid["x"])) == (4, 5)
     np.testing.assert_allclose(z, slopes["z"])
     np.testing.assert_allclose([z[1, 2], z[2, 1], z[grid["i"], grid["j"]]], [10.46, 10.04, 10.72])
     np.testing.assert_allclose([slopes["gx"], slopes["gy"], slopes["lokal"], slopes["snitt"]],
                                [0.06, -0.02, 0.02, 0.008])
+
+    assert slopes["j"] == 2
+    np.testing.assert_allclose([slopes["ost"](1, 2), slopes["nord"](1, 2)], [1/60, -0.00625])
+    np.testing.assert_allclose(slopes["ny_hoyde"](z[1, 1], slopes["gx"], slopes["gy"], 0.3, 0.4), 10.27)
+    np.testing.assert_allclose(taylor["temperaturendring"](5, 0.2), 0.4)
+    np.testing.assert_allclose(100*(grid["andre"] - z[1]), [1, -2, 0, 1, -1], atol=1e-10)
 
     # Both paths use the same columns. Only the rows of the two turns differ.
     for route, rows in [("A", [1, 2, 2, 2]), ("B", [1, 1, 1, 2])]:
@@ -57,13 +79,33 @@ def check_measurements():
         np.testing.assert_allclose(np.diff(distance), lengths)
         np.testing.assert_allclose(slopes["bakker"](distance, profile), 100*np.diff(profile)/lengths)
 
+    # The gentler route depends on whether we compare segments or estimates at their starts.
+    np.testing.assert_allclose(slopes["A"], [0.02, 1/15, 0.05])
+    np.testing.assert_allclose(slopes["B"], [0.06, 1/60, 0.023])
+    np.testing.assert_allclose([max(slopes["bakker"](slopes["avstand_" + r], slopes["profil_" + r]))
+                                for r in ("A", "B")], [16/3, 20/3])
+
+    # The sign matters. The absolute value of the mean and the mean absolute error differ.
+    assert "Gjennomsnittsavvik (mm) -3.3" in results
+    assert "Absoluttverdi av snittet (mm) 3.3" in results
+    assert "Snitt av absoluttavvik (mm) 10.0" in results
+    assert "Gjennomsnittsavvik (mm) -40.0" in results
     for factor in (1, 5):
         h, k = 0.3*factor, 0.4*factor
         expected = z[1, 1] + slopes["gx"]*h + slopes["gy"]*k
         np.testing.assert_allclose(taylor["planhoyde"](h, k), expected)
 
 
+def check_curvature():
+    tab = "02-partials/05-second-derivatives.md"
+    _, original = run_examples(tab, "row-curvature")
+    _, changed = run_examples(tab, "row-curvature", {"10.26": "10.27"})
+    assert original.splitlines()[:2] == ["1 Første (m/m) 0.06", "1 Andre (1/m) 0.0044"]
+    assert changed.splitlines()[:2] == ["1 Første (m/m) 0.06", "1 Andre (1/m) 0.0022"]
+
+
 if __name__ == "__main__":
     check_courses()
     check_measurements()
+    check_curvature()
     print("Emnevalg, måletabell, stier og høydeanslag stemmer.")

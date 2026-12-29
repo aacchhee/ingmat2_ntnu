@@ -96,7 +96,7 @@ forsok[2] += bestilt + feil
 print("Høyder (mm)", forsok)
 ```
 
-Utvid koden slik at dere kan sammenligne minst to planer. Velg selv hva dere vil undersøke.
+Utvid koden slik at dere kan sammenligne minst to planer. Hvis ingen bestilling tåler alle tre utfallene, vis hvorfor. Velg selv hva dere vil undersøke.
 
 - Test alle tre utfallene for hver bestilling fra 1 til 8 mm. Hvor er fallet minst i det vanskeligste tilfellet?
 - Asfaltlaget kan også heve merket ved 3 m for hånd med 1, 2 eller 3 mm. Anta at de treffer nøyaktig der. Hvor lite ekstra arbeid kan dere klare dere med?

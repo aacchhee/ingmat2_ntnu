@@ -2,7 +2,7 @@
 [Temperatur](#drone-temperature) · [Kjerneregelen](#moving-point) · [Sirkelbane](#circle-path)
 :::
 
-Denne fanen er en fordypning. Du kan gå rett til [andrederiverte](#second-derivatives) hvis du vil fortsette med stigningen i bakken.
+I [stigningen langs en sti](#path-slope) brukte vi en enhetsvektor. Hva skjer med endringen per sekund hvis vi dobler farten i samme retning?
 
 ### Temperatur langs en flyrute {#drone-temperature}
 
@@ -47,24 +47,22 @@ Der dronen er nå, blir lufta $0{,}2$ °C varmere per meter østover, $0{,}1$ °
 Hvor fort endrer temperaturen på dronens termometer seg akkurat nå? Ta med fortegnet. _[3/10] °C/s
 ```
 
+#### Når temperaturen også endrer seg med tiden
+
+En måler beveger seg langs en stav med posisjon $x(t)$. Temperaturen er $u(x,t)$. Nå er den andre koordinaten selve tiden, med derivert 1. Dermed får vi
+
+$$
+\frac{d}{dt}u(x(t),t)=u_x x'(t)+u_t.
+$$
+
+På ett sted stiger temperaturen med 2 °C/s. Mot høyre faller den med 1 °C per meter. Hva viser en måler som beveger seg 2 m/s mot høyre? I [transportligningen](pde-05-flow.qmd#characteristics) følger vi et signal på samme måte.
+
 ### En sirkelbane, to regnemåter {#circle-path}
 
-Når vi kjenner både banen og temperaturen som funksjon av stedet, kan vi kontrollere kjerneregelen ved å regne på to måter.
-
-La dronen fly i en vannrett sirkel med radius én meter. Vi måler $x$ mot øst og $y$ mot nord i meter. Vinkelen øker med én radian per sekund mot klokka. Med $t$ i sekunder er banen
+La dronen følge $x=\cos t$, $y=\sin t$ gjennom temperaturen $f(x,y)=15+2x^2+y$. Kjerneregelen gir
 
 $$
-x(t)=\cos t,\qquad y(t)=\sin t.
-$$
-
-På denne turen er temperaturen i grader celsius gitt ved $f(x,y)=15+2x^2+y$. Ved $t=0$ er dronen i $(1,0)$ og flyr mot nord. Hvilken av de to partiellderiverte kan da påvirke temperaturen på termometeret akkurat nå?
-
-#### Bruk kjerneregelen langs banen
-
-Først finner vi de to stigningene $f_x=4x$ og $f_y=1$. Så finner vi farten langs hver akse, $x'(t)=-\sin t$ og $y'(t)=\cos t$. Det gir
-
-$$
-F'(t)=4\cos t\cdot(-\sin t)+1\cdot\cos t.
+F'(t)=4\cos t\cdot(-\sin t)+\cos t.
 $$
 
 #### Sett inn banen først

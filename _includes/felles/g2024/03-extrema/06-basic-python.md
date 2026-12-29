@@ -1,12 +1,10 @@
 ### Kritiske punkter og optimering
 
-Når du regner for hånd, undersøker du ett punkt eller område om gangen. Her lager du funksjoner som kan bruke samme metode på flere eksempler.
-
-**Bruk vanlig Python uten SymPy.** Hver oppgave virker for seg. Regn ut et lite eksempel på papir først. Bruk `return` for å gi svaret tilbake fra funksjonen. **Sjekk** prøver funksjonen med flere verdier.
+Regn først på papir. Bruk Python uten SymPy. Hver oppgave kan kjøres for seg. **Sjekk** prøver flere verdier.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
-Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Rykk inn linjene i funksjonen fire mellomrom.
+Behold `def`. Erstatt `pass` med kode som gir svaret med `return`. Bruk fire mellomrom som innrykk.
 
 #### 1. Determinanten til hessematrisen
 

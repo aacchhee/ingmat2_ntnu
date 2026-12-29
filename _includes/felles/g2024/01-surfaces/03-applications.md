@@ -1,24 +1,172 @@
 ::: {.lesson-jumps}
-[Elektrofag](#electrical) · [Kjemi](#chemistry-materials) · [Logistikk](#logistics) · [Termodynamikk](#thermodynamics) · [Informatikk](#computer-science) · [Fysikk](#physics) · [Geomatikk](#geomatics)
+[Måletabell](#measured-surface) · [Profiler](#grid-profiles) · [Kart](#terrain-map) · [Topp](#measured-peak) · [Temperatur](#electrical) · [Andre fag](#same-level)
 :::
+
+### Fra måletabell til flate {#measured-surface}
+
+#### Hvor ligger den høyeste delen av tomta? {#raw-height}
+
+Vi skal planlegge en gangsti over en tomt. Vi har ingen formel for terrenget. Vi har bare disse 20 avlesningene. De er simulerte, og vi skal regne dem om til høyder over havet.
+
+| $y$ / $x$ | 0 | 3 | 6 | 9 | 12 |
+|:---|---:|---:|---:|---:|---:|
+| **0**  | 12 | 20 | 35 | 30 | 45 |
+| **4**  | 10 | 26 | 46 | 36 | 55 |
+| **8**  | 5  | 4  | 30 | 44 | 60 |
+| **12** | 2  | 11 | 33 | 51 | 72 |
+
+Les avstandene i meter fra det sørvestre hjørnet. $x$ øker mot øst, $y$ mot nord. Mellom to **kolonner** er det 3 m. Mellom to **rader** er det 4 m. Hvilken rad følger sørkanten?
+
+**Kalibrer før dere tegner.** To merker har kjent høyde. Ved 10,00 m leser vi 0. Ved 10,50 m leser vi 50. Vi antar en rett linje mellom råverdi og høyde. Hvor mange centimeter svarer én enhet til?
+
+Stigningstallet er $(10{,}50-10{,}00)/50=0{,}01$ meter per enhet. Råverdien $r$ gir høyden i meter
+
+$$
+z=10+\frac{r}{100}.
+$$
+
+Et tredje merke på 10,30 m gir 29. Hvor mye bommer vi? Hold dette merket utenfor når dere finner linjen. Da kan dere bruke det til å **kontrollere** kalibreringen.
+
+Gå 6 m øst og 4 m nord. Vi går to kolonner bort og én rad ned i tabellen. Råverdien er 46, så $f(6,4)=10+46/100=10{,}46$ m. Slik får vi en funksjon på et **diskret rutenett**. Hvert målepunkt har én høyde. Mellom punktene står spørsmålet åpent.
+
+I Python teller vi fra null. `z[i, j]` betyr **rad først**, så kolonne. Stedet er (`x[j]`, `y[i]`). Her blir det `z[1, 2]`. Finn også `z[2, 1]` på papir. Hvor havner du hvis du bytter om indeksene?
+
+Kjør vinduene i denne fanen ovenfra og ned. Bytt `i, j = 1, 2` til `i, j = 2, 1` og sjekk begge stedene.
+
+```{.pyodide-python}
+#| label: felles-surfaces-calibrate-grid
+import numpy as np
+
+x = np.array([0, 3, 6, 9, 12])  # m øst
+y = np.array([0, 4, 8, 12])     # m nord
+raa = np.array([[12, 20, 35, 30, 45],
+                [10, 26, 46, 36, 55],
+                [ 5,  4, 30, 44, 60],
+                [ 2, 11, 33, 51, 72]])
+z = 10 + raa/100
+i, j = 1, 2
+print("Rader og kolonner", z.shape)
+print("Øst og nord (m)", x[j], y[i])
+print("Høyde (m)", z[i, j])
+```
+
+Hvorfor kan vi velge kolonne 4, men ikke rad 4? Prøv det nordøstre hjørnet.
+
+**Planlegg en kontroll.** Merk av et nytt sted 3,3 m øst og 4,4 m nord. Der skal vi senere prøve et anslag. Hold avlesningene derfra utenfor kartet.
+
+### To profiler gjennom samme punkt {#grid-profiles}
+
+Tegn et kryss gjennom $(6,4)$ på kartet. Den vannrette streken følger raden med $y=4$. Den loddrette følger kolonnen med $x=6$. I begge tilfeller ser vi et [loddrett snitt av terrenget](#vertical-sections) når vi tegner høyden fra siden.
+
+Langs raden starter profilen på $10{,}10$ m og ender på $10{,}55$ m. Skriv ned de fire høydene langs kolonnen. I Python betyr `:` «ta med alle» på den plassen. Hvor mange prikker får hver kurve?
+
+```{.pyodide-python}
+#| label: felles-surfaces-grid-profiles
+import matplotlib.pyplot as plt
+
+rad, kolonne = 1, 2
+print("Fra vest (m)", z[rad, :])
+print("Fra sør (m)", z[:, kolonne])
+plt.plot(x, z[rad, :], "o-", label="Fra vest")
+plt.plot(y, z[:, kolonne], "s--", label="Fra sør")
+plt.xlabel("Avstand fra kanten (m)")
+plt.ylabel("Høyde (m)")
+plt.legend()
+plt.show()
+```
+
+Finn høyden $10{,}46$ m på begge kurvene. Hvorfor leser du av to forskjellige avstander? Bytt bare `rad` til `0`. Hvilken kurve ligger i ro?
+
+#### Hvor godt kan vi gjenta målingen? {#repeat-profile}
+
+Vi går samme rad en gang til. Ved $x=0$ får vi 10,11 m mot 10,10 m første gang. Forskjellen er +1 cm. Hvor er forskjellen størst i absoluttverdi?
+
+```{.pyodide-python}
+#| label: felles-surfaces-repeat-profile
+import numpy as np
+import matplotlib.pyplot as plt
+
+forste = z[1, :]
+andre = np.array([10.11, 10.24, 10.46, 10.37, 10.54])
+print("Forskjell (cm)", np.round(100 * (andre - forste), 1))
+plt.plot(x, forste, "o-", label="Første tur")
+plt.plot(x, andre, "s--", label="Andre tur")
+plt.xlabel("Øst (m)")
+plt.ylabel("Høyde (m)")
+plt.legend()
+plt.show()
+```
+
+Vil en endring på 1 cm være lett å oppdage? Gjenta målingen **samme sted** for å undersøke variasjon. Mål på **et nytt sted** for å prøve en forutsigelse.
+
+### Hvor på kartet ligger rad 0? {#terrain-map}
+
+På kartet skal nord være opp. Øverst i tabellen står den sørligste raden. Pek ut hvor råverdien 2 må havne på kartet før du kjører koden.
+
+`pcolormesh` gir hvert målepunkt en farge. `contour` anslår hvor terrenget krysser de valgte høydene. Mellom 10,26 og 10,46 m ligger 10,36 m midt imellom. Hvis bakken er rett her, krysser denne nivåkurven raden ved $x=3+3/2=4{,}5$ m.
+
+```{.pyodide-python}
+#| label: felles-surfaces-terrain-map
+import numpy as np
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(5, 4))
+kart = ax.pcolormesh(x, y, z, shading="nearest", cmap="viridis")
+fig.colorbar(kart, label="Høyde (m)")
+linjer = ax.contour(x, y, z, levels=[10.2, 10.36, 10.5], colors="white")
+ax.clabel(linjer, fmt="%.2f")
+X, Y = np.meshgrid(x, y)
+ax.scatter(X, Y, color="black", s=12)
+ax.set(xlabel="Øst (m)", ylabel="Nord (m)", aspect="equal",
+       xticks=x, yticks=y, xlim=(0, 12), ylim=(0, 12))
+plt.show()
+```
+
+De svarte prikkene viser hvor vi målte. Ett fargefelt viser verdien ved nærmeste prikk. Bytt `10.36` til `10.40`. Hvilken vei flytter linjen seg mellom de to prikkene?
+
+Se nå de samme punktene fra siden. `meshgrid` lager ett koordinatpar for hver høyde. Hvor venter du å se et søkk?
+
+```{.pyodide-python}
+#| label: felles-surfaces-terrain-surface
+import numpy as np
+import matplotlib.pyplot as plt
+
+X, Y = np.meshgrid(x, y)
+ax = plt.axes(projection="3d")
+ax.plot_surface(X, Y, z, cmap="viridis", alpha=0.65)
+ax.scatter(X, Y, z, color="black", depthshade=False)
+ax.set(xlabel="Øst (m)", ylabel="Nord (m)", zlabel="Høyde (m)")
+plt.show()
+```
+
+Høyden er strukket i figuren. Sammenlign tallene på aksene før du vurderer hvor bratt det er. I et bilde vises gjerne rad 0 øverst. Hva må du vite om aksene før du sammenligner bildet med kartet?
+
+### Har vi funnet toppen? {#measured-peak}
+
+Finn største og minste råverdi i tabellen. Regn om begge til meter. `np.argmax` finner plassen til den største verdien når vi leser rad for rad. `np.unravel_index` gjør plassen om til rad og kolonne. Hvilke koordinater skal komme ut?
+
+```{.pyodide-python}
+#| label: felles-surfaces-measured-peak
+import numpy as np
+
+plass = np.argmax(z)
+i, j = np.unravel_index(plass, z.shape)
+print("Rad og kolonne", i, j)
+print("Øst og nord (m)", x[j], y[i])
+print("Høyde (m)", z[i, j])
+```
+
+Bytt `argmax` med `argmin`. Kontroller plasseringen mot fargekartet.
+
+Tenk deg nå en liten jordhaug midt mellom fire prikker. Den kan stikke opp over **alle** målingene uten å endre ett tall i tabellen. Selv en glatt tegning bygger på antakelser om det som ligger mellom punktene. Flere tegnede linjer gir oss ingen nye målinger.
+
+Hvor ville du målt på nytt for å undersøke en slik haug? I [ukesoppgaven](#bike-readings) kan et søkk mellom punktene få betydning for hvor mye vann vi må fjerne.
 
 ### Hvordan måler vi temperaturen på platen? {#electrical}
 
-[Temperaturkartet](#match-maps) viser hva vi forventer å måle. La oss sjekke ett punkt. Vi fester en temperaturføler på prøveplaten 1 cm til venstre og 2 cm opp på kartet, i $(-1,2)$. Vi venter til føleren har samme temperatur som platen.
+Vi kan også bruke en måling til å sjekke en formel. Ved $(-1,2)$ cm på [prøveplaten](#match-maps) har en føler spenning 1,10 V ved strøm 0,01 A. Ohms lov $U=IR$ gir motstanden $R=1{,}10/0{,}01=110$ ohm.
 
-Inne i føleren er det en tynn metalltråd. Jo varmere tråden blir, desto større blir den elektriske motstanden. Sender vi en **fast strøm** gjennom tråden, øker spenningen over den når motstanden øker. Et voltmeter kan derfor fortelle oss noe om temperaturen.
-
-Vi holder strømmen på $0{,}01$ ampere (A). Voltmeteret viser $1{,}10$ volt (V). For å sammenligne med kartet må vi finne motstanden og så regne om til grader.
-
-**1. Finn motstanden.** Ifølge Ohms lov er spenningen $U$ lik strømmen $I$ ganget med motstanden $R$. Vi skriver $U(I,R)=IR$. Deler vi på strømmen, får vi
-
-$$
-R=\frac{U}{I}=\frac{1{,}10}{0{,}01}=110\ \text{ohm}.
-$$
-
-**2. Finn temperaturen.** Vi har testet føleren i vannbad. I temperaturområdet vi bruker, er motstanden omtrent 100 ohm ved 0 °C og øker med $0{,}4$ ohm for hver grad. De 10 ekstra ohmene svarer til $10/0{,}4=25$ grader. Vi anslår temperaturen til **25 °C**.
-
-Stemmer målingen med kartet?
+Ved 0 °C er motstanden 100 ohm. Den øker med 0,4 ohm per grad. Vi anslår derfor temperaturen til $(110-100)/0{,}4=25$ °C. Stemmer det med kartet?
 
 ```{.math-exercise}
 #| label: felles-surfaces-plate-comparison
@@ -67,27 +215,15 @@ Hvorfor må vi kjenne strømmen i tillegg til spenningen? Ved samme spenning bet
 
 ### Når får vi samme verdi? {#same-level}
 
-Da vi tegnet vannkanten, fant vi alle stedene med samme høyde. I en beregning kan vi på samme måte lete etter alle kombinasjonene som gir én bestemt verdi. Prøv med en blanding, en levering eller en gass.
+Hvilke kombinasjoner gir samme svar? Sammenlign en sammenhengende nivåkurve med atskilte punkter.
 
-#### Kjemi · mer løsning med samme konsentrasjon {#chemistry-materials}
+#### Kjemi · samme konsentrasjon {#chemistry-materials}
 
-Vi løser 12 gram salt i vann og fyller på til løsningen har volum 3 liter. Hver liter inneholder da 4 gram salt hvis alt er jevnt blandet. Med masse $m$ i gram og ferdig volum $V$ i liter er konsentrasjonen
+Med $m$ gram salt i $V$ liter løsning er konsentrasjonen $m/V$ gram per liter. For å holde 4 gram per liter trenger vi $m=4V$. Hvorfor er origo utelatt?
 
-$$
-C(m,V)=\frac{m}{V}\quad\text{gram per liter},\qquad V>0.
-$$
+#### Logistikk · samme budsjett {#logistics}
 
-Skal konsentrasjonen fortsatt være 4 gram per liter, må vi ha $m/V=4$, altså $m=4V$. Tegn $V$ vannrett og $m$ loddrett. Her blir nivåkurven en rett linje for $V>0$. Hvorfor er ikke origo med?
-
-#### Logistikk · flere stopp med samme budsjett {#logistics}
-
-En transportør tar 10 kr per kilometer og 50 kr per stopp. En tur på 20 km med 4 stopp koster $10\cdot20+50\cdot4=400$ kr. Vi kan bruke modellen
-
-$$
-K(x,n)=10x+50n,
-$$
-
-der $x$ er kjørelengden i km og $n$ er antall stopp. Antallet stopp må være et heltall. Tegner vi $n$ mot $x$, består derfor nivåmengden for 400 kr av atskilte punkter. Hver gang vi legger til et stopp, må vi korte ned turen.
+Et antall stopp må være et heltall. Hva skjer da med nivåkurven?
 
 ```{.math-exercise}
 #| label: felles-surfaces-delivery-budget
@@ -100,31 +236,17 @@ Hvor langt kan du da kjøre for resten av pengene? _[10] km.
 
 #### Termodynamikk · hva holder trykket konstant? {#thermodynamics}
 
-Tenk deg en lukket sprøyte med luft. Vi kan øke trykket ved å varme opp lufta mens stempelet står stille. Vi kan også presse stempelet inn og vente til lufta har samme temperatur som før.
-
-For en bestemt mengde luft gir den ideelle gassloven modellen $p(T,V)=kT/V$. Her er $k$ et fast positivt tall som avhenger av gassmengden, $T$ er temperaturen i kelvin og $V$ er volumet. Halverer vi volumet ved samme temperatur, dobles trykket. Hva skjer med trykket hvis vi dobler både volumet og temperaturen i kelvin?
+For en fast gassmengde gir den ideelle gassloven $p=kT/V$ med konstant $k$. Hva skjer med trykket hvis vi dobler både temperaturen i kelvin og volumet?
 
 ### Kart og felt {#maps-fields}
 
-På prøveplaten var ett tall nok for hvert sted, nemlig temperaturen. Hva om vi i stedet vil beskrive en farge eller en bevegelse?
-
 #### Informatikk · verdien i en piksel {#computer-science}
 
-Vi tar et bilde av prøveplaten. Vi velger en rad $i$ og en kolonne $j$ i bildet. I et gråtonebilde får vi ett tall for lysstyrken i denne bilderuten, også kalt en *piksel*. I et fargebilde kan vi for eksempel få
-
-$$
-b(i,j)=(180,60,20).
-$$
-
-De tre tallene angir mengden rødt, grønt og blått. Det er to koordinater inn og tre tall ut. Bildet har bare et endelig antall piksler. Når vi går fra alle punktene på platen til slike enkeltpunkter, gjør vi en *diskretisering*. Et lite merke kan havne mellom målepunktene, akkurat som bunnen av skålen kan havne mellom punktene i [rutenettet](#surface-plot).
+Et bilde deler flaten i piksler. Dette er en *diskretisering*. I rad $i$ og kolonne $j$ får vi én lysstyrke i gråtoner eller tre fargeverdier, for eksempel $(180,60,20)$ for rødt, grønt og blått.
 
 #### Fysikk · fart og retning i en bekk {#physics}
 
-Slipp en liten kork i en bekk. I løpet av det første sekundet driver den 3 cm østover og 4 cm nordover. Den gjennomsnittlige hastigheten har to deler, $(3,4)$ cm/s. Lengden av denne pila er $\sqrt{3^2+4^2}=5$ cm/s.
-
-I hvert punkt på vannflaten kan vi tegne en pil som viser hvilken vei vannet strømmer og hvor fort. En samling slike piler kalles et **vektorfelt**. Hvis vi i stedet måler temperaturen i hvert punkt, får vi ett tall hvert sted, et **skalarfelt**.
-
-Tenk deg to filmer av bekken. Den ene følger korken. Den andre viser alle pilene på vannflaten. Hvilken av filmene ville du brukt til å tegne en [bane](#curves)?
+Temperaturen gir ett tall på hvert sted, et **skalarfelt**. Vannets hastighet gir en pil på hvert sted, et **vektorfelt**. En kork driver 3 cm øst og 4 cm nord på ett sekund. Hvor lang er hastighetspila i cm/s?
 
 #### Geomatikk · hvilken sti er brattest? {#geomatics}
 
@@ -142,4 +264,4 @@ Med 25 m vannrett avstand er stigningen _[20] %.
 Hvor mange ganger så bratt er den korte stien som den lange i gjennomsnitt? _[4]
 ```
 
-Selv på en slak sti kan det være en bratt kneik. Først trenger vi et [kart over målte høyder](#measured-surface). I [neste kapittel](felles-02-partials.qmd#slope) skal vi finne stigningen på et bestemt sted.
+Selv på en slak sti kan det være en bratt kneik. I [neste kapittel](felles-02-partials.qmd#path-slope) bruker vi målingene fra tomta til å sammenligne to stier.

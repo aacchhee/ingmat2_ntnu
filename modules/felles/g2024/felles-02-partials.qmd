@@ -6,7 +6,13 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Hvor bratt er bakken der du står, og hvilken vei går det brattest opp?** Følg først én sti. Bruk så to stigninger til å finne gradienten. Til slutt undersøker vi hvordan stigningen selv endrer seg.
+**Uke 2 · Hvilken sti har den bratteste kneika?**
+
+**Forelesning · 45 min**
+Vi går [én meter på skrå](#map-step), finner [to stigningstall](#slope-measurements) og samler dem i [gradienten](#gradient-at-point). De siste 10 minuttene skiller vi mellom [endring per meter og per sekund](#moving-point).
+
+**Veiledet arbeid · 45 min**
+Finn [fire naboer](#measured-gradient) sammen (10 min). Skriv koden for nord og prøv [en forutsigelse](#height-prediction). Velg så [stier](#path-slope), [retning](#choose-direction) eller [ulike enheter](#different-units) i par (25 min til sammen). Begrunn valget med tall og enheter (10 min).
 :::
 
 ::: {.modes}
@@ -20,25 +26,22 @@ py-exercise:
 ## 2.2 Partiellderiverte {#partial-derivatives}
 {{< include /_includes/felles/g2024/02-partials/02-partials.md >}}
 
-## 2.3 Gradient og retningsderiverte {#gradient}
+## 2.3 Gradient og stivalg {#gradient}
 {{< include /_includes/felles/g2024/02-partials/03-gradient.md >}}
 
-## 2.4 Gradienten fra måledata {#measured-gradient}
-{{< include /_includes/felles/g2024/02-partials/03b-measured-gradient.md >}}
-
-## 2.5 Kjerneregelen {#chain-rule}
+## 2.4 Kjerneregelen {#chain-rule}
 {{< include /_includes/felles/g2024/02-partials/04-chain-rule.md >}}
 
-## 2.6 Andrederiverte {#second-derivatives}
+## 2.5 Andrederiverte {#second-derivatives}
 {{< include /_includes/felles/g2024/02-partials/05-second-derivatives.md >}}
 
-## 2.7 Regn for hånd {#by-hand quiz=by-hand}
+## 2.6 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/02-partials/06-by-hand.md >}}
 
-## 2.8 Basic python {#basicpython quiz=basic-python}
+## 2.7 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/felles/g2024/02-partials/07-basic-python.md >}}
 
-## 2.9 Ukesoppgave {#weekly-problem}
+## 2.8 Ukesoppgave {#weekly-problem}
 {{< include /_includes/felles/g2024/02-partials/08-weekly-problem.md >}}
 
 :::

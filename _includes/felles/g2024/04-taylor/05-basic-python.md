@@ -1,12 +1,10 @@
 ### Taylorpolynomer og feil
 
-I [Regn for hånd](#by-hand) fant du anslag i ett punkt om gangen. Med en funksjon i Python kan du prøve mange steg og undersøke hvordan feilen endrer seg.
-
-**Bruk vanlig Python uten SymPy.** Regn først ut ett eksempel for hånd. Skriv så beregningen i Python. Hver oppgave virker for seg selv. **Sjekk** prøver koden din med flere verdier. Bruk `return` for å gi svaret tilbake.
+Regn først på papir. Bruk Python uten SymPy. Hver oppgave kan kjøres for seg. **Sjekk** prøver flere verdier.
 
 **Oppgave 1–3 · Fyll ut funksjonen**
 
-Behold linjen som begynner med `def`. Bytt ut `pass` med din egen kode. Behold innrykket på fire mellomrom.
+Behold `def`. Erstatt `pass` med kode som gir svaret med `return`. Bruk fire mellomrom som innrykk.
 
 #### 1. Lineær tilnærming til kvadratroten
 

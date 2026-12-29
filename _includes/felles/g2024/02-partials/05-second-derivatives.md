@@ -157,6 +157,24 @@ print("Andrederivert langs x", fxx)
 print("Andrederivert langs y", fyy)
 ```
 
+#### Fra tre målinger til en hel rad {#row-curvature}
+
+Ta vest, midten og øst fra [tomta](#grid-neighbours). Med 3 m mellom punktene er telleren $10{,}10-2\cdot10{,}26+10{,}46=0{,}04$ m. Del på $3^2$ for å anslå den andrederiverte i m$^{-1}$. Hva skjer hvis bare midtmålingen blir 1 cm høyere?
+
+```{.pyodide-python}
+#| label: felles-partials-row-curvature
+import numpy as np
+
+rad = np.array([10.10, 10.26, 10.46, 10.36, 10.55])
+d = 3
+for j in range(1, len(rad) - 1):
+    vest, midt, ost = rad[j-1], rad[j], rad[j+1]
+    print(j, "Første (m/m)", round((ost - vest)/(2*d), 4))
+    print(j, "Andre (1/m)", round((vest - 2*midt + ost)/d**2, 4))
+```
+
+Bytt `10.26` til `10.27`. Hvorfor er det bare den andrederiverte som endres ved `j = 1`? Hva skjer ved `j = 2`? Løkken hopper over endene og leser hver gang fra den samme raden. I [PDE](pde-02-grid.qmd#second-derivative) trenger vi de samme tre verdiene. Når vi beregner nye høyder eller temperaturer, må de lagres for seg til hele raden er ferdig.
+
 For skålen er begge de andrederiverte langs aksene positive. På sadelflaten $z=x^2-y^2$ har de motsatt fortegn. Begge flatene har likevel vannrett tangentplan i $(0,0)$. I [neste kapittel](felles-03-extrema.qmd#critical-points) bruker vi hessematrisen til å skille mellom slike punkter.
 
 ::: {.reading-step title="Gå i dybden · Den andrederiverte på skrå"}
