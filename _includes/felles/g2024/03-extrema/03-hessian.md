@@ -268,20 +268,14 @@ $$
 h(x,y)=-x^2+bxy-y^2.
 $$
 
-Sett inn $(1,0)$ og $(0,1)$. Hvorfor kan ingen av disse målingene bestemme $b$? I det nordøstre hjørnet får vi
+Sett inn $(1,0)$ og $(0,1)$. Hvorfor kan ingen av disse målingene bestemme $b$? I det nordøstre hjørnet får vi $h(1,1)=b-2$. Vi kan derfor finne $b$ ved å legge 2 til måltallet for høyden i millimeter.
 
-$$
-h(1,1)=-1+b-1=b-2.
-$$
-
-Bruk målingen i dette hjørnet til å finne $b$.
-
-| Plate | $h(1,1)$ | $b$ |
+| Plate | Høyde (mm) | $b$ |
 |---|---:|---:|
-| A | $-1$ mm | $-1+2=1$ |
-| B | $+1$ mm | ? |
+| A | $-1$ | $1$ |
+| B | $+1$ | ? |
 
-Regn ut $b$ for B. Se for deg snittene langs $y=x$ og $y=-x$. Skisser dem for begge platene. Hvilket snitt tror du går fra å ha en topp til å ha en bunn i midten?
+For A får vi $-1+2=1$. Regn ut $b$ for B. Se for deg snittene langs $y=x$ og $y=-x$. Skisser dem for begge platene. Hvilket snitt tror du går fra å ha en topp til å ha en bunn i midten?
 
 #### 2. Lag snittene i Python {#plate-profiles}
 
