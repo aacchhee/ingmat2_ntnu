@@ -1,11 +1,16 @@
 ---
 title: "Matematikkverksted"
+ctm-assessment:
+  modes: false
 ---
 
 ::: {.panel-tabset}
 
 ## Kjør Python-kode {#run}
 {{< include /_includes/site/all/00-python/01-run.md >}}
+
+## Måledata {#measurements}
+{{< include /_includes/site/all/00-python/01b-measurements.md >}}
 
 ## Utforsk flater {#surface-explorer}
 {{< include /_includes/site/all/00-python/02-surface-explorer.md >}}
