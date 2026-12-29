@@ -13,7 +13,7 @@ overview:
     summary: Vi finner partiellderiverte fra en formel og fra målte høyder. Med gradienten anslår vi stigningen og sammenligner to stier.
   extrema:
     question: Kan det være flatt akkurat der du står, med både motbakke og nedoverbakke rett ved?
-    summary: Vi tar snitt og bruker de andrederiverte til å skille mellom topper, bunner og sadelpunkter. Vi undersøker også kanten av området.
+    summary: Vi anslår andrederiverte fra tre målinger. Med snitt og egenverdier skiller vi mellom topper, bunner og sadelpunkter. Vi undersøker også kanten av området.
   taylor:
     question: Hvor langt kan vi stole på et tangentplan?
     summary: Vi sjekker et tangentplan mot nye målinger på stien. Med Taylors formel undersøker vi hvor stor feilen kan bli når vi kjenner funksjonen.

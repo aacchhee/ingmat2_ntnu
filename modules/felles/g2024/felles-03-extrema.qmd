@@ -6,7 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Kan vi ha gått forbi toppen?** Et [vannrett tangentplan](#zero-gradient) kan skjule en [sadel](#second-derivative-test). Og hva om den største målte høyden ligger på [randen av tomta](#survey-edge)?
+**Er midten av platen en topp?** Vi måler [i to retninger](#three-heights) og velger selv hvor vi vil måle neste gang. Med [egenverdiene](#diagonalisation) kan vi finne retninger som avslører en sadel. På [tomta](#survey-edge) må vi også undersøke randen.
 :::
 
 ::: {.modes}
@@ -14,17 +14,17 @@ py-exercise:
 
 ::: {.panel-tabset}
 
-## 3.1 Kritiske punkter {#critical-points}
-{{< include /_includes/felles/g2024/03-extrema/01-critical-points.md >}}
+## 3.1 Andrederiverte {#second-derivatives}
+{{< include /_includes/felles/g2024/03-extrema/01-second-derivatives.md >}}
 
-## 3.2 Andrederivertstesten {#hessian}
-{{< include /_includes/felles/g2024/03-extrema/02-hessian.md >}}
+## 3.2 Kritiske punkter {#critical-points}
+{{< include /_includes/felles/g2024/03-extrema/02-critical-points.md >}}
 
-## 3.3 Optimering {#optimisation}
-{{< include /_includes/felles/g2024/03-extrema/03-optimisation.md >}}
+## 3.3 Andrederivertstesten {#hessian}
+{{< include /_includes/felles/g2024/03-extrema/03-hessian.md >}}
 
-## 3.4 Tre variabler {#three-variables}
-{{< include /_includes/felles/g2024/03-extrema/04-three-variables.md >}}
+## 3.4 Optimering {#optimisation}
+{{< include /_includes/felles/g2024/03-extrema/04-optimisation.md >}}
 
 ## 3.5 Regn for hånd {#by-hand quiz=by-hand}
 {{< include /_includes/felles/g2024/03-extrema/05-by-hand.md >}}
@@ -38,5 +38,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Andrederiverte](felles-02-partials.qmd#second-derivatives) · [Taylor i flere variabler](felles-04-taylor.qmd#several-variables)
+**Se også** · [Gradient og stivalg](felles-02-partials.qmd#gradient) · [Taylor i flere variabler](felles-04-taylor.qmd#several-variables)
 :::

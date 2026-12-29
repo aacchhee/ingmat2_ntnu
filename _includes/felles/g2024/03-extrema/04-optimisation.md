@@ -329,4 +329,4 @@ Langs sirkelen $x^2+y^2=9$ er den _[7].
 På hele skiven $x^2+y^2\leq 9$ er den _[4].
 ```
 
-Vi har undersøkt ett intervall og to områder i planet. [Hva om vi kan bevege oss i tre retninger?](#three-variables)
+Gå tilbake til [gjerdet rundt tomta](#survey-edge). Hvilke steder ville du undersøkt først hvis du bare fikk gjøre to nye målinger? Begrunn valget.

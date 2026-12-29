@@ -230,7 +230,7 @@ $$
 \end{aligned}
 $$
 
-Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.1](#saddle-slices) kan vi bruke fortegnene til å finne formen.
+Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.2](#saddle-slices) kan vi bruke fortegnene til å finne formen.
 
 | De to egenverdiene | Konklusjon i et stasjonært punkt |
 |---|---|
@@ -238,6 +238,18 @@ Vi får tilbake $\lambda=-3$ og $\lambda=-1$. Akkurat som i [3.1](#saddle-slices
 | Begge positive | Lokalt minimum |
 | Én positiv og én negativ | Sadelpunkt |
 | Minst én null | Testen gir ikke svar |
+
+#### Hvilket hjørne ville du målt? {#plate-diagonal}
+
+På [gulvplaten](#three-heights) målte vi $-1$ mm i alle fire retningene fra midten. Legg origo i midten og mål $x$ og $y$ i meter. Prøv denne modellen for høyden i millimeter,
+
+$$
+h(x,y)=-x^2+bxy-y^2.
+$$
+
+Sett inn $(1,0)$ og $(0,1)$. Hvorfor passer **alle** verdier av $b$ med de fem målingene? Går vi én meter øst og én meter nord, får vi derimot $h(1,1)=b-2$. Måler vi $-1$ mm der, får vi $b=1$. Da har vi akkurat den samme hessematrisen som på toppen vi nettopp undersøkte.
+
+Tenk deg at en annen plate gir de samme fem målingene, men **pluss** 1 mm i nordøst. Regn ut $b$ for denne platen. Tegn snittene langs de to diagonalene slik du tror de ser ut. Langs hvilken diagonal ligger hjørnene høyest?
 
 #### Sjekk med Python
 
@@ -252,6 +264,8 @@ import numpy as np
 b = 1
 H = np.array([[-2, b], [b, -2]])
 egenverdier, egenvektorer = np.linalg.eigh(H)
+print("Høyde i nordøst (mm)", b - 2)
+print("Høyde i nordvest (mm)", -b - 2)
 print("Egenverdier:", egenverdier)
 print("Første pil:", egenvektorer[:, 0])
 print("Andre pil:", egenvektorer[:, 1])
@@ -270,7 +284,11 @@ Største egenverdi er _[1].
 $\det H=$ _[-5]
 ```
 
-Endre `b` fra `1` til `3` i koden og sjekk egenverdiene. Hva forteller fortegnene om punktet? Sammenlign med konklusjonen du får fra determinanten.
+Endre `b` fra `1` til `3`. Hvilken pil peker langs diagonalen der høyden øker? Sammenlign med skissen din. Forklar til en annen student hvorfor tallene på diagonalen i $H$ er de samme for begge platene, selv om bare én av modellene har en topp.
+
+Prøv til slutt `b = 2`. Hva skjer med den største egenverdien? Sett $y=x$ i formelen for $h$ og undersøk hva testen ikke kan avgjøre alene.
+
+Egenverdiene beskriver **modellen**. En ny måling kan avsløre at den passer dårlig. Velg et sted dere ikke har brukt, og skriv ned hvilken høyde dere venter å måle der.
 
 #### Hvorfor gir begge metodene samme svar? {#test-justification}
 
@@ -289,7 +307,7 @@ Egenverdiene $\lambda_1$ og $\lambda_2$ er nullpunktene til polynomet. Skriver v
 
 - Et negativt produkt betyr ulike fortegn. Flaten krummer opp langs én av de nye aksene og ned langs den andre.
 - Et positivt produkt betyr like fortegn. Begge krummer samme vei. Da holder det å sjekke én retning, for eksempel den opprinnelige $x$-aksen der den andrederiverte er $a$.
-- Et produkt lik null betyr at minst én retning har andrederivert null. Da kan tredje- og fjerdepotenser få siste ord, slik vi så i [3.1](#inconclusive-test).
+- Et produkt lik null betyr at minst én retning har andrederivert null. Da kan tredje- og fjerdepotenser få siste ord, slik vi så i [3.2](#inconclusive-test).
 
 I [neste kapittel](felles-04-taylor.qmd#several-variables) ser vi hvordan andrederiverte gir en tilnærming til selve flaten rundt punktet.
 :::

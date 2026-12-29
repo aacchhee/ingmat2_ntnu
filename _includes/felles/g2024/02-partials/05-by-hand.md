@@ -84,28 +84,27 @@ $z=$ __[x+2*y-2]
 Fra $P$ flytter vi oss $0{,}1$ cm i positiv $x$-retning og $0{,}2$ cm i positiv $y$-retning. Hvor mye høyere ligger brikken der enn ved $P$? _[5] mm
 ```
 
-#### 7. Fire andrederiverte
+#### 7. Hvor bratt er stien?
 
 ```{.math-exercise}
-#| label: felles-partials-hand-cross-terms
+#| label: felles-partials-hand-grid-path
 #| partial-credit: true
-La $f(x,y)=x^3y+2xy^2$. Finn hessematrisen i $(1,-1)$. Bruk rekkefølgen $x,y$ for både rader og kolonner. Kontroller at de to blandede deriverte gir samme verdi.
-$H_f(1,-1)=$ mat[-6,-1;-1,4]
+#| vecdir: row
+#| field-labels: Stigning mot øst, Stigning mot nord, Stigning langs stien i prosent
+Fra et punkt på stien måler du høyden 2 m mot vest og 2 m mot øst. Du får henholdsvis 8,10 m og 8,30 m. Så måler du 3 m mot sør og 3 m mot nord. Du får 8,24 m og 8,12 m.
+Bruk sentraldifferanser. Skriv stigningen mot øst først og mot nord sist.
+$\nabla h\approx$ vec[1/20,-1/50] m/m
+Stien følger enhetsvektoren $(3/5,4/5)$. Anslå stigningen langs stien. _[7/5] %
 ```
 
-#### 8. Varmelikningen på en plate
+#### 8. Hva viser måleren i fart?
 
 ```{.math-exercise}
-#| label: felles-partials-hand-cooling-plate
+#| label: felles-partials-hand-moving-sensor
 #| partial-credit: true
-#| field-labels: Faktor for tidsderivert, Faktor for andrederivert i x, Faktor for andrederivert i y, Konstant i varmelikningen
-Når varme sprer seg i en metallplate, kan vi knytte temperaturendringen over tid til de andrederiverte langs platen.
-La $x$ og $y$ være avstander i meter og $t$ tiden i sekunder. Temperaturen i °C er gitt ved modellen
-$$u(x,y,t)=5e^{-6t}\sin(2(x+y)).$$
-Hver av de tre deriverte under kan skrives som et tall ganger $u$. Finn tallene.
-$u_t=$ _[-6] $\cdot u$
-$u_{xx}=$ _[-4] $\cdot u$
-$u_{yy}=$ _[-4] $\cdot u$
-Hvilken konstant $c$ gjør at modellen oppfyller varmelikningen $u_t=c(u_{xx}+u_{yy})$ overalt?
-$c=$ _[3/4] $\mathrm{m^2/s}$
+#| field-labels: Endring på fast sted, Bidrag fra bevegelsen, Samlet endring
+Temperaturen langs en stav er $u(x,t)=20+3t-2x$ i °C. Her er $x$ avstanden i meter og $t$ tiden i sekunder. En måler beveger seg i positiv $x$-retning med 2 m/s.
+Hvor raskt endrer temperaturen seg på et fast sted? $u_t=$ _[3] °C/s
+Hva bidrar bevegelsen med? $u_x\,x'(t)=$ _[-4] °C/s
+Hvor raskt endrer temperaturen på måleren seg? Ta med fortegnet. _[-1] °C/s
 ```

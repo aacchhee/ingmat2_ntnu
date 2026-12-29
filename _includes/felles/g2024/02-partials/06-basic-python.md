@@ -111,52 +111,53 @@ def stigninger(gx, gy, v):
 
 **Oppgave 4–5 · Endre startkoden**
 
-#### 4. Deriver én gang til
+#### 4. Fra øst til nord i en måletabell
 
-Hvordan endrer stigningen seg i $x$-retningen? La $f(x,y)=x^3+xy$. Da er $f_x(x,y)=3x^2+y$. Vi vil anslå [den andrederiverte](#changing-slope) $f_{xx}$ ved å måle hvordan $f_x$ endrer seg.
+I [måletabellen](#grid-neighbours) øker radnummeret `i` mot nord og kolonnenummeret `j` mot øst. Her er et utsnitt. Høydene og avstandene er i meter.
 
-Startkoden anslår $f_x$ fra [to verdier av $f$](#slope-measurements). Den holder $y$ fast og bruker et steg $h=0{,}001$. For å anslå $f_{xx}$ kan vi bruke samme metode på $f_x$,
+| $y$ / $x$ | 0 | 3 | 6 |
+|---|---:|---:|---:|
+| 0 | 10,12 | 10,20 | 10,35 |
+| 4 | 10,10 | 10,26 | 10,46 |
+| 8 | 10,05 | 10,04 | 10,30 |
 
-$$
-f_{xx}(x,y)\approx \frac{f_x(x+h,y)-f_x(x-h,y)}{2h}.
-$$
+Det er 3 m mellom kolonnene og 4 m mellom radene. Regn ut stigningen mot nord i midten. Hvilke to høyder trenger du? Hvor langt er det mellom dem?
 
-Endre `hoyre` og `venstre` i `derivert(x, y)` slik at funksjonen returnerer dette anslaget som ett tall. Behold begge argumentene. Kontroller svaret for `derivert(3, 1)` ved å derivere for hånd.
+Startkoden regner ut stigningen mot øst. Endre `stigning_nord` slik at den anslår stigningen **mot nord** i m/m i et indre punkt. Behold argumentene. Sjekk `stigning_nord(z, 1, 1, 3, 4)` mot svaret ditt.
 
 ```{.py-exercise}
-#| label: felles-partials-second-derivative
-#| caption: Deriver én gang til
-#| task: Bruk vanlig Python uten SymPy. La f(x,y)=x^3+xy, slik at f_x(x,y)=3x^2+y. Startkoden anslår f_x fra to verdier av f. Endre hoyre og venstre i derivert(x, y) slik at den anslår f_xx fra to verdier av f_x med steget h=0,001. Hold y fast og returner differansen delt på 2h som ett tall. Behold begge argumentene. Kontroller resultatet for (3,1) for hånd.
-def derivert(x, y):
-    h = 0.001
-    # f(x, y) = x**3 + x*y i x + h og i x - h
-    hoyre = (x + h)**3 + (x + h)*y
-    venstre = (x - h)**3 + (x - h)*y
-    # Differansen delt på 2h gir omtrent ∂f/∂x, som i fane 2.2
-    return (hoyre - venstre)/(2*h)
+#| label: felles-partials-grid-north
+#| caption: Fra øst til nord i en måletabell
+#| task: Bruk Python uten SymPy. I en todimensjonal NumPy-tabell z med høyder i meter øker radnummeret i mot nord og kolonnenummeret j mot øst. Det er dx meter mellom kolonner og dy meter mellom rader. Startkoden anslår stigningen mot øst i et indre punkt. Endre stigning_nord(z, i, j, dx, dy) slik at den returnerer stigningen mot nord i m/m som ett tall. Bruk en sentraldifferanse. Behold argumentene.
+import numpy as np
+
+z = np.array([[10.12, 10.20, 10.35],
+              [10.10, 10.26, 10.46],
+              [10.05, 10.04, 10.30]])
+
+def stigning_nord(z, i, j, dx, dy):
+    fram = z[i, j+1]
+    bak = z[i, j-1]
+    return (fram - bak)/(2*dx)
 
 ## TESTS ##
-check(derivert(3, 1), 18, 'Sett inn ∂f/∂x = 3x² + y i stedet for f i linjene hoyre og venstre.', tol=1e-06 / 18)
-check(derivert(-1, 3), -6, tol=1e-06 / 6)
-check(derivert(0, 5), 0, 'Leddet y i ∂f/∂x er en konstant når y holdes fast, så det blir borte når du deriverer med hensyn på x.', tol=1e-06)
-all((check(derivert(1, y), 6, 'Her avhenger ∂²f/∂x² ikke av y. `derivert(1, -7)`, `derivert(1, 0)` og `derivert(1, 7)` skal alle gi 6.', tol=1e-06 / 6) for y in (-7, 0, 7)))
-check(derivert(0.5, -2), 3, tol=1e-06 / 3)
+check(stigning_nord(np.array([[10.12, 10.20, 10.35], [10.10, 10.26, 10.46], [10.05, 10.04, 10.30]]), 1, 1, 3, 4), -0.02, 'Hvilken indeks må du endre for å gå én rad mot nord?', tol=1e-8)
+check(stigning_nord(np.array([[1, 3, 4, 7], [2, 8, 1, 6], [3, 2, 5, 8]]), 1, 2, 4, 2), 0.25, 'Naboene ligger to radavstander fra hverandre. Hvilken avstand bruker du?', tol=1e-8)
+check(stigning_nord(np.array([[0, 1, 2], [3, 4, 5], [1, 2, 3], [6, 4, 7]]), 2, 1, 1, 0.5), 0, 'Hva blir stigningen når naboene i nord og sør ligger like høyt?', tol=1e-8)
 
 ## RIGHT ##
-def derivert(x, y):
-    h = 0.001
-    # ∂f/∂x = 3x^2 + y i x + h og i x - h
-    hoyre = 3*(x + h)**2 + y
-    venstre = 3*(x - h)**2 + y
-    # Differansen delt på 2h gir omtrent ∂²f/∂x²
-    return (hoyre - venstre)/(2*h)
+import numpy as np
+
+def stigning_nord(z, i, j, dx, dy):
+    fram = z[i+1, j]
+    bak = z[i-1, j]
+    return (fram - bak)/(2*dy)
 
 ## WRONG ##
-def derivert(x, y):
-    h = 0.001
-    hoyre = 3*(x + h)**2 + (x + h)*y
-    venstre = 3*(x - h)**2 + (x - h)*y
-    return (hoyre - venstre)/(2*h)
+import numpy as np
+
+def stigning_nord(z, i, j, dx, dy):
+    return (z[i+1, j] - z[i-1, j])/(2*dx)
 ```
 
 #### 5. Stigningen i den bratteste retningen

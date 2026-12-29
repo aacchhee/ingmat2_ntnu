@@ -25,7 +25,7 @@ $$
 
 De to tallene utgjør [gradienten](felles-02-partials.qmd#gradient). Når begge er null, skriver vi $\nabla f=(0,0)$. Hvis funksjonen er differensierbar i et slikt indre punkt, kaller vi det et *stasjonært punkt*. Der er tangentplanet vannrett.
 
-Her bruker vi også *kritisk punkt* om et stasjonært punkt. I noen framstillinger omfatter «kritiske punkter» også spisser og punkter på kanten. Vi undersøker alle disse i [3.3 Optimering](#optimisation).
+Her bruker vi også *kritisk punkt* om et stasjonært punkt. I noen framstillinger omfatter «kritiske punkter» også spisser og punkter på kanten. Vi undersøker alle disse i [3.4 Optimering](#optimisation).
 
 ### Tre former med vannrett tangentplan {#local-minimum}
 
@@ -181,7 +181,7 @@ $$
 
 Når $a=1$ og $c=0$, er høyden $x^2$ uansett hva $y$ er. Hele $y$-aksen er da bunnen av en dal.
 
-Tallet $\Delta$ i figuren er her produktet av de to tallene på diagonalen. I [3.2](#second-derivative-test) bruker vi det til å kjenne igjen en sadel også når den ligger på skrå.
+Tallet $\Delta$ i figuren er her produktet av de to tallene på diagonalen. I [3.3](#second-derivative-test) bruker vi det til å kjenne igjen en sadel også når den ligger på skrå.
 
 ```{.math-exercise}
 #| label: felles-extrema-axis-curvature

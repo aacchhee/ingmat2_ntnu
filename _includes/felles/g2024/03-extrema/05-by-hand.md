@@ -79,7 +79,7 @@ Største verdi er _[2].
 
 #### 6. Sadel inne i en skive
 
-I [3.2](#hessian) fant vi en sadel i origo for $f(x,y)=x^2+3xy+y^2$. Det er det eneste stasjonære punktet. Nå begrenser vi oss til skiven $x^2+y^2\leq 1$. På randen er $f=1+3xy$.
+I [3.3](#hessian) fant vi en sadel i origo for $f(x,y)=x^2+3xy+y^2$. Det er det eneste stasjonære punktet. Nå begrenser vi oss til skiven $x^2+y^2\leq 1$. På randen er $f=1+3xy$.
 
 For å finne grensene for produktet $xy$ kan du bruke at både $(x-y)^2$ og $(x+y)^2$ er minst null. Gang ut parentesene og sett $x^2+y^2=1$. Hvilket kvadrat er null på linjen $y=x$? Hva med $y=-x$?
 
@@ -93,31 +93,26 @@ Minste verdi er _[-1/2].
 Største verdi er _[5/2].
 ```
 
-#### 7. Hvor er signalet sterkest?
-
-Som i [oppgaven om sensoren](#three-settings) kan du bruke kvadratet av avstanden til et punkt. Jo større eksponenten er, desto større er signalstyrken. Se nøye på minustegnet foran parentesen.
+#### 7. Fire andrederiverte
 
 ```{.math-exercise}
-#| label: felles-extrema-signal
+#| label: felles-partials-hand-cross-terms
 #| partial-credit: true
-#| field-labels: x-koordinat, y-koordinat, z-koordinat, Største signalstyrke
-En modell gir signalstyrken $S(x,y,z)=12e^{-((x-2)^2+(y-4)^2+(z-1)^2)}$ i relative enheter.
-Hvor er signalet sterkest når du kan velge $x$, $y$ og $z$ fritt?
-$x=$ _[2], $y=$ _[4] og $z=$ _[1]
-Største signalstyrke er _[12].
+La $f(x,y)=x^3y+2xy^2$. Finn hessematrisen i $(1,-1)$. Bruk rekkefølgen $x,y$ for både rader og kolonner. Kontroller at de to blandede deriverte gir samme verdi.
+$H_f(1,-1)=$ mat[-6,-1;-1,4]
 ```
 
-#### 8. Hvordan henger koordinatene i minimumspunktene sammen?
-
-Studer $f(x,y,z)=3(x-2y)^4+3z^2$. Hvilket fortegn kan hvert ledd ha? Finn alle punkter der begge leddene blir null. Vis på papiret at også $f_x$, $f_y$ og $f_z$ er null i disse punktene.
+#### 8. Varmelikningen i en stav
 
 ```{.math-exercise}
-#| label: felles-extrema-minimum-line
+#| label: felles-extrema-cooling-rod
 #| partial-credit: true
-#| vars: t
-#| field-labels: y som funksjon av t, z på linjen, Minste verdi, y når x er 1
-Minimumspunktene til $f(x,y,z)=3(x-2y)^4+3z^2$ danner en rett linje. Sett $x=t$, der $t$ kan være et hvilket som helst reelt tall.
-Langs linjen er $y=$ _[t/2] og $z=$ _[0].
-Minste verdi av $f$ er _[0].
-I punktet på linjen der $x=1$, er $y=$ _[1/2].
+#| field-labels: Faktor for tidsderivert, Faktor for andrederivert i x, Konstant i varmelikningen
+I en metallstav er $x$ avstanden i meter og $t$ tiden i sekunder. Temperaturen i °C følger modellen
+$$u(x,t)=5e^{-3t}\sin(2x).$$
+Hold først $x$ fast og deriver med hensyn på tiden. Hold så $t$ fast og deriver to ganger med hensyn på $x$. Skriv hver derivert som et tall ganger $u$.
+$u_t=$ _[-3] $\cdot u$
+$u_{xx}=$ _[-4] $\cdot u$
+Hvilken konstant $c$ gjør at modellen oppfyller varmelikningen $u_t=c\,u_{xx}$ overalt?
+$c=$ _[3/4] $\mathrm{m^2/s}$
 ```

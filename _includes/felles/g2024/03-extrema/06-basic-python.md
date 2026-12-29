@@ -8,7 +8,7 @@ Behold `def`. Erstatt `pass` med kode som gir svaret med `return`. Bruk fire mel
 
 #### 1. Determinanten til hessematrisen
 
-I [3.2](#second-derivative-test) brukte vi
+I [3.3](#second-derivative-test) brukte vi
 
 $$
 H=\begin{pmatrix}a&b\\b&c\end{pmatrix},\qquad \Delta=ac-b^2.
@@ -21,14 +21,14 @@ Fullfør `determinant(a, b, c)` slik at funksjonen returnerer $\Delta$ som et ta
 ```{.py-exercise}
 #| label: felles-extrema-hessian-determinant
 #| caption: Determinanten til hessematrisen
-#| task: Bruk vanlig Python uten SymPy. Determinanten til hessematrisen brukes i andrederivertstesten i fane 3.2. I et kritisk punkt skriver vi hessematrisen som H = [[a, b], [b, c]]. Her er a den andrederiverte med hensyn på x, c den andrederiverte med hensyn på y og b den blandede andrederiverte. Fullfør determinant(a, b, c) slik at den returnerer determinanten Δ = ac - b^2 som et tall. Legg merke til at b står to steder i matrisen. Derfor trekker vi fra b·b. I Python skriver du b^2 som b**2 eller b*b. Prøv med determinant(1, 3, 2).
+#| task: Bruk vanlig Python uten SymPy. Determinanten til hessematrisen brukes i andrederivertstesten. I et kritisk punkt skriver vi hessematrisen som H = [[a, b], [b, c]]. Her er a den andrederiverte med hensyn på x, c den andrederiverte med hensyn på y og b den blandede andrederiverte. Fullfør determinant(a, b, c) slik at den returnerer determinanten Δ = ac - b^2 som et tall. Legg merke til at b står to steder i matrisen. Derfor trekker vi fra b·b. I Python skriver du b^2 som b**2 eller b*b. Prøv med determinant(1, 3, 2).
 def determinant(a, b, c):
     # Regn ut Δ med formelen over og returner tallet.
     pass
 
 ## TESTS ##
 check(determinant(1, 3, 2), -7, 'determinant(1, 3, 2) skal gi 1*2 - 3**2 = -7. Har du trukket fra b**2? Tallet b står to ganger i matrisen.')
-check(determinant(-2, 1, -2), 3, 'determinant(-2, 1, -2) skal gi (-2)*(-2) - 1**2 = 3. Det er matrisen fra eksempel 1 i fane 3.2.')
+check(determinant(-2, 1, -2), 3, 'determinant(-2, 1, -2) skal gi (-2)*(-2) - 1**2 = 3. Det er matrisen fra eksemplet med toppen i (2, 3).')
 check(determinant(-2, -3, -4), -1, 'determinant(-2, -3, -4) skal gi 8 - 9 = -1. Kvadratet av b = -3 er 9, og det skal trekkes fra.')
 check(determinant(0.5, 0.5, 1), 0.25, 'determinant(0.5, 0.5, 1) skal gi 0.5*1 - 0.5**2 = 0.25.')
 all((check(determinant(a, 0, c), a * c, 'Når b = 0, er matrisen diagonal, og determinanten er a*c. For eksempel skal determinant(2, 0, 3) gi 6.') for a, c in ((2, 3), (-1, 4), (0.5, -2))))
@@ -44,7 +44,7 @@ def determinant(a, b, c):
 
 #### 2. Klassifiser det kritiske punktet
 
-Når $b=0$, kan du bruke [snittene i 3.1](#saddle-slices). Her er $a=f_{xx}$ og $c=f_{yy}$, og begge er forskjellige fra null.
+Når $b=0$, kan du bruke [snittene i 3.2](#saddle-slices). Her er $a=f_{xx}$ og $c=f_{yy}$, og begge er forskjellige fra null.
 
 Fullfør `type_punkt(a, c)` slik at den returnerer ett av tre svar.
 
@@ -61,7 +61,7 @@ Prøv med $f(x,y)=x^2-y^2$. I origo er $a=2$ og $c=-2$. Hva venter du at `type_p
 ```{.py-exercise}
 #| label: felles-extrema-classify-point
 #| caption: Klassifiser det kritiske punktet
-#| task: Bruk vanlig Python uten SymPy. Når de blandede andrederiverte er null i et kritisk punkt, er hessematrisen diagonal. Da kan vi klassifisere punktet med regelen i fane 3.1. La a være den andrederiverte med hensyn på x og c den andrederiverte med hensyn på y i punktet. Begge er ulike null. Fullfør type_punkt(a, c) slik at den returnerer teksten "min" når både a og c er positive, "maks" når begge er negative, og "sadel" når de har ulikt fortegn. Bruk if, elif og else. Avslutt hver linje som begynner med if, elif eller else, med kolon, og rykk inn linjen under fire mellomrom til. Sett anførselstegn rundt teksten du returnerer. Bruk f(x,y) = x^2 - y^2 i origo som eksempel.
+#| task: Bruk vanlig Python uten SymPy. Når de blandede andrederiverte er null i et kritisk punkt, er hessematrisen diagonal. Da kan vi klassifisere punktet ved å se på de to snittene langs aksene. La a være den andrederiverte med hensyn på x og c den andrederiverte med hensyn på y i punktet. Begge er ulike null. Fullfør type_punkt(a, c) slik at den returnerer teksten "min" når både a og c er positive, "maks" når begge er negative, og "sadel" når de har ulikt fortegn. Bruk if, elif og else. Avslutt hver linje som begynner med if, elif eller else, med kolon, og rykk inn linjen under fire mellomrom til. Sett anførselstegn rundt teksten du returnerer. Bruk f(x,y) = x^2 - y^2 i origo som eksempel.
 def type_punkt(a, c):
     # To positive verdier gir et minimum.
     # To negative verdier gir et maksimum.
@@ -99,7 +99,7 @@ Nå skal funksjonen finne ekstremalverdier på et helt intervall. Vi ser på $f(
 
 Fullfør `paa_intervall(a, b)` slik at den returnerer et par med **minste verdi først** og største verdi sist.
 
-1. Lag en liste med de fire kandidatene i `np.array` som i [3.3](#one-variable).
+1. Lag en liste med de fire kandidatene i `np.array` som i [3.4](#one-variable).
 2. Regn ut $f$ i alle kandidatene på én linje. NumPy bruker samme formel på hvert tall.
 3. Bruk `.min()` og `.max()` på tallene du fikk i steg 2.
 
@@ -108,7 +108,7 @@ Regn først på intervallet $[-3,3]$. Sammenlign svaret med det `paa_intervall(-
 ```{.py-exercise}
 #| label: felles-extrema-interval-min-max
 #| caption: Største og minste verdi på et intervall
-#| task: Bruk vanlig Python uten SymPy. I fane 3.3 finner vi den største og den minste verdien av en funksjon på et lukket intervall. Vi regner ut funksjonsverdien i alle kandidatene og sammenligner. Her ser vi på f(x) = x^3 - 12x på intervallet [a, b], der a < -2 og b > 2. Den deriverte f'(x) = 3x^2 - 12 er null for x = -2 og x = 2. Kandidatene er derfor endepunktene a og b og de kritiske punktene -2 og 2. Fullfør paa_intervall(a, b) slik at den returnerer et par med den minste og den største verdien av f på intervallet, i den rekkefølgen. Lag en NumPy-array med de fire kandidatene. Bruk np.array slik vi laget kandidater i eksempel 1 i fane 3.3. Regn så ut f i alle kandidatene på én linje. NumPy regner da ut verdien for hvert tall i arrayen. Bruk til slutt .min() og .max() på arrayen med funksjonsverdier, slik vi brukte Z.max() i fane 3.1. Be studenten sammenligne resultatet fra paa_intervall(-3, 3) med en utregning for hånd.
+#| task: Bruk vanlig Python uten SymPy. Vi skal finne den største og den minste verdien av en funksjon på et lukket intervall. Vi regner ut funksjonsverdien i alle kandidatene og sammenligner. Her ser vi på f(x) = x^3 - 12x på intervallet [a, b], der a < -2 og b > 2. Den deriverte f'(x) = 3x^2 - 12 er null for x = -2 og x = 2. Kandidatene er derfor endepunktene a og b og de kritiske punktene -2 og 2. Fullfør paa_intervall(a, b) slik at den returnerer et par med den minste og den største verdien av f på intervallet, i den rekkefølgen. Lag en NumPy-array med de fire kandidatene. Bruk np.array slik vi laget kandidater i eksempel 1 i fane 3.4. Regn så ut f i alle kandidatene på én linje. NumPy regner da ut verdien for hvert tall i arrayen. Bruk til slutt .min() og .max() på arrayen med funksjonsverdier, slik vi brukte Z.max() i fane 3.2. Be studenten sammenligne resultatet fra paa_intervall(-3, 3) med en utregning for hånd.
 import numpy as np
 
 def paa_intervall(a, b):
@@ -147,22 +147,20 @@ def paa_intervall(a, b):
 
 I oppgave 2 var de blandede andrederiverte null. Hvordan kan vi klassifisere et stasjonært punkt når de også kan være ulike null?
 
-Startkoden bruker `np.linalg.eigh(H)` som i [3.2](#diagonalisation) og [3.4](#three-eigenvalues). Her er `H` hessematrisen i punktet, en symmetrisk NumPy-matrise med to eller tre rader. Egenverdiene kommer i stigende rekkefølge.
+Startkoden bruker `np.linalg.eigh(H)` som i [forsøket med platen](#diagonalisation). Her er `H` en symmetrisk $2\times2$-matrise. Egenverdiene kommer i stigende rekkefølge.
 
-- `egenverdier[0]` er den minste. Er den positiv, er alle positive.
-- `egenverdier[-1]` er den største. Er den negativ, er alle negative.
-- Har du minst én av hvert fortegn, har du en sadel.
+- Er den minste positiv, er begge positive.
+- Er den største negativ, er begge negative.
+- Har de ulike fortegn, har vi en sadel.
 
-Testen bruker bare matriser der vi kan avgjøre typen med disse reglene.
+Prøv `H = np.array([[-2, 3], [3, -2]])`. Finn egenverdiene for hånd. Hvorfor svarer startkoden `"maks"`?
 
-Startkoden ser bare på den minste egenverdien. For matrisen i [3.4](#three-eigenvalues) med $t=0$ er egenverdiene $-\sqrt{2}$, $0$ og $\sqrt{2}$. Da gir startkoden `"maks"`. Forklar hvorfor dette skjer.
-
-Endre `hesse_type(H)` slik at den returnerer `"min"`, `"maks"` eller `"sadel"` etter reglene over. Sjekk hva du nå får for $t=0$.
+Endre `hesse_type(H)` slik at den returnerer `"min"`, `"maks"` eller `"sadel"`. Testene bruker bare matriser der begge egenverdiene er forskjellige fra null.
 
 ```{.py-exercise}
 #| label: felles-extrema-eigenvalue-signs
 #| caption: Se på alle egenverdiene
-#| task: Bruk vanlig Python uten SymPy. I fane 3.2 og 3.4 klassifiserer vi et kritisk punkt med fortegnene til egenverdiene til hessematrisen H. Hvis alle egenverdiene er positive, har vi et lokalt minimum. Hvis alle er negative, har vi et lokalt maksimum. Hvis minst én er positiv og minst én er negativ, har vi et sadelpunkt. Startkoden regner ut egenverdiene med np.linalg.eigh(H) som i fane 3.2. Her er H en symmetrisk NumPy-array med to eller tre rader. Egenverdiene kommer i stigende rekkefølge. Derfor er egenverdier[0] den minste og egenverdier[-1] den største, både med to og med tre egenverdier. Startkoden ser bare på den minste egenverdien. Alle egenverdiene er positive akkurat når den minste er positiv, så "min" blir riktig. Men ellers gir koden alltid "maks", også for et sadelpunkt. Endre hesse_type(H) slik at den returnerer "min", "maks" eller "sadel" etter regelen over. Hent også ut den største egenverdien. Alle egenverdiene er negative akkurat når den største er negativ. For eksempel har matrisen H = np.array([[0, 0, 1], [0, 0, 1], [1, 1, 0]]) fra fane 3.4 med t = 0 egenverdiene -√2, 0 og √2. Startkoden gir "maks". Forklar hvorfor dette skjer. Du trenger ikke å tenke på matriser der en egenverdi er null og de andre har samme fortegn. Da gir ikke regelen svar, og testene bruker ingen slike matriser.
+#| task: Bruk Python uten SymPy. H er en symmetrisk 2 × 2-hessematrise i et stasjonært punkt. np.linalg.eigh(H) gir egenverdiene i stigende rekkefølge og egenvektorene. Startkoden ser bare på den minste egenverdien. Endre hesse_type(H) slik at den returnerer "min" for to positive egenverdier, "maks" for to negative og "sadel" for ulike fortegn. Ingen av egenverdiene er null i testene. Forklar hvorfor startkoden gir "maks" for [[-2, 3], [3, -2]].
 import numpy as np
 
 def hesse_type(H):
@@ -174,12 +172,12 @@ def hesse_type(H):
         return "maks"
 
 ## TESTS ##
-check(hesse_type(__import__('numpy').array([[0, 0, 1], [0, 0, 1], [1, 1, 0]])), 'sadel', "Matrisen [[0, 0, 1], [0, 0, 1], [1, 1, 0]] fra fane 3.4 har egenverdiene -1.41, 0 og 1.41 og skal gi 'sadel'. Én egenverdi er negativ og én er positiv. Ser koden din også på den største egenverdien, egenverdier[-1]?")
-all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[0, 1], [1, 0]] fra eksempel 2 i fane 3.2 har egenverdiene -1 og 1 og skal gi 'sadel'. Matrisen [[-2, 1], [1, -2]] fra eksempel 1 har egenverdiene -3 og -1 og skal gi 'maks'. Begge egenverdiene er negative der.") for H, svar in (([[0, 1], [1, 0]], 'sadel'), ([[-2, 1], [1, -2]], 'maks'))))
-all((check(hesse_type(__import__('numpy').array(H)), svar, "Diagonalmatrisen med -3, 2 og -1 på diagonalen har egenverdiene -3, -1 og 2 og skal gi 'sadel'. Matrisen [[-2, -1, 0], [-1, -2, 0], [0, 0, -1]] har egenverdiene -3, -1 og -1 og skal gi 'maks'. Den største egenverdien er egenverdier[-1], både med to og med tre egenverdier.") for H, svar in (([[-3, 0, 0], [0, 2, 0], [0, 0, -1]], 'sadel'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -1]], 'maks'))))
-all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[-2, 1, 0], [1, -2, 0], [0, 0, 1]] har egenverdiene -3, -1 og 1, og matrisen [[1, 2], [2, 1]] har egenverdiene -1 og 3. Begge skal gi 'sadel'.") for H, svar in (([[-2, 1, 0], [1, -2, 0], [0, 0, 1]], 'sadel'), ([[1, 2], [2, 1]], 'sadel'))))
-all((check(hesse_type(__import__('numpy').array(H)), svar, "Matrisen [[1, 2, 0], [2, 1, 0], [0, 0, -2]] har egenverdiene -2, -1 og 3 og skal gi 'sadel'. Matrisen [[-1, 0, 0], [0, -3, 1], [0, 1, -3]] har egenverdiene -4, -2 og -1 og skal gi 'maks'.") for H, svar in (([[1, 2, 0], [2, 1, 0], [0, 0, -2]], 'sadel'), ([[-1, 0, 0], [0, -3, 1], [0, 1, -3]], 'maks'))))
-all((check(hesse_type(__import__('numpy').array(H)), svar, "Når alle egenverdiene er positive, skal svaret være 'min', og når alle er negative, 'maks'. For eksempel skal [[2, 0], [0, 3]] gi 'min', og [[-3, 0], [0, -1]] skal gi 'maks'.") for H, svar in (([[2, 0], [0, 3]], 'min'), ([[2, 1, 0], [1, 2, 0], [0, 0, 1]], 'min'), ([[-3, 0], [0, -1]], 'maks'), ([[-2, -1, 0], [-1, -2, 0], [0, 0, -3]], 'maks'))))
+check(hesse_type(np.array([[-2, 3], [3, -2]])), 'sadel', 'Sjekk fortegnet til den største egenverdien også.')
+check(hesse_type(np.array([[-2, 1], [1, -2]])), 'maks', 'Hva skjer når begge egenverdiene er negative?')
+check(hesse_type(np.array([[2, -1], [-1, 3]])), 'min', 'Hva skjer når den minste egenverdien er positiv?')
+check(hesse_type(np.array([[0, 1], [1, 0]])), 'sadel')
+check(hesse_type(np.array([[1, 2], [2, 1]])), 'sadel', 'Er det nok å se på diagonalen?')
+check(hesse_type(np.array([[-3, 0], [0, -1]])), 'maks')
 
 ## RIGHT ##
 import numpy as np
@@ -213,7 +211,7 @@ I oppgave 3 undersøkte du et intervall. Nå skal du undersøke fire slike inter
 
 Startkoden sjekker bare $(1,1)$ og de fire hjørnene. Da gir `paa_rektangel(2, 2)` svaret `(0, 0)`. Tegn kvadratet og sett inn midtpunktet på hver side i $f$. Hva mangler?
 
-Endre `paa_rektangel(a, b)` slik at den også tar med én kandidat mellom hjørnene på hver side. Følg [metoden i 3.3](#quadratic-example).
+Endre `paa_rektangel(a, b)` slik at den også tar med én kandidat mellom hjørnene på hver side. Følg [metoden i 3.4](#quadratic-example).
 
 1. Hold én koordinat fast og deriver med hensyn på den andre. På siden $x=0$ er $g(y)=1-(y-1)^2$. Da gir $g'(y)=-2(y-1)=0$ punktet $(0,1)$.
 2. Finn punktene på de tre andre sidene. Husk at sidene kan ha ulike lengder.
@@ -224,7 +222,7 @@ Returner minste og største verdi som et par. Sammenlign `paa_rektangel(2, 2)` m
 ```{.py-exercise}
 #| label: felles-extrema-rectangle-candidates
 #| caption: Ta med kandidatene på sidene
-#| task: Bruk vanlig Python uten SymPy. I eksempel 3 i fane 3.3 finner vi største og minste verdi på et rektangel. Vi sammenligner funksjonsverdiene i de kritiske punktene inni rektangelet, i kandidatene på sidene og i hjørnene. Her ser vi på f(x,y) = (x-1)^2 - (y-1)^2 på rektangelet 0 ≤ x ≤ a, 0 ≤ y ≤ b, der a > 1 og b > 1. Det eneste kritiske punktet er sadelpunktet (1,1). Vi har flyttet sadelflaten z = x^2 - y^2 fra fane 3.1 slik at sadelpunktet ligger i (1,1). Startkoden lagrer kandidatene i to NumPy-arrayer. Punkt nummer k har koordinatene xs[k] og ys[k]. Koden regner ut f i alle punktene og returnerer paret (verdier.min(), verdier.max()). Men den tar bare med (1,1) og de fire hjørnene. Endre paa_rektangel(a, b) slik at den også tar med kandidatene på de fire sidene. Finn dem som i fane 3.3. Hold én koordinat fast, og finn hvor den deriverte med hensyn på den andre er null. På siden x = 0 er for eksempel g(y) = f(0,y) = 1 - (y-1)^2, og g'(y) = -2(y-1) = 0 gir punktet (0,1). Skriv x-koordinaten til hvert nytt punkt sist i listen for xs og y-koordinaten sist i listen for ys. Startkoden gir (0, 0) for paa_rektangel(2, 2). Sammenlign med verdiene i midtpunktene på sidene.
+#| task: Bruk vanlig Python uten SymPy. Vi skal finne største og minste verdi på et rektangel. Vi sammenligner funksjonsverdiene i de kritiske punktene inni rektangelet, i kandidatene på sidene og i hjørnene. Her ser vi på f(x,y) = (x-1)^2 - (y-1)^2 på rektangelet 0 ≤ x ≤ a, 0 ≤ y ≤ b, der a > 1 og b > 1. Det eneste kritiske punktet er sadelpunktet (1,1). Vi har flyttet sadelflaten z = x^2 - y^2 fra fane 3.2 slik at sadelpunktet ligger i (1,1). Startkoden lagrer kandidatene i to NumPy-arrayer. Punkt nummer k har koordinatene xs[k] og ys[k]. Koden regner ut f i alle punktene og returnerer paret (verdier.min(), verdier.max()). Men den tar bare med (1,1) og de fire hjørnene. Endre paa_rektangel(a, b) slik at den også tar med kandidatene på de fire sidene. Finn dem som i fane 3.4. Hold én koordinat fast, og finn hvor den deriverte med hensyn på den andre er null. På siden x = 0 er for eksempel g(y) = f(0,y) = 1 - (y-1)^2, og g'(y) = -2(y-1) = 0 gir punktet (0,1). Skriv x-koordinaten til hvert nytt punkt sist i listen for xs og y-koordinaten sist i listen for ys. Startkoden gir (0, 0) for paa_rektangel(2, 2). Sammenlign med verdiene i midtpunktene på sidene.
 import numpy as np
 
 def paa_rektangel(a, b):
@@ -266,7 +264,7 @@ def paa_rektangel(a, b):
 
 **Startkoden har én feil.** Trykk **Kjør** for å prøve den.
 
-I [3.2](#hessian) fant vi et sadelpunkt i origo for $f(x,y)=x^2+3xy+y^2$. Programmet skriver ut «Lokalt minimum». Finn feilen, rett én linje og kjør igjen. Nå skal det stå «Sadelpunkt». Forklar hvorfor svaret passer med høydene langs $x$-aksen og langs linjen $y=-x$.
+I [3.3](#hessian) fant vi et sadelpunkt i origo for $f(x,y)=x^2+3xy+y^2$. Programmet skriver ut «Lokalt minimum». Finn feilen, rett én linje og kjør igjen. Nå skal det stå «Sadelpunkt». Forklar hvorfor svaret passer med høydene langs $x$-aksen og langs linjen $y=-x$.
 
 ```{.pyodide-python}
 #| label: felles-extrema-debug

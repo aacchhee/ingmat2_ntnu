@@ -97,7 +97,16 @@ def check_measurements():
 
 
 def check_curvature():
-    tab = "02-partials/05-second-derivatives.md"
+    tab = "03-extrema/01-second-derivatives.md"
+    for centre, expected in [(0, -2), (-2, 2)]:
+        plate, _ = run_examples(tab, "three-heights", {"-1, 0, -1": f"-1, {centre}, -1"})
+        np.testing.assert_allclose([plate["hxx"], plate["hyy"]], [expected, expected])
+
+    for b, values in [(1, [-3, -1]), (2, [-4, 0]), (3, [-5, 1])]:
+        model, _ = run_examples("03-extrema/03-hessian.md", "plate-diagonal", {"b = 1": f"b = {b}"})
+        np.testing.assert_allclose(model["egenverdier"], values, atol=1e-12)
+        np.testing.assert_allclose(model["H"] @ model["egenvektorer"], model["egenvektorer"] * values, atol=1e-12)
+
     _, original = run_examples(tab, "row-curvature")
     _, changed = run_examples(tab, "row-curvature", {"10.26": "10.27"})
     assert original.splitlines()[:2] == ["1 Første (m/m) 0.06", "1 Andre (1/m) 0.0044"]

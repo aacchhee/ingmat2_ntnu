@@ -38,13 +38,13 @@ $$
 
 Les formelen som tabellen over. Hver partiellderivert måles i °C/m. Vi ganger den med hastigheten langs den tilhørende aksen i m/s. Da får begge bidragene enheten °C/s.
 
-Hvis høyden $z$ også endrer seg, kommer bidraget $f_z\,z'(t)$ i tillegg. Derfor bruker vi **hele hastighetsvektoren** når vi vil vite endringen per sekund.
+Hva skjer hvis dronen snur mot sør mens den fortsatt flyr østover? Tegn hastighetsvektoren og forutsi fortegnet til hvert bidrag.
 
 ```{.math-exercise}
-#| label: felles-partials-drone-descent
-En drone flyr 3 m/s østover, 4 m/s nordover og 2 m/s nedover. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
-Der dronen er nå, blir lufta $0{,}2$ °C varmere per meter østover, $0{,}1$ °C kaldere per meter nordover og $0{,}05$ °C kaldere per meter oppover.
-Hvor fort endrer temperaturen på dronens termometer seg akkurat nå? Ta med fortegnet. _[3/10] °C/s
+#| label: felles-partials-drone-turn
+En drone flyr 3 m/s østover og 4 m/s sørover i fast høyde. Temperaturen på hvert sted holder seg stabil mens dronen passerer.
+Der dronen er nå, blir lufta $0{,}2$ °C varmere per meter østover og $0{,}1$ °C kaldere per meter nordover.
+Hvor fort endrer temperaturen på dronens termometer seg akkurat nå? Ta med fortegnet. _[1] °C/s
 ```
 
 #### Når temperaturen også endrer seg med tiden

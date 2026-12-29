@@ -230,7 +230,7 @@ $f_{xy}h_1h_2=$ _[1/50] cm
 
 ::: {.reading-step title="Gå i dybden · Slik leser du formelen med hessematrisen"}
 
-Vi kan samle de tre andregradsleddene i ett produkt. I [hessematrisen](felles-03-extrema.qmd#hessian) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
+Vi kan samle de tre andregradsleddene i ett produkt. I [hessematrisen](felles-03-extrema.qmd#hessian-matrix) står de fire andrederiverte i en tabell. Skriver vi stegene under hverandre i $\vec h$, betyr $\vec h^T$ at vi legger dem ved siden av hverandre. Da kan vi skrive
 
 $$
 \begin{aligned}
@@ -399,7 +399,7 @@ På toppen av halvkulen er begge de første partiellderiverte null. I slike stas
 | $h_1^2+h_2^2$ | Opp i alle retninger, som fra bunnen av en skål. |
 | $h_1^2-h_2^2$ | Opp langs én akse og ned langs den andre. Vi har en sadel. |
 
-Når de andrederiverte er kontinuerlige nær punktet, blir resten liten sammenlignet med $h_1^2+h_2^2$ for små steg. Hvis andregradsleddene har samme strenge fortegn i alle retninger, avgjør de derfor om vi har en topp eller en bunn. Dette er ideen bak [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#hessian).
+Når de andrederiverte er kontinuerlige nær punktet, blir resten liten sammenlignet med $h_1^2+h_2^2$ for små steg. Hvis andregradsleddene har samme strenge fortegn i alle retninger, avgjør de derfor om vi har en topp eller en bunn. Dette er ideen bak [andrederivertstesten i kapittel 3](felles-03-extrema.qmd#second-derivative-test).
 
 Hvis andregradsleddene forsvinner helt, kan vi trenge flere ledd. Vi kan se hvorfor ved å sammenligne to flater langs aksene.
 
