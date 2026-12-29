@@ -78,6 +78,8 @@ Vi skal anslå høyden langs [sti A](felles-02-partials.qmd#path-slope). Målela
 | Nær | 0,3 | 0,4 | 0,5 |
 | Fjern | 1,5 | 2,0 | 2,5 |
 
+#### Anslag på to avstander {#check-heights}
+
 I [kapittel 2](felles-02-partials.qmd#grid-neighbours) brukte vi bare de fire naboene langs aksene for å anslå stigningene. Vi fikk $0{,}06$ mot øst og $-0{,}02$ mot nord, begge i m/m.
 
 Med nøyaktig høyde og nøyaktige deriverte ville vi fått [Taylorpolynomet av første orden](#tangent-plane). Vi setter inn måletallene i stedet. Med $h$ meter øst og $k$ meter nord gir planet vårt høyden
@@ -98,7 +100,7 @@ for faktor in [1, 5]:
     print("Avstand (m)", 0.5*faktor, "Anslag (m)", round(anslag, 3))
 ```
 
-#### Sjekk mot målinger som ble holdt utenfor {#check-heights}
+#### Sjekk mot målinger som ble holdt utenfor
 
 Her er tre simulerte kontrollmålinger i meter på hvert sted. Ingen av stedene inngikk i beregningen av planet. Første rad er den samme [kontrollen som i kapittel 2](felles-02-partials.qmd#height-prediction).
 

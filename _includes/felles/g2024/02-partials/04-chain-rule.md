@@ -55,11 +55,15 @@ $$
 \frac{d}{dt}u(x(t),t)=u_x x'(t)+u_t.
 $$
 
-På ett sted stiger temperaturen med 2 °C/s. Mot høyre faller den med 1 °C per meter. Hva viser en måler som beveger seg 2 m/s mot høyre? I [transportligningen](pde-05-flow.qmd#characteristics) følger vi et signal på samme måte.
+På ett sted stiger temperaturen med 2 °C/s. Mot høyre faller den med 1 °C per meter. Hvor raskt endres temperaturen på en måler som beveger seg 2 m/s mot høyre? I [transportligningen](pde-05-flow.qmd#characteristics) følger vi et signal på samme måte.
 
 ### En sirkelbane, to regnemåter {#circle-path}
 
-La dronen følge $x=\cos t$, $y=\sin t$ gjennom temperaturen $f(x,y)=15+2x^2+y$. Kjerneregelen gir
+La dronen følge $x=\cos t$, $y=\sin t$ gjennom et område med temperatur $f(x,y)=15+2x^2+y$ i °C. Vi måler tid i sekunder og posisjon i meter.
+
+#### Bruk kjerneregelen langs banen
+
+Med $f_x=4x$ og $f_y=1$ gir kjerneregelen
 
 $$
 F'(t)=4\cos t\cdot(-\sin t)+\cos t.
