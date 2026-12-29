@@ -25,12 +25,12 @@ def check(browser, course):
         return step, panel
 
     def run(step, code):
-        # Focus the first visible line even when the editor scrolls horizontally.
-        step.locator(".monaco-editor .view-line").first.click(position={"x": 5, "y": 8})
-        page.keyboard.press("Control+a")
-        page.keyboard.insert_text(code)
-        page.wait_for_function("code => monaco.editor.getModels().some(m => m.getValue() === code)",
-                               arg=code, timeout=10000)
+        # Mobile layouts can scroll the caret out of view. Edit this cell via Monaco's API.
+        step.locator(".monaco-editor").first.wait_for()
+        step.evaluate("""(step, code) => {
+            const editor = monaco.editor.getEditors().find(e => step.contains(e.getDomNode()));
+            editor.setValue(code);
+        }""", code)
         step.locator(".qpyodide-button-run").first.click()
 
     reader, files = open_panel("measurement-csv")
