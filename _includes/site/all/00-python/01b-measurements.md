@@ -9,50 +9,53 @@
 ::: {.reading-step #measurement-csv title="Hvordan leser jeg en CSV-fil?"}
 **Hva var vannstanden etter 2 s?** Les først den øverste linjen i teksten. Kolonnen `tid_s` gir sekunder, og `nivaa_cm` gir centimeter. Semikolon skiller kolonnene. Komma er desimaltegn.
 
-Python i nettleseren (Pyodide) har sitt eget filsystem. Det kan ikke uten videre åpne filer på maskinen din. Her lar vi `StringIO` gjøre teksten om til en fil i minnet. Vi bytter desimalkomma med punktum før NumPy leser tallene.
+Kjør først med `filnavn = ""`. Da bruker vi teksten i kodevinduet. `StringIO` lar NumPy lese teksten som en fil. Vi bytter desimalkomma med punktum før vi leser tallene.
 
 ```{.pyodide-python}
 #| label: guide-python-read-csv
+#| files: true
 from io import StringIO
+from pathlib import Path
 import numpy as np
 
+filnavn = ""
 tekst = """tid_s;nivaa_cm
 0;10,0
 2;12,5
 5;13,0
 6;11,0"""
 
+if filnavn:
+    tekst = Path(filnavn).read_text(encoding="utf-8-sig")
+
 fil = StringIO(tekst.replace(",", "."))
-data = np.genfromtxt(fil, delimiter=";", skip_header=1)
+data = np.genfromtxt(fil, delimiter=";", skip_header=1, ndmin=2)
 print("Rader og kolonner:", data.shape)
 print(data[:2])
-print(data[1, 0], "s:", data[1, 1], "cm")
 ```
 
-`skip_header=1` hopper over linjen med navn. Sjekk at `shape` viser fire rader og to kolonner, og sammenlign de to første radene med teksten.
+`skip_header=1` hopper over linjen med navn. Sjekk at `shape` viser fire rader og to kolonner. Finn raden med 2 s i utskriften og sammenlign med teksten.
 
 **Prøv selv.** Legg til `9;12,0` på en ny linje før de tre siste anførselstegnene. Hva endrer seg i `shape`?
 
+**Egen CSV-fil i nettleseren.** Velg **Filer → Åpne fil** over koden. Velg en UTF-8-fil med samme oppsett. Skriv navnet som vises, for eksempel `filnavn = "vann.csv"`, og kjør på nytt. Python på denne siden får en kopi. Åpner du filen to ganger, kan den nye kopien hete `vann-2.csv`.
+
 **Får du `nan` i stedet for tall?** Sjekk desimaltegnet og `delimiter`. I en fil som bruker komma mellom kolonnene og punktum i tallene, bruker du `delimiter=","` og fjerner `.replace(",", ".")`.
 
-**Egen fil i Jupyter eller VS Code.** Legg en fil med samme format i mappen Python arbeider i. Bytt ut hele `tekst = ...` med disse linjene og behold resten av koden. `Path.cwd()` viser hvor Python leter.
-
-```python
-from pathlib import Path
-print(Path.cwd())
-tekst = Path("vann.csv").read_text(encoding="utf-8")
-```
+**I Jupyter eller VS Code** legger du filen i mappen som `Path.cwd()` viser. Bruk samme `filnavn` som i nettleseren. Datafilene følger ikke med når du laster ned notatboken.
 :::
 
-::: {.reading-step #measurement-selection title="Hvordan velger jeg ut målinger?"}
+::: {.reading-step #measurement-selection title="Hvordan velger jeg ut og lagrer målinger?"}
 **Hvor mange ganger målte vi vannstanden fra og med 2 s til og med 6 s?** Hver rad gir tid i sekunder og vannstand i centimeter. Tell radene før du kjører koden.
 
 Indeksene starter på 0. I `data[:, 1]` betyr `:` alle radene og `1` den andre kolonnen. En **maske** gir `True` for hver rad vi vil beholde. Her må begge vilkårene på hver side av `&` være oppfylt.
 
 ```{.pyodide-python}
 #| label: guide-python-select-rows
+#| files: true
 import numpy as np
 
+utfil = ""
 data = np.array([[0, 10.0],
                  [2, 12.5],
                  [5, 13.0],
@@ -68,9 +71,20 @@ print(velg)
 print("Tid (s):", t[velg])
 print("Vannstand (cm):", h[velg])
 print("Antall:", len(h[velg]))
+
+if utfil:
+    with open(utfil, "x", encoding="utf-8") as fil:
+        np.savetxt(fil, data[velg], delimiter=";", fmt="%s",
+                   header="tid_s;nivaa_cm", comments="")
 ```
 
 **Prøv selv.** Bytt `<= 6` med `< 6`. Hvilken måling forsvinner?
+
+**Bruk egne målinger.** [Les CSV-filen](#measurement-csv) med tid i s og vannstand i cm. Fjern så de fem linjene som lager `data` her, fra `data = np.array(` til og med `[9, 12.0]])`. Kjør utvalget med `data` fra filen.
+
+**Lagre utvalget.** Sett `utfil = "utvalg.csv"` og kjør koden. Velg **Filer**, velg `utvalg.csv` i listen og trykk **Last ned fil**. Lagre filen på maskinen før du forlater siden eller starter Python på nytt. Med `"x"` lager vi en ny fil. Får du `FileExistsError`, velg et nytt navn.
+
+**Sjekk resultatet.** Kodevinduene deler filer på siden. [Les utvalget](#measurement-csv) med `filnavn = "utvalg.csv"`. Stemmer antall rader med utskriften?
 
 **Mangler siste rad?** Utsnittet `data[1:3]` stopper før indeks 3. Skal du velge etter tid, må du sjekke tidene i første kolonne.
 :::

@@ -465,6 +465,10 @@ Quarto hoppe over kontrollen av oppgavene uten å si fra.
 velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
 når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
+Under utprøvingen av filvalg i Matematikkverksted velger `review-refs` i
+`quarto-extensions.yml` versjonen av `pyodide-interaktiv` fra
+[CTM-forslag nr. 32](https://github.com/Erasmus-CTM/pyodide-interaktiv/pull/32).
+Fjern denne innstillingen når CTM Assessment har med filvalget.
 En annen versjon kan prøves med
 `python scripts/setup.py --review-refs ctm-assessment=<full commit>`. Kontrollen
 godtar den til `ref` i `quarto-extensions.yml` endres.

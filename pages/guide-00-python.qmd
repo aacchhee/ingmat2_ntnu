@@ -2,6 +2,9 @@
 title: "Matematikkverksted"
 ctm-assessment:
   modes: false
+pyodide:
+  allowed-extensions: [csv]
+  max-file-size: 10
 ---
 
 ::: {.panel-tabset}
