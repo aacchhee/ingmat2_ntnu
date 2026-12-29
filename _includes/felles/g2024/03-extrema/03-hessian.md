@@ -268,9 +268,15 @@ $$
 h(x,y)=-x^2+bxy-y^2.
 $$
 
-Sett inn $(1,0)$ og $(0,1)$. Hvorfor kan ingen av disse målingene bestemme $b$? I det nordøstre hjørnet får vi derimot $h(1,1)=-1+b-1=b-2$.
+Sett inn $(1,0)$ og $(0,1)$. Hvorfor kan ingen av disse målingene bestemme $b$? I det nordøstre hjørnet får vi
 
-| Plate | Målt i nordøst | Hva blir $b$? |
+$$
+h(1,1)=-1+b-1=b-2.
+$$
+
+Bruk målingen i dette hjørnet til å finne $b$.
+
+| Plate | $h(1,1)$ | $b$ |
 |---|---:|---:|
 | A | $-1$ mm | $-1+2=1$ |
 | B | $+1$ mm | ? |
