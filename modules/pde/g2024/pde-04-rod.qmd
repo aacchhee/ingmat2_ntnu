@@ -6,6 +6,8 @@ Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan
 
 Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
 
+**Valgfritt måleforsøk** · [Varmeligningen som filter](#signal-filter)
+
 ::: {.panel-tabset}
 
 ## 4.1 Eulers metode {#euler}
@@ -25,6 +27,9 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 
 ## 4.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/04-rod/06-basic-python.md >}}
+
+## 4.7 Varmeligningen som filter {#signal-filter}
+{{< include /_includes/pde/g2024/04-rod/07-filter.md >}}
 
 :::
 

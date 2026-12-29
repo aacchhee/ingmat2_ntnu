@@ -6,6 +6,8 @@ En metallplate varmes langs én kant. Hvor varm blir platen i midten når vi har
 
 Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rutenett, tegne et temperaturkart og bruke kartet til å vurdere hvor en varmekilde bør plasseres.
 
+**Valgfritt måleforsøk** · [Fra randverdier til et bilde](#image-reconstruction)
+
 ::: {.panel-tabset}
 
 ## 3.1 Laplaces ligning {#laplace}
@@ -25,6 +27,9 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 
 ## 3.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/03-plate/06-basic-python.md >}}
+
+## 3.7 Fra randverdier til et bilde {#image-reconstruction}
+{{< include /_includes/pde/g2024/03-plate/07-image.md >}}
 
 :::
 

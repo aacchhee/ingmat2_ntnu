@@ -6,6 +6,8 @@ Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registre
 
 Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.
 
+**Valgfritt måleforsøk** · [To målere og en transporttid](#two-sensors)
+
 ::: {.panel-tabset}
 
 ## 5.1 En profil i bevegelse {#moving-profile}
@@ -25,6 +27,9 @@ Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal fi
 
 ## 5.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/05-flow/06-basic-python.md >}}
+
+## 5.7 To målere og en transporttid {#two-sensors}
+{{< include /_includes/pde/g2024/05-flow/07-sensors.md >}}
 
 :::
 

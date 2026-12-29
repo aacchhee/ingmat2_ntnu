@@ -6,6 +6,8 @@ Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne 
 
 Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.
 
+**Valgfritt måleforsøk** · [Derivasjon av måledata med støy](#noisy-data)
+
 ::: {.panel-tabset}
 
 ## 2.1 Gitter {#grid}
@@ -25,6 +27,9 @@ Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tet
 
 ## 2.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/02-grid/06-basic-python.md >}}
+
+## 2.7 Derivasjon av måledata med støy {#noisy-data}
+{{< include /_includes/pde/g2024/02-grid/07-noisy-data.md >}}
 
 :::
 

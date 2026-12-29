@@ -6,6 +6,8 @@ Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt ret
 
 Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
 
+**Valgfritt måleforsøk** · [En streng med drevet ende](#driven-end)
+
 ::: {.panel-tabset}
 
 ## 6.1 Utslag og hastighet {#displacement}
@@ -25,6 +27,9 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 
 ## 6.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/06-string/06-basic-python.md >}}
+
+## 6.7 En streng med drevet ende {#driven-end}
+{{< include /_includes/pde/g2024/06-string/07-driven.md >}}
 
 :::
 
