@@ -6,7 +6,7 @@ $$
 A \rightleftarrows B\qquad C\rightleftarrows D
 $$
 
-Alle tilstander har en utgående pil. Betyr det at vi kan komme fra $A$ til $D$? Før fingeren langs pilene. Etter hvert steg fra $A$ befinner vi oss fortsatt i $\{A,B\}$. Denne egenskapen kalles en **invariant**. Den utelukker $D$ uansett hvor lenge vi fortsetter.
+Alle tilstander har en utgående pil. Betyr det at vi kan komme fra $A$ til $D$? Før fingeren langs pilene. Fra $A$ kan vi bare gå til $B$, og derfra bare tilbake til $A$. Ingen pil går ut av $\{A,B\}$. Derfor når vi aldri $D$.
 
 En tabell med alle lovlige handlinger gir et endelig bevis for at hver rad har et valg, dersom tabellen gjengir reglene riktig og dekker hele domenet. Hvilken av disse forutsetningene kan koden selv kontrollere?
 

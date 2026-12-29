@@ -1,46 +1,48 @@
-### Hvilken faktor låser mønsteret?
+### Når kommer vi tilbake?
 
-Et primtall har nøyaktig to positive divisorer. Ved **primtallsfaktorisering** skriver vi for eksempel $6=2\cdot3$ og $15=3\cdot5$. Største felles divisor, $\gcd(6,15)=3$, får vi ved å ta laveste eksponent for hvert primtall. Høyeste eksponent gir minste felles multiplum, $\operatorname{lcm}(6,15)=30$. For positive $a,b$ er produktet av disse to størrelsene $ab$.
-
-**Euklids algoritme** finner største felles divisor uten faktorisering. En felles divisor av $a,b$ deler også $a-qb$. En divisor av $b$ og resten deler omvendt $a$. Bytt derfor ut paret med divisoren og resten til resten er null.
+Følg pekeren fra felt 1 med steg på 6 i et lager med 15 felt.
 
 $$
-15=2\cdot6+3,\qquad 6=2\cdot3+0.
+1\to7\to13\to4\to10\to1
 $$
 
-Siste rest ulik null er 3. Les første linje baklengs. Vi får $3=15-2\cdot6$.
+Vi treffer felt 10 etter fire steg. Etter fem steg er vi tilbake ved start. Da har vi gått $5\cdot6=30$ felt, altså to hele runder. Hvorfor kan vi hoppe over felt 2 for alltid?
 
-### Når treffer vi felt 10?
+### To tall som forklarer turen
 
-Vi må løse $1+6k\equiv10\pmod{15}$, altså $6k\equiv9\pmod{15}$. Det er det samme som $6k+15y=9$ for et heltall $y$. Gang uttrykket for 3 med 3. Vi får $9=3\cdot15-6\cdot6$. Dermed er $k=-6$ en løsning. Legger vi til 5, øker $6k$ med 30 og resten står fast. Første ikke-negative løsning blir $-6+2\cdot5=4$. Kontroller i figuren.
+Et **primtall** har nøyaktig to positive divisorer. Vi kan skrive både 6 og 15 som produkter av primtall.
 
-Hvorfor akkurat 5? For retur må $15\mid6k$. Del **også modulen** på 3. Nå må $5\mid2k$. Siden 2 og 5 ikke har felles primfaktor, må $5\mid k$. Første positive retur er etter fem steg. For $n$ felt og steg $a$ gir samme argument perioden $n/\gcd(a,n)$. Fra start $s$ kan vi nå akkurat feltene $t$ der $\gcd(a,n)\mid(t-s)$.
+$$
+6=2\cdot3,\qquad 15=3\cdot5.
+$$
 
-### Utvidet Euklid for hånd
+- **Største felles divisor** er det største positive tallet som deler begge tallene. Her er $\gcd(6,15)=3$. Både et steg og en hel runde flytter oss et multiplum av 3. Derfor kan vi aldri flytte oss akkurat ett felt fra start, selv etter mange runder.
+- **Minste felles multiplum** er det minste positive tallet som er et multiplum av begge. Her er $\operatorname{lcm}(6,15)=30$. Det er den første avstanden som utgjør både et helt antall steg og et helt antall runder.
 
-For en lengre utregning lagrer vi alle restene. Med 26 og 10 får vi
+Del 30 på steglengden 6. Vi får perioden 5. Vi kan også dele antall felt på største felles divisor. For $n$ felt og steglengde $a$ er perioden
+
+$$
+\frac{n}{\gcd(n,a)}.
+$$
+
+Forutsi perioden med 15 felt og steg på 5. Kontroller i [figuren](#buffer). Prøv deretter 7.
+
+### Finn største felles divisor for hånd
+
+**Euklids algoritme** bruker divisjon med rest. Bytt ut tallparet med tallet du delte på og resten. Stopp når resten blir null.
 
 $$
 \begin{aligned}
 26&=2\cdot10+6,\\
 10&=1\cdot6+4,\\
-6&=1\cdot4+2,\quad 4=2\cdot2.
+6&=1\cdot4+2,\\
+4&=2\cdot2+0.
 \end{aligned}
 $$
 
-Sett inn baklengs fra siste rest ulik null.
+Siste rest ulik null er 2. Dermed er $\gcd(26,10)=2$. Hvorfor virker første bytte? Et tall som deler 26 og 10, deler også resten $26-2\cdot10$. Og et tall som deler 10 og 6, deler også $2\cdot10+6$. Vi beholder altså de samme felles divisorene.
 
-$$
-\begin{aligned}
-2&=6-4=2\cdot6-10\\
- &=2(26-2\cdot10)-10\\
- &=2\cdot26-5\cdot10.
-\end{aligned}
-$$
-
-Dette er **Bézouts identitet** i et eksempel. Generelt finnes heltall $u,v$ slik at $au+bv=d$ med $d=\gcd(a,b)$ for positive $a,b$.
-
-Forutsi restene. I `a, b = b, r` regnes begge høyresidene ut før variablene endres. Bytt til 35 og 22. Skriv Bézout-koeffisientene for hånd og sjekk dem med multiplikasjon.
+Forutsi hvilke tall som står på andre linje i utskriften. I `a, b = b, r` regnes begge høyresidene ut før variablene endres. Prøv så med 15 og 6.
 
 ```{.pyodide-python}
 #| label: discrete-periods-remainders
@@ -52,16 +54,8 @@ while b != 0:
 print("Største felles divisor", a)
 ```
 
-### Fra én løsning til alle
+::: {.reading-step title="Gå i dybden · Hvilke felt kan vi nå?"}
+For positive heltall er $\gcd(n,a)\cdot\operatorname{lcm}(n,a)=na$. I primtallsfaktoriseringen bruker vi den minste eksponenten for hver primfaktor i divisoren og den største i multiplumet. Produktet får derfor med alle faktorene i $na$.
 
-En lineær **diofantisk ligning** $ax+by=c$ spør etter heltall. Hver venstreside er delelig med $d$. Hvis $d\mid c$, kan vi gange Bézouts identitet med $c/d$ og få en løsning $(x_0,y_0)$. Dermed er kravet både nødvendig og tilstrekkelig. Alle løsninger er gitt ved
-
-$$
-x=x_0+(b/d)t,\quad y=y_0-(a/d)t
-$$
-
-for $t\in\mathbb Z$. Tilsvarende har $ax\equiv c\pmod b$ løsning akkurat når $d\mid c$. Alle $x$ har da samme rest modulo $b/d$.
-
-::: {.reading-step title="Gå i dybden · Hvorfor mangler ingen løsninger?"}
-Trekk to løsninger fra hverandre og del på $d$. Da er $(a/d)(x-x_0)=-(b/d)(y-y_0)$. Siden de reduserte koeffisientene er relativt primiske, må $b/d$ dele $x-x_0$. Sett inn $x-x_0=(b/d)t$ og finn $y-y_0$. Bruk så $26x+10y=14$ til å undersøke om begge tall kan være positive.
+Sett $d=\gcd(n,a)$. Første retur kommer etter $\operatorname{lcm}(n,a)/a=n/d$ steg. Alle feltene før returen er ulike. En tidligere gjentakelse ville gitt en kortere runde. Siden alle feltene har samme rest som startfeltet ved divisjon med $d$, og det finnes akkurat $n/d$ slike felt, treffer vi alle sammen.
 :::

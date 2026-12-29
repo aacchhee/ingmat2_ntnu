@@ -2,15 +2,14 @@
 
 Et måleprogram skriver først i felt 3 i et lager med 21 felt, nummerert fra 0 til 20. Det flytter seg ni felt fram mellom hver skriving. To andre prosesser vil bruke den samme datakanalen ved minuttene $2+10i$ og $7+15j$ for ikke-negative heltall $i,j$.
 
-1. Finn perioden i lageret. Kan vi treffe felt 6 og felt 7? Bruk utvidet Euklid til å finne første treff der det finnes. Vis utregningen for hånd.
-2. Løs ligningen for samtidige starter. Oppgi første tidspunkt og alle senere tidspunkter. Hvorfor kan ikke en negativ indeks brukes?
-3. Begge prosessene bruker kanalen i to minutter. Prøv å flytte den andre starten med ett minutt. Finn så en forskyvning som fjerner all overlapp. Tegn tidslinjen rundt nærmeste passering og bevis at valget holder for hele driften.
+1. Skriv opp feltene fram til første retur. Hvor lang er perioden? Treffer vi felt 6 og felt 7? Forklar med største felles divisor.
+2. Skriv opp starttidene de første 30 minuttene. Når starter prosessene samtidig for første gang? Bruk minste felles multiplum til å finne neste treff.
 
-Forutsi utskriften. Utvid kontrollen til å sammenligne intervallene, også når den andre prosessen starter først. Undersøk en hel periode på hver side av en periodegrense.
+Forutsi hva koden skriver ut. Flytt den andre starten fra 7 til 8. Forsvinner de samtidige startene? Forklar med tallene i tidsplanen.
 
 ```{.pyodide-python}
 #| label: discrete-periods-logger
-#| task: "Kontroller feltbesøk og samtidige starter. Utvid til to minutters brukstid og begrunn en forskyvning med restklasser."
+#| task: "Kontroller feltbesøk og samtidige starter. Sammenlign start ved 7 og 8 minutter og forklar hvorfor tidsplanen gjentar seg."
 #| feedback-policy: discrete-investigation
 besok = [(3 + 9*k) % 21 for k in range(22)]
 print(besok)
@@ -20,5 +19,9 @@ for a in range(2, 91, 10):
         if a == b:
             print(a, b)
 ```
+
+::: {.reading-step title="Gå i dybden · To minutter på kanalen"}
+Begge prosessene trenger kanalen i to minutter. Er det nok å unngå samtidige starter? Endre testen i løkken slik at den oppdager overlapp. Finn en starttid som fungerer. Kontroller også overgangen til neste periode.
+:::
 
 **Forklar uten kode.** Hvilken differanse må være delelig med hvilken divisor i hvert problem? Hvorfor bruker vi minste felles multiplum i tidsplanen? Tegn de besøkte feltene med piler mellom dem. I [neste kapittel](discrete-05-graphs.qmd) kan vi følge flere mulige piler fra samme sted.

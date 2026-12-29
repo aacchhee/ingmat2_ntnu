@@ -134,32 +134,32 @@ def kollisjon(a, b, tid):
 
 #### 6. Sorter tilfellene
 
-Sorter kongruensene etter om de har en heltallsløsning. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+En peker starter i felt 0 i et lager med 15 felt. Hvilke steglengder gir besøk i alle feltene før første retur? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-periods-sort
 #| partial-credit: true
 #| tests: |
 #|   - name: riktig inndeling
-#|     answers: {valg: {"Har løsning": [a, c, e], "Ingen løsning": [b, d, f]}}
+#|     answers: {valg: {"Alle felt": [a, c, e], "Noen felt": [b, d, f]}}
 #|     expect: correct
 #|   - name: ett feilplassert kort
-#|     answers: {valg: {"Har løsning": [a, c], "Ingen løsning": [b, d, f, e]}}
+#|     answers: {valg: {"Alle felt": [a, c], "Noen felt": [b, d, f, e]}}
 #|     expect: partial
 #|   - name: motsatt inndeling
-#|     answers: {valg: {"Har løsning": [b, d, f], "Ingen løsning": [a, c, e]}}
+#|     answers: {valg: {"Alle felt": [b, d, f], "Noen felt": [a, c, e]}}
 #|     expect: wrong
 Legg hvert kort i riktig kolonne.
 
-::: {.parsons #valg columns="Har løsning|Ingen løsning"}
-- a: $4x\equiv 2\pmod 6$
-- b: $4x\equiv 3\pmod 6$
-- c: $5x\equiv 1\pmod 7$
-- d: $6x\equiv 4\pmod 9$
-- e: $8x\equiv 0\pmod 4$
-- f: $9x\equiv 2\pmod 6$
+::: {.parsons #valg columns="Alle felt|Noen felt"}
+- a: Steg på 2 felt
+- b: Steg på 3 felt
+- c: Steg på 4 felt
+- d: Steg på 5 felt
+- e: Steg på 7 felt
+- f: Steg på 9 felt
 :::
-#| answer: {"Har løsning": [a, c, e], "Ingen løsning": [b, d, f]}
+#| answer: {"Alle felt": [a, c, e], "Noen felt": [b, d, f]}
 ```
 
 ### 7. Feilsøking {#debugging}

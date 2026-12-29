@@ -2,7 +2,7 @@
 
 Et program lagrer én måling om gangen. Skrivepekeren starter i felt 1 og går seks felt fram etter hver lagring. Feltene heter 0 til 14. Etter felt 14 kommer felt 0. Skriv de første seks feltnumrene. Vil programmet noen gang skrive i felt 2?
 
-Ved **divisjon med rest** skriver vi $a=nq+r$ med heltall $q,r$ og $0\le r<n$ for $n>0$. For eksempel er $19=15\cdot1+4$. Vi skriver $19\equiv4\pmod{15}$. To tall er **kongruente** modulo $n$ når differansen er delelig med $n$. Vi skriver $n\mid b$ når $b=nk$ for et heltall $k$.
+Ved **divisjon med rest** skriver vi $a=nq+r$ med heltall $q,r$ og $0\le r<n$ for $n>0$. For eksempel er $19=15\cdot1+4$. Pekeren havner altså i felt 4. Å regne med slike rester kalles **modulær aritmetikk**. Når resten er null, sier vi at $n$ deler $a$ og skriver $n\mid a$.
 
 Etter $k$ steg er posisjonen resten av $1+6k$ ved divisjon med 15. Velg steglengde 6 i figuren. Forutsi hva som endrer seg med 5 og 7. Tell antall ulike felt før første gjentakelse.
 
@@ -21,9 +21,9 @@ for k in range(16):
 
 ### Regn med rester
 
-Vi kan legge sammen, trekke fra og gange før eller etter at vi tar resten. For eksempel gir $19\cdot17$ samme rest som $4\cdot2$ modulo 15. Bytter vi 19 med 4, endres produktet med et multiplum av 15.
+Fra felt 13 går vi seks steg til felt 4. Fra felt 4 går vi seks steg til felt 10. Vi får samme svar om vi tar begge stegene i ett regnestykke. Da er $13+2\cdot6=25$, som gir rest 10 ved divisjon med 15. Hvorfor kan vi trekke fra en hel runde underveis?
 
-Vi kan ikke alltid dele på samme måte. $2\cdot1\equiv2\cdot4\pmod 6$, men $1$ og $4$ har ulike rester modulo 6. Hva gikk galt?
+Vi kan også gange med rester. Ved divisjon med 15 gir $19\cdot17$ samme rest som $4\cdot2$. Bytt først ut 19 med 4. Hvor mange hele runder forsvinner fra produktet?
 
 ```{.math-exercise}
 #| label: discrete-periods-negative

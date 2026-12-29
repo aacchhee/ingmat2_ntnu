@@ -1,3 +1,5 @@
+Begynn med oppgave 1–3 og 6. Velg deretter et eksempel med minnefelt eller en tidsplan. Oppgave 5 er en ekstra utfordring.
+
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
 
 #### 1. Negativ dividend
@@ -18,22 +20,22 @@ Skriv $-53=7q+r$ med $0\le r<7$. Finn $q$ _[-8] og $r$ _[3].
 Faktoriser 84 og 90. Finn største felles divisor _[6] og minste felles multiplum _[1260]. Kontroller produktet.
 ```
 
-#### 3. Utvidet Euklid
+#### 3. Euklids algoritme
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-gcd
-#| field-labels: Største felles divisor, Koeffisient for 47, Koeffisient for 18
+#| field-labels: Første rest, Største felles divisor
 #| partial-credit: true
-Bruk Euklids algoritme på 47 og 18. Finn største felles divisor $d$ _[1]. Skriv $47u+18v=d$ med $0\le u<18$. Finn $u$ _[5] og $v$ _[-13]. Vis tilbakesettingen.
+Bruk Euklids algoritme på 47 og 18. Hva er resten i første divisjon? _[11] Fortsett til du får rest null. Hva er største felles divisor? _[1]
 ```
 
-#### 4. Alle heltallsløsninger
+#### 4. Hvor mange pakker?
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-linear
-#| field-labels: Minste ikke-negative x, Tilsvarende y, Steg i x
+#| field-labels: Antall små pakker, Antall store pakker
 #| partial-credit: true
-Løs $14x+21y=35$. Gi den løsningen med minste ikke-negative $x$ _[1] og tilhørende $y$ _[1]. Hva er minste positive endring i $x$ mellom løsninger? _[3] Skriv alle par med en heltallsparameter.
+Skruer leveres i pakker med 14 eller 21 skruer. Du trenger akkurat 35. Skriv $14x+21y=35$ og prøv mulige antall store pakker. Hvor mange små pakker _[1] og store pakker _[1] trenger du? Forklar hvorfor det bare finnes én løsning med ikke-negative heltall.
 ```
 
 #### 5. Kun positive løsninger
@@ -45,13 +47,13 @@ Løs $14x+21y=35$. Gi den løsningen med minste ikke-negative $x$ _[1] og tilhø
 Finn alle løsninger av $5x+7y=71$ der begge heltall er strengt positive. Hvor mange par får du? _[2] Hva er største mulige $x$? _[10]
 ```
 
-#### 6. Lineær kongruens
+#### 6. Klokka går rundt
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-modular
-#| field-labels: Minste løsning, Antall rester
+#| field-labels: Hele døgn, Klokkeslett i hele timer
 #| partial-credit: true
-Løs $14x\equiv 8\pmod{20}$. Oppgi minste ikke-negative løsning _[2] og antallet løsninger i $\{0,\ldots,19\}$ _[2]. Begrunn hvorfor $14x\equiv 9\pmod{20}$ er umulig.
+En test starter klokka 19 og varer i 32 timer. Regn med døgn på 24 timer. Hvor mange hele døgn varer testen? _[1] Hva viser en 24-timersklokke når testen slutter? _[3] Skriv timetallet fra 0 til 23.
 ```
 
 #### 7. Perioden i et lager

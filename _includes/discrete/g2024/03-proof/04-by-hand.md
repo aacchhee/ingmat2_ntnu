@@ -1,3 +1,5 @@
+Start med oppgave 1–4. Bruk oppgave 8 til å øve på lovlige steg. Oppgave 5–7 er valgfrie og hører til [fordypningen om bevis](#proofs).
+
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
 
 #### 1. Rett domene
@@ -31,9 +33,8 @@ La $n$ være et heltall fra 0 til 8. Neger «for alle $n$ gjelder $n>2\to n^2>16
 
 ```{.math-exercise}
 #| label: discrete-proof-hand-direct
-#| field-labels: Koeffisient for a, Koeffisient for b, Konstantledd
-#| partial-credit: true
-La $m=2a+1$ og $n=2b$ for heltall $a,b$. Skriv $3m+2n=2k+1$. Bestem $k$ på formen $ua+vb+c$. Finn $u$ _[3], $v$ _[2] og $c$ _[1]. Fullfør beviset for at summen alltid er oddetall.
+#| field-labels: Tall i parentesen
+La $n=2k+1$ være et oddetall. Skriv summen av $n$ og det neste oddetallet som $2(2k+c)$. Finn $c$ _[2]. Forklar hvorfor summen alltid er partall.
 ```
 
 #### 5. Bevis ved tilfeller
