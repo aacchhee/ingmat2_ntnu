@@ -4,7 +4,11 @@ Ved en fast ende må summen av den innkommende og den reflekterte bølgen være 
 
 Bølgeligningen er **lineær**. Legger vi sammen to løsninger, får vi en ny løsning. Derfor kan vi legge sammen utslagene til den innkommende og den reflekterte bølgen i hvert punkt.
 
-### Følg toppene i animasjonen
+På en streng som er 10 m lang, slipper vi en topp fra ro midt på strengen. Bølgefarten er 1 m/s. Når vil de to delene møtes igjen i midten? Hvilket fortegn venter du?
+
+::: {.reading-step title="Gå i dybden · Se refleksjonen ved to faste ender"}
+
+#### Følg toppene i animasjonen
 
 For å se bevegelsen bedre bruker vi nå $h=0{,}25$ m og $\Delta t=0{,}25$ s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.
 
@@ -51,7 +55,7 @@ else:
     plt.show()
 ```
 
-`bilder[-2]` er det nest siste bildet i listen. Når `topp = 5`, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på $-2$ cm.
+:::
 
 ### Tre forsøk med en topp
 
@@ -60,5 +64,3 @@ else:
 | [Varmeledning](pde-04-rod.qmd#hot-spot) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
 | [Transport](pde-05-flow.qmd#inflow-outflow) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
 | Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og hastighet på tvers. |
-
-I tillegg må vi vite hva som skjer ved grensene. I staven gir vi temperaturen i endene som **randverdier**, eller vi lar en ende være **isolert**. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](pde-03-plate.qmd#laplace) trengte vi ingen starttid i det hele tatt.

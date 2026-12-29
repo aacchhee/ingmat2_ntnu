@@ -2,11 +2,16 @@
 title: "4 – Varmeligningen og Eulers metode"
 ---
 
-Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.
+**Hvor mye kan vi glatte en måleserie før vi mister det vi vil måle?**
 
-Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
+**Første økt (45 min)**
+Vi tar [ett Euler-steg](#euler), følger [en varm flekk](#hot-spot) og finner [stabilitetsgrensen](#stability). Hva skjer med en smal topp?
 
-**Valgfritt måleforsøk** · [Varmeligningen som filter](#signal-filter)
+**Andre økt (45 min)**
+Vi prøver [varmeligningen som filter](#signal-filter) på en plate i 10 min. Bruk 30 min på å velge glatting for posisjonsmålinger og teste valget på nye data. På 5 min sammenligner vi feilene i cm/s.
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -19,7 +24,7 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 ## 4.3 Stabilitet {#stability}
 {{< include /_includes/pde/g2024/04-rod/03-stability.md >}}
 
-## 4.4 Måling av feil {#error}
+## 4.4 Varmeligningen som filter {#error}
 {{< include /_includes/pde/g2024/04-rod/04-error.md >}}
 
 ## 4.5 Ukesoppgave {#weekly-problem}
@@ -27,9 +32,6 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 
 ## 4.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/04-rod/06-basic-python.md >}}
-
-## 4.7 Varmeligningen som filter {#signal-filter}
-{{< include /_includes/pde/g2024/04-rod/07-filter.md >}}
 
 :::
 

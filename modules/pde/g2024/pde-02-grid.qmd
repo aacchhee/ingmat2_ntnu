@@ -2,18 +2,23 @@
 title: "2 – Endelige differanser og Poissons ligning"
 ---
 
-Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne oss fram til temperaturene vi mangler, hvis vi vet hvor mye varme staven får tilført?
+**Gir hyppigere målinger alltid et bedre anslag for farten?**
 
-Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.
+**Første økt (45 min)**
+Vi finner tre stigningstall i [2.2](#first-derivative). Så bruker vi endringen i stigning til å beregne [temperaturer i en stav](#poisson).
 
-**Valgfritt måleforsøk** · [Derivasjon av måledata med støy](#noisy-data)
+**Andre økt (45 min)**
+Vi regner på én målefeil sammen i 15 min. Undersøk [målingene av en slede](#noisy-data) i par i 20 min. Bruk de siste 10 min til å begrunne hvilket tidssteg dere ville valgt.
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
 ## 2.1 Gitter {#grid}
 {{< include /_includes/pde/g2024/02-grid/01-mesh.md >}}
 
-## 2.2 Førstederivert {#first-derivative}
+## 2.2 Derivasjon og målestøy {#first-derivative}
 {{< include /_includes/pde/g2024/02-grid/02-first-derivative.md >}}
 
 ## 2.3 Andrederivert {#second-derivative}
@@ -27,9 +32,6 @@ Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tet
 
 ## 2.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/02-grid/06-basic-python.md >}}
-
-## 2.7 Derivasjon av måledata med støy {#noisy-data}
-{{< include /_includes/pde/g2024/02-grid/07-noisy-data.md >}}
 
 :::
 

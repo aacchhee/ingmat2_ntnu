@@ -1,6 +1,6 @@
 ### To forskjeller etter hverandre
 
-Når vi går fra venstre til høyre, endres stigningen fra $-30$ til $-10$. Det er en økning på 20. Midtpunktene i de to intervallene ligger $h$ fra hverandre. Vi deler derfor forskjellen mellom stigningstallene på $h$.
+Vi går tilbake til temperaturene 60, 30 og 20 °C med 1 cm mellom punktene. Fra venstre mot høyre endres stigningen fra $-30$ til $-10$. Det er en økning på 20. Midtpunktene i de to intervallene ligger $h$ fra hverandre. Vi deler derfor forskjellen mellom stigningstallene på $h$.
 
 $$
 \begin{aligned}

@@ -50,9 +50,9 @@ ax.legend()
 plt.show()
 ```
 
-En halvering betyr at forskjellen går fra 40 til 20 grader. Løs $e^{-\kappa k^2t}=1/2$ ved å ta logaritmen på begge sider. Du får $t=\ln(2)/(\kappa k^2)$, omtrent 4,5 sekunder. Sammenlign med utskriften og prøv tidspunktet i koden.
+**Prøv i par.** Endre tiden i listen til dere kommer innenfor 0,1 °C av temperaturen dere søker. La én lese av figuren og én kontrollere utskriften. Bytt roller og sjekk tiden ved å løse $e^{-\kappa k^2t}=1/2$. Hvorfor blir det feil å halvere 60 °C?
 
-Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#error) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
+Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#rod-check) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
 
 ### Hvorfor kan den ene enden være kald?
 

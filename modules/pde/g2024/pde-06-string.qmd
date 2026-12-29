@@ -2,11 +2,16 @@
 title: "6 – Bølgeligningen og stående bølger"
 ---
 
-Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?
+**Gir en puls og en stående bølge samme bølgefart?**
 
-Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
+**Første økt (45 min)**
+Vi bruker [utslag og hastighet](#displacement) til å ta [første tidssteg](#time-stepping). Vi forklarer [refleksjon](#reflection) og finner knutene på en streng med to faste ender.
 
-**Valgfritt måleforsøk** · [En streng med drevet ende](#driven-end)
+**Andre økt (45 min)**
+Bruk 40 min på [strengen med drevet ende](#driven-end). Planlegg selv hvordan du vil kontrollere farten på to måter. De siste 5 min sammenligner vi anslagene og diskuterer hvor presise de er.
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -19,7 +24,7 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 ## 6.3 Refleksjon {#reflection}
 {{< include /_includes/pde/g2024/06-string/03-reflection.md >}}
 
-## 6.4 Stående bølger {#standing-waves}
+## 6.4 Stående bølger og drevet ende {#standing-waves}
 {{< include /_includes/pde/g2024/06-string/04-standing-waves.md >}}
 
 ## 6.5 Ukesoppgave {#weekly-problem}
@@ -27,9 +32,6 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 
 ## 6.6 Basic python {#basicpython quiz=basic-python}
 {{< include /_includes/pde/g2024/06-string/06-basic-python.md >}}
-
-## 6.7 En streng med drevet ende {#driven-end}
-{{< include /_includes/pde/g2024/06-string/07-driven.md >}}
 
 :::
 
