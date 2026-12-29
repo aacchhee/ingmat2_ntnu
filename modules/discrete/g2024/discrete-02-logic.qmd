@@ -4,7 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan en rapport bli publisert mens den er sperret?** Oversett [kravet](#statements) til symboler. Let etter én feil i [tabellen](#truth), og undersøk hvilke [slutninger](#arguments) som holder.
+**Kan en sperret rapport bli publisert?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -12,7 +12,7 @@ foundation-modes: true
 
 ::: {.panel-tabset}
 
-## 2.1 Utsagn og vilkår {#statements}
+## 2.1 Felles start {#statements}
 {{< include /_includes/discrete/g2024/02-logic/01-statements.md >}}
 
 ## 2.2 Tabell og normalform {#truth}
@@ -21,14 +21,14 @@ foundation-modes: true
 ## 2.3 Gyldige argumenter {#arguments}
 {{< include /_includes/discrete/g2024/02-logic/03-arguments.md >}}
 
-## 2.4 Regn for hånd {#by-hand quiz=by-hand}
-{{< include /_includes/discrete/g2024/02-logic/04-by-hand.md >}}
+## 2.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/02-logic/04-weekly-problem.md >}}
 
-## 2.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g2024/02-logic/05-basic-python.md >}}
+## 2.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/02-logic/05-by-hand.md >}}
 
-## 2.6 Ukesoppgave {#weekly-problem}
-{{< include /_includes/discrete/g2024/02-logic/06-weekly-problem.md >}}
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/02-logic/06-basic-python.md >}}
 
 :::
 

@@ -1,3 +1,5 @@
+**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+
 ### Datainnsamling · To årsaker til hull i loggen
 
 Et måleprogram skriver først i felt 3 i et lager med 21 felt, nummerert fra 0 til 20. Det flytter seg ni felt fram mellom hver skriving. To andre prosesser vil bruke den samme datakanalen ved minuttene $2+10i$ og $7+15j$ for ikke-negative heltall $i,j$.

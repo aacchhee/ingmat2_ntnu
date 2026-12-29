@@ -1,3 +1,7 @@
+### Eksamenstrening med Python
+
+**Les koden på papir først.** La `rader = [[1, 0], [0, 1]]`. Følg `all(any(r) for r in rader)` innenfra. Hva skjer hvis du bytter plass på `all` og `any`?
+
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
 
 #### 1. Et predikat

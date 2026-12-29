@@ -1,3 +1,5 @@
+**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+
 ### Kan laboratoriet nøye seg med ett verktøy?
 
 Et laboratorium har filtypene 1, 2, 3, 4 og verktøyene P, Q, R. P leser 1 og 2. Q leser 2 og 3. R leser 1, 3 og 4. Lesing endrer aldri filen.

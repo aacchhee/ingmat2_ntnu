@@ -1,3 +1,7 @@
+### Eksamenstrening med Python
+
+**Les koden på papir først.** Sett `p = True` og `q = False`. Regn ut `(not p) or q` og `not (p or q)`. Finn deretter en rad der uttrykkene gir ulike svar.
+
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
 
 #### 1. To signaturer

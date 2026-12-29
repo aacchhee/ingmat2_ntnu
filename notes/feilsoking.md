@@ -91,8 +91,8 @@ oppdaterer du tabellen her.
 
 | Fane | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |
-| [discrete/g2024/01-sets/05-basic-python.md](../_includes/discrete/g2024/01-sets/05-basic-python.md) | `len(numre)` | `len(set(numre))` | 2 |
-| [discrete/g2024/02-logic/05-basic-python.md](../_includes/discrete/g2024/02-logic/05-basic-python.md) | `p and q` | `p == q` | True |
-| [discrete/g2024/03-proof/05-basic-python.md](../_includes/discrete/g2024/03-proof/05-basic-python.md) | `range(1, 5)` | `range(1, 6)` | False |
-| [discrete/g2024/04-periods/05-basic-python.md](../_includes/discrete/g2024/04-periods/05-basic-python.md) | `print(a * b)` | `print(a * b // gcd(a, b))` | 24 |
-| [discrete/g2024/05-graphs/05-basic-python.md](../_includes/discrete/g2024/05-graphs/05-basic-python.md) | `ko.pop()` | `ko.pop(0)` | B |
+| [discrete/g2024/01-sets/06-basic-python.md](../_includes/discrete/g2024/01-sets/06-basic-python.md) | `len(numre)` | `len(set(numre))` | 2 |
+| [discrete/g2024/02-logic/06-basic-python.md](../_includes/discrete/g2024/02-logic/06-basic-python.md) | `p and q` | `p == q` | True |
+| [discrete/g2024/03-proof/06-basic-python.md](../_includes/discrete/g2024/03-proof/06-basic-python.md) | `range(1, 5)` | `range(1, 6)` | False |
+| [discrete/g2024/04-periods/06-basic-python.md](../_includes/discrete/g2024/04-periods/06-basic-python.md) | `print(a * b)` | `print(a * b // gcd(a, b))` | 24 |
+| [discrete/g2024/05-graphs/06-basic-python.md](../_includes/discrete/g2024/05-graphs/06-basic-python.md) | `ko.pop()` | `ko.pop(0)` | B |

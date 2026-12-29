@@ -1,3 +1,7 @@
+### Eksamenstrening med Python
+
+**Les koden på papir først.** En kø inneholder `["B", "C"]`. Du gjør `ko.pop(0)` og legger så til D med `ko.append("D")`. Skriv køen etter hvert steg. Hva ville `ko.pop()` tatt ut først?
+
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
 
 #### 1. Grad

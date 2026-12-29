@@ -4,7 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvorfor blir noen minnefelt aldri brukt?** Følg [skrivepekeren](#buffer) med blyant. Finn perioden med [Euklids algoritme](#euclid). Prøv samme idé på [to utskriftsjobber](#schedule).
+**Hvorfor blir noen minnefelt aldri brukt?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -12,7 +12,7 @@ foundation-modes: true
 
 ::: {.panel-tabset}
 
-## 4.1 Rester og perioder {#buffer}
+## 4.1 Felles start {#buffer}
 {{< include /_includes/discrete/g2024/04-periods/01-buffer.md >}}
 
 ## 4.2 Euklids algoritme {#euclid}
@@ -21,14 +21,14 @@ foundation-modes: true
 ## 4.3 Felles skriver {#schedule}
 {{< include /_includes/discrete/g2024/04-periods/03-schedule.md >}}
 
-## 4.4 Regn for hånd {#by-hand quiz=by-hand}
-{{< include /_includes/discrete/g2024/04-periods/04-by-hand.md >}}
+## 4.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/04-periods/04-weekly-problem.md >}}
 
-## 4.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g2024/04-periods/05-basic-python.md >}}
+## 4.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/04-periods/05-by-hand.md >}}
 
-## 4.6 Ukesoppgave {#weekly-problem}
-{{< include /_includes/discrete/g2024/04-periods/06-weekly-problem.md >}}
+## 4.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/04-periods/06-basic-python.md >}}
 
 :::
 

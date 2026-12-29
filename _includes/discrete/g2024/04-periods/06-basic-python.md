@@ -1,3 +1,7 @@
+### Eksamenstrening med Python
+
+**Les koden på papir først.** Skriv de fire første verdiene av `(2 + 4*k) % 10` fra `k = 0`. Når får du 2 igjen? Begrunn uten å skrive ut flere verdier.
+
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
 
 #### 1. Finn resten
@@ -141,17 +145,17 @@ En peker starter i felt 0 i et lager med 15 felt. Hvilke steglengder gir besøk 
 #| partial-credit: true
 #| tests: |
 #|   - name: riktig inndeling
-#|     answers: {valg: {"Alle felt": [a, c, e], "Noen felt": [b, d, f]}}
+#|     answers: {valg: {"Alle felt": [a, c, e], "Bare noen felt": [b, d, f]}}
 #|     expect: correct
 #|   - name: ett feilplassert kort
-#|     answers: {valg: {"Alle felt": [a, c], "Noen felt": [b, d, f, e]}}
+#|     answers: {valg: {"Alle felt": [a, c], "Bare noen felt": [b, d, f, e]}}
 #|     expect: partial
 #|   - name: motsatt inndeling
-#|     answers: {valg: {"Alle felt": [b, d, f], "Noen felt": [a, c, e]}}
+#|     answers: {valg: {"Alle felt": [b, d, f], "Bare noen felt": [a, c, e]}}
 #|     expect: wrong
 Legg hvert kort i riktig kolonne.
 
-::: {.parsons #valg columns="Alle felt|Noen felt"}
+::: {.parsons #valg columns="Alle felt|Bare noen felt"}
 - a: Steg på 2 felt
 - b: Steg på 3 felt
 - c: Steg på 4 felt
@@ -159,7 +163,7 @@ Legg hvert kort i riktig kolonne.
 - e: Steg på 7 felt
 - f: Steg på 9 felt
 :::
-#| answer: {"Alle felt": [a, c, e], "Noen felt": [b, d, f]}
+#| answer: {"Alle felt": [a, c, e], "Bare noen felt": [b, d, f]}
 ```
 
 ### 7. Feilsøking {#debugging}

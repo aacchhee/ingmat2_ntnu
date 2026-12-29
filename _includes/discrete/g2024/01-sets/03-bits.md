@@ -34,10 +34,4 @@ for a, b, c in product([0, 1], repeat=3):
 
 **Potensmengden** $\mathcal P(S)$ består av alle delmengder av $S$. For $S=\{A,B\}$ får vi $\{\varnothing,\{A\},\{B\},\{A,B\}\}$. Hver plass i en binær tuppel sier om et element er med. Hver delmengde gir én kode og omvendt. Dermed er $|\mathcal P(S)|=2^{|S|}$ for endelige $S$.
 
-```{.math-exercise}
-#| label: discrete-sets-empty
-#| field-labels: Antall delmengder
-Hvor mange delmengder har $\varnothing$? _[1]
-```
-
 I [neste kapittel](discrete-02-logic.qmd) skal vi bruke én rad per kode til å undersøke et krav.

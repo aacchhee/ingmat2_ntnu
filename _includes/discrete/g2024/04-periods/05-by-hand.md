@@ -1,3 +1,7 @@
+### Eksamenstrening på papir
+
+Forklar hva som bestemmer perioden, og vis ett steg i Euklids algoritme.
+
 Begynn med oppgave 1–3 og 6. Velg deretter et eksempel med minnefelt eller en tidsplan. Oppgave 5 er en ekstra utfordring.
 
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
@@ -72,4 +76,12 @@ Start i felt 4 av 28 felt nummerert fra 0 og gå ti felt fram per steg. Etter hv
 #| field-labels: Første minutt, Periode
 #| partial-credit: true
 To tjenester starter ved $3+14i$ og $9+22j$ minutter, med ikke-negative heltall $i,j$. Finn første felles start _[31] minutter og perioden _[154] minutter. Kan en forskyvning på ett minutt fjerne samtidige starter? Begrunn.
+```
+
+#### 9. En negativ verdi
+
+```{.math-exercise}
+#| label: discrete-periods-negative
+#| field-labels: Rest
+Finn den ikke-negative resten av $-17$ ved divisjon med 5. _[3]
 ```

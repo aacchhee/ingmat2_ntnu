@@ -4,7 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan alle filer åpnes med samme leser?** Velg først [en leser for hver fil](#quantifiers). Prøv å [nå et bestemt format](#transitions). Begrunn deretter en påstand [uten å prøve alle tall](#proofs).
+**Kan alle filer åpnes med samme leser?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -12,7 +12,7 @@ foundation-modes: true
 
 ::: {.panel-tabset}
 
-## 3.1 Kvantorer {#quantifiers}
+## 3.1 Felles start {#quantifiers}
 {{< include /_includes/discrete/g2024/03-proof/01-quantifiers.md >}}
 
 ## 3.2 Lovlige steg {#transitions}
@@ -21,14 +21,14 @@ foundation-modes: true
 ## 3.3 Bevismetoder {#proofs}
 {{< include /_includes/discrete/g2024/03-proof/03-proofs.md >}}
 
-## 3.4 Regn for hånd {#by-hand quiz=by-hand}
-{{< include /_includes/discrete/g2024/03-proof/04-by-hand.md >}}
+## 3.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/03-proof/04-weekly-problem.md >}}
 
-## 3.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g2024/03-proof/05-basic-python.md >}}
+## 3.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/03-proof/05-by-hand.md >}}
 
-## 3.6 Ukesoppgave {#weekly-problem}
-{{< include /_includes/discrete/g2024/03-proof/06-weekly-problem.md >}}
+## 3.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/03-proof/06-basic-python.md >}}
 
 :::
 

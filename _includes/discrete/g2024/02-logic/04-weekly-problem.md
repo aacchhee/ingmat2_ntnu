@@ -1,3 +1,5 @@
+**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+
 ### Målinger · Hvilke data skal arkiveres?
 
 En måling skal arkiveres akkurat når minst én av to kalibreringer er gyldig og målingen ligger innenfor måleområdet. Kall kalibreringene $a,b$ og gyldig område $g$.

@@ -1,8 +1,6 @@
 ### Finn feilen før du retter den
 
-Systemet bruker $F=p\lor(q\land\neg s)$. Skriv åtte rader fra 000 til 111. Finn først kravkolonnen $K=(p\lor q)\land\neg s$, så kolonnen for $F$. Marker alle avvik. Bruk tabellen under til å sjekke én rad om gangen. Hva skiller 011 fra 101?
-
-{{< include /_includes/discrete/g2024/02-logic/figure.html >}}
+Systemet bruker $F=p\lor(q\land\neg s)$. Skriv åtte rader fra 000 til 111. Finn først kravkolonnen $K=(p\lor q)\land\neg s$, så kolonnen for $F$. Marker alle avvik. Kontroller mot [sannhetstabellen](#statements). Hva skiller 011 fra 101?
 
 ### Fra sanne rader til en formel
 

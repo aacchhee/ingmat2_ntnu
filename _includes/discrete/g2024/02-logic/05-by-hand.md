@@ -1,3 +1,7 @@
+### Eksamenstrening på papir
+
+Gi et moteksempel til et ugyldig argument. Pek ut premissene og konklusjonen.
+
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
 
 #### 1. Fyll ut kolonnen
@@ -70,4 +74,12 @@ La $F=(p\land q)\lor(p\land\neg q)\lor q$. På hvor mange av de fire radene er $
 #| field-labels: Mulige rader, Moteksempler
 #| partial-credit: true
 Anta $p\lor q$, $p\to r$ og $q\to r$. Hvor mange av de åtte radene gjør alle premissene sanne? _[3] Hvor mange av dem gjør $r$ usann? _[0] Gi også et argument ved tilfeller.
+```
+
+#### 9. Når brytes løftet?
+
+```{.math-exercise}
+#| label: discrete-logic-promise
+#| field-labels: Antall brudd
+Vi lover $p\to q$. I en logg står parene $(p,q)$ i rekkefølgen $00,01,10,11,10$. Hvor mange rader bryter løftet? _[2]
 ```

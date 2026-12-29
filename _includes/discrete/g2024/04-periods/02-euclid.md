@@ -59,3 +59,17 @@ For positive heltall er $\gcd(n,a)\cdot\operatorname{lcm}(n,a)=na$. I primtallsf
 
 Sett $d=\gcd(n,a)$. Første retur kommer etter $\operatorname{lcm}(n,a)/a=n/d$ steg. Alle feltene før returen er ulike. En tidligere gjentakelse ville gitt en kortere runde. Siden alle feltene har samme rest som startfeltet ved divisjon med $d$, og det finnes akkurat $n/d$ slike felt, treffer vi alle sammen.
 :::
+
+### Divisjon med rest
+
+Ved **divisjon med rest** skriver vi $a=nq+r$ med heltall $q,r$ og $0\le r<n$ for $n>0$. For eksempel er $19=15\cdot1+4$. Pekeren havner altså i felt 4. Å regne med slike rester kalles **modulær aritmetikk**. Når resten er null, sier vi at $n$ deler $a$ og skriver $n\mid a$.
+
+### Regn med rester
+
+Fra felt 13 går vi seks felt fram til 4 og deretter seks felt videre til 10. Vi får samme svar om vi tar begge stegene i ett regnestykke. Da er $13+2\cdot6=25$, som gir rest 10 ved divisjon med 15. Hvorfor kan vi trekke fra en hel runde underveis?
+
+Vi kan også gange med rester. Ved divisjon med 15 gir $19\cdot17$ samme rest som $4\cdot2$. Bytt først ut 19 med 4. Hvor mange hele runder forsvinner fra produktet?
+
+::: {.reading-step title="Gå i dybden · Hvorfor kommer vi tilbake?"}
+Blant $n+1$ besøk i $n$ felt må to ha samme nummer. Hvis besøk $i$ og $j$ er like med $i<j$, er $(j-i)$ ganger steglengden delelig med $n$. Forklar hvorfor dette også gir en retur til start. Hvilken antakelse om steglengden brukte vi?
+:::

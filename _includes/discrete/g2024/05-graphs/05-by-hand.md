@@ -1,3 +1,7 @@
+### Eksamenstrening på papir
+
+Tegn søketreet og forklar hvorfor den første veien DFS finner, kan være lengre enn nødvendig.
+
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
 
 #### 1. Grader og komplement
@@ -70,4 +74,12 @@ Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør BFS fra A med
 #| field-labels: Plass til F, Dybde til E
 #| partial-credit: true
 Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør DFS fra A med alfabetisk nabovalg. Nummerer fra 1 ved første besøk. Hvilket nummer får F? _[6] Hvor mange kanter er det fra A til E i søketreet? _[4] Tegn treet og sammenlign med en korteste vei.
+```
+
+#### 9. Tell kantene
+
+```{.math-exercise}
+#| label: discrete-graphs-degree-sum
+#| field-labels: Antall kanter
+En urettet graf har grader $3,3,2,2,2,2$. Hvor mange kanter har grafen? _[7]
 ```

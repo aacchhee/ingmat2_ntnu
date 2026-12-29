@@ -21,7 +21,7 @@ Køen behandler hele nivå $k$ før nivå $k+1$. En ny nabo ligger høyst ett st
 
 Tegn begge trærne ferdig før du velger **Neste**. Tallene viser oppdagelsesrekkefølge. Trykk på navnet på søket for å bytte metode. Steng så F og start på nytt. Er veien til E gjennom DFS-treet alltid kortest?
 
-{{< include /_includes/discrete/g2024/05-graphs/figure.html >}}
+[Kontroller trærne i figuren.](#model)
 
 **Endre én regel til.** Steng både C og F. Del nodene i to grupper slik at ingen kant krysser mellom dem. Bruk dette til å bevise at målet er uoppnåelig, slik vi gjorde med [filformatene](discrete-03-proof.qmd#transitions).
 

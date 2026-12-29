@@ -4,7 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvorfor gikk to skadde plater videre til montering?** Tegn [kontrollistene](#sets), prøv [regelen](#audit) på én plate og beskriv så [alle innstillingene](#bits) med nuller og enere.
+**Hvilke plater passerer begge kontrollene?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -12,7 +12,7 @@ foundation-modes: true
 
 ::: {.panel-tabset}
 
-## 1.1 Mengder og Venn-diagram {#sets}
+## 1.1 Felles start {#sets}
 {{< include /_includes/discrete/g2024/01-sets/01-sets.md >}}
 
 ## 1.2 Feil i kontrollen {#audit}
@@ -21,14 +21,14 @@ foundation-modes: true
 ## 1.3 Kombinasjoner {#bits}
 {{< include /_includes/discrete/g2024/01-sets/03-bits.md >}}
 
-## 1.4 Regn for hånd {#by-hand quiz=by-hand}
-{{< include /_includes/discrete/g2024/01-sets/04-by-hand.md >}}
+## 1.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/01-sets/04-weekly-problem.md >}}
 
-## 1.5 Basic python {#basicpython quiz=basic-python}
-{{< include /_includes/discrete/g2024/01-sets/05-basic-python.md >}}
+## 1.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/01-sets/05-by-hand.md >}}
 
-## 1.6 Ukesoppgave {#weekly-problem}
-{{< include /_includes/discrete/g2024/01-sets/06-weekly-problem.md >}}
+## 1.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/01-sets/06-basic-python.md >}}
 
 :::
 

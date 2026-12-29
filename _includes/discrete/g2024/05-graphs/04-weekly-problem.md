@@ -1,3 +1,5 @@
+**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+
 ### Inspeksjon · Hva om en forbindelse stenges?
 
 Et team kan gå begge veier mellom rom som deler dør. Dørene er AB, AC, BD, BE, CD, DF, EG og FG. Teamet starter i A og skal til G. Hver dør tar like lang tid.

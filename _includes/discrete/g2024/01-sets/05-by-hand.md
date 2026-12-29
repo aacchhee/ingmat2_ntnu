@@ -1,3 +1,7 @@
+### Eksamenstrening på papir
+
+Forklar hvorfor du må kjenne snittet for å telle unionen. Tegn et eksempel.
+
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
 
 #### 1. Element eller delmengde
@@ -69,4 +73,20 @@ En mengde $S$ har sju elementer, blant dem $a,b,c$. Hvor mange delmengder inneho
 #| field-labels: Minst én, Nøyaktig én
 #| partial-credit: true
 Tre lister har henholdsvis 13, 12 og 9 navn. De parvise snittene har 5, 4 og 3 navn, inkludert 2 navn i alle tre. Tegn diagrammet innenfra. Hvor mange navn står i minst én liste? _[24] I nøyaktig én? _[16]
+```
+
+#### 9. To godkjenninger
+
+```{.math-exercise}
+#| label: discrete-sets-overlap
+#| field-labels: Antall med nøyaktig én godkjenning
+Av 30 plater består 18 målprøven, 16 belastningsprøven og 7 begge. Hvor mange består nøyaktig én prøve? _[20]
+```
+
+#### 10. Den tomme mengden
+
+```{.math-exercise}
+#| label: discrete-sets-empty
+#| field-labels: Antall delmengder
+Hvor mange delmengder har $\varnothing$? _[1]
 ```

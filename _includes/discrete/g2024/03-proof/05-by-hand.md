@@ -1,3 +1,7 @@
+### Eksamenstrening på papir
+
+Vis med en tabell hvorfor rekkefølgen på to kvantorer kan endre svaret.
+
 Start med oppgave 1–4. Bruk oppgave 8 til å øve på lovlige steg. Oppgave 5–7 er valgfrie og hører til [fordypningen om bevis](#proofs).
 
 Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
@@ -69,4 +73,12 @@ Anta at et heltall $n$ oppfyller $n^2=20$. Vis hvorfor både $\lvert n\rvert\le4
 #| field-labels: Med utgang, Kan nå 4
 #| partial-credit: true
 De eneste overgangene er $1\to2$, $2\to1$, $3\to2$, $3\to4$ og $4\to3$. Hvor mange av de fire tilstandene har et lovlig steg? _[4] Hvor mange når 4 på null eller flere steg? _[2] Tegn en mengde du aldri kommer ut av.
+```
+
+#### 9. Fra start til mål
+
+```{.math-exercise}
+#| label: discrete-proof-arrows
+#| field-labels: Antall startformater
+De eneste pilene er $A\to B$, $B\to A$, $C\to D$ og $D\to C$. Fra hvor mange startformater kan vi nå $D$ med høyst to steg, medregnet null steg? _[2]
 ```

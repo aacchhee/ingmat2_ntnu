@@ -1,3 +1,5 @@
+**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+
 ### Kvalitetsrapporten · Hvor forsvant avviket?
 
 Et laboratorium tilbyr to overflater, matt og blank, på tre materialer, stål, glass og tre. Hver bestilling har også et valg om varmebehandling. Skriv en bestilling som `(materiale, overflate, varme)`. Bruk `True` for varme.

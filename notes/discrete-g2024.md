@@ -1,45 +1,35 @@
 # Diskret matematikk · IMAG2024 våren 2027
 
-[Emnebeskrivelsen for IMAG2024](https://www.ntnu.no/studier/emner/IMAG2024) og [kapitteloversikten](../modules/discrete/g2024/module.yml) er utgangspunktet. Tidsanslagene er forslag for en klasse på om lag 35 studenter. De er ikke målt i en studentgruppe.
+Gruppene arbeider med det samme EV3-prosjektet i fem uker. La dem gå direkte fra **Felles start** til prosjektet. Alle eksemplene i [kapitlene](../modules/discrete/g2024/module.yml) virker også i nettleseren uten utstyr.
 
-## Én matematikkdag i uka
+## Første time
 
-La hver student tegne eller skrive ett svar alene før de sammenligner to og to. I en gruppe på tre kan én person få i oppgave å finne moteksempler. Bytt på å forklare og å prøve i nettleseren. Be to grupper som har fått ulike svar, vise nøyaktig hvor de skiller lag.
+Bruk omtrent 20 minutter på første fane. Gi studentene fem minutter til en egen skisse, ti minutter til å sammenligne med figuren og prøve koden, og fem minutter til å forklare resultatet for en medelev. Hold gjennomgangen kort. I uke 5 kan gruppene fullføre søketrærne under prosjektarbeidet.
 
-Bruk omtrent én time i fellesskap. Gå så over til selvstendig prosjektarbeid og gruppearbeid. Ved en dag med seks undervisningstimer à 45 minutter gjenstår 210 minutter etter en felles start på 60 minutter. Bruk for eksempel 20 minutter individuelt til å formulere en regel, 160 i grupper og 30 til å sammenligne resultatene og forklare dem muntlig. Legg pauser utenom. Vanlig oppgavetrening kan gjøres hjemme eller etter prosjektarbeidet.
+La de neste 40 minuttene gå til prosjektet. Hver gruppe velger et tilfelle, skriver ned hva de tror vil skje og prøver det. Be dem ta vare på både forventet og observert resultat. Bruk resten av dagen til å undersøke avvik, endre én betingelse og prøve på nytt.
 
-| Uke | Første 15 min | Neste 25 min | Siste 20 min | Egenarbeid utenom prosjekt |
-| --- | --- | --- | --- | --- |
-| 1 | Plasser 3 og 8 i diagrammet | Test plate 2 og rett regelen i 1.2 | Finn to like koder i 1.3 og begrunn antall koder | 75–100 min |
-| 2 | Oversett publiseringskravet | Skriv åtte rader og rett én linje | Bygg DNF fra radene og avvis en ugyldig slutning | 85–110 min |
-| 3 | Velg vitner i filtabellen | Bytt kvantorer og tegn pilene i 3.2 | Neger én påstand og før ett direkte bevis | 75–90 min |
-| 4 | Følg pekeren for hånd | Utfør Euklid med 15 og 6 og finn perioden | Sammenlign start ved 5, 6 og 7 minutter | 80–105 min |
-| 5 | Lag grafen fra bitene | Tegn BFS-treet og DFS-treet | Steng F og forsvar den nye avstanden | 100–135 min |
-
-**To økter à 45 minutter.** Bruk de første 40 minuttene fra tabellen og la hvert par levere en forutsigelse de siste fem minuttene. Begynn neste økt med kontroll av forutsigelsen. Bruk 15 minutter på et nytt tilfelle fra tabellen nedenfor, 20 på avslutningen i tabellen over og fem på en individuell forklaring. Da gjenstår 180 minutter til prosjektet på en dag med seks undervisningstimer.
-
-| Uke | Nytt tilfelle i andre økt | Spørsmål før gruppa går videre |
-| --- | --- | --- |
-| 1 | Legg 6 til skadelisten | Hvorfor kan like antall skjule en feil? |
-| 2 | Prøv å fjerne ett ledd i full DNF | Hvilken rad avgjør om leddet trengs? |
-| 3 | Legg til B → C | Hva endret seg selv om hver rad fortsatt har et valg? |
-| 4 | Finn perioden med 15 felt og steg på 7 | Hvorfor besøker vi nå alle feltene? |
-| 5 | La én forbindelse ta åtte sekunder | Hva minimerer BFS nå? |
-
-## Avgrensning og vurdering
-
-For nybegynnere er én riktig forutsigelse med begrunnelse viktigere enn å rekke alle vinduene. La dem bruke de ferdige figurene og endre én verdi i en kjørbar celle. Hold ekstra forklaringer lukket første gang. I uke 3 holder det med ett direkte bevis og ett moteksempel. I uke 4 bruker vi vanlig divisjon med rest, Euklids algoritme og en tidslinje. La studentene tegne én hel periode før de åpner koden. I uke 5 kan den som strever med kø og stabel, bruke papirlapper og sjekke ett steg av gangen.
-
-Anslaget for egenarbeid dekker utvalgte håndoppgaver (30–50 min), kodeøving (15–30 min) og ukesoppgaven med kort skriftlig begrunnelse (30–65 min). Det forutsetter at studentene velger oppgaver etter behov. Å fullføre alt inkludert fordypning vil ta lengre tid. Begynn med disse håndoppgavene i fane 4 i hvert kapittel.
-
-| Uke | Første øving | Deretter | For den som vil videre |
+| Uke | Felles start | Første steg i gruppa | Be om en kort forklaring |
 | --- | --- | --- | --- |
-| 1 | 1, 3, 4 | 6 og 7 | Tre lister og identifisering fra ufullstendige data |
-| 2 | 1, 2, 5 | 4 og 8 | Skill tre forslag med færrest mulig tester |
-| 3 | 1, 2, 3 | 4 eller 8 | Flere bevismetoder i oppgave 5–7 |
-| 4 | 1, 2, 3, 6 | 7 eller 8 | Positive løsninger i oppgave 5 og ulike brukstider |
-| 5 | 1, 2, 7 | 6 og 8 | Sammenlign ruter ved ulike kostnader |
+| 1 | Plasser plate 3 og 8 i diagrammet | Velg to egenskaper og kod to ulike tilfeller | Hva skiller et tillatt tilfelle fra et forbudt? |
+| 2 | Test rad 101 i publiseringsregelen | Prøv regelen på ett ja og ett nei | Hvilken rad avslører en feil? |
+| 3 | Finn én ener per rad i filtabellen | Tegn en tabell med tilstander og handlinger | Må samme handling virke overalt? |
+| 4 | Følg pekeren til første retur | Tegn en runde eller en tidslinje og forutsi neste gjentakelse | Hvorfor gjentar mønsteret seg? |
+| 5 | Tegn de første kantene i to søketrær | Start begge søkene i samme tilstand og endre deretter én regel | Hvorfor kan ingen kortere vei finnes? |
 
-Bruk de tre første oppgavene i Basic python som start. Be dem som blir raskt ferdige, utforme en test som skiller to plausible løsninger. Søkene skal kunne utføres og forklares på papir. Studentene trenger ikke programmere dem.
+**To økter à 45 minutter.** Bruk 20 minutter på felles start og 25 på prosjektet i første økt. Begynn andre økt med at to grupper viser hver sin forutsigelse i fem minutter til sammen. La gruppene prøve en endring i 30 minutter. Sett av ti minutter til muntlig begrunnelse. På en dag med seks undervisningstimer gjenstår da 180 minutter til videre prosjektarbeid.
 
-En tallkontroll kan ikke vurdere et bevis. Se etter presise domener og symboler, ett etterprøvbart regnestykke eller en figur og en konklusjon som følger av arbeidet. Be hver student forklare hva et moteksempel avkrefter, og hvilke forutsetninger som må holde for at en uttømmende kontroll skal være et bevis. Samle inn ett kort resonnement per uke for å justere tempoet.
+## Når trenger studentene resten?
+
+- **Fane 2 og 3** er oppslagsstoff. Velg ett avsnitt hvis gruppa står fast. I uke 3 holder det med et direkte bevis og et moteksempel. I uke 4 bruker vi rester, vanlig Euklid og en tidslinje.
+- **Fane 4** gir en valgfri ukesoppgave i en annen sammenheng. Bruk den etter prosjektarbeidet eller som ekstraøving hjemme.
+- **Fane 5 og 6** samler eksamenstreningen. Begynn på papir. La hver student forklare én utregning og forutsi ett koderesultat før de sjekker svaret. Et riktig tall alene viser ikke om beviset holder.
+
+| Uke | Regn for hånd · fane 5 | Basic python · fane 6 | Anslått egenarbeid |
+| --- | --- | --- | --- |
+| 1 | 1, 3, 4 og 6 | 1–3 og 5 | 45–65 min |
+| 2 | 1, 2, 4 og 5 | 1–3 og 5 | 50–70 min |
+| 3 | 1–4 eller bytt ut 4 med 8 | 1–3 og 5 | 40–60 min |
+| 4 | 1–3, 6 og enten 7 eller 8 | 1–3 og 4 | 50–70 min |
+| 5 | 1, 2, 7 og 8 | 1–3 og 5 | 55–80 min |
+
+Anslagene gjelder bare utvalget i tabellen, uten prosjekt, ukesoppgave og fordypning. De er ikke målt i en studentgruppe. Bruk de første individuelle besvarelsene til å justere tempoet. Se [emnebeskrivelsen](https://www.ntnu.no/studier/emner/IMAG2024) for læringsutbyttet.

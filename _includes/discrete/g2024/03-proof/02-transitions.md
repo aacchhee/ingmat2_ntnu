@@ -24,8 +24,22 @@ for f in formater:
 
 Fjern pilen fra $B$ til $A$. Forutsi hvilken rad som endres. Sett pilen tilbake og legg til $B\to C$. Endres utskriften nå? Tegn en vei til målet. I [kapittel 5](discrete-05-graphs.qmd#search) undersøker vi alle veiene systematisk.
 
-```{.math-exercise}
-#| label: discrete-proof-arrows
-#| field-labels: Antall startformater
-De eneste pilene er $A\to B$, $B\to A$, $C\to D$ og $D\to C$. Fra hvor mange startformater kan vi nå $D$ med høyst to steg, medregnet null steg? _[2]
-```
+### Hva betyr symbolene i filtabellen?
+
+Tre filer $A,B,C$ skal åpnes. Vi har to programmer $X,Y$. Predikatet $L(f,p)$ betyr «program $p$ kan lese fil $f$». Et **predikat** blir et utsagn når vi setter inn verdier for de frie variablene. Domenene er $F=\{A,B,C\}$ og $P=\{X,Y\}$. Relasjonen $L$ er mengden av par i $F\times P$ som gir sant.
+
+$\forall$ er **allkvantoren** og $\exists$ er **eksistenskvantoren**. Et konkret valg som virker, er et **vitne**. For det første utsagnet kan vi vise til $X,X,Y$ i radrekkefølge. For å avvise det andre må vi utelukke begge programmer. Hvilken fil feller hvert av dem?
+
+### Hva må til for å avkrefte påstanden?
+
+«Ikke alle» betyr «minst én som ikke». «Det finnes ingen» betyr «alle mangler». Hver gang negasjonen passerer en kvantor, bytter kvantoren type. Dermed er negasjonen av første påstand
+
+$$
+\exists f\in F\;\forall p\in P\;\neg L(f,p).
+$$
+
+Det krever en hel nullrad. Neger nå andre påstand. Bruk [De Morgans lover](discrete-02-logic.qmd#arguments) på én rad for å forklare kvantorbyttet.
+
+::: {.reading-step title="Gå i dybden · Tomt domene"}
+Fjern alle filene. En påstand om alle filer mangler nå moteksempel. En påstand om at det finnes en fil mangler vitne. Forutsi `all([])` og `any([])`. Hva blir de to utsagnene når både filene og programmene forsvinner?
+:::
