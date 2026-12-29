@@ -6,13 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Uke 2 · Hvilken sti har den bratteste kneika?**
-
-**Forelesning · 45 min**
-Vi går [én meter på skrå](#map-step), finner [to stigningstall](#slope-measurements) og samler dem i [gradienten](#gradient-at-point). De siste 10 minuttene skiller vi mellom [endring per meter og per sekund](#moving-point).
-
-**Veiledet arbeid · 45 min**
-Finn [fire naboer](#measured-gradient) sammen (10 min). Skriv koden for nord og prøv [en forutsigelse](#height-prediction). Velg så [stier](#path-slope), [retning](#choose-direction) eller [ulike enheter](#different-units) i par (25 min til sammen). Begrunn valget med tall og enheter (10 min).
+**Hvilken sti har den bratteste kneika?** Fra [fire nabohøyder](#measured-gradient) kan vi anslå gradienten og sammenligne [to stier](#path-slope). Den samme metoden kan hjelpe oss å [rette en plate mot lyset](#choose-direction) eller [velge innstillingene på et transportbånd](#different-units).
 :::
 
 ::: {.modes}

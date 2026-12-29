@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 
 
 def run_examples(tab, start, edits=None):
-    """Start at the experiment, just as a student following a link from the lecture would."""
+    """Run the experiment from its anchor without relying on earlier windows in the tab."""
     path = ROOT / "_includes/felles/g2024" / tab
     scope = {}
     text = path.read_text(encoding="utf-8")

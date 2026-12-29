@@ -6,13 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Uke 1 · Hvor på tomta er det høyest?**
-
-**Forelesning · 45 min**
-Vi måler [skålen](#several-variables), tegner et [snitt](#vertical-sections) og ser en [nivåkurve](#level-curves) ovenfra. De siste 10 minuttene bruker vi to kjente høyder til å [kalibrere kartet](#measured-surface).
-
-**Veiledet arbeid · 45 min**
-Finn én høyde sammen i Python (15 min). Tegn [to profiler](#grid-profiles), [gjenta målingen](#repeat-profile) og les [kartet](#terrain-map) i par (20 min). Vis hvor dere vil måle på nytt og hva dere vil holde av til kontroll (10 min).
+**Hvor på tomta er det høyest?** Et [snitt](#vertical-sections) viser terrenget fra siden. På et [kart](#terrain-map) ser vi høydene ovenfra. Hvor mye kan vi vite om bakken mellom de 20 punktene i [måletabellen](#measured-surface)?
 :::
 
 ::: {.modes}

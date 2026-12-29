@@ -2,7 +2,7 @@
 
 Før kommunen bestemmer seg for asfalt eller et nytt sluk, får dere gjøre fire målinger til. Hvor vil dere måle for å finne bunnen av søkket?
 
-I [uke 2](felles-02-partials.qmd#bike-slopes) trakk vi rette linjer mellom merkene. Men en buet vei kan ha bunnen **mellom** to merker. Bruk første del av dobbeltimen til å prøve flere kurver på de fem opprinnelige målingene. I andre del velger dere hvor målelaget skal gå. Kjør vinduene ovenfra og ned i denne fanen.
+I [uke 2](felles-02-partials.qmd#bike-slopes) trakk vi rette linjer mellom merkene. Men en buet vei kan ha bunnen **mellom** to merker. Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Flytt bunnen
 

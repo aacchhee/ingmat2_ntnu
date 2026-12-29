@@ -2,7 +2,7 @@
 
 Asfaltlaget vil bruke en to meter lang føringsskinne for å forme kanten av sykkelveien. Skinnen består av rette stykker som kan vinkles der de møtes på en støtte. Hvor mange støtter trenger vi for å følge en buet vei med høyst 1 mm feil?
 
-Bruk første del av dobbeltimen til å finne ut hvor langt vi kommer med en vannrett linje. I andre del får dere plassere støttene selv og la skinnen skrå. Kjør vinduene ovenfra og ned i denne fanen.
+Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Les av laseren
 

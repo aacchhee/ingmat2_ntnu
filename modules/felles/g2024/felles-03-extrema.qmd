@@ -6,13 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Uke 3 · Kan vi ha gått forbi toppen?**
-
-**Forelesning · 45 min**
-Vi undersøker [vannrette tangentplan](#zero-gradient), skiller en [sadel fra en topp](#second-derivative-test) og sjekker [randen](#survey-edge). De siste 10 minuttene lager vi [et anslag for et nytt sted](felles-04-taylor.qmd#prediction-errors).
-
-**Veiledet arbeid · 45 min**
-Fortsett i [kapittel 4](felles-04-taylor.qmd#check-heights). Ta med anslaget før dere ser på kontrollmålingene. Etterpå skal hver av dere kunne forklare én grunn til at anslaget bommet.
+**Kan vi ha gått forbi toppen?** Et [vannrett tangentplan](#zero-gradient) kan skjule en [sadel](#second-derivative-test). Og hva om den største målte høyden ligger på [randen av tomta](#survey-edge)?
 :::
 
 ::: {.modes}

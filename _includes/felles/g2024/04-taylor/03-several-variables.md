@@ -176,7 +176,7 @@ else:
     print("Endring (°C)", round(endring, 3))
 ```
 
-Tilbake til [to innstillinger i uke 2](felles-02-partials.qmd#different-units).
+Tilbake til [de to innstillingene på transportbåndet](felles-02-partials.qmd#different-units).
 
 ### Andre orden · hva mangler i planet? {#second-order-several}
 

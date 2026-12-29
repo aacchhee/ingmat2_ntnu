@@ -6,16 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Uke 3 · Hvor langt kan vi stole på et tangentplan?**
-
-**Siste 10 min av forelesningen i [kapittel 3](felles-03-extrema.qmd#survey-edge)**
-Vi bruker [planet](#tangent-plane) til å [anslå to høyder](#prediction-errors). Skriv ned begge før dere måler.
-
-**Veiledet arbeid · 45 min**
-Regn ut ett [avvik](#check-heights) sammen (5 min). Kontroller begge anslagene i par, endre én måling og [vurder feilen](#measurement-error) (30 min). Bruk de siste 10 minuttene på [tre målinger før PDE](felles-02-partials.qmd#row-curvature).
-
-**Til egen øving**
-Bruk [Taylorpolynomet](#any-degree) og [feilgrensen](#error-bounds) til å forklare hva som skjer når vi halverer steget.
+**Hvor langt kan vi stole på et tangentplan?** Når vi kjenner formelen for flaten, kan vi undersøke [feilen i tilnærmingen](#second-order-several). På stien har vi bare målinger. Der kan vi [prøve anslaget på to avstander](#prediction-errors) og undersøke [hva avviket skyldes](#measurement-error).
 :::
 
 ::: {.modes}

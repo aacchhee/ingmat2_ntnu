@@ -2,7 +2,7 @@
 
 Kommunen vil slippe å tømme dammen etter hvert regnskyll. Det ligger allerede et sluk 1 m fra starten av feltet. Kan vi få vannet til å renne dit ved å legge litt ny asfalt ved 2 m?
 
-Bruk første del av dobbeltimen til å prøve ut ulike tykkelser på asfalten. I andre del skal dere velge en løsning som tåler at maskinen bommer litt. Kjør vinduene ovenfra og ned i denne fanen.
+Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Flytt ett merke
 
