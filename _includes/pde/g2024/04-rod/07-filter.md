@@ -48,13 +48,16 @@ def glatt(signal, r, m):
 sted_mm = np.arange(17)  # Sted langs platen
 tykkelse = [0, 0, 6, 0, 2, 5, 8, 6, 4, 6, 8, 5, 2, 0, 0, 0, 0]
 m = 3
-fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 for n, stil in [(0, "o:"), (m, "s-"), (12, "--")]:
     u = glatt(tykkelse, 0.25, n)
-    print(n, "steg, 7–9 mm:", u[7:10].round(3))
+    print(n, "steg, 7–9 mm")
+    print(u[7:10].round(3))
     ax.plot(sted_mm, u, stil, label=f"{n} steg")
-ax.set(xlabel="Sted (mm)", ylabel="Avvik (µm)", ylim=(-0.5, 9))
-ax.legend()
+ax.set(xlabel="Sted (mm)", ylabel="Avvik (µm)",
+       xticks=range(0, 17, 2), ylim=(-0.5, 9))
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 
@@ -135,14 +138,15 @@ nye_feil_mm = [0, -6, 4, 2, -3, 5, 1, -4, 2, 5, -5,
                2, -6, 4, 2, -4, 5, -3, 2, -5, 0]
 kontroll = s + np.array(nye_feil_mm)/10
 
-fig, ax = plt.subplots(figsize=(5, 3.7), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 ax.plot(t[1:-1], referanse, "k-", label="Referanse")
 for m, stil in [(0, "o:"), (valgt, "s--"), (32, "-.")]:
     v = anslag(kontroll, m)
     print(m, "steg:", round(middelfeil(v), 3), "cm/s")
     ax.plot(t[1:-1], v, stil, label=f"{m} steg")
 ax.set(xlabel="Måletid (s)", ylabel="Hastighet (cm/s)")
-ax.legend(fontsize=8)
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 

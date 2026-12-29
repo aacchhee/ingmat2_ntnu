@@ -78,16 +78,16 @@ for i in range(1, 4):
 
 indre = u[1:-1, 1:-1].reshape(9)
 direkte = np.linalg.solve(A, b)
-print("Største absolutte residual:", max(abs(A @ indre-b)))
-print("Avstand til direkte løsning:", max(abs(indre-direkte)))
-print("Største bildefeil:", np.max(abs(u-original)))
+print("Største absolutte residual:", f"{max(abs(A @ indre-b)):.2e}")
+print("Avstand til direkte løsning:", f"{max(abs(indre-direkte)):.2e}")
+print("Største bildefeil:", round(np.max(abs(u-original)), 6))
 
-fig, akser = plt.subplots(1, 2, figsize=(5, 3.2))
+fig, akser = plt.subplots(1, 2, figsize=(3.2, 2.2), dpi=80)
 for ax, data, navn in zip(akser, [u, original], ["Beregnet", "Original"]):
     ax.imshow(data, cmap="gray", vmin=0, vmax=255, interpolation="nearest")
-    ax.set(title=navn, xlabel="Kolonne", xticks=range(5), yticks=range(5))
+    ax.set(title=navn, xlabel="Kolonne", xticks=[0, 2, 4], yticks=[0, 2, 4])
 akser[0].set_ylabel("Rad")
-fig.tight_layout()
+fig.tight_layout(pad=0.5)
 plt.show()
 ```
 

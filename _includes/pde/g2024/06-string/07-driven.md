@@ -68,11 +68,13 @@ sted = 0.40
 i = round(sted/h)
 kurve = U[:, i]
 print("Topp og dal (s):", t[kurve.argmax()], t[kurve.argmin()])
-fig, ax = plt.subplots(figsize=(5, 3), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 ax.plot(t, g, "--", label="Venstre ende")
 ax.plot(t, kurve, label=f"Ved {sted} m")
-ax.set(xlabel="Tid (s)", ylabel="Utslag (cm)")
-ax.legend()
+ax.set(xlabel="Tid (s)", ylabel="Utslag (cm)",
+       xticks=np.arange(0, 1.21, 0.2))
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 
@@ -102,12 +104,13 @@ for i in range(1, len(x)-1):
     if utslag[i-1] > utslag[i] < utslag[i+1]:
         print("Lite utslag ved", round(x[i], 2), "m")
 
-fig, ax = plt.subplots(figsize=(5, 3.4), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 for rad in siste[::10]:
     ax.plot(x, rad, color="steelblue", alpha=0.45)
 ax.plot(x, utslag, "k--", label="Største |utslag|")
 ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)", xlim=(0, L))
-ax.legend(fontsize=8, loc="lower center", bbox_to_anchor=(0.5, 1))
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 

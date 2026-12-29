@@ -50,13 +50,14 @@ anslag = np.interp(gyldig-forsinkelse, t, s1)
 print("Ventet topptid (s):", t[s1.argmax()] + forsinkelse)
 print("Største anslag ved avlesning:", max(anslag))
 
-fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 ax.plot(t, s1, "o:", label="Måler 1")
 ax.plot(t, s2, "s-", label="Måler 2")
 ax.plot(t+forsinkelse, s1, "k--", label="Forskjøvet")
 ax.plot(gyldig, anslag, "kx", label="Ved avlesning")
 ax.set(xlim=(0, 6), xlabel="Tid (s)", ylabel="Fargestyrke")
-ax.legend(fontsize=8)
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 
@@ -87,7 +88,7 @@ n = 7
 h = d/n
 print("Måler 2")
 topp(t, s2)
-fig, ax = plt.subplots(figsize=(5, 3.6), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
 ax.plot(t, s2, "o:", label="Måler 2")
 ax.axhline(0.80, color="grey", linestyle=":", label="Grense")
 for nu, stil in [(1, "-"), (0.5, "--")]:
@@ -109,7 +110,8 @@ for nu, stil in [(1, "-"), (0.5, "--")]:
     print("Maks ved avlesning:", round(max(avlest), 3))
     ax.plot(t_steg, ut, stil, label=f"ν = {nu}")
 ax.set(xlabel="Tid (s)", ylabel="Fargestyrke")
-ax.legend(fontsize=8, loc="upper left")
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
 plt.show()
 ```
 
