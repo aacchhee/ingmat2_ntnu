@@ -38,7 +38,11 @@ print(data[:2])
 
 **Prøv selv.** Legg til `9;12,0` på en ny linje før de tre siste anførselstegnene. Hva endrer seg i `shape`?
 
-**Egen CSV-fil i nettleseren.** Velg **Filer → Åpne fil** over koden. Velg en UTF-8-fil med samme oppsett. Skriv navnet som vises, for eksempel `filnavn = "vann.csv"`, og kjør på nytt. Python på denne siden får en kopi. Åpner du filen to ganger, kan den nye kopien hete `vann-2.csv`.
+**Egne CSV-filer i nettleseren.** Åpne **Filer** over koden. Velg én eller flere filer med **Åpne filer**, eller dra dem inn i feltet **Slipp filer her**. Bruk UTF-8 og samme kolonner som i eksemplet. Python får en kopi av hver fil.
+
+Skriv navnet fra listen i koden, for eksempel `filnavn = "vann.csv"`, og kjør på nytt. Du kan lese en annen fil ved å endre navnet. Åpner du samme fil to ganger, kan den nye kopien hete `vann-2.csv`.
+
+**Hvor mye plass har jeg?** Hver CSV-fil kan være opptil 10 MiB. **Brukt plass** viser hvor mye av de 50 MiB du har brukt på siden. Får ikke alle filene plass, velg færre eller kryss av for kopier du vil fjerne. Velg **Slett** og bekreft. Originalene på maskinen ligger fortsatt der.
 
 **Får du `nan` i stedet for tall?** Sjekk desimaltegnet og `delimiter`. I en fil som bruker komma mellom kolonnene og punktum i tallene, bruker du `delimiter=","` og fjerner `.replace(",", ".")`.
 
@@ -82,7 +86,9 @@ if utfil:
 
 **Bruk egne målinger.** [Les CSV-filen](#measurement-csv) med tid i s og vannstand i cm. Fjern så de fem linjene som lager `data` her, fra `data = np.array(` til og med `[9, 12.0]])`. Kjør utvalget med `data` fra filen.
 
-**Lagre utvalget.** Sett `utfil = "utvalg.csv"` og kjør koden. Velg **Filer**, velg `utvalg.csv` i listen og trykk **Last ned fil**. Lagre filen på maskinen før du forlater siden eller starter Python på nytt. Med `"x"` lager vi en ny fil. Får du `FileExistsError`, velg et nytt navn.
+**Lagre utvalget.** Sett `utfil = "utvalg.csv"` og kjør koden. Åpne **Filer**, kryss av for `utvalg.csv` og velg **Last ned fil**. Med `"x"` lager vi en ny fil. Får du `FileExistsError`, velg et nytt navn.
+
+**Vil du lagre flere filer sammen?** Kryss av for originalen og utvalget, eller bruk **Velg alle**. Velg **Last ned ZIP**. Pakk ut `files.zip` på maskinen for å se CSV-filene. Last ned det du vil beholde før du forlater siden eller starter Python på nytt.
 
 **Sjekk resultatet.** Kodevinduene deler filer på siden. [Les utvalget](#measurement-csv) med `filnavn = "utvalg.csv"`. Stemmer antall rader med utskriften?
 

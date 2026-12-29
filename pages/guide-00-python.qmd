@@ -5,6 +5,7 @@ ctm-assessment:
 pyodide:
   allowed-extensions: [csv]
   max-file-size: 10
+  max-total-size: 50
 ---
 
 ::: {.panel-tabset}

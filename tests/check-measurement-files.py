@@ -1,6 +1,7 @@
 """After serving site/, run python tests/check-measurement-files.py http://localhost:8000/imag2022."""
 import os
 import sys
+import zipfile
 
 from playwright.sync_api import sync_playwright
 
@@ -20,7 +21,7 @@ def check(browser, course):
         step = page.locator(f"#{topic}[open]")
         panel = step.locator(".qpyodide-files")
         panel.locator("summary").click()
-        assert panel.locator("input").get_attribute("accept") == ".csv"
+        assert panel.locator("input[type=file]").get_attribute("accept") == ".csv"
         assert page.evaluate("document.documentElement.scrollWidth") <= 375
         return step, panel
 
@@ -33,12 +34,34 @@ def check(browser, course):
         }""", code)
         step.locator(".qpyodide-button-run").first.click()
 
+    def row(panel, name):
+        return panel.get_by_role("checkbox", name=name, exact=True)
+
+    def used(panel):
+        return panel.locator("meter").evaluate("meter => meter.value")
+
     reader, files = open_panel("measurement-csv")
+    assert files.locator("meter").evaluate("meter => meter.max") == 50 * 1024 * 1024
+    original = b"\xef\xbb\xbftid_s;nivaa_cm\r\n1;3,5\r\n2;7,512\r\n5;8,0\r\n9;1,0\r\n"
+    other = b"tid_s;nivaa_cm\n2;9,5\n"
     with page.expect_file_chooser() as event:
-        files.get_by_role("button", name="Åpne fil").click()
-    event.value.set_files({"name": "måling.csv", "mimeType": "text/csv",
-                           "buffer": b"\xef\xbb\xbftid_s;nivaa_cm\r\n1;3,5\r\n2;7,512\r\n5;8,0\r\n9;1,0\r\n"})
-    files.locator("select").select_option("måling.csv")
+        files.get_by_role("button", name="Åpne filer").click()
+    event.value.set_files([
+        {"name": "måling.csv", "mimeType": "text/csv", "buffer": original},
+        {"name": "andre.csv", "mimeType": "text/csv", "buffer": other},
+    ])
+    row(files, "måling.csv").wait_for()
+    assert used(files) == len(original) + len(other)
+    data = page.evaluate_handle("""() => {
+        const drop = new DataTransfer();
+        drop.items.add(new File(['test'], 'andre.csv'));
+        return drop;
+    }""")
+    files.dispatch_event("dragover", {"dataTransfer": data})
+    files.dispatch_event("drop", {"dataTransfer": data})
+    row(files, "andre-2.csv").wait_for()
+    assert used(files) == len(original) + len(other) + 4
+    assert page.evaluate("document.documentElement.scrollWidth") <= 375
     read = enabled["guide-python-read-csv"]
     run(reader, read.replace('filnavn = ""', 'filnavn = "måling.csv"'))
     reader.locator(".qpyodide-output-code-area").filter(has_text="7.512").wait_for()
@@ -48,17 +71,42 @@ def check(browser, course):
     select = enabled["guide-python-select-rows"]
     select = select[:select.index("data = np.array")] + select[select.index("t = data"):]
     run(selection, select.replace('utfil = ""', 'utfil = "utvalg.csv"'))
-    results.locator("select").select_option("utvalg.csv")
+    row(results, "utvalg.csv").check()
     with page.expect_download() as event:
         results.get_by_role("button", name="Last ned fil").click()
     assert event.value.suggested_filename == "utvalg.csv"
-    assert event.value.path().read_text(encoding="utf-8").splitlines() == [
+    exported = event.value.path().read_bytes()
+    assert exported.decode().splitlines() == [
         "tid_s;nivaa_cm", "2.0;7.512", "5.0;8.0",
     ]
+    row(results, "måling.csv").check()
+    with page.expect_download() as event:
+        results.get_by_role("button", name="Last ned ZIP").click()
+    assert event.value.suggested_filename == "files.zip"
+    with zipfile.ZipFile(event.value.path()) as archive:
+        assert sorted(archive.namelist()) == ["måling.csv", "utvalg.csv"]
+        assert archive.read("måling.csv") == original
+        assert archive.read("utvalg.csv") == exported
+    assert page.evaluate("document.documentElement.scrollWidth") <= 375
+
     page.evaluate("CTMNav.reveal(document.getElementById('measurement-csv'))")
     run(reader, read.replace('filnavn = ""', 'filnavn = "utvalg.csv"'))
     reader.locator(".qpyodide-output-code-area").filter(has_text="(2, 2)").wait_for()
-    print("Filvalg, innlesing, nedlasting og ny innlesing av utvalget er kontrollert.")
+    row(files, "utvalg.csv").wait_for()
+    row(files, "Velg alle").check()
+    row(files, "utvalg.csv").uncheck()
+    delete = files.get_by_role("button", name="Slett")
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    delete.click()
+    assert used(files) == len(exported) + len(original) + len(other) + 4
+    page.once("dialog", lambda dialog: dialog.accept())
+    delete.click()
+    row(files, "måling.csv").wait_for(state="detached")
+    assert used(files) == len(exported)
+    page.evaluate("CTMNav.reveal(document.getElementById('measurement-selection'))")
+    row(results, "måling.csv").wait_for(state="detached")
+    assert used(results) == len(exported)
+    print("Filvalg, dra og slipp, plassbruk, CSV, ZIP og sletting er kontrollert.")
 
 
 if __name__ == "__main__":

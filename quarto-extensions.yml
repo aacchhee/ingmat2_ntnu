@@ -7,4 +7,4 @@ plugins:
 
 # Remove this review pin when CTM Assessment includes pyodide-interaktiv PR #32.
 review-refs:
-  pyodide-interaktiv: 4ade85b0e216189ddd3716d78b70d08b56799407
+  pyodide-interaktiv: 0c678ddafb2e7d83b9531c8607ca2a24462614a2
