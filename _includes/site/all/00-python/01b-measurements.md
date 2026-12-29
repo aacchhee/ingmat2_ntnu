@@ -42,7 +42,11 @@ print(data[:2])
 
 Skriv navnet fra listen i koden, for eksempel `filnavn = "vann.csv"`, og kjør på nytt. Du kan lese en annen fil ved å endre navnet. Åpner du samme fil to ganger, kan den nye kopien hete `vann-2.csv`.
 
-**Hvor mye plass har jeg?** Hver CSV-fil kan være opptil 10 MiB. **Brukt plass** viser hvor mye av de 50 MiB du har brukt på siden. Får ikke alle filene plass, velg færre eller kryss av for kopier du vil fjerne. Velg **Slett** og bekreft. Originalene på maskinen ligger fortsatt der.
+**Hva skjer når jeg kommer tilbake?** Nettleseren tar vare på CSV-filene for dette verkstedet i samme emne og nettleserprofil. Filene er der når du laster siden på nytt eller starter Python på nytt. Kjør lesekoden igjen for å få tallene inn i `data`.
+
+**Hvor mye plass har jeg?** Hver CSV-fil kan være opptil 10 MiB. **Brukt plass** viser hvor mye av de 50 MiB du har brukt på siden. Hvis **Filer** varsler om midlertidig lagring, må du laste ned endringene før du forlater siden eller starter Python på nytt.
+
+**Deler du maskin med andre?** Andre som bruker samme nettleserprofil, kan åpne filene. Kryss av for kopiene, velg **Slett** og bekreft før du går. Da fjernes også de lagrede kopiene i nettleseren. Originalene på maskinen ligger fortsatt der.
 
 **Får du `nan` i stedet for tall?** Sjekk desimaltegnet og `delimiter`. I en fil som bruker komma mellom kolonnene og punktum i tallene, bruker du `delimiter=","` og fjerner `.replace(",", ".")`.
 
@@ -88,7 +92,7 @@ if utfil:
 
 **Lagre utvalget.** Sett `utfil = "utvalg.csv"` og kjør koden. Åpne **Filer**, kryss av for `utvalg.csv` og velg **Last ned fil**. Med `"x"` lager vi en ny fil. Får du `FileExistsError`, velg et nytt navn.
 
-**Vil du lagre flere filer sammen?** Kryss av for originalen og utvalget, eller bruk **Velg alle**. Velg **Last ned ZIP**. Pakk ut `files.zip` på maskinen for å se CSV-filene. Last ned det du vil beholde før du forlater siden eller starter Python på nytt.
+**Vil du lagre flere filer sammen?** Kryss av for originalen og utvalget, eller bruk **Velg alle**. Velg **Last ned ZIP**. Pakk ut `files.zip` på maskinen for å se CSV-filene. Ta en sikkerhetskopi av viktige målinger. Sletter du nettstedsdata, forsvinner også filene i nettleseren.
 
 **Sjekk resultatet.** Kodevinduene deler filer på siden. [Les utvalget](#measurement-csv) med `filnavn = "utvalg.csv"`. Stemmer antall rader med utskriften?
 

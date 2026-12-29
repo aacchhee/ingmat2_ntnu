@@ -4,6 +4,7 @@ ctm-assessment:
   modes: false
 pyodide:
   allowed-extensions: [csv]
+  persist-files: true
   max-file-size: 10
   max-total-size: 50
 ---

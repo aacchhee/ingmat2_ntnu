@@ -9,18 +9,26 @@ from playwright.sync_api import sync_playwright
 def check(browser, course):
     page = browser.new_page(viewport={"width": 375, "height": 812})
     page.set_default_timeout(180000)
+
+    def ready():
+        page.wait_for_function("globalThis.qpyodideStartupPhaseDone && globalThis.qpyodideCellsReady")
+
     page.goto(f"{course}/pages/guide-00-python.html#measurement-csv", wait_until="domcontentloaded")
-    page.wait_for_function("globalThis.qpyodideStartupPhaseDone && globalThis.qpyodideCellsReady")
+    ready()
     cells = page.evaluate("globalThis.qpyodideCellDetails")
     enabled = {c["options"]["label"]: c["code"] for c in cells if c["options"].get("files")}
     assert set(enabled) == {"guide-python-read-csv", "guide-python-select-rows"}
+    for cell in cells:
+        if policy := cell["options"].get("files"):
+            assert policy == {"extensions": ["csv"], "maxMiB": 10, "totalMiB": 50, "persist": True}
     assert page.locator(".qpyodide-files").count() == 2
 
     def open_panel(topic):
         page.evaluate("id => CTMNav.reveal(document.getElementById(id))", topic)
         step = page.locator(f"#{topic}[open]")
         panel = step.locator(".qpyodide-files")
-        panel.locator("summary").click()
+        if not panel.evaluate("panel => panel.open"):
+            panel.locator("summary").click()
         assert panel.locator("input[type=file]").get_attribute("accept") == ".csv"
         assert page.evaluate("document.documentElement.scrollWidth") <= 375
         return step, panel
@@ -39,6 +47,15 @@ def check(browser, course):
 
     def used(panel):
         return panel.locator("meter").evaluate("meter => meter.value")
+
+    def restored(panel, expected):
+        for name in expected:
+            row(panel, name).wait_for()
+        assert set(panel.locator(".qpyodide-files-list input").evaluate_all(
+            "inputs => inputs.map(input => input.value)"
+        )) == set(expected)
+        assert used(panel) == sum(len(data) for data in expected.values())
+        assert "lagres i denne nettleseren" in panel.inner_text()
 
     reader, files = open_panel("measurement-csv")
     assert files.locator("meter").evaluate("meter => meter.max") == 50 * 1024 * 1024
@@ -62,6 +79,11 @@ def check(browser, course):
     row(files, "andre-2.csv").wait_for()
     assert used(files) == len(original) + len(other) + 4
     assert page.evaluate("document.documentElement.scrollWidth") <= 375
+    inputs = {"måling.csv": original, "andre.csv": other, "andre-2.csv": b"test"}
+    page.reload(wait_until="domcontentloaded")
+    ready()
+    reader, files = open_panel("measurement-csv")
+    restored(files, inputs)
     read = enabled["guide-python-read-csv"]
     run(reader, read.replace('filnavn = ""', 'filnavn = "måling.csv"'))
     reader.locator(".qpyodide-output-code-area").filter(has_text="7.512").wait_for()
@@ -79,6 +101,12 @@ def check(browser, course):
     assert exported.decode().splitlines() == [
         "tid_s;nivaa_cm", "2.0;7.512", "5.0;8.0",
     ]
+    # Replace the worker without reloading the page. Include Python output in the check.
+    page.evaluate("async () => { await mainPyodide.restart(); }")
+    ready()
+    selection, results = open_panel("measurement-selection")
+    restored(results, {**inputs, "utvalg.csv": exported})
+    row(results, "utvalg.csv").check()
     row(results, "måling.csv").check()
     with page.expect_download() as event:
         results.get_by_role("button", name="Last ned ZIP").click()
@@ -106,7 +134,14 @@ def check(browser, course):
     page.evaluate("CTMNav.reveal(document.getElementById('measurement-selection'))")
     row(results, "måling.csv").wait_for(state="detached")
     assert used(results) == len(exported)
-    print("Filvalg, dra og slipp, plassbruk, CSV, ZIP og sletting er kontrollert.")
+    # A reload must not bring deleted files back. Read the remaining file in Python.
+    page.reload(wait_until="domcontentloaded")
+    ready()
+    reader, files = open_panel("measurement-csv")
+    restored(files, {"utvalg.csv": exported})
+    run(reader, read.replace('filnavn = ""', 'filnavn = "utvalg.csv"'))
+    reader.locator(".qpyodide-output-code-area").filter(has_text="7.512").wait_for()
+    print("Filvalg, dra og slipp, plassbruk, CSV, ZIP, omstart, ny innlasting og sletting er kontrollert.")
 
 
 if __name__ == "__main__":

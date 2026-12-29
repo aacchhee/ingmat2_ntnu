@@ -5,6 +5,6 @@ plugins:
   ref: 58d5821ce14d5a5aeb91c5ed7b6687d74e88c589
   path: _extensions/ctm-assessment
 
-# Remove this review pin when CTM Assessment includes pyodide-interaktiv PR #32.
+# Use the merge on release/1.10 until CTM Assessment includes pyodide-interaktiv #32.
 review-refs:
-  pyodide-interaktiv: 0c678ddafb2e7d83b9531c8607ca2a24462614a2
+  pyodide-interaktiv: 90f78688fbecd906bf087e42e6fcc7c985559b05

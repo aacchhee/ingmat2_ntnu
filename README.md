@@ -465,10 +465,14 @@ Quarto hoppe over kontrollen av oppgavene uten å si fra.
 velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
 når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
-Under utprøvingen av filvalg i Matematikkverksted velger `review-refs` i
-`quarto-extensions.yml` versjonen av `pyodide-interaktiv` fra
-[CTM-forslag nr. 32](https://github.com/Erasmus-CTM/pyodide-interaktiv/pull/32).
-Fjern denne innstillingen når CTM Assessment har med filvalget.
+
+`review-refs` i `quarto-extensions.yml` velger versjonen av `pyodide-interaktiv`
+der [filstøtten ble flettet inn i release/1.10](https://github.com/Erasmus-CTM/pyodide-interaktiv/commit/90f78688fbecd906bf087e42e6fcc7c985559b05).
+Fjern denne innstillingen når CTM Assessment selv har med denne endringen.
+Bare Matematikkverksted bruker `persist-files: true`. De to kodevinduene for
+CSV-filer i Måledata viser **Filer** og deler arbeidsmappe med resten av siden.
+Nettleseren lagrer CSV-filene for dette emnet uavhengig av lagrede svar.
+
 En annen versjon kan prøves med
 `python scripts/setup.py --review-refs ctm-assessment=<full commit>`. Kontrollen
 godtar den til `ref` i `quarto-extensions.yml` endres.
