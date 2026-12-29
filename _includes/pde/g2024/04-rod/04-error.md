@@ -156,13 +156,13 @@ Prøv `tau = 2`. Hvilken vekt får du med fire steg? Avtakende forskjeller ved f
 
 ### Hvor nøyaktig er Euler på staven? {#rod-check}
 
-På staven fra uke 1 kan vi kontrollere feilen mot en kjent løsning. For glatte løsninger og stabile steg er feilbidragene vanligvis av størrelsesorden $\Delta t$ og $h^2$. Flere tidssteg alene fjerner ikke feilen i rom.
+På staven fra kapittel 1 kan vi kontrollere feilen mot en kjent løsning. For glatte løsninger og stabile steg er feilbidragene vanligvis av størrelsesorden $\Delta t$ og $h^2$. Flere tidssteg alene fjerner ikke feilen i rom.
 
 ::: {.reading-step title="Gå i dybden · Kontroller mot den nøyaktige temperaturen"}
 
 #### En løsning vi kjenner
 
-Vi går tilbake til [staven fra uke 1](pde-01-readings.qmd#initial-boundary). Lengden er 4 cm, begge endene holdes på 20 °C og $\kappa=0{,}25$ cm²/s. Med $k=\pi/4$ og $b=\kappa k^2$ er den nøyaktige løsningen
+Vi går tilbake til [staven fra kapittel 1](pde-01-readings.qmd#initial-boundary). Lengden er 4 cm, begge endene holdes på 20 °C og $\kappa=0{,}25$ cm²/s. Med $k=\pi/4$ og $b=\kappa k^2$ er den nøyaktige løsningen
 
 $$
 u(x,t)=20+40e^{-bt}\sin(kx).

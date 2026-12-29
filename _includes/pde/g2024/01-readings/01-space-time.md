@@ -1,6 +1,6 @@
 ### To måter å lese samme tabell på
 
-En stav er 4 cm lang og holder først 20 °C. Fra $t=0$ holder vi venstre ende på 60 °C og høyre på 20 °C. Tabellen viser beregnede temperaturer i °C med $\kappa=0{,}25$ cm²/s. I [uke 4](pde-04-rod.qmd#euler) lager vi tabellen selv.
+En stav er 4 cm lang og holder først 20 °C. Fra $t=0$ holder vi venstre ende på 60 °C og høyre på 20 °C. Tabellen viser beregnede temperaturer i °C med $\kappa=0{,}25$ cm²/s. I [kapittel 4](pde-04-rod.qmd#euler) lager vi tabellen selv.
 
 | Tid | 0 cm | 1 cm | 2 cm | 3 cm | 4 cm |
 |:---|---:|---:|---:|---:|---:|
@@ -31,4 +31,4 @@ print("Temperatur i grader:", tabell[t][x])
 print("Hele staven:", tabell[t])
 ```
 
-Bytt til `x = 2` og `t = 1`. Pek på riktig rute før du kjører igjen. Forklar for sidemannen hvorfor $u(1,2)$ og $u(2,1)$ gir ulike temperaturer.
+Bytt til `x = 2` og `t = 1`. Pek på riktig rute før du kjører igjen. Forklar hvorfor $u(1,2)$ og $u(2,1)$ gir ulike temperaturer.

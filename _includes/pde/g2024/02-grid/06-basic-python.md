@@ -262,7 +262,7 @@ def stavtemperatur(L, n, venstre, hoyre, q):
 ```
 #### 6. Differanser og nøyaktighet
 
-Uttrykkene nedenfor ligner dem du har programmert denne uken. Sorter dem etter hva de anslår og hvor nøyaktige de er.
+Uttrykkene nedenfor ligner dem du har programmert i dette kapitlet. Sorter dem etter hva de anslår og hvor nøyaktige de er.
 
 ```{.math-exercise}
 #| label: pde-grid-difference-orders

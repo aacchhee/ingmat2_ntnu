@@ -44,4 +44,4 @@ print("Temperatur i midten:", u[4])
 
 I denne modellen fordeles varmen over én rute med areal $h^2$. Hvis vi endrer gitteret og vil beholde samme effekt, må vi holde $qh^2$ fast.
 
-Her har vi regnet på temperaturen etter lang ventetid. I [neste uke](pde-04-rod.qmd#euler) skal vi følge oppvarmingen og avkjølingen underveis.
+Her har vi regnet på temperaturen etter lang ventetid. I [neste kapittel](pde-04-rod.qmd#euler) skal vi følge oppvarmingen og avkjølingen underveis.

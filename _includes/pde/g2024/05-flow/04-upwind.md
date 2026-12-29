@@ -2,7 +2,7 @@
 
 Røret har målepunkter med avstand $h$. Vannet beveger seg mot høyre med hastighet $c>0$. I løpet av $\Delta t$ sekunder forflytter det seg $c\Delta t$ meter. Vi må altså se $c\Delta t$ meter **til venstre** for å finne fargen som snart kommer til punkt $i$.
 
-Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Som i [uke 4](pde-04-rod.qmd#euler) teller $i$ punkter og $j$ tidssteg i $u_i^j$. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
+Vi kaller $\nu=c\Delta t/h$ for **couranttallet**. Som i [kapittel 4](pde-04-rod.qmd#euler) teller $i$ punkter og $j$ tidssteg i $u_i^j$. Hvis $0\leq\nu\leq1$, ligger stedet mellom punkt $i-1$ og punkt $i$. Trekker vi en rett linje mellom de to gamle verdiene, får vi
 
 $$
 u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.

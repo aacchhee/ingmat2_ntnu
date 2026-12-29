@@ -76,9 +76,9 @@ for k in [1, 2]:
         print(navn, f"{fram:7.2f} {bak:6.2f} {sentral:7.2f}")
 ```
 
-**Prøv i par.** Velg hver deres tidssteg. Regn ut den sentrale differansen fra målingene for hånd og sammenlign feilene. Endre `1.337` til `1.325`. Hvilket anslag ved $h=0{,}1$ s er uendret, og hvorfor?
+**Prøv selv.** Velg to ulike tidssteg. Regn ut den sentrale differansen fra målingene for hånd og sammenlign feilene. Endre `1.337` til `1.325`. Hvilket anslag ved $h=0{,}1$ s er uendret, og hvorfor?
 
-Hvilket tidssteg ville dere valgt for disse målingene? Begrunn svaret med feil i m/s. I [kapittel 4](pde-04-rod.qmd#signal-filter) skal vi beholde alle målepunktene og prøve å dempe støyen før vi deriverer.
+Hvilket tidssteg ville du valgt for disse målingene? Begrunn svaret med feil i m/s. I [kapittel 4](pde-04-rod.qmd#signal-filter) skal vi beholde alle målepunktene og prøve å dempe støyen før vi deriverer.
 
 ::: {.reading-step title="Gå i dybden · Feilen uten målestøy"}
 

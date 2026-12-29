@@ -4,11 +4,7 @@ title: "2 – Endelige differanser og Poissons ligning"
 
 **Gir hyppigere målinger alltid et bedre anslag for farten?**
 
-**Første økt (45 min)**
-Vi finner tre stigningstall i [2.2](#first-derivative). Så bruker vi endringen i stigning til å beregne [temperaturer i en stav](#poisson).
-
-**Andre økt (45 min)**
-Vi regner på én målefeil sammen i 15 min. Undersøk [målingene av en slede](#noisy-data) i par i 20 min. Bruk de siste 10 min til å begrunne hvilket tidssteg dere ville valgt.
+Sammenlign [tre stigningstall](#first-derivative) fra [målingene av en slede](#noisy-data). Hvor mye påvirker én målefeil anslaget for farten? Endringer i stigning kan også brukes til å beregne [temperaturen i en stav](#poisson).
 
 ::: {.modes}
 :::

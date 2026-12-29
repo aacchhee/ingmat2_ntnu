@@ -4,11 +4,7 @@ title: "4 – Varmeligningen og Eulers metode"
 
 **Hvor mye kan vi glatte en måleserie før vi mister det vi vil måle?**
 
-**Første økt (45 min)**
-Vi tar [ett Euler-steg](#euler), følger [en varm flekk](#hot-spot) og finner [stabilitetsgrensen](#stability). Hva skjer med en smal topp?
-
-**Andre økt (45 min)**
-Vi prøver [varmeligningen som filter](#signal-filter) på en plate i 10 min. Bruk 30 min på å velge glatting for posisjonsmålinger og teste valget på nye data. På 5 min sammenligner vi feilene i cm/s.
+Følg [en varm flekk](#hot-spot) fra [ett Euler-steg](#euler) til det neste. Hva skjer med toppen når vi passerer [stabilitetsgrensen](#stability)? Med [varmeligningen som filter](#signal-filter) kan du undersøke hvordan glatting påvirker farten du beregner fra målte posisjoner.
 
 ::: {.modes}
 :::

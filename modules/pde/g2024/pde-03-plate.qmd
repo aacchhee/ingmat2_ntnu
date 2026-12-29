@@ -4,11 +4,7 @@ title: "3 – Laplaces og Poissons ligninger i en plate"
 
 **Kan vi stole på et bilde der ni piksler mangler?**
 
-**Første økt (45 min)**
-Vi går fra [fire naboer](#laplace) til et ligningssystem. Hva endrer seg når platen har en varmekilde? Vi setter opp første rad i [temperaturkartet](#heatmap).
-
-**Andre økt (45 min)**
-Vi tar én [Jacobi-runde](#image-reconstruction) sammen i 10 min. Bruk 25 min i par på å undersøke to bilder med samme rand. De siste 10 min diskuterer vi om en liten residual er nok til å godkjenne bildet.
+Temperaturen i en plate avhenger av [fire naboer](#laplace) og eventuelle varmekilder. Den samme naboregelen kan fylle hull i et [temperaturkart](#heatmap) eller [et skadet bilde](#image-reconstruction). Hvor godt stemmer de beregnede verdiene med originalen?
 
 ::: {.modes}
 :::

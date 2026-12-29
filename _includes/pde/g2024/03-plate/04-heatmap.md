@@ -133,7 +133,7 @@ fig.tight_layout(pad=0.5)
 plt.show()
 ```
 
-**Prøv i par.** La én bruke `motiv = "kant"` og den andre `"flekk"`. Kjør begge vinduene med `grense = 100`. Sammenlign residual og største bildefeil. Prøv også `"jevn"` hvis dere har tid. Skarp kant og lys flekk har samme rand. Kan løsningen få verdien 250 i midten? Bruk maksimumsprinsippet.
+**Prøv selv.** Kjør begge vinduene med `motiv = "kant"` og deretter med `motiv = "flekk"`. Bruk `grense = 100` i begge forsøkene. Sammenlign residual og største bildefeil. Prøv også `"jevn"`. Skarp kant og lys flekk har samme rand. Kan løsningen få verdien 250 i midten? Bruk maksimumsprinsippet.
 
 - **Iterasjonsfeil** måler vi mot direkte løsning på samme gitter.
 - **Diskretiseringsfeil** fra naboregelen kan vi undersøke med finere gitter for samme kontinuerlige problem.

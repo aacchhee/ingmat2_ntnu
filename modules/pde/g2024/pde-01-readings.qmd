@@ -4,11 +4,7 @@ title: "1 – Partielle differensialligninger og løsninger"
 
 **Hvorfor kan den ene enden av en stav være kald når den andre er varm?**
 
-**Første økt (45 min)**
-Vi leser [tabellen](#space-time) sammen, kjører det første kodevinduet og følger varmen fra punkt til punkt. Hva betyr fortegnet til $u_{xx}$?
-
-**Andre økt (45 min)**
-Vi sjekker [en løsning](#verification) og tegner [avkjølingen](#initial-boundary) sammen i 25 min. Bruk 10 min i par på å finne når temperaturforskjellen er halvert. De siste 10 min sammenligner vi med formelen.
+Les av temperaturen i [tabellen](#space-time). Hvordan henger fortegnet til $u_{xx}$ sammen med oppvarming og avkjøling? Prøv [en løsning](#verification) og finn ut når temperaturforskjellen er halvert i [avkjølingsforsøket](#initial-boundary).
 
 ::: {.panel-tabset}
 

@@ -50,9 +50,9 @@ ax.legend()
 plt.show()
 ```
 
-**Prøv i par.** Endre tiden i listen til dere kommer innenfor 0,1 °C av temperaturen dere søker. La én lese av figuren og én kontrollere utskriften. Bytt roller og sjekk tiden ved å løse $e^{-\kappa k^2t}=1/2$. Hvorfor blir det feil å halvere 60 °C?
+**Prøv selv.** Les av tiden i figuren. Endre tiden i listen til du kommer innenfor 0,1 °C av temperaturen du søker. Sjekk tiden ved å løse $e^{-\kappa k^2t}=1/2$. Hvorfor blir det feil å halvere 60 °C?
 
-Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [uke 4](pde-04-rod.qmd#rod-check) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
+Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder og tider i forsøket. I [kapittel 4](pde-04-rod.qmd#rod-check) skal vi bruke den som kontroll når vi bare regner ut noen få verdier om gangen.
 
 ### Hvorfor kan den ene enden være kald?
 

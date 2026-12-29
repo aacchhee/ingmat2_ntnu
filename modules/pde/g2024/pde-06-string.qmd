@@ -4,11 +4,7 @@ title: "6 – Bølgeligningen og stående bølger"
 
 **Gir en puls og en stående bølge samme bølgefart?**
 
-**Første økt (45 min)**
-Vi bruker [utslag og hastighet](#displacement) til å ta [første tidssteg](#time-stepping). Vi forklarer [refleksjon](#reflection) og finner knutene på en streng med to faste ender.
-
-**Andre økt (45 min)**
-Bruk 40 min på [strengen med drevet ende](#driven-end). Planlegg selv hvordan du vil kontrollere farten på to måter. De siste 5 min sammenligner vi anslagene og diskuterer hvor presise de er.
+På en streng bestemmer [utslag og hastighet](#displacement) det [første tidssteget](#time-stepping). Undersøk [refleksjon](#reflection) og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på [en streng med drevet ende](#driven-end).
 
 ::: {.modes}
 :::
