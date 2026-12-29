@@ -14,7 +14,7 @@ $$
 
 Vi prøver [Laplaces ligning](#laplace) $u_{xx}+u_{yy}=0$ som modell for en jevn overgang. Pikslene er kvadratiske. Hvert ukjent tall skal være gjennomsnittet av naboene over, under, til venstre og til høyre.
 
-### Fyll inn én gang om gangen
+### Én runde med Jacobi
 
 Vi starter med null i de ni rutene. I **Jacobi-iterasjon** leser vi alle naboene fra den gamle matrisen og skriver svarene i en ny. Slik blir første anslag øverst til venstre i det indre $(40+0+40+0)/4=20$. Hva blir første anslag helt i midten?
 
@@ -55,9 +55,9 @@ print(u.round(1))
 
 ### To måter å kontrollere bildet på
 
-Sett `grense` tilbake til 100 og kjør på nytt. Nummerer de indre rutene fra 0 til 8, rad for rad. Flytter vi de ukjente naboene til venstre, gir første rute $4u_0-u_1-u_3=80$. Det er samme system $A\mathbf u=\mathbf b$ som i [temperaturkartet](#heatmap), nå med ni ukjente.
+Sett `grense = 100` og kjør på nytt. Nummerer de ni ukjente rad for rad som i [temperaturkartet](#heatmap). For `"kant"` og `"flekk"` blir første ligning $4u_0-u_1-u_3=40+40$. For `"jevn"` blir høyresiden $40+80$.
 
-Hvor stor forskjell venter du mellom Jacobi og `np.linalg.solve`? Vil den største feilen mot originalen være like liten? Vi henter fram de skjulte tallene først når vi skal vurdere resultatet.
+Stoppgrensen gjelder endringen mellom to runder. Sjekk også residualen $A\mathbf u-\mathbf b$. Hvis Jacobi og `np.linalg.solve` gir nesten samme bilde, må det da ligne originalen?
 
 ```{.pyodide-python}
 #| label: pde-plate-image-check
@@ -91,8 +91,8 @@ fig.tight_layout(pad=0.5)
 plt.show()
 ```
 
-Bytt `motiv` til `"jevn"` og så til `"flekk"`. Kjør begge vinduene hver gang. Flekk og skarp kant har nøyaktig samme rand. Kan noen av de beregnede gråtonene bli 250 i den ferdige løsningen? Bruk maksimumsprinsippet.
+Prøv `motiv = "jevn"` og så `"flekk"`. Kjør begge vinduene hver gang. Skarp kant og lys flekk har samme rand. Kan løsningen få verdien 250 i midten? Bruk maksimumsprinsippet.
 
-- **Iterasjonsfeil** ser vi ved å sammenligne med direkte løsning på samme gitter. Stopp etter to runder og sjekk også residualen.
-- **Diskretiseringsfeil** oppstår når vi erstatter en kontinuerlig ligning med naboregelen. For å undersøke den trenger vi for eksempel et finere gitter med samme fysiske motiv.
-- **Modellfeil** kan stå igjen selv med liten residual. Et skarpt skille eller en lys ripe kan bryte med antakelsen om en jevn overgang. Ville du godkjent overflaten ut fra det utfylte bildet alene?
+- **Iterasjonsfeil** måler vi mot direkte løsning på samme gitter.
+- **Diskretiseringsfeil** fra naboregelen kan vi undersøke med finere gitter for samme kontinuerlige problem.
+- **Modellfeil** kan stå igjen selv med liten residual. En lys ripe kan bryte med antakelsen om en jevn overgang. Ville du godkjent overflaten ut fra det utfylte bildet?

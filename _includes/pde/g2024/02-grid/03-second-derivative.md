@@ -13,18 +13,16 @@ Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er p
 
 ### Hvorfor hjelper det å bruke begge sider?
 
-La $H=u(x+h)$, $M=u(x)$ og $V=u(x-h)$. Anta at $u$ har seks kontinuerlige deriverte på et intervall rundt $x$. Bruk [Taylors formel med restledd](felles-04-taylor.qmd#error-bounds) om $x$ for å tilnærme $H$ og $V$ med samme polynom av grad høyst fem. Når vi legger sammen, forsvinner leddene med $h$, $h^3$ og $h^5$ fordi de har motsatt fortegn. Vi får
+I [Taylors formel](felles-04-taylor.qmd#error-bounds) for $H=u(x+h)$ og $V=u(x-h)$ har leddene med odde potenser av $h$ motsatt fortegn. Når vi legger sammen og trekker fra $2M$, får vi for en glatt funksjon
 
 $$
 \begin{aligned}
-H+V={}&2M+h^2u''(x)\\
-       &+\frac{h^4}{12}u^{(4)}(x)+R.
+V-2M+H={}&h^2u''(x)\\
+&+\frac{h^4}{12}u^{(4)}(x)+\dots
 \end{aligned}
 $$
 
-Her er $R$ summen av de to restleddene. For små $h$ er $|R|$ høyst $h^6$ ganger et tall som ikke avhenger av $h$. Trekk fra $2M$ og del på $h^2$. Da er bidraget fra $R$ i absoluttverdi høyst $h^4$ ganger det samme tallet.
-
-Det første leddet vi utelater når vi bruker differansen som anslag for $u''$, er $h^2u^{(4)}(x)/12$. Når dette leddet dominerer, vil en halvering av $h$ omtrent dele feilen på fire. Vi kaller dette **andre ordens nøyaktighet**.
+Etter divisjon med $h^2$ er første feilledd $h^2u^{(4)}(x)/12$. Når dette leddet dominerer, blir feilen omtrent en firedel når vi halverer $h$. Det er **andre ordens nøyaktighet**.
 
 ### Prøv en kurve vi kjenner
 

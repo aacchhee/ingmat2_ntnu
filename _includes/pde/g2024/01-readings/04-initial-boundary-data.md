@@ -56,6 +56,4 @@ Dette er en **analytisk løsning**. Vi har en formel som gjelder for alle steder
 
 ### Hvorfor kan den ene enden være kald?
 
-Varmen bruker tid på å spre seg. Gjør vi samme forsøk med en 30 cm lang stålstav, der $\kappa$ er omtrent $0{,}12$ cm²/s, blir halveringstiden nesten ni minutter. De ni minuttene gjelder avkjøling med to kalde ender. Varmer vi i stedet den ene enden, får vi andre randbetingelser. Tiden det tar å varme opp resten av staven, avhenger også av hva vi gjør med den andre enden.
-
-Etter lang tid endrer temperaturen seg ikke lenger. Da er $u_{xx}=0$, og profilen er rett. Holder vi den ene enden varm og den andre kald, strømmer det hele tiden varme ut gjennom den kalde enden. Den holder seg kald bare hvis noe fjerner varmen der, for eksempel hånden din eller en kjøleblokk. Er den andre enden isolert, blir hele staven til slutt like varm som den varme enden. I en lang stav kan også luften langs siden fjerne mye varme. Det har vi sett bort fra i modellen.
+Det tar tid å varme opp hele staven. Med faste randbetingelser får vi etter lang tid $u_{xx}=0$, så temperaturprofilen er rett. Hvis vi varmer den ene enden, kan den andre holde seg kald så lenge noe leder varmen bort der. Isolerer vi i stedet den andre enden, får hele staven etter hvert samme temperatur som den varme enden.

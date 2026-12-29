@@ -1,14 +1,14 @@
 ### Kan vi fjerne en spiss og beholde to topper?
 
-En måling av tykkelsen langs en plate viser en smal spiss og to brede forhøyninger. En ny avlesning bekrefter de to brede toppene. Spissen er en målefeil. Hvor mye kan vi glatte før vi mister skillet mellom toppene?
+To brede forhøyninger på en plate går igjen i flere målinger. En smal spiss viser seg å være en målefeil. Hvor mye kan vi glatte før de to forhøyningene ser ut som én?
 
-Vi bruker **varmeligningen som filter**. Legg målingene langs en tenkt stav som startverdier. Der kurven krummer kraftig, endres verdiene raskt. Vi stopper mens vi fremdeles ser trekkene vi vil beholde.
+Bruk målingene $s(x)$ som startverdier i varmeligningen. Der kurven krummer mest, endres verdiene raskest.
 
 $$
 u_\tau=\kappa u_{xx},\qquad u(x,0)=s(x).
 $$
 
-Her er $x$ stedet vi målte, og $s(x)$ er målingen. Vi velger en **kunstig diffusjonstid** $\tau$ uten enhet. Den forteller hvor langt vi har kommet i glattingen. Platen endrer seg ikke mens vi regner. Underveis står hvert punkt på samme sted.
+Her er $x$ målestedet. Den **kunstige diffusjonstiden** $\tau$ er uten enhet og styrer hvor mye vi glatter. Hvert punkt blir på samme sted.
 
 ### A. Følg dalen mellom toppene
 
@@ -23,9 +23,12 @@ M_{\rm ny}&=M+r(V-2M+H).
 \end{aligned}
 $$
 
-Avstanden $h$ må være den samme mellom alle naboene. Bruk [stabilitetskravet](#stability) $0\le r\le 1/2$. Ved grensen kan annenhver verdi være for høy og annenhver for lav uten at mønsteret dempes i det indre.
+Vi trenger jevn avstand $h$ og [stabile steg](#stability) med $0\le r\le 1/2$. Etter $m$ steg er $\tau=m\Delta\tau$.
 
-**Før du kjører**, pek ut dalen i tallrekken. Tror du at spissen ved 2 mm fortsatt er en egen topp når dalen forsvinner? Kjør vinduene i denne fanen ovenfra og ned.
+- Dobler du antall steg med samme steglengde, glatter du mer.
+- Halverer du samtidig steglengden, får du **samme diffusjonstid**.
+
+Hva forsvinner først, spissen ved 2 mm eller dalen ved 8 mm? Kjør A før B. Den siste kontrollen er valgfri.
 
 ```{.pyodide-python}
 #| label: pde-rod-filter-peaks
@@ -61,37 +64,13 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
-Prøv `m = 4` og `m = 5`. Les tallene ved 7, 8 og 9 mm når du er i tvil. En dal må ligge lavere enn begge naboene. Hva kunne du ha konkludert med om platen hvis du bare fikk se kurven etter 12 steg?
-
-### Flere steg kan bety to forskjellige ting
-
-Etter $m$ steg er $\tau=m\Delta\tau$. Med verdiene for platen er $r=\Delta\tau$.
-
-- Behold steglengden og doble antall steg. Da dobler du diffusjonstiden og glatter mer.
-- Halver steglengden og doble antall steg. Da kommer du til **samme** diffusjonstid. Du undersøker hvor nøyaktig Euler regner.
-
-Vi velger $\tau=1$. Hvor mye tror du den største forskjellen mellom to beregninger avtar for hver halvering? Se på forskjellen i alle de 17 punktene.
-
-```{.pyodide-python}
-#| label: pde-rod-filter-convergence
-#| task: "Halver Euler-steget ved fast diffusjonstid og samme 17 målinger. Bruk største forskjell i µm mellom to beregninger til å undersøke konvergens. Skill dette fra å øke diffusjonstiden."
-#| feedback-policy: measurement-study
-tau = 1
-for m in [4, 8, 16, 32, 64]:
-    r = tau/m
-    u = glatt(tykkelse, r, m)
-    if m > 4:
-        print(m, "steg, største forskjell:", round(max(abs(u-forrige)), 4), "µm")
-    forrige = u
-```
-
-Prøv `tau = 2`. Hvilken vekt får du med fire steg? Avtakende forskjeller ved fast $\tau$ tyder på [konvergens i tid](#error) på dette gitteret. De forteller oss lite om hvor mange forhøyninger det faktisk er på platen.
+Prøv `m = 4` og `m = 5`. Er verdien ved 8 mm fortsatt lavere enn begge naboene?
 
 ### B. Blir hastigheten riktigere?
 
-I [forsøket med sleden](pde-02-grid.qmd#noisy-data) ble en liten posisjonsfeil forsterket ved derivasjon. Nå kjører vi to nye forsøk. Her er $x$ i filteret **måletiden** $t$ i sekunder. Avstanden mellom målingene er $h=0{,}1$ s. Velg $\kappa=0{,}01$ s². Da gir $\Delta\tau=0{,}25$ igjen $r=0{,}25$. Ett filtersteg flytter ingen av måletidene.
+Vi vil dempe støy før vi [deriverer posisjonen](pde-02-grid.qmd#noisy-data). Nå er $x$ i filteret **måletiden** $t$ i sekunder. Med $h=0{,}1$ s, $\kappa=0{,}01$ s² og $\Delta\tau=0{,}25$ er $r=0{,}25$. Måletidene ligger fast mens $\tau$ øker.
 
-Vi lager prøvedata fra en kjent bevegelse med posisjon i cm og hastighet i cm/s.
+Vi kjenner posisjonen i cm og referansehastigheten i cm/s.
 
 $$
 \begin{aligned}
@@ -100,9 +79,9 @@ v(t)&=20+4\pi\cos(\pi t).
 \end{aligned}
 $$
 
-Til posisjonen legger vi to ulike rekker med målefeil i mm. Referansehastigheten kommer fra formelen, uavhengig av målefeilene og filteret. Vi bruker samme sentrale differanse før og etter glatting. På de 19 indre tidspunktene regner vi ut gjennomsnittet av de absolutte hastighetsfeilene.
+Vi legger ulike målefeil i mm til posisjonen i to forsøk. Før og etter glatting bruker vi samme sentrale differanse. Vi sammenligner med $v(t)$ fra formelen og tar gjennomsnittet av de absolutte feilene i de 19 indre punktene.
 
-**Velg varighet på en egen prøveserie.** Vil 32 steg gi minst feil? Se spesielt på hva som skjer med stigningen når kurven blir nesten rett.
+**Velg antall steg på prøveserien.** Tror du 32 steg gir minst feil?
 
 ```{.pyodide-python}
 #| label: pde-rod-filter-duration
@@ -151,3 +130,22 @@ plt.show()
 ```
 
 Sammenlign ved 1 s. Hvilket anslag skjuler mest av den virkelige fartsreduksjonen? Hvis du nå velger på nytt ut fra kontrollserien, hvorfor trenger du enda en serie for å vurdere det nye valget?
+
+### Valgfri kontroll med kortere steg
+
+Gå tilbake til platen i A. Der er $r=\Delta\tau$. Vi holder $\tau=1$ fast og dobler antall steg hver gang. Hvor raskt avtar den største forskjellen mellom to beregninger på de samme 17 punktene?
+
+```{.pyodide-python}
+#| label: pde-rod-filter-convergence
+#| task: "Halver Euler-steget ved fast diffusjonstid og samme 17 målinger. Bruk største forskjell i µm mellom to beregninger til å undersøke konvergens. Skill dette fra å øke diffusjonstiden."
+#| feedback-policy: measurement-study
+tau = 1
+for m in [4, 8, 16, 32, 64]:
+    r = tau/m
+    u = glatt(tykkelse, r, m)
+    if m > 4:
+        print(m, "steg, største forskjell:", round(max(abs(u-forrige)), 4), "µm")
+    forrige = u
+```
+
+Prøv `tau = 2`. Hvilken vekt får du med fire steg? Avtakende forskjeller ved fast $\tau$ tyder på [konvergens i tid](#error) på dette gitteret. De forteller oss lite om hvor mange forhøyninger det faktisk er på platen.

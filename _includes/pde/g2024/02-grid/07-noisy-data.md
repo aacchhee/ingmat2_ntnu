@@ -2,7 +2,7 @@
 
 En slede glir langs en skinne. Under en prøvekjøring kjenner vi bevegelsen. Med tid $t$ i sekunder er posisjonen $s(t)=t^3$ i meter. Ved $t=1$ s er derfor referansehastigheten $s'(1)=3$ m/s. Hvor ofte bør vi lese av posisjonen for å anslå denne hastigheten?
 
-Her har vi lagt inn to små målefeil. Bruk først alle målingene. Bruk deretter bare annenhver rad, slik at tidssteget øker fra 0,1 til 0,2 s.
+Vi har lagt inn to målefeil. Bruk først hver rad ($h=0{,}1$ s), så annenhver rad ($h=0{,}2$ s).
 
 | Tid (s) | Referanse (m) | Målt (m) |
 |---:|---:|---:|
@@ -45,6 +45,6 @@ for k in [1, 2]:
         print(navn, f"{fram:7.2f} {bak:6.2f} {sentral:7.2f}")
 ```
 
-Kontroller én rad for hånd. Endre så `1.337` til `1.325`. Hvilket anslag ved 0,1 s står stille? Forklar hvorfor det er vanskelig å anbefale et tidssteg ut fra bare én prøvekjøring.
+Kontroller én rad for hånd. Endre `1.337` til `1.325`. Hvilket anslag ved $h=0{,}1$ s er uendret, og hvorfor?
 
 I [kapittel 4](pde-04-rod.qmd#signal-filter) skal vi beholde alle målepunktene og prøve å dempe støyen før vi deriverer.

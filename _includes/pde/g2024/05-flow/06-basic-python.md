@@ -1,14 +1,12 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 sorterer du sju kombinasjoner av hastighet, avstand og tidssteg ved å dra dem på plass. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode og returnerer svaret med `return`. I 4 og 5 endrer du kode. I 6 drar du svarene på plass. Hver oppgave kjøres for seg.
 
 #### 1. Tid til måleren
 
-Hvor lang tid bruker toppen av fargeflekken fra fane 5.1 på å nå en måler lenger nede i røret? Fullfør `tid(start, sted, c)` slik at den returnerer svaret i sekunder, som et tall. Toppen starter ved `start` meter, og måleren står ved `sted` meter, til høyre for toppen. Vannet strømmer mot høyre med hastigheten $c>0$ m/s. Toppen må flytte seg $\text{sted}-\text{start}$ meter, og den flytter seg $c$ meter hvert sekund. Tiden er derfor
+En fargetopp beveger seg mot høyre med $c>0$ m/s. Den starter ved `start` meter. En måler står lenger til høyre ved `sted` meter.
 
-$$
-\frac{\text{sted}-\text{start}}{c}.
-$$
+Fullfør `tid(start, sted, c)`. Returner tiden i sekunder fra start til toppen når måleren. Bruk avstanden delt på hastigheten.
 
-For eksempel flytter toppen i fane 5.1 seg fra 2 m til 8 m med 2 m/s. Da skal `tid(2, 8, 2)` gi $6/2=3$.
+`tid(2, 8, 2)` skal gi 3.
 
 ```{.py-exercise}
 #| label: pde-flow-arrival-time
@@ -36,13 +34,15 @@ def tid(start, sted, c):
 ```
 #### 2. Fargen langs hele røret
 
-I fane 5.1 finner vi fargestyrken langs hele røret ved å spore vannet bakover til stedet det var ved start: $u(x,t)=f(x-ct)$. Startprofilen er trekanten
+Fullfør `profil(x, c, t)`. Returner fargestyrken $f(x-ct)$ i alle posisjonene i NumPy-arrayen `x`, som en NumPy-array med samme lengde. Startprofilen er
 
 $$
-f(z)=\max(0,\ 1-|z-2|),
+f(z)=\max(0,\ 1-|z-2|).
 $$
 
-med toppen 1 ved 2 m. Fullfør `profil(x, c, t)` slik at den returnerer fargestyrken $f(x-ct)$ i alle posisjonene i `x`, som en NumPy-array med like mange tall som `x`. Her er `x` en NumPy-array med posisjoner i meter, for eksempel fra `np.linspace`. Hastigheten `c` er i m/s og kan være negativ, og `t` er tiden i sekunder. Regn ut $x-ct$ for hele arrayen på én gang. Bruk så `np.maximum` og `abs` som i fane 5.1. Vanlig `max` finner det største tallet i en endimensjonal array. Her skal du sammenligne hvert tall med 0. For eksempel har toppen flyttet seg fra 2 m til 8 m etter 3 s med $c=2$ m/s. Da skal `profil(np.array([7.5, 8, 8.5]), 2, 3)` gi `[0.5, 1, 0.5]`.
+Posisjonene er i meter og tiden $t$ i sekunder. Hastigheten $c$ i m/s kan være negativ. Bruk `np.maximum` til å sammenligne hvert tall med null.
+
+Med `x = np.array([7.5, 8, 8.5])` skal `profil(x, 2, 3)` gi `[0.5, 1, 0.5]`.
 
 ```{.py-exercise}
 #| label: pde-flow-traced-profile
@@ -77,7 +77,11 @@ def profil(x, c, t):
 ```
 #### 3. Ett steg med kopiering
 
-I fane 5.3 er $c\Delta t=h$, så vannet flytter seg nøyaktig ett punkt mot høyre i hvert tidssteg. Da finner vi neste rad ved å kopiere fra naboen til venstre. Fullfør `kopier_steg(u, inn)` slik at den tar ett slikt steg og returnerer en ny NumPy-array med like mange tall som `u`. Her er `u` en NumPy-array med fargestyrken i hvert punkt, fra venstre mot høyre, og `inn` er fargestyrken i vannet som kommer inn. Regelen er at plass 0 får verdien `inn`, og at plass `i` får den gamle verdien `u[i-1]` for `i` = 1, 2, …, `len(u)-1`. Den siste gamle verdien renner ut av røret. En heltallsarray kan ikke lagre desimaltall. Lag en kopi med `u.astype(float)`, og fyll den med en `for`-løkke over `range(1, len(u))`, som i fane 5.4. Ikke endre `u`. I fane 5.3 er `u` en vanlig liste, og der virker `[inn] + u[:-1]`. For en NumPy-array betyr `+` at tallene legges sammen ett og ett, så det gir feil svar her. For eksempel skal `kopier_steg(np.array([0, 1, 0.5, 0]), 0.3)` gi `[0.3, 0, 1, 0.5]`.
+Vannet flytter seg ett punkt mot høyre per steg. `u` er en NumPy-array med fargestyrkene fra venstre mot høyre. Fullfør `kopier_steg(u, inn)`. Returner en ny NumPy-array med samme lengde.
+
+Sett fargestyrken `inn` på første plass. Alle andre punkter får den gamle verdien til naboen til venstre. Kopier med `u.astype(float)` slik at `u` forblir uendret og kopien har plass til desimaltall.
+
+Med `u = np.array([0, 1, 0.5, 0])` skal `kopier_steg(u, 0.3)` gi `[0.3, 0, 1, 0.5]`.
 
 ```{.py-exercise}
 #| label: pde-flow-copy-step
@@ -119,13 +123,15 @@ def kopier_steg(u, inn):
 ```
 #### 4. Vannet skal renne ut
 
-Funksjonen `oppstrom(u, nu, m)` skal ta `m` tidssteg med oppstrømsmetoden fra fane 5.4 og returnere fargestyrken etter siste steg som en NumPy-array. Her er `u` en NumPy-array med fargestyrken ved start, `nu` er couranttallet $\nu$ med $0<\nu\le 1$, og `m` er antall steg, et helt tall. Vannet strømmer mot høyre, og rent vann kommer inn på plass 0. Alle de andre punktene skal få ny verdi med formelen
+`oppstrom(u, nu, m)` skal returnere en NumPy-array med fargestyrkene etter $m\ge 0$ steg. `u` er en NumPy-array med startverdiene, og `nu` er couranttallet $0<\nu\le 1$.
+
+Rent vann kommer inn fra venstre. Alle andre punkter, også utløpet, skal oppdateres med
 
 $$
 u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 $$
 
-Løkken over `i` er kopiert fra varmeligningen i uke 4. Der har begge endene fast temperatur. Nå endres derfor aldri verdien i det siste punktet. Farge som kommer til utløpet, blir borte, og fargen som lå der ved start, blir liggende. I et rør skal vannet strømme fritt ut, slik fane 5.1 og 5.3 viser. Bare innløpet har fast verdi. Se på hvilke plasser løkken over `i` går gjennom, og rett koden. For eksempel skal `oppstrom(np.array([0, 0, 1, 0.0]), 0.5, 1)` gi `[0, 0, 0.5, 0.5]`, fordi det siste punktet skal få $(1-0{,}5)\cdot 0+0{,}5\cdot 1=0{,}5$. Nå gir koden `[0, 0, 0.5, 0]`. Her er `m` minst 0. Startkoden bruker `u.astype(float)` for å kunne lagre desimaltall også når startverdiene er heltall.
+Nå står verdien ved utløpet stille. Rett løkken. Med `u = np.array([0, 0, 1, 0])` skal `oppstrom(u, 0.5, 1)` gi `[0, 0, 0.5, 0.5]`.
 
 ```{.py-exercise}
 #| label: pde-flow-upwind-outlet
@@ -179,7 +185,11 @@ def oppstrom(u, nu, m):
 ```
 #### 5. Måleren ved 8 m
 
-Programmet følger fargeflekken fra fane 5.1 med oppstrømsmetoden fra fane 5.4. Røret er 10 m langt og er delt i `n` intervaller med lengde $h=10/n$. Hastigheten er $c=2$ m/s, og rent vann kommer inn. Programmet tar `m` tidssteg på til sammen 5 s. En fast måler står ved $x=8$ m, som i fane 5.2. Funksjonen `maalinger(n, m)` skal returnere en liste med de $m+1$ verdiene måleren registrerer ved tidene $0, \Delta t, 2\Delta t, \dots, 5$ s, der $\Delta t=5/m$. Velg minst like mange tidssteg som intervaller slik at couranttallet er høyst 1. I den nøyaktige løsningen må toppen flytte seg 6 m med 2 m/s og når måleren etter 3 s. Med `n = 20` og `m = 20` er $\Delta t=0{,}25$ s og $\nu=1$. Da skal `maalinger(20, 20)[12]` være 1, fordi måling nummer 12 er ved 3 s. Nå er det `maalinger(20, 20)[4]` som er 1, ved 1 s. Feilen er at koden leser av feil punkt. I arrayene `x` og `u` ligger plass nummer `i` ved $x=ih$ meter, ikke ved $i$ meter. Rett koden slik at den virker for alle `n` som er delelige med 5, for eksempel 10, 20 og 40. En plass i en array må være et helt tall, så bruk `round`.
+En måler står ved 8 m i et 10 m langt rør. Vannet går mot høyre med 2 m/s, og toppen starter ved 2 m. `maalinger(n, m)` skal returnere en liste med fargestyrken ved måleren ved start og etter hvert av $m$ like tidssteg fram til 5 s.
+
+Del røret i $n$ like intervaller. Plass `i` ligger ved $x=i\cdot 10/n$ meter. Velg $n$ delelig med 5 slik at måleren ligger på gitteret. For stabilitet trenger vi $m\ge n$.
+
+`maalinger(20, 20)` viser toppen etter 1 s. Den skal komme etter 3 s. Rett plasseringen av måleren for alle disse gitrene.
 
 ```{.py-exercise}
 #| label: pde-flow-sensor-readings

@@ -1,8 +1,8 @@
 ### Når kommer pulsen tilbake?
 
-Den venstre enden av en 2,20 m lang streng beveger seg opp og ned. Høyre ende er festet. Kan vi forutsi når en topp kommer tilbake som en bølgedal?
+Vi sender en puls fra venstre ende av en 2,20 m lang streng. Høyre ende står fast. Når kommer toppen tilbake som en bølgedal?
 
-Her er eksempeldata slik vi kan lese dem av i et videoopptak med 100 bilder per sekund. Bilde 0 svarer til $t=0$. Følg samme topp i tre bilder.
+Følg toppen i disse eksempeldataene fra tenkte videobilder. Ved 100 bilder per sekund svarer bilde 0 til $t=0$.
 
 | Bilde | Sted (m) | Utslag (cm) |
 |---:|---:|---:|
@@ -10,15 +10,15 @@ Her er eksempeldata slik vi kan lese dem av i et videoopptak med 100 bilder per 
 | 20 | 0,40 | 0,99 |
 | 40 | 1,20 | 0,98 |
 
-Fra bilde 20 til bilde 40 går det $20/100$ s. Da blir bølgefarten $c=(1{,}20-0{,}40)/0{,}20=4$ m/s. Hvor mye endres anslaget hvis du leser av den siste posisjonen ett bilde for sent?
+Fra bilde 20 til 40 beveger toppen seg 0,80 m på 0,20 s. Det gir $c=4$ m/s. Hva blir anslaget hvis toppen ved 1,20 m registreres i bilde 41 i stedet for 40?
 
-Toppen forlater venstre ende ved $t_0=0{,}10$ s. På vei tilbake til punktet $x$ har den gått først $L$ meter og så $L-x$ meter. Derfor venter vi å se en dal ved
+Toppen forlater venstre ende ved $t_0=0{,}10$ s. På vei tilbake til $x$ har den gått $L$ meter ut og $L-x$ meter tilbake.
 
 $$
 t_{\rm retur}=t_0+\frac{2L-x}{c}.
 $$
 
-Regn ut bildenummeret for $x=0{,}40$ m. Hvorfor skifter utslaget [fortegn ved den faste enden](#reflection)?
+I hvilket bilde venter du en dal ved $x=0{,}40$ m? Forklar [fortegnet](#reflection).
 
 ### Gi enden et nytt utslag i hvert tidssteg
 
@@ -31,11 +31,11 @@ u(0,t)&=g(t),\qquad u(L,t)=0.
 \end{aligned}
 $$
 
-Strengen er rett og i ro ved start. Vi velger en avrundet puls $g(t)=\sin^4(\pi t/0{,}2)$ cm de første 0,2 sekundene og null etterpå. Både utslaget og hastigheten er null ved start og slutt av pulsen.
+Strengen starter rett og i ro. Pulsen er $g(t)=\sin^4(\pi t/0{,}2)$ cm de første 0,2 sekundene og null etterpå. Både utslag og hastighet er null ved starten og slutten av pulsen.
 
-I de indre punktene bruker vi [første steg fra 6.2](#time-stepping). Siden både starthastigheten og krumningen er null, er første indre rad også null. Venstre ende skal allerede da få $g(\Delta t)$. Vi fyller inn hele venstre kolonne på forhånd og regner bare på de indre kolonnene. Med $h=0{,}02$ m og $\Delta t=0{,}005$ s er $\nu=c\Delta t/h=1$, akkurat på stabilitetsgrensen.
+I [første steg](#time-stepping) er starthastigheten og krumningen null. De indre punktene blir derfor stående, mens venstre ende får $g(\Delta t)$. Vi fyller hele venstre kolonne med randverdiene og oppdaterer bare de indre punktene.
 
-Kjør vinduene i rekkefølge. Hvor langt fra hverandre i tid venter du å se toppen og dalen ved målepunktet?
+Med $h=0{,}02$ m og $\Delta t=0{,}005$ s får vi $\nu=c\Delta t/h=1$. Kjør vinduene i rekkefølge.
 
 ```{.pyodide-python}
 #| label: pde-string-driven-pulse
@@ -78,15 +78,15 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
-Flytt `sted` til 1,20 m. Hvilken av de to pulsene i kurven kommer tidligere? Sammenlign høyden med videoavlesningen. Hvilke små avvik kan skyldes avlesningen eller demping som modellen mangler?
+Flytt `sted` til 1,20 m. Kommer dalen tidligere eller senere? Hva kan forklare avviket mellom beregnet og avlest topphøyde?
 
 ### Fra én puls til mange svingninger
 
-Nå driver vi enden med frekvens $f=2{,}5$ Hz. Det betyr 2,5 svingninger per sekund. Vi lar amplituden øke gradvis fra null slik at strengen fortsatt starter i ro. Når amplituden har nådd 1 cm, er $g(t)=\sin(2\pi f t)$ cm.
+Vi driver enden med frekvens $f=2{,}5$ Hz og periode $T=1/f$. Amplituden øker gradvis fra null så strengen starter i ro. Etter 8,8 s er $g(t)=\sin(2\pi f t)$ cm.
 
-En bølge går én bølgelengde $\lambda$ i løpet av perioden $T=1/f$. Da er $c=f\lambda$. I en [stående bølge](#standing-waves) er det en halv bølgelengde mellom naboknuter. Bruk farten fra bildene. Hvor langt fra den faste enden venter du å finne de to neste knutene?
+Bølgen går én bølgelengde $\lambda$ per periode, så $c=f\lambda$. I en [stående bølge](#standing-waves) er avstanden mellom naboknuter $\lambda/2$. Hvor langt fra den faste enden venter du de to neste knutene?
 
-Vi ser på det siste sekundet. Et punkt kan passere null mange ganger uten å være en knute. Finn derfor punktene der **det største absolutte utslaget** gjennom hele sekundet er nær null.
+Utskriftens lokale minima er mulige knuter. Sjekk i figuren at største absolutte utslag gjennom hele siste sekund er nær null der.
 
 ```{.pyodide-python}
 #| label: pde-string-driven-nodes
@@ -114,6 +114,6 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
-Les av to naboknuter, doble avstanden og regn ut $f\lambda$ i m/s. Prøv så `f = 3`. Hvor nøyaktig kan du lese av en knute med 2 cm mellom punktene?
+Doble avstanden mellom to naboknuter og sammenlign $f\lambda$ med farten fra bildene. Prøv `f = 3`. Hvor presist kan du plassere knutene med 2 cm mellom punktene?
 
-Her ser vi et tilnærmet stående mønster. Bevegelsen fra oppstarten kan fortsatt være med fordi vi har utelatt demping. Høyre ende er alltid en knute. Den drevne enden beveger seg selv når mønsteret ser stabilt ut. Formelen $f_p=pc/(2L)$ i fane 6.4 gjelder egenfrekvensene med **to faste ender**. Vi kan derfor ikke kreve at et drevet forsøk har et helt antall halve bølgelengder langs strengen.
+Uten demping kan oppstarten fortsatt påvirke mønsteret. Bare høyre ende er en fast knute. Formelen $f_p=pc/(2L)$ forutsetter to faste ender. Her beveger venstre ende seg, så strengen trenger ikke romme et helt antall halve bølgelengder.

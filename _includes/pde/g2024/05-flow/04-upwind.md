@@ -62,7 +62,7 @@ plt.show()
 
 Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles **numerisk diffusjon**. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.
 
-Den numeriske diffusjonen virker nesten som om vi løste $u_t+cu_x=Du_{xx}$ i stedet for $u_t+cu_x=0$. Leddet $Du_{xx}$ er av samme type som $\kappa u_{xx}$, som jevner ut [den varme flekken](pde-04-rod.qmd#hot-spot) i uke 4. Her er $D=|c|h(1-\nu)/2$, altså $0{,}25$ m²/s med 24 steg og null med 12 steg. Et fargestoff som sprer seg av seg selv i stille vann, har $D$ på omtrent $10^{-9}$ m²/s eller mindre. I et virkelig rør blander vannet seg mer, fordi det strømmer fortere i midten enn ved veggen og danner virvler. En modell for dette får også et ledd med $u_{xx}$. Gjør vi $h$ mindre med samme $\nu$, blir bare den numeriske utjevningen mindre.
+Halver $h$ og $\Delta t$ samtidig. Da beholder vi samme couranttall, men den numeriske diffusjonen blir mindre når $0<\nu<1$. I et virkelig rør kan vannet også blande seg. Hvordan kan vi skille de to virkningene i et forsøk?
 
 ### Hvor stort tidssteg kan vi ta?
 

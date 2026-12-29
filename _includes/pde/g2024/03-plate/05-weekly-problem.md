@@ -42,6 +42,6 @@ print(u.reshape(3, 3))
 print("Temperatur i midten:", u[4])
 ```
 
-Gittermodellen fordeler varmen fra elementet over en rute på $h\times h$ rundt punktet. Har elementet fast effekt, er bidraget $qh^2$ det samme for alle $h$. Halverer du $h$, må $q$ derfor bli fire ganger så stor. Et finere gitter på samme plate beskriver da et mindre element med samme effekt, og temperaturen rett ved elementet blir høyere.
+I denne modellen fordeles varmen over én rute med areal $h^2$. Hvis vi endrer gitteret og vil beholde samme effekt, må vi holde $qh^2$ fast.
 
 Her har vi regnet på temperaturen etter lang ventetid. I [neste uke](pde-04-rod.qmd#euler) skal vi følge oppvarmingen og avkjølingen underveis.

@@ -1,14 +1,10 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du riktig beskrivelse av strengen til hvert tidspunkt. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode og returnerer svaret med `return`. I 4 og 5 endrer du kode. I 6 drar du svarene på plass. Hver oppgave kjøres for seg.
 
 #### 1. Slipp fra ro
 
-Fullfør `forste(V, H)`. Funksjonen regner ut første utslag i ett indre punkt når strengen slippes fra ro, som i fane 6.1. Her er $\nu=1$. `V` og `H` er utslagene til de to naboene ved start, i cm. Da er det nye utslaget gjennomsnittet av naboene (fane 6.2):
+En streng slippes fra ro med $\nu=1$. Fullfør `forste(V, H)`. Returner utslaget i cm i et indre punkt etter første steg. Bruk gjennomsnittet av nabopunktenes utslag `V` og `H` ved start.
 
-$$
-N=\frac{V+H}{2}.
-$$
-
-Returner $N$ som et tall. For eksempel skal `forste(2, 0)` gi 1.
+`forste(2, 0)` skal gi 1.
 
 ```{.py-exercise}
 #| label: pde-string-first-displacement
@@ -34,12 +30,11 @@ def forste(V, H):
 ```
 #### 2. Første rad for hele strengen
 
-Fullfør `forste_rad(start)`. Funksjonen tar det samme første tidssteget som i oppgave 1, men for alle punktene på strengen. I fane 6.1 regnet vi på tre punkter. I fane 6.3 brukte vi regelen på hele strengen. `start` er en NumPy-array med utslagene i cm ved start. Strengen slippes fra ro, $\nu=1$, og begge endene står fast på null. Returner en NumPy-array `ny` med like mange tall som `start`:
+`start` er en NumPy-array med utslagene i cm når strengen slippes fra ro. Begge endene står fast på null og $\nu=1$.
 
-- `ny[0]` og `ny[-1]` er 0.
-- I hvert indre punkt `i` er `ny[i] = (start[i-1] + start[i+1])/2`, som i oppgave 1.
+Fullfør `forste_rad(start)`. Returner en NumPy-array med samme lengde og null i endene. Hvert indre punkt får gjennomsnittet av de to naboenes startverdier.
 
-Lag `ny` med `np.zeros(len(start))`. Bruk så en `for`-løkke over de indre punktene, `i` = 1, 2, ..., `len(start)-2`, som i fane 6.3. For eksempel skal `forste_rad(np.array([0.0, 0.0, 2.0, 0.0, 0.0]))` gi `[0, 1, 0, 1, 0]`. Toppen i midten deler seg i to mindre topper.
+Med `start = np.array([0, 0, 2, 0, 0])` skal `forste_rad(start)` gi `[0, 1, 0, 1, 0]`.
 
 ```{.py-exercise}
 #| label: pde-string-first-row
@@ -79,13 +74,15 @@ def forste_rad(start):
 ```
 #### 3. Stående bølge i punktene
 
-Fullfør `staaende(p, t, n)`. Funksjonen skal gi utslaget til en stående bølge i `n` jevnt fordelte punkter langs strengen ved tiden `t`, som i fane 6.4. Vi bruker strengen fra eksempelet der: lengde $L=10$ m, bølgefart $c=1$ m/s og amplitude 2 cm. Utslaget i cm er
+En streng er 10 m lang med bølgefart $c=1$ m/s. En stående bølge har utslag i cm gitt ved
 
 $$
-u(x,t)=2\sin(kx)\cos(\omega t),\qquad k=\frac{p\pi}{10},\qquad \omega=ck.
+u(x,t)=2\sin(kx)\cos(ckt).
 $$
 
-`p` er et helt tall, minst 1. `t` er tiden i sekunder, og `n` er antall punkter, minst 2. Lag punktene med `x = np.linspace(0, 10, n)`. Regn så ut utslaget i alle punktene på én gang med `np.sin` og `np.cos`, slik som i fane 6.4. Returner utslagene som en NumPy-array med `n` tall. For eksempel skal `staaende(2, 0, 5)` gi `[0, 2, 0, -2, 0]`. Da er `x = [0, 2.5, 5, 7.5, 10]`, $k=\pi/5$ og $\cos(0)=1$.
+Her er $k=p\pi/10$ og $p\ge 1$ et helt tall. Fullfør `staaende(p, t, n)`. Returner en NumPy-array med utslagene etter $t$ sekunder i $n\ge 2$ jevnt fordelte punkter fra 0 til 10 m, med begge endene.
+
+`staaende(2, 0, 5)` skal gi `[0, 2, 0, -2, 0]`.
 
 ```{.py-exercise}
 #| label: pde-string-standing-wave
@@ -125,15 +122,15 @@ def staaende(p, t, n):
 ```
 #### 4. Neste rad med generell ν
 
-Funksjonen `neste_rad(u, forrige, nu)` skal regne ut utslagene i hele strengen ved neste tidspunkt. Den skal brukes i alle tidssteg etter det første, med regelen fra fane 6.2:
+`neste_rad(u, forrige, nu)` skal returnere en NumPy-array med neste utslag i cm etter at første steg er tatt. Endene står fast på null. Startkoden virker bare for $\nu=1$. Rett den for $0<\nu\le 1$ med regelen
 
 $$
-N=2M-F+\nu^2D,\qquad D=V-2M+H.
+N=2M-F+\nu^2(V-2M+H).
 $$
 
-Her er $M$ utslaget i punktet nå, $V$ og $H$ naboene nå og $F$ utslaget i punktet ved forrige tidspunkt. `u` og `forrige` er NumPy-arrayer med utslagene nå og ved forrige tidspunkt. `nu` er tallet $\nu$, med $0<\nu\le1$. Endene står fast på null. Funksjonen returnerer en NumPy-array med de nye utslagene.
+Hent midtverdien $M$ og naboene $V$ og $H$ fra NumPy-arrayen `u`. Hent forrige utslag $F$ fra `forrige`. Hvilken del av `u` gir alle midtverdiene samtidig?
 
-Koden regner ut alle de indre punktene på én gang. `u[:-2]` er alle tallene i `u` unntatt de to siste, og `u[2:]` er alle fra plass 2. Det gir venstre nabo $V$ og høyre nabo $H$ til hvert indre punkt. `forrige[1:-1]` er alle tallene unntatt det første og det siste, altså $F$ i de indre punktene. Nå bruker koden den korte regelen $N=V+H-F$. Den gjelder bare når $\nu=1$, for da faller leddene med $M$ bort. Endre koden slik at den bruker den generelle regelen for alle $\nu$. Finn ut hvilken del av `u` som er $M$. Ta for eksempel `u = np.array([0.0, 0.0, 2.0, 0.0, 0.0])`, `forrige = np.array([0.0, 0.0, 2.0, 0.0, 0.0])` og `nu = 0.5`. Da gir `neste_rad(u, forrige, nu)` nå `[0, 2, -2, 2, 0]`. Det skal gi `[0, 0.5, 1, 0.5, 0]`.
+Prøv `u = np.array([0, 0, 2, 0, 0])`. Da skal `neste_rad(u, u, 0.5)` gi `[0, 0.5, 1, 0.5, 0]`.
 
 ```{.py-exercise}
 #| label: pde-string-next-row
@@ -183,15 +180,18 @@ def neste_rad(u, forrige, nu):
 ```
 #### 5. Svingning steg for steg
 
-Funksjonen `slipp_streng(start, nu, steg)` skal regne ut hvordan strengen beveger seg når vi slipper den fra ro, som i fane 6.2 og 6.3. `start` er en NumPy-array med utslagene ved start, med null i begge ender. `nu` er tallet $\nu$, med $0<\nu\le1$, og `steg` er antall tidssteg, et helt tall, minst 1. Endene står fast på null. Funksjonen returnerer en NumPy-array med utslagene etter `steg` tidssteg.
+En streng slippes fra ro. `start` er en NumPy-array med utslagene i cm. Begge ender står fast på null. `slipp_streng(start, nu, steg)` skal returnere en NumPy-array med utslagene etter minst ett tidssteg, med $0<\nu\le 1$.
 
-Fra og med andre steg gjelder regelen $N=2M-F+\nu^2D$ med $D=V-2M+H$. Koden bruker denne regelen også i første steg. Der finnes ikke noe forrige tidspunkt, så koden setter `forrige = start`. Det gir $N=M+\nu^2D$ i første steg. Men fane 6.2 viser at første steg fra ro er
+Koden bruker samme regel i alle steg. Rett første steg. Kall utslaget nå $M$, naboene $V$ og $H$ og forrige utslag $F$. Med $D=V-2M+H$ får vi
 
 $$
-N=M+\frac{\nu^2}{2}D.
+\begin{aligned}
+N&=M+\tfrac12\nu^2D &&\text{først},\\
+N&=2M-F+\nu^2D &&\text{senere}.
+\end{aligned}
 $$
 
-Endre koden slik at første steg (`j == 0`) bruker denne regelen, mens senere steg bruker den vanlige regelen. Du kan for eksempel bruke en `if`-test på `j` inne i løkken. For eksempel gir `slipp_streng(np.array([0.0, 0.0, 2.0, 0.0, 0.0]), 0.5, 1)` nå `[0, 0.5, 1, 0.5, 0]`. Det skal gi `[0, 0.25, 1.5, 0.25, 0]`.
+Med `start = np.array([0, 0, 2, 0, 0])` skal `slipp_streng(start, 0.5, 1)` gi `[0, 0.25, 1.5, 0.25, 0]`.
 
 ```{.py-exercise}
 #| label: pde-string-release-from-rest
