@@ -119,7 +119,7 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 | --- | --- | --- |
 | `at` | Ålesund og Trondheim (IMAA og IMAT). I fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
 | `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
-| `g2024` | Bare PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
+| `g2024` | Fellesmodulen og PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
 For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
 Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
@@ -137,7 +137,7 @@ står modulene i den rekkefølgen studentene møter dem.
 
 ```yaml
 modules:
-  - felles/g
+  - felles/g2024
   - pde/g2024
   - discrete/g
 ```
@@ -290,8 +290,11 @@ Bruk `::: {.reading-step title="Gå i dybden · …"}` til valgfrie utledninger
 og forsøk. La spørsmålene og det studenten trenger for å besvare dem være
 synlige i **Hovedløp**. Bruk `{.math-exercise}` med én unik
 etikett per oppgave. Overskriften `## 1.4 Regn for hånd {#by-hand quiz=by-hand}`
-gir oppgavene en egen framdriftslinje. Kapitlene i `modules/felles/g/` bruker
-bare faner i `_includes/felles/g/`. Bygg alle fire emnene med
+gir oppgavene en egen framdriftslinje. IMAG2012, IMAG2022 og IMAG2023 bruker
+`modules/felles/g/` og `_includes/felles/g/`. IMAG2024 har egne kapitler i
+`modules/felles/g2024/` og egne faner i `_includes/felles/g2024/`.
+Variantene deler skriptene i `figures/` og kan redigeres uavhengig.
+Bygg alle fire emnene med
 `python scripts/build_courses.py imag2012 imag2022 imag2023 imag2024`.
 
 ### Kodeblokker

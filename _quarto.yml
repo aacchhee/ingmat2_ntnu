@@ -54,6 +54,8 @@ website:
         contents: "modules/felles/at/*.qmd"
       - section: "Fellesmodul · Gjøvik"
         contents: "modules/felles/g/*.qmd"
+      - section: "Fellesmodul · IMAG2024"
+        contents: "modules/felles/g2024/*.qmd"
       - section: "PDE · Ålesund og Trondheim"
         contents: "modules/pde/at/*.qmd"
       - section: "PDE · Gjøvik"
