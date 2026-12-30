@@ -45,9 +45,11 @@ Etter to sekunder skal du få samme rad som i [kapittel 1](pde-01-readings.qmd).
 ::: {.reading-step title="Gå i dybden · Spiller det noen rolle hvilken ende vi begynner i?"}
 På en stav leser vi av 20, 60, 60 og 20 °C fra venstre mot høyre. Endene holdes på 20 °C. Vi bruker vekten $r=0{,}25$. De to punktene i midten har det helt likt, bare speilvendt. Bør det ene bli kaldere enn det andre?
 
-Det første punktet får $60+0{,}25(20-2\cdot60+60)=50$ °C. Bruker vi de gamle temperaturene også for det andre punktet, får vi $60+0{,}25(60-2\cdot60+20)=50$ °C. Symmetrien er bevart.
+Se på det første 60-tallet. Naboen til venstre er 40 grader kaldere. Naboen til høyre er like varm. Temperaturen synker derfor med $0{,}25\cdot40=10$ grader. Bruker vi den gamle raden for begge punktene, blir begge **50 °C**.
 
-Tenk deg at vi skriver 50 rett over det første 60-tallet. Da leser vi 50 som venstre nabo når vi regner videre. Nå får det andre punktet $60+0{,}25(50-2\cdot60+20)=47{,}5$ °C. Begynner vi fra høyre, blir punktet til venstre kaldest. **Regnerekkefølgen har skapt en forskjell på 2,5 grader.** Derfor skriver vi svarene i en ny rad.
+Tenk deg at vi skriver 50 rett over det første 60-tallet. Når vi kommer til det neste, er naboene plutselig 10 og 40 grader kaldere. Vi trekker fra $0{,}25\cdot(10+40)=12{,}5$ grader og får **47,5 °C**.
+
+Begynner vi fra høyre, blir punktet til venstre kaldest. Regnerekkefølgen har skapt en forskjell på 2,5 grader. Derfor skriver vi svarene i en ny rad.
 :::
 
 Bytt ut `[1, 2]` med `range(1, 61)` og følg staven i ett minutt. Bruk [regelen uten varmekilde](pde-02-grid.qmd#poisson). Tegn en rett linje mellom 60 og 20 °C. Hvilke tre indre temperaturer bør vi nærme oss?
