@@ -4,14 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan en sperret rapport bli publisert?** Hvordan kodet vi to kontroller med [biter](discrete-01-sets.qmd#bits)?
-
-Prøv én rad i [Felles start](#statements). Test en regel i prosjektet og finn raden som avslører en feil i [sannhetstabellen](#truth).
-
-[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
-:::
-
-::: {.modes}
+Tenk deg at du har funnet en feil i en rapport og satt på en sperre. Likevel dukker rapporten opp på nettsiden. Hvordan kan det skje? Vi skal se hvor mye det har å si hvor vi setter en parentes i en regel med «og» og «eller».
 :::
 
 ::: {.panel-tabset}

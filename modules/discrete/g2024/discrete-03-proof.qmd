@@ -4,14 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan alle filer åpnes med samme leser?** Hva må til for å avkrefte en regel i en [sannhetstabell](discrete-02-logic.qmd#truth)?
-
-Se etter en felles kolonne i [Felles start](#quantifiers). Test [lovlige steg](#transitions) i prosjektet og begrunn valget med et [bevis eller moteksempel](#proofs).
-
-[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
-:::
-
-::: {.modes}
+Du bruker to programmer til å åpne filene i en mappe. «Jeg får åpnet alle filene», sier du. «Flott, da trenger vi vel bare ett av programmene?» spør en kollega. La oss se hva som skal til for at dere begge har rett.
 :::
 
 ::: {.panel-tabset}

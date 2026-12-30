@@ -92,6 +92,7 @@ function logic(root) {
   }));
   function draw() {
     const headers = ["p", "q", "s", "K", "F"];
+    const names = ["Ada", "Bo", "Sperre"];
     const x = [32, 78, 124, 211, 265];
     let svg = headers.map((h, i) => text(x[i], 21, h)).join("");
     let message;
@@ -102,10 +103,13 @@ function logic(root) {
       if (row === j) {
         svg += `<rect x="6" y="${y-15}" width="308" height="30" rx="6" fill="${pale}"/>` + text(12, y, "›");
         bits.forEach((b, i) => {
-          b.textContent = `${headers[i]} = ${values[i]}`;
+          b.textContent = `${names[i]} (${headers[i]}) = ${values[i]}`;
           b.setAttribute("aria-pressed", Boolean(values[i]));
         });
-        message = `Rad ${p}${q}${s} · Krav ${k}, system ${f}. ${k === f ? "Samsvar." : "Avvik!"}`;
+        const approval = p ? (q ? "Begge har godkjent" : "Bare Ada har godkjent")
+                           : (q ? "Bare Bo har godkjent" : "Ingen har godkjent");
+        message = `Rad ${p}${q}${s} · ${approval}. Sperren er ${s ? "på" : "av"}. ` +
+          `Krav ${k}, system ${f}. ${k === f ? "Samsvar." : "Avvik!"}`;
       }
       svg += values.map((v, i) => text(x[i], y, v)).join("");
       if (k !== f) svg += text(298, y, "≠", rust);

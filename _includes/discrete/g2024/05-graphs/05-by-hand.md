@@ -1,8 +1,8 @@
 ### Eksamenstrening på papir
 
-Tegn søketreet og forklar hvorfor den første veien DFS finner, kan være lengre enn nødvendig.
+Tegn grafen før du teller. Hvis alle kantene kan brukes begge veier, kan du sjekke tegningen ved å legge sammen gradene. Hver kant skal være telt to ganger. I de to søkeoppgavene bruker du samme graf. Tegn gjerne en kopi til hvert søk, så du kan sammenligne trærne etterpå.
 
-Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
+Velg **Sjekk** for å kontrollere tallene. Ta vare på tegningen og begrunnelsen for svarene dine.
 
 #### 1. Grader og komplement
 
@@ -10,7 +10,7 @@ Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer talle
 #| label: discrete-graphs-hand-edges
 #| field-labels: Antall kanter, Kanter i komplementet
 #| partial-credit: true
-En enkel graf har grader $3,3,2,2,1,1$. Hvor mange kanter har grafen? _[6] Hvor mange har komplementet? _[9] Tegn et mulig par.
+En enkel urettet graf har seks noder med grader $3,3,2,2,1,1$. Hvor mange kanter har den? _[6] I komplementet tegner vi alle manglende kanter mellom ulike noder. Hvor mange kanter får vi der? _[9] Tegn et mulig par av grafer.
 ```
 
 #### 2. Enveis forbindelser
@@ -19,7 +19,7 @@ En enkel graf har grader $3,3,2,2,1,1$. Hvor mange kanter har grafen? _[6] Hvor 
 #| label: discrete-graphs-hand-matrix
 #| field-labels: Inngrad i B, Utgrad i B, Nåbare fra C
 #| partial-credit: true
-Pilene er $A\to B$, $B\to C$, $A\to C$ og $C\to B$. Skriv nabomatrisen i alfabetisk rekkefølge. Finn inngrad _[2] og utgrad _[1] i B. Hvor mange noder kan C nå medregnet seg selv? _[2]
+En graf med noder A, B og C har pilene $A\to B$, $B\to C$, $A\to C$ og $C\to B$. Skriv nabomatrisen med startnoder i radene og målnoder i kolonnene, begge i alfabetisk rekkefølge. Hvor mange piler går inn i B? _[2] Hvor mange går ut av B? _[1] Hvor mange noder kan du nå fra C når du også teller med C selv? _[2]
 ```
 
 #### 3. Skog
@@ -28,7 +28,7 @@ Pilene er $A\to B$, $B\to C$, $A\to C$ og $C\to B$. Skriv nabomatrisen i alfabet
 #| label: discrete-graphs-hand-tree
 #| field-labels: Antall komponenter, Nye kanter
 #| partial-credit: true
-En urettet graf uten sykler har 11 noder og 8 kanter. Hvor mange komponenter har den? _[3] Hvor mange kanter må vi legge til for å få et tre? _[2] Begrunn med antall kanter i hver komponent.
+En urettet graf uten sykler har 11 noder og 8 kanter. Hver sammenhengende del er et tre. Hvor mange slike komponenter er det? _[3] Hvor mange kanter må du legge til for å binde dem sammen til ett tre? _[2] Begrunn med antall kanter i hver komponent.
 ```
 
 #### 4. To grupper
@@ -37,7 +37,7 @@ En urettet graf uten sykler har 11 noder og 8 kanter. Hvor mange komponenter har
 #| label: discrete-graphs-hand-bipartite
 #| field-labels: Antall kanter, Minste grad
 #| partial-credit: true
-I den komplette bipartitte grafen $K_{3,5}$ er hver node koblet til alle i den andre gruppen og ingen i sin egen. Hvor mange kanter er det? _[15] Hva er minste grad? _[3] Forklar hvorfor det ikke finnes trekanter.
+Del åtte noder i to grupper med tre i den ene og fem i den andre. Koble hver node til alle i den andre gruppen og ingen i sin egen. Dette gir den komplette bipartitte grafen $K_{3,5}$. Hvor mange kanter er det? _[15] Hva er den minste graden? _[3] Hvorfor kan du ikke finne en trekant?
 ```
 
 #### 5. Samme grader
@@ -46,7 +46,7 @@ I den komplette bipartitte grafen $K_{3,5}$ er hver node koblet til alle i den a
 #| label: discrete-graphs-hand-isomorphic
 #| field-labels: Komponenter i G, Komponenter i H
 #| partial-credit: true
-Graf $G$ har kantene AB, BC, CD, DE, EF, FA. Graf $H$ har AB, BC, CA, DE, EF, FD. Begge har nøyaktig nodene A til F. Hvor mange komponenter har $G$? _[1] Og $H$? _[2] Kan grafene være isomorfe? Begrunn.
+To urettede grafer har nodene A til F. I $G$ har vi kantene AB, BC, CD, DE, EF og FA. I $H$ har vi AB, BC, CA, DE, EF og FD. Hvor mange sammenhengende komponenter har $G$? _[1] Hvor mange har $H$? _[2] Kan grafene være isomorfe, altså like etter at vi har byttet navn på nodene? Begrunn.
 ```
 
 #### 6. Kant eller node
@@ -55,7 +55,7 @@ Graf $G$ har kantene AB, BC, CD, DE, EF, FA. Graf $H$ har AB, BC, CA, DE, EF, FD
 #| label: discrete-graphs-hand-tour
 #| field-labels: Odde grader, Lengde på Hamilton-sykel
 #| partial-credit: true
-Firkanten ABCD har sidene AB, BC, CD, DA og diagonalen BD. Hvor mange noder har odde grader? _[2] Finn en Euler-vandring og en Hamilton-sykel. Hvor mange kanter bruker Hamilton-sykelen? _[4]
+Tegn en firkant med sidene AB, BC, CD og DA og legg til diagonalen BD. Hvor mange noder har oddetallsgrad? _[2] Finn en Euler-vandring som bruker hver kant én gang og en Hamilton-sykel som besøker hver node én gang før den går tilbake til start. Hvor mange kanter bruker Hamilton-sykelen? _[4]
 ```
 
 #### 7. Køen
@@ -64,7 +64,7 @@ Firkanten ABCD har sidene AB, BC, CD, DA og diagonalen BD. Hvor mange noder har 
 #| label: discrete-graphs-hand-bfs
 #| field-labels: Avstand til F, Antall korteste veier
 #| partial-credit: true
-Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør BFS fra A med alfabetisk nabovalg. Tegn treet. Hva er avstanden til F? _[3] Hvor mange ulike korteste veier til F finnes i hele grafen? _[3]
+En urettet graf har kantene AB, AC, BD, CD, CE, DF og EF. Gjør et bredde-først-søk (BFS) fra A med alfabetisk nabovalg og tegn søketreet. Hva er avstanden til F målt i kanter? _[3] Hvor mange ulike korteste veier fra A til F finner du hvis du ser på hele grafen? _[3]
 ```
 
 #### 8. Stabelen
@@ -73,7 +73,7 @@ Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør BFS fra A med
 #| label: discrete-graphs-hand-dfs
 #| field-labels: Plass til F, Dybde til E
 #| partial-credit: true
-Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør DFS fra A med alfabetisk nabovalg. Nummerer fra 1 ved første besøk. Hvilket nummer får F? _[6] Hvor mange kanter er det fra A til E i søketreet? _[4] Tegn treet og sammenlign med en korteste vei.
+En urettet graf har kantene AB, AC, BD, CD, CE, DF og EF. Gjør et dybde-først-søk (DFS) fra A med alfabetisk nabovalg. Gi A nummer 1 og nummerer videre ved første besøk. Hvilket nummer får F? _[6] Hvor mange kanter er det fra A til E i søketreet? _[4] Tegn treet og sammenlign med en korteste vei i hele grafen.
 ```
 
 #### 9. Tell kantene
@@ -81,5 +81,5 @@ Bruk kantene AB, AC, BD, CD, CE, DF og EF i en urettet graf. Gjør DFS fra A med
 ```{.math-exercise}
 #| label: discrete-graphs-degree-sum
 #| field-labels: Antall kanter
-En urettet graf har grader $3,3,2,2,2,2$. Hvor mange kanter har grafen? _[7]
+I en urettet graf teller vi kantendene ved hver node og får gradene $3,3,2,2,2,2$. Hvor mange kanter har grafen? _[7]
 ```

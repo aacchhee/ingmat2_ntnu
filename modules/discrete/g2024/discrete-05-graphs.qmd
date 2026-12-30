@@ -4,14 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvor få steg trenger vi fra 000 til 110?** Hvilke felt kunne [pekeren](discrete-04-periods.qmd#buffer) nå fra starten?
-
-Tegn lovlige steg i [Felles start](#model). Sammenlign [kø og stabel](#search) på prosjektets graf. Prøv så en ny rute i [ukesoppgaven](#weekly-problem).
-
-[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
-:::
-
-::: {.modes}
+Du skal stille om tre brytere, én om gangen. To av kombinasjonene er forbudt, også på veien til målet. Hvordan finner du en trygg vei med færrest mulig grep? Vi kan tegne et kart der hver strek viser hva som skjer når vi slår om én bryter.
 :::
 
 ::: {.panel-tabset}

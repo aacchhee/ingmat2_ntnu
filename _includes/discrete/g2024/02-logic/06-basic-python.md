@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** Sett `p = True` og `q = False`. Regn ut `(not p) or q` og `not (p or q)`. Finn deretter en rad der uttrykkene gir ulike svar.
+`True` betyr sant og `False` betyr usant. Før du skriver kode, prøv med `p = True` og `q = False` på papir. Hva får du for `(not p) or q` og `not (p or q)`? Prøv så å endre bare `q`. Hvorfor har det noe å si hvor parentesen står?
 
-I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
+I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Finn gjerne et tilfelle der den gir feil svar før du retter den. Velg **Sjekk** for å prøve flere tilfeller.
 
 #### 1. To signaturer
 
-`signert(p, q)` · Returner True akkurat når begge de boolske verdiene er sanne.
+Ada og Bo skal signere en avtale. `p` er `True` hvis Ada har signert, og `q` er `True` hvis Bo har signert. La `signert(p, q)` gi `True` hvis begge har signert og `False` ellers.
 
 ```{.py-exercise}
 #| label: discrete-logic-both
@@ -32,7 +32,7 @@ def signert(p, q):
 
 #### 2. Et løfte
 
-`folger(p, q)` · Returner sannhetsverdien til implikasjonen fra p til q for boolske inndata.
+«Hvis jeg henter bilen, fyller jeg tanken.» La `p` fortelle om jeg henter bilen og `q` om jeg fyller tanken. Skriv `folger(p, q)` slik at den gir `False` når jeg bryter løftet $p\to q$ og `True` ellers. Hva lover jeg hvis jeg lar bilen stå?
 
 ```{.py-exercise}
 #| label: discrete-logic-imply
@@ -58,7 +58,7 @@ def folger(p, q):
 
 #### 3. Nøyaktig én
 
-`en_av(p, q)` · Returner True akkurat når én av de boolske verdiene er sann.
+En lampe har to brytere. `p` og `q` er `True` når den aktuelle bryteren er på. La `en_av(p, q)` gi `True` hvis nøyaktig én bryter er på og `False` ellers. Hva skal skje hvis begge er på?
 
 ```{.py-exercise}
 #| label: discrete-logic-xor
@@ -84,7 +84,7 @@ def en_av(p, q):
 
 #### 4. Ingen varsler
 
-`stille(p, q)` · Startkoden sjekker om minst ett varsel mangler. Endre den slik at den gir True bare når begge varslene er av.
+To sensorer kan varsle hver for seg. Et aktivt varsel har verdien `True`. Nå gir `stille(p, q)` beskjed om at det er stille så snart minst én sensor er taus. Endre funksjonen slik at den gir `True` akkurat når begge er tause.
 
 ```{.py-exercise}
 #| label: discrete-logic-neither
@@ -110,7 +110,7 @@ def stille(p, q):
 
 #### 5. Én bestemt rad
 
-`treff101(p, q, r)` · Startkoden kjenner igjen 111. Endre den til å gi True bare på raden 101. Inndata er boolske.
+Vi skriver 1 for `True` og 0 for `False` i rekkefølgen `p, q, r`. Nå kjenner `treff101(p, q, r)` igjen 111. Endre funksjonen slik at den gir `True` bare for 101, altså når den første og den siste verdien er sanne og den midterste er usann.
 
 ```{.py-exercise}
 #| label: discrete-logic-term
@@ -140,7 +140,7 @@ def treff101(p, q, r):
 
 #### 6. Sorter tilfellene
 
-Sorter formlene etter om de er sanne på alle rader. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+En tautologi er sann for alle mulige verdier av $p$ og $q$. For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-logic-sort
@@ -170,7 +170,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-**Startkoden har én feil.** En lampe skal lyse bare når signalene er like. Den lyser ikke når begge er av. Rett én linje og prøv et nytt eksempel. Denne oppgaven gir ikke poeng.
+En lampe skal lyse når signalene `p` og `q` er like, og være slukket ellers. Nå er den slukket når begge er av. Forutsi hva koden skriver ut. Rett én linje og prøv alle fire kombinasjonene. Hvilke to skal gi lys? Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-logic-debug

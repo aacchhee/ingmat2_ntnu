@@ -1,35 +1,59 @@
-### Når kommer vi tilbake?
+### Hvorfor kommer vi aldri til felt 2?
 
-Følg pekeren fra felt 1 med steg på 6 i et lager med 15 felt.
+I et minne med 15 felt fra 0 til 14 skriver vi først i felt 1. Etter hver skriving går vi seks felt fram, og etter 14 kommer 0. Turen ser slik ut.
 
 $$
 1\to7\to13\to4\to10\to1
 $$
 
-Vi treffer felt 10 etter fire steg. Etter fem steg er vi tilbake ved start. Da har vi gått $5\cdot6=30$ felt, altså to hele runder. Hvorfor kan vi hoppe over felt 2 for alltid?
+Se på numrene vi besøker. Deler du hvert av dem på 3, får du rest 1. Det har en enkel grunn. Vi legger til 6 for hvert steg og trekker fra 15 når vi passerer slutten. Begge tallene er delelige med 3. Ingen av disse regneoperasjonene endrer derfor resten ved divisjon med 3. Felt 2 har rest 2, så det vil alltid være utenfor rekkevidde.
+
+Vi brukte en lignende idé da vi viste at [noen filformater var umulige å nå](discrete-03-proof.qmd#transitions). Finn en egenskap som alle steg bevarer, og sjekk om målet har den.
 
 ### To tall som forklarer turen
 
-Et **primtall** har nøyaktig to positive divisorer. Vi kan skrive både 6 og 15 som produkter av primtall.
+Et positivt heltall som går opp i et tall uten rest, kalles en **divisor**. Et **primtall** har akkurat to positive divisorer, 1 og seg selv. Vi kan skrive både steglengden og antallet felt som produkter av primtall.
 
 $$
 6=2\cdot3,\qquad 15=3\cdot5.
 $$
 
-- **Største felles divisor** er det største positive tallet som deler begge tallene. Her er $\gcd(6,15)=3$. Både et steg og en hel runde flytter oss et multiplum av 3. Derfor kan vi aldri flytte oss akkurat ett felt fra start, selv etter mange runder.
-- **Minste felles multiplum** er det minste positive tallet som er et multiplum av begge. Her er $\operatorname{lcm}(6,15)=30$. Det er den første avstanden som utgjør både et helt antall steg og et helt antall runder.
+**Største felles divisor** er det største positive heltallet som deler begge tallene. Her er det 3. Vi skriver $\gcd(6,15)=3$. Forkortelsen kommer fra *greatest common divisor*.
 
-Del 30 på steglengden 6. Vi får perioden 5. Vi kan også dele antall felt på største felles divisor. For $n$ felt og steglengde $a$ er perioden
+Når er vi først tilbake? Vi må ha gått både et helt antall steg og et helt antall runder. Skriv opp avstandene i felt.
+
+- Etter hele steg har vi gått 6, 12, 18, 24, 30, …
+- Etter hele runder har vi gått 15, 30, 45, …
+
+Det første felles tallet er 30. Dette er **minste felles multiplum**, det minste positive tallet som er delelig med både 6 og 15. Vi skriver $\operatorname{lcm}(6,15)=30$, fra *least common multiple*. Deler vi 30 på 6, får vi fem steg. Deler vi på 15, får vi to runder.
+
+I et minne med $n$ felt og fast steglengde $a$, begge positive heltall, kan vi finne perioden direkte.
 
 $$
-\frac{n}{\gcd(n,a)}.
+\text{Antall steg til første retur}
+=\frac{\operatorname{lcm}(n,a)}{a}
+=\frac{n}{\gcd(n,a)}.
 $$
 
-Forutsi perioden med 15 felt og steg på 5. Kontroller i [figuren](#buffer). Prøv deretter 7.
+Med 15 felt og steg på 6 får vi $15/3=5$. Hvilken periode venter du med steg på 5? Prøv deretter 7 og sjekk i [figuren](#buffer).
 
-### Finn største felles divisor for hånd
+::: {.reading-step title="Gå i dybden · Hvor kommer den siste brøken fra?"}
+Prøv med 12 og 18. Vi har $12=2^2\cdot3$ og $18=2\cdot3^2$. For en felles divisor må vi holde oss til faktorene som begge har. Vi får høyst én 2-er og én 3-er, så største felles divisor er $2\cdot3=6$.
 
-**Euklids algoritme** bruker divisjon med rest. Bytt ut tallparet med tallet du delte på og resten. Stopp når resten blir null.
+Et felles multiplum må få med alt som trengs for å være delelig med hvert tall. Da trenger vi minst to 2-ere og to 3-ere. Minste felles multiplum er $2^2\cdot3^2=36$.
+
+Ganger vi 6 og 36, får vi akkurat de samme primfaktorene som i $12\cdot18$. For hver primfaktor tok vi den minste eksponenten i divisoren og den største i multiplumet. Til sammen får vi dermed begge eksponentene med. Det gir for alle positive heltall
+
+$$
+\gcd(n,a)\cdot\operatorname{lcm}(n,a)=na.
+$$
+
+Del begge sider på $a\cdot\gcd(n,a)$. Da står de to uttrykkene for perioden igjen.
+:::
+
+### Euklids algoritme for hånd
+
+Når tallene blir større, kan vi finne største felles divisor uten å lete etter primfaktorer. Del 26 på 10. Vi får 2 med rest 6. I neste linje deler vi 10 på denne resten. Fortsett på samme måte til resten blir 0.
 
 $$
 \begin{aligned}
@@ -40,9 +64,11 @@ $$
 \end{aligned}
 $$
 
-Siste rest ulik null er 2. Dermed er $\gcd(26,10)=2$. Hvorfor virker første bytte? Et tall som deler 26 og 10, deler også resten $26-2\cdot10$. Og et tall som deler 10 og 6, deler også $2\cdot10+6$. Vi beholder altså de samme felles divisorene.
+Den siste divisoren er 2, så $\gcd(26,10)=2$. Dette er **Euklids algoritme**. Hver ny rest er mindre enn tallet vi delte på, så vi må til slutt få rest 0.
 
-Forutsi hvilke tall som står på andre linje i utskriften. I `a, b = b, r` regnes begge høyresidene ut før variablene endres. Prøv så med 15 og 6.
+Hvorfor kan vi gå fra 26 og 10 til 10 og 6? Ethvert tall som deler 26 og 10, deler også $26-2\cdot10=6$. Og ethvert tall som deler 10 og 6, deler $2\cdot10+6=26$. Vi beholder akkurat de samme felles divisorene ved hvert bytte.
+
+I koden beregner `%` resten og `//` heltallskvotienten. I `a, b = b, r` bruker Python de gamle verdiene på høyre side før tilordningen. Hva står på den andre linjen i utskriften? Kjør koden og prøv så 15 og 6.
 
 ```{.pyodide-python}
 #| label: discrete-periods-remainders
@@ -54,30 +80,24 @@ while b != 0:
 print("Største felles divisor", a)
 ```
 
-::: {.reading-step title="Gå i dybden · Hvilke felt kan vi nå?"}
-For positive heltall er $\gcd(n,a)\cdot\operatorname{lcm}(n,a)=na$. I primtallsfaktoriseringen bruker vi den minste eksponenten for hver primfaktor i divisoren og den største i multiplumet. Produktet får derfor med alle faktorene i $na$.
+::: {.reading-step title="Gå i dybden · Treffer vi alle feltene som har riktig rest?"}
+Sett $d=\gcd(n,a)$. Vi beholder resten ved divisjon med $d$ fordi både $a$ og $n$ er delelige med $d$. Av de $n$ feltene har akkurat $n/d$ samme rest som startfeltet. I eksemplet er det 1, 4, 7, 10 og 13.
 
-Sett $d=\gcd(n,a)$. Første retur kommer etter $\operatorname{lcm}(n,a)/a=n/d$ steg. Alle feltene før returen er ulike. En tidligere gjentakelse ville gitt en kortere runde. Siden alle feltene har samme rest som startfeltet ved divisjon med $d$, og det finnes akkurat $n/d$ slike felt, treffer vi alle sammen.
-:::
+Kan et felt dukke opp to ganger før vi er tilbake ved start? Anta at vi er på samme felt etter $i$ og $j$ steg, med $i<j$. Da utgjør $(j-i)a$ et helt antall runder. Tar vi $j-i$ steg fra start, kommer vi derfor tilbake dit også. Dette ville gitt en tidligere retur enn den første, så en slik gjentakelse er umulig.
 
-### Divisjon med rest
+Vi ser altså $n/d$ ulike felt før vi kommer tilbake. Det er akkurat så mange som har riktig rest. Dermed må vi treffe alle sammen.
 
-Ved **divisjon med rest** skriver vi $a=nq+r$ med heltall $q,r$ og $0\le r<n$ for $n>0$. For eksempel er $19=15\cdot1+4$. Pekeren havner altså i felt 4. Å regne med slike rester kalles **modulær aritmetikk**. Når resten er null, sier vi at $n$ deler $a$ og skriver $n\mid a$.
-
-### Regn med rester
-
-Fra felt 13 går vi seks felt fram til 4 og deretter seks felt videre til 10. Vi får samme svar om vi tar begge stegene i ett regnestykke. Da er $13+2\cdot6=25$, som gir rest 10 ved divisjon med 15. Hvorfor kan vi trekke fra en hel runde underveis?
-
-Vi kan også gange med rester. Ved divisjon med 15 gir $19\cdot17$ samme rest som $4\cdot2$. Bytt først ut 19 med 4. Hvor mange hele runder forsvinner fra produktet?
-
-::: {.reading-step title="Gå i dybden · Hvorfor kommer vi tilbake?"}
-Blant $n+1$ besøk i $n$ felt må to ha samme nummer. Hvis besøk $i$ og $j$ er like med $i<j$, er $(j-i)$ ganger steglengden delelig med $n$. Forklar hvorfor dette også gir en retur til start. Hvilken antakelse om steglengden brukte vi?
+Dette forklarer også hvorfor en retur må komme når steglengden er fast. Blant $n+1$ besøk i $n$ felt må minst ett felt gå igjen. Antall steg mellom de to besøkene ville tatt oss fra start tilbake til start.
 :::
 
 ::: {.reading-step title="Gå i dybden · Hva endrer startfeltet?"}
-Vi har åtte felt og går seks fram. Fra 0 går vi til 6, deretter til $12\bmod 8=4$, så til $10\bmod 8=2$ og tilbake til 0.
+Med åtte felt og steg på seks gir start i 0 turen $0,6,4,2,0$. Flytter vi starten til 1, får vi $1,7,5,3,1$. Både steglengden og antall felt er partall. Derfor blir vi på partall i den første turen og på oddetall i den andre.
 
-Start i 1 i stedet. Nå får vi $1,7,5,3,1$. Seks er et partall, og vi trekker fra åtte ved hver passering. Et oddetall blir derfor alltid et oddetall.
-
-Begge rundene tar $8/\gcd(8,6)=8/2=4$ steg. Starten bestemmer hvilke fire felt vi besøker. Endrer vi steget til 5, blir $\gcd(8,5)=1$ og perioden åtte.
+Begge turene tar $8/\gcd(8,6)=4$ steg. Starten avgjør hvilke fire felt vi besøker. Endrer vi steget til 5, er $\gcd(8,5)=1$. Nå bruker vi alle åtte feltene uansett hvor vi starter.
 :::
+
+### Når kan vi regne med resten underveis?
+
+Fra felt 13 går vi seks felt fram til 4 og derfra seks videre til 10. Tar vi begge steg i ett regnestykke, får vi $(13+2\cdot6)\bmod 15=10$. Vi kan trekke fra en hel runde når som helst i summen.
+
+Det går også an å gange med rester. Bytt ut 19 med 4 i $19\cdot17$. Da fjerner vi $15\cdot17$, altså 17 hele runder. Bytter vi så ut 17 med 2 i $4\cdot17$, fjerner vi $4\cdot15$ til. Resten blir $4\cdot2=8$. Prøv å kontrollere det ved å dele det opprinnelige produktet på 15.

@@ -1,12 +1,22 @@
-### Finn feilen før du retter den
+### Hvilke rapporter skal ut på nettsiden?
 
-Systemet bruker $F=p\lor(q\land\neg s)$. Skriv åtte rader fra 000 til 111. Finn først kravkolonnen $K=(p\lor q)\land\neg s$, så kolonnen for $F$. Marker alle avvik. Kontroller mot [sannhetstabellen](#statements). Hva skiller 011 fra 101?
+Vi skal rette et program som legger ut laboratorierapporter. Vi skriver tre svar i rekkefølgen $(p,q,s)$. Har Ada godkjent? Har Bo godkjent? Er sperren på? Skriv 1 for ja og 0 for nei. Rapporten skal ut når minst én har godkjent og sperren er av.
 
-### Fra sanne rader til en formel
+Før du leser koden, lag din egen fasit. Skriv de åtte radene fra 000 til 111. Stryk først alle som slutter på 1. De har sperre. Stryk så raden der ingen har godkjent og sperren er av. Hvilke rader står igjen?
 
-En **literal** er en variabel eller negasjonen av den. I disjunktiv normalform (DNF) kobler vi grupper av literaler med «eller». Inne i hver gruppe bruker vi «og».
+Med «eller» ($\lor$), «og» ($\land$) og «ikke» ($\neg$) blir kravet $K=(p\lor q)\land\neg s$. Programmet bruker $F=p\lor(q\land\neg s)$. Legg til en kolonne for hvert uttrykk og marker alle forskjellene. Du kan sjekke dem i [sannhetstabellen](#statements).
 
-Rad 010 krever $\neg p\land q\land\neg s$. Skriver vi ett slikt ledd for hver sann rad i $K$, får vi full DNF.
+### Fra én rad til en hel regel
+
+Tenk deg at vi bare hadde tabellen. Går det an å skrive en formel ut fra den? Begynn med 010. For å treffe akkurat denne raden må $p$ være usann, $q$ sann og $s$ usann. Da får vi
+
+$$
+\neg p\land q\land\neg s.
+$$
+
+Hver av de tre delene er en **literal**, altså en variabel eller en variabel med «ikke» foran. Binder vi literalene sammen med «og», må alle tre stemme. Endrer du ett eneste siffer, blir leddet usant.
+
+Vi gjør det samme for de andre radene der rapporten skal ut. Det holder å treffe én av radene, så vi setter «eller» mellom leddene.
 
 $$
 \begin{aligned}
@@ -16,11 +26,19 @@ K\equiv{}&(\neg p\land q\land\neg s)\\
 \end{aligned}
 $$
 
-Sjekk at hvert ledd treffer nøyaktig én rad. Den kortere formen $(p\land\neg s)\lor(q\land\neg s)$ dekker 110 to ganger. Hvorfor går det bra?
+Tegnet $\equiv$ betyr at uttrykkene gir samme svar på alle rader. En «eller»-liste av slike «og»-ledd kalles **disjunktiv normalform** (DNF). Her har vi én gruppe med alle variablene for hver sann rad. Da kaller vi det **full DNF**.
 
-### Rett én linje
+::: {.reading-step title="Gå i dybden · Kan to ledd treffe samme rad?"}
+Den korte regelen $(p\land\neg s)\lor(q\land\neg s)$ har to ledd. Det første godtar både 100 og 110. Det andre godtar 010 og 110.
 
-`product` lager alle triplene. Vi bruker de sanne radene som en uavhengig kontroll. `!=` betyr «ulik». Forutsi hvilke rader som skrives ut. Rett bare funksjonen. Hvordan kan du vite at ingen tidligere riktige svar ble ødelagt?
+På 110 får vi altså $1\lor1=1$. Rapporten legges ut én gang. «Eller» avgjør om minst ett ledd passer, uansett hvor mange som passer. Dermed dekker den korte regelen akkurat de samme tre radene som full DNF.
+:::
+
+### Hvordan vet vi at rettelsen virker?
+
+I koden er `ja` mengden av rader der rapporten skal ut. `product` lager alle åtte radene, og `rad in ja` sjekker om raden står i mengden. Python regner `True` og 1 som like i denne sammenligningen. Det samme gjelder `False` og 0.
+
+Programmet skriver ut en rad bare hvis svaret fra `publiser` er ulikt (`!=`) det vi ventet. Hvilke rader tror du kommer? Kjør først med feilen. Flytt så parentesene i `publiser` og kjør på nytt. La `ja` stå uendret. Hva forteller det deg om de seks andre radene hvis utskriften blir tom?
 
 ```{.pyodide-python}
 #| label: discrete-logic-repair
@@ -39,17 +57,33 @@ for rad in product([False, True], repeat=3):
         print(rad, "skal gi", krav)
 ```
 
-I Python sammenlignes `True` likt med 1 og `False` likt med 0. Prøv også å legge til `or (p and q and not s)` etter rettingen. Et ledd er **overflødig** når vi kan fjerne det uten at en eneste sannhetsverdi endres. Er det nye leddet overflødig? Hva med det siste leddet i full DNF?
+Et ledd er **overflødig** hvis du kan fjerne det uten å endre svaret på noen rad. Etter rettelsen kan du prøve å legge til `or (p and q and not s)`. Er dette leddet overflødig? Hva ville skjedd med 110 om du fjernet det siste leddet i full DNF ovenfor?
 
 ::: {.reading-step title="Gå i dybden · Hvor få prøver er nok?"}
-To forslag er $p\lor(q\land\neg s)$ og $(p\lor q)\land\neg s$. Et tredje er $(p\land q)\land\neg s$. Velg to rader slik at hvert forslag gir sitt eget par av svar. Forklar hvorfor én rad aldri kan skille alle tre.
+Du får prøve en eldre versjon av programmet. Du kan velge en rad og se om rapporten legges ut. Du vet at programmet bruker én av tre regler.
+
+- A har den gamle feilen. Ada kan godkjenne alene selv med sperre, $p\lor(q\land\neg s)$.
+- B følger kravet. Én godkjenning holder så lenge sperren er av, $(p\lor q)\land\neg s$.
+- C er strengere. Begge må godkjenne, og sperren må være av, $(p\land q)\land\neg s$.
+
+Prøv først **101**. Bare Ada har godkjent, og sperren er på. Et ja avslører A. Får du nei, kan det fortsatt være både B og C. Hva skiller dem? Slå av sperren og behold Adas godkjenning. Da får vi **100**, som er nok for B, men for lite for C.
+
+| Regel | 101 | 100 |
+|:--|:--:|:--:|
+| A | ja | ja |
+| B | nei | ja |
+| C | nei | nei |
+
+Nå har hver regel sitt eget svarpar. En enkelt prøve kan bare gi ja eller nei, så i verste fall trenger vi to. Det er forutsetningen om akkurat disse tre reglene som gjør to prøver nok. Skal vi kontrollere en helt ukjent funksjon av tre [biter](discrete-01-sets.qmd#bits), kan feilen ligge på hvilken som helst av de åtte radene.
 :::
 
-::: {.reading-step title="Gå i dybden · Hvilket krav gjelder begge inngangene?"}
-En maskin kan startes med nøkkel $a$ eller kort $b$. Vernet $v$ skal være lukket ved begge startmåtene. Sett $(a,b,v)=(1,1,0)$.
+::: {.reading-step title="Gå i dybden · Nøkkel eller kort ved en maskin"}
+En maskin kan startes med nøkkel ($a$) eller adgangskort ($b$). Uansett hva du bruker, skal et vern være lukket ($v$) før maskinen starter. Vi sammenligner to regler på papiret.
 
-- $(a\lor b)\land v=(1\lor1)\land0=0$. Maskinen står.
-- $a\lor(b\land v)=1\lor(1\land0)=1$. Her omgår nøkkelen vernet.
+Sett inn nøkkelen og bruk kortet mens vernet er åpent. Da er $(a,b,v)=(1,1,0)$.
 
-Sett bare $a=0$. Begge uttrykk gir nå 0. En enkelt rad der svarene er like, kan altså skjule feilen.
+- Med $(a\lor b)\land v$ får vi $(1\lor1)\land0=0$. Maskinen står.
+- Med $a\lor(b\land v)$ får vi $1\lor(1\land0)=1$. Nøkkelen omgår kontrollen av vernet.
+
+Ta bort nøkkelen. Nå gir begge regler 0. Med lukket vern er de også alltid enige. De eneste forskjellene oppstår med åpent vern og nøkkel, altså både på 100 og 110. Her betyr siste siffer 0 at vernet er åpent. I rapporteksemplet var det 1 som betydde at vi måtte stoppe.
 :::

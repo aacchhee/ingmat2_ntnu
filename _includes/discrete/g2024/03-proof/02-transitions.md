@@ -1,14 +1,20 @@
-### Fra å lese til å konvertere
+### Ett steg til er ikke alltid nok
 
-Nå er tilstanden filens **format**. Hver pil viser en lovlig handling. Alle de fire formatene er tillatt. Målet er $D$.
+Du har en fil i format A. Den som skal åpne filen, trenger format D. Du har et program som kan gjøre om filer mellom fire formater. Hver pil viser én omforming programmet kan gjøre. Det finnes ingen andre muligheter.
 
 $$
 A \rightleftarrows B\qquad C\rightleftarrows D
 $$
 
-Alle tilstander har en utgående pil. Betyr det at vi kan komme fra $A$ til $D$? Før fingeren langs pilene. Fra $A$ kan vi bare gå til $B$, og derfra bare tilbake til $A$. Ingen pil går ut av $\{A,B\}$. Derfor når vi aldri $D$.
+Følg pilene med fingeren fra A. Først må du til B. Derfra har du bare én mulighet, nemlig å gå tilbake til A. Uansett hvor lenge du fortsetter, er du i mengden $\{A,B\}$. Dermed kan du aldri ende i D.
 
-En tabell med alle lovlige handlinger gir et endelig bevis for at hver rad har et valg, dersom tabellen gjengir reglene riktig og dekker hele domenet. Hvilken av disse forutsetningene kan koden selv kontrollere?
+Formatet du er i nå, kaller vi en **tilstand**. Hver pil er et **lovlig steg**. Fra hver tilstand kan vi ta et steg. Likevel finnes det startsteder der vi aldri kommer til målet. Hvilke andre startsteder enn A gjelder det her?
+
+### Hva undersøker programmet?
+
+La $T(f,g)$ bety at vi kan gå direkte fra format $f$ til format $g$. Spørsmålet om det alltid finnes et neste steg, skriver vi $\forall f\,\exists g\,T(f,g)$. Med ord sier vi at for hvert format $f$ finnes det minst ett format $g$ vi kan gå til.
+
+I koden velger `for`-løkken et startformat. `any` leter etter minst én pil fra dette formatet. Skriv ned de fire svarene du venter før du kjører koden.
 
 ```{.pyodide-python}
 #| label: discrete-proof-actions
@@ -22,33 +28,46 @@ for f in formater:
     print(f, any(lovlig(f, g) for g in formater))
 ```
 
-Fjern pilen fra $B$ til $A$. Forutsi hvilken rad som endres. Sett pilen tilbake og legg til $B\to C$. Endres utskriften nå? Tegn en vei til målet. I [kapittel 5](discrete-05-graphs.qmd#search) søker vi systematisk etter en vei til målet.
+Fjern `("B", "A")`. Hvilket format mangler nå en utgang? Sett pilen tilbake. Legg så til `("B", "C")`. Sammenlign utskriften med den første du fikk. Kan du nå tegne en vei fra A til D?
 
-### Hva betyr symbolene i filtabellen?
+Vi kan sjekke alle fire formater fordi vi har en fullstendig liste. Det gir et bevis for påstanden om neste steg i akkurat denne modellen. Om programmet i virkeligheten støtter flere formater eller mangler en av pilene, kan vi ikke lese ut av koden. Da må vi sjekke listen mot programmet som gjør om filene.
 
-Tre filer $A,B,C$ skal åpnes. Vi har to programmer $X,Y$. Predikatet $L(f,p)$ betyr «program $p$ kan lese fil $f$». Et **predikat** blir et utsagn når vi setter inn verdier for de frie variablene. Domenene er $F=\{A,B,C\}$ og $P=\{X,Y\}$. Relasjonen $L$ er mengden av par i $F\times P$ som gir sant.
+I [kapittel 5](discrete-05-graphs.qmd#search) leter vi systematisk etter en vei helt fram til målet.
 
-$\forall$ er **allkvantoren** og $\exists$ er **eksistenskvantoren**. Et konkret valg som virker, er et **vitne**. For det første utsagnet kan vi vise til $X,X,Y$ i radrekkefølge. For å avvise det andre må vi utelukke begge programmer. Hvilken fil feller hvert av dem?
+### Hva må til for å avkrefte «alle»?
 
-::: {.reading-step title="Gå i dybden · Ett valg per rad eller ett valg for alle?"}
-To rom har tre mulige møtetider, klokka 9, 10 og 11. En ener betyr ledig. Radene er `[0, 1, 0]` og `[1, 0, 1]`.
+Tenk på [filtabellen](#quantifiers) med tre filer $F=\{A,B,C\}$ og to programmer $P=\{X,Y\}$. Et **domene** er mengden av verdier vi kan velge en variabel fra. Her velger vi $f$ fra $F$ og $p$ fra $P$. Vi skriver $L(f,p)$ når programmet kan lese filen.
 
-- I første rad går `any` forbi 0 og stopper ved 1. I andre rad stopper den straks. `all` får to sanne svar. Vi kan velge klokka 10 for første rom og 9 for andre.
-- For en felles tid må én kolonne ha to enere. Kolonnene er 01, 10 og 01. Hver tid har minst ett opptatt rom. Det avkrefter påstanden om en felles tid.
+Et **vitne** er et konkret valg som viser at noe finnes. For fil A er X et vitne. Skal vi avkrefte «hver fil har en leser», må vi finne én fil uten noen leser. Da får vi en hel rad med nuller. Med $\neg$ for «ikke» skriver vi det slik.
 
-Frigjør andre rom klokka 10. Kolonnen blir 11, og samme tidspunkt virker i begge rom. Endret svaret på det første spørsmålet seg?
+$$
+\neg(\forall f\in F\,\exists p\in P\,L(f,p))
+\equiv \exists f\in F\,\forall p\in P\,\neg L(f,p).
+$$
+
+Hvordan avkrefter vi «ett program kan lese alt»? Da må hvert program mislykkes med minst én fil. Vi trenger en null i hver kolonne. Det kan godt være forskjellige filer. X mislykkes med C, og Y med A.
+
+$$
+\neg(\exists p\in P\,\forall f\in F\,L(f,p))
+\equiv \forall p\in P\,\exists f\in F\,\neg L(f,p).
+$$
+
+Tegnet $\equiv$ betyr at de to sidene sier det samme. Når vi flytter «ikke» forbi en kvantor, bytter vi $\forall$ med $\exists$ eller omvendt. Rekkefølgen på variablene er den samme.
+
+::: {.reading-step title="Gå i dybden · Hva står egentlig i en rad?"}
+For én fil A sier raden «X kan lese A eller Y kan lese A». Hvis dette er usant, må begge forsøk mislykkes. Med [De Morgans lover](discrete-02-logic.qmd#arguments) får vi
+
+$$
+\neg(L(A,X)\lor L(A,Y))\equiv\neg L(A,X)\land\neg L(A,Y).
+$$
+
+Det er derfor «det finnes en leser» blir til «alle leserne mislykkes» når vi nekter påstanden.
+
+Vi kan også samle alle parene som virker i én mengde. Da får vi **relasjonen** $\{(A,X),(B,X),(B,Y),(C,Y)\}$. Den er en delmengde av $F\times P$, som inneholder alle seks mulige par. Det er denne relasjonen som ligger i `par` i kodeeksemplet med filene.
 :::
 
-### Hva må til for å avkrefte påstanden?
+::: {.reading-step title="Gå i dybden · Hva om mappen er tom?"}
+Uten filer finnes det ingen fil som mangler en leser. Derfor er «hver fil har en leser» sann. I Python gir `all([])` verdien `True`. Spør vi derimot om det finnes en fil, mangler vi et vitne. `any([])` gir `False`.
 
-«Ikke alle» betyr «minst én som ikke». «Det finnes ingen» betyr «alle mangler». Hver gang negasjonen passerer en kvantor, bytter kvantoren type. Dermed er negasjonen av første påstand
-
-$$
-\exists f\in F\;\forall p\in P\;\neg L(f,p).
-$$
-
-Det krever en hel nullrad. Neger nå andre påstand. Bruk [De Morgans lover](discrete-02-logic.qmd#arguments) på én rad for å forklare kvantorbyttet.
-
-::: {.reading-step title="Gå i dybden · Tomt domene"}
-Fjern alle filene. En påstand om alle filer mangler nå moteksempel. En påstand om at det finnes en fil mangler vitne. Forutsi `all([])` og `any([])`. Hva blir de to utsagnene når både filene og programmene forsvinner?
+Har vi fortsatt programmene X og Y, kan begge lese alle filene i den tomme mappen. Ingen fil gir dem problemer. Fjerner vi også programmene, finnes det ikke lenger noe program vi kan velge. Da er «det finnes et program som leser alle filene» usann, mens «hver fil har en leser» fortsatt er sann.
 :::

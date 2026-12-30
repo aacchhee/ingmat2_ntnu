@@ -10,8 +10,8 @@ overview:
     question: Hvilke plater passerer begge kontrollene?
     summary: Vi sammenligner to kontrollister, finner avvik og teller mulige innstillinger.
   logic:
-    question: Kan en sperret rapport bli publisert?
-    summary: Vi gjør et krav om til en sannhetstabell og bruker den til å rette en regel.
+    question: Hvorfor ligger rapporten på nettsiden når den er sperret?
+    summary: Vi følger godkjenningene fra Ada og Bo. En sannhetstabell viser når programmet overser sperren.
   proof:
     question: Kan alle filer åpnes med samme leser?
     summary: En tabell skiller mellom én felles løsning og en løsning for hvert tilfelle. Vi undersøker hva som krever bevis.
@@ -19,5 +19,5 @@ overview:
     question: Hvorfor blir noen minnefelt aldri brukt?
     summary: Vi følger en skrivepeker og leter etter kollisjoner i en tidsplan. Begge spørsmålene handler om delelighet.
   graphs:
-    question: Hvor få steg trenger vi fra 000 til 110?
-    summary: Vi tegner lovlige overganger og finner en korteste vei. Hva skjer når én tilstand forsvinner?
+    question: Hvordan stiller vi om tre brytere med færrest mulig grep?
+    summary: Vi tegner et kart der hvert steg endrer én bryter. Hva skjer med den korteste veien når en innstilling blir forbudt?

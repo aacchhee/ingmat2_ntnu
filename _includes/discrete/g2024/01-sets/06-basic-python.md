@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** La `A = {1, 3}` og `B = {3, 5}`. Skriv verdiene av `A & B` og `A ^ B`. Hva må endres for at snittet skal bli tomt?
+La `A = {1, 3}` og `B = {3, 5}`. Hvilke tall får du hvis du tar med dem som er i begge mengdene (`A & B`)? Hva får du hvis du tar med dem som er i nøyaktig én (`A ^ B`)? Prøv å endre ett tall slik at snittet blir tomt.
 
-I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
+I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
 #### 1. Med på listen
 
-`medlem(x, A)` · Returner True når tallet x ligger i mengden A og False ellers. Bruk `in`.
+`A` er mengden av platenumre som besto en prøve. Skriv `medlem(x, A)` slik at du får `True` hvis nummeret `x` er med i `A` og `False` ellers. Bruk `in`.
 
 ```{.py-exercise}
 #| label: discrete-sets-member
@@ -31,7 +31,7 @@ def medlem(x, A):
 
 #### 2. Begge prøver
 
-`begge(A, B)` · Returner antallet elementer i snittet av mengdene A og B. Bruk `len`.
+`A` og `B` er mengdene av numre som besto hver sin prøve. La `begge(A, B)` gi antall plater som besto begge. Bruk `len` til å telle elementer i snittet.
 
 ```{.py-exercise}
 #| label: discrete-sets-count
@@ -56,7 +56,7 @@ def begge(A, B):
 
 #### 3. Ordnede par
 
-`parantall(A, B)` · Returner antallet ordnede par i det kartesiske produktet av to endelige mengder A og B.
+Du velger ett element fra `A` og deretter ett fra `B`. Alle kombinasjoner er tillatt. La `parantall(A, B)` gi antall ulike ordnede par i det kartesiske produktet. Hva skjer hvis en av mengdene er tom?
 
 ```{.py-exercise}
 #| label: discrete-sets-pairs
@@ -81,7 +81,7 @@ def parantall(A, B):
 
 #### 4. Endre fra ensidig til samlet avvik
 
-`avvik(A, B)` · Koden teller bare elementene i A som mangler i B. Endre den til å telle alle elementene som tilhører nøyaktig én av mengdene.
+To personer har registrert numre i hver sin mengde, `A` og `B`. Nå teller `avvik(A, B)` bare numrene i `A` som mangler i `B`. Endre funksjonen slik at den teller alle numrene som finnes i nøyaktig én av mengdene.
 
 ```{.py-exercise}
 #| label: discrete-sets-deviations
@@ -106,7 +106,7 @@ def avvik(A, B):
 
 #### 5. Les riktig plass
 
-`siste(kode)` · Funksjonen leser første bit i en tuppel med tre biter. Returner siste bit i stedet. Python teller fra 0.
+I en tuppel med tre biter, for eksempel `(1, 0, 0)`, forteller siste bit om platen har en sprekk. Nå henter `siste(kode)` den første biten. Endre funksjonen slik at den gir den siste biten. Husk at Python teller plassene fra 0.
 
 ```{.py-exercise}
 #| label: discrete-sets-bit
@@ -131,7 +131,7 @@ def siste(kode):
 
 #### 6. Sorter tilfellene
 
-Hvilke delmengder av $U=\{1,2,3\}$ inneholder 2? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Hvert kort viser en delmengde av $U=\{1,2,3\}$. Hvilke av dem inneholder 2? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-sets-sort
@@ -161,7 +161,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-**Startkoden har én feil.** Vi vil telle ulike numre. Utskriften endres når samme nummer leses to ganger. Rett én linje og prøv et nytt eksempel. Denne oppgaven gir ikke poeng.
+Vi vil telle hvor mange ulike plater som er registrert. Noen har lest av samme nummer to ganger. Hvilket tall venter du at programmet skal skrive ut, og hvilket tall skulle det ha vist? Rett én linje og sjekk at enda en gjentakelse ikke endrer svaret. Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-sets-debug
