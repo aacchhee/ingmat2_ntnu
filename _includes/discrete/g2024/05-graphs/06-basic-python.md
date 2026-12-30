@@ -1,6 +1,6 @@
 ### Eksamenstrening med Python
 
-En vei kan skrives som en liste av noder, for eksempel `["A", "B", "C"]`. Hvor mange noder har du skrevet ned? Hvor mange steg har du gått? Prøv også med en liste som bare inneholder startnoden.
+Tenk deg et kart der rommene er noder og dørene er kanter. Rom som deler en dør, er naboer. Vi kan skrive en vei som en liste av noder, for eksempel `["A", "B", "C"]`. Hvor mange noder har du skrevet ned? Hvor mange steg har du gått? Prøv også med en liste som bare inneholder startnoden.
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
@@ -131,7 +131,7 @@ def nye(naboer, sett):
 
 #### 6. Sorter tilfellene
 
-Alle grafene på kortene er enkle, urettede og sammenhengende. Et tre har ingen sykler. Hvilke av grafene er trær? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Alle grafene på kortene er enkle, urettede og sammenhengende. Et tre har ingen sykler, altså ingen runde der du bare gjentar startnoden og aldri bruker samme kant to ganger. I en stjerne er hvert blad koblet bare til midtnoden. I en komplett graf er alle ulike noder naboer. Hvilke av grafene er trær? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-graphs-sort

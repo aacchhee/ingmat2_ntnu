@@ -1,6 +1,8 @@
 ### Ett steg til er ikke alltid nok
 
-Du har en fil i format A. Den som skal åpne filen, trenger format D. Du har et program som kan gjøre om filer mellom fire formater. Hver pil viser én omforming programmet kan gjøre. Det finnes ingen andre muligheter.
+Hva gjør du hvis mottakeren ikke kan åpne filen du sender? Kanskje du kan lagre den i et annet format. Nå følger vi én fil. Bokstavene A, B, C og D er navn på fire mulige formater for denne filen.
+
+Filen er i format A, og mottakeren trenger D. Hver pil nedenfor viser én omforming programmet ditt kan gjøre. To piler mellom A og B betyr at du kan gå begge veier. Dette er alle mulighetene.
 
 $$
 A \rightleftarrows B\qquad C\rightleftarrows D
@@ -8,13 +10,15 @@ $$
 
 Følg pilene med fingeren fra A. Først må du til B. Derfra har du bare én mulighet, nemlig å gå tilbake til A. Uansett hvor lenge du fortsetter, er du i mengden $\{A,B\}$. Dermed kan du aldri ende i D.
 
-Formatet du er i nå, kaller vi en **tilstand**. Hver pil er et **lovlig steg**. Fra hver tilstand kan vi ta et steg. Likevel finnes det startsteder der vi aldri kommer til målet. Hvilke andre startsteder enn A gjelder det her?
+Formatet du er i nå, kaller vi en **tilstand**. Hver pil er et **lovlig steg**. Fra hver tilstand kan vi ta et steg. Likevel finnes det startsteder der vi aldri kommer til målet. Hvilket annet startformat enn A gjør det umulig å nå D? Regn D som nådd hvis du allerede starter der.
 
 ### Hva undersøker programmet?
 
-La $T(f,g)$ bety at vi kan gå direkte fra format $f$ til format $g$. Spørsmålet om det alltid finnes et neste steg, skriver vi $\forall f\,\exists g\,T(f,g)$. Med ord sier vi at for hvert format $f$ finnes det minst ett format $g$ vi kan gå til.
+La oss sjekke om vi alltid har et valg. For hvert format skal det finnes minst ett format vi kan gå direkte til. La $f$ være startformatet og $g$ det neste formatet. Begge velges blant A, B, C og D. Vi skriver $T(f,g)$ når det går en pil fra $f$ til $g$.
 
-I koden velger `for`-løkken et startformat. `any` leter etter minst én pil fra dette formatet. Skriv ned de fire svarene du venter før du kjører koden.
+Med $\forall$ for «for hvert» og $\exists$ for «det finnes minst ett» blir påstanden $\forall f\,\exists g\,T(f,g)$. Den sier ingenting om hvor vi havner etter flere steg.
+
+I `piler` står startformatet først i hvert par. `lovlig(f, g)` sjekker om paret er med. Den ytre `for`-løkken prøver hvert startformat etter tur. `any` leter etter minst én pil fra dette formatet. Skriv ned de fire svarene du venter før du kjører koden.
 
 ```{.pyodide-python}
 #| label: discrete-proof-actions
@@ -28,17 +32,21 @@ for f in formater:
     print(f, any(lovlig(f, g) for g in formater))
 ```
 
-Fjern `("B", "A")`. Hvilket format mangler nå en utgang? Sett pilen tilbake. Legg så til `("B", "C")`. Sammenlign utskriften med den første du fikk. Kan du nå tegne en vei fra A til D?
+Fjern `("B", "A")` og kjør på nytt. Hvilket format mangler nå en utgang? Sett pilen tilbake. Legg så til `("B", "C")` og kjør en gang til. Sammenlign utskriften med den første du fikk. Kan du nå tegne en vei fra A til D?
 
-Vi kan sjekke alle fire formater fordi vi har en fullstendig liste. Det gir et bevis for påstanden om neste steg i akkurat denne modellen. Om programmet i virkeligheten støtter flere formater eller mangler en av pilene, kan vi ikke lese ut av koden. Da må vi sjekke listen mot programmet som gjør om filene.
+Når alle fire svarene er `True`, har vi et bevis for at det alltid finnes et neste steg i denne modellen. Vi har faktisk sjekket alle mulige startformater. Om programmet i virkeligheten støtter flere formater eller mangler en av pilene, kan vi ikke lese ut av koden. Da må vi sjekke listen mot programmet som gjør om filene.
 
 I [kapittel 5](discrete-05-graphs.qmd#search) leter vi systematisk etter en vei helt fram til målet.
 
 ### Hva må til for å avkrefte «alle»?
 
-Tenk på [filtabellen](#quantifiers) med tre filer $F=\{A,B,C\}$ og to programmer $P=\{X,Y\}$. Et **domene** er mengden av verdier vi kan velge en variabel fra. Her velger vi $f$ fra $F$ og $p$ fra $P$. Vi skriver $L(f,p)$ når programmet kan lese filen.
+Nå går vi tilbake til den opprinnelige [filtabellen](#quantifiers). A, B og C er igjen tre forskjellige filer. X leser bare A og B, og Y leser bare B og C. Hver fil har en rad og hvert program en kolonne.
 
-Et **vitne** er et konkret valg som viser at noe finnes. For fil A er X et vitne. Skal vi avkrefte «hver fil har en leser», må vi finne én fil uten noen leser. Da får vi en hel rad med nuller. Med $\neg$ for «ikke» skriver vi det slik.
+Et **domene** er mengden av verdier vi kan velge en variabel fra. Vi velger filen $f$ fra $F=\{A,B,C\}$ og programmet $p$ fra $P=\{X,Y\}$. Vi skriver $f\in F$ for «$f$ er en av filene i $F$». Påstanden $L(f,p)$ betyr at $p$ kan lese $f$.
+
+Et **vitne** er et konkret valg som viser at noe finnes. For fil A er X et vitne. Skal vi avkrefte «hver fil har en leser», må vi finne én fil uten noen leser. Da får vi en hel rad med nuller.
+
+Å si at en påstand ikke er sann, kalles å **negere** den. Vi skriver $\neg$ for «ikke» og $\equiv$ når to uttrykk sier det samme.
 
 $$
 \neg(\forall f\in F\,\exists p\in P\,L(f,p))
@@ -52,10 +60,10 @@ $$
 \equiv \forall p\in P\,\exists f\in F\,\neg L(f,p).
 $$
 
-Tegnet $\equiv$ betyr at de to sidene sier det samme. Når vi flytter «ikke» forbi en kvantor, bytter vi $\forall$ med $\exists$ eller omvendt. Rekkefølgen på variablene er den samme.
+Når vi flytter «ikke» forbi en kvantor, bytter vi $\forall$ med $\exists$ eller omvendt. Rekkefølgen på variablene er den samme.
 
 ::: {.reading-step title="Gå i dybden · Hva står egentlig i en rad?"}
-For én fil A sier raden «X kan lese A eller Y kan lese A». Hvis dette er usant, må begge forsøk mislykkes. Med [De Morgans lover](discrete-02-logic.qmd#arguments) får vi
+Raden for fil A sier «X kan lese A eller Y kan lese A». Hvis dette er usant, må begge forsøk mislykkes. Vi skriver $\lor$ for «eller» og $\land$ for «og». Med [De Morgans lover](discrete-02-logic.qmd#arguments) får vi
 
 $$
 \neg(L(A,X)\lor L(A,Y))\equiv\neg L(A,X)\land\neg L(A,Y).
@@ -63,7 +71,7 @@ $$
 
 Det er derfor «det finnes en leser» blir til «alle leserne mislykkes» når vi nekter påstanden.
 
-Vi kan også samle alle parene som virker i én mengde. Da får vi **relasjonen** $\{(A,X),(B,X),(B,Y),(C,Y)\}$. Den er en delmengde av $F\times P$, som inneholder alle seks mulige par. Det er denne relasjonen som ligger i `par` i kodeeksemplet med filene.
+Vi kan også samle alle parene som virker i én mengde. Da får vi **relasjonen** $\{(A,X),(B,X),(B,Y),(C,Y)\}$. Den er en delmengde av det [kartesiske produktet](discrete-01-sets.qmd#bits) $F\times P$. Produktet inneholder alle seks mulige par av fil og program. Relasjonen inneholder bare de fire parene der programmet kan åpne filen. Det er denne relasjonen som ligger i `par` i kodeeksemplet med filene.
 :::
 
 ::: {.reading-step title="Gå i dybden · Hva om mappen er tom?"}

@@ -1,21 +1,23 @@
 ### Hvilke plater kan vi sende videre?
 
-Vi har åtte metallplater. Platene i $A=\{1,2,3,4\}$ har riktig størrelse, og platene i $B=\{3,4,5,6\}$ tåler belastningen. For å gå videre til neste prøve holder det å ha bestått minst én av disse to. Hvor mange plater skal vi hente?
+Vi har åtte metallplater, nummerert fra 1 til 8. Vi bruker de opprinnelige resultatene fra de to prøvene. Platene i $A=\{1,2,3,4\}$ har riktig størrelse, og platene i $B=\{3,4,5,6\}$ tåler belastningen. For å gå videre til neste prøve holder det å ha bestått minst én av disse to. Hvor mange plater skal vi hente?
 
 Alle platene vi kan velge blant, utgjør **universet** $U=\{1,2,3,4,5,6,7,8\}$. Nummer 3 er med i $A$, som vi skriver $3\in A$. Nummer 5 er ikke med, altså $5\notin A$.
 
-**Unionen** $A\cup B$ samler alle som er med i minst én mengde. **Snittet** $A\cap B$ inneholder dem som er med i begge. Når vi teller opp fire plater i hver mengde, teller vi både 3 og 4 dobbelt. Trekk fra én gang for hver av dem.
+**Unionen** $A\cup B$ samler alle som er med i minst én mengde. **Snittet** $A\cap B$ inneholder dem som er med i begge. Strekene i $|A|$ betyr antall elementer i $A$. Et annet navn på dette antallet er **kardinaliteten**.
+
+Når vi teller opp fire plater i hver mengde, teller vi både 3 og 4 dobbelt. Trekk fra én gang for hver av dem.
 
 $$
 |A\cup B|=|A|+|B|-|A\cap B|=4+4-2=6.
 $$
 
-Strekene i $|A|$ betyr antall elementer i $A$. Et annet navn på dette antallet er **kardinaliteten**. Prøv å peke ut de seks platene i [diagrammet](#sets).
+Velg **Union** i [diagrammet](#sets). Hvilke seks plater skal vi hente?
 
 ::: {.reading-step #wave-trials title="Gå i dybden · Hvor mange forsøk kan vi bruke?"}
 I et [forsøk med en streng](pde-06-string.qmd) vil vi finne bølgefarten på to måter. I noen opptak kan vi følge en puls og måle hvor langt den går på en viss tid. I andre kan vi måle avstanden mellom knutene i en stående bølge og bruke den kjente frekvensen. Vi vil sammenligne de to anslagene fra samme forsøk.
 
-Pulsen er tydelig i $P=\{11,12,14\}$. Vi kan stole på avstanden mellom knutene i $K=\{12,13\}$. Følg hvert nummer fra venstre mot høyre.
+Nå bruker vi forsøksnumre i stedet for platenumre. Pulsen er tydelig i $P=\{11,12,14\}$. Vi kan stole på avstanden mellom knutene i $K=\{12,13\}$. Følg hvert nummer fra venstre mot høyre.
 
 | Forsøk | Puls | Knuter | Begge mål |
 |:--|:--|:--|:--|
@@ -31,7 +33,11 @@ Om vi også får målt knutene i forsøk 14, går koden der fra 10 til 11. Nå k
 
 ### Tre måter å ta bort plater på
 
-Tenk deg at du har hentet alle som har riktig størrelse, og skal legge tilbake dem som også tålte belastningen. Da sitter du igjen med $A\setminus B=\{1,2\}$. Bytter du om på rekkefølgen, får du $B\setminus A=\{5,6\}$. Vi kaller dette **differansen** mellom to mengder.
+Vi er tilbake ved metallplatene. Tenk deg at du har hentet alle som har riktig størrelse, og skal legge tilbake dem som også tålte belastningen. Da sitter du igjen med $A\setminus B=\{1,2\}$. Bytter du om på rekkefølgen, får du $B\setminus A=\{5,6\}$. Vi kaller dette **differansen** mellom to mengder.
+
+Alle platene som mangler i $A$, utgjør **komplementet** $A^c=U\setminus A$. Her får vi $\{5,6,7,8\}$. Legg merke til at både 7 og 8 er med. De er utenfor begge sirklene.
+
+For å finne dem som besto nøyaktig én prøve, samler vi de to differansene $\{1,2\}$ og $\{5,6\}$. Dette kalles **symmetrisk differanse** og skrives $A\triangle B$. Tabellen viser hvordan vi kan finne de samme platene i Python.
 
 | Hva vil vi finne? | Mengde | Python |
 |:--|:--|:--|
@@ -41,9 +47,7 @@ Tenk deg at du har hentet alle som har riktig størrelse, og skal legge tilbake 
 | Alle utenfor $A$ | $A^c=U\setminus A$ | `U - A` |
 | Nøyaktig én prøve | $A\triangle B$ | `A ^ B` |
 
-Alle elementer i universet som mangler i $A$, utgjør **komplementet** $A^c$. For å finne dem som besto nøyaktig én prøve, samler vi de to differansene $\{1,2\}$ og $\{5,6\}$. Dette kalles **symmetrisk differanse**.
-
-En **delmengde** av $A$ er en mengde der hvert element er med i $A$. Vi skriver for eksempel $\{1,2\}\subseteq A$. Legg merke til forskjellen på tallet $3\in A$ og mengden $\{3\}\subseteq A$. Den tomme mengden $\varnothing$ er en delmengde av enhver mengde. Kan du finne et element i den som bryter kravet?
+En **delmengde** av $A$ er en mengde der hvert element er med i $A$. Vi skriver for eksempel $\{1,2\}\subseteq A$. Legg merke til forskjellen på tallet $3\in A$ og mengden $\{3\}\subseteq A$. Den tomme mengden $\varnothing$ har ingen elementer. Derfor finnes det heller ingen elementer i den som mangler i $A$. Den er altså en delmengde av $A$, og det samme gjelder uansett hvilken mengde vi velger.
 
 ::: {.reading-step title="Gå i dybden · To måter å finne dem som besto én prøve"}
 Vi vil vise at $A\triangle B=(A\cup B)\setminus(A\cap B)$ for alle mengder $A$ og $B$. To mengder er like når de inneholder akkurat de samme elementene. Vi sjekker derfor begge retninger.
@@ -59,7 +63,7 @@ Den første retningen alene kunne ha latt høyre side inneholde flere elementer.
 
 Ved en siste kontroll finner vi sprekker i platene $C=\{2,4,7\}$. Ingen av disse skal videre, uansett hvor bra det gikk på prøvene. Tegn en tredje sirkel for $C$. Hvilken plate ligger nå i alle tre sirklene?
 
-Vi sammenligner det vi vil ha, $K$, med det programmet faktisk sender videre, $F$.
+Først vil vi samle alle som besto minst én prøve, og så ta bort alle med sprekk. Vi kaller mengden som oppfyller dette **kravet**, $K$. I programmet står parentesen et annet sted. La $F$ være mengden av plater som programmet **faktisk** sender videre.
 
 $$
 K=(A\cup B)\setminus C,\qquad F=A\cup(B\setminus C).
@@ -81,7 +85,7 @@ print("Stoppet", sorted(krav - faktisk))
 print("Alle avvik", sorted(faktisk ^ krav))
 ```
 
-Flytt parentesene på linjen med `faktisk`. Hvorfor skal alle tre utskriftene nå vise tomme lister? Legg deretter 6 til i `C`. Ville denne nye skaden ha avslørt feilen i den gamle koden? Forklar hvilken rolle $A$ spiller.
+Flytt parentesene på linjen med `faktisk`. Hvorfor skal alle tre utskriftene nå vise tomme lister? Sett `faktisk` tilbake til den opprinnelige linjen og legg 6 til i `C`. Gir denne nye skaden et nytt avvik? Forklar hvilken rolle $A$ spiller.
 
 ::: {.reading-step title="Gå i dybden · Like mange kan skjule en feil"}
 Med $C=\{2,4,7\}$ er den riktige leveransen $\{1,3,5,6\}$. Du får en eske med $\{1,2,5,6\}$. Det er fire plater i esken, akkurat som bestilt. Men når du sammenligner numrene, ser du at 2 er med i stedet for 3. Den symmetriske differansen er $\{2,3\}$.

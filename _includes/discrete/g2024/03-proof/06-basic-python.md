@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-Tenk på en rad med svar, for eksempel `[False, True]`. `any` spør om du finner minst ett ja. `all` spør om alle svar er ja. Hva får du for denne raden? Prøv også å tenke gjennom en tom rad. Der finnes det verken et ja som kan gi utslag på `any`, eller et nei som kan bryte kravet i `all`.
+Tenk på en rad med svar, for eksempel `[False, True]`. Her betyr `False` nei og `True` ja. `any` spør om du finner minst ett ja. `all` spør om alle svar er ja. Hva får du for denne raden? Prøv også å tenke gjennom en tom rad. Der finnes det verken et ja som kan gi utslag på `any`, eller et nei som kan bryte kravet i `all`.
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
 #### 1. Et predikat
 
-La `partall(n)` fortelle om heltallet `n` er et partall. Gi tilbake `True` for partall og `False` for oddetall. `n % 2` gir resten når du deler på 2.
+Et predikat gir et ja- eller nei-svar når du setter inn en verdi. La `partall(n)` fortelle om heltallet `n` er et partall. Gi tilbake `True` for partall og `False` for oddetall. `n % 2` gir resten når du deler på 2.
 
 ```{.py-exercise}
 #| label: discrete-proof-even
@@ -106,7 +106,7 @@ def mangler(rad):
 
 #### 5. Valg for hver rad
 
-Hver rad i `tabell` viser hvilke programmer som kan lese én fil. `True` betyr at programmet kan lese filen. Nå ser `dekket(tabell)` etter en rad med bare `True`. Endre den slik at den gir `True` akkurat når hver rad har minst én `True`. Tenk gjennom forskjellen på en tom tabell og en tabell med én tom rad.
+`tabell` er en liste av lister. Hver indre liste er en rad som viser hvilke programmer som kan lese én fil. `True` betyr at programmet kan lese filen. Nå ser `dekket(tabell)` etter en rad med bare `True`. Endre den slik at den gir `True` akkurat når hver rad har minst én `True`. Tenk gjennom forskjellen på en tom tabell og en tabell med én tom rad.
 
 ```{.py-exercise}
 #| label: discrete-proof-nested
@@ -133,7 +133,7 @@ def dekket(tabell):
 
 #### 6. Sorter tilfellene
 
-Både $x$ og $y$ kan være 1 eller 2. Les hver påstand fra venstre mot høyre. Velger du $y$ én gang eller på nytt for hvert $x$? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Både $x$ og $y$ kan være 1 eller 2. Les fra venstre mot høyre, med $\forall$ for «for alle» og $\exists$ for «det finnes minst én». Velger du $y$ én gang eller på nytt for hvert $x$? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-proof-sort

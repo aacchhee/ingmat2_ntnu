@@ -1,6 +1,6 @@
 ### Eksamenstrening med Python
 
-`True` betyr sant og `False` betyr usant. Før du skriver kode, prøv med `p = True` og `q = False` på papir. Hva får du for `(not p) or q` og `not (p or q)`? Prøv så å endre bare `q`. Hvorfor har det noe å si hvor parentesen står?
+I Python betyr `True` sant og `False` usant. Vi bruker `not` for «ikke», `or` for «eller» og `and` for «og». Før du skriver kode, prøv med `p = True` og `q = False` på papir. Hva får du for `(not p) or q` og `not (p or q)`? Prøv så å endre bare `q`. Hvorfor har det noe å si hvor parentesen står?
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Finn gjerne et tilfelle der den gir feil svar før du retter den. Velg **Sjekk** for å prøve flere tilfeller.
 
@@ -139,6 +139,8 @@ def treff101(p, q, r):
 ```
 
 #### 6. Sorter tilfellene
+
+På kortene står $\neg$, $\lor$ og $\land$ for `not`, `or` og `and`. En pil $p\to q$ leses «hvis $p$, så $q$» og svikter bare når $p$ er sann og $q$ er usann. En dobbeltpil $\leftrightarrow$ krever at begge sider har samme sannhetsverdi.
 
 En tautologi er sann for alle mulige verdier av $p$ og $q$. For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 

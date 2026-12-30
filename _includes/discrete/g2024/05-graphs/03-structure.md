@@ -1,8 +1,8 @@
 ### Hva kan vi lese ut av en tegning?
 
-Tegn seks rom med en dør mellom hvert av parene AB, BC, CD, DE, EF og FA. Du kan gå begge veier gjennom hver dør. Rommene er **noder** og dørene er **kanter**. Rom som deler en dør, er **naboer**. Fra A kan vi gå rett til B eller F. Kjenner du igjen [kartet over bryterne](#model)?
+Tegn seks rom med en dør mellom hvert av parene AB, BC, CD, DE, EF og FA. Du kan gå begge veier gjennom hver dør. Vi får en graf der rommene er **noder** og dørene er **kanter**. Rom som deler en dør, er **naboer**. Fra A kan vi gå rett til B eller F. Kjenner du igjen [kartet over bryterne](#model)?
 
-Vi skriver grafen som $G=(V,E)$, der $V$ er mengden av noder og $E$ er mengden av kanter. Her bruker vi også bokstaven E som navn på ett av rommene. I uttrykket $|E|$ teller vi kantene i hele grafen.
+Vi skriver grafen som $G=(V,E)$, der $V$ er mengden av noder og $E$ er mengden av kanter. Bokstaven E er også navnet på ett av rommene. I formelen betyr $|E|$ antall kanter i hele grafen, altså hvor mange dører vi har.
 
 Døren mellom A og B gir en **urettet** kant $\{A,B\}$. Hvis vi bare kan gå fra A til B, tegner vi en pil og skriver en **rettet** kant $(A,B)$. Da betyr rekkefølgen noe.
 
@@ -25,7 +25,7 @@ En dør mellom A og B gir 1 både i rad A, kolonne B og i rad B, kolonne A. Slik
 
 **Graden** til en node er antall kantender ved noden. I sekskanten har hvert rom to dører. Går vi fra rom til rom og teller, får vi $6\cdot 2=12$. Men hver dør er med i opptellingen fra begge sider. Vi har altså seks dører.
 
-Dette kalles **håndtrykkslemmaet**. Hver urettet kant bidrar med to til summen av gradene. Vi skriver graden til $v$ som $\deg(v)$ og får
+Dette kalles **håndtrykkslemmaet**. Hver urettet kant bidrar med to til summen av gradene. Velg en node $v$ og skriv graden som $\deg(v)$. Tegnet $\sum_{v\in V}$ ber oss legge sammen bidragene fra alle nodene. Da får vi
 
 $$
 \sum_{v\in V}\deg(v)=2|E|.
@@ -47,7 +47,7 @@ En **sti** går langs kantene uten å gjenta noen node. En urettet graf er **sam
 
 Med rettede kanter må du følge pilene. Hvis alle kan nå alle i pilenes retning, sier vi at grafen er **sterkt sammenhengende**.
 
-Åpne nå AB igjen, men la DE være stengt. Alle rom henger sammen, og det er umulig å gå en runde tilbake til start uten å bruke en dør to ganger. En slik sammenhengende, urettet graf uten sykler kalles et **tre**. Det finnes akkurat én sti mellom hvert par av noder. To ulike stier ville gitt en runde der de skiller lag og møtes igjen.
+Gå tilbake til dørene som kan brukes begge veier. Åpne AB igjen, men la DE være stengt. Alle rom henger sammen, og det er umulig å gå en runde tilbake til start uten å bruke en dør to ganger. En runde som bare gjentar startnoden og ikke bruker noen kant to ganger, kaller vi en **sykel**. En sammenhengende, urettet graf uten sykler kalles et **tre**. Det finnes akkurat én sti mellom hvert par av noder. To ulike stier ville gitt en runde der de skiller lag og møtes igjen.
 
 ::: {.reading-step title="Gå i dybden · Hvor mange kanter trenger søketreet?"}
 Start med alle seks dørene åpne. Når vi [søker fra A](#search), tegner vi én kant for hver ny node etter A. Da får vi fem kanter. Alle rom er med i treet, så dette er et **spenntre** for grafen.
@@ -58,7 +58,7 @@ Stenger vi både AB og DE, må vi starte søket på nytt i den andre komponenten
 :::
 
 ::: {.reading-step title="Gå i dybden · Kan vi bruke to farger?"}
-Fargelegg A, C og E blå og B, D og F gule. Alle dørene i sekskanten går mellom et blått og et gult rom. En graf som kan deles i to grupper på denne måten, kalles **bipartitt**.
+Start med den opprinnelige sekskanten med alle dørene åpne. Fargelegg A, C og E blå og B, D og F gule. Alle dørene i sekskanten går mellom et blått og et gult rom. En graf som kan deles i to grupper på denne måten, kalles **bipartitt**.
 
 I brytereksemplet har de blå kodene 000, 011 og 110 et partall enere. De gule har et oddetall. Når du slår om én bryter, skifter du alltid gruppe.
 
@@ -73,9 +73,11 @@ En slik kobling der hver node får én partner og naboskap bevares begge veier, 
 
 ### Skal du sjekke dørene eller rommene?
 
+Åpne alle de seks opprinnelige dørene igjen. Nå skal du enten teste alle dørlåsene eller sjekke lysene i alle rommene. Kan du bruke samme rute til begge jobbene?
+
 En **Euler-vandring** bruker hver kant akkurat én gang. Den passer hvis du skal sjekke alle dørene. En **Hamilton-sti** besøker hver node akkurat én gang. Den passer hvis du skal sjekke alle rommene. Kan du gå fra siste rom rett tilbake til start, får du en **Hamilton-sykel**.
 
-I sekskanten er A–B–C–D–E–F–A både en lukket Euler-vandring og en Hamilton-sykel. Legg nå til døren AC. Den gamle runden besøker fortsatt alle rom, men én dør mangler. Prøv å gå gjennom AC først og deretter hele den gamle runden fra C. Hvor ender du?
+Runden A–B–C–D–E–F–A er både en lukket Euler-vandring og en Hamilton-sykel. «Lukket» betyr at vi ender der vi startet. Legg nå til døren AC. Den gamle runden besøker fortsatt alle rom, men én dør mangler. Prøv å gå gjennom AC først og deretter hele den gamle runden fra C. Hvor ender du?
 
 ::: {.reading-step title="Gå i dybden · Når kan vi avslutte der vi startet?"}
 Hver gang du går inn i et rom underveis og så går ut igjen, bruker du to dører. Hvis du avslutter i startrommet, kan alle kantendene pares på denne måten. Hvis du ender et annet sted, står én kantende igjen i startrommet og én i sluttrommet.
@@ -83,7 +85,7 @@ Hver gang du går inn i et rom underveis og så går ut igjen, bruker du to dør
 For en sammenhengende urettet graf gjelder hele regelen.
 
 - Har alle nodene partallsgrad, finnes en lukket Euler-vandring.
-- Har akkurat to noder oddetallsgrad, finnes en åpen Euler-vandring fra den ene til den andre.
+- Har akkurat to noder oddetallsgrad, finnes en åpen Euler-vandring. Den starter i den ene og ender i den andre.
 - I alle andre tilfeller er det umulig å bruke hver kant akkurat én gang.
 
 Med den ekstra døren AC får A og C grad 3, mens de andre fortsatt har grad 2. Vi kan gå A–C–D–E–F–A–B–C. Sjekk at hver av de sju dørene er med én gang.

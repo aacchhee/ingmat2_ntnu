@@ -4,7 +4,7 @@ I en divisjon kan du sjekke svaret ved å gange tilbake og legge til resten. I e
 
 Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg **Sjekk** for å kontrollere tallene, og behold utregningen slik at du kan forklare den for en annen.
 
-#### 1. Negativ dividend
+#### 1. Del et negativt tall på 7
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-division
@@ -19,7 +19,7 @@ Vi vil dele $-53$ på 7 og ha en rest fra 0 til 6. Skriv $-53=7q+r$ med heltall 
 #| label: discrete-periods-hand-primes
 #| field-labels: Største felles divisor, Minste felles multiplum
 #| partial-credit: true
-Skriv 84 og 90 som produkter av primtall. Hva er største felles divisor? _[6] Hva er minste felles multiplum? _[1260] Gang svarene sammen og sammenlign med $84\cdot90$.
+Skriv 84 og 90 som produkter av primtall. Hva er det største positive heltallet som deler begge tallene, altså største felles divisor? _[6] Hva er det minste positive heltallet som er delelig med begge, altså minste felles multiplum? _[1260] Gang svarene sammen og sammenlign med $84\cdot90$.
 ```
 
 #### 3. Euklids algoritme
@@ -28,7 +28,7 @@ Skriv 84 og 90 som produkter av primtall. Hva er største felles divisor? _[6] H
 #| label: discrete-periods-hand-gcd
 #| field-labels: Første rest, Største felles divisor
 #| partial-credit: true
-Bruk Euklids algoritme på 47 og 18. Hvilken rest får du når du deler 47 på 18? _[11] Fortsett med 18 og resten du nettopp fant. Når du til slutt får rest 0, hva er da største felles divisor? _[1]
+Bruk Euklids algoritme på 47 og 18. Hvilken rest får du når du deler 47 på 18? _[11] Del så 18 på resten du nettopp fant. Gjenta med det siste tallet du delte på og den nye resten. Når du til slutt får rest 0, hva er da største felles divisor? _[1]
 ```
 
 #### 4. Hvor mange pakker?
@@ -73,7 +73,7 @@ Du starter i felt 4 i et minne med 28 felt fra 0 til 27. Gå ti felt fram per st
 #| label: discrete-periods-hand-times
 #| field-labels: Første minutt, Periode
 #| partial-credit: true
-To programmer starter jobber ved $3+14i$ og $9+22j$ minutter etter midnatt. Her er $i$ og $j$ heltall fra 0 og oppover. Hvor mange minutter etter midnatt starter de samtidig for første gang? _[31] Hvor mange minutter går det mellom to påfølgende felles starter? _[154] Kan vi fjerne alle samtidige starter ved å flytte den ene tidsplanen ett minutt? Begrunn svaret.
+Ett program starter en jobb 3 minutter etter midnatt og så hvert 14. minutt. Et annet starter 9 minutter etter midnatt og så hvert 22. minutt. Starttidene er $3+14i$ og $9+22j$ minutter etter midnatt, der $i$ og $j$ teller perioder fra 0 og oppover. Hvor mange minutter etter midnatt starter de samtidig for første gang? _[31] Hvor mange minutter går det mellom to påfølgende felles starter? _[154] Kan vi fjerne alle samtidige starter ved å flytte den ene tidsplanen ett minutt? Begrunn svaret.
 ```
 
 #### 9. En negativ verdi

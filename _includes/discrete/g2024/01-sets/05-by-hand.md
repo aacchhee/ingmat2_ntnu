@@ -1,6 +1,6 @@
 ### Eksamenstrening på papir
 
-Når to lister overlapper, kan det lønne seg å tegne sirklene og begynne der de møtes. Hvilke elementer ville du telt to ganger hvis du bare la sammen lengdene? I en telleoppgave kan du heller skrive ned noen av valgene og se hvilke plasser som er frie.
+Når to lister overlapper, kan det lønne seg å tegne sirklene og begynne der de møtes. Hvilke elementer ville du telt to ganger hvis du bare la sammen lengdene? Tegnet $\cap$ står for snittet, altså det som er med begge steder. I $|A\cap B|$ ber strekene deg telle disse elementene.
 
 Velg **Sjekk** når du har regnet ferdig. Feltene kontrollerer tallene. Ta vare på tegningen eller begrunnelsen din også.
 
@@ -10,7 +10,7 @@ Velg **Sjekk** når du har regnet ferdig. Feltene kontrollerer tallene. Ta vare 
 #| label: discrete-sets-hand-members
 #| field-labels: Antall elementer, Antall delmengder
 #| partial-credit: true
-På en lapp står det $A=\{2,2,4,6\}$. Hvor mange ulike elementer har mengden $A$? _[3] Hvor mange delmengder har den hvis du også teller med den tomme mengden og hele $A$? _[8] Forklar med ord hva $2\in A$ og $\{2\}\subseteq A$ betyr.
+En delmengde er et utvalg av elementer fra en mengde. På en lapp står det $A=\{2,2,4,6\}$. Hvor mange ulike elementer har mengden $A$? _[3] Hvor mange delmengder har den hvis du også teller med den tomme mengden og hele $A$? _[8] Forklar med ord hva $2\in A$ og $\{2\}\subseteq A$ betyr.
 ```
 
 #### 2. Negativt og positivt
@@ -40,13 +40,13 @@ Vi prøver 48 deler. Det er 31 som består den første prøven, 27 som består d
 Tegn tre sirkler for $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Skraver området som ligger i nøyaktig én av $A$ og $B$ og utenfor $C$, altså $(A\triangle B)\setminus C$. Hvor mange tall ligger der? _[2] Hva er summen av tallene? _[8]
 ```
 
-#### 5. Et forbudt par
+#### 5. Kartesisk produkt med begrensninger
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-product
 #| field-labels: Alle par, Lovlige par
 #| partial-credit: true
-Du velger ett av fire materialer og én av tre farger. Hvor mange par av materiale og farge kan du skrive ned? _[12] Ett av materialene tåler bare én av fargene. De andre tåler alle tre. Hvor mange par kan du bruke? _[10]
+Mengden $M$ har fire materialer, og mengden $F$ har tre farger. Skriv opp det kartesiske produktet $M\times F$ på papir. Du kan gi materialene og fargene navn selv. Hvor mange ordnede par får du? _[12] Ett av materialene tåler bare én av fargene. De andre tåler alle tre. Hvor mange par kan du bruke? _[10]
 ```
 
 #### 6. Fem biter

@@ -1,8 +1,8 @@
 ### Eksamenstrening på papir
 
-Tegn én kolonne for hvert uttrykk du regner ut. Skriv 1 for sant og 0 for usant. I et par som 01 er det første utsagnet usant og det andre sant. Husk at en pil $p\to q$ brytes bare når $p$ er sann og $q$ er usann.
+Tegn én kolonne for hvert uttrykk du regner ut. Skriv 1 for sant og 0 for usant. I et par som 01 er det første utsagnet usant og det andre sant. Les $\lor$ som «eller» (minst én), $\land$ som «og» og $\neg$ som «ikke». En pil $p\to q$ betyr «hvis $p$, så $q$». Løftet brytes bare når $p$ er sann og $q$ er usann.
 
-Velg **Sjekk** når du er klar. Feltene kontrollerer tallene. Prøv også å forklare hvorfor du fikk dem. I en oppgave om argumenter kan du peke på én bestemt rad og forklare hva som skjer med premissene og konklusjonen der.
+Velg **Sjekk** når du er klar. Feltene kontrollerer tallene. Prøv også å forklare hvorfor du fikk dem. Når du vurderer et argument, kan du stryke alle radene der minst ett av premissene er usant. Sjekk konklusjonen på radene du har igjen.
 
 #### 1. Fyll ut kolonnen
 
@@ -37,7 +37,7 @@ Lag alle fire rader for $(p,q)$. På hvor mange rader er $\neg(p\land q)$ sann? 
 #| label: discrete-logic-hand-dnf
 #| field-labels: Antall ledd, Antall literaler
 #| partial-credit: true
-La $F=(p\lor q)\land(r\to p)$. Prøv alle åtte kombinasjonene av $p,q,r$. Hvor mange rader gjør $F$ sann? _[5] Skriv full DNF med ett «og»-ledd per sann rad. Alle tre variablene må være med i hvert ledd. Hvor mange ganger forekommer det en variabel med eller uten «ikke» foran, altså en literal? _[15]
+La $F=(p\lor q)\land(r\to p)$. Lag en rad for hvert element i det kartesiske produktet $\{0,1\}^3$, altså alle åtte kombinasjonene av $p,q,r$. Hvor mange rader gjør $F$ sann? _[5] Skriv full DNF med ett «og»-ledd per sann rad. Alle tre variablene må være med i hvert ledd. Hvor mange ganger forekommer det en variabel med eller uten «ikke» foran, altså en literal? _[15]
 ```
 
 #### 5. Finn et moteksempel

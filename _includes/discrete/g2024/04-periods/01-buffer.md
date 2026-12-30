@@ -4,7 +4,7 @@ Tenk deg 15 nummererte felt i minnet, fra 0 til 14. Hvert felt har plass til én
 
 Vi skriver den første målingen i felt 1. Etter hver måling flytter pekeren seg seks felt fram. Etter felt 14 kommer felt 0 igjen, som om feltene lå i en ring.
 
-De to første stegene er greie. Fra 1 går vi til 7 og så til 13. Hvor havner vi på neste steg? Tell seks felt fra 13, eller regn slik.
+Med ett steg mener vi hele flyttingen på seks felt. Fra 1 går vi til 7 og så til 13. Hvor havner vi på neste steg? Tell seks felt fra 13, eller regn slik.
 
 $$
 13+6=19=1\cdot15+4.
@@ -12,25 +12,27 @@ $$
 
 Vi kan trekke fra en hel runde på 15 felt uten å endre hvor vi ender. Det som er igjen, forteller at vi skal skrive i felt 4.
 
-Skriv ned de neste to feltene. Se så på figuren. Den rødbrune prikken markerer starten. Linjene følger pekeren fra felt til felt. Hvor mange ulike felt rekker vi å bruke før vi er tilbake ved starten?
+Skriv ned de neste to feltene. Se så på figuren med steglengden satt til 6. Den rødbrune prikken markerer starten. Linjene følger pekeren fra felt til felt. Hvor mange ulike felt rekker vi å bruke før vi er tilbake ved starten?
 
 {{< include /_includes/discrete/g2024/04-periods/figure.html >}}
 
-Etter fem steg er vi tilbake i felt 1. Den sjette målingen vil altså skrive over den første. Antall steg før vi er tilbake for første gang, kalles **perioden**. Siden vi alltid går like langt, gjentar hele mønsteret seg.
+Med steg på seks felt besøker vi 1, 7, 13, 4 og 10. Etter fem steg er vi tilbake i felt 1. Den sjette målingen vil altså skrive over den første. Antall steg før vi er tilbake for første gang, kalles **perioden**. Siden vi alltid går like langt, gjentar hele mønsteret seg.
 
 ### Divisjon med rest
 
-Når vi deler 19 på 15, får vi én hel runde og 4 til overs. Vi kaller 1 **kvotienten** og 4 **resten**. For et heltall $a$ og et positivt heltall $n$ skriver vi
+Når vi deler 19 på 15, får vi én hel runde og 4 til overs. Vi kaller 1 **kvotienten** og 4 **resten**. Prøv å lese regnestykket den andre veien. Antall hele runder ganger 15, pluss resten, gir oss 19 tilbake. Generelt kan vi dele et heltall $a$ på et positivt heltall $n$ og skrive
 
 $$
 a=nq+r,\qquad 0\le r<n.
 $$
 
-Her er $q$ kvotienten og $r$ resten. Vi skriver $a\bmod n$ for resten. Å regne med slike rester kalles **modulær aritmetikk**. Hvis resten er null, sier vi at $n$ deler $a$ og skriver $n\mid a$. For eksempel er $15\mid30$ fordi $30=15\cdot2$.
+Her er heltallet $q$ kvotienten. Resten $r$ er et heltall fra 0 til og med $n-1$. Vi skriver $a\bmod n$ for resten. Å regne med slike rester kalles **modulær aritmetikk**. Hvis resten er null, sier vi at $n$ deler $a$ og skriver $n\mid a$. For eksempel er $15\mid30$ fordi $30=15\cdot2$.
 
 ### Hva viser de tre kolonnene?
 
-Etter $k$ steg ville vi stått på $1+6k$ om vi fortsatte langs en tallinje. I Python gir `// 15` antall ganger vi har passert fra 14 til 0, og `% 15` gir feltet i ringen. Første kolonne er antall steg. Hvilke tre tall tror du står på raden med `k = 3`?
+Koden starter i felt 1 med steg på 6, selv om du har flyttet skyveknappen. Etter $k$ steg ville vi stått på $1+6k$ om vi fortsatte langs en tallinje. Raden med `k = 0` viser hvor vi skriver første måling.
+
+Første kolonne viser antall steg. I den andre gir `tall // 15` antall ganger vi har passert fra 14 til 0. I den tredje gir `tall % 15` feltet i ringen. Hvilke tre tall tror du står på raden med `k = 3`?
 
 ```{.pyodide-python}
 #| label: discrete-periods-pointer
