@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Snitt fra siden](#vertical-sections) · [Vannkanten](#level-curves) · [Rutenett](#surface-plot) · [Kart](#heatmap) · [Temperaturkart](#match-maps) · [Parameterkurver](#curves)
-:::
-
 ### Et snitt gjennom skålen {#vertical-sections}
 
 La målespissen gli langs innsiden av skålen fra venstre mot høyre. Høyden følger regelen $z=f(x,y)=x^2+y^2$ fra [verkstedet](#several-variables). Vi måler alle avstander i centimeter. Setter vi et merke i hvert punkt $(x,y,f(x,y))$ på innsiden, får vi hele flaten. Den kalles **grafen** til $f$.

@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Restledd](#taylor-error) · [Feilgrenser](#error-bounds) · [Sinus](#sine-accuracy) · [Middelverdisetningen](#mean-value-theorem)
-:::
-
 ### Restleddet · hvor mye mangler? {#taylor-error}
 
 Verkstedet godtar et avvik på én millimeter i sidelengden. For platen i [fane 4.1](#accuracy) ga tangenten $1{,}05$ m. Vi kan skrive en nøyaktig likhet hvis vi setter av plass til det som mangler.

@@ -1,6 +1,6 @@
 ### Sykkelveien · Hvilken vei renner vannet? {#bike-slopes}
 
-Kommunen vil slippe å tømme dammen etter hvert regnskyll. Det ligger allerede et sluk 1 m fra starten av feltet. Kan vi få vannet til å renne dit ved å legge litt ny asfalt ved 2 m?
+Etter regn blir det liggende en dam langs kanten av sykkelveien. Kommunen vil gjerne lede vannet til et sluk som allerede er der. Kan vi klare det ved å heve veien litt på ett sted?
 
 Kjør vinduene ovenfra og ned i denne fanen.
 
@@ -8,7 +8,7 @@ Kjør vinduene ovenfra og ned i denne fanen.
 
 Vi følger kanten av sykkelveien fra [kapittel 1](felles-01-surfaces.qmd#bike-readings). De fem høydene er simulerte målinger i millimeter. Vi antar at kanten er rett mellom nabomerkene og at vannet bare renner langs kanten.
 
-En dråpe lander halvveis mellom sluket og merket ved 2 m. Hvilken vei tror du den renner? Kjør koden med `loft = 0`. Bytt så til `loft = 5`. Følg dråpen i begge figurene. Når linjene ligger oppå hverandre, ser du bare den siste.
+Vi måler avstand fra starten av veistykket. Sluket ligger ved 1 m. Vi kan legge litt ny asfalt ved 2 m. En dråpe lander halvveis mellom sluket og merket ved 2 m. Hvilken vei tror du den renner? Kjør koden med `loft = 0`. Bytt så til `loft = 5`. Følg dråpen i begge figurene. Når linjene ligger oppå hverandre, ser du bare den siste.
 
 ```{.pyodide-python}
 #| label: felles-partials-bike-slopes

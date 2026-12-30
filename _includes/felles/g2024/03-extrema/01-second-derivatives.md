@@ -1,12 +1,8 @@
-::: {.lesson-jumps}
-[Tre målinger](#three-heights) · [En hel rad](#row-curvature) · [Fra en formel](#changing-slope) · [Blandede deriverte](#mixed-derivatives) · [Hessematrisen](#hessian-matrix)
-:::
-
 ### Tre målinger langs en linje {#three-heights}
 
-Vi undersøker en gulvplate med simulerte målinger. Midt på platen setter vi høyden til null. Én meter fra midten ligger alle fire målepunktene 1 mm lavere. Er vi sikre på at det går nedover **alle** veier fra midten?
+Du kan sette måleren hvor du vil. Hva med et av hjørnene? Før vi går på skrå, skal vi se hva vi allerede vet om formen langs en rett linje gjennom midten.
 
-Tabellen viser høyder i millimeter. Fra midten måler vi $x$ mot øst og $y$ mot nord, begge i meter. Som på [tomta](felles-02-partials.qmd#grid-neighbours) øker $y$ nedover i tabellen.
+Tabellen viser simulerte høyder på gulvplaten i millimeter. Spørsmålstegnene er steder vi ennå ikke har målt. Fra midten måler vi $x$ mot øst og $y$ mot nord, begge i meter. Som på [tomta](felles-02-partials.qmd#grid-neighbours) øker $y$ nedover i tabellen.
 
 | $y$ / $x$ | −1 | 0 | 1 |
 |---|---:|---:|---:|
@@ -134,7 +130,9 @@ Bytt `3` med `-3`. Hva skjer med fortegnet? Hva skjer hvis du bare endrer `y`?
 
 ### Blandede deriverte {#mixed-derivatives}
 
-Bytt om på retningene. Mål stigningen mot øst, gå én meter nordover og mål mot øst på nytt. Kan de to målingene bli forskjellige hvis $x$ og $y$ opptrer i samme produkt?
+På gulvplaten kjenner vi bare høyder langs et kryss. To plater kan ha helt like snitt langs krysset og likevel se forskjellige ut i hjørnene. Hva slags måling kan fange opp forskjellen?
+
+Mål stigningen mot øst, gå én meter nordover og mål mot øst på nytt. Kan de to målingene bli forskjellige hvis $x$ og $y$ opptrer i samme produkt?
 
 På flaten $f(x,y)=x^2y$ er stigningen mot øst $f_x=2xy$. Når $x=1$ og $y=1$, er den 2. Flytter vi oss nordover til $y=2$, blir den 4. Her påvirker altså $y$ stigningen i $x$-retningen.
 
@@ -149,6 +147,14 @@ $$
 Vi leser $f_{xy}$ fra venstre mot høyre, først $x$, så $y$. I brøken starter vi med den bokstaven som står lengst til høyre i nevneren.
 
 Hva om vi bytter rekkefølge? Da begynner vi med $f_y=x^2$ og deriverer med hensyn på $x$. Vi får $f_{yx}=2x$. De to svarene er like!
+
+::: {.reading-step title="Gå i dybden · Hvilken vei heller blyanten?"}
+Tenk deg en tynn plate som er vridd litt. Vi måler avstand i meter fra midten, $x$ mot øst og $y$ mot nord. Høyden i millimeter er $f(x,y)=xy$. Legg en blyant på platen i retning øst–vest. Hvilken ende av blyanten ligger høyest?
+
+Én meter sør for midten er $y=-1$. Der er høyden $-x$, så blyanten heller **nedover mot øst**. Én meter nord for midten er $y=1$. Der er høyden $x$, og blyanten heller **oppover mot øst**.
+
+På de to meterne nordover har stigningen mot øst gått fra $-1$ til $1$ mm/m. Endringen per meter er $(1-(-1))/2=1$ mm/m². Det er akkurat det vi får når vi først finner $f_x=y$ og så $f_{xy}=1$. Hvor på platen ligger blyanten vannrett?
+:::
 
 ### Hessematrisen {#hessian-matrix}
 

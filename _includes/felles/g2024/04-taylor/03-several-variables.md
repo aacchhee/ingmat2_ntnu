@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Tangentplanet](#tangent-plane) · [Kontrollmålinger](#prediction-errors) · [Ulike enheter](#physical-increments) · [Andre orden](#second-order-several) · [Halvkulen](#move-tangent-plane) · [Kritiske punkter](#critical-points)
-:::
-
 ### Ett steg mot høyre og ett fram
 
 Med én variabel anslo vi endringen ved å gange stigningstallet med steget. Kan vi legge sammen to slike anslag når vi flytter oss i to retninger på en flate?
@@ -145,8 +141,15 @@ Det observerte avviket omfatter også feilen ved å anslå stigningene fra naboe
 
 **Prøv med egne data eller et annet sted på [tomta](felles-01-surfaces.qmd#measured-surface).** Velg et nytt punkt nær et indre målepunkt. På tomta kan dere holde av første sving på sti A og bruke startpunktet $P$. Skriv ned startverdien, begge stigningene og stegene med enheter. Regn ut anslaget før dere åpner kontrollmålingen. Har dere gjentatte målinger på stedet, sammenlign avviket med variasjonen. Hva ville fått dere til å forkaste anslaget?
 
-### Hva betyr mest når enhetene er ulike? {#physical-increments}
+::: {.reading-step title="Gå i dybden · Hva om høydemåleren viser to centimeter for mye?"}
+Vi skal sjekke et tangentplan ute på en sti. Fra starten regner vi med å komme 5 cm høyere. Måleren viser 10,20 m ved start og 10,23 m ved slutten. Vi har målt en økning på 3 cm. Det mangler altså 2 cm. Så oppdager vi at måleren hele tiden har vist 2 cm for mye. Har vi funnet forklaringen?
 
+Trekk 2 cm fra begge høydene. Nå får vi $10{,}21-10{,}18=0{,}03$ m. Forskjellen er fortsatt 3 cm. En fast feil i nullpunktet faller bort når vi tar differansen.
+
+Hva om måleren bare viste 2 cm for mye **ved start**? Da blir økningen $10{,}23-10{,}18=0{,}05$ m. Denne gangen stemmer anslaget. Det er verdt å sjekke nullpunktet både før og etter turen.
+:::
+
+::: {#physical-increments .reading-step title="Gå i dybden · Kan mer luft veie opp for mer varme?"}
 En plate varmes opp mens luft strømmer forbi. Vi vil holde temperaturen stabil. Rundt 100 W og 2 m/s har vi målt disse endringene etter at temperaturen har stabilisert seg.
 
 | Endring alene | Temperaturendring |
@@ -176,11 +179,14 @@ else:
     print("Endring (°C)", round(endring, 3))
 ```
 
-Tilbake til [de to innstillingene på transportbåndet](felles-02-partials.qmd#different-units).
+Med 5 W ekstra må vi få bort én grad. Hver ekstra m/s senker temperaturen med tre grader ifølge modellen. Derfor trenger vi omtrent $1/3$ m/s høyere lufthastighet. Hvordan ville du sjekket anslaget med en ny måling?
+:::
 
 ### Andre orden · hva mangler i planet? {#second-order-several}
 
-Vi kan sjekke anslaget for målespissen ved å sette $x=2+h_1$ og $y=-1+h_2$ inn i selve funksjonen. Gang ut parentesene og samle ledd av samme grad.
+På stien kunne vi måle et avvik uten å vite hvor mye av det som skyldtes krumningen. La oss gå tilbake til målespissen. Vi fikk samme anslag, 4,7 cm, både før og etter at vi flyttet den fram. Her kjenner vi formelen for flaten og kan se nøyaktig hva planet utelater.
+
+Vi sjekker anslaget ved å sette $x=2+h_1$ og $y=-1+h_2$ inn i selve funksjonen. Gang ut parentesene og samle ledd av samme grad.
 
 $$
 \begin{aligned}

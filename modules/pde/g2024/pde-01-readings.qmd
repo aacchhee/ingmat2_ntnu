@@ -3,11 +3,9 @@ title: "1 – Partielle differensialligninger og løsninger"
 foundation-modes: true
 ---
 
-**Hvorfor kan den ene enden av en stav være kald når den andre er varm?**
-
-Les av temperaturen i [tabellen](#space-time). Hvordan henger fortegnet til $u_{xx}$ sammen med oppvarming og avkjøling? Prøv [en løsning](#verification) og finn ut når temperaturforskjellen er halvert i [avkjølingsforsøket](#initial-boundary).
-
-Hva holdt vi fast da vi [deriverte i én retning](felles-02-partials.qmd#coordinate-directions)? Nå er én variabel tid. Pek på raden som viser hele staven etter to sekunder.
+::: {.foundation-intro}
+Vi varmer opp den ene enden av en stav. Etter to sekunder er det blitt varmere en centimeter fra enden. Hva har skjedd litt lenger inn? Med én tabell kan vi følge både varmen langs staven og temperaturen på ett sted.
+:::
 
 ::: {.panel-tabset}
 

@@ -4,7 +4,9 @@ Ved en fast ende må summen av den innkommende og den reflekterte bølgen være 
 
 Bølgeligningen er **lineær**. Legger vi sammen to løsninger, får vi en ny løsning. Derfor kan vi legge sammen utslagene til den innkommende og den reflekterte bølgen i hvert punkt.
 
-På en streng som er 10 m lang, slipper vi en topp fra ro midt på strengen. Bølgefarten er 1 m/s. Når vil de to delene møtes igjen i midten? Hvilket fortegn venter du?
+Vi fester begge endene av en 10 m lang streng og slipper en topp fra ro midt på strengen. Bølgefarten er 1 m/s. Når vil de to delene møtes igjen i midten? Hvilket fortegn venter du?
+
+Hver del går 5 m til en fast ende og 5 m tilbake. Etter **10 s** møtes de i midten. Begge har snudd fortegn én gang, så utslagene legger seg sammen til en dal.
 
 ::: {.reading-step title="Gå i dybden · Se refleksjonen ved to faste ender"}
 
@@ -55,6 +57,14 @@ else:
     plt.show()
 ```
 
+:::
+
+::: {.reading-step title="Gå i dybden · Hva om vi slipper strengen nærmere den ene enden?"}
+Vi fester begge endene av en 10 m lang streng. Denne gangen løfter vi strengen 3 m fra venstre ende og slipper den fra ro. Bølgefarten er 1 m/s. Hold blikket på stedet der vi slapp. Kommer de to delene tilbake dit samtidig?
+
+Den ene toppen går 3 m til venstre og 3 m tilbake. Etter **6 s** passerer den startstedet som en dal. Den andre må gå 7 m til høyre og 7 m tilbake. Den kommer som en dal etter **14 s**.
+
+Begge har snudd fortegn én gang. Forskjellen på åtte sekunder kommer av veien de har gått. Prøv å flytte startpunktet én meter mot midten. Da blir turene 8 og 12 m, og du trenger bare å vente fire sekunder mellom dalene.
 :::
 
 ### Tre forsøk med en topp

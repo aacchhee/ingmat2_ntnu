@@ -70,7 +70,9 @@ $$
 s_2(t)=s_1(t-d/c).
 $$
 
-Når kommer toppen? Ved 3,5 s må vi se tilbake til 1,75 s. Anslå verdien midt mellom målingene ved 1,5 og 2 s.
+Merket brukte 2 s på 4 m. Med denne farten, 2 m/s, bruker fargen 1,75 s mellom målerne. Legg denne tiden til tidspunktet for toppen ved måler 1. Leser måler 2 av akkurat da?
+
+Ved 3,5 s må vi se tilbake til 1,75 s. Anslå verdien midt mellom målingene ved 1,5 og 2 s.
 
 Kjør vinduene i rekkefølge. Kryssene viser hva vi venter ved avlesningene. Vi utelater tider før $d/c$ siden vi mangler data fra før start.
 
@@ -103,9 +105,19 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
+Den stiplede kurven har en topp ved 3,75 s. Måleren leser av ved 3,5 og 4 s. Da ligger begge kryssene under 0,80. Flytt begge avlesningene et kvart sekund fram i tid på tegningen. Nå treffer den første avlesningen toppen ved 3,75 s. Vi har holdt kurven fast og bare flyttet avlesningene.
+
+::: {.reading-step title="Gå i dybden · Hva om vi begynner å måle et halvt sekund senere?"}
+En måler i et rør sjekker fargestyrken én gang i sekundet. Alarmen går hvis verdien er over 0,80. Vi kjenner hele forløpet fra en prøvekjøring. Ved 2 s er styrken 0,60. Den stiger jevnt til 1,00 ved 2,5 s og faller jevnt til 0,60 ved 3 s. Resten av tiden ligger den under alarmgrensen.
+
+Først leser vi av ved hele sekunder. Da ser vi 0,60 både ved 2 s og ved 3 s. Alarmen er stille.
+
+Så starter vi målingene et halvt sekund senere og gjentar den samme prøvekjøringen. Nå treffer vi toppen ved 2,5 s og alarmen går. Vi måler like ofte begge gangene. **Det er tidspunktet for den første avlesningen som avgjør om vi ser toppen.** Ville det hjulpet å lese av fire ganger i sekundet med jevne mellomrom? Ja, styrken er over 0,80 fra like etter 2,25 s til like før 2,75 s. Da får vi minst én avlesning over grensen så lenge måleren er i gang under hele forsøket.
+:::
+
 #### La måler 1 styre innløpet
 
-Røret har klart vann ved start og fritt utløp. Ved hvert steg finner vi innløpsverdien $u(0,t)=s_1(t)$ ved lineær interpolasjon mellom de samme målingene.
+Nå lar vi måleren lese av ved de opprinnelige tidene. Vi skal undersøke om selve regnemetoden kan gjøre toppen lavere. Røret har klart vann ved start og fritt utløp. Ved hvert steg finner vi innløpsverdien $u(0,t)=s_1(t)$ ved lineær interpolasjon mellom de samme målingene.
 
 Med sju intervaller er $h=0{,}5$ m. Tidsstegene 0,25 s og 0,125 s oppfyller begge stabilitetskravet $0<\nu=c\Delta t/h\le 1$. Hvilket gir høyest topp?
 
@@ -146,7 +158,9 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
-Sammenlign topptid, høyde og bredde med måler 2. Ville en alarm som overvåker kurven kontinuerlig, ha varslet i begge beregningene? Hva med en alarm som bare sjekker hvert halve sekund?
+Sammenlign først «Høyde» for de to beregningene. Dette er de største verdiene på hvert beregningsgitter. Sammenlign så «Maks ved avlesning». Her ser du den høyeste verdien alarmen får med seg når den sjekker hvert halve sekund. I hvilke tilfeller ville den varslet?
+
+Sammenlign topptid, høyde og bredde med måler 2. Kan du se forskjell på en topp som er blitt lavere i beregningen og en topp vi har gått glipp av mellom to avlesninger?
 
 Velg et finere gitter, for eksempel `n = 28`. Behold de samme målingene og sammenlign ved samme couranttall. Hvilken del av endringen kan du forklare med numerisk diffusjon? En bred målt topp kan også skyldes fysisk spredning eller treg respons i måleren. Hvordan kunne du skilt disse forklaringene?
 

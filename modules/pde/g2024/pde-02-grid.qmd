@@ -3,11 +3,9 @@ title: "2 – Endelige differanser og Poissons ligning"
 foundation-modes: true
 ---
 
-**Gir hyppigere målinger alltid et bedre anslag for farten?**
-
-Sammenlign [tre stigningstall](#first-derivative) fra [målingene av en slede](#noisy-data). Hvor mye påvirker én målefeil anslaget for farten? Endringer i stigning kan også brukes til å beregne [temperaturen i en stav](#poisson).
-
-Hvordan påvirker steglengden [feilen i en Taylor-tilnærming](felles-04-taylor.qmd#error-bounds)? Undersøk om en halvering hjelper når målingene har støy.
+::: {.foundation-intro}
+Fem bilder av en slede gir oss fire tidsrom å måle fart over. Fem termometre langs en stav gir oss fire avstander. Hva vinner vi på å flytte målingene tettere sammen, og når blir små målefeil viktigere?
+:::
 
 ::: {.panel-tabset}
 

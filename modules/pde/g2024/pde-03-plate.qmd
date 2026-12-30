@@ -3,11 +3,9 @@ title: "3 – Laplaces og Poissons ligninger i en plate"
 foundation-modes: true
 ---
 
-**Kan vi stole på et bilde der ni piksler mangler?**
-
-Temperaturen i en plate avhenger av [fire naboer](#laplace) og eventuelle varmekilder. Den samme naboregelen kan fylle hull i et [temperaturkart](#heatmap) eller [et skadet bilde](#image-reconstruction). Hvor godt stemmer de beregnede verdiene med originalen?
-
-Hvilke naboer trengte vi i [staven](pde-02-grid.qmd#poisson)? Tegn de nye naboene i platen og sjekk [to ukjente](#two-unknowns) mot hver sin ligning.
+::: {.foundation-intro}
+Du har et bilde med et lite hull. Rundt hullet ser du både mørke og lyse piksler. Hvilken gråtone ville du fylt inn? Vi skal prøve en idé vi kan undersøke på en varm plate først.
+:::
 
 ::: {.panel-tabset}
 

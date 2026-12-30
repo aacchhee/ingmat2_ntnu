@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Temperatur](#drone-temperature) · [Kjerneregelen](#moving-point) · [Sirkelbane](#circle-path)
-:::
-
 I [stigningen langs en sti](#path-slope) brukte vi en enhetsvektor. Hva skjer med endringen per sekund hvis vi dobler farten i samme retning?
 
 ### Temperatur langs en flyrute {#drone-temperature}

@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Intervall](#one-variable) · [Område](#two-variables) · [Rektangel](#quadratic-example) · [Skive](#square-root-example)
-:::
-
 ### Må det høyeste punktet være en topp?
 
 En tomt ligger i en jevn motbakke. Du går oppover helt til gjerdet. Bak gjerdet fortsetter bakken å stige. Likevel står du nå på det høyeste stedet på tomta.

@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Null stigning](#zero-gradient) · [Tre former](#local-minimum) · [Utforsk snitt](#saddle-slices) · [Når testen svikter](#inconclusive-test)
-:::
-
 ### Topp eller bunn?
 
 Tenk deg at du står i et fjellpass. Veien stiger opp til passet og faller ned på den andre siden. Går du av veien, stiger terrenget opp mot en fjelltopp på hver side.

@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Fra sted til høyde](#several-variables) · [Tillatte verdier](#domain-range) · [En grense i formelen](#root-domain) · [Forflytning](#linear-maps)
-:::
-
 ### Fra sted til høyde {#several-variables}
 
 På verkstedet skal vi kontrollere innsiden av en skål. Vi setter målespissen i bunnen og nullstiller målerne. Så løfter vi spissen og flytter den **1 cm til høyre** og **2 cm fram**.

@@ -3,11 +3,9 @@ title: "5 – Transportligningen og oppstrømsmetoden"
 foundation-modes: true
 ---
 
-**Kan vi stole på at en måler varsler når et utslipp passerer?**
-
-Følg [en fargeflekk](#moving-profile) fra [innløpet](#inflow-outflow) gjennom røret. Sammenlign beregningene fra [oppstrømsmetoden](#upwind) med [to måleserier](#two-sensors). Hvor ofte må måleren lese av for å fange opp toppen?
-
-Hvordan fant vi endringen [langs en kurve](felles-02-partials.qmd#moving-point)? Bruk [kjerneregelen i røret](#characteristics) til å finne en vei der fargestyrken er konstant.
+::: {.foundation-intro}
+En fargeflekk driver gjennom et rør. Lenger framme står en måler som skal varsle når fargen blir sterk. Kan den gå glipp av det mørkeste øyeblikket selv om den virker akkurat som den skal?
+:::
 
 ::: {.panel-tabset}
 

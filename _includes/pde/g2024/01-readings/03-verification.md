@@ -6,7 +6,11 @@ $$
 u_t=\kappa u_{xx}.
 $$
 
-Fra energibalansen får vi **temperaturledningstallet** $\kappa=K/C$. Det er positivt og beskriver hvor raskt temperaturforskjeller jevnes ut. Vi måler $\kappa$ i cm²/s og skriver `kappa` i Python. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
+Her er $u_t$ temperaturendringen per sekund på ett sted. På høyre side forteller $u_{xx}$ hvordan temperaturkurven bøyer seg langs staven.
+
+Fra [energibalansen](#heat-flow) får vi **temperaturledningstallet** $\kappa=K/C$. Det er positivt og beskriver hvor raskt temperaturforskjeller jevnes ut. Vi måler $\kappa$ i cm²/s og skriver `kappa` i Python. I [den første tabellen](#space-time) brukte vi $\kappa=0{,}25$ cm²/s.
+
+Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
 
 ### Prøv en annen stav
 

@@ -38,11 +38,21 @@ ax.set(xticks=[0, 1], yticks=[0, 1], xlabel="Kolonne", ylabel="Rad")
 plt.show()
 ```
 
-Vi kaller `A @ u - side` **residualen**. Den viser hvor godt tallene løser ligningene. Kan residualen avsløre at vi har valgt feil modell? Vi prøver naboregelen på et bilde der vi kjenner fasiten.
+Sett temperaturene tilbake i den første ligningen. Hvor nær null kommer du når du regner ut $4u_0-u_1-u_2-100$? I Python gjør `A @ u - side` det samme for alle fire ligningene. Vi kaller forskjellene **residualen**. Små tall her forteller at temperaturene passer godt i ligningene. Men passer ligningene til det vi vil beskrive?
 
 ### Fra randverdier til et bilde {#image-reconstruction}
 
-Ni piksler mangler i et bilde av en overflate. Hver piksel har en gråtone fra 0 (svart) til 255 (hvitt). I denne matrisen har vi beholdt de 16 verdiene på randen. Hvor vil du tegne skillet mellom mørkt og lyst?
+En piksel er en liten rute i et bilde. Hvis én rute mangler, kan vi prøve å fylle den med gjennomsnittet av de fire naboene. Tenk på en skarp kant mellom svart og hvitt. Hva skjer med kanten hvis vi setter inn grått?
+
+::: {.reading-step title="Gå i dybden · Kan vi stole på én reparert piksel?"}
+Én piksel mangler i et gråtonebilde. Naboene til venstre og over har gråtone 40. Til høyre og under er verdien 200. Hvilken gråtone ville du valgt i hullet?
+
+Vi prøver å erstatte den manglende pikselen med gjennomsnittet av de fire naboene. Da får vi $(40+40+200+200)/4=120$. Vi setter inn 120 og sjekker ligningen. Residualen blir $4\cdot120-480=0$.
+
+Så finner vi originalbildet. Hullet lå akkurat på den mørke siden av en skarp kant. Der sto det 40. **Vi bommet med 80** selv om vi løste ligningen helt riktig. Når vi tar gjennomsnittet, får vi en gråtone som kanskje aldri var der.
+:::
+
+Nå mangler ni piksler i et bilde av en overflate. Vi har tatt vare på originalen så vi kan sjekke etterpå hvor godt vi traff. Hver piksel har en gråtone fra 0 (svart) til 255 (hvitt). I denne matrisen har vi beholdt de 16 verdiene på randen. Hvor vil du tegne skillet mellom mørkt og lyst?
 
 $$
 \begin{pmatrix}
@@ -58,6 +68,8 @@ Vi prøver [Laplaces ligning](#laplace) $u_{xx}+u_{yy}=0$ som modell for en jevn
 
 #### Én runde med Jacobi
 
+Se på ruten i midten. Alle fire naboene mangler også. Vi trenger en måte å komme i gang på og en måte å forbedre anslaget på.
+
 Vi starter med null i de ni rutene. I **Jacobi-iterasjon** leser vi alle naboene fra den gamle matrisen og skriver svarene i en ny. Slik blir første anslag øverst til venstre i det indre $(40+0+40+0)/4=20$. Hva blir første anslag helt i midten?
 
 ::: {.reading-step title="Gå i dybden · Skal vi bruke den nye naboen med én gang?"}
@@ -70,7 +82,7 @@ To nabopiksler har gråtonene 12 og 28. De tre andre naboene til den første har
 Øk den gamle verdien 28 til 32. Første svar blir $84/4=21$. Andre svar er fortsatt 24 i denne Jacobi-runden.
 :::
 
-Vi gjentar til den største endringen er under $10^{-6}$ gråtonetrinn, med høyst 100 runder. Kjør vinduene i rekkefølge. Prøv først `grense = 1` for å se hvilke ruter som får informasjon fra kanten med én gang.
+Midten får fortsatt 0 i første runde. Først i neste runde kan tallene fra kanten nå helt inn. Vi gjentar til den største endringen er under $10^{-6}$ gråtonetrinn, med høyst 100 runder. Kjør vinduene i rekkefølge. Prøv først `grense = 1` for å se hvilke ruter som får informasjon fra kanten med én gang.
 
 ```{.pyodide-python}
 #| label: pde-plate-image-iteration
@@ -113,7 +125,7 @@ Sett `grense = 100` og kjør på nytt. Nummerer de ni ukjente rad for rad som i 
 
 Stoppgrensen gjelder endringen mellom to runder. Sjekk også residualen $A\mathbf u-\mathbf b$. Hvis Jacobi og `np.linalg.solve` gir nesten samme bilde, må det da ligne originalen?
 
-**Ferdig kontrollkode.** Følg én rute før du kjører. I bildet teller vi med randen. I vektoren teller vi bare de indre rutene fra null. Midten `(i, j) = (2, 2)` får nummer $p=3(2-1)+(2-1)=4$. Over og under ligger 1 og 7. Til venstre og høyre ligger 3 og 5. Rad 4 i `A` får derfor 4 på diagonalen og $-1$ i disse fire kolonnene. For en nabo på randen kjenner vi verdien og legger den i `b` i stedet.
+**Følg én rute før du kjører.** I bildet teller vi med randen. I vektoren teller vi bare de indre rutene fra null. Midten `(i, j) = (2, 2)` får nummer $p=3(2-1)+(2-1)=4$. Over og under ligger 1 og 7. Til venstre og høyre ligger 3 og 5. Rad 4 i `A` får derfor 4 på diagonalen og $-1$ i disse fire kolonnene. For en nabo på randen kjenner vi verdien og legger den i `b` i stedet.
 
 ```{.pyodide-python}
 #| label: pde-plate-image-check
@@ -148,6 +160,8 @@ plt.show()
 ```
 
 **Prøv selv.** Kjør begge vinduene med `motiv = "kant"` og deretter med `motiv = "flekk"`. Bruk `grense = 100` i begge forsøkene. Sammenlign residual og største bildefeil. Prøv også `"jevn"`. Skarp kant og lys flekk har samme rand. Kan løsningen få verdien 250 i midten? Bruk maksimumsprinsippet.
+
+Se først på avstanden mellom de to beregningene. Se så på forskjellen mellom det utfylte bildet og originalen. Hvilken av de to forskjellene kan vi gjøre mindre ved å kjøre flere runder?
 
 - **Iterasjonsfeil** måler vi mot direkte løsning på samme gitter.
 - **Diskretiseringsfeil** fra naboregelen kan vi undersøke med finere gitter for samme kontinuerlige problem.

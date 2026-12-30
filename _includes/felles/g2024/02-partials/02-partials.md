@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Øst og nord](#coordinate-directions) · [Produkter](#constant-factor) · [Sinus](#sine-derivatives) · [To målinger](#slope-measurements)
-:::
-
 ### Hold én koordinat fast {#coordinate-directions}
 
 Du står i $P=(1,1)$ og ser mot øst. Legger du linjalen rett øst på kartet, følger hele linjalen streken $y=1$. Langs den streken er høyden
@@ -139,5 +135,13 @@ print("Mer tid (cm)", per_sekund * ekstra_tid)
 ```
 
 Endre bare `ekstra_tid`. Når blir bidragene like store? Prøv så å kombinere to bidrag med motsatt fortegn [på en varm plate](felles-04-taylor.qmd#physical-increments). Vinduet der kan kjøres for seg.
+
+::: {.reading-step title="Gå i dybden · Hva om klokka viser millisekunder?"}
+På et transportbånd går en pakke 30 cm lenger for hvert ekstra sekund vi lar båndet gå. Vi bytter til en klokke som viser millisekunder. Hva skjer med tallet 30 nå?
+
+Ett sekund er 1000 millisekunder. På den nye klokka får vi derfor $30/1000=0{,}03$ cm per millisekund. La båndet gå i 100 millisekunder ekstra. Hvor langt kommer pakken?
+
+Med den nye klokka får vi $0{,}03\cdot100=3$ cm. Med den gamle får vi $30\cdot0{,}1=3$ cm. **Begge klokkene gir samme avstand.** Det er derfor vi må vite hvor mye vi skrur på hver innstilling før vi kan sammenligne virkningen.
+:::
 
 I [tangentplanet](#direction) legger vi sammen bidragene når begge innstillingene endres samtidig.

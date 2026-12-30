@@ -1,12 +1,8 @@
-::: {.lesson-jumps}
-[Høydeprofil](#east-profile) · [Snu deg](#reverse-direction) · [Enhetsvektor](#map-step) · [Rett linje](#straight-line) · [Retningsderivert](#slope-profile) · [Fart](#distance-time)
-:::
-
 ### Fra kart til høydeprofil {#east-profile}
 
-Du står i en bakke. En venn ringer og spør hvor bratt det er det siste stykket fram til deg. Du ser nedover veien. Så oppdager du at vennen kommer på en sti tvers over bakken. Hva svarer du nå?
+En venn skal hjelpe deg å skyve vogna. «Hvor bratt er det der du står?» spør hun. Du ser nedover veien. Så oppdager du at hun kommer på en sti tvers over bakken. Hva svarer du nå?
 
-I [kapittel 1](felles-01-surfaces.qmd#geomatics) sammenlignet vi stier ved å dele høydeforskjellen på den vannrette avstanden. Nå vil vi vite hvor bratt det er akkurat der du står.
+For hele stien kan vi dele høydeforskjellen på den vannrette avstanden. Nå spør hun hvor bratt det er **akkurat der du står**, i den retningen hun går.
 
 Finn stedet ditt på kartet og legg en linjal langs stien. Les av høyden på flere steder langs linjalen. Tegner du høyden mot avstanden, får du en **høydeprofil**. Drei linjalen om stedet der du står. Du får en ny profil gjennom det samme punktet. Hvilken vei du går, avgjør hvor bratt det er.
 

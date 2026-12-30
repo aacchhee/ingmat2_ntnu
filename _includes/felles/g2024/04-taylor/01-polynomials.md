@@ -1,14 +1,8 @@
-::: {.lesson-jumps}
-[Tangenten](#tangent-line) · [Andre orden](#second-order) · [Flere ledd](#any-degree) · [Nøyaktighet](#accuracy)
-:::
-
 ### Hvor lang blir siden?
 
-I [kapittel 3](felles-03-extrema.qmd#zero-gradient) brukte vi stigningstallet til å finne mulige topper og bunner. Nå skal vi bruke det til å anslå hvor mye en lengde endrer seg.
+Den gamle platen har sider på én meter og et areal på én kvadratmeter. Den nye skal også være kvadratisk. Målet er $1{,}10$ m². Tror du det holder å legge til 10 cm på hver side?
 
-En kvadratisk plate har areal $1\ \mathrm{m}^2$. Hver side er én meter. Vi vil lage en ny kvadratisk plate med **10 prosent større areal**. Hvor mye lengre må hver side bli?
-
-Prøv med 10 cm ekstra. Arealet blir $1{,}10\cdot 1{,}10=1{,}21$ kvadratmeter. Det er for mye. Hva om vi prøver med halvparten?
+Da blir arealet $1{,}10\cdot 1{,}10=1{,}21$ kvadratmeter. Det er for mye. Hva om vi prøver med halvparten?
 
 ```{.math-exercise}
 #| label: felles-taylor-square-area
@@ -17,7 +11,7 @@ En kvadratisk plate har sidelengde $1{,}05$ m. Finn arealet. Bruk punktum som de
 Arealet er _[441/400] $\mathrm{m}^2$.
 ```
 
-Sammenlign arealet ditt med målet på $1{,}1\ \mathrm{m}^2$. Verkstedet godtar et avvik på én millimeter i **sidelengden**. For å avgjøre om 5 cm ekstra er godt nok, trenger vi et anslag for $\sqrt{1{,}1}$.
+Sammenlign arealet ditt med målet på $1{,}1\ \mathrm{m}^2$. Tenk deg at vi skal skjære ut platen på verkstedet. Vi bestemmer oss for at hver **sidelengde** skal være riktig innenfor én millimeter. For å avgjøre om 5 cm ekstra er godt nok, trenger vi et anslag for $\sqrt{1{,}1}$.
 
 ### Første orden · følg tangenten {#tangent-line}
 
@@ -188,9 +182,9 @@ Hvor mye endres anslaget når vi tar med dette leddet? Oppgi endringen med forte
 $P_3(1{,}1)-P_2(1{,}1)$ svarer til _[1/16] mm.
 ```
 
-Sammenlign anslagene i tabellen. Avvikene er avrundet.
+Sammenlign anslagene med sidelengden vi trenger. Vi regner ut avviket ved å ta riktig lengde minus anslaget og gjør om til millimeter. Et negativt avvik betyr at vi ville ha skåret platen for stor. Avvikene i tabellen er avrundet.
 
-| Orden | Anslag i meter | Riktig lengde minus anslag i mm |
+| Orden | Anslag (m) | Avvik (mm) |
 |:--|--:|--:|
 | 1 | 1,05 | $-1{,}1912$ |
 | 2 | 1,04875 | $+0{,}0588$ |

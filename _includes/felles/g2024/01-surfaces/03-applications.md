@@ -1,12 +1,8 @@
-::: {.lesson-jumps}
-[Måletabell](#measured-surface) · [Profiler](#grid-profiles) · [Kart](#terrain-map) · [Topp](#measured-peak) · [Temperatur](#electrical) · [Andre fag](#same-level)
-:::
-
 ### Fra måletabell til flate {#measured-surface}
 
 #### Hvor ligger den høyeste delen av tomta? {#raw-height}
 
-Vi skal planlegge en gangsti over en tomt. Vi har ingen formel for terrenget. Vi har bare disse 20 avlesningene. De er simulerte, og vi skal regne dem om til høyder over havet.
+I skålen fant vi høyden når vi visste hvor langt vi hadde flyttet målespissen mot høyre og fram. Nå skal vi planlegge en gangsti over en tomt. Her får vi et sted ved å gå et visst antall meter øst og nord. Vi har ingen formel for terrenget. Vi har bare disse 20 avlesningene. De er simulerte, og vi skal regne dem om til høyder over havet.
 
 | $y$ / $x$ | 0 | 3 | 6 | 9 | 12 |
 |:---|---:|---:|---:|---:|---:|
@@ -173,9 +169,17 @@ Tenk deg nå en liten jordhaug midt mellom fire prikker. Den kan stikke opp over
 
 Hvor ville du målt på nytt for å undersøke en slik haug? I [ukesoppgaven](#bike-readings) kan et søkk mellom punktene få betydning for hvor mye vann vi må fjerne.
 
+::: {.reading-step title="Gå i dybden · Hvor ville du satt den neste prikken?"}
+Se for deg at du står ved den høyeste prikken på kartet. Der målte vi 10,72 m. Litt lenger sør ser du en liten haug mellom fire målepunkter. Kan toppen av haugen ligge høyere enn der du står?
+
+De fire punktene ligger 9 og 12 m øst, 4 og 8 m nord. For å treffe midten går vi halvveis i hver retning. Det gir $(9+12)/2=10{,}5$ m øst og $(4+8)/2=6$ m nord.
+
+Tenk deg at vi måler 10,81 m der. Da har vi funnet et sted som ligger $10{,}81-10{,}72=0{,}09$ m, altså **9 cm høyere**. Alle de 20 gamle målingene stemmer fortsatt. Nå har vi 21 punkter på kartet. Hvor sikker er du på at vi traff akkurat toppen av haugen?
+:::
+
 ### Hvordan måler vi temperaturen på platen? {#electrical}
 
-Vi kan også bruke en måling til å sjekke en formel. Ved $(-1,2)$ cm på [prøveplaten](#match-maps) har en føler spenning 1,10 V ved strøm 0,01 A. Ohms lov $U=IR$ gir motstanden $R=1{,}10/0{,}01=110$ ohm.
+På tomta regnet vi om en avlesning til høyde. Hvordan kan vi gjøre noe lignende når måleren gir oss volt og vi vil ha grader? Ved $(-1,2)$ cm på [prøveplaten](#match-maps) har en føler spenning 1,10 V ved strøm 0,01 A. Ohms lov $U=IR$ gir motstanden $R=1{,}10/0{,}01=110$ ohm.
 
 Ved 0 °C er motstanden 100 ohm. Den øker med 0,4 ohm per grad. Vi anslår derfor temperaturen til $(110-100)/0{,}4=25$ °C. Stemmer det med kartet?
 
@@ -190,9 +194,8 @@ Regn ut målt temperatur minus modellens temperatur. Ta med fortegnet. _[-2] °C
 
 Hva forteller fortegnet om hvilken temperatur som er høyest? Hvordan ville du undersøkt om avviket er like stort andre steder på platen?
 
-#### Hva bør voltmeteret vise?
-
-Regn nå andre veien. Når temperaturen $T$ er målt i grader celsius, er motstanden i ohm gitt ved $R(T)=100+0{,}4T$. Sett dette uttrykket inn i Ohms lov. Da kan vi beregne spenningen for ulike temperaturer og strømmer.
+::: {#sensor-voltage .reading-step title="Gå i dybden · Hva bør voltmeteret vise når vi dobler temperaturen?"}
+Vi sender strømmen $I$ gjennom en temperaturføler og måler spenningen $U$. Ohms lov gir $U=IR$. Når temperaturen $T$ er målt i grader celsius, er motstanden i ohm gitt ved $R(T)=100+0{,}4T$. Sett dette uttrykket inn i Ohms lov. Da kan vi beregne spenningen for ulike temperaturer og strømmer.
 
 $$
 U(I,T)=I(100+0{,}4T).
@@ -212,6 +215,7 @@ for T in [0, 25, 50]:
 `round(U, 2)` avrunder til to desimaler. Les av spenningen ved 0 °C. Hvordan kan denne målingen hjelpe deg å forklare forskjellen mellom de to neste?
 
 Bytt bare strømmen til `0.02`. Hva skjer med spenningene? Bruk formelen til å forklare det du ser. I modellen regner vi med at strømmen ikke varmer opp føleren merkbart.
+:::
 
 ```{.math-exercise}
 #| label: felles-surfaces-sensor-reading
@@ -226,11 +230,11 @@ Hvorfor må vi kjenne strømmen i tillegg til spenningen? Ved samme spenning bet
 
 ### Når får vi samme verdi? {#same-level}
 
-Hvilke kombinasjoner gir samme svar? Sammenlign en sammenhengende nivåkurve med atskilte punkter.
+På en høydekurve kan du gå fra punkt til punkt uten at høyden endrer seg. Tenk deg at vi vil holde noe annet fast, for eksempel prisen på en kjøretur. Hvilke kombinasjoner av kjørelengde og antall stopp kan vi velge?
 
-#### Kjemi · samme konsentrasjon {#chemistry-materials}
-
-Med $m$ gram salt i $V$ liter løsning er konsentrasjonen $m/V$ gram per liter. For å holde 4 gram per liter trenger vi $m=4V$. Hvorfor er origo utelatt?
+::: {#chemistry-materials .reading-step title="Gå i dybden · Hvor mye salt trenger vi til en liter til?"}
+Med $m$ gram salt i $V$ liter løsning er konsentrasjonen $m/V$ gram per liter. For å holde 4 gram per liter trenger vi $m=4V$. Til 2 liter løsning trenger vi 8 gram salt. Vil vi ha 3 liter med samme konsentrasjon, må vi ha 12 gram til sammen. Vi kan velge alle positive volum. Ved null liter ville vi delt på null.
+:::
 
 #### Logistikk · samme budsjett {#logistics}
 
@@ -245,23 +249,25 @@ Hva koster stoppene alene? _[300] kr.
 Hvor langt kan du da kjøre for resten av pengene? _[10] km.
 ```
 
-#### Termodynamikk · hva holder trykket konstant? {#thermodynamics}
-
-For en fast gassmengde gir den ideelle gassloven $p=kT/V$ med konstant $k$. Hva skjer med trykket hvis vi dobler både temperaturen i kelvin og volumet?
+::: {#thermodynamics .reading-step title="Gå i dybden · Kan vi doble volumet og beholde trykket?"}
+For en fast gassmengde gir den ideelle gassloven $p=kT/V$ med konstant $k$. Her er $T$ temperaturen i kelvin og $V$ volumet. Fra 150 K og 2 liter går vi til 300 K og 4 liter. Både $150/2$ og $300/4$ gir 75. Trykket er altså det samme. Hva skjer hvis vi bare dobler volumet?
+:::
 
 ### Kart og felt {#maps-fields}
 
-#### Informatikk · verdien i en piksel {#computer-science}
-
-Et bilde deler flaten i piksler. Dette er en *diskretisering*. I rad $i$ og kolonne $j$ får vi én lysstyrke i gråtoner eller tre fargeverdier, for eksempel $(180,60,20)$ for rødt, grønt og blått.
+På kartet over tomta hører én høyde til hvert målepunkt. Hva kan vi legge inn på et kart over en bekk?
 
 #### Fysikk · fart og retning i en bekk {#physics}
 
 Temperaturen gir ett tall på hvert sted, et **skalarfelt**. Vannets hastighet gir en pil på hvert sted, et **vektorfelt**. En kork driver 3 cm øst og 4 cm nord på ett sekund. Hvor lang er hastighetspila i cm/s?
 
+::: {#computer-science .reading-step title="Gå i dybden · Hva ligger i én piksel?"}
+Et bilde deler flaten i piksler. Dette er en *diskretisering*. I rad $i$ og kolonne $j$ får vi én lysstyrke i gråtoner eller tre fargeverdier, for eksempel $(180,60,20)$ for rødt, grønt og blått. I en ren gråtone holder det med ett tall. Hvis det står 180 i en rute og 60 i naboruten på en skala fra 0 for svart til 255 for hvitt, er den første lysest. I et fargebilde må vi også vite hvilken farge hvert tall gjelder.
+:::
+
 #### Geomatikk · hvilken sti er brattest? {#geomatics}
 
-På et turkart ser vi to nivåkurver med 5 meter i høydeforskjell. To stier går fra den nedre kurven til den øvre. Målt vannrett er det 100 meter langs den ene stien og 25 meter langs den andre.
+Tilbake på tomta vil vi vite hvor tungt det blir å gå opp en bakke. Vi prøver først med et enkelt turkart. Her ser vi to nivåkurver med 5 meter i høydeforskjell. To stier går fra den nedre kurven til den øvre. Målt vannrett er det 100 meter langs den ene stien og 25 meter langs den andre.
 
 For å sammenligne stiene deler vi høydeforskjellen på den vannrette avstanden. Ganger vi resultatet med 100, får vi stigningen i prosent.
 

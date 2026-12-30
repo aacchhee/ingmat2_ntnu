@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Tangentplan](#direction) · [På skrå](#directional-derivative) · [Gradient](#gradient-at-point) · [Brattest opp](#gradient-field) · [Nivåkurver](#gradient-map) · [Måledata](#measured-gradient) · [Anslag](#height-prediction) · [To stier](#path-slope) · [Ett steg](#along-gradient)
-:::
-
 ### Fra to stigninger til et tangentplan {#direction}
 
 Hvordan kan vi bruke de to stigningene langs aksene når vi går på skrå? I $P=(1,1)$ faller bakken 6 cm per meter østover og 8 cm per meter nordover. Nå vil du anslå høydeendringen fram til et punkt 10 cm lenger øst og 10 cm lenger nord. Hvor mye bidrar hver del av turen?
@@ -309,9 +305,8 @@ På en annen sti er gradienten $(0{,}03,-0{,}08)$ i meter per meter. Vi går ret
 Gå i stedet rett mot punktet 4 m øst og 3 m sør for start. Nå gir planet $0{,}12+0{,}24=0{,}36$ m opp. Lengden er den samme, men bidragene virker nå samme vei.
 :::
 
-### Hvilken vei bør platen dreies? {#choose-direction}
-
-En plate får lys fra en lampe. Vi kan svinge den til høyre og vippe den opp. Ved start måler vi 50 lux (lx). Tre nye avlesninger i samme stilling gir 49, 51 og 50 lx. Her er simulerte målinger når vi endrer én vinkel om gangen.
+::: {#choose-direction .reading-step title="Gå i dybden · Hvilken vei bør vi vippe en plate for å få mer lys?"}
+Vi kan bruke to stigningstall til å finne mer lys også. Nå lar vi to vinkler ta plassen til øst og nord. En plate får lys fra en lampe. Vi kan svinge den til høyre og vippe den opp. Ved start måler vi 50 lux (lx). Tre nye avlesninger i samme stilling gir 49, 51 og 50 lx. Her er simulerte målinger når vi endrer én vinkel om gangen.
 
 | Vinkel | −5° | 0° | +5° |
 |:---|---:|---:|---:|
@@ -329,10 +324,11 @@ print("Anslått endring (lx)", round(bidrag_sving + bidrag_vipp, 2))
 ```
 
 Bytt bare fortegnet til `vipp`. Velg én bevegelse, skriv ned forventet lysnivå og forklar hvordan dere ville brukt nye avlesninger før og etter bevegelsen til å teste rådet.
+:::
 
 ### Stigning langs en sti {#path-slope}
 
-Kjør først vinduene med [måletabellen](#grid-neighbours) og [anslaget](#height-prediction).
+Vi skal skyve vogna opp bakken. Et kort, bratt parti kan være det som avgjør om vi klarer turen. Hvor mye forteller stigningen ved start om bakken som venter oss?
 
 To forslag til sti går fra $P=(3,4)$ til $Q=(12,8)$. Alle svingene ligger i målepunkter. Tegn rutene på et ark. Hvilken har den bratteste motbakken?
 
@@ -346,7 +342,9 @@ Første del av A har retningsvektor $(3,4)$. Den **vannrette** lengden er $\sqrt
 - **Ved start** bruker vi enhetsvektoren $(3/5,4/5)$. Den retningsderiverte anslås til $0{,}06\cdot3/5-0{,}02\cdot4/5=0{,}02$, altså 2 %.
 - **Over hele første del** får vi i gjennomsnitt $0{,}04/5=0{,}008$, altså 0,8 %.
 
-Hvorfor kan begge svarene være rimelige? Prøv også første del av B. Bytt bare `tur` til `(3, 0, 10.46)`.
+Bakken kan flate ut underveis. Det første tallet beskriver retningen akkurat ved start, det andre hele strekningen fram til svingen. Hvilket tall kan du bruke for å regne deg tilbake til høyden vi målte i første sving?
+
+Kjør [vinduet med høydene](#grid-neighbours) og [vinduet med stigningene](#height-prediction) før du prøver koden. Prøv også første del av B. Bytt bare `tur` til `(3, 0, 10.46)`.
 
 ```{.pyodide-python}
 #| label: felles-partials-path-direction
@@ -364,9 +362,18 @@ print("Hele første del (%)", round(100*snitt, 2))
 
 ### Hvilken sti har den bratteste kneika? {#compare-routes}
 
-Begge stiene stiger til sammen 34 cm fra start til slutt og er $5+3+3=11$ m lange på kartet. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
+Her er høydene i meter over havet, i den rekkefølgen vi passerer punktene.
 
-Finn de fire høydene for hver sti i [måletabellen](#measured-gradient). Koden bruker `np.diff` til å trekke hver høyde fra den neste. Sjekk den andre delen av B for hånd. Hvor i utskriften venter du et negativt tall?
+| Sted | Sti A | Sti B |
+|:---|---:|---:|
+| Start | 10,26 | 10,26 |
+| Første sving | 10,30 | 10,46 |
+| Andre sving | 10,44 | 10,36 |
+| Mål | 10,60 | 10,60 |
+
+På begge stiene ender vi 34 cm høyere enn vi startet. På kartet er delene av A 5, 3 og 3 m lange. På B er de 3, 3 og 5 m. Begge stiene er altså 11 m lange. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
+
+I koden henter vi høydene fra rutenettet `z` i [det første kodevinduet med måledata](#grid-neighbours). Så bruker vi `np.diff` til å trekke hver høyde fra den neste. Sjekk den andre delen av B for hånd. Hvor i utskriften venter du et negativt tall?
 
 ```{.pyodide-python}
 #| label: felles-partials-route-slopes
@@ -392,7 +399,9 @@ plt.legend()
 plt.show()
 ```
 
-Hvilken sti har lavest maksimal **gjennomsnittlig** stigning på delene?
+Finn den bratteste delen av hver sti i utskriften. Hvilken sti ville du valgt med vogna?
+
+På A får vi 2 % ved start, 0,8 % i snitt fram til første sving og 3,1 % i snitt for hele turen. Pek ut på kartet hva hvert tall gjelder. Ingen av dem forteller hvor bratt den siste delen er. Der stiger A med 16 cm på 3 m, omtrent 5,3 %. På B må vi opp 20 cm allerede på de første 3 m, omtrent 6,7 %. Hvis vi vil unngå den bratteste kneika, ser A best ut så langt.
 
 #### Kan rådet endre seg?
 
@@ -422,13 +431,13 @@ else:
     print("B ved start (%)", np.round(100*np.array(B), 2))
 ```
 
-Hvilken sti ville du valgt ut fra de lokale anslagene? Forklar hvorfor rådet kan endre seg. Et parti på en halv meter kan være brattere enn alle tallene tyder på. Hvor ville du målt én gang til?
+Sammenlign den største verdien i hver rad. Hvilken sti ville du valgt ut fra de lokale anslagene? Forklar hvorfor rådet kan endre seg. Et parti på en halv meter kan være brattere enn alle tallene tyder på. Hvor ville du målt én gang til?
 
-Vi går nå tilbake til [bakken med kjent formel](#gradient-field).
+Når vi skal velge en hel sti, trenger vi altså høyder flere steder. Hvis vi bare skal velge retningen på neste skritt, kan vi bruke gradienten der vi står.
 
 ### Ett steg mot toppen {#along-gradient}
 
-Nå vil vi oppover. Gå tilbake til pilene som viser gradienten. Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
+Nå vil vi oppover i [bakken med kjent formel](#gradient-field). Se på pilene som viser gradienten. Kall høydefunksjonen $f$. Velg en positiv **skrittfaktor** $h$, gang gradienten med $h$ og legg resultatet til punktet der du står.
 
 $$
 P_{\text{ny}}=P+h\nabla f(P).
