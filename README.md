@@ -374,11 +374,17 @@ en egen, stabil `#| label:`. Ta med importene i vinduet, og prøv eksemplet
 fra en nyåpnet fane. Last også ned notatboken og kjør den fra starten.
 Kontroller vinduene med `python scripts/check-examples.py`.
 
-## Interaktive figurer med JavaScript
+## Interaktive figurer
 
-Det er enklest å holde fanefilene i Markdown. Legg en interaktiv figur i en
-egen fil, gjerne i samme mappe som fanen, og JavaScript-koden i `figures/`.
-I fanen trenger du bare én linje, for eksempel
+I diskret matematikk i IMAG2024 ligger hver figur i en `.jsxgraph`-blokk
+i fanens Markdown-fil. Se [tabellen over filer og programmer](_includes/discrete/g2024/03-proof/01-quantifiers.md).
+Blokken henter [felles oppsett](_includes/site/discrete-board.jsxgraph) med
+Quartos `include`. Bruk JSXGraph til både tegning og kontroller. Unngå egne
+HTML-filer og frittstående skript. Prøv alle figurene med
+`python tests/check-discrete.py http://localhost:8000/imag2024` når du serverer
+`site/` på port 8000.
+
+Noen eldre figurer i andre emner henter fortsatt en HTML-fil fra fanen.
 
 ```markdown
 {{< include /_includes/optimisation/g/05-constraints/road.html >}}

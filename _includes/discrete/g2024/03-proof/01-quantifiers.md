@@ -4,7 +4,37 @@ Mappen inneholder tre filer som vi kaller A, B og C. Du prøver to programmer p�
 
 I tabellen har hver fil en rad og hvert program en kolonne. En leser er her et program som kan åpne filen. Vi skriver 1 hvis programmet kan lese filen og 0 ellers. Se først langs radene. Har hver fil minst én ener? Se så nedover kolonnene. Har noen av programmene bare enere?
 
-{{< include /_includes/discrete/g2024/03-proof/figure.html >}}
+```{.jsxgraph iframe_id="discrete-proof" height="415" style="border:0;width:100%;margin:0.6rem auto;"}
+{{< include /_includes/site/discrete-board.jsxgraph >}}
+
+const cells = [[1, 0], [1, 1], [0, 1]];
+const hasReader = row => row.some(Boolean);
+const readsAll = j => cells.every(row => row[j]);
+const answer = value => value ? "Ja" : "Nei";
+label(261, 24, "Minst én");
+label(34, 184, "Alle");
+[102, 182].forEach((x, j) => {
+    label(x, 24, "XY"[j]);
+    label(x, 184, () => answer(readsAll(j)));
+});
+cells.forEach((row, i) => {
+    const y = 60 + i*40;
+    label(34, y, "ABC"[i]);
+    label(261, y, () => answer(hasReader(row)));
+    row.forEach((value, j) => {
+        const name = "ABC"[i] + " · " + "XY"[j];
+        const control = button("", () => {
+            row[j] ^= 1;
+            toggle(control, name, row[j]);
+        });
+        toggle(control, name, value);
+        circle(102 + 80*j, y, 16, () => row[j] ? teal : "white");
+        label(102 + 80*j, y, () => String(row[j]), () => row[j] ? "white" : ink);
+    });
+});
+present(210, () => "Leser for hver fil? " + answer(cells.every(hasReader)) +
+                   ". Én leser for alle? " + answer([0, 1].some(readsAll)) + ".");
+```
 
 A kan åpnes med X, B med begge og C med Y. Det finnes altså et program for hver fil. Likevel mangler X støtte for C, og Y mangler støtte for A. Ingen av dem klarer alle tre alene. Trykk på **C · X** for å gi X støtte for C. Hvilket av de to svarene under tabellen endrer seg?
 

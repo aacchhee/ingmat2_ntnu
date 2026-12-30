@@ -14,7 +14,52 @@ Vi kan trekke fra en hel runde på 15 felt uten å endre hvor vi ender. Det som 
 
 Skriv ned de neste to feltene. Se så på figuren med steglengden satt til 6. Den rødbrune prikken markerer starten. Linjene følger pekeren fra felt til felt. Hvor mange ulike felt rekker vi å bruke før vi er tilbake ved starten?
 
-{{< include /_includes/discrete/g2024/04-periods/figure.html >}}
+```{.jsxgraph iframe_id="discrete-periods" height="555" style="border:0;width:100%;margin:0.6rem auto;"}
+{{< include /_includes/site/discrete-board.jsxgraph >}}
+
+const step = board.create("slider", [[115, 23], [294, 23], [1, 6, 15]], {
+    name: "", withLabel: false, snapWidth: 1, size: 7, fillColor: teal, strokeColor: teal,
+    highline: {strokeColor: teal}, baseline: {strokeWidth: 3}, digits: 0
+});
+label(54, -23, "Steglengde");
+const handle = step.rendNode;
+handle.setAttribute("role", "slider");
+handle.setAttribute("aria-label", "Steglengde");
+handle.setAttribute("aria-valuemin", "1");
+handle.setAttribute("aria-valuemax", "15");
+handle.setAttribute("tabindex", "0");
+handle.addEventListener("keydown", event => {
+    const n = step.Value();
+    const keys = {ArrowLeft: n-1, ArrowDown: n-1, ArrowRight: n+1, ArrowUp: n+1, Home: 1, End: 15};
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    step.setValue(Math.max(1, Math.min(15, keys[event.key])));
+    board.update();
+});
+function path() {
+    const route = [1];
+    do route.push((route.at(-1) + step.Value()) % 15);
+    while (route.at(-1) !== 1);
+    return route;
+}
+const points = ring(15, 123);
+circle(160, 148, 123, "none", "#94afba");
+board.create("curve", [[], []], {...fixed, strokeColor: teal, strokeWidth: 3, layer: 2})
+    .updateDataArray = function() {
+        const route = path();
+        this.dataX = route.map(i => points[i][0]);
+        this.dataY = route.map(i => -points[i][1]);
+        handle.setAttribute("aria-valuenow", String(step.Value()));
+    };
+points.forEach(([x, y], i) => {
+    circle(x, y, 17, () => i === 1 ? rust : path().includes(i) ? teal : "white");
+    label(x, y, i, () => path().includes(i) ? "white" : ink);
+});
+present(296, () => {
+    const route = path();
+    return `Steg ${step.Value()} · Periode ${route.length-1}. ${route.join(" → ")}`;
+});
+```
 
 Med steg på seks felt besøker vi 1, 7, 13, 4 og 10. Etter fem steg er vi tilbake i felt 1. Den sjette målingen vil altså skrive over den første. Antall steg før vi er tilbake for første gang, kalles **perioden**. Siden vi alltid går like langt, gjentar hele mønsteret seg.
 

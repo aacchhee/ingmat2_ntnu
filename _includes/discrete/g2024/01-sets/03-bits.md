@@ -55,7 +55,32 @@ Plate 2 er med i $A$ og $C$, men mangler i $B$. Da får den koden 101. Den siste
 
 Hvilken kode får plate 4? Figuren starter på 101. Knappene A, B og C styrer hvert sitt siffer. De mørke sirklene viser hvilke plater som har koden du velger. Finn en kode som flere plater deler, og en kode som ingen har.
 
-{{< include /_includes/discrete/g2024/01-sets/bits.html >}}
+```{.jsxgraph iframe_id="discrete-bits" height="235" style="border:0;width:100%;margin:0.6rem auto;"}
+{{< include /_includes/site/discrete-board.jsxgraph >}}
+
+const codes = ["100", "101", "110", "111", "010", "010", "001", "000"];
+const values = [1, 0, 1];
+values.forEach((v, i) => {
+    const control = button("", () => {
+        values[i] ^= 1;
+        toggle(control, "ABC"[i], values[i]);
+    });
+    toggle(control, "ABC"[i], v);
+});
+codes.forEach((code, i) => {
+    const x = 27 + 38*i;
+    const hit = () => code === values.join("");
+    circle(x, 29, 16, () => hit() ? teal : "white");
+    label(x, 29, i+1, () => hit() ? "white" : ink);
+    label(x, 65, code);
+});
+present(90, () => {
+    const code = values.join("");
+    const matches = codes.flatMap((c, i) => c === code ? [i+1] : []);
+    const allowed = (values[0] || values[1]) && !values[2];
+    return `Kode ${code} · ${allowed ? "Tillatt" : "Avvist"}. Treff blant platene: ${matches.join(", ") || "ingen"}.`;
+});
+```
 
 Vi valgte en farge og et rom da vi laget par. Nå velger vi tre biter i en bestemt rekkefølge. Tre verdier i fast rekkefølge kalles en **ordnet trippel**. Alle de mulige kodene danner det kartesiske produktet
 

@@ -1,0 +1,97 @@
+// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
+// from left to right (0–320) and downwards. The controls stay above the drawing.
+const ink = "#19394b", teal = "#006560", rust = "#a33310";
+const board = JXG.JSXGraph.initBoard(BOARDID, {
+    boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
+    pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
+    keyboard: {enabled: false}
+});
+board.suspendUpdate();
+const fixed = {fixed: true, highlight: false};
+function label(x, y, value, color = ink) {
+    return board.create("text", [x, -y, value], {
+        ...fixed, anchorX: "middle", anchorY: "middle", parse: false,
+        strokeColor: color, fontSize: () => Math.min(20, board.unitX * 16),
+        cssStyle: "font-family:system-ui;font-weight:650"
+    });
+}
+function circle(x, y, radius, fill, stroke = ink) {
+    return board.create("circle", [[x, -y], radius], {
+        ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
+    });
+}
+function ring(n, radius) {
+    return Array.from({length: n}, (_, i) => {
+        const a = 2 * Math.PI * i / n;
+        return [160 + radius * Math.sin(a), 148 - radius * Math.cos(a)];
+    });
+}
+function edge([x, y], [u, v], color, width, visible) {
+    board.create("segment", [[x, -y], [u, -v]], {
+        ...fixed, layer: 2, strokeColor: color, strokeWidth: width, visible
+    });
+}
+
+const controls = [];
+function button(title, action) {
+    const pos = {x: 0, y: 0};
+    const control = board.create("button", [() => pos.x, () => pos.y, title, action],
+        {...fixed, anchorX: "left", anchorY: "middle", fontSize: 15});
+    const node = control.rendNodeButton;
+    Object.assign(node.style, {
+        color: "#164255", background: "white", border: "1px solid #527383",
+        borderRadius: "5px", padding: "0 9px", height: "44px", width: "max-content",
+        fontFamily: "system-ui", fontVariantNumeric: "tabular-nums"
+    });
+    controls.push({node, pos});
+    return node;
+}
+function toggle(node, name, value) {
+    node.textContent = name + " = " + value;
+    node.setAttribute("aria-pressed", String(Boolean(value)));
+}
+
+function present(height, message) {
+    board.create("polygon", [[0, 0], [320, 0], [320, -height], [0, -height]], {
+        ...fixed, layer: 0, vertices: {visible: false}, borders: {visible: false},
+        fillOpacity: 1, fillColor: "#f3f8f8"
+    });
+    const status = board.create("text", [160, -height, message], {
+        ...fixed, anchorX: "middle", anchorY: "top", parse: false, fontSize: 16,
+        strokeColor: ink, cssStyle: "width:100vw;box-sizing:border-box;white-space:normal;" +
+            "padding:8px 12px;background:#fff5ee;border-left:4px solid #ae320d;font:16px/1.45 system-ui"
+    });
+    status.rendNode.setAttribute("role", "status");
+    status.rendNode.setAttribute("aria-atomic", "true");
+    board.containerObj.lang = "nb";
+    board.unsuspendUpdate();
+
+    // A hidden Quarto tab has no width until it is first opened.
+    function layout() {
+        const w = board.containerObj.clientWidth, h = board.containerObj.clientHeight;
+        if (!w || !h) return;
+        let left = 4, top = 6;
+        for (const {node, pos} of controls) {
+            if (left + node.offsetWidth + 4 > w) {
+                left = 4;
+                top += 52;
+            }
+            pos.x = left;
+            pos.y = top + 22;
+            left += node.offsetWidth + 8;
+        }
+        const header = top + 54;
+        const scale = Math.min(1.36, w / 320, (h - header - status.rendNode.offsetHeight - 6) / height);
+        const margin = (w / scale - 320) / 2;
+        for (const {pos} of controls) {
+            pos.x = pos.x / scale - margin;
+            pos.y = (header - pos.y) / scale;
+        }
+        board.resizeContainer(w, h, true, true);
+        board.setBoundingBox([-margin, header / scale, 320 + margin, (header - h) / scale]);
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(board.containerObj);
+    observer.observe(status.rendNode);
+    layout();
+}
