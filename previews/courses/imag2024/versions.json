@@ -1,10 +1,10 @@
 {
-  "build": 1798629553332,
+  "build": 1798631146209,
   "pages": {
     "index.html": "bff4737ce2157872",
     "pages/discrete-01-sets.html": "f7f6da577de5d367",
-    "pages/discrete-02-logic.html": "b2224f91a6646ff5",
-    "pages/discrete-03-proof.html": "f681432b141aa841",
+    "pages/discrete-02-logic.html": "c74d7d1e0a41d56d",
+    "pages/discrete-03-proof.html": "ab371dbd57709793",
     "pages/discrete-04-periods.html": "deb8a12c34c1c280",
     "pages/discrete-05-graphs.html": "c362d2ee2994e439",
     "pages/felles-01-surfaces.html": "e5adc397bc3d60b5",
