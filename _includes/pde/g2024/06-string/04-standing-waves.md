@@ -41,7 +41,9 @@ Ved $t=T/4$ er strengen rett. Hvilke punkter er likevel i bevegelse? Prøv `p = 
 
 ### En streng med drevet ende {#driven-end}
 
-Vi sender en puls fra venstre ende av en 2,20 m lang streng. Høyre ende står fast. Når kommer toppen tilbake som en bølgedal?
+Så langt har begge endene stått fast. Nå bytter vi til en streng på 2,20 m og bruker hånden til å bevege venstre ende. Høyre ende er fortsatt festet. Kan vi finne bølgefarten på to måter, først med én puls og så med et mønster av knuter?
+
+Vi sender én puls fra venstre. Når kommer toppen tilbake som en bølgedal?
 
 **Legg en plan før du kjører.** Hvilke avstander og tider trenger du for å anslå farten fra en puls? Hvordan kan du kontrollere anslaget med knutepunktene?
 
@@ -127,7 +129,7 @@ Flytt `sted` til 1,20 m. Kommer dalen tidligere eller senere? Hva kan forklare a
 
 #### Fra én puls til mange svingninger
 
-Vi driver enden med frekvens $f=2{,}5$ Hz og periode $T=1/f$. Amplituden øker gradvis fra null så strengen starter i ro. Etter 8,8 s er $g(t)=\sin(2\pi f t)$ cm.
+Nå lar vi hånden gå opp og ned mange ganger. Vi driver enden med frekvens $f=2{,}5$ Hz og periode $T=1/f$. Amplituden øker gradvis fra null så strengen starter i ro. Etter 8,8 s er $g(t)=\sin(2\pi f t)$ cm.
 
 Bølgen går én bølgelengde $\lambda$ per periode, så $c=f\lambda$. I en stående bølge er avstanden mellom naboknuter $\lambda/2$. Hvor langt fra den faste enden venter du de to neste knutene?
 
@@ -176,3 +178,5 @@ Leser vi av 0,26 m i stedet, blir anslaget $2\cdot0{,}26\cdot6=3{,}12$ m/s. Én 
 :::
 
 Har opptakene ulike starttider eller enheter? Se [Matematikkverksted · Sammenlign to måleserier](guide-00-python.qmd#measurement-series).
+
+Noen ganger ser vi pulsen tydelig på filmen, men det er vanskelig å plassere knutene. I andre opptak er det omvendt. Hvilke forsøk kan vi bruke til begge målingene? I [diskret matematikk](discrete-01-sets.qmd#wave-trials) sorterer vi forsøkene etter hva vi kan lese av.

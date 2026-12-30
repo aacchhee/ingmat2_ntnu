@@ -1,7 +1,3 @@
-::: {.lesson-jumps}
-[Øst og nord](#coordinate-directions) · [Produkter](#constant-factor) · [Sinus](#sine-derivatives) · [To målinger](#slope-measurements)
-:::
-
 ### Hold én koordinat fast {#coordinate-directions}
 
 Du står i $P=(1,1)$ og ser mot øst. Legger du linjalen rett øst på kartet, følger hele linjalen streken $y=1$. Langs den streken er høyden

@@ -80,7 +80,9 @@ Prøv `m = 4` og `m = 5`. Er verdien ved 8 mm fortsatt lavere enn begge naboene?
 
 #### B. Blir hastigheten riktigere?
 
-Vi vil dempe støy før vi [deriverer posisjonen](pde-02-grid.qmd#noisy-data). Nå er $x$ i filteret **måletiden** $t$ i sekunder. Med $h=0{,}1$ s, $\kappa=0{,}01$ s² og $\Delta\tau=0{,}25$ er $r=0{,}25$. Måletidene ligger fast mens $\tau$ øker.
+På platen fulgte vi ett sted, 8 mm fra kanten, mens vi glattet. Nå skal vi følge én avlesning, posisjonen til en slede etter 1 s. Hva skjer med farten vi beregner der når vi glatter posisjonene?
+
+Vi vil dempe støy før vi [deriverer posisjonen](pde-02-grid.qmd#noisy-data). Nå er $x$ i filteret **måletiden** $t$ i sekunder. Med $h=0{,}1$ s, $\kappa=0{,}01$ s² og $\Delta\tau=0{,}25$ er $r=0{,}25$. Etter fire steg er $\tau=1$. Det betyr at vi har glattet den samme måleserien fire ganger. Avlesningen ved $t=1$ s gjelder fortsatt det samme øyeblikket.
 
 Vi kjenner posisjonen i cm og referansehastigheten i cm/s.
 
@@ -169,6 +171,8 @@ Prøv `tau = 2`. Hvilken vekt får du med fire steg? Avtakende forskjeller ved f
 :::
 
 ### Hvor nøyaktig er Euler på staven? {#rod-check}
+
+Nå går vi tilbake til en stav som faktisk kjøles ned. Vi sammenligner temperaturer ved samme tidspunkt i sekunder. Denne gangen skal vi endre størrelsen på regnestegene og se om vi kommer nærmere en kjent løsning.
 
 På staven fra kapittel 1 kan vi kontrollere feilen mot en kjent løsning. For glatte løsninger og stabile steg er feilbidragene vanligvis av størrelsesorden $\Delta t$ og $h^2$. Flere tidssteg alene fjerner ikke feilen i rom.
 

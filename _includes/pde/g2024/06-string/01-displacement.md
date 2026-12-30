@@ -1,5 +1,7 @@
 ### Hvilken vei beveger punktet seg?
 
+Sett en liten tusjprikk midt på strengen før du løfter den. Når du slipper, går toppene til hver sin side. Hva gjør prikken? Følg den med blikket. Det er bevegelsen opp og ned vi skal beskrive først.
+
 La $u(x,t)$ være utslaget i centimeter fra hvilestillingen. Positive tall betyr at strengen ligger over hvilestillingen. Vi måler posisjonen $x$ langs strengen i meter og tiden $t$ i sekunder.
 
 Når et punkt ligger høyere enn begge naboene, trekker de to delene av strengen det nedover. For små utslag på en ensartet streng uten demping bruker vi **bølgeligningen**

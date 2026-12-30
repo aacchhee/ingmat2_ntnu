@@ -1,6 +1,6 @@
 ### Se til venstre og høyre
 
-Vi holder tiden fast og ser på tre temperaturer.
+Etter ett sekund viser de tre første punktene på staven 60, 30 og 20 °C. Hvor raskt faller temperaturen når vi går mot høyre forbi det midterste punktet? Vi holder tiden fast og måler avstanden i centimeter.
 
 | Sted | 0 cm | 1 cm | 2 cm |
 |:---|---:|---:|---:|
@@ -31,9 +31,9 @@ For glatte funksjoner gir dette **første ordens nøyaktighet** for de ensidige 
 
 ### Derivasjon av måledata med støy {#noisy-data}
 
-En slede glir langs en skinne. Under en prøvekjøring kjenner vi bevegelsen. Med tid $t$ i sekunder er posisjonen $s(t)=t^3$ i meter. Ved $t=1$ s er derfor referansehastigheten $s'(1)=3$ m/s. Hvor ofte bør vi lese av posisjonen for å anslå denne hastigheten?
+Nå bruker vi det samme regnestykket på bilder av en slede som glir langs en skinne. Vi deler endring i posisjon på tid mellom bildene. Da får vi fart. Under en prøvekjøring kjenner vi bevegelsen. Med tid $t$ i sekunder er posisjonen $s(t)=t^3$ i meter. Ved $t=1$ s er derfor referansehastigheten $s'(1)=3$ m/s. Hvor ofte bør vi lese av posisjonen for å anslå denne hastigheten?
 
-Vi har lagt inn to målefeil. Bruk først hver rad ($h=0{,}1$ s), så annenhver rad ($h=0{,}2$ s).
+Vi har lagt inn to målefeil. Bruk først de to nærmeste naboene til 1 s ($h=0{,}1$ s), så de to ytterste ($h=0{,}2$ s).
 
 | Tid (s) | Referanse (m) | Målt (m) |
 |---:|---:|---:|

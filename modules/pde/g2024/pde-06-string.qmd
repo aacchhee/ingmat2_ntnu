@@ -3,13 +3,9 @@ title: "6 – Bølgeligningen og stående bølger"
 foundation-modes: true
 ---
 
-**Gir en puls og en stående bølge samme bølgefart?**
-
-På en streng bestemmer [utslag og hastighet](#displacement) det [første tidssteget](#time-stepping). Undersøk [refleksjon](#reflection) og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på [en streng med drevet ende](#driven-end).
-
-Hvor langt flytter en [profil](pde-05-flow.qmd#moving-profile) seg på ett sekund? Følg nå en puls både fram og tilbake.
-
-**Videre til diskret matematikk.** Pulsen er tydelig i forsøk 11, 12 og 14. Avstanden mellom knutene er pålitelig i 12 og 13. Hvilke forsøk [oppfyller begge krav](discrete-01-sets.qmd#sets)?
+::: {.foundation-intro}
+Du løfter midten av en stram streng og slipper. To små topper går hver sin vei. Når kommer de tilbake til deg, og vil strengen da være over eller under hvilestillingen?
+:::
 
 ::: {.panel-tabset}
 

@@ -1,8 +1,10 @@
 ### Endring per sekund eller per centimeter?
 
+I [tabellen over staven](#space-time) kan vi trekke to temperaturer fra hverandre på to måter. Hvilken enhet får vi når vi leser nedover, og hvilken får vi når vi leser bortover?
+
 Ved $x=1$ cm steg temperaturen fra 30 til 35 grader i løpet av det siste sekundet. Gjennomsnittlig endring var $5$ °C/s. Ser vi i stedet fra 1 til 2 cm ved $t=2$ s, falt temperaturen fra 35 til 22,5 grader. Gjennomsnittlig endring var $-12{,}5$ °C/cm.
 
-Zoomer vi inn mot et enkelt punkt, får vi de [partiellderiverte](felles-02-partials.qmd).
+Vi skriver $u(x,t)$ for temperaturen på stedet $x$ ved tiden $t$. Når vi lar avstanden eller tidsrommet gå mot null, får vi de [partiellderiverte](felles-02-partials.qmd#coordinate-directions).
 
 - $u_t$ er endring per tidsenhet når vi holder stedet fast.
 - $u_x$ er endring per lengdeenhet når vi holder tiden fast.

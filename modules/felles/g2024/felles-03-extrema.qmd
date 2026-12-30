@@ -6,9 +6,7 @@ py-exercise:
 ---
 
 ::: {.foundation-intro}
-**Er midten av platen en topp?** Vi starter med [tre målinger på linje](#three-heights). Med [egenverdiene](#diagonalisation) finner vi retninger som kan avsløre en sadel. [Undersøk to gulvplater](#plate-diagonal) og prøv modellen mot nye målinger. På [tomta](#survey-edge) må vi også undersøke randen.
-
-Kan [stigningen](felles-02-partials.qmd#measured-gradient) være null både på en topp og i en dal? Bruk [to snitt](#saddle-slices) til å teste en tredje mulighet.
+Midt på en gulvplate setter vi høyden til null. Én meter mot nord, sør, øst og vest ligger platen én millimeter lavere. Ville du kalt midten en topp? Du får velge ett sted til å måle.
 :::
 
 ::: {.panel-tabset}

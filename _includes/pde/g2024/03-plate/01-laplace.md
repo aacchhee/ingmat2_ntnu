@@ -1,5 +1,7 @@
 ### Et punkt midt i platen
 
+Tenk deg at ett termometer midt på en plate har sluttet å virke. Vi kjenner temperaturen i fire punkter like langt unna. Kan vi bruke dem til å anslå hva termometeret skulle ha vist?
+
 Vi legger et kvadratisk rutenett på platen. Hvert indre punkt har en nabo til venstre, til høyre, over og under. I dette kapitlet antar vi, som for [staven](pde-01-readings.qmd#heat-flow), at det ikke lekker varme ut gjennom de to store flatene av platen. Varmen strømmer bare langs platen. For en ensartet plate i likevekt uten varmekilder bruker vi **Laplaces ligning**
 
 $$
@@ -21,6 +23,8 @@ Regelen binder punktene sammen. Uten en kilde kan et indre punkt ikke være varm
 
 ### Endre den varme kanten
 
+Den øverste naboen holder 80 °C og de tre andre 20 °C. Vi får $(80+20+20+20)/4=35$ °C i midten. Hvis vi varmer den øverste naboen fire grader til, hvor mye varmere tror du det blir i midten?
+
 ```{.pyodide-python}
 #| label: pde-plate-neighbour-average
 venstre_kant = 20
@@ -31,4 +35,4 @@ midt = (venstre_kant + hoyre + over + under)/4
 print("Temperatur i midten:", midt)
 ```
 
-Vi får 35 grader. Hvis temperaturen over punktet økes med 4 grader og resten er uendret, stiger midtverdien med én grad. Hva ville skjedd hvis alle fire temperaturene økte med 4 grader?
+Endre bare `over` til 84 og kjør igjen. De fire ekstra gradene fordeles på fire i gjennomsnittet. Midtverdien stiger med én grad. Hva ville skjedd hvis alle fire temperaturene økte med 4 grader?

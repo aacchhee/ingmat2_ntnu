@@ -3,11 +3,9 @@ title: "4 – Varmeligningen og Eulers metode"
 foundation-modes: true
 ---
 
-**Hvor mye kan vi glatte en måleserie før vi mister det vi vil måle?**
-
-Følg [en varm flekk](#hot-spot) fra [ett Euler-steg](#euler) til det neste. Hva skjer med toppen når vi passerer [stabilitetsgrensen](#stability)? Med [varmeligningen som filter](#signal-filter) kan du undersøke hvordan glatting påvirker farten du beregner fra målte posisjoner.
-
-Hvorfor leste vi fra det gamle bildet i [Jacobi-iterasjonen](pde-03-plate.qmd#image-reconstruction)? Sjekk hvilke tre gamle temperaturer du trenger for å oppdatere ett punkt.
+::: {.foundation-intro}
+Vi har tre termometre ved siden av hverandre. Det første viser 60 grader, de to andre 20. Hva vil det midterste vise om ett sekund? Når vi kan ta ett slikt steg, kan vi følge varmen langs hele staven.
+:::
 
 ::: {.panel-tabset}
 

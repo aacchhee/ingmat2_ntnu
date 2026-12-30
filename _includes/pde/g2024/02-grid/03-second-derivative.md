@@ -9,7 +9,7 @@ u_{xx}&\approx\frac{1}{h}\left(\frac{H-M}{h}-\frac{M-V}{h}\right)\\
 \end{aligned}
 $$
 
-Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.
+Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming. Her er gjennomsnittet av naboene 40 °C. Punktet i midten holder bare 30 °C. Hva blir den andre differansen hvis vi endrer midtverdien til 40 °C og lar naboene stå?
 
 ::: {.reading-step title="Gå i dybden · Samme fall fra ende til ende. Hva skjer i midten?"}
 Vi leser av tre termometre med 1 cm mellomrom på hver av to staver. På den første står det 60, 40 og 20 °C. På den andre står det 60, 30 og 20 °C. På hvilken stav tror du temperaturen i midten vil stige?
