@@ -27,7 +27,7 @@ def require_command(name: str) -> None:
         )
 
 
-def load_plugins(config_path: Path) -> list[dict[str, str]]:
+def load_config(config_path: Path) -> tuple[list[dict[str, str]], dict[str, str]]:
     if not config_path.exists():
         sys.exit(
             f"\nERROR: configuration file not found:\n"
@@ -79,7 +79,10 @@ def load_plugins(config_path: Path) -> list[dict[str, str]]:
             }
         )
 
-    return normalized
+    refs = data.get("review-refs", {})
+    if not isinstance(refs, dict) or "ctm-assessment" in refs:
+        sys.exit("ERROR: review-refs must map component names to commits. Set ctm-assessment with ref.")
+    return normalized, refs
 
 
 def clone_or_update_plugin(
@@ -176,7 +179,7 @@ def main() -> None:
     print("\nReading extension configuration:")
     print(f"  {config_path}")
 
-    plugins = load_plugins(config_path)
+    plugins, configured_refs = load_config(config_path)
 
     if not plugins:
         print("\nNo extensions configured.")
@@ -196,6 +199,7 @@ def main() -> None:
         sys.exit("ERROR: configure only ctm-assessment; its manifest owns the component sources.")
     # ref: main follows the tested package; a branch or full commit pins it.
     assessment_ref = review_refs.pop("ctm-assessment", plugins[0]["ref"])
+    review_refs = configured_refs | review_refs
     if review_refs or assessment_ref != "main":
         print("Explicit review dependencies:", assessment_ref, review_refs)
     # check-setup.py compares the installed commit with this record, so an install
@@ -207,7 +211,9 @@ def main() -> None:
     install_scenes(project_root, private_root)
     commit = subprocess.run(["git", "-C", str(assessment_repo), "rev-parse", "HEAD"],
                             capture_output=True, text=True, check=True).stdout.strip()
-    record.write_text(json.dumps({"configured": plugins[0]["ref"], "commit": commit}) + "\n", encoding="utf-8")
+    installed = {"configured": plugins[0]["ref"], "commit": commit,
+                 "configured_refs": configured_refs, "review_refs": review_refs}
+    record.write_text(json.dumps(installed) + "\n", encoding="utf-8")
 
     print("\nInstalled Quarto extensions:")
     run(

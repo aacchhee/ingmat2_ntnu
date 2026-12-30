@@ -1,11 +1,21 @@
 ---
 title: "Matematikkverksted"
+ctm-assessment:
+  modes: false
+pyodide:
+  allowed-extensions: [csv]
+  persist-files: true
+  max-file-size: 10
+  max-total-size: 50
 ---
 
 ::: {.panel-tabset}
 
 ## Kjør Python-kode {#run}
 {{< include /_includes/site/all/00-python/01-run.md >}}
+
+## Måledata {#measurements}
+{{< include /_includes/site/all/00-python/01b-measurements.md >}}
 
 ## Utforsk flater {#surface-explorer}
 {{< include /_includes/site/all/00-python/02-surface-explorer.md >}}
