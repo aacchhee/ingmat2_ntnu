@@ -45,9 +45,6 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 
 Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
 
-I forhåndsvisningen har hver fane lenken **Rediger fanen på GitHub**.
-Den åpner fanens Markdown-fil i `dev`. Lenken er bare med i forhåndsvisningen.
-
 1. Velg grenen [`dev`](https://github.com/aacchhee/ingmat2_ntnu/tree/dev).
    [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
 2. Åpne Markdown-filen, velg blyanten og gjør endringen. Har du skrivetilgang,
@@ -475,8 +472,8 @@ velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
 når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
 
-[CTM Assessment](https://github.com/Erasmus-CTM/ctm-assessment/tree/31ea886c6ae4dcce194a27673c26882cbe9d2d73)
-velger `ctm-libs` (`2330f5c63`) og `pyodide-interaktiv` (`7f028b1fa`)
+[CTM Assessment](https://github.com/Erasmus-CTM/ctm-assessment/tree/d09c1642104b4d6e071f29563cd68bf8165a6f66)
+velger `ctm-libs` (`308dd024b`) og `pyodide-interaktiv` (`7f028b1fa`)
 med filvelger og leser for Measurement CSV. Ingen ekstra overstyring er nødvendig.
 Bare Matematikkverksted bruker `persist-files: true`. De to kodevinduene for
 CSV-filer i Måledata viser **Filer** og deler arbeidsmappe med resten av siden.
@@ -495,6 +492,9 @@ python -m http.server 8000 --directory site
 kan du kjøre `python scripts/build_courses.py imag2024 imat2022`.
 Oversikten viser da de to emnene. Kjør uten emnekoder for å bygge hele
 oversikten på nytt.
+
+Når du har bygd IMAG2024 og startet webserveren, kan du teste alle 30 fanene i diskret matematikk
+med Playwright og Chromium. Kjør `python tests/check-discrete.py http://localhost:8000/imag2024`.
 
 Stopper Quarto, skriver skriptet hele loggen for emnet og til slutt én linje
 med emne, side og feil. Lenker som ikke virker, kommer som en liste. Med

@@ -9,9 +9,6 @@ py-exercise:
 **Hvordan måler vi formen på en skål?** Velg et sted sett ovenfra. Hvor høyt over bunnen treffer målespissen skålen?
 :::
 
-::: {.modes}
-:::
-
 ::: {.panel-tabset}
 
 ## 1.1 Definisjoner {#definitions}

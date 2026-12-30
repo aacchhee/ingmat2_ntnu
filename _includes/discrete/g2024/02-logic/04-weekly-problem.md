@@ -1,12 +1,18 @@
-**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+### Hvilke målinger skal vi ta vare på?
 
-### Målinger · Hvilke data skal arkiveres?
+På laboratoriet har du to måter å kalibrere et instrument på. Det holder at minst én av kalibreringene fortsatt er gyldig. I tillegg må målingen ligge innenfor området instrumentet er laget for. Når begge kravene er oppfylt, skal målingen lagres i arkivet. Ellers skal den forkastes.
 
-En måling skal arkiveres akkurat når minst én av to kalibreringer er gyldig og målingen ligger innenfor måleområdet. Kall kalibreringene $a,b$ og gyldig område $g$.
+Vi skriver en rad som $(a,b,g)$. De to første plassene forteller om henholdsvis første og andre kalibrering er gyldig. Den siste forteller om målingen er innenfor området. Skriv 1 for ja og 0 for nei. På 011 er altså bare den andre kalibreringen gyldig, og målingen er innenfor området.
 
-1. Skriv spesifikasjonen. Lag sannhetstabell og full DNF uten å lese programmet. Forklar hvorfor $g$ er nødvendig. Er $a$ tilstrekkelig?
-2. Les koden. Finn først en rad som avslører feilen, og en rad som må fortsette å bli godkjent. Skriv inn din egen kontrollkolonne i løkken og skriv bare ut avvikene.
-3. Rett med minst mulig endring. Behold kontrollkolonnen. Sammenlign alle radene på nytt.
+### Før du kjører programmet
+
+1. Skriv regelen med «og», «eller» og parenteser. Lag en sannhetstabell med alle åtte radene. Hvorfor er $g$ nødvendig for arkivering? Er det nok å vite at $a$ er sann?
+2. Skriv ett «og»-ledd for hver rad du vil arkivere. Sett «eller» mellom leddene. Dette gir en [full DNF](#truth) du kan bruke som en uavhengig kontroll av koden.
+3. Les `arkiver`. Finn én rad du tror programmet behandler feil, og én som det fortsatt må godta etter at du retter feilen.
+
+### Prøv alle åtte radene
+
+`product` lager alle kombinasjonene av `False` og `True`. Legg til en variabel `krav` i løkken og bruk formelen din til å gi den en verdi. Skriv bare ut rader der `svar != krav`. Rett så funksjonen med så liten endring som mulig. La kontrollen stå og kjør på nytt. Hva viser utskriften nå?
 
 ```{.pyodide-python}
 #| label: discrete-logic-archive
@@ -22,6 +28,8 @@ for a, b, g in product([False, True], repeat=3):
     print(a, b, g, svar)
 ```
 
-**Forsvar endringen muntlig.** En kollega vil legge til leddet $a\land b$. En annen foreslår $a\land b\land g$. Hvilket forslag endrer beslutningen når leddet kobles til den rettede regelen med «eller»? Gi en rad eller en ekvivalens som begrunnelse.
+### Må vi ta med begge kalibreringene i et eget ledd?
 
-**Skriv alene.** Vurder argumentet «Alle arkiverte målinger er innenfor området. Denne målingen er innenfor området. Altså ble den arkivert.» Skriv premisser og konklusjon med symboler og vis hvordan du avgjør gyldigheten.
+En kollega vil føye til «eller $a\land b$» på slutten av den rettede regelen. En annen foreslår «eller $a\land b\land g$». Prøv forslagene hver for seg. Forklar muntlig hvilket forslag som endrer avgjørelsen. Vis til en bestemt rad eller forklar hvorfor alle radene er uendret.
+
+Skriv til slutt ned hva du tenker om dette argumentet. «Alle arkiverte målinger er innenfor området. Denne målingen er innenfor området. Altså ble den arkivert.» Velg symboler, skriv ned de to premissene og konklusjonen, og avgjør om [argumentet er gyldig](#arguments).

@@ -4,14 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvilke plater passerer begge kontrollene?** Husker du [strengforsøkene](pde-06-string.qmd)? Finn forsøkene med to brukbare mål på farten i [de to listene](#wave-trials).
-
-Tegn snittet i [Felles start](#sets). Bruk samme idé i prosjektet og se etter [avvik mellom listene](#audit).
-
-[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
-:::
-
-::: {.modes}
+Du har testet åtte metallplater. Fire har riktig størrelse, og fire tåler belastningen. Betyr det at alle åtte har bestått en prøve? Det kommer an på hvilke plater du finner igjen på begge listene.
 :::
 
 ::: {.panel-tabset}
@@ -37,5 +30,5 @@ Tegn snittet i [Felles start](#sets). Bruk samme idé i prosjektet og se etter [
 :::
 
 ::: {.lesson-related}
-**Se også** · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Forsøk med en streng](pde-06-string.qmd) · [To mål på bølgefarten](#wave-trials) · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Ukens undersøkelse](#weekly-problem)
 :::

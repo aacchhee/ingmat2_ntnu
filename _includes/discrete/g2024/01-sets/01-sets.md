@@ -1,16 +1,25 @@
-### Plasser én plate
+### Se etter numrene som går igjen
 
-Åtte plater har nummer 1 til 8. Mengdene $A$ og $B$ viser hvilke som besto henholdsvis målprøven og belastningsprøven.
+Vi merker platene med numre fra 1 til 8. Først måler vi om de har riktig størrelse. Så belaster vi dem for å se om de tåler vekten de skal bære. Etter hver prøve skriver vi ned numrene på platene som besto.
 
-$$
-A=\{1,2,3,4\},\qquad B=\{3,4,5,6\}.
-$$
+- Riktig størrelse gir oss $A=\{1,2,3,4\}$.
+- Stor nok bæreevne gir oss $B=\{3,4,5,6\}$.
 
-Plasser 3 og 8 i et Venn-diagram. **Snittet** $A\cap B$ inneholder dem som besto begge. Hvilke besto bare én?
+Vi kaller en samling som $A$ en **mengde**. Hvert av numrene i den er et **element**. I en mengde spiller rekkefølgen ingen rolle. Skulle vi ved et uhell skrive opp plate 3 to ganger på samme liste, er det fortsatt bare én plate.
+
+Se etter nummer 3. Du finner det både i $A$ og i $B$. Vi sier at 3 ligger i **snittet** $A\cap B$. Kan du finne den andre platen som besto begge prøvene? Hvor havner plate 8?
+
+I et **Venn-diagram** tegner vi en sirkel for hver mengde. Legg alt som hører til i begge, i området der sirklene overlapper. Bokstaven $U$ står for alle åtte platene, også dem som ligger utenfor begge sirklene.
 
 {{< include /_includes/discrete/g2024/01-sets/figure.html >}}
 
-Forutsi utskriften. `in` sjekker medlemskap, `len` teller, `&` gir snittet og `^` gir dem som er i nøyaktig én mengde.
+Velg **Union** for å se platene som besto minst én prøve. Velg så **Nøyaktig én**. Hvilke to plater mistet fargen? Det er forskjellen mellom «minst én» og «nøyaktig én».
+
+### De samme listene i Python
+
+`3 in A` spør om 3 er med i mengden. `len(A)` teller de ulike numrene. På siste linje finner `&` numrene som er med begge steder, og `^` finner dem som er med bare ett sted. Vi bruker `sorted` så det blir lett å lese av numrene i stigende rekkefølge.
+
+Prøv å skrive begge listene på den siste linjen for hånd før du kjører koden. Hvorfor finner du ikke 8 på noen av dem?
 
 ```{.pyodide-python}
 #| label: discrete-sets-lists
@@ -20,4 +29,10 @@ print(3 in A, len(A))
 print(sorted(A & B), sorted(A ^ B))
 ```
 
-**Til prosjektet.** Velg to egenskaper. Beskriv ett tilfelle med to biter, 1 for ja og 0 for nei. Finn et annet tilfelle som gruppa vil avvise. Hvordan skiller dere dem?
+Tenk deg at vi målte plate 5 feil, og at den faktisk har riktig størrelse. Legg 5 til i `A` og kjør på nytt. Hvilken av de to listene på siste linje vokser, og hvilken krymper?
+
+::: {.reading-step title="Gå i dybden · Hvor ble det av de to siste platene?"}
+Vi så fire numre på hver liste. Legger vi bare sammen lengdene, får vi åtte. Men både 3 og 4 er telt to ganger. Da har vi bare sett seks ulike plater, nemlig 1 til 6. De to vi aldri skrev opp, er 7 og 8.
+
+Se hva som skjer hvis vi bytter ut $B$ med $\{5,6,7,8\}$. Nå teller vi fortsatt fire pluss fire. Ingen numre går igjen, så denne gangen har alle åtte bestått en prøve. Antallet på hver liste alene forteller oss altså ikke hvor mange ulike plater vi har sett.
+:::

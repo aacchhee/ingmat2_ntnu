@@ -1,14 +1,20 @@
-**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+### Hvilken dør bør vi holde åpen?
 
-### Inspeksjon · Hva om en forbindelse stenges?
+Du skal inspisere en bygning med sju rom, A til G. Dørene er AB, AC, BD, BE, CD, DF, EG og FG. Navnet AB betyr at du kan gå mellom A og B i begge retninger. Det tar like lang tid å gå gjennom hver dør.
 
-Et team kan gå begge veier mellom rom som deler dør. Dørene er AB, AC, BD, BE, CD, DF, EG og FG. Teamet starter i A og skal til G. Hver dør tar like lang tid.
+Du starter i A og skal først til G. Underveis får du vite at noen av dørene kan bli stengt. Hvor mye lenger blir veien da? Kan du risikere å miste den helt?
 
-1. Tegn grafen og skriv nabolistene i alfabetisk rekkefølge. Sjekk gradsummen. Finn en todeling eller en odde sykel.
-2. Utfør BFS og DFS fra A med alfabetisk nabovalg. Tegn begge søketrærne med alle noder. Skriv køen etter hvert uttak og marker hvor DFS går tilbake. Les av en korteste vei til G. Begrunn at ingen kortere vei finnes.
-3. Steng BE. Forutsi hvordan avstanden endrer seg. Velg én ekstra dør som nå vil gjøre G utilgjengelig fra A. Hvordan kan du vise det uten å liste alle vandringer?
+### Tegn før du kjører
 
-Bruk nivåer som en uavhengig kontroll. `sett` inneholder alle oppdagede rom. Forutsi første utskrift etter nivå 0. Endre `stengt` til `{"BE"}`. Legg deretter til den ekstra døren med bokstavene i alfabetisk rekkefølge.
+1. Tegn ett punkt per rom og én kant per dør. Skriv naboene til hvert rom i alfabetisk rekkefølge. Legg sammen gradene og sjekk mot antall dører. Kan du dele rommene i to grupper slik at alle dører går mellom gruppene? Hvis det er umulig, vis en sykel med et odde antall kanter.
+2. Gjør et [bredde-først-søk og et dybde-først-søk](#search) fra A. Velg naboer alfabetisk og tegn begge søketrærne helt ferdig. Skriv ned køen etter hvert uttak i breddesøket. Marker hvor du må gå tilbake i dybdesøket. Les av en korteste vei til G og begrunn at ingen kortere vei finnes.
+3. Steng BE. Hvilken avstand til G venter du nå? Velg så én ekstra dør som du tror vil gjøre G utilgjengelig. Prøv å tegne en ring rundt alle rom du fortsatt kan nå fra A. Går det noen åpen dør ut av ringen?
+
+### Sjekk ett nivå om gangen
+
+Koden begynner med A på nivå 0. `lag` er rommene på nivået vi ser på nå, og `sett` inneholder alle rom vi allerede har registrert. For hver åpen dør som berører nivået, legger vi begge endene i `neste`. Til slutt tar vi bort rommene vi allerede har sett.
+
+Hva står på linjen etter nivå 0? Kjør koden med alle dører åpne. Endre så til `stengt = {"BE"}`. Legg til den ekstra døren du valgte, med bokstavene i alfabetisk rekkefølge. Hvordan kan du se i utskriften om G er tilgjengelig?
 
 ```{.pyodide-python}
 #| label: discrete-graphs-rooms
@@ -30,6 +36,8 @@ while lag:
     nivaa += 1
 ```
 
-**Skriv en anbefaling.** Hvilken av dørene BE og DF bør holdes åpen hvis bare én av dem kan brukes? Skill mellom å nå alle rom og å nå G raskt. Bytt anbefaling med en medelev og etterprøv den med en tegning.
+### Gi en anbefaling
 
-**Tilbakeblikk.** Beskriv med kvantorer at hvert rom har en nabo. Er det nok til å sikre sammenheng? Finn et moteksempel og forklar hvordan det henger sammen med tabellen i kapittel 3.
+Nå kan dere bare holde én av dørene BE og DF åpen. Alle andre dører er åpne. Sammenlign de to alternativene. Kommer du fram til alle rom i begge tilfeller? Hvilket valg gjør at du kommer raskest til G? Gi en medelev anbefalingen din og be om en kontroll på tegningen.
+
+Til slutt kan du prøve å skrive «hvert rom har en nabo» med [kvantorer](discrete-03-proof.qmd#quantifiers). Er det nok til å sikre at vi kan komme fra hvert rom til alle andre? Tegn et moteksempel og forklar sammenhengen med [lovlige steg mellom filformater](discrete-03-proof.qmd#transitions).

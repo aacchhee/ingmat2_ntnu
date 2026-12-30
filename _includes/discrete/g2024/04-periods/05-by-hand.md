@@ -1,10 +1,8 @@
 ### Eksamenstrening på papir
 
-Forklar hva som bestemmer perioden, og vis ett steg i Euklids algoritme.
+I en divisjon kan du sjekke svaret ved å gange tilbake og legge til resten. I en oppgave med et minne eller en klokke kan du tegne en ring. Skriv opp stegene fram til første retur og se om perioden stemmer med regnestykket.
 
-Begynn med oppgave 1–3 og 6. Velg deretter et eksempel med minnefelt eller en tidsplan. Oppgave 5 er en ekstra utfordring.
-
-Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
+Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg **Sjekk** for å kontrollere tallene, og behold utregningen slik at du kan forklare den for en annen.
 
 #### 1. Negativ dividend
 
@@ -12,7 +10,7 @@ Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer talle
 #| label: discrete-periods-hand-division
 #| field-labels: Kvotient, Rest
 #| partial-credit: true
-Skriv $-53=7q+r$ med $0\le r<7$. Finn $q$ _[-8] og $r$ _[3].
+Vi vil dele $-53$ på 7 og ha en rest fra 0 til 6. Skriv $-53=7q+r$ med heltall $q$ og $r$ slik at $0\le r<7$. Hva er kvotienten $q$? _[-8] Hva er resten $r$? _[3]
 ```
 
 #### 2. Primfaktorer
@@ -21,7 +19,7 @@ Skriv $-53=7q+r$ med $0\le r<7$. Finn $q$ _[-8] og $r$ _[3].
 #| label: discrete-periods-hand-primes
 #| field-labels: Største felles divisor, Minste felles multiplum
 #| partial-credit: true
-Faktoriser 84 og 90. Finn største felles divisor _[6] og minste felles multiplum _[1260]. Kontroller produktet.
+Skriv 84 og 90 som produkter av primtall. Hva er største felles divisor? _[6] Hva er minste felles multiplum? _[1260] Gang svarene sammen og sammenlign med $84\cdot90$.
 ```
 
 #### 3. Euklids algoritme
@@ -30,7 +28,7 @@ Faktoriser 84 og 90. Finn største felles divisor _[6] og minste felles multiplu
 #| label: discrete-periods-hand-gcd
 #| field-labels: Første rest, Største felles divisor
 #| partial-credit: true
-Bruk Euklids algoritme på 47 og 18. Hva er resten i første divisjon? _[11] Fortsett til du får rest null. Hva er største felles divisor? _[1]
+Bruk Euklids algoritme på 47 og 18. Hvilken rest får du når du deler 47 på 18? _[11] Fortsett med 18 og resten du nettopp fant. Når du til slutt får rest 0, hva er da største felles divisor? _[1]
 ```
 
 #### 4. Hvor mange pakker?
@@ -39,7 +37,7 @@ Bruk Euklids algoritme på 47 og 18. Hva er resten i første divisjon? _[11] For
 #| label: discrete-periods-hand-linear
 #| field-labels: Antall små pakker, Antall store pakker
 #| partial-credit: true
-Skruer leveres i pakker med 14 eller 21 skruer. Du trenger akkurat 35. Skriv $14x+21y=35$ og prøv mulige antall store pakker. Hvor mange små pakker _[1] og store pakker _[1] trenger du? Forklar hvorfor det bare finnes én løsning med ikke-negative heltall.
+Du trenger akkurat 35 skruer. De kommer i pakker med 14 eller 21 skruer. Kall antall små pakker $x$ og antall store $y$. Løs $14x+21y=35$ med ikke-negative heltall. Hvor mange små pakker trenger du? _[1] Hvor mange store? _[1] Vis hvorfor det bare finnes én løsning.
 ```
 
 #### 5. Kun positive løsninger
@@ -48,7 +46,7 @@ Skruer leveres i pakker med 14 eller 21 skruer. Du trenger akkurat 35. Skriv $14
 #| label: discrete-periods-hand-positive
 #| field-labels: Antall par, Største x
 #| partial-credit: true
-Finn alle løsninger av $5x+7y=71$ der begge heltall er strengt positive. Hvor mange par får du? _[2] Hva er største mulige $x$? _[10]
+Finn alle par av heltall som oppfyller $5x+7y=71$ med både $x>0$ og $y>0$. Hvor mange par får du? _[2] Hva er den største verdien $x$ kan ha? _[10] Forklar hvordan du vet at alle muligheter er med.
 ```
 
 #### 6. Klokka går rundt
@@ -57,7 +55,7 @@ Finn alle løsninger av $5x+7y=71$ der begge heltall er strengt positive. Hvor m
 #| label: discrete-periods-hand-modular
 #| field-labels: Hele døgn, Klokkeslett i hele timer
 #| partial-credit: true
-En test starter klokka 19 og varer i 32 timer. Regn med døgn på 24 timer. Hvor mange hele døgn varer testen? _[1] Hva viser en 24-timersklokke når testen slutter? _[3] Skriv timetallet fra 0 til 23.
+En test starter klokka 19 og varer i 32 timer. Ett døgn er 24 timer. Hvor mange hele døgn rommer selve testtiden? _[1] Hvilken time viser en 24-timersklokke når testen slutter? _[3] Oppgi timetallet fra 0 til 23.
 ```
 
 #### 7. Perioden i et lager
@@ -66,7 +64,7 @@ En test starter klokka 19 og varer i 32 timer. Regn med døgn på 24 timer. Hvor
 #| label: discrete-periods-hand-return
 #| field-labels: Første retur, Første treff
 #| partial-credit: true
-Start i felt 4 av 28 felt nummerert fra 0 og gå ti felt fram per steg. Etter hvor mange positive steg er du først tilbake? _[14] Når treffer du første gang felt 6? _[3] steg.
+Du starter i felt 4 i et minne med 28 felt fra 0 til 27. Gå ti felt fram per steg. Etter 27 kommer 0. Hvor mange steg tar det før du er tilbake i 4 for første gang? _[14] Etter hvor mange steg kommer du til 6 for første gang? _[3]
 ```
 
 #### 8. Samtidige starter
@@ -75,7 +73,7 @@ Start i felt 4 av 28 felt nummerert fra 0 og gå ti felt fram per steg. Etter hv
 #| label: discrete-periods-hand-times
 #| field-labels: Første minutt, Periode
 #| partial-credit: true
-To tjenester starter ved $3+14i$ og $9+22j$ minutter, med ikke-negative heltall $i,j$. Finn første felles start _[31] minutter og perioden _[154] minutter. Kan en forskyvning på ett minutt fjerne samtidige starter? Begrunn.
+To programmer starter jobber ved $3+14i$ og $9+22j$ minutter etter midnatt. Her er $i$ og $j$ heltall fra 0 og oppover. Hvor mange minutter etter midnatt starter de samtidig for første gang? _[31] Hvor mange minutter går det mellom to påfølgende felles starter? _[154] Kan vi fjerne alle samtidige starter ved å flytte den ene tidsplanen ett minutt? Begrunn svaret.
 ```
 
 #### 9. En negativ verdi
@@ -83,5 +81,5 @@ To tjenester starter ved $3+14i$ og $9+22j$ minutter, med ikke-negative heltall 
 ```{.math-exercise}
 #| label: discrete-periods-negative
 #| field-labels: Rest
-Finn den ikke-negative resten av $-17$ ved divisjon med 5. _[3]
+Finn resten når du deler $-17$ på 5. Velg en rest som er minst 0 og mindre enn 5. _[3]
 ```

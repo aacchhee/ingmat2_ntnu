@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** En kø inneholder `["B", "C"]`. Du gjør `ko.pop(0)` og legger så til D med `ko.append("D")`. Skriv køen etter hvert steg. Hva ville `ko.pop()` tatt ut først?
+En vei kan skrives som en liste av noder, for eksempel `["A", "B", "C"]`. Hvor mange noder har du skrevet ned? Hvor mange steg har du gått? Prøv også med en liste som bare inneholder startnoden.
 
-I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
+I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
 #### 1. Grad
 
-`grad(naboer)` · Listen har én oppføring per nabo i en enkel urettet graf. Returner graden.
+I en enkel urettet graf har vi skrevet opp hver nabo til en node én gang i listen `naboer`. La `grad(naboer)` gi graden til noden, altså hvor mange kanter den har.
 
 ```{.py-exercise}
 #| label: discrete-graphs-degree
@@ -31,7 +31,7 @@ def grad(naboer):
 
 #### 2. Lengde
 
-`lengde(sti)` · En ikke-tom liste inneholder nodene på en sti. Returner antallet kanter.
+I `sti` står nodene i den rekkefølgen vi besøker dem. Listen inneholder minst én node. La `lengde(sti)` gi antall kanter vi går langs fra første til siste node.
 
 ```{.py-exercise}
 #| label: discrete-graphs-length
@@ -56,7 +56,7 @@ def lengde(sti):
 
 #### 3. Håndtrykkslemmaet
 
-`kanter(grader)` · Returner antallet kanter fra en liste med alle gradene i en urettet graf. Bruk `sum` og heltallsdivisjon `//`.
+Listen `grader` inneholder graden til hver node i en urettet graf. Hver kant bidrar med to til summen av gradene. La `kanter(grader)` gi antall kanter som et heltall. Bruk `sum` og heltallsdivisjon `//`.
 
 ```{.py-exercise}
 #| label: discrete-graphs-sum
@@ -81,7 +81,7 @@ def kanter(grader):
 
 #### 4. Graden i komplementet
 
-`komplement(n, k)` · Startkoden regner også med en forbindelse til noden selv. Returner graden i komplementet til en enkel graf med n noder når opprinnelig grad er k.
+En enkel urettet graf har `n` noder. En bestemt node har `k` naboer. I komplementet skal den kobles til alle de andre nodene den manglet forbindelse til. Nå regner `komplement(n, k)` også med noden selv. Endre funksjonen slik at du får riktig grad i komplementet.
 
 ```{.py-exercise}
 #| label: discrete-graphs-missing
@@ -106,7 +106,7 @@ def komplement(n, k):
 
 #### 5. Neste nivå
 
-`nye(naboer, sett)` · Begge argumentene er mengder. Startkoden teller gamle naboer. Endre den til å telle naboene som ikke er i mengden sett.
+I et breddesøk er `naboer` mengden av naboer til den noden vi undersøker. Mengden `sett` inneholder alle som allerede er oppdaget. Nå teller `nye(naboer, sett)` naboene vi har sett før. Endre den slik at den teller dem vi oppdager for første gang.
 
 ```{.py-exercise}
 #| label: discrete-graphs-frontier
@@ -131,7 +131,7 @@ def nye(naboer, sett):
 
 #### 6. Sorter tilfellene
 
-Hvilke enkle, sammenhengende grafer er trær? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Alle grafene på kortene er enkle, urettede og sammenhengende. Et tre har ingen sykler. Hvilke av grafene er trær? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-graphs-sort
@@ -161,7 +161,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-**Startkoden har én feil.** BFS skal behandle den eldste noden i køen først. Programmet tar den sist ankomne. Rett én linje og prøv et nytt eksempel. Denne oppgaven gir ikke poeng.
+I et bredde-først-søk skal den som har ventet lengst, behandles først. B kom inn i køen før C og D. Hvilken node tror du koden tar ut? Rett én linje og prøv med en ny kø. Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-graphs-debug

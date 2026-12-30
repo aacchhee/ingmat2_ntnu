@@ -11,7 +11,7 @@ Bruk de neste 40 minuttene til å starte prosjektet sammen. Vis først hvordan d
 | Uke | Felles start | Første steg i gruppa | Be om en kort forklaring |
 | --- | --- | --- | --- |
 | 1 | Plasser plate 3 og 8 i diagrammet | Velg to egenskaper og kod to ulike tilfeller | Hva skiller et tillatt tilfelle fra et forbudt? |
-| 2 | Test rad 101 i publiseringsregelen | Prøv regelen på ett ja og ett nei | Hvilken rad avslører en feil? |
+| 2 | La Ada godkjenne rapporten og slå på sperren (101) | La Bo godkjenne også (111) | Hvorfor slipper rapporten gjennom i begge tilfellene? |
 | 3 | Finn én ener per rad i filtabellen | Tegn en tabell med tilstander og handlinger | Må samme handling virke overalt? |
 | 4 | Følg pekeren til første retur | Tegn en runde eller en tidslinje og forutsi neste gjentakelse | Hvorfor gjentar mønsteret seg? |
 | 5 | Tegn de første kantene i to søketrær | Start begge søkene i samme tilstand og endre deretter én regel | Hvorfor kan ingen kortere vei finnes? |

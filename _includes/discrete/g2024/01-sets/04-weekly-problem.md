@@ -1,12 +1,18 @@
-**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
+### Hvilke bestillinger kan verkstedet ta imot?
 
-### Kvalitetsrapporten · Hvor forsvant avviket?
+Du kan bestille en plate i stål, glass eller tre. Overflaten kan være matt eller blank. Du kan også velge om platen skal varmebehandles. Vi skriver én bestilling som `(materiale, overflate, varme)`. For eksempel betyr `("stål", "matt", True)` en matt stålplate med varmebehandling.
 
-Et laboratorium tilbyr to overflater, matt og blank, på tre materialer, stål, glass og tre. Hver bestilling har også et valg om varmebehandling. Skriv en bestilling som `(materiale, overflate, varme)`. Bruk `True` for varme.
+Verkstedet har to krav. Blanke plater må varmebehandles. Treplater tåler aldri varmebehandling. En bestilling er tillatt når den oppfyller begge kravene.
 
-1. Tell alle bestillingene med produktregelen. Tegn et rutenett med én rute per bestilling.
-2. Blank overflate krever varme. Tre tåler aldri varme. Marker brudd på hvert krav i hver sin mengde. Hvilken bestilling bryter begge krav samtidig, hvis det finnes en slik bestilling?
-3. Systemet nedenfor bruker én feil regel. Forutsi én feilklassifisering. Lag mengden av tillatte bestillinger fra rutenettet før du sammenligner.
+### Lag din egen oversikt
+
+1. Hvor mange bestillinger kan du skrive ned før du tar hensyn til kravene? Bruk produktregelen. Tegn gjerne ett rutenett med varme og ett uten, med materialer langs den ene kanten og overflater langs den andre.
+2. Marker bestillingene som bryter det første kravet i én farge og dem som bryter det andre i en annen. Kan en rute få begge farger? Hvilke bestillinger ligger i unionen av de to mengdene med regelbrudd?
+3. Skriv de tillatte bestillingene i en mengde du kaller `krav`. Les så koden. Hvilken bestilling tror du programmet vil behandle feil?
+
+### Sammenlign med verkstedets logg
+
+`product` lager alle bestillinger. `set()` er en tom mengde. `logg.add` legger til bestillinger som programmet godkjenner. Skriv inn `krav` og finn både bestillingene som urettmessig får ja og dem som urettmessig får nei. Du kan bruke `-` til å sammenligne mengdene i hver retning.
 
 ```{.pyodide-python}
 #| label: discrete-sets-orders
@@ -24,8 +30,12 @@ print(sorted(logg))
 # Lag mengden krav. Sammenlign med logg.
 ```
 
-**Lever til en medelev.** Vis ett feilaktig avslag og én feilaktig godkjenning, unionsområdet for regelbrudd og den symmetriske differansen før og etter retting. Forklar hvorfor en kontroll av antallet alene kan svikte. Bytt roller og prøv en ny materialtype som tåler varme.
+Vis en medelev ett avslag og én godkjenning som er feil. Finn hele den symmetriske differansen med `krav ^ logg`. Rett én del av regelen og sammenlign igjen. Hva kunne du ha oversett hvis du bare hadde kontrollert antallet?
+
+Bytt roller og legg til et nytt materiale som tåler varme. Bli enige om hvilke bestillinger det skal være lov å gjøre før dere prøver koden.
 
 ::: {.reading-step title="Gå i dybden · Kan vi finne feilen fra loggen alene?"}
-Fjern alle bestillinger med tre fra testdataene. Gi to ulike regler som passer like godt med det som står igjen. Hvilken enkeltbestilling ville du kreve i neste test?
+Tenk deg at verkstedet bare har fått bestillinger på stål og glass denne måneden. Den som skrev koden, kan ha tenkt «tre skal aldri varmebehandles» eller «tre skal alltid varmebehandles». For stål og glass spiller forskjellen ingen rolle. Begge regler passer med hele månedsloggen.
+
+Prøv å bestille en matt treplate uten varme. Siden overflaten er matt, er det bare regelen om tre vi prøver nå. Den første regelen tillater bestillingen, den andre avviser den. Denne ene prøven skiller altså de to forklaringene som hele månedsloggen lot stå åpne.
 :::

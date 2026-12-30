@@ -1,12 +1,16 @@
-**Valgfri øving etter prosjektarbeidet.** Bruk ukas metode på et nytt problem.
-
 ### Kan laboratoriet nøye seg med ett verktøy?
 
-Et laboratorium har filtypene 1, 2, 3, 4 og verktøyene P, Q, R. P leser 1 og 2. Q leser 2 og 3. R leser 1, 3 og 4. Lesing endrer aldri filen.
+Laboratoriet får filer av fire typer, kalt 1, 2, 3 og 4. Du har tre verktøy som kan åpne filene. P leser type 1 og 2. Q leser 2 og 3. R leser 1, 3 og 4. Filene beholder typen sin når du åpner dem.
 
-1. Tegn tabellen. Skriv med kvantorer at hver filtype kan leses. Skriv deretter at ett verktøy leser alt. Neger det første utsagnet.
-2. Pek ut én leser for hver filtype. Finn for hvert verktøy én filtype det ikke kan lese. Må det være samme filtype for alle tre?
-3. Programmet nedenfor skulle sjekke om hver filtype kan leses. Forklar hva det faktisk sjekker. Rett rekkefølgen og kontroller mot tabellen.
+En kollega sier at dere kan åpne alle filene. En annen lurer på om dere da kan klare dere med ett verktøy. Hva vil du svare?
+
+1. Tegn en tabell med en rad per filtype og en kolonne per verktøy. Sett 1 der verktøyet kan lese filtypen og 0 ellers.
+2. La $L(t,v)$ bety at verktøy $v$ leser type $t$. Bruk $\forall$ for «alle» og $\exists$ for «det finnes». Skriv først at hver filtype har en leser. Skriv så at ett verktøy leser alle typene. Hvordan ser negasjonen av den første påstanden ut?
+3. Pek ut en leser for hver type. Undersøk deretter om du for hvert verktøy kan finne en type det ikke leser. Må det være den samme typen for alle tre?
+
+### Hvilket spørsmål svarer koden på?
+
+I `stotte` finner du mengden av filtyper hvert verktøy kan åpne. `any` spør om minst ett svar er sant og `all` om alle er sanne. Les den siste linjen innenfra. Hva sjekker den for P? Hvilket svar venter du når den har prøvd alle verktøyene?
 
 ```{.pyodide-python}
 #| label: discrete-proof-tools
@@ -21,8 +25,12 @@ def kan(t, v):
 print(any(all(kan(t, v) for t in typer) for v in stotte))
 ```
 
-**Skriv alene.** Hvis ett program kan lese alt, hvorfor har da hver filtype en leser? Bruk tabellen til å forklare hvorfor den omvendte slutningen kan svikte.
+Vi ville sjekke om hver filtype kan leses. Endre den siste linjen slik at den svarer på det spørsmålet. Sammenlign med tabellen din.
 
-::: {.reading-step title="Gå i dybden · Hvis et verktøy svikter"}
-Hvor få verktøy kan laboratoriet beholde og fortsatt lese alle filtypene? Begrunn svaret. Behold så alle tre. Hvor få nye par må vi legge til for å tåle at ett vilkårlig verktøy faller ut?
+Skriv med egne ord hvorfor én felles leser alltid gir en leser for hver type. Bruk filtypene på laboratoriet til å forklare hvorfor det kan gå galt å snu argumentet.
+
+::: {.reading-step title="Gå i dybden · Hva om et verktøy svikter?"}
+Type 4 gjør at vi må beholde R. R mangler type 2, så R alene holder ikke. Både P og Q kan lese type 2, og R tar resten. Dermed er to verktøy nok, og vi vet hvorfor ett er for lite.
+
+Behold nå alle tre og tenk deg at ett vilkårlig verktøy kan svikte. Type 1 har P og R, type 2 har P og Q, og type 3 har Q og R. Type 4 har bare R. Det holder å gi enten P eller Q støtte for type 4. Da har hver type minst to lesere, så én kan falle ut uten at vi mister tilgang til noen filtype.
 :::

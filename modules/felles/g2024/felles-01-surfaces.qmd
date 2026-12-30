@@ -11,9 +11,6 @@ py-exercise:
 Hva skjer med en graf når du holder én variabel fast? Velg et punkt i [flateutforskeren](guide-00-python.qmd#surface-explorer) og finn igjen høyden i et snitt.
 :::
 
-::: {.modes}
-:::
-
 ::: {.panel-tabset}
 
 ## 1.1 Definisjoner {#definitions}

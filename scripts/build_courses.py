@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 
 import yaml
-from chapters import GUIDE, chapter_folder, include
+from chapters import GUIDE, chapter_folder
 from course_links import Links, verify
 from overview import ROOT, module, read_yaml, tables
 from page_versions import stamp_pages
@@ -171,15 +171,6 @@ def prepare(code, work, modules, pages, preview=False):
         text = re.sub(r"^\*\*Se også\*\* · .+$", related, text, flags=re.M)
         if source in drafts:
             text = text.replace("::: {.panel-tabset}", "*Prøveinnhold · Dette kapitlet er under utvikling.*\n\n::: {.panel-tabset}", 1)
-        if preview:
-            lines = []
-            for line in text.splitlines(keepends=True):
-                lines.append(line)
-                target = include(line, source)
-                if target and target[1].suffix == ".md":
-                    path = target[1].relative_to(ROOT).as_posix()
-                    lines.append(f"\n[Rediger fanen på GitHub](https://github.com/aacchhee/ingmat2_ntnu/edit/dev/{path})\n\n")
-            text = "".join(lines)
         (work / "pages" / source.name).write_text(text, encoding="utf-8")
 
 
@@ -353,11 +344,8 @@ def check(output, code, modules, pages, preview=False):
             if not any(s["scene"] == "explorer" and s["lang"] == "nb" for s in scenes):
                 raise ValueError(f"{code}: mangler norsk flateutforsker i {source.name}")
         manifest = json.loads(re.search(r'id="ctm-store-manifest">([^<]+)</script>', text)[1])
-        links = re.findall(r'href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/([^"]+)"', text)
-        expected = [item[1].relative_to(ROOT).as_posix() for line in source.read_text(encoding="utf-8").splitlines()
-                    if (item := include(line, source)) and item[1].suffix == ".md"] if preview else []
-        if links != expected:
-            raise ValueError(f"{code}: kontroller redigeringslenkene i {source.name}")
+        if "https://github.com/aacchhee/ingmat2_ntnu/edit/dev/" in text:
+            raise ValueError(f"{code}: redigeringslenke i {source.name}")
         check_storage(code, slug, manifest, preview)
         if source in foundation:
             # Debugging windows can belong to a quiz without contributing points.

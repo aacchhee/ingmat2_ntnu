@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** La `rader = [[1, 0], [0, 1]]`. Følg `all(any(r) for r in rader)` innenfra. Bytt plass på `all` og `any`. Leter du da etter en hel rad eller en hel kolonne med enere?
+Tenk på en rad med svar, for eksempel `[False, True]`. `any` spør om du finner minst ett ja. `all` spør om alle svar er ja. Hva får du for denne raden? Prøv også å tenke gjennom en tom rad. Der finnes det verken et ja som kan gi utslag på `any`, eller et nei som kan bryte kravet i `all`.
 
-I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
+I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
 #### 1. Et predikat
 
-`partall(n)` · Returner True når heltallet n er partall og False ellers. `n % 2` gir resten ved divisjon med 2.
+La `partall(n)` fortelle om heltallet `n` er et partall. Gi tilbake `True` for partall og `False` for oddetall. `n % 2` gir resten når du deler på 2.
 
 ```{.py-exercise}
 #| label: discrete-proof-even
@@ -31,7 +31,7 @@ def partall(n):
 
 #### 2. Alle må være klare
 
-`klare(rad)` · Bruk `all` til å avgjøre om alle verdier i listen rad er sanne. Returner en boolsk verdi.
+Hver maskin melder `True` hvis den er klar, ellers `False`. Bruk `all` i `klare(rad)` slik at funksjonen gir `True` akkurat når alle i listen er klare. Hva hvis listen er tom?
 
 ```{.py-exercise}
 #| label: discrete-proof-forall
@@ -56,7 +56,7 @@ def klare(rad):
 
 #### 3. En ledig time
 
-`ledig(rad)` · Hver boolsk verdi er sann for en ledig time. Bruk `any` og returner om minst én time er ledig.
+I en kalender betyr `True` at en time er ledig og `False` at den er opptatt. Bruk `any` i `ledig(rad)` slik at funksjonen gir `True` hvis du finner minst én ledig time og `False` ellers.
 
 ```{.py-exercise}
 #| label: discrete-proof-exists
@@ -81,7 +81,7 @@ def ledig(rad):
 
 #### 4. Ikke alle
 
-`mangler(rad)` · Startkoden tester om ingen er klare. Endre den til å avgjøre om minst én verdi i en liste av boolske verdier er usann.
+Hver verdi i `rad` er `True` for en klar maskin og `False` for en som ikke er klar. Nå sjekker `mangler(rad)` om ingen er klare. Endre den slik at den gir `True` hvis minst én maskin ikke er klar. Hvilken rad skiller de to spørsmålene?
 
 ```{.py-exercise}
 #| label: discrete-proof-negation
@@ -106,7 +106,7 @@ def mangler(rad):
 
 #### 5. Valg for hver rad
 
-`dekket(tabell)` · Hver rad er en liste av boolske verdier. Koden leter etter en helt sann rad. Endre den til å sjekke om hver rad har minst én sann verdi.
+Hver rad i `tabell` viser hvilke programmer som kan lese én fil. `True` betyr at programmet kan lese filen. Nå ser `dekket(tabell)` etter en rad med bare `True`. Endre den slik at den gir `True` akkurat når hver rad har minst én `True`. Tenk gjennom forskjellen på en tom tabell og en tabell med én tom rad.
 
 ```{.py-exercise}
 #| label: discrete-proof-nested
@@ -133,7 +133,7 @@ def dekket(tabell):
 
 #### 6. Sorter tilfellene
 
-La $x$ og $y$ ligge i $\{1,2\}$. Sorter påstandene. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Både $x$ og $y$ kan være 1 eller 2. Les hver påstand fra venstre mot høyre. Velger du $y$ én gang eller på nytt for hvert $x$? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-proof-sort
@@ -163,7 +163,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-**Startkoden har én feil.** Påstanden skal kontrolleres for hele tallmengden fra 1 til og med 5. Programmet overser et moteksempel. Rett én linje og prøv et nytt eksempel. Denne oppgaven gir ikke poeng.
+«Alle heltall fra og med 1 til og med 5 er mindre enn 5.» Hvilket tall gir et moteksempel? Programmet overser det. Forutsi utskriften og rett én linje slik at hele området blir med. Prøv så med en annen øvre grense. Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-proof-debug

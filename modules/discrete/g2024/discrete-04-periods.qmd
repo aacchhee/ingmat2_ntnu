@@ -4,14 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvorfor blir noen minnefelt aldri brukt?** Hvordan kunne vi vise at et mål var [umulig å nå](discrete-03-proof.qmd#transitions)?
-
-Følg pekeren i [Felles start](#buffer). Finn en periode i prosjektet og sjekk med [Euklids algoritme](#euclid) hvilke felt som blir brukt.
-
-[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
-:::
-
-::: {.modes}
+Du har satt av plass til 15 målinger i minnet. Etter bare fem målinger begynner programmet å skrive over de gamle. Hvor ble det av de ti ledige plassene? Vi følger programmet rundt i minnet og ser hvordan resten etter en divisjon kan forklare mønsteret.
 :::
 
 ::: {.panel-tabset}

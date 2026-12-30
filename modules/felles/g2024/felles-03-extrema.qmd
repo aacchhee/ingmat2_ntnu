@@ -11,9 +11,6 @@ py-exercise:
 Kan [stigningen](felles-02-partials.qmd#measured-gradient) være null både på en topp og i en dal? Bruk [to snitt](#saddle-slices) til å teste en tredje mulighet.
 :::
 
-::: {.modes}
-:::
-
 ::: {.panel-tabset}
 
 ## 3.1 Andrederiverte {#second-derivatives}

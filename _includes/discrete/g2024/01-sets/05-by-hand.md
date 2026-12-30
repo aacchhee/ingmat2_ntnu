@@ -1,8 +1,8 @@
 ### Eksamenstrening på papir
 
-Forklar hvorfor du må kjenne snittet for å telle unionen. Tegn et eksempel.
+Når to lister overlapper, kan det lønne seg å tegne sirklene og begynne der de møtes. Hvilke elementer ville du telt to ganger hvis du bare la sammen lengdene? I en telleoppgave kan du heller skrive ned noen av valgene og se hvilke plasser som er frie.
 
-Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer tallene. Vis også resonnementet, og la en medelev etterprøve det uten å se feltene.
+Velg **Sjekk** når du har regnet ferdig. Feltene kontrollerer tallene. Ta vare på tegningen eller begrunnelsen din også.
 
 #### 1. Element eller delmengde
 
@@ -10,7 +10,7 @@ Skriv utregningen på papir før du velger **Sjekk**. Feltene kontrollerer talle
 #| label: discrete-sets-hand-members
 #| field-labels: Antall elementer, Antall delmengder
 #| partial-credit: true
-La $A=\{2,2,4,6\}$. Hvor mange elementer har $A$? _[3] Hvor mange delmengder har $A$? _[8] Forklar forskjellen på $2\in A$ og $\{2\}\subseteq A$.
+På en lapp står det $A=\{2,2,4,6\}$. Hvor mange ulike elementer har mengden $A$? _[3] Hvor mange delmengder har den hvis du også teller med den tomme mengden og hele $A$? _[8] Forklar med ord hva $2\in A$ og $\{2\}\subseteq A$ betyr.
 ```
 
 #### 2. Negativt og positivt
@@ -19,7 +19,7 @@ La $A=\{2,2,4,6\}$. Hvor mange elementer har $A$? _[3] Hvor mange delmengder har
 #| label: discrete-sets-hand-complement
 #| field-labels: Antall elementer, Sum
 #| partial-credit: true
-La $U$ være heltallene fra og med $-3$ til og med 5. La $A$ bestå av partallene i $U$ og $B=\{0,1,3\}$. Skriv opp $(A\cup B)^c$. Finn antallet elementer _[3] og summen av dem _[1].
+Universet $U$ består av alle heltall fra og med $-3$ til og med 5. Mengden $A$ inneholder partallene i $U$, og $B=\{0,1,3\}$. Skriv opp tallene i $U$ som ligger utenfor unionen, altså $(A\cup B)^c$. Hvor mange er de? _[3] Hva blir summen av dem? _[1]
 ```
 
 #### 3. To kontroller
@@ -28,7 +28,7 @@ La $U$ være heltallene fra og med $-3$ til og med 5. La $A$ bestå av partallen
 #| label: discrete-sets-hand-venn
 #| field-labels: Bare den første, Ingen
 #| partial-credit: true
-Av 48 deler består 31 første prøve, 27 andre prøve og 19 begge. Fyll ut et Venn-diagram. Hvor mange består bare første prøve? _[12] Hvor mange består ingen? _[9]
+Vi prøver 48 deler. Det er 31 som består den første prøven, 27 som består den andre og 19 som består begge. Tegn et Venn-diagram. Hvor mange består bare den første prøven? _[12] Hvor mange består ingen av prøvene? _[9]
 ```
 
 #### 4. Tre sirkler
@@ -37,7 +37,7 @@ Av 48 deler består 31 første prøve, 27 andre prøve og 19 begge. Fyll ut et V
 #| label: discrete-sets-hand-region
 #| field-labels: Antall, Sum
 #| partial-credit: true
-La $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Skraver $(A\triangle B)\setminus C$. Hvor mange tall ligger i området? _[2] Hva er summen? _[8]
+Tegn tre sirkler for $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Skraver området som ligger i nøyaktig én av $A$ og $B$ og utenfor $C$, altså $(A\triangle B)\setminus C$. Hvor mange tall ligger der? _[2] Hva er summen av tallene? _[8]
 ```
 
 #### 5. Et forbudt par
@@ -46,7 +46,7 @@ La $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Skraver $(A\triangle B)\setm
 #| label: discrete-sets-hand-product
 #| field-labels: Alle par, Lovlige par
 #| partial-credit: true
-Fire ulike materialer kan kombineres med tre farger. Ett av materialene tåler bare én av fargene. Hvor mange par finnes før begrensningen? _[12] Hvor mange er lovlige? _[10]
+Du velger ett av fire materialer og én av tre farger. Hvor mange par av materiale og farge kan du skrive ned? _[12] Ett av materialene tåler bare én av fargene. De andre tåler alle tre. Hvor mange par kan du bruke? _[10]
 ```
 
 #### 6. Fem biter
@@ -55,7 +55,7 @@ Fire ulike materialer kan kombineres med tre farger. Ett av materialene tåler b
 #| label: discrete-sets-hand-bits
 #| field-labels: Ulike koder, Lovlige koder
 #| partial-credit: true
-Hvor mange binære tupler av lengde 5 finnes? _[32] Hvor mange gjenstår hvis de to første bitene aldri får være 1 samtidig? _[24] Vis hvilke blokker av koder du har telt.
+En kode har fem plasser med enten 0 eller 1 på hver plass. Hvor mange ulike koder kan du lage? _[32] Hvor mange kan du bruke hvis de to første bitene aldri får være 1 samtidig? _[24] Vis hvordan du har gruppert kodene etter de to første sifrene.
 ```
 
 #### 7. Tvunget valg
@@ -63,7 +63,7 @@ Hvor mange binære tupler av lengde 5 finnes? _[32] Hvor mange gjenstår hvis de
 ```{.math-exercise}
 #| label: discrete-sets-hand-power
 #| field-labels: Antall delmengder
-En mengde $S$ har sju elementer, blant dem $a,b,c$. Hvor mange delmengder inneholder $a$ og nøyaktig ett av $b,c$? _[32] Gi en begrunnelse med biter.
+En mengde $S$ har sju ulike elementer, blant dem $a$, $b$ og $c$. Hvor mange delmengder inneholder $a$ og nøyaktig ett av elementene $b$ og $c$? _[32] Bruk én bit per element og forklar hvilke plasser du står fritt til å velge.
 ```
 
 #### 8. Overlapp i tre lister
@@ -72,7 +72,7 @@ En mengde $S$ har sju elementer, blant dem $a,b,c$. Hvor mange delmengder inneho
 #| label: discrete-sets-hand-three
 #| field-labels: Minst én, Nøyaktig én
 #| partial-credit: true
-Tre lister har henholdsvis 13, 12 og 9 navn. De parvise snittene har 5, 4 og 3 navn, inkludert 2 navn i alle tre. Tegn diagrammet innenfra. Hvor mange navn står i minst én liste? _[24] I nøyaktig én? _[16]
+Listene $A$, $B$ og $C$ har henholdsvis 13, 12 og 9 navn. Vi vet at $|A\cap B|=5$, $|A\cap C|=4$ og $|B\cap C|=3$. I hvert av disse tallene har vi tatt med de to navnene som står på alle tre listene. Begynn i midten av diagrammet. Hvor mange ulike navn står på minst én liste? _[24] Hvor mange står på nøyaktig én? _[16]
 ```
 
 #### 9. To godkjenninger
@@ -80,7 +80,7 @@ Tre lister har henholdsvis 13, 12 og 9 navn. De parvise snittene har 5, 4 og 3 n
 ```{.math-exercise}
 #| label: discrete-sets-overlap
 #| field-labels: Antall med nøyaktig én godkjenning
-Av 30 plater består 18 målprøven, 16 belastningsprøven og 7 begge. Hvor mange består nøyaktig én prøve? _[20]
+Av 30 plater har 18 riktig størrelse, 16 tåler belastningen og 7 oppfyller begge krav. Hvor mange av platene oppfyller bare ett av kravene? _[20]
 ```
 
 #### 10. Den tomme mengden
@@ -88,5 +88,5 @@ Av 30 plater består 18 målprøven, 16 belastningsprøven og 7 begge. Hvor mang
 ```{.math-exercise}
 #| label: discrete-sets-empty
 #| field-labels: Antall delmengder
-Hvor mange delmengder har $\varnothing$? _[1]
+Skriv ned alle delmengdene du kan lage av den tomme mengden $\varnothing$. Hvor mange delmengder fant du? _[1]
 ```

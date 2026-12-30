@@ -1,38 +1,73 @@
-### Mengder og symboler
+### Hvilke plater kan vi sende videre?
 
-Universet $U=\{1,2,3,4,5,6,7,8\}$ er alle platene. Som i [første fane](#sets) er $A=\{1,2,3,4\}$ og $B=\{3,4,5,6\}$.
+Vi har åtte metallplater. Platene i $A=\{1,2,3,4\}$ har riktig størrelse, og platene i $B=\{3,4,5,6\}$ tåler belastningen. For å gå videre til neste prøve holder det å ha bestått minst én av disse to. Hvor mange plater skal vi hente?
 
-Vi skriver $3\in A$ og $5\notin A$. Et nummer er et **element**. Rekkefølge og gjentakelser spiller ingen rolle. To mengder er like når de har nøyaktig de samme elementene. Vi skriver $D\subseteq A$ når hvert element i $D$ er med i $A$. Dermed er $\{3\}\subseteq A$, mens $3$ er et nummer. Den tomme mengden $\varnothing$ er delmengde av alle mengder, også av seg selv.
+Alle platene vi kan velge blant, utgjør **universet** $U=\{1,2,3,4,5,6,7,8\}$. Nummer 3 er med i $A$, som vi skriver $3\in A$. Nummer 5 er ikke med, altså $5\notin A$.
 
-| Område | Uttrykk | Python |
-|:--|:--|:--|
-| Minst én prøve | $A\cup B$ (union) | `A.union(B)` |
-| Begge | $A\cap B$ (snitt) | `A & B` |
-| Bare målprøven | $A\setminus B$ (differanse) | `A - B` |
-| Utenfor $A$ | $A^c=U\setminus A$ (komplement) | `U - A` |
-| Nøyaktig én | $A\triangle B$ (symmetrisk differanse) | `A ^ B` |
-
-**Kardinaliteten** $|A|$ er antall elementer. Her er begge mengdene endelige. Legger vi sammen $4+4$, teller vi 3 og 4 to ganger. Trekk derfor fra snittet én gang.
+**Unionen** $A\cup B$ samler alle som er med i minst én mengde. **Snittet** $A\cap B$ inneholder dem som er med i begge. Når vi teller opp fire plater i hver mengde, teller vi både 3 og 4 dobbelt. Trekk fra én gang for hver av dem.
 
 $$
-|A\cup B|=|A|+|B|-|A\cap B|=6.
+|A\cup B|=|A|+|B|-|A\cap B|=4+4-2=6.
 $$
+
+Strekene i $|A|$ betyr antall elementer i $A$. Et annet navn på dette antallet er **kardinaliteten**. Prøv å peke ut de seks platene i [diagrammet](#sets).
 
 ::: {.reading-step #wave-trials title="Gå i dybden · Hvor mange forsøk kan vi bruke?"}
-På strengen ser vi pulsen i forsøk $P=\{11,12,14\}$ og knutene i $K=\{12,13\}$. Skriv én bit for puls og én for knuter. Forsøk 11 får 10 og forsøk 12 får 11. Bare 12 kan brukes til å sammenligne de to fartene.
+I et [forsøk med en streng](pde-06-string.qmd) vil vi finne bølgefarten på to måter. I noen opptak kan vi følge en puls og måle hvor langt den går på en viss tid. I andre kan vi måle avstanden mellom knutene i en stående bølge og bruke den kjente frekvensen. Vi vil sammenligne de to anslagene fra samme forsøk.
 
-Vi har fire ulike forsøk i unionen, 11, 12, 13 og 14. Ved å telle listene får vi også $3+2-1=4$. Vi trekker fra 1 fordi vi har telt forsøk 12 to ganger.
+Pulsen er tydelig i $P=\{11,12,14\}$. Vi kan stole på avstanden mellom knutene i $K=\{12,13\}$. Følg hvert nummer fra venstre mot høyre.
 
-Hva hvis knutene blir synlige også i forsøk 14? Koden endres fra 10 til 11. Snittet vokser til to forsøk, mens unionen fortsatt har $3+3-2=4$.
+| Forsøk | Puls | Knuter | Begge mål |
+|:--|:--|:--|:--|
+| 11 | ja | nei | nei |
+| 12 | ja | ja | ja |
+| 13 | nei | ja | nei |
+| 14 | ja | nei | nei |
+
+Bare 12 er med i snittet. Vi kan bruke minst én metode i $3+2-1=4$ forsøk. Vil du skrive svarene kort, kan du bruke ett siffer for puls og ett for knuter, med 1 for ja og 0 for nei. Da får forsøk 11 koden 10 og forsøk 12 koden 11.
+
+Om vi også får målt knutene i forsøk 14, går koden der fra 10 til 11. Nå kan vi sammenligne metodene i to forsøk. Antallet forsøk med minst ett mål er fortsatt $3+3-2=4$.
 :::
 
-### Når har et avslag forrang?
+### Tre måter å ta bort plater på
 
-En sprekk skal alltid stoppe en plate. Minst én godkjent prøve er nok hvis platen er hel. Skadekontrollen gir $C=\{2,4,7\}$. Hvilke plater får både en godkjenning og et avslag? Tegn inn en tredje sirkel. Velg én plate som ligger i alle tre.
+Tenk deg at du har hentet alle som har riktig størrelse, og skal legge tilbake dem som også tålte belastningen. Da sitter du igjen med $A\setminus B=\{1,2\}$. Bytter du om på rekkefølgen, får du $B\setminus A=\{5,6\}$. Vi kaller dette **differansen** mellom to mengder.
 
-Kravet gir mengden $K=(A\cup B)\setminus C$. Systemet bruker derimot $F=A\cup(B\setminus C)$. Følg plate 2 gjennom begge uttrykkene. Den er med i $A$ og tas derfor med i $F$ uansett skade. Har alle avvik samme forklaring?
+| Hva vil vi finne? | Mengde | Python |
+|:--|:--|:--|
+| Minst én prøve | $A\cup B$ | `A.union(B)` |
+| Begge prøver | $A\cap B$ | `A & B` |
+| Bare riktig størrelse | $A\setminus B$ | `A - B` |
+| Alle utenfor $A$ | $A^c=U\setminus A$ | `U - A` |
+| Nøyaktig én prøve | $A\triangle B$ | `A ^ B` |
 
-Før du kjører, lag to lister på papir. $F\setminus K$ viser feilaktige godkjenninger og $K\setminus F$ viser feilaktige avslag. `|` betyr union i Python.
+Alle elementer i universet som mangler i $A$, utgjør **komplementet** $A^c$. For å finne dem som besto nøyaktig én prøve, samler vi de to differansene $\{1,2\}$ og $\{5,6\}$. Dette kalles **symmetrisk differanse**.
+
+En **delmengde** av $A$ er en mengde der hvert element er med i $A$. Vi skriver for eksempel $\{1,2\}\subseteq A$. Legg merke til forskjellen på tallet $3\in A$ og mengden $\{3\}\subseteq A$. Den tomme mengden $\varnothing$ er en delmengde av enhver mengde. Kan du finne et element i den som bryter kravet?
+
+::: {.reading-step title="Gå i dybden · To måter å finne dem som besto én prøve"}
+Vi vil vise at $A\triangle B=(A\cup B)\setminus(A\cap B)$ for alle mengder $A$ og $B$. To mengder er like når de inneholder akkurat de samme elementene. Vi sjekker derfor begge retninger.
+
+Velg et element fra venstre side. Det er i nøyaktig én av mengdene. Da er det i unionen, men utenfor snittet. Altså er det med på høyre side.
+
+Velg nå et element fra høyre side. Det er i unionen, så det er med minst ett sted. Det er utenfor snittet, så det kan ikke være med begge steder. Da må det være med nøyaktig ett sted, som er kravet på venstre side.
+
+Den første retningen alene kunne ha latt høyre side inneholde flere elementer. Den andre utelukker det.
+:::
+
+### Hva om platen har en sprekk?
+
+Ved en siste kontroll finner vi sprekker i platene $C=\{2,4,7\}$. Ingen av disse skal videre, uansett hvor bra det gikk på prøvene. Tegn en tredje sirkel for $C$. Hvilken plate ligger nå i alle tre sirklene?
+
+Vi sammenligner det vi vil ha, $K$, med det programmet faktisk sender videre, $F$.
+
+$$
+K=(A\cup B)\setminus C,\qquad F=A\cup(B\setminus C).
+$$
+
+Følg plate 2. I $K$ finner vi den først i unionen og tar den så bort på grunn av sprekken. I $F$ tar vi bare bort skadde plater fra $B$. Plate 2 kommer likevel med via $A$. Går det slik med alle tre skadde plater?
+
+Lag to lister før du kjører. I $F\setminus K$ finner du plater som feilaktig slipper gjennom. I $K\setminus F$ finner du dem som feilaktig blir stoppet. I koden betyr `|` union.
 
 ```{.pyodide-python}
 #| label: discrete-sets-compare
@@ -46,12 +81,10 @@ print("Stoppet", sorted(krav - faktisk))
 print("Alle avvik", sorted(faktisk ^ krav))
 ```
 
-Flytt én parentesgruppe i `faktisk`. Behold alle prøveresultatene. Forklar en medelev hvorfor avviksmengden nå er tom. Legg 6 til i $C$ og kontroller på nytt. Hvilken kontrolliste måtte et nytt skadet nummer stå på for å avsløre den opprinnelige feilen?
+Flytt parentesene på linjen med `faktisk`. Hvorfor skal alle tre utskriftene nå vise tomme lister? Legg deretter 6 til i `C`. Ville denne nye skaden ha avslørt feilen i den gamle koden? Forklar hvilken rolle $A$ spiller.
 
 ::: {.reading-step title="Gå i dybden · Like mange kan skjule en feil"}
-Sett først `C` tilbake til `{2, 4, 7}`. Bytt ut `faktisk` med `{1, 2, 5, 6}`. Sammenlign antall, så innhold. Vis at to ulike endelige mengder med samme antall elementer alltid har minst to elementer i den symmetriske differansen.
-:::
+Med $C=\{2,4,7\}$ er den riktige leveransen $\{1,3,5,6\}$. Du får en eske med $\{1,2,5,6\}$. Det er fire plater i esken, akkurat som bestilt. Men når du sammenligner numrene, ser du at 2 er med i stedet for 3. Den symmetriske differansen er $\{2,3\}$.
 
-::: {.reading-step title="Gå i dybden · Bevis en mengdelikhet"}
-Vis at $A\triangle B=(A\cup B)\setminus(A\cap B)$. Ta et vilkårlig element fra venstre side. Det er med i minst én mengde og mangler i én. Dermed ligger det i unionen og utenfor snittet. Gå motsatt vei selv. Hvorfor trenger vi begge inklusjonene?
+Slik går det alltid når to ulike, endelige mengder er like store. Hvis det finnes et ekstra element i den ene, må det også mangle minst ett element der for at antallene skal bli like. Derfor har den symmetriske differansen minst to elementer.
 :::

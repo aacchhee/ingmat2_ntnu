@@ -1,25 +1,35 @@
 ### To køer, én etikettskriver
 
-To tjenester starter jobber ved henholdsvis $1+8i$ og $5+20j$ minutter etter midnatt, med $i,j\ge0$ heltall. Anta først at bare samtidige starter gir konflikt. Når skjer det første gang?
+To avdelinger sender jobber til samme skriver. Den første sender en jobb ett minutt etter midnatt og deretter hvert åttende minutt. Den andre begynner fem minutter etter midnatt og sender en jobb hvert tjuende minutt. Vi antar at begge følger tidsplanen hele tiden.
 
-Skriv starttidene i de første 40 minuttene. Hvilket tall finner du i begge radene?
+Tenk først at det bare blir kø hvis to jobber starter samtidig. Finn den første felles starten i de første 40 minuttene.
 
-| Tjeneste | Startminutter |
+| Avdeling | Start i minutter etter midnatt |
 |:--|:--|
 | Første | 1, 9, 17, 25, 33 |
 | Andre | 5, 25 |
 
-Begge starter ved minutt 25. Etter 40 minutter har første tjeneste gått gjennom fem perioder og andre gjennom to. Hele mønsteret gjentar seg fordi $\operatorname{lcm}(8,20)=40$. Neste samtidige start blir ved minutt 65.
+Begge starter ved minutt 25. Legger vi til 40 minutter, har første avdeling gått gjennom fem perioder og andre gjennom to. Dette er det korteste tidsrommet som inneholder et helt antall av begge perioder, altså minste felles multiplum $\operatorname{lcm}(8,20)=40$. Hele mønsteret gjentar seg. Neste felles start er derfor ved minutt 65.
 
 ### Kan vi flytte den ene starten?
 
-Lik starttid betyr $1+8i=5+20j$. Vi leter etter hele antall perioder. Det er et eksempel på en **diofantisk ligning**. I tabellen ser vi at $i=3$ og $j=1$ virker.
+La $i$ og $j$ telle hvor mange perioder det har gått siden hver avdeling begynte. Vi starter tellingen på 0. En felles start betyr at
 
-Flytt andre start fra 5 til 6. Da må $8i-20j=5$. Både 8 og 20 er delelige med 4. Kan differansen bli 5? Sammenlign med grunnen til at skrivepekeren aldri kom til felt 2.
+$$
+1+8i=5+20j.
+$$
 
-### Starttid og brukstid
+Vi leter etter løsninger i heltall. En slik ligning kalles en **diofantisk ligning**. Her trenger vi også $i,j\ge0$. Ved minutt 25 har vi $i=3$ og $j=1$.
 
-En jobb som starter ved $a$ og varer i to minutter, bruker skriveren i $[a,a+2)$. Neste jobb kan begynne akkurat når den første slutter. To slike intervaller overlapper når $|a-b|<2$. Nå kan ett minutts forskjell gi konflikt. Prøv start 6 og deretter 7. Forutsi først hva som skjer rundt minutt 25.
+Flytt den andre starten til minutt 6. Nå må $8i-20j=6-1=5$. Både 8 og 20 er delelige med 4. Da er differansen på venstre side også delelig med 4, og den kan aldri bli 5. Vi har blitt kvitt alle samtidige starter.
+
+### Men skriveren er jo fortsatt opptatt
+
+La hver jobb vare i to minutter. Ved minutt 25 starter en jobb fra første avdeling. Ved minutt 26 vil den andre avdelingen starte en jobb. Skriveren blir først ledig ved 27, så nå blir det kø likevel.
+
+En jobb som starter ved $a$, bruker skriveren i intervallet $[a,a+2)$. Den kantete parentesen tar med starttidspunktet. Den runde utelater sluttidspunktet, så neste jobb kan starte akkurat da. To like lange jobber overlapper når avstanden mellom startene er mindre enn varigheten. Her betyr det $|a-b|<2$.
+
+`abs(a - b)` gir avstanden mellom startene i minutter. Hvilke par venter du at løkkene finner i løpet av 80 minutter? Prøv så å flytte andre start til 7.
 
 ```{.pyodide-python}
 #| label: discrete-periods-printer
@@ -31,14 +41,16 @@ for a in range(1, 81, 8):
             print("Overlapp ved startene", a, b)
 ```
 
-Ved start 7 bruker den andre tjenesten skriveren fra 7 til 9 og fra 27 til 29 i første periode. Tegn inn jobbene fra den første tjenesten. Sjekk også siste jobb før minutt 40 og første jobb etterpå. Hvorfor holder det å sjekke ett slikt mønster? Hva skjer hvis hver jobb tar tre minutter?
+Med start ved 7 går den andre avdelingens jobber fra 7 til 9 og fra 27 til 29 i den første perioden. Den første avdelingen kan starte akkurat ved 9 og bli ferdig med en annen jobb akkurat ved 27. Sjekk også siste jobb før minutt 40 og første etterpå. Når du har kontrollert alle nabopar, også over denne grensen, gjentar de samme avstandene seg. Hva skjer hvis du øker `varighet` til 3?
 
-::: {.reading-step title="Gå i dybden · Ulike varigheter"}
-La jobbene vare $u$ og $v$ minutter. Tegn to halvåpne intervaller. Vis at overlapp krever både $a<b+v$ og $b<a+u$, og at dette er nok. Prøv å finne en trygg starttid når $u=3$ og $v=1$.
+::: {.reading-step title="Gå i dybden · Hvor lenge er det kø?"}
+En jobb går fra minutt 2 til 5 og en annen fra 5 til 7. Første jobb slipper skriveren ved 5. Intervallene $[2,5)$ og $[5,7)$ deler ingen tid.
+
+La andre jobb starte ett minutt tidligere, så den vil bruke skriveren i $[4,6)$. Siste start er 4 og første slutt er 5. Begge trenger skriveren i $5-4=1$ minutt. Flytter vi starten til 3, er hele intervallet $[3,5)$ opptatt av begge. Nå må den andre jobben vente i to minutter.
 :::
 
-::: {.reading-step title="Gå i dybden · Når blir det kø?"}
-Én jobb går fra minutt 2 til 5 og en annen fra 5 til 7. Første jobb slipper skriveren ved 5. Intervallene $[2,5)$ og $[5,7)$ deler ingen minutter.
+::: {.reading-step title="Gå i dybden · Hva hvis jobbene tar ulik tid?"}
+La første jobb bruke intervallet $[a,a+u)$ og andre $[b,b+v)$, med positive varigheter $u$ og $v$. Hvis $b\ge a+u$, er første jobb ferdig før eller idet andre starter. Tilsvarende er andre ferdig i tide hvis $a\ge b+v$. I alle andre tilfeller ligger siste start før første slutt. Vi får altså overlapp akkurat når både $a<b+v$ og $b<a+u$.
 
-Flytt andre jobb ett minutt fram til $[4,6)$. Siste start er 4 og første slutt er 5. Jobbene overlapper i $5-4=1$ minutt. Flytter vi starten til 3, blir hele intervallet $[3,5)$ opptatt av begge, altså to minutter.
+Prøv $u=3$ og $v=1$ i tidsplanen. La andre avdeling begynne ved minutt 4. Første jobb går fra 1 til 4. Andre avdeling får plass fra 4 til 5, og neste gang fra 24 til 25. Da er den ferdig akkurat når første avdeling vil starte ved 25. Neste jobb etter 24 begynner ved 44, når jobben fra 41 er ferdig. Dermed virker denne tidsplanen også over grensen mellom periodene.
 :::

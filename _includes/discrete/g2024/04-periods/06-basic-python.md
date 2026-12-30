@@ -1,12 +1,12 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** Skriv de fire første verdiene av `(2 + 4*k) % 10` fra `k = 0`. Når får du 2 igjen? Begrunn uten å skrive ut flere verdier.
+Hvis du bruker `a // n` og `a % n` med et positivt heltall `n`, får du kvotient og rest. Prøv på papir med `a = 17` og `n = 5`. Hva må du endre i regnestykket når `a = -17` og resten fortsatt skal være mellom 0 og 4?
 
-I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
+I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
 #### 1. Finn resten
 
-`rest(a, n)` · Returner den minste ikke-negative resten når heltallet a deles på et positivt heltall n.
+La `rest(a, n)` gi resten når heltallet `a` deles på det positive heltallet `n`. Svaret skal ligge fra 0 til og med `n - 1`, også når `a` er negativt.
 
 ```{.py-exercise}
 #| label: discrete-periods-mod
@@ -31,7 +31,7 @@ def rest(a, n):
 
 #### 2. Delelighet
 
-`deler(d, a)` · Returner True akkurat når det positive heltallet d deler heltallet a.
+Vi sier at `d` deler `a` hvis divisjonen går opp uten rest. Skriv `deler(d, a)` slik at du får `True` i dette tilfellet og `False` ellers. Her er `d` et positivt heltall, mens `a` kan være et hvilket som helst heltall.
 
 ```{.py-exercise}
 #| label: discrete-periods-divides
@@ -56,7 +56,7 @@ def deler(d, a):
 
 #### 3. Etter k steg
 
-`felt(s, a, k, n)` · Feltene går fra 0 til n minus én. Returner feltet etter k steg med fast lengde a fra s.
+Et minne har `n` felt med numre fra 0 til `n - 1`. Etter siste felt kommer 0 igjen. Pekeren starter i felt `s` og flytter seg `a` felt per steg. La `felt(s, a, k, n)` gi nummeret på feltet etter `k` steg. Hvor er du når `k` er 0?
 
 ```{.py-exercise}
 #| label: discrete-periods-location
@@ -81,7 +81,7 @@ def felt(s, a, k, n):
 
 #### 4. Antall ulike felt
 
-`periode(n, a)` · For positive heltall n og a gir koden felles divisor. Endre den til å returnere perioden ved steg a i n felt. `//` gir heltallskvotienten.
+I et minne med `n` felt flytter vi pekeren `a` felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. `periode(n, a)` gir nå største felles divisor. Endre funksjonen slik at den gir antall steg til første retur, $n/\gcd(n,a)$. Bruk `//` for å få et heltall.
 
 ```{.py-exercise}
 #| label: discrete-periods-period
@@ -112,7 +112,7 @@ def periode(n, a):
 
 #### 5. Overlapp
 
-`kollisjon(a, b, tid)` · Startene er a og b. Begge varer like lenge med positiv varighet tid. Endre testen for samtidig start til en test for overlapp. Berøring er lov. `abs` gir absoluttverdien.
+To jobber starter ved minuttene `a` og `b` og varer begge i `tid` minutter, der `tid` er positiv. Nå sjekker `kollisjon(a, b, tid)` bare om de starter samtidig. La den gi `True` akkurat når jobbene overlapper. Én jobb kan starte idet den andre slutter. `abs` gir absoluttverdien.
 
 ```{.py-exercise}
 #| label: discrete-periods-interval
@@ -138,7 +138,7 @@ def kollisjon(a, b, tid):
 
 #### 6. Sorter tilfellene
 
-En peker starter i felt 0 i et lager med 15 felt. Hvilke steglengder gir besøk i alle feltene før første retur? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+En peker starter i felt 0 og går en fast steglengde rundt i en ring med 15 felt. For hvilke steglengder besøker den alle feltene før den er tilbake? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-periods-sort
@@ -168,7 +168,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-**Startkoden har én feil.** Programmet skal gi minste felles multiplum av to positive tall. For 6 og 8 hopper det over det første felles treffet. Rett én linje og prøv et nytt eksempel. Denne oppgaven gir ikke poeng.
+Vi vil finne det minste positive tallet som er delelig med både 6 og 8. Skriv opp noen multipler av hvert tall før du kjører koden. Hvorfor hopper programmet over det første felles treffet? Rett én linje og prøv med to andre positive heltall. Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-periods-debug
