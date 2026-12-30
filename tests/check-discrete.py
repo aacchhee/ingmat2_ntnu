@@ -39,8 +39,13 @@ def check_chapter(page, url, source):
     assert steps.count() == page.locator("details.reading-step[open]").count()
     if source.stem == "discrete-02-logic":
         check_logic(page)
-        assert page.locator("#de-morgan").count() == 1
-        assert not page.locator("details #de-morgan").count()
+        truth = page.locator(".tab-pane:has(#truth)")
+        assert truth.locator("#equivalence, #de-morgan, #dnf").evaluate_all(
+            "sections => sections.map(section => section.id)"
+        ) == ["equivalence", "de-morgan", "dnf"]
+        assert not truth.locator("details #de-morgan").count()
+        page.evaluate("CTMNav.reveal(document.getElementById('de-morgan'))")
+        page.locator(".tab-pane.active #truth").wait_for(state="attached")
     for width in (375, 1280):
         page.set_viewport_size({"width": width, "height": 900})
         for tab in tabs:

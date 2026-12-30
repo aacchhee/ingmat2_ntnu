@@ -12,7 +12,7 @@ Tenk deg at du har funnet en feil i en rapport og satt på en sperre. Likevel du
 ## 2.1 Felles start {#statements}
 {{< include /_includes/discrete/g2024/02-logic/01-statements.md >}}
 
-## 2.2 Tabell og normalform {#truth}
+## 2.2 Sannhetstabeller og ekvivalens {#truth}
 {{< include /_includes/discrete/g2024/02-logic/02-truth.md >}}
 
 ## 2.3 Gyldige argumenter {#arguments}
