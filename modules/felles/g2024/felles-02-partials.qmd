@@ -11,9 +11,6 @@ py-exercise:
 Hvilken koordinat holder du fast i en [profil mot øst](felles-01-surfaces.qmd#grid-profiles)? Sjekk om [stigningen på skrå](#directional-derivative) har samme fortegn.
 :::
 
-::: {.modes}
-:::
-
 ::: {.panel-tabset}
 
 ## 2.1 Stigning langs en retning {#slope}

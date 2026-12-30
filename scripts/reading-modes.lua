@@ -1,5 +1,5 @@
--- Keep CTM's mode keys so saved preferences work across all four weeks.
--- Only the Gjøvik foundation chapters opt into these labels.
+-- Keep CTM mode keys so saved preferences follow readers across chapters.
+-- Chapters with foundation-modes use the course labels.
 function Pandoc(doc)
   if not doc.meta["foundation-modes"] then return end
   return doc:walk({

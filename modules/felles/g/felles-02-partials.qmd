@@ -9,9 +9,6 @@ py-exercise:
 **Hvor bratt er bakken der du står, og hvilken vei går det brattest opp?** Følg først én sti. Bruk så to stigninger til å finne gradienten. Til slutt undersøker vi hvordan stigningen selv endrer seg.
 :::
 
-::: {.modes}
-:::
-
 ::: {.panel-tabset}
 
 ## 2.1 Stigning langs en retning {#slope}

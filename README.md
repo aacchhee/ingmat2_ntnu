@@ -45,9 +45,6 @@ og emnekode. Hvert av de tolv emnene har sin egen adresse, for eksempel
 
 Du kan rette tekst, eksempler og oppgaver i nettleseren uten å installere noe.
 
-I forhåndsvisningen har hver fane lenken **Rediger fanen på GitHub**.
-Den åpner fanens Markdown-fil i `dev`. Lenken er bare med i forhåndsvisningen.
-
 1. Velg grenen [`dev`](https://github.com/aacchhee/ingmat2_ntnu/tree/dev).
    [Finn fanen](#finn-riktig-fane) og sjekk hvilke emner som bruker filen.
 2. Åpne Markdown-filen, velg blyanten og gjør endringen. Har du skrivetilgang,
@@ -495,6 +492,9 @@ python -m http.server 8000 --directory site
 kan du kjøre `python scripts/build_courses.py imag2024 imat2022`.
 Oversikten viser da de to emnene. Kjør uten emnekoder for å bygge hele
 oversikten på nytt.
+
+Når du har bygd IMAG2024 og startet webserveren, kan du teste alle 30 fanene i diskret matematikk
+med Playwright og Chromium. Kjør `python tests/check-discrete.py http://localhost:8000/imag2024`.
 
 Stopper Quarto, skriver skriptet hele loggen for emnet og til slutt én linje
 med emne, side og feil. Lenker som ikke virker, kommer som en liste. Med
