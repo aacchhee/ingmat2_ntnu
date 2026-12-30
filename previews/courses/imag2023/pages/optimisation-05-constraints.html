@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-05-constraints.html" data-version="8969408c89bb96bb" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-05-constraints.html" data-version="05e5ff1339548011" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -524,7 +524,6 @@ f(x,2-x)&amp;=x^2+(2-x)^2\\
 <section id="hva-skjer-i-det-beste-punktet" class="level3">
 <h3 class="anchored" data-anchor-id="hva-skjer-i-det-beste-punktet">Hva skjer i det beste punktet?</h3>
 <p>Når radius er for stor, treffer sirkelen veien i to punkter. Ved den minste mulige radiusen tangerer sirkelen veien. For en enda mindre radius kommer sirkelen aldri fram til veien. Denne observasjonen gir oss en metode som også virker når det er vanskelig å løse kravet for <span class="math inline">\(y\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/05-constraints/01-nearest-point.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -559,7 +558,6 @@ x+y=2.
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Et null i første linje forteller bare at punktet er tillatt. I <span class="math inline">\((0,2)\)</span> gir <code>lam = 0</code> avvik null i <span class="math inline">\(x\)</span>-ligningen, og <code>lam = 4</code> gir avvik null i <span class="math inline">\(y\)</span>-ligningen. Ingen verdi av <span class="math inline">\(\lambda\)</span> gir null i begge, så punktet er ingen kandidat. Fra <span class="math inline">\((0,2)\)</span> kan vi fremdeles gå langs veien og komme nærmere hytta.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/05-constraints/02-lagrange.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -597,7 +595,6 @@ f &amp;= x^2+y^2-2x-4y+5\\
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Punktet <span class="math inline">\((1,2)/\sqrt 5\)</span> ligger på siden av sirkelen som vender mot hytta. Avstanden er <span class="math inline">\(\sqrt5-1\)</span>. Punktet på motsatt side har avstand <span class="math inline">\(\sqrt5+1\)</span>. Begge punktene oppfyller gradientligningene. Først når vi sammenligner avstandene, kan vi velge riktig punkt.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/05-constraints/03-circle.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -619,7 +616,6 @@ f &amp;= x^2+y^2-2x-4y+5\\
 <h3 class="anchored" data-anchor-id="sjekk-svaret-uten-python">Sjekk svaret uten Python</h3>
 <p>Det beste tillatte punktet er <span class="math inline">\((0,1)\)</span>, der bekken krysser stien. Siden <span class="math inline">\(x\leq0\)</span>, er <span class="math inline">\((x-1)^2\)</span> minst 1. Siden <span class="math inline">\(y\leq1\)</span>, er også <span class="math inline">\((y-2)^2\)</span> minst 1. Punktet vårt gir nøyaktig 2 til sammen. Løseren bruker en toleranse. Derfor kan utskriften vise en kvadrert radius ørlite over 1 selv når <code>svar.success</code> er sann. Punktet <span class="math inline">\((0,1)\)</span> oppfyller kravet nøyaktig.</p>
 <p>Kravene <span class="math inline">\(x\leq0\)</span> og <span class="math inline">\(x^2+y^2\leq1\)</span> er oppfylt med likhet i dette punktet. Vi sier at de er <strong>aktive</strong>. Kravet <span class="math inline">\(y\geq0\)</span> er <strong>inaktivt</strong> fordi <span class="math inline">\(y\)</span> er strengt positiv. Prøv å bytte ut <code>grenser</code> med <code>[(None, None), (None, None)]</code>. Hvilket av punktene fra forrige fane finner du igjen?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/05-constraints/04-region.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -693,7 +689,6 @@ f &amp;= x^2+y^2-2x-4y+5\\
 <p>Hytta ligger i origo og veien er <span class="math inline">\(x+y=c\)</span> med <span class="math inline">\(c=2\)</span>, som i fane 5.1. Programmet går langs veien fra <span class="math inline">\((0,2)\)</span> mot <span class="math inline">\((3,-1)\)</span>. I hvert punkt regner programmet ut hvor raskt kvadratet av avstanden til hytta endrer seg langs veien. Vi bruker <span class="math inline">\(x\)</span> som parameter og måler endringen per kilometer i <span class="math inline">\(x\)</span>-retningen. Denne raten er skalarproduktet av gradienten <span class="math inline">\((2x,2y)^T\)</span> og en tangentvektor <span class="math inline">\((v_x,v_y)^T\)</span> til veien. Før det nærmeste punktet <span class="math inline">\((1,1)\)</span> skal raten være negativ. I punktet skal den være null, og etterpå skal den være positiv. Programmet viser samme rate i alle punktene. Finn ut hvorfor, og rett programmet. Kjør også med <span class="math inline">\(c=4\)</span>. Da skal raten være null i <span class="math inline">\((2,2)\)</span>.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/05-constraints/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

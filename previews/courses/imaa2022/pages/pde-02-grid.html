@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="a1225b8458c5e733" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="fd0700b89debc9bc" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -484,7 +484,6 @@ window.Quarto = {
 <p>Vi lager et rutenett av punkter <span class="math inline">\((x_j, y_i)\)</span> og beregner funksjonsverdiene <span class="math inline">\(f(x_j,y_i)=\sin(\pi x_j y_i)\)</span>. Matplotlib tegner flaten ved å koble sammen nabopunkter.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/02-grid/01-graphs.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -508,7 +507,6 @@ F=\begin{pmatrix}0&amp;1&amp;2\\10&amp;11&amp;12\end{pmatrix}.
 <p>Med <code>indexing="ij"</code> velger vi i stedet <span class="math inline">\(F[i,j]=f(x_i,y_j)\)</span>. Da bytter rader og kolonner plass. Vi får tre rader og to kolonner, og tallet 12 står i <code>F[2, 1]</code>. Sammenlign de to variantene i vinduet.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/02-grid/02-mesh.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -576,7 +574,6 @@ f'(x_i) \approx \frac{f(x_{i+1})-f(x_{i-1})}{2h}
 <p>Hvilken differanse får vi når vi tegner resultatet ved venstre endepunkt i hvert intervall? Bytt bare <code>x[:-1]</code> med <code>x[1:]</code> i <code>plt.plot</code>. Hvilken metode får vi nå?</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/02-grid/03-differences.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -627,7 +624,6 @@ f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}
 <p>I koden under bruker vi forlengs differanser på flaten fra 2.1. I <code>Z[:, 1:]</code> betyr den første <code>:</code> alle rader, og <code>1:</code> velger alle kolonner fra og med kolonne 1. Derfor bruker <code>Z[:, 1:] - Z[:, :-1]</code> naboer i <span class="math inline">\(x\)</span>-retningen. I <code>Z[1:, :] - Z[:-1, :]</code> tar vi differansen mellom rader, altså i <span class="math inline">\(y\)</span>-retningen. Vi mister den siste kolonnen når vi tilnærmer <span class="math inline">\(f_x\)</span>, og den siste raden når vi tilnærmer <span class="math inline">\(f_y\)</span>.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/02-grid/04-partials.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -709,7 +705,6 @@ f_y(x_j,y_i) \approx \frac{f(x_j,y_{i+1})-f(x_j,y_{i-1})}{2k}
 <p>Kjør med 21 punkter i hver retning. Endre deretter bare antallet i <span class="math inline">\(y\)</span>-retningen til 41. Finn årsaken til at forskjellen øker, og rett koden slik at begge rutenettene gir en største forskjell under <span class="math inline">\(10^{-10}\)</span>.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/02-grid/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

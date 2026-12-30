@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-01-transform.html" data-version="e451ea6c1a19d1d7" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-01-transform.html" data-version="fc5ce2d4c0adb6e4" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -485,7 +485,6 @@ F(s)&amp;=\int_0^\infty e^{-(s+a)t}\,dt\\
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Figuren viser de første seks sekundene. Tallene i tegnforklaringen gjelder hele integralet. Utskriften viser arealet i figuren. Sammenlign det med <span class="math inline">\(F(s)\)</span> når <span class="math inline">\(s\)</span> nærmer seg <span class="math inline">\(-1\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/01-transform/01-definition.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -587,7 +586,6 @@ F(s)&amp;=\frac1s-\frac{s+1}{D}+\frac6D\\
 \end{aligned}
 \]</span></p>
 <p><strong>Hva med produkter?</strong> Slå sammen eksponentene først i <span class="math inline">\(e^t e^{-4t}=e^{-3t}\)</span>. Transformen blir <span class="math inline">\(1/(s+3)\)</span>. Ganger du derimot <span class="math inline">\(1/(s-1)\)</span> med <span class="math inline">\(1/(s+4)\)</span>, får du en annen brøk. I <a href="../pages/laplace-05-response.html#transfer-function">kapittel 5</a> ser vi hvilken regneoperasjon i tid som gir et produkt i <span class="math inline">\(s\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/01-transform/02-pairs.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -628,7 +626,6 @@ u_d(t)=u(t-d)=
 u(t-d)f(t-d)\longleftrightarrow e^{-sd}F(s).
 \]</span></p>
 <p>Dermed er <span class="math inline">\(u(t-d)\longleftrightarrow e^{-sd}/s\)</span>. Legg merke til forskjellen mellom å dempe og å vente. Demping endrer argumentet i <span class="math inline">\(F\)</span>. Forsinkelse gir en faktor utenfor <span class="math inline">\(F\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/01-transform/03-damping-delay.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -655,7 +652,6 @@ F(s)&amp;=\frac{3-4e^{-s}+e^{-4s}}{s^2}.
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vil du lese mer om bruken i elektriske kretser, finner du flere eksempler i <em>Engineering Circuit Analysis</em> av Irwin og Nelms, i kapitlene om laplacetransformasjon.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/01-transform/04-triangle-pulse.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -729,7 +725,6 @@ F(s)&amp;=\frac{3-4e^{-s}+e^{-4s}}{s^2}.
 <p>Programmet skal regne ut laplacetransformen <span class="math inline">\(F(s)\)</span> av trekantpulsen fra fane 1.4. Pulsen er satt sammen av tre ramper som slås på ved 0, 1 og 4 sekunder. Den er aldri negativ, og vekten <span class="math inline">\(e^{-st}\)</span> er høyst 1 når <span class="math inline">\(s&gt;0\)</span>. Derfor må <span class="math inline">\(F(s)\)</span> være mindre enn arealet 6. Utskriften gir et større tall ved <span class="math inline">\(s=0{,}5\)</span>. Finn feilen. Kjør også med <span class="math inline">\(s=0{,}01\)</span>. Da skal <span class="math inline">\(F(s)\)</span> ligge like under 6.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/01-transform/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

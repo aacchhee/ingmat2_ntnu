@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-9b05c10ae91cbfbd/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
@@ -240,7 +240,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-06-string.html" data-version="9f51e9e484b1575c" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-06-string.html" data-version="9dab85dc97a28c98" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -454,15 +454,15 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-preview-imag2024" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
 <p><strong>Gir en puls og en stående bølge samme bølgefart?</strong></p>
 <p>På en streng bestemmer <a href="#displacement">utslag og hastighet</a> det <a href="#time-stepping">første tidssteget</a>. Undersøk <a href="#reflection">refleksjon</a> og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på <a href="#driven-end">en streng med drevet ende</a>.</p>
 <p>Hvor langt flytter en <a href="../pages/pde-05-flow.html#moving-profile">profil</a> seg på ett sekund? Følg nå en puls både fram og tilbake.</p>
 <p><strong>Videre til diskret matematikk.</strong> Pulsen er tydelig i forsøk 11, 12 og 14. Avstanden mellom knutene er pålitelig i 12 og 13. Hvilke forsøk <a href="../pages/discrete-01-sets.html#sets">oppfyller begge krav</a>?</p>
-<div data-course="ingmat2-preview-imag2024" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
-<button type="button" data-mode="lecture" aria-pressed="true">Forelesning</button>
-<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
-<span class="ctm-modes-status" data-lecture="Forelesning: eksperimenter og diskusjon. Åpne utdypningene ved behov." data-reading="Gå i dybden: prøv selv, og følg forklaringene steg for steg."></span>
-</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Utslag og hastighet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Tidssteg</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Refleksjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Stående bølger og drevet ende</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">6.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -500,7 +500,6 @@ u_{tt}=c^2u_{xx}.
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Midten går fra 2 til 0. Punktet på hver side går fra 0 til 1. I stedet for én topp på vei i én retning får vi nå to mindre topper som går hver sin vei.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/01-displacement.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -552,7 +551,6 @@ Gå i dybden · Samme form, ulik start
 <p>Fra ro blir neste utslag <span class="math inline">\(3-0{,}5=2{,}5\)</span> cm. Gi så midtpunktet en fart på 6 cm/s oppover. Vi må legge til <span class="math inline">\(0{,}1\cdot6=0{,}6\)</span> cm og får 3,1 cm. Nå stiger punktet det første steget selv om akselerasjonen ved start peker ned.</p>
 </div>
 </details>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/02-time-stepping.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -605,7 +603,6 @@ Gå i dybden · Se refleksjonen ved to faste ender
 </tr>
 </tbody>
 </table>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/03-reflection.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -708,7 +705,6 @@ Gå i dybden · Stemmer to anslag for farten?
 </div>
 </details>
 <p>Har opptakene ulike starttider eller enheter? Se <a href="../pages/guide-00-python.html#measurement-series">Matematikkverksted · Sammenlign to måleserier</a>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/04-standing-waves.md">Rediger fanen på GitHub</a></p>
 </section>
 </section>
 </div>
@@ -732,7 +728,6 @@ A(t)=2\cos(ckt)+B\sin(ckt).
 <div id="qpyodide-insertion-location-8"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p><code>n//2</code> er nummeret til det midterste punktet når <code>n</code> er et partall. Listen <code>midt</code> inneholder allerede startverdien og det første steget før tidsløkken begynner. Derfor starter løkken på 1.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/05-weekly-problem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -850,7 +845,6 @@ N&amp;=2M-F+\nu^2D &amp;&amp;\text{senere}.
 <p>Strengen har fem punkter med faste ender. Den starter med en topp på 2 cm i midten og slippes uten starthastighet. De to første bildene er gitt. Her er <span class="math inline">\(\nu=1\)</span>, så bølgen går ett mellomrom per tidssteg. Bruk regelen fra fane 6.2. Etter fire steg fra start skal toppen være tilbake i midten med motsatt fortegn. Etter rettingen kan du la løkken gå til og med steg 8. Da skal strengen ha samme form som ved start.</p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/06-string/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -239,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-flow.html" data-version="61db93835aae2023" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-flow.html" data-version="80a3f8ac774b28b6" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -489,7 +489,6 @@ u(x,t)=f(x-ct).
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Prøv <code>t = 4</code>. Toppen er nå ved høyre ende. Et halvt sekund senere er hele flekken ute. Vi skal la fargen passere utløpet. Setter vi fargen der til null hele tiden, mister vi blant annet toppen ved fire sekunder.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/01-moving-profile.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -526,7 +525,6 @@ u_t=-c f'(z),\quad u_x=f'(z).
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved 8 m kommer den fremste kanten etter <span class="math inline">\(2{,}5\)</span> s, toppen etter 3 s og den bakerste kanten etter <span class="math inline">\(3{,}5\)</span> s. Nå er det <strong>tid</strong> langs vannrett akse. I første fane var det <strong>sted</strong>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/02-characteristics.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -546,7 +544,6 @@ u_t=-c f'(z),\quad u_x=f'(z).
 <p>Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargestyrke 0,3 i innløpet kommer det farget vann etter den første flekken. Akkurat ved fem sekunder er den siste opprinnelige målingen fra <span class="math inline">\(x=0\)</span> ved utløpet.</p>
 <p><strong>Kontroll.</strong> Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.</p>
 <p>I fane 5.4 og i ukesoppgaven er <code>u</code> en NumPy-tabell og ikke en liste. Da regner <code>+</code> og <code>*</code> med hvert tall for seg. Vi bruker derfor en løkke over punktene.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/03-boundaries.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -583,7 +580,6 @@ u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 \frac{|c|\Delta t}{h}\leq 1.
 \]</span></p>
 <p>Dette er et eksempel på et <strong>CFL-krav</strong>. Sammenlign med <a href="../pages/pde-04-rod.html#stability">varmeligningen</a>. Hvor mye må det største tillatte tidssteget reduseres i de to metodene når vi halverer <span class="math inline">\(h\)</span>?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/04-upwind.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -602,7 +598,6 @@ u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 <p>Her er <code>u</code> en NumPy-tabell, ikke en liste som i fane 5.3. Begge endepunktene er med. Når antall intervaller <code>n</code> er et partall, ligger måleren i midten, på plass <code>n//2</code>.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/05-weekly-problem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -711,7 +706,6 @@ u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 <p>Vannet beveger seg fra høyre mot venstre med én plass per steg. Det kommer klart vann inn fra høyre. Fargen starter på plass 3, når plass 0 etter tre steg og skal være ute etter fire. Finn feilen ved å følge utskriften steg for steg. Python teller plassene fra null.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/05-flow/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

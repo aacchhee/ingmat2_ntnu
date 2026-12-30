@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -239,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-rod.html" data-version="864db6a82b99be8b" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-rod.html" data-version="5d52b64daf16e959" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -487,7 +487,6 @@ M_{\text{ny}}&amp;=M+r(V-2M+H).
 <p>Etter to sekunder skal du få samme rad som i <a href="../pages/pde-01-readings.html">kapittel 1</a>. Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får <span class="math inline">\(20+0{,}25\cdot10=22{,}5\)</span> grader. Hadde vi brukt den nye verdien 35, ville vi blandet verdier fra to ulike tider.</p>
 <p>Bytt ut <code>[1, 2]</code> med <code>range(1, 61)</code> og følg staven i ett minutt. Hvilken likevekt fra <a href="../pages/pde-02-grid.html#poisson">uke 2</a> nærmer temperaturene seg?</p>
 <p>Med så store steg er tabellen bare et grovt anslag. Den nøyaktige løsningen gir omtrent 26 °C ved 1 cm etter 1 s og 33 °C etter 2 s. Den nøyaktige temperaturen stiger også litt overalt inne i staven med en gang. Med Euler kommer varmen bare ett punkt lenger for hvert steg.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/01-euler.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -502,7 +501,6 @@ M_{\text{ny}}&amp;=M+r(V-2M+H).
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved første steg synker midtverdien fra 80 til 50. Begge naboene stiger fra 20 til 35. Senere blir kurven stadig flatere. Etter lang tid nærmer hele staven seg 20 grader, siden begge endene holdes der og vi ikke tilfører mer varme.</p>
 <p>Prøv også å isolere begge endene. Ved en <a href="../pages/pde-01-readings.html#initial-boundary">isolert ende</a> er <span class="math inline">\(u_x=0\)</span>. Vi later da som om punktet utenfor enden har samme temperatur som naboen innenfor. For høyre ende gir det <code>ny_rad[10] = u[10] + 2*r*(u[9]-u[10])</code>. Legg inn denne linjen og en tilsvarende for venstre ende rett over <code>u = ny_rad</code>, med samme innrykk. Hvorfor nærmer staven seg ikke lenger 20 grader?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/02-hot-spot.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -533,7 +531,6 @@ M_{\text{ny}}=r(V+H)+(1-2r)M.
 <p>Med tre sekunder blir vekten i midten negativ. Vi får <span class="math inline">\(-10\)</span> grader ved første steg. Det er en feil i den numeriske beregningen. Det finnes ingen kjølekilde som kan forklare denne temperaturen.</p>
 <p>For å holde <span class="math inline">\(r\leq 1/2\)</span> må <span class="math inline">\(\Delta t\leq h^2/(2\kappa)\)</span>. Hvis vi halverer avstanden mellom punktene, blir det største trygge tidssteget en firedel så stort. Derfor kan et finere gitter også bety mange flere steg i tid.</p>
 <p>I <strong>implisitt Euler</strong> bruker vi <span class="math inline">\(V_{\text{ny}}-2M_{\text{ny}}+H_{\text{ny}}\)</span> i stedet for <span class="math inline">\(V-2M+H\)</span>. Da må vi løse et ligningssystem i hvert steg, slik vi gjorde i uke 2 og 3. Til gjengjeld har metoden ingen slik grense for tidssteget, men store steg gir fortsatt store feil.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/03-stability.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -557,7 +554,6 @@ u(x,t)=20+40e^{-bt}\sin(kx).
 <p>Prøv parene <span class="math inline">\((n,m)=(8,16)\)</span>, <span class="math inline">\((16,64)\)</span> og <span class="math inline">\((32,256)\)</span>. Hvorfor beholder vi samme <span class="math inline">\(r\)</span>? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.</p>
 <p>For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden <span class="math inline">\(\Delta t\)</span> fra Euler og et av størrelsesorden <span class="math inline">\(h^2\)</span> fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. <strong>Bare</strong> å øke antall tidssteg fjerner ikke feilen i rom. Prøv <code>n = 8</code> sammen med <code>m = 256</code> og sammenlign.</p>
 <p>Den største feilen blir nesten dobbelt så stor. Skriv ut feilen midt på staven, <code>u[4]-eksakt[4]</code>, i begge forsøkene. Euler gjør staven litt for kald, mens differansen i rom gjør den litt for varm. Med <span class="math inline">\(r=0{,}25\)</span> opphever de to feilene hverandre delvis. Øker vi bare <span class="math inline">\(m\)</span>, blir feilen fra Euler mindre, og den største feilen nærmer seg 0,17 grader. Det er feilen i rom.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/04-error.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -576,7 +572,6 @@ u(x,t)=20+40e^{-bt}\sin(kx).
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med lengde <span class="math inline">\(L\)</span> og samme form på startprofilen er <span class="math inline">\(b=\kappa\pi^2/L^2\)</span> i <a href="#error">den nøyaktige løsningen</a>. Avkjølingstiden er derfor proporsjonal med <span class="math inline">\(L^2/\kappa\)</span>. Dobbelt så stor <span class="math inline">\(\kappa\)</span> gir halv tid, mens en dobbelt så lang stav trenger fire ganger så lang tid. En like lang kobberstav med <span class="math inline">\(\kappa\approx1{,}1\)</span> cm²/s kjøles mer enn ti ganger så raskt som stålstaven.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/05-weekly-problem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -686,7 +681,6 @@ u(x,t)=20+40e^{-bt}\sin(kx).
 <p>Vi starter med en symmetrisk varm flekk. Begge ender holdes ved 20 grader og nabovekten er 0,25. Etter ett steg skal begge naboene til midten ha samme temperatur. Finn ut hvorfor den ene blir varmere, og rett programmet. Kjør også med 60 grader i midten.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/04-rod/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

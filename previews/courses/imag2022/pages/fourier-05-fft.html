@@ -46,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -232,7 +232,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-05-fft.html" data-version="cf1e4afedb6e6389" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-05-fft.html" data-version="a71d4360a7e75385" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -469,7 +469,6 @@ f[n]=f(nT),\quad 0\le n&lt;N.
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved <span class="math inline">\(t=n/10\)</span> er den andre vinkelen <span class="math inline">\(2\pi n\)</span> minus den første. Cosinusverdiene er like. Dette kalles <strong>aliasing</strong>. Prøv <code>rate = 20</code>. Hvilke prøver skiller de to tonene nå?</p>
 <p>For et båndbegrenset signal med høyeste frekvens <span class="math inline">\(f_{\max}\)</span> unngår vi aliasing ved å velge <span class="math inline">\(f_s&gt;2f_{\max}\)</span>. Halve prøvingsraten kalles nyquistfrekvensen. Hvor godt vi kan skille to nærliggende toner i et opptak, avhenger også av hvor lenge vi måler og hvordan vi vekter prøvene i målevinduet.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/01-sampling.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -533,7 +532,6 @@ f[n]=\frac1N\sum_{k=0}^{N-1} F[k]\,e^{2\pi jkn/N}.
 \]</span></p>
 <p>For listen <span class="math inline">\([3,-1,1]\)</span> får vi <span class="math inline">\(3\)</span>, <span class="math inline">\(3+j\sqrt3\)</span> og <span class="math inline">\(3-j\sqrt3\)</span>. Prøv å få fram den andre verdien fra raden <span class="math inline">\([1,W,W^2]\)</span>.</p>
 <p>For <span class="math inline">\(N\)</span> prøver er <span class="math inline">\(W=e^{-2\pi j/N}\)</span> og vekten i rad <span class="math inline">\(k\)</span>, kolonne <span class="math inline">\(n\)</span> er <span class="math inline">\(W^{kn}\)</span> når vi teller fra null. I inversen bruker vi de komplekskonjugerte vektene og deler på <span class="math inline">\(N\)</span>. Da opphever de ulike svingningene hverandre, akkurat som i <a href="../pages/fourier-01-series.html#coefficients">integralene for fourierrekker</a>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/02-dft.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -560,7 +558,6 @@ F(\omega_k)&amp;\approx T\sum_{n=0}^{N-1} f[n]e^{-j\omega_k nT}\\
 <p>Ved null gir summen omtrent <span class="math inline">\(0{,}5292\)</span> mot eksakt <span class="math inline">\(0{,}5\)</span>. Vi har både erstattet integraler med rektangler og utelatt halen etter måletiden. Den største feilen kommer av spranget fra 0 til 1 ved <span class="math inline">\(t=0\)</span>. Summen bruker <span class="math inline">\(f[0]=1\)</span> der, ikke middelverdien <span class="math inline">\(1/2\)</span> som <a href="../pages/fourier-01-series.html#jumps">en fourierrekke gir ved et sprang</a>. Det gir et tillegg på omtrent <span class="math inline">\(T/2=0{,}05\)</span> ved alle frekvenser. Halen trekker omtrent <span class="math inline">\(0{,}02\)</span> fra ved null, så de to feilene opphever hverandre delvis. Ytterst i figuren er <span class="math inline">\(|F(\omega)|\)</span> liten, og punktene ligger godt over kurven. Anslaget <span class="math inline">\(T\,F[k]\)</span> er derfor bare godt når <span class="math inline">\(|\omega_k|\)</span> er mye mindre enn <span class="math inline">\(\pi/T\)</span>.</p>
 <p>Prøv <code>N = 32</code> med samme <span class="math inline">\(T\)</span>. Nå er halen nesten borte, og anslaget ved null blir dårligere, omtrent <span class="math inline">\(0{,}5507\)</span>. Prøv så <code>N = 64</code> og <code>T = 0.05</code>. I siste forsøk beholder vi lengden på målevinduet fra det andre forsøket og halverer avstanden mellom prøvene. Da blir tillegget halvparten så stort. Sett til slutt <code>f[0] = 0.5</code> på en ny linje etter <code>f = np.exp(-2*t)</code>. Nå er feilen ved null mindre enn <span class="math inline">\(0{,}001\)</span>.</p>
 <p><code>fftfreq</code> gir frekvenser i Hz. Vi ganger med <span class="math inline">\(2\pi\)</span> for å få radianer per sekund. De siste plassene i listen tolkes som negative frekvenser. For <span class="math inline">\(N=16\)</span> svarer for eksempel <span class="math inline">\(k=15\)</span> til <span class="math inline">\(k=-1\)</span> fordi de to vektene er like ved alle prøvetidene. Derfor tegner vi punkter på begge sider av null.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/03-integral.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -609,7 +606,6 @@ y[0]&amp;=2(-3)+(-1)2+4\cdot1\\
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Begge gir <span class="math inline">\([-4,13,-9]\)</span>. Bytt bare ut listene med <code>f = [5, 4]</code> og <code>g = [-1, 3]</code>. Da blir transformene <span class="math inline">\([9,1]\)</span> og <span class="math inline">\([2,-4]\)</span>. Produktet er <span class="math inline">\([18,-4]\)</span> og inversen <span class="math inline">\([7,11]\)</span>.</p>
 <p>Når vi bruker FFT på to like lange lister, regnes de som periodiske. Vil vi unngå at halen legges til i starten, kan vi fylle ut med nuller før vi transformerer. For to lister med lengder <span class="math inline">\(M\)</span> og <span class="math inline">\(N\)</span> trenger vi da minst <span class="math inline">\(M+N-1\)</span> plasser i hver.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/04-energy.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -646,7 +642,6 @@ Halv fart
 <p>Med ett sekunds måletid ligger 440,5 Hz midt mellom to punkter i DFT-en. Tonen fullfører en halv ekstra svingning, og utslaget fordeles over flere frekvenser. Dette kalles <strong>spektrallekkasje</strong>.</p>
 <p>Bruk igjen <code>440</code>, bytt <code>1200</code> med <code>4800</code> og sett <code>xlim=(-4000, 4000)</code>. Toppene fra den høye tonen havner ved <span class="math inline">\(\pm3200\)</span> Hz. Ved prøvetidene gir 4800 Hz og <span class="math inline">\(4800-8000=-3200\)</span> Hz de samme verdiene. Dette er aliasing som i <a href="#sampling">fane 5.1</a>.</p>
 <p>Telefonsamtaler har lenge brukt 8000 prøver per sekund. Øret hører opp til om lag 20 000 Hz. Derfor bruker CD-er 44 100 prøver per sekund. Da er nyquistfrekvensen 22 050 Hz.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/05-listening.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -665,7 +660,6 @@ Halv fart
 <section id="prøv-med-et-eget-opptak-i-jupyter" class="level3">
 <h3 class="anchored" data-anchor-id="prøv-med-et-eget-opptak-i-jupyter">Prøv med et eget opptak i Jupyter</h3>
 <p>Har du en endimensjonal liste med lydprøver lagret som en NumPy-fil, kan du bruke <code>lyd = np.load("lyd.npy")</code> i en lokal notatbok. Sett <code>rate</code> til prøvingsraten for opptaket og lag tidsaksen med <code>t = np.arange(len(lyd))/rate</code>. Bruk <code>from IPython.display import Audio</code> og deretter <code>Audio(dyp, rate=rate)</code> for å høre resultatet etter filtrering. Kjør én avspilling om gangen. Selve frekvensberegningen er den samme som her.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/06-filtering.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
@@ -741,7 +735,6 @@ Halv fart
 <p>Vi bruker lyden fra fane 5.5, men tar bare opp et halvt sekund. Det gir 4000 prøver. Programmet skriver ut toppene i spekteret. De skal ligge ved pluss og minus 440 Hz med høyde 0,5 og ved pluss og minus 1200 Hz med høyde 0,25. Høydene stemmer, men frekvensene gjør det ikke. Finn feilen. Kjør også med <code>N = 16000</code>, altså to sekunder. Tonene skal ha de samme frekvensene uansett hvor lenge vi måler.</p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/05-fft/07-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

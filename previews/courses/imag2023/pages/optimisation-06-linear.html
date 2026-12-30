@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-06-linear.html" data-version="538d6b9ad979b409" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-06-linear.html" data-version="81e649179a6d36a6" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -518,7 +518,6 @@ x,y &amp;\ge 0.
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Plastslakken blir <span class="math inline">\(-120\)</span>. Vi mangler 120 kg, så vi kan ikke oppnå inntekten på 2700 kr med denne planen. Prøv å bytte én kasse ølglass mot én kasse champagneglass. Hvert bytte sparer <span class="math inline">\(20-12=8\)</span> kg plast og reduserer inntekten med <span class="math inline">\(25-20=5\)</span> kr.</p>
 <p>Vi trenger <span class="math inline">\(120/8=15\)</span> bytter. Antall kasser med ølglass går fra 60 til 45, og antall kasser med champagneglass går fra 60 til 75. Inntekten blir <span class="math inline">\(2700-15\cdot5=2625\)</span> kr. Vi har funnet en plan som går an å gjennomføre. Kan en plan som bruker færre enn 120 plasser gi enda mer?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/06-linear/01-formulation.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -583,7 +582,6 @@ x&amp;=45,\quad y=75.
 </tbody>
 </table>
 <p>Prøv <code>valgt_inntekt = 2625</code> i figuren. Planen med 45 kasser ølglass og 75 kasser champagneglass svarer til 15 bytter fra planen med 60 av hver.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/06-linear/02-vertices.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -606,7 +604,6 @@ x&amp;=45,\quad y=75.
 <h3 class="anchored" data-anchor-id="kontroller-svaret-i-den-opprinnelige-modellen">Kontroller svaret i den opprinnelige modellen</h3>
 <p>Når <code>svar.success</code> er sann, ligger mengdene i <code>svar.x</code>. Vi får <span class="math inline">\((45,75)\)</span>, begge mengdene er positive, og begge slakkene er null. Slike grenser kalles <strong>aktive</strong>. Kontroller inntekten direkte med <span class="math inline">\(25\cdot45+20\cdot75=2625\)</span>. Dermed kan vi også sjekke at vi har snudd fortegnet riktig. Ved beregninger med desimaltall kan en slakk som skulle vært null, bli et svært lite tall.</p>
 <p><strong>Prøv mer plast.</strong> Endre <code>plast</code> til 1808. Nå kan vi bytte ut én kasse champagneglass med én kasse ølglass. Inntekten øker med 5 kr. Prøv deretter 2500 kg. Med 120 kasser ølglass bruker vi bare 2400 kg. Hvorfor hjelper det ikke med enda mer plast?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/06-linear/03-solver.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -622,7 +619,6 @@ x&amp;=45,\quad y=75.
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med <span class="math inline">\(z\ge 0\)</span> kan fabrikken bare selge plast. Løseren finner da planen <span class="math inline">\((45,75)\)</span> med 2625 kr. Den sier ikke fra om at et kjøp ville gitt mer. Standardgrensen i <code>linprog</code> er 0 nedentil for alle variabler. Vi må derfor skrive <code>(None, None)</code> for en variabel som kan ha begge fortegn.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/06-linear/04-negative-variables.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -696,7 +692,6 @@ x&amp;=45,\quad y=75.
 <p>Programmet skal løse modellen for glassfabrikken fra fane 6.1 med <code>linprog</code>. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/06-linear/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

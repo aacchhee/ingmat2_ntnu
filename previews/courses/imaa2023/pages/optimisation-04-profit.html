@@ -46,14 +46,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -128,7 +128,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-04-profit.html" data-version="ee42ca17fe5c5256" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-04-profit.html" data-version="0456b5a5708bc07c" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -347,21 +347,18 @@ window.Quarto = {
 
 </div>
 <p>Hvilken leveranse lønner seg best når vi bare har fire ledige plasser? For hver leveranse som får plass, kan vi regne ut fortjenesten ved å trekke kostnaden fra inntekten.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/04-profit/01-intro.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="eksempel" class="ctm-tab-target">
 
 </div>
 <p>Vi kan velge én av to leveranser. Tre kasser gir 12 kroner i inntekt og koster 8 kroner å frakte. Fortjenesten er <span class="math inline">\(12-8=4\)</span> kroner. Fire kasser gir 14 kroner i inntekt og koster 11 kroner å frakte. Hvilken leveranse gir størst fortjeneste?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/04-profit/02-example.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="tenk-gjennom" class="ctm-tab-target">
 
 </div>
 <p>Hvorfor kan leveransen med størst inntekt gi lavest fortjeneste? Hva betyr det hvis fortjenesten er negativ?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/04-profit/03-reflection.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
@@ -378,7 +375,6 @@ window.Quarto = {
 <script>
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Fortjeneste","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Fortjeneste\nFullfør fortjeneste(i, k). Du får inntekten som i og kostnaden som k, begge i kroner. Returner fortjenesten. Bytt ut pass med en linje som begynner med return."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"optimisation-profit-income-minus-cost","learnerLevel":"","policySelection":{"exercise":"optimisation-profit-income-minus-cost","name":""},"save":true,"showTestHints":true,"source":"23f55f9541272e2c","starter":"def fortjeneste(i, k):\n    pass","storeId":"optimisation-profit-income-minus-cost","task":"Fullfør fortjeneste(i, k). Du får inntekten som i og kostnaden som k, begge i kroner. Returner fortjenesten.","tests":"check(fortjeneste(2, 3), -1, 'Når kostnaden er større enn inntekten, går du med tap.')\ncheck(fortjeneste(2.5, 3), -0.5, 'Ta med ørene også når salget gir tap.')\ncheck(fortjeneste(5, 1), 4)\ncheck(fortjeneste(4, 4), 0)"});
 </script>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/04-profit/04-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

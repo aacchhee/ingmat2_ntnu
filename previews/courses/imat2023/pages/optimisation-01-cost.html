@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -129,7 +129,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-01-cost.html" data-version="f831e879ee4dba56" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-01-cost.html" data-version="44008fe66acabf5e" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -350,21 +350,18 @@ window.Quarto = {
 <p>Når er temperaturen høyest i midten av <a href="../pages/pde-08-heat2d.html#temperature-over-time">platen</a>? I beregningen med 20 indre punkter i hver retning ligger midten mellom fire punkter. Vi kan anslå temperaturen der ved å ta gjennomsnittet av de fire verdiene ved hvert lagret tidspunkt. Holder det å se på hvert hundrede tidssteg, slik vi gjorde i filmen?</p>
 <p>For å finne det største lagrede anslaget må vi sammenligne alle tidsradene, også den første og den siste. Likevel kan den virkelige temperaturen ha vært høyere mellom to av dem. I optimering må vi være tydelige på hvilke valg vi sammenligner og hvilken størrelse vi vil gjøre størst eller minst.</p>
 <p>Vi starter med en kostnad vi kan regne ut for hvert helt antall deler. Hva koster det å lage flere deler når vi betaler en fast kostnad i tillegg til prisen per del?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/01-cost/01-intro.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div id="eksempel" class="ctm-tab-target">
 
 </div>
 <p>Med 10 kroner i oppstart og 2 kroner per del koster 3 deler <span class="math inline">\(10+2\cdot3=16\)</span> kroner.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/01-cost/02-example.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <div id="tenk-gjennom" class="ctm-tab-target">
 
 </div>
 <p>Hva koster det å lage 5 deler?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/01-cost/03-reflection.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
@@ -381,7 +378,6 @@ window.Quarto = {
 <script>
 (window.__pyExercises = window.__pyExercises || []).push({"caption":"Kostnad","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Kostnad\nFullfør kostnad(n). Returner kostnaden for n deler med 10 kroner i oppstart og 2 kroner per del. Bytt ut pass med en linje som begynner med return."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"optimisation-cost-startup-fee","learnerLevel":"","policySelection":{"exercise":"optimisation-cost-startup-fee","name":""},"save":true,"showTestHints":true,"source":"ff2d77787a74aa20","starter":"def kostnad(n):\n    pass","storeId":"optimisation-cost-startup-fee","task":"Fullfør kostnad(n). Returner kostnaden for n deler med 10 kroner i oppstart og 2 kroner per del.","tests":"check(kostnad(2), 14, 'Skill mellom det du betaler én gang, og det du betaler for hver del.')\ncheck(kostnad(5), 20)\ncheck(kostnad(4), 18)"});
 </script>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/at/01-cost/04-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

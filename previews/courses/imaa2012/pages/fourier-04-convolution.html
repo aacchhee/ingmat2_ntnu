@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-04-convolution.html" data-version="b3cbb9c129136ba0" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-04-convolution.html" data-version="4e5b66f116737824" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -481,7 +481,6 @@ G(\omega)=
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved mottak kan vi gange med samme cosinus på nytt. Siden <span class="math inline">\(\cos^2(at)=(1+\cos(2at))/2\)</span>, får vi halvparten av det opprinnelige signalet pluss et ledd flyttet til høye frekvenser. Når frekvensområdene er godt adskilt, kan et <a href="../pages/fourier-05-fft.html#filtering">lavpassfilter</a> fjerne den høye delen. Så ganger vi med to. Dette er et eksempel på demodulasjon.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/01-modulation.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -501,7 +500,6 @@ f(t-d)\longleftrightarrow e^{-j\omega d}F(\omega).
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Øverst ligger kurvene oppå hverandre. Forskjeller rundt <span class="math inline">\(10^{-16}\)</span> skyldes avrunding. Nederst ser vi at realdelen har endret seg. Prøv <code>d = 0</code> som kontroll.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/02-delay.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -533,7 +531,6 @@ F(\omega)&amp;=-2\pi e^{-j\omega}\operatorname{sgn}(\omega)\\
 &amp;\quad+8\pi\cos\omega.
 \end{aligned}
 \]</span></p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/03-phase-duality.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -576,7 +573,6 @@ A e^{-(t-1)} &amp; t&gt;1.
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Prøv med 10 og 200 intervaller. Mellom to midtpunkter avtar de gamle bidragene før neste kommer med. Det forklarer de små hakkene i den beregnede kurven.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/04-convolution.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -601,7 +597,6 @@ Y(\omega)=\frac{2\sin\omega}{\omega}
 \frac2{j\omega}\cdot\frac4{3+j\omega}\,?
 \]</span> Det første leddet er en <a href="../pages/fourier-03-spectrum.html#impulse-step">hovedverdi</a>. I dette eksemplet kan vi fortsatt bruke konvolusjonsteoremet. Den første faktoren svarer til <span class="math inline">\(\operatorname{sgn}(t)\)</span> og den andre til <span class="math inline">\(4u(t)e^{-3t}\)</span>. Dermed kan vi skrive svaret som konvolusjonen av de to. Integralet konvergerer fordi fortegnsfunksjonen er begrenset og eksponentialleddet er integrerbart.</p>
 <p>Som kontroll er svaret <span class="math inline">\(-4/3\)</span> før null. Fra og med null blir det <span class="math inline">\(4/3-(8/3)e^{-3t}\)</span>, siden bidraget skifter fortegn ved <span class="math inline">\(\lambda=t\)</span> når vi integrerer <span class="math inline">\(4e^{-3\lambda}\operatorname{sgn}(t-\lambda)\)</span> fra null til uendelig.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/05-theorem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -634,7 +629,6 @@ Y(\omega)=\frac{2\sin\omega}{\omega}
 <p>Når du møter en ny funksjon, del den først i ledd og se etter <a href="../pages/fourier-03-spectrum.html#pairs">kjente par</a>. Sjekk så forskyvning, derivasjon og dualitet. En differensialligning kan på denne måten bli en algebraisk ligning i frekvens.</p>
 <p>Måleren i fane 4.4 kan beskrives med <span class="math inline">\(y'+y=f\)</span>. Derivasjonsregelen gir <span class="math inline">\((1+j\omega)Y=F\)</span>. Dermed er <span class="math inline">\(Y=HF\)</span> med <span class="math inline">\(H(\omega)=1/(1+j\omega)\)</span>, og impulsresponsen er <span class="math inline">\(h(t)=u(t)e^{-t}\)</span>. En motstand og en kondensator i serie med <span class="math inline">\(RC=1\)</span> s gir samme ligning når <span class="math inline">\(f\)</span> er kildespenningen og <span class="math inline">\(y\)</span> er spenningen over kondensatoren.</p>
 <p><strong>Valgfri sammenligning.</strong> Har du startverdier ved <span class="math inline">\(t=0\)</span>, er laplacetransformen ofte mer praktisk fordi startverdiene inngår direkte i derivasjonsregelen.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/06-differentiation.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
@@ -710,7 +704,6 @@ Y(\omega)=\frac{2\sin\omega}{\omega}
 <p>Programmet regner ut avlesningen til måleren i fane 4.4 når pulsen har høyde 1 fra tiden -1 til 1. Før pulsen starter, skal avlesningen være 0. Når pulsen slutter ved tiden 1, skal den være omtrent 0,865, og ved tiden 2 omtrent 0,318. Utskriften viser i stedet utslag før pulsen starter og 0 etter at den er over. Finn feilen og rett den. Kjør også med tiden 3 i listen. Da skal avlesningen være omtrent 0,117.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/04-convolution/07-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

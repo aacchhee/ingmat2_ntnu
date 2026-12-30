@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-03-fit.html" data-version="061c1618744c283a" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-03-fit.html" data-version="f14ef1e6b9186565" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -563,7 +563,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="hvorfor-kvadrerer-vi">Hvorfor kvadrerer vi?</h3>
 <p>Med <span class="math inline">\(b=0{,}5\)</span> blir summen av avvikene null, selv om tre punkter ligger utenfor linjen. Positive og negative avvik kan oppheve hverandre. Kvadrerer vi hvert avvik først, teller begge fortegn med. Et dobbelt så stort avvik bidrar fire ganger så mye.</p>
 <p><strong>Minste kvadraters metode</strong> velger <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> slik at summen av de kvadrerte avvikene er minst mulig. Det er denne summen koden skriver ut. Vi må undersøke begge tallene, også stigningstallet, før vi vet hvilken linje som er best.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/03-fit/01-residuals.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -616,7 +615,6 @@ S(-1+s,5/3+t)-S(-1,5/3)\\
 <p>Avvikene er <span class="math inline">\(-1/3\)</span>, <span class="math inline">\(1/3\)</span> og <span class="math inline">\(-1/3\)</span>. Summen av kvadratene er <span class="math inline">\(1/3\)</span>. Bytt siste tall i <code>hoyre</code> til 1. Hvorfor blir nå alle tre avvikene null eller svært nær null?</p>
 <p>En kort skrivemåte for ligningene er <span class="math inline">\(A\mathbf z=\mathbf h\)</span>, der <span class="math inline">\(\mathbf z\)</span> er kolonnen med <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span>, og <span class="math inline">\(\mathbf h\)</span> er kolonnen med høyresidene. Normalligningene skrives <span class="math inline">\(A^\mathsf T A\mathbf z=A^\mathsf T\mathbf h\)</span>. Symbolet <span class="math inline">\(\mathsf T\)</span> betyr at rader og kolonner bytter plass. Du kan kjenne igjen den første normalligningen ved å gange hvert avvik med tallet foran <span class="math inline">\(x\)</span> i den aktuelle raden og summere til null. Den andre bruker tallene foran <span class="math inline">\(y\)</span>.</p>
 <p>Flytter vi fra en løsning <span class="math inline">\(\mathbf z\)</span> av normalligningene til <span class="math inline">\(\mathbf z+\mathbf w\)</span>, øker <span class="math inline">\(S\)</span> med kvadratsummen av tallene i <span class="math inline">\(A\mathbf w\)</span>. Med <span class="math inline">\(\mathbf w\)</span> lik kolonnen med <span class="math inline">\(s\)</span> og <span class="math inline">\(t\)</span> er dette de tre kvadratene over. Derfor gir enhver løsning den minste kvadratsummen. Hvis kolonnene i <span class="math inline">\(A\)</span> er lineært uavhengige, finnes det bare én løsning. Ellers finnes det uendelig mange, og <code>lstsq</code> gir oss én av dem.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/03-fit/02-equations.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -705,7 +703,6 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <h3 class="anchored" data-anchor-id="måling-eller-anslag">Måling eller anslag?</h3>
 <p>Den første linjen er <span class="math inline">\(T(t)=0{,}5t+0{,}5\)</span>, med kvadratsum <span class="math inline">\(1{,}5\)</span>. Ved fire minutter gir modellen <span class="math inline">\(2{,}5\)</span> grader, selv om målingen var 2. Når den siste målingen øker med én grad, endres linjen til <span class="math inline">\(T(t)=0{,}7t+0{,}1\)</span>. Anslaget ved seks minutter flytter seg fra <span class="math inline">\(3{,}5\)</span> til <span class="math inline">\(4{,}3\)</span> grader.</p>
 <p>Begge anslagene ved seks minutter ligger utenfor tidsrommet vi målte i. Dette kalles <strong>ekstrapolasjon</strong>. En god tilpasning til de fem punktene sier lite om hvor lenge oppvarmingen fortsetter i samme tempo.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/03-fit/03-line-fit.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -779,7 +776,6 @@ S(a,b)=\sum_{i=1}^{5}(at_i+b-T_i)^2.
 <p>Programmet skal finne linjen <span class="math inline">\(T(t)=at+b\)</span> som passer best til de fem temperaturmålingene. Først regner det ut summene fra tabellen i fane 3.3. Så setter det opp de to normalligningene og løser dem. Riktig svar er <span class="math inline">\(a=0{,}5\)</span> og <span class="math inline">\(b=0{,}5\)</span> med kvadratsum 1,5. Programmet finner en annen linje, og kvadratsummen blir større enn 1,5. Hvordan kan det skje når vi leter etter den minste kvadratsummen? Finn feilen. Kjør også med 4 som siste måling. Da skal linjen bli <span class="math inline">\(T(t)=0{,}7t+0{,}1\)</span>.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/03-fit/04-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

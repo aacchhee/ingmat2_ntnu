@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-04-models.html" data-version="f867c827e855c7f3" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-04-models.html" data-version="46368f7804fe1bdd" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -507,7 +507,6 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="hva-skjer-utenfor-måleperioden">Hva skjer utenfor måleperioden?</h3>
 <p>Linjen fortsetter nedover og går under romtemperaturen. Parabelen passer godt i måleperioden, men snur og begynner å stige. Ingen av delene passer med en kopp som står i ro i det samme rommet.</p>
 <p>Begge beregningene er <strong>lineære minste kvadraters problemer</strong>. Selv om grafen til en parabel krummer, er <span class="math inline">\(t^2\)</span> kjent når vi har målt tiden. De ukjente <span class="math inline">\(a,b,c\)</span> står alle i første potens og ganges bare med kjente tall.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/04-models/01-parabola.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -548,7 +547,6 @@ T(t)=20+60e^{-kt},\qquad k&gt;0.
 <section id="hva-er-det-som-er-ikke-lineært" class="level3">
 <h3 class="anchored" data-anchor-id="hva-er-det-som-er-ikke-lineært">Hva er det som er ikke-lineært?</h3>
 <p>Her står det ukjente tallet <span class="math inline">\(k\)</span> <strong>i eksponenten</strong>. Vi kan ikke lage en kolonne med kjente tall som vi bare ganger med <span class="math inline">\(k\)</span> for å få modellens bidrag. Dette er et eksempel på <strong>ikke-lineær minste kvadraters metode</strong>. Vi må fremdeles finne den minste kvadratsummen. Det er måten vi leter på som endrer seg.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/04-models/02-cooling-rate.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -571,7 +569,6 @@ T(t)=20+60e^{-kt},\qquad k&gt;0.
 <p>Gittersøket prøver bare multipler av <span class="math inline">\(0{,}01\)</span>. SciPy kan også prøve verdier mellom dem. Endre startforslaget <code>[0.05]</code> til <code>[0.15]</code> og sammenlign. Begge startpunktene gir <span class="math inline">\(k\approx 0{,}10002\)</span> per minutt. For andre modeller kan ulike startpunkter gi ulike lokale minima.</p>
 <p>Hva betyr <span class="math inline">\(k\approx 0{,}10\)</span> per minutt for kaffen? Hvert minutt ganges forskjellen til rommet med <span class="math inline">\(e^{-k}\approx 0{,}90\)</span>. Forskjellen blir altså omtrent 10 prosent mindre hvert minutt. I starten synker temperaturen omtrent <span class="math inline">\(60k\approx 6\)</span> grader per minutt, og forskjellen halveres på omtrent <span class="math inline">\(\ln(2)/k\approx 7\)</span> minutter.</p>
 <p>Grensen <code>(0, np.inf)</code> lar oss prøve alle ikke-negative rater, også grensetilfellet <span class="math inline">\(k=0\)</span> uten avkjøling. Med <span class="math inline">\(k\approx 0{,}10\)</span> har vi etter ti minutter omtrent <span class="math inline">\(60e^{-1}\approx 22\)</span> grader igjen av forskjellen til rommet. Sammenlign med målingen ved ti minutter. Sjekk både avvikene og om raten er tillatt. I neste kapittel undersøker vi hvordan slike krav begrenser hvilke løsninger vi kan velge.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/04-models/03-least-squares.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -659,7 +656,6 @@ T(t)=\text{rom}+(\text{maalt}[0]-\text{rom})e^{-kt}.
 <p>Programmet prøver 20 avkjølingsrater fra 0,01 til 0,20 for kaffen i fane 4.2. Det skal beholde raten med minst kvadratsum. Som i fane 4.3 skal svaret bli 0,10 per minutt, med kvadratsum omtrent 0,54. Programmet velger i stedet den raskeste avkjølingen på gitteret. Finn ut hvorfor, og rett programmet. Kjør også med 30 rater fra 0,01 til 0,30. Svaret skal fortsatt bli 0,10.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/04-models/04-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

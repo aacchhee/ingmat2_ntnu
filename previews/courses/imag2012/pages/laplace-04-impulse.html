@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-04-impulse.html" data-version="f91ebaf70f2fc732" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-04-impulse.html" data-version="2550ec6f4040be9e" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -496,7 +496,6 @@ y(t)=3g(t)-4g(t-1)+g(t-4).
 <p>SymPy kan regne med selve uttrykkene. Her kontrollerer vi transformen av pulsen og ber om invers transform av <span class="math inline">\(R_y\)</span>. Forenkle svaret for <span class="math inline">\(t&gt;0\)</span> og sammenlign med <span class="math inline">\(g\)</span> ovenfor. Den første kjøringen kan ta litt tid.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/04-impulse/01-pulse-response.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -524,7 +523,6 @@ y(t)=3g(t)-4g(t-1)+g(t-4).
 \]</span></p>
 <p>Spesielt er <span class="math inline">\(\mathcal L\{\delta(t)\}=1\)</span>. Den rektangulære pulsen ovenfor har transform <span class="math inline">\((1-e^{-sa})/(sa)\)</span>, og den går også mot 1 når <span class="math inline">\(a\)</span> går mot null. Dermed er svaret på åpningsspørsmålet om brøken <span class="math inline">\(f(t)=\delta(t)+2e^{-t}u(t)\)</span>.</p>
 <p>Det er en nær sammenheng mellom sprang og impulser. Integral av en enhetsimpuls fra før pulsen til tiden <span class="math inline">\(t\)</span> gir et enhetssprang. I denne generaliserte betydningen er <span class="math inline">\(u'(t-d)=\delta(t-d)\)</span>. Regelen for derivasjon gir da <span class="math inline">\(s(1/s)-u(0^-)=1\)</span>. Bruker du <span class="math inline">\(u(0^+)=1\)</span> her, har du hoppet over impulsen ved start.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/04-impulse/02-unit-impulse.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -574,7 +572,6 @@ F(s)={}&amp;\frac1s+\left(\frac3s+\frac{2}{s^2}\right)e^{-2s}\\
 <p>I den første løkken får <code>x</code> og <code>y</code> hver sin liste med koordinater. I den neste får <code>tid</code> og <code>pilvekt</code> ett tall hver. Det første paret <code>(0, 1)</code> gir en pil med vekt 1 ved tid 0. <code>ax_hopp.annotate</code> tegner en pil uten tekst fra det andre punktet <code>(tid, 0)</code> til det første <code>(tid, pilvekt)</code>, og <code>arrowprops</code> velger pilspiss og farge.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/04-impulse/03-jumps.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -637,7 +634,6 @@ i_C(t)&amp;=10e^{-t}\sin t.
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Linjene viser formlene og punktene viser beregningen i SciPy. I neste kapittel ser vi nærmere på hva <code>signal.step</code> beregner.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/04-impulse/04-rlc-circuit.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -711,7 +707,6 @@ i_C(t)&amp;=10e^{-t}\sin t.
 <p>Signalet i fane 4.3 hopper fra 0 til 1 ved <span class="math inline">\(t=0\)</span>. Programmet finner transformen av den deriverte <span class="math inline">\(f'\)</span> på to måter. Den første bruker regelen for derivasjon med <span class="math inline">\(F(s)\)</span> fra fane 4.3. Den andre leser av den skrå delen og impulsene 1, 3 og <span class="math inline">\(-8\)</span> i figuren der. De to tallene skal være like for hver <span class="math inline">\(s\)</span>. For store <span class="math inline">\(s\)</span> teller nesten bare det som skjer ved <span class="math inline">\(t=0\)</span>, så begge skal nærme seg 1. Startkoden gir i stedet en forskjell på nøyaktig 1. Hvilket signal har transform 1? Kjør også med <span class="math inline">\(s=0{,}5\)</span>.</p>
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/04-impulse/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

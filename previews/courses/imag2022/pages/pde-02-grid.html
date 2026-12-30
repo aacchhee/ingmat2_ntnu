@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -239,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="00afeb33c4d2b04b" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="fbdbfc85561ccd42" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -474,7 +474,6 @@ window.Quarto = {
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at <code>x[1]</code> er det andre punktet fordi Python teller fra null.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/01-mesh.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -535,7 +534,6 @@ u_x\approx\frac{H-V}{2h}.
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Feilen i foroverdifferansen går fra 4 til 1,75 og så til 0,8125. Den blir omtrent halvert når <span class="math inline">\(h\)</span> halveres. Feilen i den sentrale differansen deles på fire hver gang. Her er <span class="math inline">\(u'''=6\)</span> og alle høyere deriverte null, så denne feilen er nøyaktig <span class="math inline">\(h^2\)</span>. Vi sier at forover- og bakoverdifferanser har <strong>første ordens nøyaktighet</strong>. Den sentrale differansen har <strong>andre ordens nøyaktighet</strong>. For små <span class="math inline">\(h\)</span> gir den derfor vanligvis det beste anslaget.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/02-first-derivative.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -571,7 +569,6 @@ H+V={}&amp;2M+h^2u''(x)\\
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Når <span class="math inline">\(h\)</span> halveres, går feilen fra 2 til 0,5 og så til 0,125. Her er <span class="math inline">\(u^{(4)}=24\)</span> og alle høyere deriverte null. Derfor er feilen nøyaktig <span class="math inline">\(2h^2\)</span>. Anslagene nærmer seg det riktige svaret når <span class="math inline">\(h\)</span> går mot null. Det er dette vi mener med <strong>konvergens</strong>. Med virkelige målinger må vi også huske at små målefeil kan få stor betydning når vi deler på et lite tall.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/03-second-derivative.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -606,7 +603,6 @@ H+V={}&amp;2M+h^2u''(x)\\
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vi får 24, 26 og 26 grader. Første ukjente <span class="math inline">\(u_1\)</span> ligger i <code>u[0]</code> fordi endepunktene ikke er med i listen over ukjente.</p>
 <p>Prøv nå <code>q = 0</code>. Tegn en rett linje mellom endeverdiene på papir før du kjører. Hvorfor må de tre nye tallene ligge på den linjen? Hva må du endre i koden hvis bare venstre ende får ny temperatur?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/04-poisson.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -634,7 +630,6 @@ H+V={}&amp;2M+h^2u''(x)\\
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med bare én ukjent havner begge randbidragene i samme ligning. Tegnet <code>+=</code> legger til det som står på høyre side. Hva ville skjedd om vi brukte <code>=</code> på de to siste linjene som endrer <code>b</code>?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/05-weekly-problem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -731,7 +726,6 @@ H+V={}&amp;2M+h^2u''(x)\\
 <p>Kurven er <span class="math inline">\(u(x)=x^2\)</span>. Vi anslår den andrederiverte ved <span class="math inline">\(x=1\)</span>. Svaret skal være 2 for alle tre avstandene. Finn ut hvorfor det første forsøket virker og de to andre gir feil svar. Etter rettingen kan du endre kurven til <span class="math inline">\(u(x)=x^4\)</span>. Da skal anslagene nærme seg <span class="math inline">\(u''(1)=12\)</span>.</p>
 <div id="qpyodide-insertion-location-7"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g/02-grid/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-02-descent.html" data-version="a0dc94cd37ac297b" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-02-descent.html" data-version="dcba53cc33ece285" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -506,7 +506,6 @@ y_{\text{ny}}&amp;=2-\tfrac14\cdot6=0{,}5.
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vi regner ut <strong>begge</strong> de deriverte i det gamle punktet før vi flytter på noen av koordinatene. Å gjenta en slik oppdatering kalles å <strong>iterere</strong>.</p>
 <p>Med <span class="math inline">\(\alpha=1/4\)</span> får vi <span class="math inline">\(x=2{,}25\)</span> og <span class="math inline">\(y=-0{,}25\)</span> etter to steg. Avstanden til bunnen halveres for hvert steg. Med <span class="math inline">\(\alpha=1\)</span> veksler vi mellom <span class="math inline">\((3,2)\)</span> og <span class="math inline">\((1,-4)\)</span>. Høyden er 15 i begge punktene.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/01-first-step.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -554,7 +553,6 @@ y_{\text{ny}}&amp;=2-\tfrac14\cdot6=0{,}5.
 </table>
 <p>Med de opprinnelige tallene stopper vi etter 10 steg. Da er gradientlengden omtrent <span class="math inline">\(0{,}0062\)</span>. Vi kontrollerer også startpunktet, så den første sjekken skjer når <code>k</code> er null. Med <span class="math inline">\(\alpha=1\)</span> når vi grensen på 30 steg uten å oppfylle toleransen.</p>
 <p>En liten gradient forteller at terrenget er nesten flatt akkurat her. Det kan også skje på en topp eller i et sadelpunkt. Derfor må vi til slutt undersøke hva slags punkt vi har funnet.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/02-stopping.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -576,7 +574,6 @@ f(x,y)=(x-2)^2+4(y+1)^2+5.
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med <span class="math inline">\(\alpha=1/4\)</span> får vi <span class="math inline">\(x=2{,}5\)</span>, <span class="math inline">\(y=-4\)</span> og høyden <span class="math inline">\(41{,}25\)</span>. Det er lavere enn 42, så vi godtar steget. Prøv å starte med <code>alfa = 0.125</code>. Da blir høyden bare <span class="math inline">\(5{,}5625\)</span>. Testen finner et steg som gir nedgang. Den kan godta et steg selv om et kortere steg hadde gitt større nedgang.</p>
 <p>I en hel iterasjon sjekker vi først om gradienten er liten. Hvis ingen forsøk gir nedgang, bør vi stoppe og melde fra. Vi har da ingen grunn til å flytte til det siste prøvepunktet.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/03-step-size.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -655,7 +652,6 @@ s^2+st+t^2\\
 <div id="qpyodide-insertion-location-8"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Langs den første linjen er <span class="math inline">\(f(t,t)=-t^2\)</span>. Langs den andre er <span class="math inline">\(f(t,-t)=5t^2\)</span>. Vilkårlig nær origo finner vi både lavere og høyere verdier. Vi traff et <strong>sadelpunkt</strong>. Når du bruker Newton til å finne et stasjonært punkt, må du også avgjøre om det er et minimum.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/04-newton.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -719,7 +715,6 @@ y_1 &amp;= 0-0{,}225\cdot8=-1{,}8.
 </table>
 <p>Når <span class="math inline">\(b=1\)</span>, peker den negative gradienten rett mot bunnen. Den blå og den oransje streken ligger da oppå hverandre. For <span class="math inline">\(b=4\)</span> og <span class="math inline">\(\alpha=0{,}125\)</span> forsvinner hele feilen i <span class="math inline">\(y\)</span> på ett steg. Med <span class="math inline">\(\alpha=0{,}25\)</span> skifter feilen fortegn uten å avta.</p>
 <p>Newton bruker krumningen i hver retning og treffer bunnen i ett steg i alle tre forsøkene. Det skyldes at funksjonen her er en kvadratisk skål.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/05-descent-path.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -798,7 +793,6 @@ y_1 &amp;= 0-0{,}225\cdot8=-1{,}8.
 <p>Programmet bruker gradientmetoden på skålen <span class="math inline">\(f(x,y)=(x-2)^2+(y+1)^2+5\)</span>. Start, skrittfaktor og toleranse er de samme som i fane 2.2. Programmet skal derfor stoppe etter 10 steg. Nå går det helt til grensen på 30 steg, selv om punktet kommer nær bunnen <span class="math inline">\((2,-1)\)</span> lenge før. Finn ut hvorfor det ikke stopper tidligere, og rett feilen. Kjør også med <code>tol = 0.001</code>. Hvor mange steg venter du da?</p>
 <div id="qpyodide-insertion-location-10"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/02-descent/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

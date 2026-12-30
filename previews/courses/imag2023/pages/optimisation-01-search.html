@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-01-search.html" data-version="91132d2e035b4548" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-01-search.html" data-version="d9f960da7af390a1" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -505,7 +505,6 @@ K(x)&amp;=2x^2-60x+900\\
 <p>Begge krav må holde samtidig. Det <strong>tillatte området</strong> er snittet av de to områdene, altså intervallet <span class="math inline">\([8,22]\)</span>. Hakeparentesene betyr at begge endepunktene er med.</p>
 <p>Anta nå at båtene trenger minst 18 meter fri bredde til høyre for pilaren. Da krever vi også <span class="math inline">\(30-x\ge 18\)</span>. Hvilke plasseringer er igjen? Prøv de hele metertallene ved å endre listen i koden.</p>
 <p>Vi får <span class="math inline">\(8\le x\le12\)</span>. Plasseringen nærmest 15 er nå <span class="math inline">\(x=12\)</span>, så den beste tillatte plasseringen ligger på randen. Kravet øker kostnaden til <span class="math inline">\(12^2+18^2=468\)</span>. For ei virkelig bru ville vi også trengt opplysninger om blant annet grunnforhold, laster og materialer.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/01-search/01-bridge.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -570,7 +569,6 @@ K(x)&amp;=2x^2-60x+900\\
 </tbody>
 </table>
 <p>Tilsvarende finner vi maksimumspunktet ved <span class="math inline">\(x=0\)</span> og maksimalverdien <span class="math inline">\(2\)</span>. Husk endepunktene. Flere punkter kan dele samme minste verdi. Da gir <code>np.argmin</code> den første av plassene som deler den.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/01-search/02-minimiser.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -605,7 +603,6 @@ K(x)&amp;=2x^2-60x+900\\
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med 7 får vi omtrent <span class="math inline">\(0{,}0665\)</span>. Det er lavere enn <span class="math inline">\(2/9\)</span>, men vi vet at det finnes en enda lavere verdi. Både gitteret og det tilfeldige søket forteller oss hva som er best <strong>blant punktene vi har prøvd</strong>. En garanti for hele området krever et eget argument.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/01-search/03-grid-search.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -672,7 +669,6 @@ f(x,y)={}&amp;(x^2+y-11)^2\\
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Hver stjerne viser hvor et søk sluttet. Et søk kan finne en god løsning uten å besøke de andre dalene. Det er en grunn til å se på kartet før vi velger startpunkt. I neste kapittel undersøker vi hvordan vi selv kan velge retning og avstand fra ett punkt til det neste.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/01-search/04-minima.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -770,7 +766,6 @@ f(x,y)=(x-1)^2+(y-2)^2+4.
 <p>Vi bruker gittersøket fra fane 1.3 på skålen fra oppgave 5, <span class="math inline">\(f(x,y)=(x-1)^2+(y-2)^2+4\)</span>. Bunnen ligger i <span class="math inline">\((1,2)\)</span> og har høyden 4. Ingen punkter i skålen ligger lavere. Med fem verdier fra <span class="math inline">\(-1\)</span> til <span class="math inline">\(3\)</span> på hver akse er bunnen med i gitteret. Programmet skal derfor finne høyden 4, men skriver ut 0. Finn ut hvorfor søket svarer med en høyde som ingen av punktene i gitteret har. Kjør også med <code>n = 4</code>. Da ligger bunnen mellom gitterpunktene, og svaret skal bli større enn 4.</p>
 <div id="qpyodide-insertion-location-10"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/optimisation/g/01-search/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

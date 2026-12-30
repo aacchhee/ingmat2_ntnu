@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-poisson1d.html" data-version="166b3691c024311d" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-poisson1d.html" data-version="06835eb601208668" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -532,7 +532,6 @@ u_{xx}(x,y) + u_{yy}(x,y) = 0, \quad 0&lt;x&lt;1,\;\; 0&lt;y&lt;1
 u(x,y) = \frac{\sin(\pi x)\sinh(\pi y)}{\sinh(\pi)}
 \]</span></p>
 <p>Prøv å derivere uttrykket. Du får <span class="math inline">\(u_{xx}=-\pi^2u\)</span> og <span class="math inline">\(u_{yy}=\pi^2u\)</span>, så summen er null. Vi bruker denne løsningen til å kontrollere beregningene i <a href="../pages/pde-07-poisson2d.html#solution-error">kapittel 7</a>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/05-poisson1d/01-boundary-data.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -585,7 +584,6 @@ L=\frac{1}{h^2}
 <p>Vi kan også fylle ut matrisen med en <code>for</code>-løkke. Da ser vi hvordan hvert indre punkt er koblet til naboene sine. Med <code>m = 4</code> gir <code>range(m - 1)</code> indeksene 0, 1 og 2. Første runde setter vi <span class="math inline">\(-2\)</span> på plass <code>[0, 0]</code> og <span class="math inline">\(1\)</span> på plassene <code>[0, 1]</code> og <code>[1, 0]</code>. Hvilke tre plasser fyller vi i neste runde? I <a href="../pages/pde-07-poisson2d.html#row-by-row">kapittel 7</a> bruker vi løkker for å holde styr på naboer i to retninger.</p>
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/05-poisson1d/02-matrix.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -623,7 +621,6 @@ f(x_1)\\ \vdots\\ f(x_m)
 <p>Prøv først <span class="math inline">\(\omega=1\)</span> og <span class="math inline">\(f(x)=0\)</span>. Sett så <code>omega = 0</code>. Kjenner du igjen den rette linjen fra <a href="#boundary-values">5.1</a>?</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/05-poisson1d/03-fixed-boundaries.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -651,7 +648,6 @@ u(x)=\sin(\pi x)+2x-1.
 u(x)=-\cos(\pi x)+A\sin(\pi x)
 \]</span></p>
 <p>ligningen <span class="math inline">\(u_{xx}+\pi^2u=0\)</span> og de samme randverdiene <span class="math inline">\(-1\)</span> og <span class="math inline">\(1\)</span>. Randverdiene forteller oss ingenting om <span class="math inline">\(A\)</span>. Da kan vi ikke velge én bestemt kurve ut fra randverdiene alene.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/05-poisson1d/04-exact-solution.md">Rediger fanen på GitHub</a></p>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
 <div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
@@ -732,7 +728,6 @@ u(x)=-\cos(\pi x)+A\sin(\pi x)
 <p>Kjør koden. Finn ut hvorfor kurven avviker fra den kjente løsningen, og rett feilen. Med både 9 og 19 indre punkter skal den største absolutte feilen være under <span class="math inline">\(10^{-10}\)</span>.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/05-poisson1d/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-9b05c10ae91cbfbd/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
@@ -240,7 +240,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-03-plate.html" data-version="e5a016f4f0dd8867" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-03-plate.html" data-version="dbb7113869b8d84f" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -454,14 +454,14 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-preview-imag2024" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
 <p><strong>Kan vi stole på et bilde der ni piksler mangler?</strong></p>
 <p>Temperaturen i en plate avhenger av <a href="#laplace">fire naboer</a> og eventuelle varmekilder. Den samme naboregelen kan fylle hull i et <a href="#heatmap">temperaturkart</a> eller <a href="#image-reconstruction">et skadet bilde</a>. Hvor godt stemmer de beregnede verdiene med originalen?</p>
 <p>Hvilke naboer trengte vi i <a href="../pages/pde-02-grid.html#poisson">staven</a>? Tegn de nye naboene i platen og sjekk <a href="#two-unknowns">to ukjente</a> mot hver sin ligning.</p>
-<div data-course="ingmat2-preview-imag2024" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
-<button type="button" data-mode="lecture" aria-pressed="true">Forelesning</button>
-<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
-<span class="ctm-modes-status" data-lecture="Forelesning: eksperimenter og diskusjon. Åpne utdypningene ved behov." data-reading="Gå i dybden: prøv selv, og følg forklaringene steg for steg."></span>
-</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">3.1 Laplaces ligning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">3.2 To ukjente</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3.3 Poissons ligning</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">3.4 Fra temperaturkart til bilde</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">3.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">3.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -490,7 +490,6 @@ u_{xx}+u_{yy}=0.
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vi får 35 grader. Hvis temperaturen over punktet økes med 4 grader og resten er uendret, stiger midtverdien med én grad. Hva ville skjedd hvis alle fire temperaturene økte med 4 grader?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/01-laplace.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -516,7 +515,6 @@ u_{xx}+u_{yy}=0.
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Begge temperaturene blir 40 grader. For punktet <span class="math inline">\(a\)</span> kan vi sjekke direkte at <span class="math inline">\((20+80+20+40)/4=40\)</span>. Prøv å senke temperaturen over <span class="math inline">\(b\)</span> fra 80 til 50. Da endrer du det <strong>andre</strong> tallet i listen <code>[120, 120]</code> til 90. Hvorfor endres også <span class="math inline">\(a\)</span>?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/02-two-unknowns.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -542,7 +540,6 @@ u_{xx}+u_{yy}=0.
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vi får <span class="math inline">\(a=44\)</span> og <span class="math inline">\(b=41\)</span>. Den andre verdien har steget én grad selv om kilden ligger ved <span class="math inline">\(a\)</span>. Sjekk at <span class="math inline">\(4\cdot44-41=135\)</span> og <span class="math inline">\(4\cdot41-44=120\)</span>. Bytt om <code>q_a</code> og <code>q_b</code>. Hvilke to tall bør da bytte plass?</p>
 <p>Øk varmetilførselen ved <span class="math inline">\(a\)</span> til <span class="math inline">\(q_a=180\)</span> og sett <span class="math inline">\(q_b=0\)</span>. Kan en temperatur nå komme over 80 grader? Sjekk tallene i utskriften. Fargeskalaen i figuren stopper ved 80. Hva må du endre for å se forskjell på 80 og 88 grader?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/03-poisson.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -656,7 +653,6 @@ Gå i dybden · Finere gitter på platen
 <p>Følg punktet 1 cm fra venstre og 1 cm fra toppen. Hvor mye mindre blir feilen når du halverer <span class="math inline">\(h\)</span>? Referansen <code>eksakt</code> er avrundet til fire desimaler.</p>
 </section>
 
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/04-heatmap.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -707,7 +703,6 @@ Gå i dybden · Finere gitter på platen
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>I denne modellen fordeles varmen over én rute med areal <span class="math inline">\(h^2\)</span>. Hvis vi endrer gitteret og vil beholde samme effekt, må vi holde <span class="math inline">\(qh^2\)</span> fast.</p>
 <p>Her har vi regnet på temperaturen etter lang ventetid. I <a href="../pages/pde-04-rod.html#euler">neste kapittel</a> skal vi følge oppvarmingen og avkjølingen underveis.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/05-weekly-problem.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -815,7 +810,6 @@ b_i=(4-n_i)\cdot\mathrm{kant}+q_i h^2.
 <p>Platen i fane 3.3 har to indre punkter. Begge har tre kjente naboer med temperaturer 20, 80 og 20 grader. Varmekilden skal være ved venstre punkt. Finn feilen i systemet og sjekk at venstre punkt blir varmere enn høyre. Uten varmekilde skal begge holde 40 grader.</p>
 <div id="qpyodide-insertion-location-9"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/g2024/03-plate/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

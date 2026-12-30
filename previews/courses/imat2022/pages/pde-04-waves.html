@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-waves.html" data-version="26d6fa54bcb48fb4" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-waves.html" data-version="1d4cc5468e2b429c" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -536,7 +536,6 @@ J(x,t) = -D \frac{\partial u}{\partial x},
 <p><span class="math display">\[
 \frac{\partial u}{\partial t} + \nabla \cdot \vec{f} = 0.
 \]</span></p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/01-conservation.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -577,7 +576,6 @@ x=x_0+g(x_0)t.
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p><strong>Fordypning.</strong> Hvordan kan vi ellers finne fluksen mellom to naboceller med ulike verdier? Godunovs metode løser et lokalt problem med én konstant verdi på hver side av et sprang. Et slikt problem kalles et <em>Riemann-problem</em>. Vi ser eksempler på slike startprofiler i <a href="#shock-speed">4.4</a> og <a href="#rarefaction">4.5</a>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/02-burgers.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -605,7 +603,6 @@ g(x) =
 0 &amp; x\geq 0.
 \end{cases}
 \]</span></p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/03-shock-formation.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -623,7 +620,6 @@ s=\frac{f(u_R)-f(u_L)}{u_R-u_L}=\frac{1/2-0}{-1-0}=-\frac12.
 <p>Hvor langt rekker sjokket ved <span class="math inline">\(t=0{,}8\)</span>? Kjør først med de opprinnelige verdiene. Bytt så bare sluttiden <code>T = 1.6</code> til <code>T = 0.8</code> og sjekk plasseringen av den svarte linjen i siste bilde.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/04-shock-speed.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -636,7 +632,6 @@ s=\frac{f(u_R)-f(u_L)}{u_R-u_L}=\frac{1/2-0}{-1-0}=-\frac12.
 <p>Hvor bred bør viften være ved <span class="math inline">\(t=0{,}8\)</span>? Sammenlign startprofilen <code>u0</code> med den i 4.4. Kjør vinduet og bytt deretter bare <code>T = 1.6</code> med <code>T = 0.8</code>. Se etter de to endene av viften i siste bilde. I den numeriske løsningen er overgangene gradvise, så det er vanskelig å lese av endepunktene nøyaktig.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/05-rarefaction.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -729,7 +724,6 @@ s=\frac{f(u_R)-f(u_L)}{u_R-u_L}=\frac{1/2-0}{-1-0}=-\frac12.
 <p>Kjør koden og sammenlign den beregnede posisjonen ved <span class="math inline">\(t=0{,}4\)</span> med <span class="math inline">\(x=0{,}2\)</span>. Hvilken hastighet gir programmet? Bruk formelen for sjokkets hastighet i <a href="#shock-speed">4.4</a> til å finne feilen i modellen. Behold tidssteget. Kontroller også ved <span class="math inline">\(t=0{,}2\)</span>. Et avvik på inntil to romsteg er greit.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/pde/at/04-waves/06-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

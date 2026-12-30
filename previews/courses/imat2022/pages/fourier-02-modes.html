@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-02-modes.html" data-version="461352cbc75e976d" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-02-modes.html" data-version="3123ec565727e592" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -514,7 +514,6 @@ f(x)&amp;\sim\frac{a_0}2+\sum_{n=1}^\infty a_n\cos(k_n x).
 \end{aligned}
 \]</span></p>
 <p>Faktoren <span class="math inline">\(2/a\)</span> er det samme som <span class="math inline">\(4/L\)</span> når vi bruker lengden av hele perioden. Hvert cosinusledd har vannrett tangent ved begge ender.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/01-reflection.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -538,7 +537,6 @@ b_n&amp;=2\int_0^1\sin(n\pi x)\,dx\\
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Øk til 20 ledd. Hvor er det størst forskjell mellom summen og den flate delen? Akkurat ved null får begge de ensidige grensene like stor vekt. Rekken gir null der.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/02-square-wave.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -576,7 +574,6 @@ b_n&amp;=\frac2{\pi n}(I_1-I_2/3)\\
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Hvert fjerde ledd forsvinner fordi sinusfaktoren er null. For <span class="math inline">\(n=8\)</span> står det <code>-0.0</code>. Tallet <code>np.pi</code> er litt mindre enn <span class="math inline">\(\pi\)</span>, så sinusfaktoren blir omtrent <span class="math inline">\(-2{,}4\cdot10^{-16}\)</span> i stedet for null. Etter avrundingen står bare fortegnet igjen. Strengen er trukket opp ved <span class="math inline">\(x=\pi/4\)</span>, der <span class="math inline">\(\sin(4x)\)</span>, <span class="math inline">\(\sin(8x)\)</span> og så videre er null. Når vi slipper den, mangler disse svingningene. Hvor vi knipser en gitarstreng, påvirker altså klangen. Sammenlign <code>N = 3</code> og <code>N = 4</code>. Prøv så 5. Her avtar størrelsen på koeffisientene minst like raskt som en konstant delt på <span class="math inline">\(n^2\)</span>. Firkantbølgen har sprang og trenger flere ledd for å få fram de bratte overgangene.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/03-triangle.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -622,7 +619,6 @@ u_n(x,t)=\sin(n\pi x)\cos(n\pi t).
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved <span class="math inline">\(t=0{,}5\)</span> er bare den korte bølgen synlig. Ved <span class="math inline">\(t=2\)</span> er hele startformen tilbake. At den lange bølgen har null utslag et øyeblikk, betyr altså ikke at bevegelsen har stoppet.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/04-string.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -669,7 +665,6 @@ u(x,t)=\sum_{n=1}^\infty b_n\sin(n\pi x)G_n(t).
 <h3 class="anchored" data-anchor-id="hvorfor-svinger-strengen-videre">Hvorfor svinger strengen videre?</h3>
 <p>Strengen har masse. Når den passerer likevekt, har den fart og fortsetter forbi. Denne tregheten gir leddet <span class="math inline">\(u_{tt}\)</span> i bølgeligningen, og <span class="math inline">\(\cos(n\pi t)\)</span> svinger fram og tilbake. Varme har ingen slik treghet. Den strømmer alltid fra varmt til kaldt, så <span class="math inline">\(e^{-(n\pi)^2t}\)</span> avtar uten å svinge. Modellen for strengen har ingen demping, så svingningene avtar ikke. En ekte streng taper energi til luften og gitarkroppen, men svinger hundrevis av ganger før tonen dør ut.</p>
 <p>Tidsenhetene er også svært ulike. Grunntonen, <span class="math inline">\(n=1\)</span>, har tidsfaktoren <span class="math inline">\(\cos(\pi t)\)</span> med periode 2. Er frekvensen 110 Hz, varer en periode <span class="math inline">\(1/110\)</span> s. Da er tidsenheten <span class="math inline">\(1/220\)</span> s, omtrent 4,5 ms. I staven er tidsenheten <span class="math inline">\(L^2/\kappa\)</span>, der <span class="math inline">\(L\)</span> er lengden. For en kobberstav på 1 m med <span class="math inline">\(\kappa\approx1{,}1\)</span> cm²/s blir det omtrent 2,5 timer.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/05-rod.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -694,7 +689,6 @@ X_n(x)=\frac{\sinh(n\pi x)}{\sinh(n\pi)}.
 <div id="qpyodide-insertion-location-6"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Se langs høyre kant før du flytter blikket mot midten. Den korte bølgen merkes mest nær kanten. Prøv å tegne bare <code>ledd(4)</code> og deretter bare <code>ledd(1)</code>. Sjekk at temperaturforskjellen fortsatt er null på de tre andre kantene.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/06-plate.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
@@ -781,7 +775,6 @@ u(x,t)=\sum_{n=1}^{N} b_n\sin(n\pi x)\,e^{-(n\pi)^2t}.
 <p>Strengen i fane 2.4 er festet i begge ender. Den starter med formen <span class="math inline">\(g(x)=\sin(4\pi x)-3\sin(\pi x)\)</span> for <span class="math inline">\(0&lt;x&lt;1\)</span>. Der leste vi av <span class="math inline">\(b_1=-3\)</span> og <span class="math inline">\(b_4=1\)</span>, mens <span class="math inline">\(b_2\)</span> og <span class="math inline">\(b_3\)</span> er null. Programmet skal finne de samme fire tallene ved å regne ut integralene fra 0 til <span class="math inline">\(a=1\)</span>. Ingen av tallene i utskriften stemmer. Finn feilen. Kjør også med startprofilen <span class="math inline">\(g(x)=x/2\)</span> fra fane 2.5. Da skal du få omtrent <span class="math inline">\(0{,}318\)</span> for <span class="math inline">\(n=1\)</span> og <span class="math inline">\(-0{,}159\)</span> for <span class="math inline">\(n=2\)</span>.</p>
 <div id="qpyodide-insertion-location-7"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/02-modes/07-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-03-spectrum.html" data-version="1f28f705c500ed03" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/fourier-03-spectrum.html" data-version="139e889ae3fb603a" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -465,7 +465,6 @@ z=r(\cos\theta+j\sin\theta)=re^{j\theta}.
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p><code>z.conjugate()</code> speiler pilen i den reelle aksen. Sett <code>vinkel = 2*np.pi/3</code>. Selv om lengdene er de samme, har gjennomsnittet nå skiftet fortegn.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/01-complex-numbers.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -499,7 +498,6 @@ c_{-n}&amp;=\frac{a_n+jb_n}2.
 c_n=\frac{j(-1)^n}{2\pi n}.
 \]</span></p>
 <p>Krever vi i stedet periode 2, mangler vi halve perioden. Gjentar vi det kjente stykket to ganger, er bare de partallsnummererte frekvensene med i rekken for <span class="math inline">\(L=2\)</span>. Fortsetter vi linjen helt fra <span class="math inline">\(-1\)</span> til 1, får vi en annen sagtann og <span class="math inline">\(c_n=j(-1)^n/(\pi n)\)</span> for <span class="math inline">\(n\ne0\)</span>. Vi må altså oppgi hvordan vi fyller ut perioden.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/02-complex-series.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -526,7 +524,6 @@ F(\omega)=\int_{-1}^1 e^{-j\omega t}\,dt
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Hvert ledd i rekken har nå vekten <span class="math inline">\(F(n\Delta\omega)\Delta\omega/(2\pi)\)</span>. Dette ser ut som bidragene i en integralsum. Det forklarer faktoren i neste fane.</p>
 <p>For en puls som bare kommer én gang, er altså bidragene fordelt langs hele kurven, ikke samlet i punktene <span class="math inline">\(n\Delta\omega\)</span>. Regner vi ut energien fra <span class="math inline">\(|F(\omega)|^2\)</span>, ligger omtrent 90 % av den mellom de første nullpunktene <span class="math inline">\(\omega=\pm\pi\)</span> rad/s. Det svarer til frekvenser under 0,5 Hz.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/03-pulse.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -562,7 +559,6 @@ F(t)\longleftrightarrow 2\pi f(-\omega).
 <h3 class="anchored" data-anchor-id="valgfritt-om-laplacetransformen">Valgfritt om laplacetransformen</h3>
 <p>Den ensidige laplacetransformen er <span class="math inline">\(\int_0^\infty f(t)e^{-st}\,dt\)</span>, der <span class="math inline">\(s\)</span> kan være kompleks. Når signalet er null før start og <span class="math inline">\(\int_0^\infty |f(t)|\,dt&lt;\infty\)</span>, kan vi sette <span class="math inline">\(s=j\omega\)</span> og få fouriertransformen. For et signal som også finnes før start, må vi ta med den negative delen av tidsaksen i fouriertransformen.</p>
 <p>For et signal som er 1 fra tid null og 0 før det, er laplacetransformen <span class="math inline">\(1/s\)</span> for <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span>. Setter vi <span class="math inline">\(s=j\omega\)</span>, forsvinner dempingen og det vanlige integralet konvergerer ikke. I fane 3.6 ser vi hvordan vi likevel kan beskrive frekvensene i dette signalet.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/04-inverse.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -638,7 +634,6 @@ F(\omega)&amp;=\frac1{\alpha-j\omega}+\frac1{\alpha+j\omega}\\
 <li><span class="math inline">\(4e^{-2t^2}\)</span> gir <span class="math inline">\(\sqrt{8\pi}\,e^{-\omega^2/8}\)</span>.</li>
 <li><span class="math inline">\(e^{-5|t|}\)</span> gir <span class="math inline">\(10/(25+\omega^2)\)</span>, mens <span class="math inline">\(e^{-5t^2}\)</span> gir <span class="math inline">\(\sqrt{\pi/5}\,e^{-\omega^2/20}\)</span>.</li>
 </ul>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/05-pairs.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
@@ -703,7 +698,6 @@ F(\omega)&amp;=\frac1{\alpha-j\omega}+\frac1{\alpha+j\omega}\\
 </table>
 <p>De to siste radene følger av <a href="#euler">Eulers formel</a>. Uttrykk som <span class="math inline">\(1/(j\omega)\)</span> i denne tabellen tolkes som <strong>hovedverdi</strong>. I et integral utelater vi et like stort stykke på begge sider av null og lar bredden gå mot null. Vi setter aldri inn <span class="math inline">\(\omega=0\)</span> i brøken.</p>
 <p>Som kontroll kan du gange raden for <span class="math inline">\(u(t)\)</span> med 2 og trekke fra raden for 1. Hvilke piler forsvinner?</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/06-impulse-step.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-7" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-7-tab">
@@ -781,7 +775,6 @@ S_N(t)=\sum_{n=-N}^{N} c_n e^{j2\pi nt}.
 <p>Programmet skal finne igjen pulsen fra fane 3.3 med den inverse transformen av <span class="math inline">\(2\sin(\omega)/\omega\)</span>. Pulsen har høyde 1 for <span class="math inline">\(|t|&lt;1\)</span> og 0 for <span class="math inline">\(|t|&gt;1\)</span>. I kanten <span class="math inline">\(t=1\)</span> skal vi få middelverdien 0,5. Utskriften har riktig form, men feil høyde. Finn ut hvorfor, og rett programmet. Kjør også med transformen <span class="math inline">\(2/(1+\omega^2)\)</span> fra fane 3.5. Da skal du få <span class="math inline">\(e^{-|t|}\)</span>, som er 1 ved <span class="math inline">\(t=0\)</span> og omtrent 0,37 ved <span class="math inline">\(t=1\)</span>.</p>
 <div id="qpyodide-insertion-location-5"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/fourier/at/03-spectrum/07-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

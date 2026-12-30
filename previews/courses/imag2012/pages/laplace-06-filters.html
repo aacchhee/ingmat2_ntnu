@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-06-filters.html" data-version="ed6f32838833434b" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-06-filters.html" data-version="3c5981f7e99a06f2" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -474,7 +474,6 @@ K=10^{K_{\mathrm{dB}}/20}.
 <section id="hvorfor-bruke-logaritmer" class="level3">
 <h3 class="anchored" data-anchor-id="hvorfor-bruke-logaritmer">Hvorfor bruke logaritmer?</h3>
 <p>Kobler vi to trinn med amplitudeforhold <span class="math inline">\(K_1\)</span> og <span class="math inline">\(K_2\)</span> etter hverandre uten at de påvirker hverandre, blir det samlede forholdet <span class="math inline">\(K_1 K_2\)</span>. I desibel kan vi ganske enkelt legge sammen de to tallene. Vi bruker også at <span class="math inline">\(\log_{10}(a/b)=\log_{10}a-\log_{10}b\)</span> og <span class="math inline">\(\log_{10}(a^n)=n\log_{10}a\)</span> for positive <span class="math inline">\(a,b\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/06-filters/01-decibels.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -513,7 +512,6 @@ H(s)=\frac{s^2}{s^2+2\zeta\omega_0s+\omega_0^2}.
 <li>Med <span class="math inline">\(\zeta=1\)</span> er systemet kritisk dempet. Polene faller sammen.</li>
 <li>Med <span class="math inline">\(\zeta&gt;1\)</span> er systemet overdempet. De to reelle polene gir hver sin tidskonstant.</li>
 </ul>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/06-filters/02-circuit.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -552,7 +550,6 @@ K_{\mathrm{dB}}&amp;=40\log_{10}\frac{\omega}{\sqrt{1000^2+\omega^2}}.
 <p><code>np.logspace(1, 5, 501)</code> gir 501 vinkelfrekvenser fra 10 til <span class="math inline">\(10^5\)</span> rad/s, jevnt fordelt på en logaritmisk skala. <code>semilogx</code> tegner med logaritmisk frekvensakse. Med <code>where="post"</code> holder <code>step</code> hver verdi fram til neste punkt, så det ideelle filteret hopper fra 0 til 1 ved 1000 rad/s.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/06-filters/03-components.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -593,7 +590,6 @@ y(t)=\frac A2\bigl(\sin(\omega_0t)+\omega_0t\cos(\omega_0t)\bigr).
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Vi vet nå hva filteret gjør med én sinus. Hvordan kan vi dele en sammensatt tone i slike svingninger? Det er utgangspunktet for fourierrekker.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/06-filters/04-resonance.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -676,7 +672,6 @@ H(s)=\frac{s^2}{s^2+s/(RC)+1/(LC)},
 <p>Vi bygger høypassfilteret fra fane 6.3 med en motstand på 4 Ω og begge knekkene ved 1000 rad/s. Programmet velger kondensator og spole og regner ut forsterkningen i desibel. Filteret skal være kritisk dempet. Da holder forsterkningen seg under 0 dB, med omtrent −6,02 dB i knekken og −3,01 dB ved 1554 rad/s. Utskriften viser i stedet 0 dB i knekken og mer enn 0 dB ved 1554 rad/s. Finn feilen. Kjør også med 10 Ω. Da endres komponentene, men forsterkningen skal bli den samme.</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/06-filters/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>

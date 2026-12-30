@@ -47,14 +47,14 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-a5e5f8a80a07e651/ctm-ui.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-layout.js"></script>
-<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-settings.js"></script>
-<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-f5fc60d2c5f45707/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -233,7 +233,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-05-response.html" data-version="402f4b9bfe67394c" data-build="1798622266664"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-05-response.html" data-version="30a999a6c0b23330" data-build="1798627614932"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -478,7 +478,6 @@ y(t)=(h*f)(t)=\int_{0^-}^t h(t-v)f(v)\,dv.
 <p>Hvert tidligere pådrag ved tiden <span class="math inline">\(v\)</span> får vekten <span class="math inline">\(h(t-v)\)</span>. Det er derfor en puls som er over, fremdeles kan påvirke svaret.</p>
 <p>I <a href="../pages/laplace-04-impulse.html#pulse-response">kretsen fra fane 4.1</a> er det fortsatt energi i kondensatoren og spolen når pulsen er over ved <span class="math inline">\(t=4\)</span> s. Kondensatoren har ladningen <span class="math inline">\(y(4)\approx0{,}61\)</span> C og lades ut med strømmen <span class="math inline">\(y'(4)\approx-0{,}36\)</span> A gjennom spolen og motstanden. Etter <span class="math inline">\(t=4\)</span> er <span class="math inline">\(f=0\)</span>, og disse verdiene blir nye startverdier for <span class="math inline">\(y''+3y'+2y=0\)</span>. Responsen blir en sum av ledd med <span class="math inline">\(e^{-t}\)</span> og <span class="math inline">\(e^{-2t}\)</span> og går mot null.</p>
 <p>Som i <a href="../pages/laplace-04-impulse.html#dirac">fane 4.2</a> starter integralet ved <span class="math inline">\(0^-\)</span>, slik at en impuls i <span class="math inline">\(f\)</span> ved null teller fullt ut. For å se hvorfor transformen blir et produkt, sett <span class="math inline">\(\tau=t-v\)</span> etter å ha byttet integrasjonsrekkefølge. Området <span class="math inline">\(0^-\le v\le t\)</span> blir <span class="math inline">\(v\ge0^-\)</span> og <span class="math inline">\(\tau\ge0\)</span>, og <span class="math inline">\(e^{-st}=e^{-sv}e^{-s\tau}\)</span>. De to integralene gir da <span class="math inline">\(F(s)\)</span> og <span class="math inline">\(H(s)\)</span>.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/05-response/01-transfer-function.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -518,7 +517,6 @@ y_{\text{sprang}}(t)&amp;=\int_0^t h(v)\,dv\\
 <p>Kjør vinduet uten å endre noe. Løkken sammenligner først impulsresponsene og så sprangresponsene. <code>ax.plot</code> gir en liste med én linje, og <code>linje, =</code> henter den ut slik at punktene kan få samme farge. <code>[::15]</code> velger hvert femtende punkt, så du kan se kurven mellom punktene.</p>
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/05-response/02-step-response.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -552,7 +550,6 @@ y(t)=8e^{-t}-5e^{-2t}-3\cos(2t)-\sin(2t).
 y_{\mathrm{ss}}(t)=-3\cos(2t)-\sin(2t).
 \]</span></p>
 <p>Det er differansen <span class="math inline">\(y-y_{\mathrm{ss}}\)</span> som går mot null. Ved fem sekunder er den omtrent <span class="math inline">\(0{,}054\)</span>. Hvor lenge vi bør vente, avhenger av hvor stort avvik vi godtar.</p>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/05-response/03-sinusoidal-input.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
@@ -631,7 +628,6 @@ y_{\mathrm{ss}}(t)&amp;=5+2\sin(t-\theta)-5\cos(2t-\pi/2)\\
 <p>Følg kurvene fra start. Hvilken av dem tar hensyn til at systemet starter i ro?</p>
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/05-response/04-gain-phase.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
@@ -722,7 +718,6 @@ y_{\mathrm{ss}}(t)&amp;=2\sin(t-\arctan(4/3))+5\sin(2t-\pi/2)\\
 <p>Programmet skal finne forsterkningen <span class="math inline">\(K\)</span> og faseforskyvningen når en sinus med vinkelfrekvens <span class="math inline">\(\omega\)</span> går gjennom systemet <span class="math inline">\(H(s)=10/(s^2+4s+4)\)</span> fra fane 5.4. Utskriften skal stemme med tabellen der. For <span class="math inline">\(\omega=1\)</span> skal <span class="math inline">\(K\)</span> bli 2 og fasen <span class="math inline">\(-53{,}1^\circ\)</span>. For <span class="math inline">\(\omega=2\)</span> skal <span class="math inline">\(K\)</span> bli 1,25 og fasen <span class="math inline">\(-90^\circ\)</span>. Finn ut hvorfor bare raden for <span class="math inline">\(\omega=0\)</span> stemmer, og hvorfor fasen alltid blir null. Kjør også med <span class="math inline">\(\omega=4\)</span>. Da skal <span class="math inline">\(K\)</span> bli 0,5 og fasen ligge mellom <span class="math inline">\(-90^\circ\)</span> og <span class="math inline">\(-180^\circ\)</span>.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
-<p><a href="https://github.com/aacchhee/ingmat2_ntnu/edit/dev/_includes/laplace/g/05-response/05-basic-python.md">Rediger fanen på GitHub</a></p>
 </section>
 </div>
 </div>
