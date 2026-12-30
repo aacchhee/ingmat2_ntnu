@@ -238,9 +238,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-03-proof.html" data-version="ab371dbd57709793" data-build="1798633905935"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-03-proof.html" data-version="c8687812f28619ba" data-build="1798637854444"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -473,10 +473,726 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="må-vi-beholde-begge-programmene">Må vi beholde begge programmene?</h3>
 <p>Mappen inneholder tre filer som vi kaller A, B og C. Du prøver to programmer på hver fil. Program X kan bare åpne A og B. Program Y kan bare åpne B og C. Hvis noen ber deg åpne én fil om gangen, får du det alltid til. Men hvilket program ville du valgt hvis du måtte bestemme deg <em>før</em> du fikk vite hvilken fil du skulle åpne?</p>
 <p>I tabellen har hver fil en rad og hvert program en kolonne. En leser er her et program som kan åpne filen. Vi skriver 1 hvis programmet kan lese filen og 0 ellers. Se først langs radene. Har hver fil minst én ener? Se så nedover kolonnene. Har noen av programmene bare enere?</p>
-<div class="lesson-figure" data-discrete="proof">
+<iframe title="Filer og programmer" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<script src=&quot;data:text/javascript;base64,Z2xvYmFsVGhpcy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA9e3Byb3RvY29sOiJjdG0tY29pLWZyYW1lLXN0YXJ0dXAiLHZlcnNpb246MX07Ci8vIExvYWQgYmVmb3JlIHRoZSBvcmlnaW5hbCBNYXRoSmF4IDQgYnJvd3NlciBjb21wb25lbnQuIFRoaXMgZmlsZSBjb25maWd1cmVzCi8vIE1hdGhKYXg7IGl0IGRlbGliZXJhdGVseSBuZWl0aGVyIGxvYWRzIG5vciByZXBsYWNlcyB0aGUgdmVuZG9yIHNjcmlwdC4KLy8gQWN0aXZhdGlvbiBpbiBKU1hHcmFwaCBpcyBnYXRlZCBvbiBhIHN1cHBvcnRlZCBwcmUtbG9hZGVyIGhvb2suCihmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwogIGlmIChzZWxmLm9yaWdpbiAhPT0gJ251bGwnKSByZXR1cm47CiAgY29uc3QgY29uZmlnID0gd2luZG93Lk1hdGhKYXggfHwge307CiAgY29uc3Qgc3RhcnR1cCA9IGNvbmZpZy5zdGFydHVwIHx8IHt9OwogIC8vIEF1dGhvcmVkIHN0YXJ0dXAgY29kZS9hZGFwdG9ycyBvd24gdGhlaXIgbGlmZWN5Y2xlIGFuZCB0cmFuc3BvcnQuIExlYXZlCiAgLy8gdGhlaXIgY29uZmlndXJhdGlvbiBpbnRhY3QgcmF0aGVyIHRoYW4gc2lsZW50bHkgcmVwbGFjaW5nIHRoYXQgYmVoYXZpb3IuCiAgaWYgKHN0YXJ0dXAucmVhZHkgIT09IHVuZGVmaW5lZCB8fAogICAgICAoc3RhcnR1cC5hZGFwdG9yICE9IG51bGwgJiYgc3RhcnR1cC5hZGFwdG9yICE9PSAnYnJvd3NlckFkYXB0b3InKSkgcmV0dXJuOwogIC8vIE9ubHkgdGhlIHBhY2thZ2UgcHJvZHVjZXIgdGhhdCBhbHNvIGVtaXRzIHRoZSBwYXJlbnQgY29vcmRpbmF0b3Igc2V0cwogIC8vIHRoaXMgY2FwYWJpbGl0eS4gUGxhaW4vY3VzdG9tIHN0YW5kYWxvbmUgcHJlLWxvYWRlcnMga2VlcCBuYXRpdmUgdGltaW5nLgogIGNvbnN0IGNvaSA9IHdpbmRvdy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA7CiAgbGV0IHBlcm1pc3Npb247CiAgZnVuY3Rpb24gcGFyZW50UGVybWlzc2lvbigpIHsKICAgIGlmIChwZXJtaXNzaW9uKSByZXR1cm4gcGVybWlzc2lvbjsKICAgIGlmIChjb2kucHJvdG9jb2wgIT09ICdjdG0tY29pLWZyYW1lLXN0YXJ0dXAnIHx8IGNvaS52ZXJzaW9uICE9PSAxCiAgICAgICAgfHwgIXdpbmRvdy5wYXJlbnQgfHwgd2luZG93LnBhcmVudCA9PT0gd2luZG93KSB0aHJvdyBuZXcgRXJyb3IoJ0ludmFsaWQgQ1RNIGZyYW1lIHN0YXJ0dXAgY2FwYWJpbGl0eScpOwogICAgY29uc3QgcGFyZW50ID0gd2luZG93LnBhcmVudDsKICAgIGNvbnN0IG5vbmNlID0gQXJyYXkuZnJvbShjcnlwdG8uZ2V0UmFuZG9tVmFsdWVzKG5ldyBVaW50MzJBcnJheSg0KSksCiAgICAgICh2YWx1ZSkgPT4gdmFsdWUudG9TdHJpbmcoMTYpLnBhZFN0YXJ0KDgsICcwJykpLmpvaW4oJycpOwogICAgcGVybWlzc2lvbiA9IG5ldyBQcm9taXNlKChyZXNvbHZlLCByZWplY3QpID0+IHsKICAgICAgZnVuY3Rpb24gcmVjZWl2ZShldmVudCkgewogICAgICAgIGNvbnN0IGRhdGEgPSBldmVudC5kYXRhOwogICAgICAgIGlmIChldmVudC5zb3VyY2UgIT09IHBhcmVudCB8fCAhZGF0YSB8fCBkYXRhLnByb3RvY29sICE9PSBjb2kucHJvdG9jb2wKICAgICAgICAgICAgfHwgZGF0YS52ZXJzaW9uICE9PSBjb2kudmVyc2lvbiB8fCBkYXRhLm5vbmNlICE9PSBub25jZQogICAgICAgICAgICB8fCAoZGF0YS50eXBlICE9PSAnYWxsb3cnICYmIGRhdGEudHlwZSAhPT0gJ2Vycm9yJykpIHJldHVybjsKICAgICAgICB3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIHJlY2VpdmUpOwogICAgICAgIGlmIChkYXRhLnR5cGUgPT09ICdhbGxvdycpIHJlc29sdmUoKTsKICAgICAgICBlbHNlIHJlamVjdChuZXcgRXJyb3IoJ0NUTSBmcmFtZSB3b3JrZXIgc3RhcnR1cCBkZWNpc2lvbiBmYWlsZWQnKSk7CiAgICAgIH0KICAgICAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCByZWNlaXZlKTsKICAgICAgcGFyZW50LnBvc3RNZXNzYWdlKHtwcm90b2NvbDogY29pLnByb3RvY29sLCB2ZXJzaW9uOiBjb2kudmVyc2lvbiwgdHlwZTogJ3JlcXVlc3QnLCBub25jZX0sICcqJyk7CiAgICB9KTsKICAgIHJldHVybiBwZXJtaXNzaW9uOwogIH0KICAvLyBTdGF0aWMgaG9zdHMgc3VjaCBhcyBHaXRIdWIgUGFnZXMgZXhwb3NlIENPUlMgYnV0IGNhbm5vdCBzdXBwbHkgQ09SUC4KICAvLyBUaGlzIGV4cGxpY2l0IGNvbnN1bWVyIG9wdGlvbiBhZGRzIENPUlMgcmVxdWVzdHM7IHRoZSBkZWZhdWx0IHRyYW5zcG9ydAogIC8vIGFuZCBhdXRob3JlZCBsb2FkZXJzIGtlZXAgdGhlaXIgZXhpc3Rpbmcgb3duZXJzaGlwLgogIGNvbnN0IGNvcnMgPSBkb2N1bWVudC5jdXJyZW50U2NyaXB0Py5nZXRBdHRyaWJ1dGUoJ2RhdGEtY3RtLW1hdGhqYXgtdHJhbnNwb3J0JykgPT09ICdjb3JzJzsKICBpZiAoY29ycyAmJiBjb25maWcubG9hZGVyPy5yZXF1aXJlID09IG51bGwpIHsKICAgIGNvbmZpZy5sb2FkZXIgPSBPYmplY3QuYXNzaWduKHt9LCBjb25maWcubG9hZGVyLCB7CiAgICAgIHJlcXVpcmUoZmlsZSkgewogICAgICAgIHJldHVybiBuZXcgUHJvbWlzZSgocmVzb2x2ZSwgcmVqZWN0KSA9PiB7CiAgICAgICAgICBjb25zdCBzY3JpcHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzY3JpcHQnKTsKICAgICAgICAgIHNjcmlwdC5zcmMgPSBmaWxlOwogICAgICAgICAgc2NyaXB0LmNoYXJzZXQgPSAnVVRGLTgnOwogICAgICAgICAgc2NyaXB0LmNyb3NzT3JpZ2luID0gJ2Fub255bW91cyc7CiAgICAgICAgICBzY3JpcHQub25sb2FkID0gcmVzb2x2ZTsKICAgICAgICAgIHNjcmlwdC5vbmVycm9yID0gKCkgPT4gcmVqZWN0KG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCBjb21wb25lbnQ6ICcgKyBmaWxlKSk7CiAgICAgICAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKHNjcmlwdCk7CiAgICAgICAgfSk7CiAgICAgIH0KICAgIH0pOwogIH0KICBjb25maWcuc3RhcnR1cCA9IE9iamVjdC5hc3NpZ24oe30sIHN0YXJ0dXAsIHsKICAgIHJlYWR5KCkgewogICAgICAvLyBBbm90aGVyIGNvbXBvbmVudCBjYW4gc2VsZWN0IGFuIGFkYXB0b3IgYWZ0ZXIgdGhpcyBwcmUtbG9hZGVyIHJhbi4KICAgICAgaWYgKE1hdGhKYXguY29uZmlnLnN0YXJ0dXAuYWRhcHRvciAhPT0gJ2Jyb3dzZXJBZGFwdG9yJykgewogICAgICAgIHJldHVybiBNYXRoSmF4LnN0YXJ0dXAuZGVmYXVsdFJlYWR5KCk7CiAgICAgIH0KICAgICAgY29uc3QgYnJvd3NlckFkYXB0b3IgPSBNYXRoSmF4LnN0YXJ0dXAuY29uc3RydWN0b3JzLmJyb3dzZXJBZGFwdG9yOwogICAgICBjb25zdCBvcmlnaW5hbEJyb3dzZXJBZGFwdG9yID0gTWF0aEpheC5fPy5hZGFwdG9ycz8uYnJvd3NlckFkYXB0b3I/LmJyb3dzZXJBZGFwdG9yOwogICAgICBpZiAoIW9yaWdpbmFsQnJvd3NlckFkYXB0b3IgfHwgYnJvd3NlckFkYXB0b3IgIT09IG9yaWdpbmFsQnJvd3NlckFkYXB0b3IpIHsKICAgICAgICByZXR1cm4gTWF0aEpheC5zdGFydHVwLmRlZmF1bHRSZWFkeSgpOwogICAgICB9CiAgICAgIE1hdGhKYXguc3RhcnR1cC5yZWdpc3RlckNvbnN0cnVjdG9yKCdjdG1PcGFxdWVXb3JrZXJBZGFwdG9yJywgZnVuY3Rpb24gKCkgewogICAgICAgIGNvbnN0IGFkYXB0b3IgPSBicm93c2VyQWRhcHRvcihNYXRoSmF4LmNvbmZpZy5icm93c2VyQWRhcHRvcik7CiAgICAgICAgYWRhcHRvci5jcmVhdGVXb3JrZXIgPSBhc3luYyBmdW5jdGlvbiAobGlzdGVuZXIsIG9wdGlvbnMpIHsKICAgICAgICAgIGlmIChjb2kpIGF3YWl0IHBhcmVudFBlcm1pc3Npb24oKTsKICAgICAgICAgIGNvbnN0IGZpbGUgPSBvcHRpb25zLnBhdGggKyAnLycgKyBvcHRpb25zLndvcmtlcjsKICAgICAgICAgIC8vIFNlcmlhbGl6ZSBjb25maWd1cmF0aW9uIGFzIGRhdGE6IG5vIHN1cHBsaWVkIHZhbHVlIGlzIGV4ZWN1dGFibGUKICAgICAgICAgIC8vIHNvdXJjZS4gVGhpcyBydW5zIE1hdGhKYXgncyBvcmlnaW5hbCBTUkUgd29ya2VyIGFuZCBtYXRobWFwcy4KICAgICAgICAgIGxldCB3b3JrZXJTb3VyY2UgPSBmaWxlOwogICAgICAgICAgaWYgKGNvcnMpIHsKICAgICAgICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlLCB7bW9kZTogJ2NvcnMnLCBjcmVkZW50aWFsczogJ29taXQnfSk7CiAgICAgICAgICAgIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCB3b3JrZXI6ICcgKyByZXNwb25zZS5zdGF0dXMgKyAnICcgKyBmaWxlKTsKICAgICAgICAgICAgLy8gSW1wb3J0IHRoZSB1bmNoYW5nZWQgb2ZmaWNpYWwgd29ya2VyIGJ5dGVzLiBJdHMgYWJzb2x1dGUgbWFwcwogICAgICAgICAgICAvLyBVUkwgc3RpbGwgYmVsb25ncyB0byBNYXRoSmF4OyBmZXRjaCBhbmQgd29ya2VyIGVycm9ycyBwcm9wYWdhdGUuCiAgICAgICAgICAgIHdvcmtlclNvdXJjZSA9ICdkYXRhOnRleHQvamF2YXNjcmlwdDtjaGFyc2V0PXV0Zi04LCcgKyBlbmNvZGVVUklDb21wb25lbnQoYXdhaXQgcmVzcG9uc2UudGV4dCgpKTsKICAgICAgICAgIH0KICAgICAgICAgIGNvbnN0IHNvdXJjZSA9ICdzZWxmLm1hcHMgPSAnICsgSlNPTi5zdHJpbmdpZnkob3B0aW9ucy5tYXBzKSArCiAgICAgICAgICAgICc7IGltcG9ydFNjcmlwdHMoJyArIEpTT04uc3RyaW5naWZ5KHdvcmtlclNvdXJjZSkgKyAnKTsnOwogICAgICAgICAgY29uc3Qgd29ya2VyID0gbmV3IFdvcmtlcignZGF0YTp0ZXh0L2phdmFzY3JpcHQ7Y2hhcnNldD11dGYtOCwnICsgZW5jb2RlVVJJQ29tcG9uZW50KHNvdXJjZSkpOwogICAgICAgICAgd29ya2VyLm9ubWVzc2FnZSA9IGxpc3RlbmVyOwogICAgICAgICAgcmV0dXJuIHdvcmtlcjsKICAgICAgICB9OwogICAgICAgIHJldHVybiBhZGFwdG9yOwogICAgICB9KTsKICAgICAgTWF0aEpheC5zdGFydHVwLnVzZUFkYXB0b3IoJ2N0bU9wYXF1ZVdvcmtlckFkYXB0b3InLCB0cnVlKTsKICAgICAgcmV0dXJuIE1hdGhKYXguc3RhcnR1cC5kZWZhdWx0UmVhZHkoKTsKICAgIH0KICB9KTsKICB3aW5kb3cuTWF0aEpheCA9IGNvbmZpZzsKfSkoKTsK&quot;></script>
+<script id=&quot;MathJax-script&quot; async src=&quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-svg.js&quot;></script>
+<script src=&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraphcore.js&quot;></script>
+<style>@import url(&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraph.css&quot;);</style>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
+</head>
+<body>
+<div id=&quot;JXGde9142c7_d750_7c6e_7b3b_560e5c2b&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<script>(function () {
+  'use strict';
+  const protocol = 'jsxgraph-quarto-assessment';
+  const version = 1;
+  const assessmentId = &quot;discrete-proof&quot;;
+  // BOARDID names the board's container everywhere in the board code (e.g.
+  // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
+  // Set here, so the board code is not changed ('use strict' stays first);
+  // a window property, so page code may still declare its own BOARDID.
+  window.BOARDID = &quot;JXGde9142c7_d750_7c6e_7b3b_560e5c2b&quot;;
+  let registration = null;
 
-</div>
-<script type="module" src="../figures/d8c49d510278f69c/discrete.js"></script>
+  async function svgToPng(dataUri, board) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(board.canvasWidth || image.width || 800));
+        canvas.height = Math.max(1, Math.round(board.canvasHeight || image.height || 600));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      image.onerror = () => reject(new Error('Could not render the JSXGraph board'));
+      image.src = dataUri;
+    });
+  }
+
+  function resolveBoard(spec) {
+    if (spec &amp;&amp; typeof spec.board === 'function') return spec.board();
+    if (spec &amp;&amp; spec.board) return spec.board;
+    const boards = Object.values(JXG.boards || {});
+    return boards.length ? boards[0] : null;
+  }
+
+  // The extension requires JSXGraph 1.14.2 or later and has no workarounds
+  // for older versions (a src_jxg that loads one is used at the user's own risk).
+  try {
+    const v = String(JXG.version).split('.').map((n) => parseInt(n, 10));
+    if (v[0] === 1 &amp;&amp; (v[1] < 14 || (v[1] === 14 &amp;&amp; v[2] < 2))) {
+      console.warn('The jsxgraph Quarto extension requires JSXGraph 1.14.2 or later; this page loads ' + JXG.version + '.');
+    }
+  } catch (error) { /* no version to check */ }
+
+  // JSXGraph's own ResizeObserver resizes each board with its container (a
+  // tab or collapsed block shown, a narrower window), and since 1.14.2 a
+  // board created while hidden gets the view its code asked for when shown.
+  // One gap remains (still open in 1.14.2): on resizing, JSXGraph keeps a
+  // keepaspectratio board's vertical extent and crops the sides when the
+  // container gets narrower than the box. Such a board shows the whole view
+  // its code, the user (zoom, pan) or initBoard set, fitted with one scale
+  // and centred, as initBoard does; its home button (zoom100) shows the whole
+  // initial box the same way.
+  function fit(box, width, height) {  // keeps the direction of each axis
+    const dx = box[2] - box[0], dy = box[1] - box[3];
+    const scale = Math.min(width / Math.abs(dx), height / Math.abs(dy));
+    const hx = Math.sign(dx) * width / (2 * scale), hy = Math.sign(dy) * height / (2 * scale);
+    const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    return [cx - hx, cy + hy, cx + hx, cy - hy];
+  }
+  const finite = (box) => Array.isArray(box) &amp;&amp; box.length === 4 &amp;&amp; box.every(Number.isFinite);
+  const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 1e-9 * Math.max(1, Math.abs(v)));
+  function keepView(board) {
+    const proto = JXG.Board.prototype;
+    let view = board.attr.boundingbox.slice();
+    let shown = board.canvasWidth > 0 &amp;&amp; board.canvasHeight > 0, last = board.getBoundingBox(), own = false;
+    board.setBoundingBox = function (box, keepaspectratio, setZoom) {
+      // zoom100 (the navigation bar's home button) asks for the initial box
+      // with JSXGraph's rule, which may crop it: fit it as initBoard does.
+      if (!own &amp;&amp; keepaspectratio &amp;&amp; setZoom === 'reset' &amp;&amp; box === this.attr.boundingbox &amp;&amp;
+          this.canvasWidth > 0 &amp;&amp; this.canvasHeight > 0) {
+        view = box.slice();
+        own = true;
+        try {
+          proto.setBoundingBox.call(this, fit(view, this.canvasWidth, this.canvasHeight), false, 'reset');
+          this.keepaspectratio = true;
+        } finally { own = false; }
+        last = this.getBoundingBox();
+        return this;
+      }
+      if (!own &amp;&amp; finite(box)) view = box.slice();
+      proto.setBoundingBox.apply(this, arguments);
+      if (!own) last = this.getBoundingBox();
+      return this;
+    };
+    board.resizeContainer = function (w, h, dontset, dontSetBoundingBox) {
+      if (dontSetBoundingBox || !(w > 0 &amp;&amp; h > 0) || !this.keepaspectratio) return proto.resizeContainer.apply(this, arguments);
+      const current = this.getBoundingBox();
+      if (shown &amp;&amp; finite(current) &amp;&amp; !same(current, last)) view = current.slice();  // panned since
+      proto.resizeContainer.call(this, w, h, dontset, true);
+      own = true;
+      try {
+        this.setBoundingBox(fit(view, w, h), false, 'keep');  // keeps the zoom factors
+        this.keepaspectratio = true;
+      } finally { own = false; }
+      shown = true;
+      last = this.getBoundingBox();
+      return this;
+    };
+  }
+  if (JXG.JSXGraph &amp;&amp; typeof JXG.JSXGraph.initBoard === 'function') {
+    const initBoard = JXG.JSXGraph.initBoard;
+    JXG.JSXGraph.initBoard = function () {
+      const board = initBoard.apply(this, arguments);
+      try {
+        if (board.keepaspectratio &amp;&amp; !(board.attr.unitx || board.attr.unity)) keepView(board);
+      } catch (error) { /* keep the board usable */ }
+      return board;
+    };
+  }
+
+  JXG.QuartoAssessment = {
+    register(spec) {
+      registration = typeof spec === 'function' ? { response: spec } : spec;
+      if (!registration || typeof registration.response !== 'function') {
+        throw new TypeError('Assessment registration requires a response function');
+      }
+    }
+  };
+
+  window.addEventListener('message', async (event) => {
+    const message = event.data;
+    if (event.source !== window.parent || !message || message.protocol !== protocol ||
+        message.version !== version || message.assessmentId !== assessmentId) return;
+    // 'layout' is still accepted, but JSXGraph's own resize observer already
+    // sizes the boards when the iframe is shown or resized: nothing to do.
+    if (message.type === 'layout') return;
+    if (message.type !== 'request') return;
+    // Board code may register in a load handler: wait for the page's load
+    // event (MathJax may still be loading), at most a few seconds.
+    if (!registration &amp;&amp; document.readyState !== 'complete') {
+      await new Promise((resolve) => {
+        window.addEventListener('load', resolve, {once: true});
+        setTimeout(resolve, 3000);
+      });
+    }
+
+    const reply = {
+      protocol,
+      version,
+      type: 'response',
+      assessmentId,
+      requestId: message.requestId
+    };
+    try {
+      if (!registration) throw new Error('No JSXGraph assessment response is registered');
+      const raw = await registration.response();
+      reply.payload = JSON.parse(JSON.stringify(raw));
+      if (message.includeAI &amp;&amp; registration.ai) {
+        const aiSpec = registration.ai;
+        const summary = typeof aiSpec.summary === 'function'
+          ? await aiSpec.summary(reply.payload)
+          : aiSpec.summary;
+        reply.ai = {};
+        if (summary !== undefined) reply.ai.summary = summary;
+        if (aiSpec.render) {
+          const board = resolveBoard(registration);
+          if (!board || !board.renderer || typeof board.renderer.dumpToDataURI !== 'function') {
+            throw new Error('No renderable JSXGraph board is available');
+          }
+          reply.ai.image = await svgToPng(board.renderer.dumpToDataURI(false), board);
+        }
+      }
+    } catch (error) {
+      reply.error = error &amp;&amp; error.message ? error.message : String(error);
+    }
+    window.parent.postMessage(reply, '*');
+  });
+})();
+</script>
+<script>(function () {
+  'use strict';
+
+  function merge(base, extra) {
+    return Object.assign({}, base, extra || {});
+  }
+
+  function summarizeGraph(data, options) {
+    data = data || {};
+    options = options || {};
+    var nodes = Array.isArray(data.nodes) ? data.nodes : [];
+    var rawEdges = Array.isArray(data.edges) ? data.edges : [];
+    var vertexIds = nodes.map(function (node) { return node.id; }).sort(function (a, b) { return a - b; });
+    var adjacency = {};
+    vertexIds.forEach(function (id) { adjacency[id] = []; });
+    var edges = rawEdges.map(function (edge) {
+      var source = edge[0];
+      var target = edge[1];
+      if (adjacency[source]) adjacency[source].push(target);
+      if (adjacency[target]) adjacency[target].push(source);
+      return source < target ? [source, target] : [target, source];
+    }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    vertexIds.forEach(function (id) { adjacency[id].sort(function (a, b) { return a - b; }); });
+
+    var visited = {};
+    var components = [];
+    vertexIds.forEach(function (start) {
+      if (visited[start]) return;
+      var component = [];
+      var queue = [start];
+      visited[start] = true;
+      while (queue.length) {
+        var id = queue.shift();
+        component.push(id);
+        adjacency[id].forEach(function (neighbor) {
+          if (!visited[neighbor]) {
+            visited[neighbor] = true;
+            queue.push(neighbor);
+          }
+        });
+      }
+      component.sort(function (a, b) { return a - b; });
+      components.push(component);
+    });
+
+    var summary = {
+      representation: data.representation || 'undirected-graph',
+      vertexCount: vertexIds.length,
+      edgeCount: edges.length,
+      vertexIds: vertexIds,
+      edges: edges,
+      degrees: vertexIds.map(function (id) { return { vertex: id, degree: adjacency[id].length }; }),
+      connected: components.length === 1,
+      componentCount: components.length,
+      components: components,
+      isolatedVertices: vertexIds.filter(function (id) { return adjacency[id].length === 0; }),
+      cycleRank: edges.length - vertexIds.length + components.length
+    };
+    if (options.feedbackPolicy !== undefined) {
+      summary.feedbackPolicy = String(options.feedbackPolicy);
+    }
+    if (options.extra &amp;&amp; typeof options.extra === 'object') {
+      summary.extra = options.extra;
+    }
+    return summary;
+  }
+
+  function createGraphEditor(options) {
+    options = options || {};
+    var board = options.board;
+    if (!board || typeof board.create !== 'function') {
+      throw new TypeError('Graph editor requires a JSXGraph board');
+    }
+
+    var labels = merge({
+      deleteSelected: 'Delete selected',
+      clearGraph: 'Clear graph',
+      showControls: 'Show controls',
+      hideControls: 'Hide controls'
+    }, options.labels);
+    var instructions = options.instructions || [
+      'Click empty space to add a vertex.',
+      'Click two vertices to add or remove their edge.',
+      'Drag a vertex to move it.',
+      'Select a vertex, then choose Delete selected to remove it.'
+    ];
+    var pointAttributes = merge({
+      size: 6,
+      fixed: false,
+      showInfobox: false,
+      highlight: false
+    }, options.pointAttributes);
+    var edgeAttributes = merge({
+      strokeColor: '#475569',
+      strokeWidth: 3,
+      fixed: true,
+      highlight: false
+    }, options.edgeAttributes);
+    var normalStyle = merge({ fillColor: '#2563eb', strokeColor: '#1d4ed8' }, options.normalStyle);
+    var selectedStyle = merge({ fillColor: '#f59e0b', strokeColor: '#92400e' }, options.selectedStyle);
+    // Read the view when a click happens: a board started while hidden has no
+    // valid view yet, and resizing may change it.
+    function editableBottom() {
+      return options.editableBottom === undefined ? board.getBoundingBox()[3] + 0.9 : Number(options.editableBottom);
+    }
+    var vertices = [];
+    var edges = [];
+    var selectedVertex = null;
+    var pointerStart = null;
+    var nextVertexId = 1;
+    var controlsVisible = false;
+    var clickToleranceSquared = 36;
+
+    function setSelected(vertex) {
+      if (selectedVertex) selectedVertex.point.setAttribute(normalStyle);
+      selectedVertex = vertex;
+      if (selectedVertex) selectedVertex.point.setAttribute(selectedStyle);
+      board.update();
+    }
+
+    function addVertex(x, y) {
+      x = Number(x);
+      y = Number(y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        throw new TypeError('Vertex coordinates must be finite numbers');
+      }
+      var vertex = { id: nextVertexId++ };
+      vertex.point = board.create('point', [x, y], merge(pointAttributes, merge(normalStyle, {
+        name: String(vertex.id)
+      })));
+      vertices.push(vertex);
+      setSelected(null);
+      return vertex.id;
+    }
+
+    function findVertex(id) {
+      return vertices.find(function (vertex) { return vertex.id === id; }) || null;
+    }
+
+    function edgeKey(a, b) {
+      return a.id < b.id ? a.id + ':' + b.id : b.id + ':' + a.id;
+    }
+
+    function toggleEdgeVertices(a, b) {
+      if (!a || !b || a === b) return false;
+      var key = edgeKey(a, b);
+      var index = edges.findIndex(function (edge) { return edge.key === key; });
+      if (index >= 0) {
+        board.removeObject(edges[index].segment);
+        edges.splice(index, 1);
+        setSelected(null);
+        return false;
+      }
+      edges.push({
+        key: key,
+        source: a,
+        target: b,
+        segment: board.create('segment', [a.point, b.point], edgeAttributes)
+      });
+      setSelected(null);
+      return true;
+    }
+
+    function toggleEdge(sourceId, targetId) {
+      var source = findVertex(sourceId);
+      var target = findVertex(targetId);
+      if (!source || !target) throw new Error('Cannot connect an unknown vertex');
+      return toggleEdgeVertices(source, target);
+    }
+
+    function handleVertexClick(vertex) {
+      if (!selectedVertex) setSelected(vertex);
+      else if (selectedVertex === vertex) setSelected(null);
+      else toggleEdgeVertices(selectedVertex, vertex);
+    }
+
+    function deleteSelected() {
+      if (!selectedVertex) return false;
+      var doomed = selectedVertex;
+      edges.slice().forEach(function (edge) {
+        if (edge.source === doomed || edge.target === doomed) {
+          board.removeObject(edge.segment);
+          edges.splice(edges.indexOf(edge), 1);
+        }
+      });
+      board.removeObject(doomed.point);
+      vertices.splice(vertices.indexOf(doomed), 1);
+      selectedVertex = null;
+      board.update();
+      return true;
+    }
+
+    function clear() {
+      setSelected(null);
+      edges.forEach(function (edge) { board.removeObject(edge.segment); });
+      vertices.forEach(function (vertex) { board.removeObject(vertex.point); });
+      edges = [];
+      vertices = [];
+      nextVertexId = 1;
+      board.update();
+    }
+
+    function response() {
+      return {
+        representation: 'undirected-graph',
+        nodes: vertices.map(function (vertex) {
+          return {
+            id: vertex.id,
+            x: Number(vertex.point.X().toFixed(4)),
+            y: Number(vertex.point.Y().toFixed(4))
+          };
+        }),
+        edges: edges.map(function (edge) { return [edge.source.id, edge.target.id]; })
+      };
+    }
+
+    var panel = document.createElement('div');
+    panel.setAttribute('role', 'note');
+    panel.setAttribute('aria-label', 'Graph editor controls');
+    panel.setAttribute('data-graph-editor-control', 'true');
+    panel.style.cssText = [
+      'position:absolute', 'top:48px', 'right:12px', 'z-index:20',
+      'display:none', 'width:min(270px,calc(100% - 24px))',
+      'box-sizing:border-box', 'padding:10px 12px', 'border:1px solid #94a3b8',
+      'border-radius:7px', 'background:rgba(255,255,255,0.96)',
+      'color:#1e293b', 'font:14px/1.35 sans-serif', 'box-shadow:0 3px 12px rgba(15,23,42,0.18)'
+    ].join(';');
+    var list = document.createElement('ol');
+    list.style.cssText = 'margin:0;padding-left:1.35rem';
+    instructions.forEach(function (instruction) {
+      var item = document.createElement('li');
+      item.textContent = instruction;
+      list.appendChild(item);
+    });
+    panel.appendChild(list);
+    board.containerObj.style.position = board.containerObj.style.position || 'relative';
+    board.containerObj.appendChild(panel);
+
+    var controlBar = document.createElement('div');
+    controlBar.setAttribute('data-graph-editor-control', 'true');
+    controlBar.style.cssText = [
+      'position:absolute', 'left:12px', 'bottom:10px', 'z-index:20',
+      'display:flex', 'gap:8px', 'flex-wrap:wrap', 'font:14px/1.2 sans-serif'
+    ].join(';');
+    board.containerObj.appendChild(controlBar);
+
+    function createControl(label, handler) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.style.cssText = [
+        'padding:6px 10px', 'border:1px solid #94a3b8', 'border-radius:5px',
+        'background:#fff', 'color:#1e293b', 'cursor:pointer'
+      ].join(';');
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        handler();
+      });
+      controlBar.appendChild(button);
+      return button;
+    }
+
+    var toggleButton;
+    function showControls(show) {
+      controlsVisible = show === undefined ? !controlsVisible : !!show;
+      panel.style.display = controlsVisible ? 'block' : 'none';
+      if (toggleButton) toggleButton.textContent = controlsVisible ? labels.hideControls : labels.showControls;
+      board.update();
+      return controlsVisible;
+    }
+
+    createControl(labels.deleteSelected, deleteSelected);
+    createControl(labels.clearGraph, clear);
+    toggleButton = createControl(labels.showControls, function () { showControls(); });
+
+    function isControlEvent(event) {
+      return !!(event.target &amp;&amp; event.target.closest &amp;&amp;
+        event.target.closest('button, input, [data-graph-editor-control]'));
+    }
+
+    function vertexAt(screen) {
+      for (var i = vertices.length - 1; i >= 0; i--) {
+        if (vertices[i].point.hasPoint(screen[0], screen[1])) return vertices[i];
+      }
+      return null;
+    }
+
+    function userPosition(screen) {
+      var width = board.containerObj.clientWidth || board.canvasWidth;
+      var height = board.containerObj.clientHeight || board.canvasHeight;
+      var bounds = board.getBoundingBox();
+      if (Number.isFinite(width) &amp;&amp; width > 0 &amp;&amp; Number.isFinite(height) &amp;&amp; height > 0 &amp;&amp; bounds.every(Number.isFinite)) {
+        return [
+          bounds[0] + screen[0] / width * (bounds[2] - bounds[0]),
+          bounds[1] - screen[1] / height * (bounds[1] - bounds[3])
+        ];
+      }
+      var coords = new JXG.Coords(JXG.COORDS_BY_SCREEN, screen, board);
+      return [coords.usrCoords[1], coords.usrCoords[2]];
+    }
+
+    board.on('down', function (event) {
+      pointerStart = null;
+      if (isControlEvent(event)) return;
+      var screen = board.getMousePosition(event);
+      pointerStart = {
+        screen: screen,
+        vertex: vertexAt(screen)
+      };
+    });
+
+    board.on('up', function (event) {
+      if (!pointerStart || isControlEvent(event)) {
+        pointerStart = null;
+        return;
+      }
+      var screen = board.getMousePosition(event);
+      var dx = screen[0] - pointerStart.screen[0];
+      var dy = screen[1] - pointerStart.screen[1];
+      if (dx * dx + dy * dy <= clickToleranceSquared) {
+        if (pointerStart.vertex) {
+          handleVertexClick(pointerStart.vertex);
+        } else if (!vertexAt(screen)) {
+        var position = userPosition(screen);
+        if (position[1] > editableBottom()) addVertex(position[0], position[1]);
+        }
+      }
+      pointerStart = null;
+    });
+
+    board.containerObj.setAttribute('data-graph-editor-ready', 'true');
+
+    if (options.controlsInitiallyVisible) showControls(true);
+
+    var api = {
+      board: board,
+      addVertex: addVertex,
+      toggleEdge: toggleEdge,
+      deleteSelected: deleteSelected,
+      clear: clear,
+      response: response,
+      summarize: function (summaryOptions) { return summarizeGraph(response(), summaryOptions); },
+      showControls: showControls,
+      register: function (spec) {
+        if (!JXG.QuartoAssessment || typeof JXG.QuartoAssessment.register !== 'function') {
+          throw new Error('Graph editor registration requires the Quarto assessment bridge');
+        }
+        JXG.QuartoAssessment.register(merge(spec, { board: board, response: response }));
+        return api;
+      }
+    };
+    return api;
+  }
+
+  function createBoard(options) {
+    options = options || {};
+    var container = options.container || document.querySelector('.jxgbox');
+    if (!container) throw new Error('Graph editor could not find its JSXGraph container');
+    var board = JXG.JSXGraph.initBoard(container.id, merge({
+      boundingbox: [-5, 4, 5, -4],
+      axis: false,
+      pan: { enabled: false },
+      zoom: { enabled: false },
+      showNavigation: false,
+      showCopyright: false
+    }, options.boardAttributes));
+    var editor = createGraphEditor(merge(options, { board: board }));
+
+    function resizeToVisibleContainer() {
+      var width = container.clientWidth;
+      var height = container.clientHeight;
+      if (!(width > 0 &amp;&amp; height > 0) || typeof board.resizeContainer !== 'function') return false;
+      if (Math.abs((board.canvasWidth || 0) - width) > 1 ||
+          Math.abs((board.canvasHeight || 0) - height) > 1) {
+        // Keep the container fluid (CSS size): fixing it in px would stop it
+        // following the iframe on narrow screens.
+        board.resizeContainer(width, height, true);
+        if (typeof board.fullUpdate === 'function') board.fullUpdate();
+      }
+      return true;
+    }
+
+    editor.resize = resizeToVisibleContainer;
+    if (typeof ResizeObserver !== 'undefined') {
+      var observer = new ResizeObserver(resizeToVisibleContainer);
+      observer.observe(container);
+      editor.resizeObserver = observer;
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        resizeToVisibleContainer();
+        requestAnimationFrame(resizeToVisibleContainer);
+      });
+    }
+    resizeToVisibleContainer();
+    return editor;
+  }
+
+  JXG.QuartoGraphEditor = {
+    create: createGraphEditor,
+    createBoard: createBoard,
+    summarize: summarizeGraph
+  };
+})();
+
+</script>
+<script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
+// from left to right (0–320) and downwards. The controls stay above the drawing.
+const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
+const board = JXG.JSXGraph.initBoard(&quot;JXGde9142c7_d750_7c6e_7b3b_560e5c2b&quot;, {
+    boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
+    pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
+    keyboard: {enabled: false}
+});
+board.suspendUpdate();
+const fixed = {fixed: true, highlight: false};
+function label(x, y, value, color = ink) {
+    return board.create(&quot;text&quot;, [x, -y, value], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;middle&quot;, parse: false,
+        strokeColor: color, fontSize: () => Math.min(20, board.unitX * 16),
+        cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
+    });
+}
+function circle(x, y, radius, fill, stroke = ink) {
+    return board.create(&quot;circle&quot;, [[x, -y], radius], {
+        ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
+    });
+}
+function ring(n, radius) {
+    return Array.from({length: n}, (_, i) => {
+        const a = 2 * Math.PI * i / n;
+        return [160 + radius * Math.sin(a), 148 - radius * Math.cos(a)];
+    });
+}
+function edge([x, y], [u, v], color, width, visible) {
+    board.create(&quot;segment&quot;, [[x, -y], [u, -v]], {
+        ...fixed, layer: 2, strokeColor: color, strokeWidth: width, visible
+    });
+}
+
+const controls = [];
+function button(title, action) {
+    const pos = {x: 0, y: 0};
+    const control = board.create(&quot;button&quot;, [() => pos.x, () => pos.y, title, action],
+        {...fixed, anchorX: &quot;left&quot;, anchorY: &quot;middle&quot;, fontSize: 15});
+    const node = control.rendNodeButton;
+    Object.assign(node.style, {
+        color: &quot;#164255&quot;, background: &quot;white&quot;, border: &quot;1px solid #527383&quot;,
+        borderRadius: &quot;5px&quot;, padding: &quot;0 9px&quot;, height: &quot;44px&quot;, width: &quot;max-content&quot;,
+        fontFamily: &quot;system-ui&quot;, fontVariantNumeric: &quot;tabular-nums&quot;
+    });
+    controls.push({node, pos});
+    return node;
+}
+function toggle(node, name, value) {
+    node.textContent = name + &quot; = &quot; + value;
+    node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
+}
+
+function present(height, message) {
+    board.create(&quot;polygon&quot;, [[0, 0], [320, 0], [320, -height], [0, -height]], {
+        ...fixed, layer: 0, vertices: {visible: false}, borders: {visible: false},
+        fillOpacity: 1, fillColor: &quot;#f3f8f8&quot;
+    });
+    const status = board.create(&quot;text&quot;, [160, -height, message], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;top&quot;, parse: false, fontSize: 16,
+        strokeColor: ink, cssStyle: &quot;width:100vw;box-sizing:border-box;white-space:normal;&quot; +
+            &quot;padding:8px 12px;background:#fff5ee;border-left:4px solid #ae320d;font:16px/1.45 system-ui&quot;
+    });
+    status.rendNode.setAttribute(&quot;role&quot;, &quot;status&quot;);
+    status.rendNode.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+    board.containerObj.lang = &quot;nb&quot;;
+    board.unsuspendUpdate();
+
+    // A hidden Quarto tab has no width until it is first opened.
+    function layout() {
+        const w = board.containerObj.clientWidth, h = board.containerObj.clientHeight;
+        if (!w || !h) return;
+        let left = 4, top = 6;
+        for (const {node, pos} of controls) {
+            if (left + node.offsetWidth + 4 > w) {
+                left = 4;
+                top += 52;
+            }
+            pos.x = left;
+            pos.y = top + 22;
+            left += node.offsetWidth + 8;
+        }
+        const header = top + 54;
+        const scale = Math.min(1.36, w / 320, (h - header - status.rendNode.offsetHeight - 6) / height);
+        const margin = (w / scale - 320) / 2;
+        for (const {pos} of controls) {
+            pos.x = pos.x / scale - margin;
+            pos.y = (header - pos.y) / scale;
+        }
+        board.resizeContainer(w, h, true, true);
+        board.setBoundingBox([-margin, header / scale, 320 + margin, (header - h) / scale]);
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(board.containerObj);
+    observer.observe(status.rendNode);
+    layout();
+}
+
+
+
+const cells = [[1, 0], [1, 1], [0, 1]];
+const hasReader = row => row.some(Boolean);
+const readsAll = j => cells.every(row => row[j]);
+const answer = value => value ? &quot;Ja&quot; : &quot;Nei&quot;;
+label(261, 24, &quot;Minst én&quot;);
+label(34, 184, &quot;Alle&quot;);
+[102, 182].forEach((x, j) => {
+    label(x, 24, &quot;XY&quot;[j]);
+    label(x, 184, () => answer(readsAll(j)));
+});
+cells.forEach((row, i) => {
+    const y = 60 + i*40;
+    label(34, y, &quot;ABC&quot;[i]);
+    label(261, y, () => answer(hasReader(row)));
+    row.forEach((value, j) => {
+        const name = &quot;ABC&quot;[i] + &quot; · &quot; + &quot;XY&quot;[j];
+        const control = button(&quot;&quot;, () => {
+            row[j] ^= 1;
+            toggle(control, name, row[j]);
+        });
+        toggle(control, name, value);
+        circle(102 + 80*j, y, 16, () => row[j] ? teal : &quot;white&quot;);
+        label(102 + 80*j, y, () => String(row[j]), () => row[j] ? &quot;white&quot; : ink);
+    });
+});
+present(210, () => &quot;Leser for hver fil? &quot; + answer(cells.every(hasReader)) +
+                   &quot;. Én leser for alle? &quot; + answer([0, 1].some(readsAll)) + &quot;.&quot;);</script>
+</body>
+</html>" class="" name="iframeJXGde9142c7_d750_7c6e_7b3b_560e5c2b" style="width:415.0px; height:415px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-proof" sandbox="allow-scripts"></iframe>
 <p>A kan åpnes med X, B med begge og C med Y. Det finnes altså et program for hver fil. Likevel mangler X støtte for C, og Y mangler støtte for A. Ingen av dem klarer alle tre alene. Trykk på <strong>C · X</strong> for å gi X støtte for C. Hvilket av de to svarene under tabellen endrer seg?</p>
 </section>
 <section id="hva-får-vi-velge-først" class="level3">
@@ -687,7 +1403,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <p>Oppgave 5–7 er valgfrie og hører til <a href="#proofs">fordypningen om bevis</a>. I oppgave 8 og 9 kan du følge pilene med blyanten. Velg <strong>Sjekk</strong> for å kontrollere tallene. Selve begrunnelsen skriver du på papiret.</p>
 <section id="rett-domene" class="level4">
 <h4 class="anchored" data-anchor-id="rett-domene">1. Rett domene</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="discrete-proof-hand-domain" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall vitner&quot;,&quot;Minste vitne&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-domain&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;1. Rett domene&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-domain" data-ctm-runtime-id="ctm-block-5" data-ctm-save="true" data-ctm-source="b39971ecb1f9eb33" data-fields="[&quot;math-exercise-1-f1&quot;,&quot;math-exercise-1-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="discrete-proof-hand-domain" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall vitner&quot;,&quot;Minste vitne&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-domain&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;1. Rett domene&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-domain" data-ctm-runtime-id="ctm-block-6" data-ctm-save="true" data-ctm-source="b39971ecb1f9eb33" data-fields="[&quot;math-exercise-1-f1&quot;,&quot;math-exercise-1-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-proof-hand-domain-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Domenet, altså tallene du kan velge \(x\) fra, er alle heltall fra og med \(-4\) til og med 4. Hvert tall som gjør \(x^2&amp;gt;8\) sant, er et vitne. Hvor mange vitner finnes det? <input type=&quot;text&quot; id=&quot;math-exercise-1-f1&quot; aria-label=&quot;Antall vitner&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvilket er det minste? <input type=&quot;text&quot; id=&quot;math-exercise-1-f2&quot; aria-label=&quot;Minste vitne&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Domenet, altså tallene du kan velge \(x\) fra, er alle heltall fra og med \(-4\) til og med 4. Hvert tall som gjør \(x^2&gt;8\) sant, er et vitne. Hvor mange vitner finnes det? <input type="text" id="math-exercise-1-f1" aria-label="Antall vitner" data-answer="4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvilket er det minste? <input type="text" id="math-exercise-1-f2" aria-label="Minste vitne" data-answer="-4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -705,7 +1421,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="bytt-rekkefølge" class="level4">
 <h4 class="anchored" data-anchor-id="bytt-rekkefølge">2. Bytt rekkefølge</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-2" data-label="discrete-proof-hand-order" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rader med vitne&quot;,&quot;Felles vitner&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-order&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;2. Bytt rekkefølge&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-order" data-ctm-runtime-id="ctm-block-6" data-ctm-save="true" data-ctm-source="0a12810e88a0ebc5" data-fields="[&quot;math-exercise-2-f1&quot;,&quot;math-exercise-2-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-2" data-label="discrete-proof-hand-order" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rader med vitne&quot;,&quot;Felles vitner&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-order&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;2. Bytt rekkefølge&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-order" data-ctm-runtime-id="ctm-block-7" data-ctm-save="true" data-ctm-source="0a12810e88a0ebc5" data-fields="[&quot;math-exercise-2-f1&quot;,&quot;math-exercise-2-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-proof-hand-order-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Både \(x\) og \(y\) velges fra \(\{1,2,3,4\}\). La \(P(x,y)\) bety at \(x+y=5\). Tegn en tabell med en rad per \(x\) og en kolonne per \(y\). Hvor mange verdier av \(x\) har minst én passende \(y\)? <input type=&quot;text&quot; id=&quot;math-exercise-2-f1&quot; aria-label=&quot;Rader med vitne&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvor mange verdier av \(y\) passer til alle \(x\)? <input type=&quot;text&quot; id=&quot;math-exercise-2-f2&quot; aria-label=&quot;Felles vitner&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Bruk kvantorer til å skrive «for hver \(x\) finnes det en passende \(y\)» og «det finnes en \(y\) som passer til alle \(x\)»."><p class="math-question-prose">Både \(x\) og \(y\) velges fra \(\{1,2,3,4\}\). La \(P(x,y)\) bety at \(x+y=5\). Tegn en tabell med en rad per \(x\) og en kolonne per \(y\). Hvor mange verdier av \(x\) har minst én passende \(y\)? <input type="text" id="math-exercise-2-f1" aria-label="Rader med vitne" data-answer="4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvor mange verdier av \(y\) passer til alle \(x\)? <input type="text" id="math-exercise-2-f2" aria-label="Felles vitner" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Bruk kvantorer til å skrive «for hver \(x\) finnes det en passende \(y\)» og «det finnes en \(y\) som passer til alle \(x\)».</p></div>
 
 <div class="math-exercise-controls">
@@ -723,7 +1439,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="neger-en-implikasjon" class="level4">
 <h4 class="anchored" data-anchor-id="neger-en-implikasjon">3. Neger en implikasjon</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-3" data-label="discrete-proof-hand-negation" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall moteksempler&quot;,&quot;Minste moteksempel&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-negation&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;3. Neger en implikasjon&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-negation" data-ctm-runtime-id="ctm-block-7" data-ctm-save="true" data-ctm-source="27f5c3bc338763c2" data-fields="[&quot;math-exercise-3-f1&quot;,&quot;math-exercise-3-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-3" data-label="discrete-proof-hand-negation" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall moteksempler&quot;,&quot;Minste moteksempel&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-negation&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;3. Neger en implikasjon&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-negation" data-ctm-runtime-id="ctm-block-8" data-ctm-save="true" data-ctm-source="27f5c3bc338763c2" data-fields="[&quot;math-exercise-3-f1&quot;,&quot;math-exercise-3-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-proof-hand-negation-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="La \(n\) være et heltall fra og med 0 til og med 8. Påstanden er at for alle slike \(n\) gjelder «hvis \(n&amp;gt;2\), så er \(n^2&amp;gt;16\)», altså \(n&amp;gt;2\to n^2&amp;gt;16\). Hva må til for at hele påstanden er usann? Skriv denne negasjonen uten å bruke pil. Hvor mange verdier av \(n\) gir et moteksempel? <input type=&quot;text&quot; id=&quot;math-exercise-3-f1&quot; aria-label=&quot;Antall moteksempler&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hva er det minste av disse tallene? <input type=&quot;text&quot; id=&quot;math-exercise-3-f2&quot; aria-label=&quot;Minste moteksempel&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">La \(n\) være et heltall fra og med 0 til og med 8. Påstanden er at for alle slike \(n\) gjelder «hvis \(n&gt;2\), så er \(n^2&gt;16\)», altså \(n&gt;2\to n^2&gt;16\). Hva må til for at hele påstanden er usann? Skriv denne negasjonen uten å bruke pil. Hvor mange verdier av \(n\) gir et moteksempel? <input type="text" id="math-exercise-3-f1" aria-label="Antall moteksempler" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hva er det minste av disse tallene? <input type="text" id="math-exercise-3-f2" aria-label="Minste moteksempel" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -741,7 +1457,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="direkte-bevis" class="level4">
 <h4 class="anchored" data-anchor-id="direkte-bevis">4. Direkte bevis</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-4" data-label="discrete-proof-hand-direct" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Tall i parentesen&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-direct&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;4. Direkte bevis&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-direct" data-ctm-runtime-id="ctm-block-8" data-ctm-save="true" data-ctm-source="7d8ce21765a54914" data-fields="[&quot;math-exercise-4-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-4" data-label="discrete-proof-hand-direct" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Tall i parentesen&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-direct&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;4. Direkte bevis&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-direct" data-ctm-runtime-id="ctm-block-9" data-ctm-save="true" data-ctm-source="7d8ce21765a54914" data-fields="[&quot;math-exercise-4-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="discrete-proof-hand-direct-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Velg et heltall \(k\) og sett \(n=2k+1\). Legg sammen \(n\) og det neste oddetallet. Skriv summen som \(2(2k+c)\). Hva er \(c\)? <input type=&quot;text&quot; id=&quot;math-exercise-4-f1&quot; aria-label=&quot;Tall i parentesen&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvorfor viser denne utregningen at summen alltid er partall?"><p class="math-question-prose">Velg et heltall \(k\) og sett \(n=2k+1\). Legg sammen \(n\) og det neste oddetallet. Skriv summen som \(2(2k+c)\). Hva er \(c\)? <input type="text" id="math-exercise-4-f1" aria-label="Tall i parentesen" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvorfor viser denne utregningen at summen alltid er partall?</p></div>
 
 <div class="math-exercise-controls">
@@ -759,7 +1475,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="bevis-ved-tilfeller" class="level4">
 <h4 class="anchored" data-anchor-id="bevis-ved-tilfeller">5. Bevis ved tilfeller</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-5" data-label="discrete-proof-hand-cases" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rest ved partall&quot;,&quot;Rest ved oddetall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-cases&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;5. Bevis ved tilfeller&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-cases" data-ctm-runtime-id="ctm-block-9" data-ctm-save="true" data-ctm-source="d9e2fc19257d297a" data-fields="[&quot;math-exercise-5-f1&quot;,&quot;math-exercise-5-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-5" data-label="discrete-proof-hand-cases" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rest ved partall&quot;,&quot;Rest ved oddetall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-cases&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;5. Bevis ved tilfeller&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-cases" data-ctm-runtime-id="ctm-block-10" data-ctm-save="true" data-ctm-source="d9e2fc19257d297a" data-fields="[&quot;math-exercise-5-f1&quot;,&quot;math-exercise-5-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-proof-hand-cases-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Vis at \(n^2+n+2\) er partall for alle heltall \(n\). Hvilken rest får du når du deler uttrykket på 2 med \(n=2k\)? <input type=&quot;text&quot; id=&quot;math-exercise-5-f1&quot; aria-label=&quot;Rest ved partall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvilken rest får du med \(n=2k+1\)? <input type=&quot;text&quot; id=&quot;math-exercise-5-f2&quot; aria-label=&quot;Rest ved oddetall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Forklar hvorfor disse to tilfellene dekker alle heltall."><p class="math-question-prose">Vis at \(n^2+n+2\) er partall for alle heltall \(n\). Hvilken rest får du når du deler uttrykket på 2 med \(n=2k\)? <input type="text" id="math-exercise-5-f1" aria-label="Rest ved partall" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvilken rest får du med \(n=2k+1\)? <input type="text" id="math-exercise-5-f2" aria-label="Rest ved oddetall" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Forklar hvorfor disse to tilfellene dekker alle heltall.</p></div>
 
 <div class="math-exercise-controls">
@@ -777,7 +1493,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="kontraposisjon" class="level4">
 <h4 class="anchored" data-anchor-id="kontraposisjon">6. Kontraposisjon</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-6" data-label="discrete-proof-hand-contra" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Rest ved oddetall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-contra&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Kontraposisjon&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-contra" data-ctm-runtime-id="ctm-block-10" data-ctm-save="true" data-ctm-source="febb482cbcdaed88" data-fields="[&quot;math-exercise-6-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-6" data-label="discrete-proof-hand-contra" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Rest ved oddetall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-contra&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Kontraposisjon&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-contra" data-ctm-runtime-id="ctm-block-11" data-ctm-save="true" data-ctm-source="febb482cbcdaed88" data-fields="[&quot;math-exercise-6-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="discrete-proof-hand-contra-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="La \(n\) være et heltall. Vi vil vise at hvis \(3n+4\) er partall, er også \(n\) partall. Skriv den kontrapositive påstanden ved å bytte om forutsetning og konklusjon og negere begge. Sett så \(n=2k+1\) for et heltall \(k\). Hvilken rest får du når du deler \(3n+4\) på 2? <input type=&quot;text&quot; id=&quot;math-exercise-6-f1&quot; aria-label=&quot;Rest ved oddetall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Forklar hvordan dette avgjør saken."><p class="math-question-prose">La \(n\) være et heltall. Vi vil vise at hvis \(3n+4\) er partall, er også \(n\) partall. Skriv den kontrapositive påstanden ved å bytte om forutsetning og konklusjon og negere begge. Sett så \(n=2k+1\) for et heltall \(k\). Hvilken rest får du når du deler \(3n+4\) på 2? <input type="text" id="math-exercise-6-f1" aria-label="Rest ved oddetall" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Forklar hvordan dette avgjør saken.</p></div>
 
 <div class="math-exercise-controls">
@@ -795,7 +1511,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="motsigelse" class="level4">
 <h4 class="anchored" data-anchor-id="motsigelse">7. Motsigelse</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-7" data-label="discrete-proof-hand-absurd" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall heltall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-absurd&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;7. Motsigelse&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-absurd" data-ctm-runtime-id="ctm-block-11" data-ctm-save="true" data-ctm-source="2c9d9498ac728bd4" data-fields="[&quot;math-exercise-7-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-7" data-label="discrete-proof-hand-absurd" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall heltall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-absurd&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;7. Motsigelse&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-absurd" data-ctm-runtime-id="ctm-block-12" data-ctm-save="true" data-ctm-source="2c9d9498ac728bd4" data-fields="[&quot;math-exercise-7-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="discrete-proof-hand-absurd-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Anta at det finnes et heltall \(n\) med \(n^2=20\). La \(\lvert n\rvert\) være avstanden fra \(n\) til 0 på tallinjen. Hva skjer med kvadratet hvis \(\lvert n\rvert\le4\)? Hva hvis \(\lvert n\rvert\ge5\)? Forklar hvorfor du får en motsigelse i begge tilfeller. Hvor mange heltall oppfyller ligningen? <input type=&quot;text&quot; id=&quot;math-exercise-7-f1&quot; aria-label=&quot;Antall heltall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Anta at det finnes et heltall \(n\) med \(n^2=20\). La \(\lvert n\rvert\) være avstanden fra \(n\) til 0 på tallinjen. Hva skjer med kvadratet hvis \(\lvert n\rvert\le4\)? Hva hvis \(\lvert n\rvert\ge5\)? Forklar hvorfor du får en motsigelse i begge tilfeller. Hvor mange heltall oppfyller ligningen? <input type="text" id="math-exercise-7-f1" aria-label="Antall heltall" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -813,7 +1529,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="lokalt-valg" class="level4">
 <h4 class="anchored" data-anchor-id="lokalt-valg">8. Lokalt valg</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-8" data-label="discrete-proof-hand-reach" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Med utgang&quot;,&quot;Kan nå 4&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-reach&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;8. Lokalt valg&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-reach" data-ctm-runtime-id="ctm-block-12" data-ctm-save="true" data-ctm-source="51315b8097510be1" data-fields="[&quot;math-exercise-8-f1&quot;,&quot;math-exercise-8-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-8" data-label="discrete-proof-hand-reach" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Med utgang&quot;,&quot;Kan nå 4&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-hand-reach&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;8. Lokalt valg&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-hand-reach" data-ctm-runtime-id="ctm-block-13" data-ctm-save="true" data-ctm-source="51315b8097510be1" data-fields="[&quot;math-exercise-8-f1&quot;,&quot;math-exercise-8-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-proof-hand-reach-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Du kan stå på ett av fire steder, kalt tilstand 1, 2, 3 og 4. Hvert steg følger én av pilene \(1\to2\), \(2\to1\), \(3\to2\), \(3\to4\) og \(4\to3\). Det finnes ingen andre piler. Hvor mange tilstander har minst én pil ut? <input type=&quot;text&quot; id=&quot;math-exercise-8-f1&quot; aria-label=&quot;Med utgang&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Fra hvor mange kan du nå 4 på null eller flere steg? <input type=&quot;text&quot; id=&quot;math-exercise-8-f2&quot; aria-label=&quot;Kan nå 4&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Tegn en ring rundt en gruppe tilstander du aldri kommer ut av."><p class="math-question-prose">Du kan stå på ett av fire steder, kalt tilstand 1, 2, 3 og 4. Hvert steg følger én av pilene \(1\to2\), \(2\to1\), \(3\to2\), \(3\to4\) og \(4\to3\). Det finnes ingen andre piler. Hvor mange tilstander har minst én pil ut? <input type="text" id="math-exercise-8-f1" aria-label="Med utgang" data-answer="4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Fra hvor mange kan du nå 4 på null eller flere steg? <input type="text" id="math-exercise-8-f2" aria-label="Kan nå 4" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Tegn en ring rundt en gruppe tilstander du aldri kommer ut av.</p></div>
 
 <div class="math-exercise-controls">
@@ -831,7 +1547,7 @@ Gå i dybden · Hva om et verktøy svikter?
 </section>
 <section id="fra-start-til-mål" class="level4">
 <h4 class="anchored" data-anchor-id="fra-start-til-mål">9. Fra start til mål</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-9" data-label="discrete-proof-arrows" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall startformater&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-arrows&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;9. Fra start til mål&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-arrows" data-ctm-runtime-id="ctm-block-13" data-ctm-save="true" data-ctm-source="6775c07579df9ada" data-fields="[&quot;math-exercise-9-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-9" data-label="discrete-proof-arrows" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall startformater&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-arrows&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;9. Fra start til mål&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-arrows" data-ctm-runtime-id="ctm-block-14" data-ctm-save="true" data-ctm-source="6775c07579df9ada" data-fields="[&quot;math-exercise-9-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="discrete-proof-arrows-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="En fil kan skifte format bare langs pilene \(A\to B\), \(B\to A\), \(C\to D\) og \(D\to C\). Fra hvor mange av de fire formatene kan du nå \(D\) med høyst to steg? <input type=&quot;text&quot; id=&quot;math-exercise-9-f1&quot; aria-label=&quot;Antall startformater&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Tell også med et startformat der du allerede er i mål."><p class="math-question-prose">En fil kan skifte format bare langs pilene \(A\to B\), \(B\to A\), \(C\to D\) og \(D\to C\). Fra hvor mange av de fire formatene kan du nå \(D\) med høyst to steg? <input type="text" id="math-exercise-9-f1" aria-label="Antall startformater" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Tell også med et startformat der du allerede er i mål.</p></div>
 
 <div class="math-exercise-controls">
@@ -860,7 +1576,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="et-predikat" class="level4">
 <h4 class="anchored" data-anchor-id="et-predikat">1. Et predikat</h4>
 <p>Et predikat gir et ja- eller nei-svar når du setter inn en verdi. La <code>partall(n)</code> fortelle om heltallet <code>n</code> er et partall. Gi tilbake <code>True</code> for partall og <code>False</code> for oddetall. <code>n % 2</code> gir resten når du deler på 2.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-even" data-ctm-runtime-id="ctm-block-14" data-ctm-source="3205d9814a7dd162" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-even" data-ctm-runtime-id="ctm-block-15" data-ctm-source="3205d9814a7dd162" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -872,7 +1588,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="alle-må-være-klare" class="level4">
 <h4 class="anchored" data-anchor-id="alle-må-være-klare">2. Alle må være klare</h4>
 <p>Hver maskin melder <code>True</code> hvis den er klar, ellers <code>False</code>. Bruk <code>all</code> i <code>klare(rad)</code> slik at funksjonen gir <code>True</code> akkurat når alle i listen er klare. Hva hvis listen er tom?</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-forall" data-ctm-runtime-id="ctm-block-15" data-ctm-source="3a445a2ec6da931e" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-forall" data-ctm-runtime-id="ctm-block-16" data-ctm-source="3a445a2ec6da931e" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -884,7 +1600,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="en-ledig-time" class="level4">
 <h4 class="anchored" data-anchor-id="en-ledig-time">3. En ledig time</h4>
 <p>I en kalender betyr <code>True</code> at en time er ledig og <code>False</code> at den er opptatt. Bruk <code>any</code> i <code>ledig(rad)</code> slik at funksjonen gir <code>True</code> hvis du finner minst én ledig time og <code>False</code> ellers.</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-exists" data-ctm-runtime-id="ctm-block-16" data-ctm-source="2f47bcabadc3916b" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-exists" data-ctm-runtime-id="ctm-block-17" data-ctm-source="2f47bcabadc3916b" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -896,7 +1612,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="ikke-alle" class="level4">
 <h4 class="anchored" data-anchor-id="ikke-alle">4. Ikke alle</h4>
 <p>Hver verdi i <code>rad</code> er <code>True</code> for en klar maskin og <code>False</code> for en som ikke er klar. Nå sjekker <code>mangler(rad)</code> om ingen er klare. Endre den slik at den gir <code>True</code> hvis minst én maskin ikke er klar. Hvilken rad skiller de to spørsmålene?</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-negation" data-ctm-runtime-id="ctm-block-17" data-ctm-source="fca5f91294124541" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-negation" data-ctm-runtime-id="ctm-block-18" data-ctm-source="fca5f91294124541" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -908,7 +1624,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="valg-for-hver-rad" class="level4">
 <h4 class="anchored" data-anchor-id="valg-for-hver-rad">5. Valg for hver rad</h4>
 <p><code>tabell</code> er en liste av lister. Hver indre liste er en rad som viser hvilke programmer som kan lese én fil. <code>True</code> betyr at programmet kan lese filen. Nå ser <code>dekket(tabell)</code> etter en rad med bare <code>True</code>. Endre den slik at den gir <code>True</code> akkurat når hver rad har minst én <code>True</code>. Tenk gjennom forskjellen på en tom tabell og en tabell med én tom rad.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-nested" data-ctm-runtime-id="ctm-block-18" data-ctm-source="1fa09515e7a77bbc" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="discrete-proof-nested" data-ctm-runtime-id="ctm-block-19" data-ctm-source="1fa09515e7a77bbc" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -920,7 +1636,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <section id="sorter-tilfellene" class="level4">
 <h4 class="anchored" data-anchor-id="sorter-tilfellene">6. Sorter tilfellene</h4>
 <p>Både <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span> kan være 1 eller 2. Les fra venstre mot høyre, med <span class="math inline">\(\forall\)</span> for «for alle» og <span class="math inline">\(\exists\)</span> for «det finnes minst én». Velger du <span class="math inline">\(y\)</span> én gang eller på nytt for hvert <span class="math inline">\(x\)</span>? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.</p>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-10" data-label="discrete-proof-sort" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-sort&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Sorter tilfellene\nBåde \\(x\\) og \\(y\\) kan være 1 eller 2. Les fra venstre mot høyre, med \\(\\forall\\) for «for alle» og \\(\\exists\\) for «det finnes minst én». Velger du \\(y\\) én gang eller på nytt for hvert \\(x\\)? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-sort" data-ctm-runtime-id="ctm-block-19" data-ctm-save="true" data-ctm-source="86b39ef7c3eced65" data-parsons="[{&quot;answer&quot;:&quot;{\&quot;Sann\&quot;: [a, c, e], \&quot;Usann\&quot;: [b, d, f]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:2,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Sann&quot;,&quot;Usann&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;a&quot;,&quot;text&quot;:&quot;$\\forall x\\,\\exists y:\\ x=y$&quot;},{&quot;key&quot;:&quot;b&quot;,&quot;text&quot;:&quot;$\\exists y\\,\\forall x:\\ x=y$&quot;},{&quot;key&quot;:&quot;c&quot;,&quot;text&quot;:&quot;$\\exists x:\\ x>1$&quot;},{&quot;key&quot;:&quot;d&quot;,&quot;text&quot;:&quot;$\\forall x:\\ x>1$&quot;},{&quot;key&quot;:&quot;e&quot;,&quot;text&quot;:&quot;$\\exists y\\,\\forall x:\\ x\\le y$&quot;},{&quot;key&quot;:&quot;f&quot;,&quot;text&quot;:&quot;$\\exists x:\\ x<1$&quot;}],&quot;name&quot;:&quot;valg&quot;,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-10" data-label="discrete-proof-sort" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-proof-sort&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Sorter tilfellene\nBåde \\(x\\) og \\(y\\) kan være 1 eller 2. Les fra venstre mot høyre, med \\(\\forall\\) for «for alle» og \\(\\exists\\) for «det finnes minst én». Velger du \\(y\\) én gang eller på nytt for hvert \\(x\\)? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-proof-sort" data-ctm-runtime-id="ctm-block-20" data-ctm-save="true" data-ctm-source="86b39ef7c3eced65" data-parsons="[{&quot;answer&quot;:&quot;{\&quot;Sann\&quot;: [a, c, e], \&quot;Usann\&quot;: [b, d, f]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:2,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Sann&quot;,&quot;Usann&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;a&quot;,&quot;text&quot;:&quot;$\\forall x\\,\\exists y:\\ x=y$&quot;},{&quot;key&quot;:&quot;b&quot;,&quot;text&quot;:&quot;$\\exists y\\,\\forall x:\\ x=y$&quot;},{&quot;key&quot;:&quot;c&quot;,&quot;text&quot;:&quot;$\\exists x:\\ x>1$&quot;},{&quot;key&quot;:&quot;d&quot;,&quot;text&quot;:&quot;$\\forall x:\\ x>1$&quot;},{&quot;key&quot;:&quot;e&quot;,&quot;text&quot;:&quot;$\\exists y\\,\\forall x:\\ x\\le y$&quot;},{&quot;key&quot;:&quot;f&quot;,&quot;text&quot;:&quot;$\\exists x:\\ x<1$&quot;}],&quot;name&quot;:&quot;valg&quot;,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
 <div id="discrete-proof-sort-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Legg hvert kort i riktig kolonne.<br>
 <br>
 <div class=&quot;math-parsons&quot; id=&quot;math-exercise-10-parsons-valg&quot; data-parsons-name=&quot;valg&quot;><ul class=&quot;math-parsons-static&quot;><li>\(\forall x\,\exists y:\ x=y\)</li><li>\(\exists y\,\forall x:\ x=y\)</li><li>\(\exists x:\ x&amp;gt;1\)</li><li>\(\forall x:\ x&amp;gt;1\)</li><li>\(\exists y\,\forall x:\ x\le y\)</li><li>\(\exists x:\ x&amp;lt;1\)</li></ul></div>">Legg hvert kort i riktig kolonne.<br>
@@ -959,7 +1675,7 @@ Gå i dybden · Hva om et verktøy svikter?
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imag2024","exercises":[{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-domain","order":5,"quiz":"by-hand","runtimeId":"ctm-block-5","save":true,"source":"b39971ecb1f9eb33"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-order","order":6,"quiz":"by-hand","runtimeId":"ctm-block-6","save":true,"source":"0a12810e88a0ebc5"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-negation","order":7,"quiz":"by-hand","runtimeId":"ctm-block-7","save":true,"source":"27f5c3bc338763c2"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-direct","order":8,"quiz":"by-hand","runtimeId":"ctm-block-8","save":true,"source":"7d8ce21765a54914"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-cases","order":9,"quiz":"by-hand","runtimeId":"ctm-block-9","save":true,"source":"d9e2fc19257d297a"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-contra","order":10,"quiz":"by-hand","runtimeId":"ctm-block-10","save":true,"source":"febb482cbcdaed88"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-absurd","order":11,"quiz":"by-hand","runtimeId":"ctm-block-11","save":true,"source":"2c9d9498ac728bd4"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-reach","order":12,"quiz":"by-hand","runtimeId":"ctm-block-12","save":true,"source":"51315b8097510be1"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-arrows","order":13,"quiz":"by-hand","runtimeId":"ctm-block-13","save":true,"source":"6775c07579df9ada"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-even","order":14,"quiz":"basic-python","runtimeId":"ctm-block-14","save":true,"source":"3205d9814a7dd162"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-forall","order":15,"quiz":"basic-python","runtimeId":"ctm-block-15","save":true,"source":"3a445a2ec6da931e"},{"component":"pyodide-interaktiv","id":"discrete-proof-readers","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"fd88855d521e2c9f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-exists","order":16,"quiz":"basic-python","runtimeId":"ctm-block-16","save":true,"source":"2f47bcabadc3916b"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-negation","order":17,"quiz":"basic-python","runtimeId":"ctm-block-17","save":true,"source":"fca5f91294124541"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-readers","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"beada7af1fa0eaac"},{"component":"pyodide-interaktiv","id":"discrete-proof-actions","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"618b1a69f50e65e0"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-nested","order":18,"quiz":"basic-python","runtimeId":"ctm-block-18","save":true,"source":"1fa09515e7a77bbc"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-actions","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"19dd984c29395b76"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-sort","order":19,"quiz":"basic-python","runtimeId":"ctm-block-19","save":true,"source":"86b39ef7c3eced65"},{"component":"pyodide-interaktiv","id":"discrete-proof-witness","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"fd2c4934e8d52162"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-witness","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"614840ba5858064e"},{"component":"pyodide-interaktiv","id":"discrete-proof-tools","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"2a9e3f2469d01348"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-tools","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"581b5d76a9ba17fa"},{"component":"pyodide-interaktiv","id":"discrete-proof-debug","order":24,"quiz":"basic-python","runtimeId":"ctm-runtime-24","save":true,"source":"899040fae5e03747"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-debug","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"a6de10f8799c8a29"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"by-hand","title":"3.5 Regn for hånd"},{"id":"basic-python","title":"3.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imag2024","exercises":[{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-domain","order":6,"quiz":"by-hand","runtimeId":"ctm-block-6","save":true,"source":"b39971ecb1f9eb33"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-order","order":7,"quiz":"by-hand","runtimeId":"ctm-block-7","save":true,"source":"0a12810e88a0ebc5"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-negation","order":8,"quiz":"by-hand","runtimeId":"ctm-block-8","save":true,"source":"27f5c3bc338763c2"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-direct","order":9,"quiz":"by-hand","runtimeId":"ctm-block-9","save":true,"source":"7d8ce21765a54914"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-cases","order":10,"quiz":"by-hand","runtimeId":"ctm-block-10","save":true,"source":"d9e2fc19257d297a"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-contra","order":11,"quiz":"by-hand","runtimeId":"ctm-block-11","save":true,"source":"febb482cbcdaed88"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-absurd","order":12,"quiz":"by-hand","runtimeId":"ctm-block-12","save":true,"source":"2c9d9498ac728bd4"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-hand-reach","order":13,"quiz":"by-hand","runtimeId":"ctm-block-13","save":true,"source":"51315b8097510be1"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-arrows","order":14,"quiz":"by-hand","runtimeId":"ctm-block-14","save":true,"source":"6775c07579df9ada"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-even","order":15,"quiz":"basic-python","runtimeId":"ctm-block-15","save":true,"source":"3205d9814a7dd162"},{"component":"pyodide-interaktiv","id":"discrete-proof-readers","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"fd88855d521e2c9f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-forall","order":16,"quiz":"basic-python","runtimeId":"ctm-block-16","save":true,"source":"3a445a2ec6da931e"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-readers","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"beada7af1fa0eaac"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-exists","order":17,"quiz":"basic-python","runtimeId":"ctm-block-17","save":true,"source":"2f47bcabadc3916b"},{"component":"pyodide-interaktiv","id":"discrete-proof-actions","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"618b1a69f50e65e0"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-negation","order":18,"quiz":"basic-python","runtimeId":"ctm-block-18","save":true,"source":"fca5f91294124541"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-actions","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"19dd984c29395b76"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-proof-nested","order":19,"quiz":"basic-python","runtimeId":"ctm-block-19","save":true,"source":"1fa09515e7a77bbc"},{"component":"pyodide-interaktiv","id":"discrete-proof-witness","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"fd2c4934e8d52162"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-proof-sort","order":20,"quiz":"basic-python","runtimeId":"ctm-block-20","save":true,"source":"86b39ef7c3eced65"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-witness","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"614840ba5858064e"},{"component":"pyodide-interaktiv","id":"discrete-proof-tools","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"2a9e3f2469d01348"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-tools","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"581b5d76a9ba17fa"},{"component":"pyodide-interaktiv","id":"discrete-proof-debug","order":24,"quiz":"basic-python","runtimeId":"ctm-runtime-24","save":true,"source":"899040fae5e03747"},{"component":"pyodide-interaktiv","id":"extra:discrete-proof-debug","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"a6de10f8799c8a29"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"by-hand","title":"3.5 Regn for hånd"},{"id":"basic-python","title":"3.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"math-exercise-discrete-proof-arrows":["sympy"],"math-exercise-discrete-proof-hand-absurd":["sympy"],"math-exercise-discrete-proof-hand-cases":["sympy"],"math-exercise-discrete-proof-hand-contra":["sympy"],"math-exercise-discrete-proof-hand-direct":["sympy"],"math-exercise-discrete-proof-hand-domain":["sympy"],"math-exercise-discrete-proof-hand-negation":["sympy"],"math-exercise-discrete-proof-hand-order":["sympy"],"math-exercise-discrete-proof-hand-reach":["sympy"]},"packages":["sympy"],"release":"0.28.3","v":1}</script>
 

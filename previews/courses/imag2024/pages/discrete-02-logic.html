@@ -238,9 +238,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-02-logic.html" data-version="c74d7d1e0a41d56d" data-build="1798633905935"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-02-logic.html" data-version="77021fc66a7ecd26" data-build="1798637854444"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -515,10 +515,731 @@ F &amp;= p\lor(q\land\neg s)
 <p>Les det som står i parentesen først. I <span class="math inline">\(K\)</span> spør vi om minst én har godkjent, og så sjekker vi sperren. I <span class="math inline">\(F\)</span> gjelder sperren bare for Bos godkjenning. Hva skjer da hvis Ada har sagt ja?</p>
 <p>En <strong>sannhetstabell</strong> viser alle kombinasjonene av sant og usant og hva hvert uttrykk gir. Tre valg med to muligheter hver gir <span class="math inline">\(2\cdot 2\cdot 2=8\)</span> rader. I de to siste kolonnene betyr 1 «legg ut rapporten» og 0 «hold den tilbake».</p>
 <p>Start med 000. Trykk på <strong>Ada</strong> og så på <strong>Sperre</strong>. Nå er rad 101 markert. Hva står det i kolonnene <span class="math inline">\(K\)</span> og <span class="math inline">\(F\)</span>? Tegnet <span class="math inline">\(\ne\)</span> markerer radene der svarene er ulike.</p>
-<div class="lesson-figure" data-discrete="logic">
+<iframe title="Sannhetstabell" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<script src=&quot;data:text/javascript;base64,Z2xvYmFsVGhpcy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA9e3Byb3RvY29sOiJjdG0tY29pLWZyYW1lLXN0YXJ0dXAiLHZlcnNpb246MX07Ci8vIExvYWQgYmVmb3JlIHRoZSBvcmlnaW5hbCBNYXRoSmF4IDQgYnJvd3NlciBjb21wb25lbnQuIFRoaXMgZmlsZSBjb25maWd1cmVzCi8vIE1hdGhKYXg7IGl0IGRlbGliZXJhdGVseSBuZWl0aGVyIGxvYWRzIG5vciByZXBsYWNlcyB0aGUgdmVuZG9yIHNjcmlwdC4KLy8gQWN0aXZhdGlvbiBpbiBKU1hHcmFwaCBpcyBnYXRlZCBvbiBhIHN1cHBvcnRlZCBwcmUtbG9hZGVyIGhvb2suCihmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwogIGlmIChzZWxmLm9yaWdpbiAhPT0gJ251bGwnKSByZXR1cm47CiAgY29uc3QgY29uZmlnID0gd2luZG93Lk1hdGhKYXggfHwge307CiAgY29uc3Qgc3RhcnR1cCA9IGNvbmZpZy5zdGFydHVwIHx8IHt9OwogIC8vIEF1dGhvcmVkIHN0YXJ0dXAgY29kZS9hZGFwdG9ycyBvd24gdGhlaXIgbGlmZWN5Y2xlIGFuZCB0cmFuc3BvcnQuIExlYXZlCiAgLy8gdGhlaXIgY29uZmlndXJhdGlvbiBpbnRhY3QgcmF0aGVyIHRoYW4gc2lsZW50bHkgcmVwbGFjaW5nIHRoYXQgYmVoYXZpb3IuCiAgaWYgKHN0YXJ0dXAucmVhZHkgIT09IHVuZGVmaW5lZCB8fAogICAgICAoc3RhcnR1cC5hZGFwdG9yICE9IG51bGwgJiYgc3RhcnR1cC5hZGFwdG9yICE9PSAnYnJvd3NlckFkYXB0b3InKSkgcmV0dXJuOwogIC8vIE9ubHkgdGhlIHBhY2thZ2UgcHJvZHVjZXIgdGhhdCBhbHNvIGVtaXRzIHRoZSBwYXJlbnQgY29vcmRpbmF0b3Igc2V0cwogIC8vIHRoaXMgY2FwYWJpbGl0eS4gUGxhaW4vY3VzdG9tIHN0YW5kYWxvbmUgcHJlLWxvYWRlcnMga2VlcCBuYXRpdmUgdGltaW5nLgogIGNvbnN0IGNvaSA9IHdpbmRvdy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA7CiAgbGV0IHBlcm1pc3Npb247CiAgZnVuY3Rpb24gcGFyZW50UGVybWlzc2lvbigpIHsKICAgIGlmIChwZXJtaXNzaW9uKSByZXR1cm4gcGVybWlzc2lvbjsKICAgIGlmIChjb2kucHJvdG9jb2wgIT09ICdjdG0tY29pLWZyYW1lLXN0YXJ0dXAnIHx8IGNvaS52ZXJzaW9uICE9PSAxCiAgICAgICAgfHwgIXdpbmRvdy5wYXJlbnQgfHwgd2luZG93LnBhcmVudCA9PT0gd2luZG93KSB0aHJvdyBuZXcgRXJyb3IoJ0ludmFsaWQgQ1RNIGZyYW1lIHN0YXJ0dXAgY2FwYWJpbGl0eScpOwogICAgY29uc3QgcGFyZW50ID0gd2luZG93LnBhcmVudDsKICAgIGNvbnN0IG5vbmNlID0gQXJyYXkuZnJvbShjcnlwdG8uZ2V0UmFuZG9tVmFsdWVzKG5ldyBVaW50MzJBcnJheSg0KSksCiAgICAgICh2YWx1ZSkgPT4gdmFsdWUudG9TdHJpbmcoMTYpLnBhZFN0YXJ0KDgsICcwJykpLmpvaW4oJycpOwogICAgcGVybWlzc2lvbiA9IG5ldyBQcm9taXNlKChyZXNvbHZlLCByZWplY3QpID0+IHsKICAgICAgZnVuY3Rpb24gcmVjZWl2ZShldmVudCkgewogICAgICAgIGNvbnN0IGRhdGEgPSBldmVudC5kYXRhOwogICAgICAgIGlmIChldmVudC5zb3VyY2UgIT09IHBhcmVudCB8fCAhZGF0YSB8fCBkYXRhLnByb3RvY29sICE9PSBjb2kucHJvdG9jb2wKICAgICAgICAgICAgfHwgZGF0YS52ZXJzaW9uICE9PSBjb2kudmVyc2lvbiB8fCBkYXRhLm5vbmNlICE9PSBub25jZQogICAgICAgICAgICB8fCAoZGF0YS50eXBlICE9PSAnYWxsb3cnICYmIGRhdGEudHlwZSAhPT0gJ2Vycm9yJykpIHJldHVybjsKICAgICAgICB3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIHJlY2VpdmUpOwogICAgICAgIGlmIChkYXRhLnR5cGUgPT09ICdhbGxvdycpIHJlc29sdmUoKTsKICAgICAgICBlbHNlIHJlamVjdChuZXcgRXJyb3IoJ0NUTSBmcmFtZSB3b3JrZXIgc3RhcnR1cCBkZWNpc2lvbiBmYWlsZWQnKSk7CiAgICAgIH0KICAgICAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCByZWNlaXZlKTsKICAgICAgcGFyZW50LnBvc3RNZXNzYWdlKHtwcm90b2NvbDogY29pLnByb3RvY29sLCB2ZXJzaW9uOiBjb2kudmVyc2lvbiwgdHlwZTogJ3JlcXVlc3QnLCBub25jZX0sICcqJyk7CiAgICB9KTsKICAgIHJldHVybiBwZXJtaXNzaW9uOwogIH0KICAvLyBTdGF0aWMgaG9zdHMgc3VjaCBhcyBHaXRIdWIgUGFnZXMgZXhwb3NlIENPUlMgYnV0IGNhbm5vdCBzdXBwbHkgQ09SUC4KICAvLyBUaGlzIGV4cGxpY2l0IGNvbnN1bWVyIG9wdGlvbiBhZGRzIENPUlMgcmVxdWVzdHM7IHRoZSBkZWZhdWx0IHRyYW5zcG9ydAogIC8vIGFuZCBhdXRob3JlZCBsb2FkZXJzIGtlZXAgdGhlaXIgZXhpc3Rpbmcgb3duZXJzaGlwLgogIGNvbnN0IGNvcnMgPSBkb2N1bWVudC5jdXJyZW50U2NyaXB0Py5nZXRBdHRyaWJ1dGUoJ2RhdGEtY3RtLW1hdGhqYXgtdHJhbnNwb3J0JykgPT09ICdjb3JzJzsKICBpZiAoY29ycyAmJiBjb25maWcubG9hZGVyPy5yZXF1aXJlID09IG51bGwpIHsKICAgIGNvbmZpZy5sb2FkZXIgPSBPYmplY3QuYXNzaWduKHt9LCBjb25maWcubG9hZGVyLCB7CiAgICAgIHJlcXVpcmUoZmlsZSkgewogICAgICAgIHJldHVybiBuZXcgUHJvbWlzZSgocmVzb2x2ZSwgcmVqZWN0KSA9PiB7CiAgICAgICAgICBjb25zdCBzY3JpcHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzY3JpcHQnKTsKICAgICAgICAgIHNjcmlwdC5zcmMgPSBmaWxlOwogICAgICAgICAgc2NyaXB0LmNoYXJzZXQgPSAnVVRGLTgnOwogICAgICAgICAgc2NyaXB0LmNyb3NzT3JpZ2luID0gJ2Fub255bW91cyc7CiAgICAgICAgICBzY3JpcHQub25sb2FkID0gcmVzb2x2ZTsKICAgICAgICAgIHNjcmlwdC5vbmVycm9yID0gKCkgPT4gcmVqZWN0KG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCBjb21wb25lbnQ6ICcgKyBmaWxlKSk7CiAgICAgICAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKHNjcmlwdCk7CiAgICAgICAgfSk7CiAgICAgIH0KICAgIH0pOwogIH0KICBjb25maWcuc3RhcnR1cCA9IE9iamVjdC5hc3NpZ24oe30sIHN0YXJ0dXAsIHsKICAgIHJlYWR5KCkgewogICAgICAvLyBBbm90aGVyIGNvbXBvbmVudCBjYW4gc2VsZWN0IGFuIGFkYXB0b3IgYWZ0ZXIgdGhpcyBwcmUtbG9hZGVyIHJhbi4KICAgICAgaWYgKE1hdGhKYXguY29uZmlnLnN0YXJ0dXAuYWRhcHRvciAhPT0gJ2Jyb3dzZXJBZGFwdG9yJykgewogICAgICAgIHJldHVybiBNYXRoSmF4LnN0YXJ0dXAuZGVmYXVsdFJlYWR5KCk7CiAgICAgIH0KICAgICAgY29uc3QgYnJvd3NlckFkYXB0b3IgPSBNYXRoSmF4LnN0YXJ0dXAuY29uc3RydWN0b3JzLmJyb3dzZXJBZGFwdG9yOwogICAgICBjb25zdCBvcmlnaW5hbEJyb3dzZXJBZGFwdG9yID0gTWF0aEpheC5fPy5hZGFwdG9ycz8uYnJvd3NlckFkYXB0b3I/LmJyb3dzZXJBZGFwdG9yOwogICAgICBpZiAoIW9yaWdpbmFsQnJvd3NlckFkYXB0b3IgfHwgYnJvd3NlckFkYXB0b3IgIT09IG9yaWdpbmFsQnJvd3NlckFkYXB0b3IpIHsKICAgICAgICByZXR1cm4gTWF0aEpheC5zdGFydHVwLmRlZmF1bHRSZWFkeSgpOwogICAgICB9CiAgICAgIE1hdGhKYXguc3RhcnR1cC5yZWdpc3RlckNvbnN0cnVjdG9yKCdjdG1PcGFxdWVXb3JrZXJBZGFwdG9yJywgZnVuY3Rpb24gKCkgewogICAgICAgIGNvbnN0IGFkYXB0b3IgPSBicm93c2VyQWRhcHRvcihNYXRoSmF4LmNvbmZpZy5icm93c2VyQWRhcHRvcik7CiAgICAgICAgYWRhcHRvci5jcmVhdGVXb3JrZXIgPSBhc3luYyBmdW5jdGlvbiAobGlzdGVuZXIsIG9wdGlvbnMpIHsKICAgICAgICAgIGlmIChjb2kpIGF3YWl0IHBhcmVudFBlcm1pc3Npb24oKTsKICAgICAgICAgIGNvbnN0IGZpbGUgPSBvcHRpb25zLnBhdGggKyAnLycgKyBvcHRpb25zLndvcmtlcjsKICAgICAgICAgIC8vIFNlcmlhbGl6ZSBjb25maWd1cmF0aW9uIGFzIGRhdGE6IG5vIHN1cHBsaWVkIHZhbHVlIGlzIGV4ZWN1dGFibGUKICAgICAgICAgIC8vIHNvdXJjZS4gVGhpcyBydW5zIE1hdGhKYXgncyBvcmlnaW5hbCBTUkUgd29ya2VyIGFuZCBtYXRobWFwcy4KICAgICAgICAgIGxldCB3b3JrZXJTb3VyY2UgPSBmaWxlOwogICAgICAgICAgaWYgKGNvcnMpIHsKICAgICAgICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlLCB7bW9kZTogJ2NvcnMnLCBjcmVkZW50aWFsczogJ29taXQnfSk7CiAgICAgICAgICAgIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCB3b3JrZXI6ICcgKyByZXNwb25zZS5zdGF0dXMgKyAnICcgKyBmaWxlKTsKICAgICAgICAgICAgLy8gSW1wb3J0IHRoZSB1bmNoYW5nZWQgb2ZmaWNpYWwgd29ya2VyIGJ5dGVzLiBJdHMgYWJzb2x1dGUgbWFwcwogICAgICAgICAgICAvLyBVUkwgc3RpbGwgYmVsb25ncyB0byBNYXRoSmF4OyBmZXRjaCBhbmQgd29ya2VyIGVycm9ycyBwcm9wYWdhdGUuCiAgICAgICAgICAgIHdvcmtlclNvdXJjZSA9ICdkYXRhOnRleHQvamF2YXNjcmlwdDtjaGFyc2V0PXV0Zi04LCcgKyBlbmNvZGVVUklDb21wb25lbnQoYXdhaXQgcmVzcG9uc2UudGV4dCgpKTsKICAgICAgICAgIH0KICAgICAgICAgIGNvbnN0IHNvdXJjZSA9ICdzZWxmLm1hcHMgPSAnICsgSlNPTi5zdHJpbmdpZnkob3B0aW9ucy5tYXBzKSArCiAgICAgICAgICAgICc7IGltcG9ydFNjcmlwdHMoJyArIEpTT04uc3RyaW5naWZ5KHdvcmtlclNvdXJjZSkgKyAnKTsnOwogICAgICAgICAgY29uc3Qgd29ya2VyID0gbmV3IFdvcmtlcignZGF0YTp0ZXh0L2phdmFzY3JpcHQ7Y2hhcnNldD11dGYtOCwnICsgZW5jb2RlVVJJQ29tcG9uZW50KHNvdXJjZSkpOwogICAgICAgICAgd29ya2VyLm9ubWVzc2FnZSA9IGxpc3RlbmVyOwogICAgICAgICAgcmV0dXJuIHdvcmtlcjsKICAgICAgICB9OwogICAgICAgIHJldHVybiBhZGFwdG9yOwogICAgICB9KTsKICAgICAgTWF0aEpheC5zdGFydHVwLnVzZUFkYXB0b3IoJ2N0bU9wYXF1ZVdvcmtlckFkYXB0b3InLCB0cnVlKTsKICAgICAgcmV0dXJuIE1hdGhKYXguc3RhcnR1cC5kZWZhdWx0UmVhZHkoKTsKICAgIH0KICB9KTsKICB3aW5kb3cuTWF0aEpheCA9IGNvbmZpZzsKfSkoKTsK&quot;></script>
+<script id=&quot;MathJax-script&quot; async src=&quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-svg.js&quot;></script>
+<script src=&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraphcore.js&quot;></script>
+<style>@import url(&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraph.css&quot;);</style>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
+</head>
+<body>
+<div id=&quot;JXG335b788f_ce38_e3e6_c3c3_bdf1fd02&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<script>(function () {
+  'use strict';
+  const protocol = 'jsxgraph-quarto-assessment';
+  const version = 1;
+  const assessmentId = &quot;discrete-logic&quot;;
+  // BOARDID names the board's container everywhere in the board code (e.g.
+  // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
+  // Set here, so the board code is not changed ('use strict' stays first);
+  // a window property, so page code may still declare its own BOARDID.
+  window.BOARDID = &quot;JXG335b788f_ce38_e3e6_c3c3_bdf1fd02&quot;;
+  let registration = null;
 
-</div>
-<script type="module" src="../figures/d8c49d510278f69c/discrete.js"></script>
+  async function svgToPng(dataUri, board) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(board.canvasWidth || image.width || 800));
+        canvas.height = Math.max(1, Math.round(board.canvasHeight || image.height || 600));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      image.onerror = () => reject(new Error('Could not render the JSXGraph board'));
+      image.src = dataUri;
+    });
+  }
+
+  function resolveBoard(spec) {
+    if (spec &amp;&amp; typeof spec.board === 'function') return spec.board();
+    if (spec &amp;&amp; spec.board) return spec.board;
+    const boards = Object.values(JXG.boards || {});
+    return boards.length ? boards[0] : null;
+  }
+
+  // The extension requires JSXGraph 1.14.2 or later and has no workarounds
+  // for older versions (a src_jxg that loads one is used at the user's own risk).
+  try {
+    const v = String(JXG.version).split('.').map((n) => parseInt(n, 10));
+    if (v[0] === 1 &amp;&amp; (v[1] < 14 || (v[1] === 14 &amp;&amp; v[2] < 2))) {
+      console.warn('The jsxgraph Quarto extension requires JSXGraph 1.14.2 or later; this page loads ' + JXG.version + '.');
+    }
+  } catch (error) { /* no version to check */ }
+
+  // JSXGraph's own ResizeObserver resizes each board with its container (a
+  // tab or collapsed block shown, a narrower window), and since 1.14.2 a
+  // board created while hidden gets the view its code asked for when shown.
+  // One gap remains (still open in 1.14.2): on resizing, JSXGraph keeps a
+  // keepaspectratio board's vertical extent and crops the sides when the
+  // container gets narrower than the box. Such a board shows the whole view
+  // its code, the user (zoom, pan) or initBoard set, fitted with one scale
+  // and centred, as initBoard does; its home button (zoom100) shows the whole
+  // initial box the same way.
+  function fit(box, width, height) {  // keeps the direction of each axis
+    const dx = box[2] - box[0], dy = box[1] - box[3];
+    const scale = Math.min(width / Math.abs(dx), height / Math.abs(dy));
+    const hx = Math.sign(dx) * width / (2 * scale), hy = Math.sign(dy) * height / (2 * scale);
+    const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    return [cx - hx, cy + hy, cx + hx, cy - hy];
+  }
+  const finite = (box) => Array.isArray(box) &amp;&amp; box.length === 4 &amp;&amp; box.every(Number.isFinite);
+  const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 1e-9 * Math.max(1, Math.abs(v)));
+  function keepView(board) {
+    const proto = JXG.Board.prototype;
+    let view = board.attr.boundingbox.slice();
+    let shown = board.canvasWidth > 0 &amp;&amp; board.canvasHeight > 0, last = board.getBoundingBox(), own = false;
+    board.setBoundingBox = function (box, keepaspectratio, setZoom) {
+      // zoom100 (the navigation bar's home button) asks for the initial box
+      // with JSXGraph's rule, which may crop it: fit it as initBoard does.
+      if (!own &amp;&amp; keepaspectratio &amp;&amp; setZoom === 'reset' &amp;&amp; box === this.attr.boundingbox &amp;&amp;
+          this.canvasWidth > 0 &amp;&amp; this.canvasHeight > 0) {
+        view = box.slice();
+        own = true;
+        try {
+          proto.setBoundingBox.call(this, fit(view, this.canvasWidth, this.canvasHeight), false, 'reset');
+          this.keepaspectratio = true;
+        } finally { own = false; }
+        last = this.getBoundingBox();
+        return this;
+      }
+      if (!own &amp;&amp; finite(box)) view = box.slice();
+      proto.setBoundingBox.apply(this, arguments);
+      if (!own) last = this.getBoundingBox();
+      return this;
+    };
+    board.resizeContainer = function (w, h, dontset, dontSetBoundingBox) {
+      if (dontSetBoundingBox || !(w > 0 &amp;&amp; h > 0) || !this.keepaspectratio) return proto.resizeContainer.apply(this, arguments);
+      const current = this.getBoundingBox();
+      if (shown &amp;&amp; finite(current) &amp;&amp; !same(current, last)) view = current.slice();  // panned since
+      proto.resizeContainer.call(this, w, h, dontset, true);
+      own = true;
+      try {
+        this.setBoundingBox(fit(view, w, h), false, 'keep');  // keeps the zoom factors
+        this.keepaspectratio = true;
+      } finally { own = false; }
+      shown = true;
+      last = this.getBoundingBox();
+      return this;
+    };
+  }
+  if (JXG.JSXGraph &amp;&amp; typeof JXG.JSXGraph.initBoard === 'function') {
+    const initBoard = JXG.JSXGraph.initBoard;
+    JXG.JSXGraph.initBoard = function () {
+      const board = initBoard.apply(this, arguments);
+      try {
+        if (board.keepaspectratio &amp;&amp; !(board.attr.unitx || board.attr.unity)) keepView(board);
+      } catch (error) { /* keep the board usable */ }
+      return board;
+    };
+  }
+
+  JXG.QuartoAssessment = {
+    register(spec) {
+      registration = typeof spec === 'function' ? { response: spec } : spec;
+      if (!registration || typeof registration.response !== 'function') {
+        throw new TypeError('Assessment registration requires a response function');
+      }
+    }
+  };
+
+  window.addEventListener('message', async (event) => {
+    const message = event.data;
+    if (event.source !== window.parent || !message || message.protocol !== protocol ||
+        message.version !== version || message.assessmentId !== assessmentId) return;
+    // 'layout' is still accepted, but JSXGraph's own resize observer already
+    // sizes the boards when the iframe is shown or resized: nothing to do.
+    if (message.type === 'layout') return;
+    if (message.type !== 'request') return;
+    // Board code may register in a load handler: wait for the page's load
+    // event (MathJax may still be loading), at most a few seconds.
+    if (!registration &amp;&amp; document.readyState !== 'complete') {
+      await new Promise((resolve) => {
+        window.addEventListener('load', resolve, {once: true});
+        setTimeout(resolve, 3000);
+      });
+    }
+
+    const reply = {
+      protocol,
+      version,
+      type: 'response',
+      assessmentId,
+      requestId: message.requestId
+    };
+    try {
+      if (!registration) throw new Error('No JSXGraph assessment response is registered');
+      const raw = await registration.response();
+      reply.payload = JSON.parse(JSON.stringify(raw));
+      if (message.includeAI &amp;&amp; registration.ai) {
+        const aiSpec = registration.ai;
+        const summary = typeof aiSpec.summary === 'function'
+          ? await aiSpec.summary(reply.payload)
+          : aiSpec.summary;
+        reply.ai = {};
+        if (summary !== undefined) reply.ai.summary = summary;
+        if (aiSpec.render) {
+          const board = resolveBoard(registration);
+          if (!board || !board.renderer || typeof board.renderer.dumpToDataURI !== 'function') {
+            throw new Error('No renderable JSXGraph board is available');
+          }
+          reply.ai.image = await svgToPng(board.renderer.dumpToDataURI(false), board);
+        }
+      }
+    } catch (error) {
+      reply.error = error &amp;&amp; error.message ? error.message : String(error);
+    }
+    window.parent.postMessage(reply, '*');
+  });
+})();
+</script>
+<script>(function () {
+  'use strict';
+
+  function merge(base, extra) {
+    return Object.assign({}, base, extra || {});
+  }
+
+  function summarizeGraph(data, options) {
+    data = data || {};
+    options = options || {};
+    var nodes = Array.isArray(data.nodes) ? data.nodes : [];
+    var rawEdges = Array.isArray(data.edges) ? data.edges : [];
+    var vertexIds = nodes.map(function (node) { return node.id; }).sort(function (a, b) { return a - b; });
+    var adjacency = {};
+    vertexIds.forEach(function (id) { adjacency[id] = []; });
+    var edges = rawEdges.map(function (edge) {
+      var source = edge[0];
+      var target = edge[1];
+      if (adjacency[source]) adjacency[source].push(target);
+      if (adjacency[target]) adjacency[target].push(source);
+      return source < target ? [source, target] : [target, source];
+    }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    vertexIds.forEach(function (id) { adjacency[id].sort(function (a, b) { return a - b; }); });
+
+    var visited = {};
+    var components = [];
+    vertexIds.forEach(function (start) {
+      if (visited[start]) return;
+      var component = [];
+      var queue = [start];
+      visited[start] = true;
+      while (queue.length) {
+        var id = queue.shift();
+        component.push(id);
+        adjacency[id].forEach(function (neighbor) {
+          if (!visited[neighbor]) {
+            visited[neighbor] = true;
+            queue.push(neighbor);
+          }
+        });
+      }
+      component.sort(function (a, b) { return a - b; });
+      components.push(component);
+    });
+
+    var summary = {
+      representation: data.representation || 'undirected-graph',
+      vertexCount: vertexIds.length,
+      edgeCount: edges.length,
+      vertexIds: vertexIds,
+      edges: edges,
+      degrees: vertexIds.map(function (id) { return { vertex: id, degree: adjacency[id].length }; }),
+      connected: components.length === 1,
+      componentCount: components.length,
+      components: components,
+      isolatedVertices: vertexIds.filter(function (id) { return adjacency[id].length === 0; }),
+      cycleRank: edges.length - vertexIds.length + components.length
+    };
+    if (options.feedbackPolicy !== undefined) {
+      summary.feedbackPolicy = String(options.feedbackPolicy);
+    }
+    if (options.extra &amp;&amp; typeof options.extra === 'object') {
+      summary.extra = options.extra;
+    }
+    return summary;
+  }
+
+  function createGraphEditor(options) {
+    options = options || {};
+    var board = options.board;
+    if (!board || typeof board.create !== 'function') {
+      throw new TypeError('Graph editor requires a JSXGraph board');
+    }
+
+    var labels = merge({
+      deleteSelected: 'Delete selected',
+      clearGraph: 'Clear graph',
+      showControls: 'Show controls',
+      hideControls: 'Hide controls'
+    }, options.labels);
+    var instructions = options.instructions || [
+      'Click empty space to add a vertex.',
+      'Click two vertices to add or remove their edge.',
+      'Drag a vertex to move it.',
+      'Select a vertex, then choose Delete selected to remove it.'
+    ];
+    var pointAttributes = merge({
+      size: 6,
+      fixed: false,
+      showInfobox: false,
+      highlight: false
+    }, options.pointAttributes);
+    var edgeAttributes = merge({
+      strokeColor: '#475569',
+      strokeWidth: 3,
+      fixed: true,
+      highlight: false
+    }, options.edgeAttributes);
+    var normalStyle = merge({ fillColor: '#2563eb', strokeColor: '#1d4ed8' }, options.normalStyle);
+    var selectedStyle = merge({ fillColor: '#f59e0b', strokeColor: '#92400e' }, options.selectedStyle);
+    // Read the view when a click happens: a board started while hidden has no
+    // valid view yet, and resizing may change it.
+    function editableBottom() {
+      return options.editableBottom === undefined ? board.getBoundingBox()[3] + 0.9 : Number(options.editableBottom);
+    }
+    var vertices = [];
+    var edges = [];
+    var selectedVertex = null;
+    var pointerStart = null;
+    var nextVertexId = 1;
+    var controlsVisible = false;
+    var clickToleranceSquared = 36;
+
+    function setSelected(vertex) {
+      if (selectedVertex) selectedVertex.point.setAttribute(normalStyle);
+      selectedVertex = vertex;
+      if (selectedVertex) selectedVertex.point.setAttribute(selectedStyle);
+      board.update();
+    }
+
+    function addVertex(x, y) {
+      x = Number(x);
+      y = Number(y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        throw new TypeError('Vertex coordinates must be finite numbers');
+      }
+      var vertex = { id: nextVertexId++ };
+      vertex.point = board.create('point', [x, y], merge(pointAttributes, merge(normalStyle, {
+        name: String(vertex.id)
+      })));
+      vertices.push(vertex);
+      setSelected(null);
+      return vertex.id;
+    }
+
+    function findVertex(id) {
+      return vertices.find(function (vertex) { return vertex.id === id; }) || null;
+    }
+
+    function edgeKey(a, b) {
+      return a.id < b.id ? a.id + ':' + b.id : b.id + ':' + a.id;
+    }
+
+    function toggleEdgeVertices(a, b) {
+      if (!a || !b || a === b) return false;
+      var key = edgeKey(a, b);
+      var index = edges.findIndex(function (edge) { return edge.key === key; });
+      if (index >= 0) {
+        board.removeObject(edges[index].segment);
+        edges.splice(index, 1);
+        setSelected(null);
+        return false;
+      }
+      edges.push({
+        key: key,
+        source: a,
+        target: b,
+        segment: board.create('segment', [a.point, b.point], edgeAttributes)
+      });
+      setSelected(null);
+      return true;
+    }
+
+    function toggleEdge(sourceId, targetId) {
+      var source = findVertex(sourceId);
+      var target = findVertex(targetId);
+      if (!source || !target) throw new Error('Cannot connect an unknown vertex');
+      return toggleEdgeVertices(source, target);
+    }
+
+    function handleVertexClick(vertex) {
+      if (!selectedVertex) setSelected(vertex);
+      else if (selectedVertex === vertex) setSelected(null);
+      else toggleEdgeVertices(selectedVertex, vertex);
+    }
+
+    function deleteSelected() {
+      if (!selectedVertex) return false;
+      var doomed = selectedVertex;
+      edges.slice().forEach(function (edge) {
+        if (edge.source === doomed || edge.target === doomed) {
+          board.removeObject(edge.segment);
+          edges.splice(edges.indexOf(edge), 1);
+        }
+      });
+      board.removeObject(doomed.point);
+      vertices.splice(vertices.indexOf(doomed), 1);
+      selectedVertex = null;
+      board.update();
+      return true;
+    }
+
+    function clear() {
+      setSelected(null);
+      edges.forEach(function (edge) { board.removeObject(edge.segment); });
+      vertices.forEach(function (vertex) { board.removeObject(vertex.point); });
+      edges = [];
+      vertices = [];
+      nextVertexId = 1;
+      board.update();
+    }
+
+    function response() {
+      return {
+        representation: 'undirected-graph',
+        nodes: vertices.map(function (vertex) {
+          return {
+            id: vertex.id,
+            x: Number(vertex.point.X().toFixed(4)),
+            y: Number(vertex.point.Y().toFixed(4))
+          };
+        }),
+        edges: edges.map(function (edge) { return [edge.source.id, edge.target.id]; })
+      };
+    }
+
+    var panel = document.createElement('div');
+    panel.setAttribute('role', 'note');
+    panel.setAttribute('aria-label', 'Graph editor controls');
+    panel.setAttribute('data-graph-editor-control', 'true');
+    panel.style.cssText = [
+      'position:absolute', 'top:48px', 'right:12px', 'z-index:20',
+      'display:none', 'width:min(270px,calc(100% - 24px))',
+      'box-sizing:border-box', 'padding:10px 12px', 'border:1px solid #94a3b8',
+      'border-radius:7px', 'background:rgba(255,255,255,0.96)',
+      'color:#1e293b', 'font:14px/1.35 sans-serif', 'box-shadow:0 3px 12px rgba(15,23,42,0.18)'
+    ].join(';');
+    var list = document.createElement('ol');
+    list.style.cssText = 'margin:0;padding-left:1.35rem';
+    instructions.forEach(function (instruction) {
+      var item = document.createElement('li');
+      item.textContent = instruction;
+      list.appendChild(item);
+    });
+    panel.appendChild(list);
+    board.containerObj.style.position = board.containerObj.style.position || 'relative';
+    board.containerObj.appendChild(panel);
+
+    var controlBar = document.createElement('div');
+    controlBar.setAttribute('data-graph-editor-control', 'true');
+    controlBar.style.cssText = [
+      'position:absolute', 'left:12px', 'bottom:10px', 'z-index:20',
+      'display:flex', 'gap:8px', 'flex-wrap:wrap', 'font:14px/1.2 sans-serif'
+    ].join(';');
+    board.containerObj.appendChild(controlBar);
+
+    function createControl(label, handler) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.style.cssText = [
+        'padding:6px 10px', 'border:1px solid #94a3b8', 'border-radius:5px',
+        'background:#fff', 'color:#1e293b', 'cursor:pointer'
+      ].join(';');
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        handler();
+      });
+      controlBar.appendChild(button);
+      return button;
+    }
+
+    var toggleButton;
+    function showControls(show) {
+      controlsVisible = show === undefined ? !controlsVisible : !!show;
+      panel.style.display = controlsVisible ? 'block' : 'none';
+      if (toggleButton) toggleButton.textContent = controlsVisible ? labels.hideControls : labels.showControls;
+      board.update();
+      return controlsVisible;
+    }
+
+    createControl(labels.deleteSelected, deleteSelected);
+    createControl(labels.clearGraph, clear);
+    toggleButton = createControl(labels.showControls, function () { showControls(); });
+
+    function isControlEvent(event) {
+      return !!(event.target &amp;&amp; event.target.closest &amp;&amp;
+        event.target.closest('button, input, [data-graph-editor-control]'));
+    }
+
+    function vertexAt(screen) {
+      for (var i = vertices.length - 1; i >= 0; i--) {
+        if (vertices[i].point.hasPoint(screen[0], screen[1])) return vertices[i];
+      }
+      return null;
+    }
+
+    function userPosition(screen) {
+      var width = board.containerObj.clientWidth || board.canvasWidth;
+      var height = board.containerObj.clientHeight || board.canvasHeight;
+      var bounds = board.getBoundingBox();
+      if (Number.isFinite(width) &amp;&amp; width > 0 &amp;&amp; Number.isFinite(height) &amp;&amp; height > 0 &amp;&amp; bounds.every(Number.isFinite)) {
+        return [
+          bounds[0] + screen[0] / width * (bounds[2] - bounds[0]),
+          bounds[1] - screen[1] / height * (bounds[1] - bounds[3])
+        ];
+      }
+      var coords = new JXG.Coords(JXG.COORDS_BY_SCREEN, screen, board);
+      return [coords.usrCoords[1], coords.usrCoords[2]];
+    }
+
+    board.on('down', function (event) {
+      pointerStart = null;
+      if (isControlEvent(event)) return;
+      var screen = board.getMousePosition(event);
+      pointerStart = {
+        screen: screen,
+        vertex: vertexAt(screen)
+      };
+    });
+
+    board.on('up', function (event) {
+      if (!pointerStart || isControlEvent(event)) {
+        pointerStart = null;
+        return;
+      }
+      var screen = board.getMousePosition(event);
+      var dx = screen[0] - pointerStart.screen[0];
+      var dy = screen[1] - pointerStart.screen[1];
+      if (dx * dx + dy * dy <= clickToleranceSquared) {
+        if (pointerStart.vertex) {
+          handleVertexClick(pointerStart.vertex);
+        } else if (!vertexAt(screen)) {
+        var position = userPosition(screen);
+        if (position[1] > editableBottom()) addVertex(position[0], position[1]);
+        }
+      }
+      pointerStart = null;
+    });
+
+    board.containerObj.setAttribute('data-graph-editor-ready', 'true');
+
+    if (options.controlsInitiallyVisible) showControls(true);
+
+    var api = {
+      board: board,
+      addVertex: addVertex,
+      toggleEdge: toggleEdge,
+      deleteSelected: deleteSelected,
+      clear: clear,
+      response: response,
+      summarize: function (summaryOptions) { return summarizeGraph(response(), summaryOptions); },
+      showControls: showControls,
+      register: function (spec) {
+        if (!JXG.QuartoAssessment || typeof JXG.QuartoAssessment.register !== 'function') {
+          throw new Error('Graph editor registration requires the Quarto assessment bridge');
+        }
+        JXG.QuartoAssessment.register(merge(spec, { board: board, response: response }));
+        return api;
+      }
+    };
+    return api;
+  }
+
+  function createBoard(options) {
+    options = options || {};
+    var container = options.container || document.querySelector('.jxgbox');
+    if (!container) throw new Error('Graph editor could not find its JSXGraph container');
+    var board = JXG.JSXGraph.initBoard(container.id, merge({
+      boundingbox: [-5, 4, 5, -4],
+      axis: false,
+      pan: { enabled: false },
+      zoom: { enabled: false },
+      showNavigation: false,
+      showCopyright: false
+    }, options.boardAttributes));
+    var editor = createGraphEditor(merge(options, { board: board }));
+
+    function resizeToVisibleContainer() {
+      var width = container.clientWidth;
+      var height = container.clientHeight;
+      if (!(width > 0 &amp;&amp; height > 0) || typeof board.resizeContainer !== 'function') return false;
+      if (Math.abs((board.canvasWidth || 0) - width) > 1 ||
+          Math.abs((board.canvasHeight || 0) - height) > 1) {
+        // Keep the container fluid (CSS size): fixing it in px would stop it
+        // following the iframe on narrow screens.
+        board.resizeContainer(width, height, true);
+        if (typeof board.fullUpdate === 'function') board.fullUpdate();
+      }
+      return true;
+    }
+
+    editor.resize = resizeToVisibleContainer;
+    if (typeof ResizeObserver !== 'undefined') {
+      var observer = new ResizeObserver(resizeToVisibleContainer);
+      observer.observe(container);
+      editor.resizeObserver = observer;
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        resizeToVisibleContainer();
+        requestAnimationFrame(resizeToVisibleContainer);
+      });
+    }
+    resizeToVisibleContainer();
+    return editor;
+  }
+
+  JXG.QuartoGraphEditor = {
+    create: createGraphEditor,
+    createBoard: createBoard,
+    summarize: summarizeGraph
+  };
+})();
+
+</script>
+<script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
+// from left to right (0–320) and downwards. The controls stay above the drawing.
+const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
+const board = JXG.JSXGraph.initBoard(&quot;JXG335b788f_ce38_e3e6_c3c3_bdf1fd02&quot;, {
+    boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
+    pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
+    keyboard: {enabled: false}
+});
+board.suspendUpdate();
+const fixed = {fixed: true, highlight: false};
+function label(x, y, value, color = ink) {
+    return board.create(&quot;text&quot;, [x, -y, value], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;middle&quot;, parse: false,
+        strokeColor: color, fontSize: () => Math.min(20, board.unitX * 16),
+        cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
+    });
+}
+function circle(x, y, radius, fill, stroke = ink) {
+    return board.create(&quot;circle&quot;, [[x, -y], radius], {
+        ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
+    });
+}
+function ring(n, radius) {
+    return Array.from({length: n}, (_, i) => {
+        const a = 2 * Math.PI * i / n;
+        return [160 + radius * Math.sin(a), 148 - radius * Math.cos(a)];
+    });
+}
+function edge([x, y], [u, v], color, width, visible) {
+    board.create(&quot;segment&quot;, [[x, -y], [u, -v]], {
+        ...fixed, layer: 2, strokeColor: color, strokeWidth: width, visible
+    });
+}
+
+const controls = [];
+function button(title, action) {
+    const pos = {x: 0, y: 0};
+    const control = board.create(&quot;button&quot;, [() => pos.x, () => pos.y, title, action],
+        {...fixed, anchorX: &quot;left&quot;, anchorY: &quot;middle&quot;, fontSize: 15});
+    const node = control.rendNodeButton;
+    Object.assign(node.style, {
+        color: &quot;#164255&quot;, background: &quot;white&quot;, border: &quot;1px solid #527383&quot;,
+        borderRadius: &quot;5px&quot;, padding: &quot;0 9px&quot;, height: &quot;44px&quot;, width: &quot;max-content&quot;,
+        fontFamily: &quot;system-ui&quot;, fontVariantNumeric: &quot;tabular-nums&quot;
+    });
+    controls.push({node, pos});
+    return node;
+}
+function toggle(node, name, value) {
+    node.textContent = name + &quot; = &quot; + value;
+    node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
+}
+
+function present(height, message) {
+    board.create(&quot;polygon&quot;, [[0, 0], [320, 0], [320, -height], [0, -height]], {
+        ...fixed, layer: 0, vertices: {visible: false}, borders: {visible: false},
+        fillOpacity: 1, fillColor: &quot;#f3f8f8&quot;
+    });
+    const status = board.create(&quot;text&quot;, [160, -height, message], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;top&quot;, parse: false, fontSize: 16,
+        strokeColor: ink, cssStyle: &quot;width:100vw;box-sizing:border-box;white-space:normal;&quot; +
+            &quot;padding:8px 12px;background:#fff5ee;border-left:4px solid #ae320d;font:16px/1.45 system-ui&quot;
+    });
+    status.rendNode.setAttribute(&quot;role&quot;, &quot;status&quot;);
+    status.rendNode.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+    board.containerObj.lang = &quot;nb&quot;;
+    board.unsuspendUpdate();
+
+    // A hidden Quarto tab has no width until it is first opened.
+    function layout() {
+        const w = board.containerObj.clientWidth, h = board.containerObj.clientHeight;
+        if (!w || !h) return;
+        let left = 4, top = 6;
+        for (const {node, pos} of controls) {
+            if (left + node.offsetWidth + 4 > w) {
+                left = 4;
+                top += 52;
+            }
+            pos.x = left;
+            pos.y = top + 22;
+            left += node.offsetWidth + 8;
+        }
+        const header = top + 54;
+        const scale = Math.min(1.36, w / 320, (h - header - status.rendNode.offsetHeight - 6) / height);
+        const margin = (w / scale - 320) / 2;
+        for (const {pos} of controls) {
+            pos.x = pos.x / scale - margin;
+            pos.y = (header - pos.y) / scale;
+        }
+        board.resizeContainer(w, h, true, true);
+        board.setBoundingBox([-margin, header / scale, 320 + margin, (header - h) / scale]);
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(board.containerObj);
+    observer.observe(status.rendNode);
+    layout();
+}
+
+
+
+const headers = [&quot;p&quot;, &quot;q&quot;, &quot;s&quot;, &quot;K&quot;, &quot;F&quot;];
+const x = [32, 78, 124, 211, 265];
+const rows = Array.from({length: 8}, (_, i) => {
+    const p = i >> 2, q = (i >> 1) &amp; 1, s = i &amp; 1;
+    return [p, q, s, Number((p || q) &amp;&amp; !s), Number(p || (q &amp;&amp; !s))];
+});
+let row = 0;
+[&quot;Ada (p)&quot;, &quot;Bo (q)&quot;, &quot;Sperre (s)&quot;].forEach((name, i) => {
+    const control = button(&quot;&quot;, () => {
+        row ^= 4 >> i;
+        toggle(control, name, rows[row][i]);
+    });
+    toggle(control, name, 0);
+});
+headers.forEach((h, i) => label(x[i], 21, h));
+rows.forEach((values, j) => {
+    const y = 54 + j*31;
+    board.create(&quot;polygon&quot;, [[6, 15-y], [314, 15-y], [314, -y-15], [6, -y-15]], {
+        ...fixed, vertices: {visible: false}, borders: {visible: false},
+        fillColor: &quot;#d4efeb&quot;, fillOpacity: 1, visible: () => j === row
+    });
+    label(12, y, () => j === row ? &quot;›&quot; : &quot;&quot;);
+    values.forEach((v, i) => label(x[i], y, v));
+    if (values[3] !== values[4]) label(298, y, &quot;≠&quot;, rust);
+});
+present(298, () => {
+    const [p, q, s, k, f] = rows[row];
+    const approval = p ? (q ? &quot;Begge har godkjent&quot; : &quot;Bare Ada har godkjent&quot;)
+                       : (q ? &quot;Bare Bo har godkjent&quot; : &quot;Ingen har godkjent&quot;);
+    return `Rad ${p}${q}${s} · ${approval}. Sperren er ${s ? &quot;på&quot; : &quot;av&quot;}. ` +
+           `Krav ${k}, system ${f}. ${k === f ? &quot;Samsvar.&quot; : &quot;Avvik!&quot;}`;
+});</script>
+</body>
+</html>" class="" name="iframeJXG335b788f_ce38_e3e6_c3c3_bdf1fd02" style="width:548.0px; height:548px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-logic" sandbox="allow-scripts"></iframe>
 <p>På 101 får vi <span class="math inline">\(K=0\)</span> og <span class="math inline">\(F=1\)</span>. Trykk på <strong>Bo</strong> også. På <strong>111</strong> har begge godkjent, men sperren er fortsatt på. Programmet legger ut rapporten også her. Dette er de eneste to avvikene. Med sperren av ser begge reglene bare etter en godkjenning. Med sperren på gir <span class="math inline">\(K\)</span> alltid 0, mens <span class="math inline">\(F\)</span> gir akkurat verdien av <span class="math inline">\(p\)</span>.</p>
 <details class="ctm-reveal reading-step">
 <summary>
@@ -890,7 +1611,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <p>Velg <strong>Sjekk</strong> når du er klar. Feltene kontrollerer tallene. Prøv også å forklare hvorfor du fikk dem. Når du vurderer et argument, kan du stryke alle radene der minst ett av premissene er usant. Sjekk konklusjonen på radene du har igjen.</p>
 <section id="fyll-ut-kolonnen" class="level4">
 <h4 class="anchored" data-anchor-id="fyll-ut-kolonnen">1. Fyll ut kolonnen</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="discrete-logic-hand-truth" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rad 00&quot;,&quot;Rad 01&quot;,&quot;Rad 10&quot;,&quot;Rad 11&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-truth&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;1. Fyll ut kolonnen&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-truth" data-ctm-runtime-id="ctm-block-6" data-ctm-save="true" data-ctm-source="4f13e08029e1cabe" data-fields="[&quot;math-exercise-1-f1&quot;,&quot;math-exercise-1-f2&quot;,&quot;math-exercise-1-f3&quot;,&quot;math-exercise-1-f4&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="discrete-logic-hand-truth" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rad 00&quot;,&quot;Rad 01&quot;,&quot;Rad 10&quot;,&quot;Rad 11&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-truth&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;1. Fyll ut kolonnen&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-truth" data-ctm-runtime-id="ctm-block-7" data-ctm-save="true" data-ctm-source="4f13e08029e1cabe" data-fields="[&quot;math-exercise-1-f1&quot;,&quot;math-exercise-1-f2&quot;,&quot;math-exercise-1-f3&quot;,&quot;math-exercise-1-f4&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-truth-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Lag først kolonner for \(p\lor q\) og \(\neg p\). Finn så sannhetsverdien til \((p\lor q)\to\neg p\). Skriv 0 eller 1 for hver rad i rekkefølgen \((p,q)=00,01,10,11\). <input type=&quot;text&quot; id=&quot;math-exercise-1-f1&quot; aria-label=&quot;Rad 00&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> <input type=&quot;text&quot; id=&quot;math-exercise-1-f2&quot; aria-label=&quot;Rad 01&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> <input type=&quot;text&quot; id=&quot;math-exercise-1-f3&quot; aria-label=&quot;Rad 10&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> <input type=&quot;text&quot; id=&quot;math-exercise-1-f4&quot; aria-label=&quot;Rad 11&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Lag først kolonner for \(p\lor q\) og \(\neg p\). Finn så sannhetsverdien til \((p\lor q)\to\neg p\). Skriv 0 eller 1 for hver rad i rekkefølgen \((p,q)=00,01,10,11\). <input type="text" id="math-exercise-1-f1" aria-label="Rad 00" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> <input type="text" id="math-exercise-1-f2" aria-label="Rad 01" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> <input type="text" id="math-exercise-1-f3" aria-label="Rad 10" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> <input type="text" id="math-exercise-1-f4" aria-label="Rad 11" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -908,7 +1629,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="nødvendig-eller-tilstrekkelig" class="level4">
 <h4 class="anchored" data-anchor-id="nødvendig-eller-tilstrekkelig">2. Nødvendig eller tilstrekkelig</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-2" data-label="discrete-logic-hand-necessary" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Brudd på første krav&quot;,&quot;Brudd på andre krav&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-necessary&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;2. Nødvendig eller tilstrekkelig&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-necessary" data-ctm-runtime-id="ctm-block-7" data-ctm-save="true" data-ctm-source="20a2472d458d3cf7" data-fields="[&quot;math-exercise-2-f1&quot;,&quot;math-exercise-2-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-2" data-label="discrete-logic-hand-necessary" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Brudd på første krav&quot;,&quot;Brudd på andre krav&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-necessary&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;2. Nødvendig eller tilstrekkelig&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-necessary" data-ctm-runtime-id="ctm-block-8" data-ctm-save="true" data-ctm-source="20a2472d458d3cf7" data-fields="[&quot;math-exercise-2-f1&quot;,&quot;math-exercise-2-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-necessary-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="I en logg finner du fem observasjoner av \((p,q)\), nemlig \(00,01,01,10,11\). Tell med begge forekomstene av 01. Hvor mange observasjoner bryter kravet «\(p\) er tilstrekkelig for \(q\)»? <input type=&quot;text&quot; id=&quot;math-exercise-2-f1&quot; aria-label=&quot;Brudd på første krav&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvor mange bryter «\(p\) er nødvendig for \(q\)»? <input type=&quot;text&quot; id=&quot;math-exercise-2-f2&quot; aria-label=&quot;Brudd på andre krav&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Skriv også de to kravene med piler på papiret."><p class="math-question-prose">I en logg finner du fem observasjoner av \((p,q)\), nemlig \(00,01,01,10,11\). Tell med begge forekomstene av 01. Hvor mange observasjoner bryter kravet «\(p\) er tilstrekkelig for \(q\)»? <input type="text" id="math-exercise-2-f1" aria-label="Brudd på første krav" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvor mange bryter «\(p\) er nødvendig for \(q\)»? <input type="text" id="math-exercise-2-f2" aria-label="Brudd på andre krav" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Skriv også de to kravene med piler på papiret.</p></div>
 
 <div class="math-exercise-controls">
@@ -926,7 +1647,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="de-morgans-lover" class="level4">
 <h4 class="anchored" data-anchor-id="de-morgans-lover">3. De Morgans lover</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-3" data-label="discrete-logic-hand-laws" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Første antall&quot;,&quot;Andre antall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-laws&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;3. De Morgans lover&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-laws" data-ctm-runtime-id="ctm-block-8" data-ctm-save="true" data-ctm-source="d276a85d538797d8" data-fields="[&quot;math-exercise-3-f1&quot;,&quot;math-exercise-3-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-3" data-label="discrete-logic-hand-laws" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Første antall&quot;,&quot;Andre antall&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-laws&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;3. De Morgans lover&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-laws" data-ctm-runtime-id="ctm-block-9" data-ctm-save="true" data-ctm-source="d276a85d538797d8" data-fields="[&quot;math-exercise-3-f1&quot;,&quot;math-exercise-3-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-laws-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Lag alle fire rader for \((p,q)\). På hvor mange rader er \(\neg(p\land q)\) sann? <input type=&quot;text&quot; id=&quot;math-exercise-3-f1&quot; aria-label=&quot;Første antall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> På hvor mange er \(\neg p\land\neg q\) sann? <input type=&quot;text&quot; id=&quot;math-exercise-3-f2&quot; aria-label=&quot;Andre antall&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Skriv om den første formelen slik at «ikke» bare står foran enkeltvariabler. Behold samme sannhetsverdi på alle radene."><p class="math-question-prose">Lag alle fire rader for \((p,q)\). På hvor mange rader er \(\neg(p\land q)\) sann? <input type="text" id="math-exercise-3-f1" aria-label="Første antall" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> På hvor mange er \(\neg p\land\neg q\) sann? <input type="text" id="math-exercise-3-f2" aria-label="Andre antall" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Skriv om den første formelen slik at «ikke» bare står foran enkeltvariabler. Behold samme sannhetsverdi på alle radene.</p></div>
 
 <div class="math-exercise-controls">
@@ -944,7 +1665,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="bygg-en-full-dnf" class="level4">
 <h4 class="anchored" data-anchor-id="bygg-en-full-dnf">4. Bygg en full DNF</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-4" data-label="discrete-logic-hand-dnf" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall ledd&quot;,&quot;Antall literaler&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-dnf&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;4. Bygg en full DNF&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-dnf" data-ctm-runtime-id="ctm-block-9" data-ctm-save="true" data-ctm-source="47ccf6f713f27d10" data-fields="[&quot;math-exercise-4-f1&quot;,&quot;math-exercise-4-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-4" data-label="discrete-logic-hand-dnf" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Antall ledd&quot;,&quot;Antall literaler&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-dnf&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;4. Bygg en full DNF&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-dnf" data-ctm-runtime-id="ctm-block-10" data-ctm-save="true" data-ctm-source="47ccf6f713f27d10" data-fields="[&quot;math-exercise-4-f1&quot;,&quot;math-exercise-4-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-dnf-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="La \(F=(p\lor q)\land(r\to p)\). Lag en rad for hvert element i det kartesiske produktet \(\{0,1\}^3\), altså alle åtte kombinasjonene av \(p,q,r\). Hvor mange rader gjør \(F\) sann? <input type=&quot;text&quot; id=&quot;math-exercise-4-f1&quot; aria-label=&quot;Antall ledd&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Skriv full DNF med ett «og»-ledd per sann rad. Alle tre variablene må være med i hvert ledd. Hvor mange ganger forekommer det en variabel med eller uten «ikke» foran, altså en literal? <input type=&quot;text&quot; id=&quot;math-exercise-4-f2&quot; aria-label=&quot;Antall literaler&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">La \(F=(p\lor q)\land(r\to p)\). Lag en rad for hvert element i det kartesiske produktet \(\{0,1\}^3\), altså alle åtte kombinasjonene av \(p,q,r\). Hvor mange rader gjør \(F\) sann? <input type="text" id="math-exercise-4-f1" aria-label="Antall ledd" data-answer="5" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Skriv full DNF med ett «og»-ledd per sann rad. Alle tre variablene må være med i hvert ledd. Hvor mange ganger forekommer det en variabel med eller uten «ikke» foran, altså en literal? <input type="text" id="math-exercise-4-f2" aria-label="Antall literaler" data-answer="15" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -962,7 +1683,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="finn-et-moteksempel" class="level4">
 <h4 class="anchored" data-anchor-id="finn-et-moteksempel">5. Finn et moteksempel</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-5" data-label="discrete-logic-hand-argument" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Verdi av p&quot;,&quot;Verdi av q&quot;,&quot;Verdi av r&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-argument&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;5. Finn et moteksempel&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-argument" data-ctm-runtime-id="ctm-block-10" data-ctm-save="true" data-ctm-source="4622e36ba8923aad" data-fields="[&quot;math-exercise-5-f1&quot;,&quot;math-exercise-5-f2&quot;,&quot;math-exercise-5-f3&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-5" data-label="discrete-logic-hand-argument" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Verdi av p&quot;,&quot;Verdi av q&quot;,&quot;Verdi av r&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-argument&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;5. Finn et moteksempel&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-argument" data-ctm-runtime-id="ctm-block-11" data-ctm-save="true" data-ctm-source="4622e36ba8923aad" data-fields="[&quot;math-exercise-5-f1&quot;,&quot;math-exercise-5-f2&quot;,&quot;math-exercise-5-f3&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-argument-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Noen hevder at \(q\) følger av premissene \(p\to q\), \(q\to r\) og \(r\). Finn et moteksempel der alle tre premissene er sanne og konklusjonen er usann. Oppgi verdiene av \(p\) <input type=&quot;text&quot; id=&quot;math-exercise-5-f1&quot; aria-label=&quot;Verdi av p&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>, \(q\) <input type=&quot;text&quot; id=&quot;math-exercise-5-f2&quot; aria-label=&quot;Verdi av q&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> og \(r\) <input type=&quot;text&quot; id=&quot;math-exercise-5-f3&quot; aria-label=&quot;Verdi av r&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>."><p class="math-question-prose">Noen hevder at \(q\) følger av premissene \(p\to q\), \(q\to r\) og \(r\). Finn et moteksempel der alle tre premissene er sanne og konklusjonen er usann. Oppgi verdiene av \(p\) <input type="text" id="math-exercise-5-f1" aria-label="Verdi av p" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small">, \(q\) <input type="text" id="math-exercise-5-f2" aria-label="Verdi av q" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> og \(r\) <input type="text" id="math-exercise-5-f3" aria-label="Verdi av r" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small">.</p></div>
 
 <div class="math-exercise-controls">
@@ -980,7 +1701,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="alltid-eller-aldri" class="level4">
 <h4 class="anchored" data-anchor-id="alltid-eller-aldri">6. Alltid eller aldri</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-6" data-label="discrete-logic-hand-tautology" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Sanne rader&quot;,&quot;Usanne rader&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-tautology&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Alltid eller aldri&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-tautology" data-ctm-runtime-id="ctm-block-11" data-ctm-save="true" data-ctm-source="4a67ccf51279c551" data-fields="[&quot;math-exercise-6-f1&quot;,&quot;math-exercise-6-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-6" data-label="discrete-logic-hand-tautology" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Sanne rader&quot;,&quot;Usanne rader&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-tautology&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Alltid eller aldri&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-tautology" data-ctm-runtime-id="ctm-block-12" data-ctm-save="true" data-ctm-source="4a67ccf51279c551" data-fields="[&quot;math-exercise-6-f1&quot;,&quot;math-exercise-6-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-tautology-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Lag en sannhetstabell for \(((p\to q)\land\neg q)\to\neg p\). Hvor mange rader gir 1 i siste kolonne? <input type=&quot;text&quot; id=&quot;math-exercise-6-f1&quot; aria-label=&quot;Sanne rader&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvor mange gir 0? <input type=&quot;text&quot; id=&quot;math-exercise-6-f2&quot; aria-label=&quot;Usanne rader&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvilken slutningsregel kjenner du igjen? Hva kaller vi en formel med de verdiene du får hvis du negerer hele siste kolonne?"><p class="math-question-prose">Lag en sannhetstabell for \(((p\to q)\land\neg q)\to\neg p\). Hvor mange rader gir 1 i siste kolonne? <input type="text" id="math-exercise-6-f1" aria-label="Sanne rader" data-answer="4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvor mange gir 0? <input type="text" id="math-exercise-6-f2" aria-label="Usanne rader" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvilken slutningsregel kjenner du igjen? Hva kaller vi en formel med de verdiene du får hvis du negerer hele siste kolonne?</p></div>
 
 <div class="math-exercise-controls">
@@ -998,7 +1719,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="fjern-et-ledd" class="level4">
 <h4 class="anchored" data-anchor-id="fjern-et-ledd">7. Fjern et ledd</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-7" data-label="discrete-logic-hand-reduction" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Før fjerning&quot;,&quot;Etter fjerning&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-reduction&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;7. Fjern et ledd&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-reduction" data-ctm-runtime-id="ctm-block-12" data-ctm-save="true" data-ctm-source="ca0f5d088d355877" data-fields="[&quot;math-exercise-7-f1&quot;,&quot;math-exercise-7-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-7" data-label="discrete-logic-hand-reduction" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Før fjerning&quot;,&quot;Etter fjerning&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-reduction&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;7. Fjern et ledd&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-reduction" data-ctm-runtime-id="ctm-block-13" data-ctm-save="true" data-ctm-source="ca0f5d088d355877" data-fields="[&quot;math-exercise-7-f1&quot;,&quot;math-exercise-7-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-reduction-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="La \(F=(p\land q)\lor(p\land\neg q)\lor q\). På hvor mange av de fire radene er \(F\) sann? <input type=&quot;text&quot; id=&quot;math-exercise-7-f1&quot; aria-label=&quot;Før fjerning&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Fjern leddet \(p\land q\). Hvor mange sanne rader får du nå? <input type=&quot;text&quot; id=&quot;math-exercise-7-f2&quot; aria-label=&quot;Etter fjerning&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Sammenlign også hvilke rader det er. Hvorfor er det viktig å sjekke mer enn antallet?"><p class="math-question-prose">La \(F=(p\land q)\lor(p\land\neg q)\lor q\). På hvor mange av de fire radene er \(F\) sann? <input type="text" id="math-exercise-7-f1" aria-label="Før fjerning" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Fjern leddet \(p\land q\). Hvor mange sanne rader får du nå? <input type="text" id="math-exercise-7-f2" aria-label="Etter fjerning" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Sammenlign også hvilke rader det er. Hvorfor er det viktig å sjekke mer enn antallet?</p></div>
 
 <div class="math-exercise-controls">
@@ -1016,7 +1737,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="argument-med-tre-premisser" class="level4">
 <h4 class="anchored" data-anchor-id="argument-med-tre-premisser">8. Argument med tre premisser</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-8" data-label="discrete-logic-hand-chain" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Mulige rader&quot;,&quot;Moteksempler&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-chain&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;8. Argument med tre premisser&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-chain" data-ctm-runtime-id="ctm-block-13" data-ctm-save="true" data-ctm-source="435d851bc8f0c4c1" data-fields="[&quot;math-exercise-8-f1&quot;,&quot;math-exercise-8-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-8" data-label="discrete-logic-hand-chain" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Mulige rader&quot;,&quot;Moteksempler&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-hand-chain&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;8. Argument med tre premisser&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-hand-chain" data-ctm-runtime-id="ctm-block-14" data-ctm-save="true" data-ctm-source="435d851bc8f0c4c1" data-fields="[&quot;math-exercise-8-f1&quot;,&quot;math-exercise-8-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
 <div id="discrete-logic-hand-chain-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Premissene er \(p\lor q\), \(p\to r\) og \(q\to r\). Hvor mange av de åtte radene gjør alle tre sanne? <input type=&quot;text&quot; id=&quot;math-exercise-8-f1&quot; aria-label=&quot;Mulige rader&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Hvor mange av disse radene gjør konklusjonen \(r\) usann? <input type=&quot;text&quot; id=&quot;math-exercise-8-f2&quot; aria-label=&quot;Moteksempler&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> Prøv så å begrunne svaret med ord ved å ta for deg tilfellet der \(p\) er sann og tilfellet der \(q\) er sann."><p class="math-question-prose">Premissene er \(p\lor q\), \(p\to r\) og \(q\to r\). Hvor mange av de åtte radene gjør alle tre sanne? <input type="text" id="math-exercise-8-f1" aria-label="Mulige rader" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Hvor mange av disse radene gjør konklusjonen \(r\) usann? <input type="text" id="math-exercise-8-f2" aria-label="Moteksempler" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> Prøv så å begrunne svaret med ord ved å ta for deg tilfellet der \(p\) er sann og tilfellet der \(q\) er sann.</p></div>
 
 <div class="math-exercise-controls">
@@ -1034,7 +1755,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 </section>
 <section id="når-brytes-løftet" class="level4">
 <h4 class="anchored" data-anchor-id="når-brytes-løftet">9. Når brytes løftet?</h4>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-9" data-label="discrete-logic-promise" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall brudd&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-promise&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;9. Når brytes løftet?&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-promise" data-ctm-runtime-id="ctm-block-14" data-ctm-save="true" data-ctm-source="5b3953d491ab9f63" data-fields="[&quot;math-exercise-9-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-9" data-label="discrete-logic-promise" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="false" data-form-credit="0.5" data-field-labels="[&quot;Antall brudd&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-promise&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;9. Når brytes løftet?&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-promise" data-ctm-runtime-id="ctm-block-15" data-ctm-save="true" data-ctm-source="5b3953d491ab9f63" data-fields="[&quot;math-exercise-9-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
 <div id="discrete-logic-promise-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="En sensor skal tenne en lampe (\(q\)) hvis den oppdager bevegelse (\(p\)). Løftet er altså \(p\to q\). Vi finner følgende par \((p,q)\) i loggen i tur og orden, \(00,01,10,11,10\). Hvor mange ganger ble løftet brutt? <input type=&quot;text&quot; id=&quot;math-exercise-9-f1&quot; aria-label=&quot;Antall brudd&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">En sensor skal tenne en lampe (\(q\)) hvis den oppdager bevegelse (\(p\)). Løftet er altså \(p\to q\). Vi finner følgende par \((p,q)\) i loggen i tur og orden, \(00,01,10,11,10\). Hvor mange ganger ble løftet brutt? <input type="text" id="math-exercise-9-f1" aria-label="Antall brudd" data-answer="2" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
 
 <div class="math-exercise-controls">
@@ -1063,7 +1784,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <section id="to-signaturer" class="level4">
 <h4 class="anchored" data-anchor-id="to-signaturer">1. To signaturer</h4>
 <p>Ada og Bo skal signere en avtale. <code>p</code> er <code>True</code> hvis Ada har signert, og <code>q</code> er <code>True</code> hvis Bo har signert. La <code>signert(p, q)</code> gi <code>True</code> hvis begge har signert og <code>False</code> ellers.</p>
-<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-both" data-ctm-runtime-id="ctm-block-15" data-ctm-source="8bcae6a17b17f67b" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-both" data-ctm-runtime-id="ctm-block-16" data-ctm-source="8bcae6a17b17f67b" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -1075,7 +1796,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <section id="et-løfte" class="level4">
 <h4 class="anchored" data-anchor-id="et-løfte">2. Et løfte</h4>
 <p>«Hvis jeg henter bilen, fyller jeg tanken.» La <code>p</code> fortelle om jeg henter bilen og <code>q</code> om jeg fyller tanken. Skriv <code>folger(p, q)</code> slik at den gir <code>False</code> når jeg bryter løftet <span class="math inline">\(p\to q\)</span> og <code>True</code> ellers. Hva lover jeg hvis jeg lar bilen stå?</p>
-<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-imply" data-ctm-runtime-id="ctm-block-16" data-ctm-source="c7e1366242830785" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-imply" data-ctm-runtime-id="ctm-block-17" data-ctm-source="c7e1366242830785" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -1087,7 +1808,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <section id="nøyaktig-én" class="level4">
 <h4 class="anchored" data-anchor-id="nøyaktig-én">3. Nøyaktig én</h4>
 <p>En lampe har to brytere. <code>p</code> og <code>q</code> er <code>True</code> når den aktuelle bryteren er på. La <code>en_av(p, q)</code> gi <code>True</code> hvis nøyaktig én bryter er på og <code>False</code> ellers. Hva skal skje hvis begge er på?</p>
-<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-xor" data-ctm-runtime-id="ctm-block-17" data-ctm-source="21d43e9d52a8776d" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-xor" data-ctm-runtime-id="ctm-block-18" data-ctm-source="21d43e9d52a8776d" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -1099,7 +1820,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <section id="ingen-varsler" class="level4">
 <h4 class="anchored" data-anchor-id="ingen-varsler">4. Ingen varsler</h4>
 <p>To sensorer kan varsle hver for seg. Et aktivt varsel har verdien <code>True</code>. Nå gir <code>stille(p, q)</code> beskjed om at det er stille så snart minst én sensor er taus. Endre funksjonen slik at den gir <code>True</code> akkurat når begge er tause.</p>
-<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-neither" data-ctm-runtime-id="ctm-block-18" data-ctm-source="70f2c0388cb1597f" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-neither" data-ctm-runtime-id="ctm-block-19" data-ctm-source="70f2c0388cb1597f" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -1111,7 +1832,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <section id="én-bestemt-rad" class="level4">
 <h4 class="anchored" data-anchor-id="én-bestemt-rad">5. Én bestemt rad</h4>
 <p>Vi skriver 1 for <code>True</code> og 0 for <code>False</code> i rekkefølgen <code>p, q, r</code>. Nå kjenner <code>treff101(p, q, r)</code> igjen 111. Endre funksjonen slik at den gir <code>True</code> bare for 101, altså når den første og den siste verdien er sanne og den midterste er usann.</p>
-<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-term" data-ctm-runtime-id="ctm-block-19" data-ctm-source="dd424a4196501e35" data-ctm-save="true">
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="discrete-logic-term" data-ctm-runtime-id="ctm-block-20" data-ctm-source="dd424a4196501e35" data-ctm-save="true">
   <noscript>
     Slå på JavaScript for å laste inn den interaktive oppgaven.
   </noscript>
@@ -1124,7 +1845,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <h4 class="anchored" data-anchor-id="sorter-tilfellene">6. Sorter tilfellene</h4>
 <p>På kortene står <span class="math inline">\(\neg\)</span>, <span class="math inline">\(\lor\)</span> og <span class="math inline">\(\land\)</span> for <code>not</code>, <code>or</code> og <code>and</code>. En pil <span class="math inline">\(p\to q\)</span> leses «hvis <span class="math inline">\(p\)</span>, så <span class="math inline">\(q\)</span>» og svikter bare når <span class="math inline">\(p\)</span> er sann og <span class="math inline">\(q\)</span> er usann. En dobbeltpil <span class="math inline">\(\leftrightarrow\)</span> krever at begge sider har samme sannhetsverdi.</p>
 <p>En tautologi er sann for alle mulige verdier av <span class="math inline">\(p\)</span> og <span class="math inline">\(q\)</span>. For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.</p>
-<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-10" data-label="discrete-logic-sort" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-sort&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Sorter tilfellene\nPå kortene står \\(\\neg\\), \\(\\lor\\) og \\(\\land\\) for not, or og and. En pil \\(p\\to q\\) leses «hvis \\(p\\), så \\(q\\)» og svikter bare når \\(p\\) er sann og \\(q\\) er usann. En dobbeltpil \\(\\leftrightarrow\\) krever at begge sider har samme sannhetsverdi.\nEn tautologi er sann for alle mulige verdier av \\(p\\) og \\(q\\). For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-sort" data-ctm-runtime-id="ctm-block-20" data-ctm-save="true" data-ctm-source="3617320979e3942b" data-parsons="[{&quot;answer&quot;:&quot;{\&quot;Tautologi\&quot;: [a, c, e], \&quot;Kan være usann\&quot;: [b, d, f]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:2,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Tautologi&quot;,&quot;Kan være usann&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;a&quot;,&quot;text&quot;:&quot;$p\\lor\\neg p$&quot;},{&quot;key&quot;:&quot;b&quot;,&quot;text&quot;:&quot;$p\\land q$&quot;},{&quot;key&quot;:&quot;c&quot;,&quot;text&quot;:&quot;$p\\to p$&quot;},{&quot;key&quot;:&quot;d&quot;,&quot;text&quot;:&quot;$p\\to q$&quot;},{&quot;key&quot;:&quot;e&quot;,&quot;text&quot;:&quot;$(p\\land q)\\to p$&quot;},{&quot;key&quot;:&quot;f&quot;,&quot;text&quot;:&quot;$p\\leftrightarrow\\neg p$&quot;}],&quot;name&quot;:&quot;valg&quot;,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-10" data-label="discrete-logic-sort" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-logic-sort&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Sorter tilfellene\nPå kortene står \\(\\neg\\), \\(\\lor\\) og \\(\\land\\) for not, or og and. En pil \\(p\\to q\\) leses «hvis \\(p\\), så \\(q\\)» og svikter bare når \\(p\\) er sann og \\(q\\) er usann. En dobbeltpil \\(\\leftrightarrow\\) krever at begge sider har samme sannhetsverdi.\nEn tautologi er sann for alle mulige verdier av \\(p\\) og \\(q\\). For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-logic-sort" data-ctm-runtime-id="ctm-block-21" data-ctm-save="true" data-ctm-source="3617320979e3942b" data-parsons="[{&quot;answer&quot;:&quot;{\&quot;Tautologi\&quot;: [a, c, e], \&quot;Kan være usann\&quot;: [b, d, f]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:2,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Tautologi&quot;,&quot;Kan være usann&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;a&quot;,&quot;text&quot;:&quot;$p\\lor\\neg p$&quot;},{&quot;key&quot;:&quot;b&quot;,&quot;text&quot;:&quot;$p\\land q$&quot;},{&quot;key&quot;:&quot;c&quot;,&quot;text&quot;:&quot;$p\\to p$&quot;},{&quot;key&quot;:&quot;d&quot;,&quot;text&quot;:&quot;$p\\to q$&quot;},{&quot;key&quot;:&quot;e&quot;,&quot;text&quot;:&quot;$(p\\land q)\\to p$&quot;},{&quot;key&quot;:&quot;f&quot;,&quot;text&quot;:&quot;$p\\leftrightarrow\\neg p$&quot;}],&quot;name&quot;:&quot;valg&quot;,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
 <div id="discrete-logic-sort-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Legg hvert kort i riktig kolonne.<br>
 <br>
 <div class=&quot;math-parsons&quot; id=&quot;math-exercise-10-parsons-valg&quot; data-parsons-name=&quot;valg&quot;><ul class=&quot;math-parsons-static&quot;><li>\(p\lor\neg p\)</li><li>\(p\land q\)</li><li>\(p\to p\)</li><li>\(p\to q\)</li><li>\((p\land q)\to p\)</li><li>\(p\leftrightarrow\neg p\)</li></ul></div>">Legg hvert kort i riktig kolonne.<br>
@@ -1163,7 +1884,7 @@ Gå i dybden · Slik tester du et helt argument med én formel
 <button type="button" data-ctm-export="">Eksporter svarene mine</button>
 <button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
 <button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
-<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imag2024","exercises":[{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-truth","order":6,"quiz":"by-hand","runtimeId":"ctm-block-6","save":true,"source":"4f13e08029e1cabe"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-necessary","order":7,"quiz":"by-hand","runtimeId":"ctm-block-7","save":true,"source":"20a2472d458d3cf7"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-laws","order":8,"quiz":"by-hand","runtimeId":"ctm-block-8","save":true,"source":"d276a85d538797d8"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-dnf","order":9,"quiz":"by-hand","runtimeId":"ctm-block-9","save":true,"source":"47ccf6f713f27d10"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-argument","order":10,"quiz":"by-hand","runtimeId":"ctm-block-10","save":true,"source":"4622e36ba8923aad"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-tautology","order":11,"quiz":"by-hand","runtimeId":"ctm-block-11","save":true,"source":"4a67ccf51279c551"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-reduction","order":12,"quiz":"by-hand","runtimeId":"ctm-block-12","save":true,"source":"ca0f5d088d355877"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-chain","order":13,"quiz":"by-hand","runtimeId":"ctm-block-13","save":true,"source":"435d851bc8f0c4c1"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-promise","order":14,"quiz":"by-hand","runtimeId":"ctm-block-14","save":true,"source":"5b3953d491ab9f63"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-both","order":15,"quiz":"basic-python","runtimeId":"ctm-block-15","save":true,"source":"8bcae6a17b17f67b"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-imply","order":16,"quiz":"basic-python","runtimeId":"ctm-block-16","save":true,"source":"c7e1366242830785"},{"component":"pyodide-interaktiv","id":"discrete-logic-one-row","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"cbb82e482d6d1d1b"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-xor","order":17,"quiz":"basic-python","runtimeId":"ctm-block-17","save":true,"source":"21d43e9d52a8776d"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-one-row","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"8aab8ba8d65536a6"},{"component":"pyodide-interaktiv","id":"discrete-logic-demorgan","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"3837876a2a8911f6"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-neither","order":18,"quiz":"basic-python","runtimeId":"ctm-block-18","save":true,"source":"70f2c0388cb1597f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-term","order":19,"quiz":"basic-python","runtimeId":"ctm-block-19","save":true,"source":"dd424a4196501e35"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-demorgan","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"3ffaa50da72513d6"},{"component":"pyodide-interaktiv","id":"discrete-logic-repair","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"7b48b680c687fdc3"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-sort","order":20,"quiz":"basic-python","runtimeId":"ctm-block-20","save":true,"source":"3617320979e3942b"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-repair","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"c9c26f90cc6d30d5"},{"component":"pyodide-interaktiv","id":"discrete-logic-promise-table","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"adc3d2f9ae8146ae"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-promise-table","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"18b893adf570b3c7"},{"component":"pyodide-interaktiv","id":"discrete-logic-archive","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"1cbae09773e6607a"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-archive","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"de615f562e233fa8"},{"component":"pyodide-interaktiv","id":"discrete-logic-debug","order":26,"quiz":"basic-python","runtimeId":"ctm-runtime-26","save":true,"source":"bfec0456218aae0f"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-debug","order":27,"runtimeId":"ctm-runtime-27","save":true,"source":"914a4909af23ee66"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"by-hand","title":"2.5 Regn for hånd"},{"id":"basic-python","title":"2.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imag2024","exercises":[{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-truth","order":7,"quiz":"by-hand","runtimeId":"ctm-block-7","save":true,"source":"4f13e08029e1cabe"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-necessary","order":8,"quiz":"by-hand","runtimeId":"ctm-block-8","save":true,"source":"20a2472d458d3cf7"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-laws","order":9,"quiz":"by-hand","runtimeId":"ctm-block-9","save":true,"source":"d276a85d538797d8"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-dnf","order":10,"quiz":"by-hand","runtimeId":"ctm-block-10","save":true,"source":"47ccf6f713f27d10"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-argument","order":11,"quiz":"by-hand","runtimeId":"ctm-block-11","save":true,"source":"4622e36ba8923aad"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-tautology","order":12,"quiz":"by-hand","runtimeId":"ctm-block-12","save":true,"source":"4a67ccf51279c551"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-reduction","order":13,"quiz":"by-hand","runtimeId":"ctm-block-13","save":true,"source":"ca0f5d088d355877"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-hand-chain","order":14,"quiz":"by-hand","runtimeId":"ctm-block-14","save":true,"source":"435d851bc8f0c4c1"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-promise","order":15,"quiz":"by-hand","runtimeId":"ctm-block-15","save":true,"source":"5b3953d491ab9f63"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-both","order":16,"quiz":"basic-python","runtimeId":"ctm-block-16","save":true,"source":"8bcae6a17b17f67b"},{"component":"pyodide-interaktiv","id":"discrete-logic-one-row","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"cbb82e482d6d1d1b"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-one-row","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"8aab8ba8d65536a6"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-imply","order":17,"quiz":"basic-python","runtimeId":"ctm-block-17","save":true,"source":"c7e1366242830785"},{"component":"pyodide-interaktiv","id":"discrete-logic-demorgan","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"3837876a2a8911f6"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-xor","order":18,"quiz":"basic-python","runtimeId":"ctm-block-18","save":true,"source":"21d43e9d52a8776d"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-demorgan","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"3ffaa50da72513d6"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-neither","order":19,"quiz":"basic-python","runtimeId":"ctm-block-19","save":true,"source":"70f2c0388cb1597f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-logic-term","order":20,"quiz":"basic-python","runtimeId":"ctm-block-20","save":true,"source":"dd424a4196501e35"},{"component":"pyodide-interaktiv","id":"discrete-logic-repair","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"7b48b680c687fdc3"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-logic-sort","order":21,"quiz":"basic-python","runtimeId":"ctm-block-21","save":true,"source":"3617320979e3942b"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-repair","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"c9c26f90cc6d30d5"},{"component":"pyodide-interaktiv","id":"discrete-logic-promise-table","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"adc3d2f9ae8146ae"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-promise-table","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"18b893adf570b3c7"},{"component":"pyodide-interaktiv","id":"discrete-logic-archive","order":24,"runtimeId":"ctm-runtime-24","save":true,"source":"1cbae09773e6607a"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-archive","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"de615f562e233fa8"},{"component":"pyodide-interaktiv","id":"discrete-logic-debug","order":26,"quiz":"basic-python","runtimeId":"ctm-runtime-26","save":true,"source":"bfec0456218aae0f"},{"component":"pyodide-interaktiv","id":"extra:discrete-logic-debug","order":27,"runtimeId":"ctm-runtime-27","save":true,"source":"914a4909af23ee66"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"by-hand","title":"2.5 Regn for hånd"},{"id":"basic-python","title":"2.6 Basic python"}],"save":true,"v":1}</script>
 <!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
 <!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"math-exercise-discrete-logic-hand-argument":["sympy"],"math-exercise-discrete-logic-hand-chain":["sympy"],"math-exercise-discrete-logic-hand-dnf":["sympy"],"math-exercise-discrete-logic-hand-laws":["sympy"],"math-exercise-discrete-logic-hand-necessary":["sympy"],"math-exercise-discrete-logic-hand-reduction":["sympy"],"math-exercise-discrete-logic-hand-tautology":["sympy"],"math-exercise-discrete-logic-hand-truth":["sympy"],"math-exercise-discrete-logic-promise":["sympy"]},"packages":["sympy"],"release":"0.28.3","v":1}</script>
 
