@@ -1,6 +1,6 @@
 ### Se etter numrene som går igjen
 
-Vi merker platene med numre fra 1 til 8. Først måler vi om de har riktig størrelse. Så belaster vi dem for å se om de tåler vekten de skal bære. Etter hver prøve skriver vi ned numrene på platene som besto.
+Vi har åtte metallplater og merker dem med numre fra 1 til 8. Først måler vi om de har riktig størrelse. Så belaster vi dem for å se om de tåler vekten de skal bære. Etter hver prøve skriver vi ned numrene på platene som besto.
 
 - Riktig størrelse gir oss $A=\{1,2,3,4\}$.
 - Stor nok bæreevne gir oss $B=\{3,4,5,6\}$.
@@ -13,7 +13,7 @@ I et **Venn-diagram** tegner vi en sirkel for hver mengde. Legg alt som hører t
 
 {{< include /_includes/discrete/g2024/01-sets/figure.html >}}
 
-Velg **Union** for å se platene som besto minst én prøve. Velg så **Nøyaktig én**. Hvilke to plater mistet fargen? Det er forskjellen mellom «minst én» og «nøyaktig én».
+I starten viser figuren snittet. Velg **Union** for å se alle platene som besto minst én prøve. Vi kaller denne samlingen **unionen** av $A$ og $B$. Velg så **Nøyaktig én**. Hvilke to plater mistet fargen? Det er forskjellen mellom «minst én» og «nøyaktig én».
 
 ### De samme listene i Python
 
@@ -32,7 +32,7 @@ print(sorted(A & B), sorted(A ^ B))
 Tenk deg at vi målte plate 5 feil, og at den faktisk har riktig størrelse. Legg 5 til i `A` og kjør på nytt. Hvilken av de to listene på siste linje vokser, og hvilken krymper?
 
 ::: {.reading-step title="Gå i dybden · Hvor ble det av de to siste platene?"}
-Vi så fire numre på hver liste. Legger vi bare sammen lengdene, får vi åtte. Men både 3 og 4 er telt to ganger. Da har vi bare sett seks ulike plater, nemlig 1 til 6. De to vi aldri skrev opp, er 7 og 8.
+Gå tilbake til de to opprinnelige listene, der plate 5 bare er med i $B$. Vi har fire numre på hver liste. Legger vi bare sammen lengdene, får vi åtte. Men både 3 og 4 er telt to ganger. Da har vi bare sett seks ulike plater, nemlig 1 til 6. De to vi aldri skrev opp, er 7 og 8.
 
-Se hva som skjer hvis vi bytter ut $B$ med $\{5,6,7,8\}$. Nå teller vi fortsatt fire pluss fire. Ingen numre går igjen, så denne gangen har alle åtte bestått en prøve. Antallet på hver liste alene forteller oss altså ikke hvor mange ulike plater vi har sett.
+Behold $A=\{1,2,3,4\}$ og se hva som skjer hvis vi bytter ut $B$ med $\{5,6,7,8\}$. Nå teller vi fortsatt fire pluss fire. Ingen numre går igjen, så denne gangen har alle åtte bestått en prøve. Antallet på hver liste alene forteller oss altså ikke hvor mange ulike plater vi har sett.
 :::

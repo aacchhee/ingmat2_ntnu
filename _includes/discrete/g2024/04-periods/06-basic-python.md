@@ -1,6 +1,6 @@
 ### Eksamenstrening med Python
 
-Hvis du bruker `a // n` og `a % n` med et positivt heltall `n`, får du kvotient og rest. Prøv på papir med `a = 17` og `n = 5`. Hva må du endre i regnestykket når `a = -17` og resten fortsatt skal være mellom 0 og 4?
+Når vi deler heltallet `a` på et positivt heltall `n`, gir `a // n` heltallskvotienten og `a % n` resten. Ganger vi kvotienten med `n` og legger til resten, får vi `a` tilbake. Prøv på papir med `a = 17` og `n = 5`. Hva må du endre i regnestykket når `a = -17` og resten fortsatt skal være mellom 0 og 4?
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
@@ -81,7 +81,7 @@ def felt(s, a, k, n):
 
 #### 4. Antall ulike felt
 
-I et minne med `n` felt flytter vi pekeren `a` felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. `periode(n, a)` gir nå største felles divisor. Endre funksjonen slik at den gir antall steg til første retur, $n/\gcd(n,a)$. Bruk `//` for å få et heltall.
+I et minne med `n` felt flytter vi pekeren `a` felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. Foreløpig gir `periode(n, a)` det største heltallet som deler både `n` og `a`, kalt største felles divisor. Endre funksjonen slik at den gir antall steg til første retur, $n/\gcd(n,a)$. Bruk `//` for å få et heltall.
 
 ```{.py-exercise}
 #| label: discrete-periods-period
@@ -168,7 +168,7 @@ Legg hvert kort i riktig kolonne.
 
 ### 7. Feilsøking {#debugging}
 
-Vi vil finne det minste positive tallet som er delelig med både 6 og 8. Skriv opp noen multipler av hvert tall før du kjører koden. Hvorfor hopper programmet over det første felles treffet? Rett én linje og prøv med to andre positive heltall. Denne oppgaven gir ikke poeng.
+Vi vil finne det minste positive tallet som er delelig med både 6 og 8. Skriv opp noen multipler av hvert tall ved å gange med 1, 2, 3 og så videre. Funksjonen `gcd` som koden henter fra `math`, gir største felles divisor. Hvorfor hopper programmet over det første felles treffet? Rett én linje og prøv med to andre positive heltall. Denne oppgaven gir ikke poeng.
 
 ```{.pyodide-python}
 #| label: discrete-periods-debug

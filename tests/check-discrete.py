@@ -39,6 +39,8 @@ def check_chapter(page, url, source):
     assert steps.count() == page.locator("details.reading-step[open]").count()
     if source.stem == "discrete-02-logic":
         check_logic(page)
+        assert page.locator("#de-morgan").count() == 1
+        assert not page.locator("details #de-morgan").count()
     for width in (375, 1280):
         page.set_viewport_size({"width": width, "height": 900})
         for tab in tabs:

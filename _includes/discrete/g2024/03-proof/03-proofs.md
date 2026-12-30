@@ -1,6 +1,8 @@
 ### Når er vi ferdige med å sjekke?
 
-Du har prøvd å legge sammen to oddetall noen ganger. Både $3+5$ og $7+7$ gir partall. Kan du være sikker på at det alltid går slik? Et **bevis** må forklare hvorfor påstanden holder for alle tallene den gjelder.
+Når en påstand gjelder fire filformater, kan vi sjekke alle fire. Hva om den gjelder alle oddetall? Da blir vi aldri ferdige hvis vi prøver ett og ett.
+
+Tenk deg at du legger sammen to oddetall. Både $3+5$ og $7+7$ gir partall. Kan du være sikker på at det alltid går slik? Et **bevis** må forklare hvorfor påstanden holder for alle tallene den gjelder.
 
 I et **direkte bevis** begynner vi med det vi vet og regner oss fram til det vi vil vise. Et oddetall er én mer enn det dobbelte av et heltall. Vi kan derfor skrive de to oddetallene som $2a+1$ og $2b+1$, der $a$ og $b$ er heltall. To bokstaver lar oss velge tallene uavhengig av hverandre.
 
@@ -26,7 +28,7 @@ for n in range(10):
     print(n, verdi)
 ```
 
-`range(10)` stopper ved 9. Bytt til `range(11)`. Nå får vi også $10^2+10+11=121=11\cdot11$. Påstanden faller på ett eneste **moteksempel**. At alle de ti første verdiene var primtall, hjelper ikke.
+`range(10)` stopper ved 9. Bytt til `range(11)`. Nå får vi også $10^2+10+11=121=11\cdot11$. Tallet 121 er delelig med 11, så det er ikke et primtall. Vi har funnet et **moteksempel**, altså en verdi av $n$ som gjør påstanden usann. Ett slikt tilfelle er nok. At alle de ti første verdiene var primtall, hjelper ikke.
 
 I en [sannhetstabell](discrete-02-logic.qmd#truth) med tre utsagn kan vi undersøke alle åtte rader. Her finnes det uendelig mange heltall å prøve. Uansett hvor lang utskrift vi får, gjenstår det flere tall.
 
@@ -35,7 +37,7 @@ I en [sannhetstabell](discrete-02-logic.qmd#truth) med tre utsagn kan vi unders�
 Noen ganger er det enklere å dele problemet i tilfeller. Andre ganger hjelper det å spørre hva som måtte vært sant hvis påstanden var feil. Her kan du følge tre slike bevis.
 
 ::: {.reading-step title="Gå i dybden · To heltall etter hverandre"}
-Vi vil vise at $n(n+1)$ er partall for alle heltall $n$. I et **bevis ved tilfeller** må mulighetene våre til sammen dekke alle verdier av $n$.
+Vi vil vise at $n(n+1)$ er partall for alle heltall $n$. I et **bevis ved tilfeller** må mulighetene våre til sammen dekke alle verdier av $n$. Vi deler inn i partall og oddetall og lar $k$ være et heltall.
 
 - Hvis $n=2k$, er produktet $2k(2k+1)=2[k(2k+1)]$.
 - Hvis $n=2k+1$, er neste tall $2k+2=2(k+1)$. Produktet blir $2[(2k+1)(k+1)]$.
@@ -44,9 +46,11 @@ Hvert heltall er enten partall eller oddetall. I begge tilfeller fikk vi to gang
 :::
 
 ::: {.reading-step title="Gå i dybden · Hvis kvadratet er partall"}
-Vi vil vise at hvis $n^2$ er partall, må $n$ være partall. I et bevis ved **kontraposisjon** viser vi $p\to q$ ved å vise $\neg q\to\neg p$. Begge påstandene blir brutt bare når $p$ er sann og $q$ er usann.
+Vi vil vise at hvis kvadratet av et heltall er et partall, må tallet selv være et partall. Det kan være lettere å undersøke hva som skjer hvis tallet er et oddetall. Er kvadratet da alltid et oddetall?
 
-Vi begynner derfor i den andre enden. Anta at $n$ er oddetall, og skriv $n=2k+1$. Da får vi
+Kall «$n^2$ er partall» for $p$ og «$n$ er partall» for $q$. I et bevis ved **kontraposisjon** viser vi «hvis $p$, så $q$» ($p\to q$) ved å vise «hvis ikke $q$, så ikke $p$» ($\neg q\to\neg p$). Begge påstandene blir brutt bare når $p$ er sann og $q$ er usann.
+
+Anta at $n$ er et oddetall, og skriv $n=2k+1$ for et heltall $k$. Da får vi
 
 $$
 n^2=4k^2+4k+1=2(2k^2+2k)+1.

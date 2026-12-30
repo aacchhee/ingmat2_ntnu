@@ -4,7 +4,9 @@ Vi skal rette et program som legger ut laboratorierapporter. Vi skriver tre svar
 
 Før du leser koden, lag din egen fasit. Skriv de åtte radene fra 000 til 111. Stryk først alle som slutter på 1. De har sperre. Stryk så raden der ingen har godkjent og sperren er av. Hvilke rader står igjen?
 
-Med «eller» ($\lor$), «og» ($\land$) og «ikke» ($\neg$) blir kravet $K=(p\lor q)\land\neg s$. Programmet bruker $F=p\lor(q\land\neg s)$. Legg til en kolonne for hvert uttrykk og marker alle forskjellene. Du kan sjekke dem i [sannhetstabellen](#statements).
+Du har nå laget en **sannhetstabell**. Hver rad beskriver ett mulig tilfelle.
+
+Med «eller» ($\lor$), «og» ($\land$) og «ikke» ($\neg$) blir kravet $K=(p\lor q)\land\neg s$. Programmet bruker $F=p\lor(q\land\neg s)$. Legg til én kolonne for hva programmet skal gjøre ($K$) og én for hva det faktisk gjør ($F$). Skriv 1 for «legg ut» og 0 for «hold tilbake». Marker alle forskjellene. Du kan sjekke dem i [sannhetstabellen](#statements).
 
 ### Fra én rad til en hel regel
 
@@ -36,7 +38,11 @@ På 110 får vi altså $1\lor1=1$. Rapporten legges ut én gang. «Eller» avgj�
 
 ### Hvordan vet vi at rettelsen virker?
 
-I koden er `ja` mengden av rader der rapporten skal ut. `product` lager alle åtte radene, og `rad in ja` sjekker om raden står i mengden. Python regner `True` og 1 som like i denne sammenligningen. Det samme gjelder `False` og 0.
+De tre leddene i full DNF svarer til radene 010, 100 og 110. Vi legger disse radene i en mengde vi kaller `ja`. Da har vi en fasit som vi kan beholde mens vi endrer programmet.
+
+Hvor får vi alle radene fra? Vi velger én verdi for Ada, én for Bo og én for sperren. Hver gang velger vi mellom 0 og 1. Mengden av alle radene er det **kartesiske produktet** $\{0,1\}\times\{0,1\}\times\{0,1\}$, som vi kan skrive kortere som $\{0,1\}^3$. Hver rad er en ordnet trippel, for eksempel $(0,1,0)$. Produktregelen forteller hvor mange det er, nemlig $2\cdot2\cdot2=8$.
+
+I Python går funksjonen `product` fra `itertools` gjennom det kartesiske produktet, én rad om gangen. Med `repeat=3` bruker vi den samme listen på alle tre plassene. For eksempel får vi `(False, True, False)` for rad 010. Når `rad in ja` sjekker om raden står i fasiten, regner Python denne raden som lik `(0, 1, 0)`.
 
 Programmet skriver ut en rad bare hvis svaret fra `publiser` er ulikt (`!=`) det vi ventet. Hvilke rader tror du kommer? Kjør først med feilen. Flytt så parentesene i `publiser` og kjør på nytt. La `ja` stå uendret. Hva forteller det deg om de seks andre radene hvis utskriften blir tom?
 
@@ -60,7 +66,7 @@ for rad in product([False, True], repeat=3):
 Et ledd er **overflødig** hvis du kan fjerne det uten å endre svaret på noen rad. Etter rettelsen kan du prøve å legge til `or (p and q and not s)`. Er dette leddet overflødig? Hva ville skjedd med 110 om du fjernet det siste leddet i full DNF ovenfor?
 
 ::: {.reading-step title="Gå i dybden · Hvor få prøver er nok?"}
-Du får prøve en eldre versjon av programmet. Du kan velge en rad og se om rapporten legges ut. Du vet at programmet bruker én av tre regler.
+Tenk deg nå at du bare kan se hva programmet svarer. Du får prøve en eldre versjon. Du kan velge en rad og se om rapporten legges ut. Du vet at programmet bruker én av tre regler.
 
 - A har den gamle feilen. Ada kan godkjenne alene selv med sperre, $p\lor(q\land\neg s)$.
 - B følger kravet. Én godkjenning holder så lenge sperren er av, $(p\lor q)\land\neg s$.
@@ -80,7 +86,7 @@ Nå har hver regel sitt eget svarpar. En enkelt prøve kan bare gi ja eller nei,
 ::: {.reading-step title="Gå i dybden · Nøkkel eller kort ved en maskin"}
 En maskin kan startes med nøkkel ($a$) eller adgangskort ($b$). Uansett hva du bruker, skal et vern være lukket ($v$) før maskinen starter. Vi sammenligner to regler på papiret.
 
-Sett inn nøkkelen og bruk kortet mens vernet er åpent. Da er $(a,b,v)=(1,1,0)$.
+Vi skriver 1 når nøkkelen er satt inn, kortet er lest av eller vernet er lukket, på hver sin plass i $(a,b,v)$. Bruk både nøkkel og kort mens vernet er åpent. Det gir 110.
 
 - Med $(a\lor b)\land v$ får vi $(1\lor1)\land0=0$. Maskinen står.
 - Med $a\lor(b\land v)$ får vi $1\lor(1\land0)=1$. Nøkkelen omgår kontrollen av vernet.

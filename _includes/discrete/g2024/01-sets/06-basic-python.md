@@ -1,6 +1,6 @@
 ### Eksamenstrening med Python
 
-La `A = {1, 3}` og `B = {3, 5}`. Hvilke tall får du hvis du tar med dem som er i begge mengdene (`A & B`)? Hva får du hvis du tar med dem som er i nøyaktig én (`A ^ B`)? Prøv å endre ett tall slik at snittet blir tomt.
+I Python kan vi samle ulike tall i en mengde med krøllparenteser. La `A = {1, 3}` og `B = {3, 5}`. Hvilke tall får du hvis du tar med dem som er i begge mengdene (`A & B`)? Hva får du hvis du tar med dem som er i nøyaktig én (`A ^ B`)? Prøv å endre ett tall slik at snittet blir tomt.
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 endrer du en funksjon som allerede kjører. Velg **Sjekk** når du vil prøve flere tilfeller.
 
@@ -54,9 +54,9 @@ def begge(A, B):
     return len(A | B)
 ```
 
-#### 3. Ordnede par
+#### 3. Tell parene i et kartesisk produkt
 
-Du velger ett element fra `A` og deretter ett fra `B`. Alle kombinasjoner er tillatt. La `parantall(A, B)` gi antall ulike ordnede par i det kartesiske produktet. Hva skjer hvis en av mengdene er tom?
+Du velger ett element fra `A` og deretter ett fra `B`. Alle kombinasjoner er tillatt. Prøv først med `A = {1, 2}` og `B = {2, 3}` på papir. La `parantall(A, B)` gi antall ulike ordnede par i det kartesiske produktet $A\times B$ for vilkårlige endelige mengder. Hva skjer hvis en av mengdene er tom?
 
 ```{.py-exercise}
 #| label: discrete-sets-pairs
@@ -131,7 +131,7 @@ def siste(kode):
 
 #### 6. Sorter tilfellene
 
-Hvert kort viser en delmengde av $U=\{1,2,3\}$. Hvilke av dem inneholder 2? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+Hvert kort viser et utvalg av tallene i $U=\{1,2,3\}$, altså en delmengde. Kortet med $\varnothing$ har ingen tall. Hvilke av dem inneholder 2? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-sets-sort

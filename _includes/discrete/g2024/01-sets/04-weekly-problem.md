@@ -1,18 +1,20 @@
 ### Hvilke bestillinger kan verkstedet ta imot?
 
-Du kan bestille en plate i stål, glass eller tre. Overflaten kan være matt eller blank. Du kan også velge om platen skal varmebehandles. Vi skriver én bestilling som `(materiale, overflate, varme)`. For eksempel betyr `("stål", "matt", True)` en matt stålplate med varmebehandling.
+Du kan bestille en plate i stål, glass eller tre. Overflaten kan være matt eller blank. Du kan også velge om platen skal varmebehandles. Vi skriver én bestilling som `(materiale, overflate, varme)`. For eksempel betyr `("stål", "matt", True)` en matt stålplate med varmebehandling. Skriv `False` på siste plass hvis platen ikke skal varmebehandles.
 
 Verkstedet har to krav. Blanke plater må varmebehandles. Treplater tåler aldri varmebehandling. En bestilling er tillatt når den oppfyller begge kravene.
 
 ### Lag din egen oversikt
 
-1. Hvor mange bestillinger kan du skrive ned før du tar hensyn til kravene? Bruk produktregelen. Tegn gjerne ett rutenett med varme og ett uten, med materialer langs den ene kanten og overflater langs den andre.
-2. Marker bestillingene som bryter det første kravet i én farge og dem som bryter det andre i en annen. Kan en rute få begge farger? Hvilke bestillinger ligger i unionen av de to mengdene med regelbrudd?
+1. Hvor mange bestillinger kan du skrive ned før du tar hensyn til kravene? Bruk produktregelen og gang sammen antall valg for materiale, overflate og varmebehandling. Tegn gjerne ett rutenett med varme og ett uten, med materialer langs den ene kanten og overflater langs den andre.
+2. Marker bestillingene som bryter det første kravet i én farge og dem som bryter det andre i en annen. Kan en rute få begge farger? Hvilke bestillinger bryter minst ett krav? De utgjør unionen av de to mengdene med regelbrudd.
 3. Skriv de tillatte bestillingene i en mengde du kaller `krav`. Les så koden. Hvilken bestilling tror du programmet vil behandle feil?
 
 ### Sammenlign med verkstedets logg
 
-`product` lager alle bestillinger. `set()` er en tom mengde. `logg.add` legger til bestillinger som programmet godkjenner. Skriv inn `krav` og finn både bestillingene som urettmessig får ja og dem som urettmessig får nei. Du kan bruke `-` til å sammenligne mengdene i hver retning.
+En bestilling er en ordnet trippel med ett valg fra hver av de tre listene. `product` fra `itertools` går gjennom det kartesiske produktet av listene. `set` samler alle triplene i mengden `U`. `set()` er en tom mengde. `logg.add` legger til bestillinger som programmet godkjenner. I løkken står `m`, `o` og `v` for materiale, overflate og varmebehandling. `==` betyr «lik», `!=` betyr «ulik», og `or` og `and` betyr «eller» og «og».
+
+Skriv inn `krav` og finn både bestillingene som urettmessig får ja og dem som urettmessig får nei. Du kan bruke `-` til å sammenligne mengdene i hver retning.
 
 ```{.pyodide-python}
 #| label: discrete-sets-orders
@@ -30,7 +32,7 @@ print(sorted(logg))
 # Lag mengden krav. Sammenlign med logg.
 ```
 
-Vis en medelev ett avslag og én godkjenning som er feil. Finn hele den symmetriske differansen med `krav ^ logg`. Rett én del av regelen og sammenlign igjen. Hva kunne du ha oversett hvis du bare hadde kontrollert antallet?
+Vis en medelev ett avslag og én godkjenning som er feil. Bruk `krav ^ logg` for å få alle bestillingene som er med i bare én av mengdene. Det er den symmetriske differansen. Rett én del av regelen og sammenlign igjen. Hva kunne du ha oversett hvis du bare hadde kontrollert antallet?
 
 Bytt roller og legg til et nytt materiale som tåler varme. Bli enige om hvilke bestillinger det skal være lov å gjøre før dere prøver koden.
 

@@ -1,10 +1,10 @@
 ### Hvem har godkjent rapporten?
 
-På laboratoriet kan enten Ada eller Bo godkjenne en rapport. Det holder at én av dem sier ja. Begge kan også si ja. Hvis noen oppdager en feil, kan de sette på en sperre uten å fjerne godkjenningene.
+Tenk deg at du lager et program for Ada og Bo. De jobber på et laboratorium og vil at programmet skal publisere rapportene deres, altså legge dem ut på nettsiden. Begge kan godkjenne en rapport. Oppdager de en feil etterpå, kan de sette på en sperre. Godkjenningene blir stående.
 
-Et program avgjør om rapporten skal **publiseres**, altså legges ut på nettsiden. Regelen er enkel. Rapporten skal ut hvis den har minst én godkjenning og sperren er av. I alle andre tilfeller skal programmet holde den tilbake.
+Ada og Bo forklarer hva de vil at programmet skal gjøre. «Legg ut rapporten hvis **minst én av oss har godkjent den** og **sperren er av**. I alle andre tilfeller må rapporten vente.»
 
-Et **utsagn** er en påstand som enten er sann eller usann. «Har Ada godkjent rapporten?» er et spørsmål. «Ada har godkjent rapporten» er et utsagn. Vi trenger tre slike utsagn om rapporten akkurat nå.
+Et **utsagn** er en påstand som enten er sann eller usann. «Har Ada godkjent rapporten?» er et spørsmål. «Ada har godkjent rapporten» er et utsagn. I tabellen får hvert utsagn en bokstav. Vi skriver 1 for sant og 0 for usant.
 
 | Navn | Utsagn | Når verdien er 0 |
 |:--|:--|:--|
@@ -12,11 +12,13 @@ Et **utsagn** er en påstand som enten er sann eller usann. «Har Ada godkjent r
 | $q$ | Bo har godkjent rapporten. | Bos godkjenning mangler. |
 | $s$ | Sperren er på. | Sperren er av. |
 
-Vi skriver 1 for sant og 0 for usant. Leser du sifrene i rekkefølgen $(p,q,s)$, betyr **101** at Ada har godkjent rapporten, Bo har ikke gjort det, og sperren er på. Hva vil du at programmet skal gjøre da?
+Leser du sifrene i rekkefølgen $(p,q,s)$, betyr **101** at Ada har godkjent rapporten, Bo har ikke gjort det, og sperren er på. Hva vil du at programmet skal gjøre da?
 
 ### Hvor står parentesen?
 
-Vi skriver «eller» som $\lor$, «og» som $\land$ og «ikke» som $\neg$. Da betyr $p\lor q$ at minst én har godkjent. Siden $s$ betyr at sperren er på, betyr $\neg s$ at den er av.
+La oss oversette regelen til symboler. «Ada eller Bo har godkjent» skriver vi $p\lor q$. Det er sant også når begge har godkjent. Tegnet $\neg$ betyr «ikke», så $\neg s$ sier at sperren er av. Vi trenger begge deler samtidig. Derfor setter vi «og» ($\land$) mellom dem.
+
+La $K$ stå for **kravet** til Ada og Bo. Når vi leser koden, oppdager vi at en parentes har havnet et annet sted. Vi bruker $F$ om det programmet **faktisk** sjekker.
 
 $$
 \begin{aligned}
@@ -25,13 +27,15 @@ F &= p\lor(q\land\neg s)
 \end{aligned}
 $$
 
-$K$ er kravet fra laboratoriet. $F$ er det programmet faktisk sjekker. I begge uttrykk betyr 1 «legg ut rapporten» og 0 «hold den tilbake». Les $F$ fra venstre. Når Ada har sagt ja, er hele «eller»-uttrykket allerede sant. Hvor ble det av sperren?
+Les det som står i parentesen først. I $K$ spør vi om minst én har godkjent, og så sjekker vi sperren. I $F$ gjelder sperren bare for Bos godkjenning. Hva skjer da hvis Ada har sagt ja?
 
-En **sannhetstabell** viser alle kombinasjonene av sant og usant og hva hvert uttrykk gir. Tre valg med to muligheter hver gir $2\cdot 2\cdot 2=8$ rader. Trykk på knappene for å endre ett siffer om gangen. Start på 000, trykk på $p$ og deretter på $s$. Da står du på 101. Sammenlign de to siste kolonnene. Tegnet $\ne$ markerer radene der svarene er ulike.
+En **sannhetstabell** viser alle kombinasjonene av sant og usant og hva hvert uttrykk gir. Tre valg med to muligheter hver gir $2\cdot 2\cdot 2=8$ rader. I de to siste kolonnene betyr 1 «legg ut rapporten» og 0 «hold den tilbake».
+
+Start med 000. Trykk på **Ada** og så på **Sperre**. Nå er rad 101 markert. Hva står det i kolonnene $K$ og $F$? Tegnet $\ne$ markerer radene der svarene er ulike.
 
 {{< include /_includes/discrete/g2024/02-logic/figure.html >}}
 
-På 101 får vi $K=0$ og $F=1$. Slå på $q$ også. På **111** har begge godkjent, men sperren er fortsatt på. Programmet legger ut rapporten også her. Dette er de eneste to avvikene. Med sperren av ser begge reglene bare etter en godkjenning. Med sperren på gir $K$ alltid 0, mens $F$ gir akkurat verdien av $p$.
+På 101 får vi $K=0$ og $F=1$. Trykk på **Bo** også. På **111** har begge godkjent, men sperren er fortsatt på. Programmet legger ut rapporten også her. Dette er de eneste to avvikene. Med sperren av ser begge reglene bare etter en godkjenning. Med sperren på gir $K$ alltid 0, mens $F$ gir akkurat verdien av $p$.
 
 ::: {.reading-step title="Gå i dybden · Hvorfor virker sperren for Bo?"}
 Bytt om godkjenningene på 101. Nå har bare Bo sagt ja. Det gir 011, og sperren er fortsatt på, så $\neg s=0$.
@@ -44,7 +48,7 @@ I programmet står Bos godkjenning i samme parentes som $\neg s$. Adas godkjenni
 
 ### Se det i Python
 
-Python skriver `True` for sant og `False` for usant. Vi skriver «eller» som `or`, «og» som `and` og «ikke» som `not`. Hvilken linje tror du skriver ut `True` for 101? Kjør koden, bytt så om verdiene til `p` og `q` og forklar forskjellen med navnene Ada og Bo.
+Koden starter på 101 igjen. Python skriver `True` for sant og `False` for usant. Her betyr `or` «eller», `and` «og» og `not` «ikke». Linjen med `Krav` regner ut $K$, og linjen med `System` regner ut $F$. Hvilken linje tror du skriver ut `True` for 101? Kjør koden, bytt så om verdiene til `p` og `q` og forklar forskjellen med navnene Ada og Bo.
 
 ```{.pyodide-python}
 #| label: discrete-logic-one-row

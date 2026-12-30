@@ -16,17 +16,19 @@ Fra A kan du gå til B ved å slå på den siste bryteren. Du kan også gå til 
 
 ### Følg et søk i figuren
 
-De tynne strekene viser alle mulige steg. Velg **Neste** for å oppdage én ny node. Tallet ved bokstaven viser når noden ble oppdaget. En tykk strek viser hvilken kant vi brukte for å finne den.
+Et søk er en måte å lete systematisk etter en vei fra A til E på. Vi begynner med A som eneste kjente node. De tynne strekene viser hvilke steg som er mulige. Velg **Neste** for å oppdage én ny node. Tallet ved bokstaven viser når noden ble oppdaget. En tykk strek viser hvilken kant vi brukte for å finne den. Til sammen kalles disse strekene og nodene de forbinder for **søketreet**.
 
-Vi starter med **bredde-først-søk** (BFS), som først finner alle naboene til A. Når du ser E, kan du følge de tykke strekene bakover til A. Trykk så på **BFS** for å bytte til **dybde-først-søk** (DFS). Nå følger søket én vei så langt det kan før det går tilbake. Begge velger naboer alfabetisk når de har flere valg.
+Vi prøver to **algoritmer**, altså to oppskrifter for hvordan søket skal gå fram. Vi starter med **bredde-først-søk** (BFS), som først finner alle naboene til A. Når du ser E, kan du følge de tykke strekene bakover til A. Trykk så på **BFS** for å bytte til **dybde-først-søk** (DFS). Nå følger søket én vei så langt det kan før det går tilbake. Begge velger naboer alfabetisk når de har flere valg.
 
 {{< include /_includes/discrete/g2024/05-graphs/figure.html >}}
 
-Hvor mange kanter er det fra A til E langs de tykke strekene med hver av metodene? Velg **Steng F** og prøv begge på nytt. I [BFS og DFS](#search) kan du følge søkene for hånd.
+Hvor mange kanter er det fra A til E langs de tykke strekene med hver av metodene? Velg **Steng F** for å gjøre også innstillingen 100 forbudt. Da begynner søket på nytt i A. Prøv begge metodene igjen. I [BFS og DFS](#search) kan du følge søkene for hånd.
 
 ### La Python finne naboene
 
-Sammenlign 000 og 001 ett siffer om gangen. Bare det siste sifferet er ulikt. Det er nettopp det vi trenger for å tegne en kant. `zip` stiller sifrene parvis, `!=` spør om de er ulike, og `sum` teller hvor mange ganger svaret er ja.
+Koden starter med alle de seks lovlige innstillingene. F er med her selv om du stengte F i figuren.
+
+Sammenlign 000 og 001 ett siffer om gangen. Bare det siste sifferet er ulikt. To koder er naboer akkurat når de skiller seg i ett siffer. I koden er `u` og `v` navn på de to nodene vi sammenligner. `zip` stiller sifrene parvis, `!=` spør om de er ulike, og `sum` teller hvor mange ganger svaret er ja.
 
 Hvilke naboer tror du programmet skriver ut for A og E? Kjør det og sjekk mot tegningen din.
 
