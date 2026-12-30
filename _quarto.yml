@@ -76,6 +76,8 @@ website:
         contents: "modules/discrete/at/*.qmd"
       - section: "Diskret matematikk · Gjøvik"
         contents: "modules/discrete/g/*.qmd"
+      - section: "Diskret matematikk · IMAG2024"
+        contents: "modules/discrete/g2024/*.qmd"
 
 format:
   html:

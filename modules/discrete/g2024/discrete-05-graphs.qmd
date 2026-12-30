@@ -1,0 +1,37 @@
+---
+title: "5 – Grafteori og algoritmer"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Hvor få steg trenger vi fra 000 til 110?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 5.1 Felles start {#model}
+{{< include /_includes/discrete/g2024/05-graphs/01-model.md >}}
+
+## 5.2 BFS og DFS {#search}
+{{< include /_includes/discrete/g2024/05-graphs/02-search.md >}}
+
+## 5.3 Grafer og ruter {#structure}
+{{< include /_includes/discrete/g2024/05-graphs/03-structure.md >}}
+
+## 5.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/05-graphs/04-weekly-problem.md >}}
+
+## 5.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/05-graphs/05-by-hand.md >}}
+
+## 5.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/05-graphs/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd) · [Ukens undersøkelse](#weekly-problem)
+:::

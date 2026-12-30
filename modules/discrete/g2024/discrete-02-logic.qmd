@@ -1,0 +1,37 @@
+---
+title: "2 – Utsagnslogikk"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Kan en sperret rapport bli publisert?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 2.1 Felles start {#statements}
+{{< include /_includes/discrete/g2024/02-logic/01-statements.md >}}
+
+## 2.2 Tabell og normalform {#truth}
+{{< include /_includes/discrete/g2024/02-logic/02-truth.md >}}
+
+## 2.3 Gyldige argumenter {#arguments}
+{{< include /_includes/discrete/g2024/02-logic/03-arguments.md >}}
+
+## 2.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/02-logic/04-weekly-problem.md >}}
+
+## 2.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/02-logic/05-by-hand.md >}}
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/02-logic/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Mengder og kombinasjoner](discrete-01-sets.qmd) · [Predikatlogikk og bevis](discrete-03-proof.qmd) · [Ukens undersøkelse](#weekly-problem)
+:::
