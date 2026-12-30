@@ -20,7 +20,50 @@ Et søk er en måte å lete systematisk etter en vei fra A til E på. Vi begynne
 
 Vi prøver to **algoritmer**, altså to oppskrifter for hvordan søket skal gå fram. Vi starter med **bredde-først-søk** (BFS), som først finner alle naboene til A. Når du ser E, kan du følge de tykke strekene bakover til A. Trykk så på **BFS** for å bytte til **dybde-først-søk** (DFS). Nå følger søket én vei så langt det kan før det går tilbake. Begge velger naboer alfabetisk når de har flere valg.
 
-{{< include /_includes/discrete/g2024/05-graphs/figure.html >}}
+```{.jsxgraph iframe_id="discrete-graphs" height="548" style="border:0;width:100%;margin:0.6rem auto;"}
+{{< include /_includes/site/discrete-board.jsxgraph >}}
+
+const names = "ABCDEF", points = ring(6, 109);
+let depth = false, closed = false, count = 1, seen, tree;
+const method = button("BFS", () => { depth = !depth; search(1); });
+const gate = button("Steng F", () => { closed = !closed; search(1); });
+const back = button("Forrige", () => search(count-1));
+const next = button("Neste", () => search(count+1));
+function search(n) {
+    count = n;
+    method.textContent = depth ? "DFS" : "BFS";
+    method.setAttribute("aria-label", `Viser ${method.textContent}. Bytt til ${depth ? "BFS" : "DFS"}`);
+    gate.textContent = closed ? "Åpne F" : "Steng F";
+    const neighbors = {A: "BF", B: "AC", C: "BD", D: "CE", E: "DF", F: "AE"};
+    const order = ["A"], edges = [];
+    function expand(node) {
+        for (const v of neighbors[node]) {
+            if ((closed && v === "F") || order.includes(v)) continue;
+            order.push(v);
+            edges.push(node + "–" + v);
+            if (depth) expand(v);
+        }
+    }
+    if (depth) expand("A");
+    else for (const node of order) expand(node);
+    seen = order.slice(0, n);
+    tree = edges.slice(0, n-1);
+    back.disabled = n === 1;
+    next.disabled = n === order.length;
+}
+search(1);
+points.forEach(([x, y], i) => {
+    const j = (i+1) % 6, a = names[i], b = names[j];
+    edge(points[i], points[j], "#93aab5", 2, () => !closed || i < 4);
+    edge(points[i], points[j], teal, 7, () => tree.includes(a+"–"+b) || tree.includes(b+"–"+a));
+    const visible = () => !closed || a !== "F";
+    circle(x, y, 25, () => seen.includes(a) ? teal : "white").setAttribute({visible});
+    label(x, y, () => seen.includes(a) ? a + (seen.indexOf(a)+1) : a,
+        () => seen.includes(a) ? "white" : ink).setAttribute({visible});
+});
+present(296, () => `${method.textContent} · ${closed ? "F stengt" : "F åpen"}. ` +
+    `Oppdaget ${seen.join(", ")}. Kanter i søketreet: ${tree.join(", ") || "ingen ennå"}.`);
+```
 
 Hvor mange kanter er det fra A til E langs de tykke strekene med hver av metodene? Velg **Steng F** for å gjøre også innstillingen 100 forbudt. Da begynner søket på nytt i A. Prøv begge metodene igjen. I [BFS og DFS](#search) kan du følge søkene for hånd.
 

@@ -7,8 +7,72 @@ import sys
 from playwright.sync_api import sync_playwright
 
 
+def board(page, name):
+    frame = page.locator(f"iframe#discrete-{name}")
+    assert frame.get_attribute("sandbox") == "allow-scripts"
+    figure = frame.content_frame
+    figure.get_by_role("status").wait_for(timeout=30_000)
+    return figure
+
+
+def check_sets(page):
+    figure = board(page, "sets")
+    for label, plates in [("Union", "1, 2, 3, 4, 5, 6"), ("A uten B", "1, 2"),
+                          ("Utenfor A", "5, 6, 7, 8"), ("Nøyaktig én", "1, 2, 5, 6"), ("Snitt", "3, 4")]:
+        control = figure.get_by_role("button", name=label, exact=True)
+        control.press("Enter")
+        assert control.get_attribute("aria-pressed") == "true"
+        assert figure.get_by_role("status").inner_text() == f"{label} · {plates}"
+    page.evaluate("CTMNav.reveal(document.getElementById('bits'))")
+    figure = board(page, "bits")
+    assert "101 · Avvist" in figure.get_by_role("status").inner_text()
+    for i in range(3):
+        figure.get_by_role("button").nth(i).press("Space")
+    assert "010 · Tillatt. Treff blant platene: 5, 6." in figure.get_by_role("status").inner_text()
+
+
+def check_proof(page):
+    figure = board(page, "proof")
+    buttons = figure.get_by_role("button")
+    assert buttons.all_text_contents() == ["A · X = 1", "A · Y = 0", "B · X = 1",
+                                           "B · Y = 1", "C · X = 0", "C · Y = 1"]
+    status = figure.get_by_role("status")
+    assert status.inner_text() == "Leser for hver fil? Ja. Én leser for alle? Nei."
+    buttons.nth(4).press("Enter")
+    assert status.inner_text() == "Leser for hver fil? Ja. Én leser for alle? Ja."
+    for i in (2, 3, 5):
+        buttons.nth(i).click()
+    assert status.inner_text() == "Leser for hver fil? Nei. Én leser for alle? Nei."
+
+
+def check_periods(page):
+    from math import gcd
+    figure = board(page, "periods")
+    slider = figure.get_by_role("slider", name="Steglengde")
+    assert slider.get_attribute("aria-valuenow") == "6"
+    for step in range(1, 16):
+        slider.press("Home" if step == 1 else "ArrowRight")
+        assert slider.get_attribute("aria-valuenow") == str(step)
+        assert f"Steg {step} · Periode {15 // gcd(15, step)}." in figure.get_by_role("status").inner_text()
+
+
+def check_graphs(page):
+    figure = board(page, "graphs")
+    method, gate, back, forward = figure.get_by_role("button").all()
+    for change, order in [(None, "ABFCED"), (method, "ABCDEF"), (gate, "ABCDE"), (method, "ABCDE")]:
+        if change:
+            change.press("Enter")
+        assert back.is_disabled()
+        for _ in order[1:]:
+            forward.press("Enter")
+        assert forward.is_disabled()
+        assert f"Oppdaget {', '.join(order)}." in figure.get_by_role("status").inner_text()
+        back.press("Space")
+        assert forward.is_enabled()
+
+
 def check_logic(page):
-    figure = page.locator('[data-discrete="logic"]')
+    figure = board(page, "logic")
     buttons = figure.locator("button")
     previous = "000"
     for number in range(8):
@@ -16,7 +80,7 @@ def check_logic(page):
         for i in range(3):
             if bits[i] != previous[i]:
                 buttons.nth(i).press("Enter")
-        result = figure.locator(".readout").inner_text()
+        result = figure.get_by_role("status").inner_text()
         assert bits in result and ("Avvik!" in result) == (bits in ("101", "111")), result
         previous = bits
 
@@ -37,8 +101,10 @@ def check_chapter(page, url, source):
     assert steps.count(), source
     modes.locator('[data-mode="reading"]').press("Enter")
     assert steps.count() == page.locator("details.reading-step[open]").count()
+    checks = {"sets": check_sets, "logic": check_logic, "proof": check_proof,
+              "periods": check_periods, "graphs": check_graphs}
+    checks[source.stem.split("-")[-1]](page)
     if source.stem == "discrete-02-logic":
-        check_logic(page)
         truth = page.locator(".tab-pane:has(#truth)")
         assert truth.locator("#equivalence, #de-morgan, #dnf").evaluate_all(
             "sections => sections.map(section => section.id)"

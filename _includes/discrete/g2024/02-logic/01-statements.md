@@ -33,7 +33,42 @@ En **sannhetstabell** viser alle kombinasjonene av sant og usant og hva hvert ut
 
 Start med 000. Trykk på **Ada** og så på **Sperre**. Nå er rad 101 markert. Hva står det i kolonnene $K$ og $F$? Tegnet $\ne$ markerer radene der svarene er ulike.
 
-{{< include /_includes/discrete/g2024/02-logic/figure.html >}}
+```{.jsxgraph iframe_id="discrete-logic" height="548" style="border:0;width:100%;margin:0.6rem auto;"}
+{{< include /_includes/site/discrete-board.jsxgraph >}}
+
+const headers = ["p", "q", "s", "K", "F"];
+const x = [32, 78, 124, 211, 265];
+const rows = Array.from({length: 8}, (_, i) => {
+    const p = i >> 2, q = (i >> 1) & 1, s = i & 1;
+    return [p, q, s, Number((p || q) && !s), Number(p || (q && !s))];
+});
+let row = 0;
+["Ada (p)", "Bo (q)", "Sperre (s)"].forEach((name, i) => {
+    const control = button("", () => {
+        row ^= 4 >> i;
+        toggle(control, name, rows[row][i]);
+    });
+    toggle(control, name, 0);
+});
+headers.forEach((h, i) => label(x[i], 21, h));
+rows.forEach((values, j) => {
+    const y = 54 + j*31;
+    board.create("polygon", [[6, 15-y], [314, 15-y], [314, -y-15], [6, -y-15]], {
+        ...fixed, vertices: {visible: false}, borders: {visible: false},
+        fillColor: "#d4efeb", fillOpacity: 1, visible: () => j === row
+    });
+    label(12, y, () => j === row ? "›" : "");
+    values.forEach((v, i) => label(x[i], y, v));
+    if (values[3] !== values[4]) label(298, y, "≠", rust);
+});
+present(298, () => {
+    const [p, q, s, k, f] = rows[row];
+    const approval = p ? (q ? "Begge har godkjent" : "Bare Ada har godkjent")
+                       : (q ? "Bare Bo har godkjent" : "Ingen har godkjent");
+    return `Rad ${p}${q}${s} · ${approval}. Sperren er ${s ? "på" : "av"}. ` +
+           `Krav ${k}, system ${f}. ${k === f ? "Samsvar." : "Avvik!"}`;
+});
+```
 
 På 101 får vi $K=0$ og $F=1$. Trykk på **Bo** også. På **111** har begge godkjent, men sperren er fortsatt på. Programmet legger ut rapporten også her. Dette er de eneste to avvikene. Med sperren av ser begge reglene bare etter en godkjenning. Med sperren på gir $K$ alltid 0, mens $F$ gir akkurat verdien av $p$.
 
