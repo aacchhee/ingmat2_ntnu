@@ -335,11 +335,12 @@ def check(output, code, modules, pages, preview=False):
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
+        if source == GUIDE and 'id="qpyodide-data"' not in text:
+            raise ValueError(f"{code}: måledata i Matematikkverksted mangler leseren fra ctm_data")
         if code == "imag2024" and source != GUIDE:
             # No optional sister chapters here. A filtered-out link is invisible to verify().
             original = source.read_text(encoding="utf-8")
-            for target in re.findall(r"\]\(([\w-]+)\.qmd(#[\w-]+)?\)", original):
-                chapter, fragment = target
+            for chapter, fragment in re.findall(r"\]\(([\w-]+)\.qmd(#[\w-]+)?\)", original):
                 if f'href="../pages/{chapter}.html{fragment}"' not in text:
                     raise ValueError(f"{code}: mangler lenken til {chapter}{fragment} i {source.name}")
         if source in foundation and slug == "surfaces":

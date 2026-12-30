@@ -300,13 +300,13 @@ Vi måler høyden i meter tre ganger i $(3{,}3,\,4{,}4)$. Punktet ligger mellom 
 Sammenlign økningen du ventet med forskjellen mellom høyeste og laveste avlesning. Ville én avlesning på 10,25 m fått deg til å snu? Når avlesningene spriker mer enn den ventede endringen, er det vanskelig å bekrefte stigningen med én måling. I [kapittel 4](felles-04-taylor.qmd#prediction-errors) undersøker vi også et punkt lenger unna.
 
 ::: {.reading-step title="Gå i dybden · Fall per meter og fall på hele turen"}
-På en annen sti er gradienten $(0{,}03,-0{,}08)$ i meter per meter. Vi går 4 m øst og 3 m nord. Den vannrette lengden er $\sqrt{4^2+3^2}=5$ m.
+På en annen sti er gradienten $(0{,}03,-0{,}08)$ i meter per meter. Vi går rett mot punktet 4 m øst og 3 m nord for start. Den vannrette lengden er $\sqrt{4^2+3^2}=5$ m.
 
 **Hvor bratt?** Del begge stegene på 5. I retning $(4/5,3/5)$ får vi $0{,}03\cdot4/5-0{,}08\cdot3/5=-0{,}024$. Bakken faller lokalt 2,4 cm per meter.
 
-**Hvor langt ned?** Planet gir $5\cdot(-0{,}024)=-0{,}12$ m. Måler vi et fall på 15 cm, ligger endepunktet $-15-(-12)=-3$ cm lavere enn anslått.
+**Hvor langt ned?** Planet gir $5\cdot(-0{,}024)=-0{,}12$ m. Måler vi et fall på 15 cm, er avviket $-15-(-12)=-3$ cm. Endepunktet ligger 3 cm lavere enn anslått.
 
-Gå i stedet 3 m sørover etter de 4 m mot øst. Nå gir planet $0{,}12+0{,}24=0{,}36$ m opp. Lengden er den samme, men bidragene virker nå samme vei.
+Gå i stedet rett mot punktet 4 m øst og 3 m sør for start. Nå gir planet $0{,}12+0{,}24=0{,}36$ m opp. Lengden er den samme, men bidragene virker nå samme vei.
 :::
 
 ### Hvilken vei bør platen dreies? {#choose-direction}

@@ -4,7 +4,7 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvilke plater passerer begge kontrollene?** Hvilke forsøk på [strengen](pde-06-string.qmd#driven-end) ga to brukbare mål på farten?
+**Hvilke plater passerer begge kontrollene?** Husker du [strengforsøkene](pde-06-string.qmd)? Finn forsøkene med to brukbare mål på farten i [de to listene](#wave-trials).
 
 Tegn snittet i [Felles start](#sets). Bruk samme idé i prosjektet og se etter [avvik mellom listene](#audit).
 

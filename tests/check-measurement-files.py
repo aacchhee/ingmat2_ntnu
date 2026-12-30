@@ -147,13 +147,15 @@ def check(browser, course):
     with page.expect_file_chooser() as event:
         files.get_by_role("button", name="Åpne filer").click()
     event.value.set_files({"name": "puls.csv", "mimeType": "text/csv",
-                           "buffer": b"elapsed_ms,x_cm\n0,1.5\n150,3.5\n350,5.0\n"})
+                           "buffer": b"elapsed_ms,x_cm\n0,1.5\n150,3.5\n450,7.0\n"})
     row(files, "puls.csv").wait_for()
-    run(reader, """from ctm_data import recording
-puls = recording("puls.csv")
-print(puls.time.tolist(), puls["x_cm"].tolist())""")
-    reader.locator(".qpyodide-output-code-area").filter(
-        has_text="[0.0, 0.15, 0.35] [1.5, 3.5, 5.0]").wait_for()
+    page.evaluate("CTMNav.reveal(document.getElementById('measurement-recording'))")
+    recording = page.locator("#measurement-recording[open]")
+    example = next(c["code"] for c in cells if c["options"]["label"] == "guide-python-recording")
+    run(recording, example.replace('opptak = ""', 'opptak = "puls.csv"'))
+    output = recording.locator(".qpyodide-output-code-area")
+    for result in ("Tid (s): [0.", "Posisjon (cm): [1.5 3.5 7.", "Intervaller (s): [0.15 0.3"):
+        output.filter(has_text=result).wait_for()
     print("Filvalg, dra og slipp, plassbruk, CSV, ZIP, omstart, ny innlasting og sletting er kontrollert.")
 
 

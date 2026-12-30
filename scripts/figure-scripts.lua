@@ -10,15 +10,23 @@ end
 RawBlock = figure_scripts
 RawInline = figure_scripts
 
--- IMAG2024 links are relative to pages/ in a course build. In a standalone
--- chapter preview, resolve the same targets in the source tree.
+-- A course build places the guide and all chapters together in pages/.
+-- Only the source preview needs paths back into the module tree.
 function Link(link)
-  if not quarto.doc.input_file:gsub("\\", "/"):match("/g2024/") then return end
+  local input = quarto.doc.input_file:gsub("\\", "/")
   local part = link.target:match("^(%a+)%-%d%d%-.+%.qmd")
-  if part == "guide" then
-    link.target = "../../../pages/" .. link.target
-  elseif part == "felles" or part == "pde" or part == "discrete" then
-    link.target = "../../" .. part .. "/g2024/" .. link.target
+  if not part or not quarto.project.offset then return end
+  if input:match("/g2024/") and part == "guide" then
+    link.target = quarto.project.offset .. "/pages/" .. link.target
+    return link
   end
-  return link
+  if not (input:match("/g2024/") or input:match("guide%-00%-python%.qmd$")) then return end
+  -- Use IMAG2024 as the example for the two shared guide links in a source preview.
+  local path = "modules/" .. part .. "/g2024/" .. link.target
+  local file = io.open(quarto.project.directory .. "/" .. path:match("^[^#]+"), "r")
+  if file then
+    file:close()
+    link.target = quarto.project.offset .. "/" .. path
+    return link
+  end
 end

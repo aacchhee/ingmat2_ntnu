@@ -53,6 +53,33 @@ Skriv navnet fra listen i koden, for eksempel `filnavn = "vann.csv"`, og kjør p
 **I Jupyter eller VS Code** legger du filen i mappen som `Path.cwd()` viser. Bruk samme `filnavn` som i nettleseren. Datafilene følger ikke med når du laster ned notatboken.
 :::
 
+::: {.reading-step #measurement-recording title="Hvordan leser jeg et opptak med elapsed_ms?"}
+**Er det like lenge mellom målingene?** I formatet Measurement CSV står `elapsed_ms` først. Det er antall millisekunder siden opptaket startet. Komma skiller kolonner og punktum er desimaltegn. Eksemplet har kolonnen `x_cm` for posisjon i centimeter.
+
+Kjør først med tomt filnavn. Hvor langt flyttet vogna seg i løpet av de første 0,15 sekundene? Endre siste tidspunkt til 0,30 s. Hva skjer med det andre tidsintervallet?
+
+```{.pyodide-python}
+#| label: guide-python-recording
+import numpy as np
+
+opptak = ""
+if opptak:
+    from ctm_data import recording
+    serie = recording(opptak)
+    tid = serie.time
+    x = serie["x_cm"]
+else:
+    tid = np.array([0, 0.15, 0.35])
+    x = np.array([1.5, 3.5, 5.0])
+
+print("Tid (s):", tid[:3])
+print("Posisjon (cm):", x[:3])
+print("Intervaller (s):", np.diff(tid)[:2])
+```
+
+Har du et slikt opptak? Legg det inn via **Filer** i [det første kodevinduet](#measurement-csv). Gå tilbake hit og skriv filnavnet mellom anførselstegnene i `opptak`. Bytt `x_cm` til navnet på din målekolonne og tilpass enheten i utskriften. `serie.time` gir sekunder, og `np.diff` trekker hvert tidspunkt fra det neste. Leseren i nettleseren beholder de faktiske måletidene.
+:::
+
 ::: {.reading-step #measurement-selection title="Hvordan velger jeg ut og lagrer målinger?"}
 **Hvor mange ganger målte vi vannstanden fra og med 2 s til og med 6 s?** Hver rad gir tid i sekunder og vannstand i centimeter. Tell radene før du kjører koden.
 

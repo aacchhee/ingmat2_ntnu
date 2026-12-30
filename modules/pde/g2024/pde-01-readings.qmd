@@ -34,5 +34,5 @@ Hva holdt vi fast da vi [deriverte i én retning](felles-02-partials.qmd#coordin
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd#slope) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
 :::
