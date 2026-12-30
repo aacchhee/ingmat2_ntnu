@@ -63,7 +63,7 @@ $$
 Når vi flytter «ikke» forbi en kvantor, bytter vi $\forall$ med $\exists$ eller omvendt. Rekkefølgen på variablene er den samme.
 
 ::: {.reading-step title="Gå i dybden · Hva står egentlig i en rad?"}
-Raden for fil A sier «X kan lese A eller Y kan lese A». Hvis dette er usant, må begge forsøk mislykkes. Vi skriver $\lor$ for «eller» og $\land$ for «og». Med [De Morgans lover](discrete-02-logic.qmd#arguments) får vi
+Raden for fil A sier «X kan lese A eller Y kan lese A». Hvis dette er usant, må begge forsøk mislykkes. Vi skriver $\lor$ for «eller» og $\land$ for «og». Med [De Morgans lover](discrete-02-logic.qmd#de-morgan) får vi
 
 $$
 \neg(L(A,X)\lor L(A,Y))\equiv\neg L(A,X)\land\neg L(A,Y).

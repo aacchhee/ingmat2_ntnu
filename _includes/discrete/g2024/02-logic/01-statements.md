@@ -57,4 +57,4 @@ print("Krav", (p or q) and not s)
 print("System", p or (q and not s))
 ```
 
-I [Tabell og normalform](#truth) bruker vi alle åtte radene til å sjekke at en rettelse virker.
+Hvordan kan vi vite om to regler alltid gir samme svar? Det undersøker vi i [Sannhetstabeller og ekvivalens](#truth).

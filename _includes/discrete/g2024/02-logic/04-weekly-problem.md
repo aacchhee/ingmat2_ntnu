@@ -7,7 +7,7 @@ Vi skriver en rad som $(a,b,g)$. De to første plassene forteller om henholdsvis
 ### Før du kjører programmet
 
 1. Skriv regelen med «og», «eller» og parenteser. Lag en sannhetstabell med alle åtte radene. Hvorfor er $g$ nødvendig for arkivering? Er det nok å vite at $a$ er sann?
-2. Skriv ett «og»-ledd for hver rad du vil arkivere. Bruk alle tre bokstavene i hvert ledd, med «ikke» foran hver bokstav som har verdien 0 i raden. Sett «eller» mellom leddene. Dette gir en [full DNF](#truth) du kan bruke som en uavhengig kontroll av koden.
+2. Skriv ett «og»-ledd for hver rad du vil arkivere. Bruk alle tre bokstavene i hvert ledd, med «ikke» foran hver bokstav som har verdien 0 i raden. Sett «eller» mellom leddene. Dette gir en [full DNF](#dnf) du kan bruke som en uavhengig kontroll av koden.
 3. Les `arkiver`. Finn én rad du tror programmet behandler feil, og én som det fortsatt må godta etter at du retter feilen.
 
 ### Prøv alle åtte radene
