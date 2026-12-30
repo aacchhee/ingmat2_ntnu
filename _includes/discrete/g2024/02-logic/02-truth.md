@@ -44,3 +44,12 @@ I Python sammenlignes `True` likt med 1 og `False` likt med 0. Prøv også å le
 ::: {.reading-step title="Gå i dybden · Hvor få prøver er nok?"}
 To forslag er $p\lor(q\land\neg s)$ og $(p\lor q)\land\neg s$. Et tredje er $(p\land q)\land\neg s$. Velg to rader slik at hvert forslag gir sitt eget par av svar. Forklar hvorfor én rad aldri kan skille alle tre.
 :::
+
+::: {.reading-step title="Gå i dybden · Hvilket krav gjelder begge inngangene?"}
+En maskin kan startes med nøkkel $a$ eller kort $b$. Vernet $v$ skal være lukket ved begge startmåtene. Sett $(a,b,v)=(1,1,0)$.
+
+- $(a\lor b)\land v=(1\lor1)\land0=0$. Maskinen står.
+- $a\lor(b\land v)=1\lor(1\land0)=1$. Her omgår nøkkelen vernet.
+
+Sett bare $a=0$. Begge uttrykk gir nå 0. En enkelt rad der svarene er like, kan altså skjule feilen.
+:::

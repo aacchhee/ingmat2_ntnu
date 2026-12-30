@@ -113,6 +113,6 @@ $$u(x,t)=5e^{-3t}\sin(2x).$$
 Hold først $x$ fast og deriver med hensyn på tiden. Hold så $t$ fast og deriver to ganger med hensyn på $x$. Skriv hver derivert som et tall ganger $u$.
 $u_t=$ _[-3] $\cdot u$
 $u_{xx}=$ _[-4] $\cdot u$
-Hvilken konstant $c$ gjør at modellen oppfyller varmelikningen $u_t=c\,u_{xx}$ overalt?
-$c=$ _[3/4] $\mathrm{m^2/s}$
+Hvilken konstant $\kappa$ gjør at modellen oppfyller varmelikningen $u_t=\kappa\,u_{xx}$ overalt?
+$\kappa=$ _[3/4] $\mathrm{m^2/s}$
 ```

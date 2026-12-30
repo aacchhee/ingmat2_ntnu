@@ -60,6 +60,16 @@ Vi prøver [Laplaces ligning](#laplace) $u_{xx}+u_{yy}=0$ som modell for en jevn
 
 Vi starter med null i de ni rutene. I **Jacobi-iterasjon** leser vi alle naboene fra den gamle matrisen og skriver svarene i en ny. Slik blir første anslag øverst til venstre i det indre $(40+0+40+0)/4=20$. Hva blir første anslag helt i midten?
 
+::: {.reading-step title="Gå i dybden · Skal vi bruke den nye naboen med én gang?"}
+To nabopiksler har gråtonene 12 og 28. De tre andre naboene til den første har sum 52, og de tre andre til den andre har sum 84.
+
+1. Første nye verdi er $(52+28)/4=20$.
+2. Andre nye verdi er $(84+12)/4=24$. Begge regnestykkene leser fra samme bilde.
+3. Skriver vi over 12 med 20 med én gang, får vi $(84+20)/4=26$. Da avhenger resultatet av hvilken piksel vi tar først.
+
+Øk den gamle verdien 28 til 32. Første svar blir $84/4=21$. Andre svar er fortsatt 24 i denne Jacobi-runden.
+:::
+
 Vi gjentar til den største endringen er under $10^{-6}$ gråtonetrinn, med høyst 100 runder. Kjør vinduene i rekkefølge. Prøv først `grense = 1` for å se hvilke ruter som får informasjon fra kanten med én gang.
 
 ```{.pyodide-python}
@@ -95,11 +105,15 @@ print("Runder:", runde, "Største endring:", endring)
 print(u.round(1))
 ```
 
+`else` står på linje med `for runde`. Meldingen kommer bare hvis løkken bruker alle rundene uten å stoppe med `break`.
+
 #### To måter å kontrollere bildet på
 
 Sett `grense = 100` og kjør på nytt. Nummerer de ni ukjente rad for rad som i temperaturkartet. For `"kant"` og `"flekk"` blir første ligning $4u_0-u_1-u_3=40+40$. For `"jevn"` blir høyresiden $40+80$.
 
 Stoppgrensen gjelder endringen mellom to runder. Sjekk også residualen $A\mathbf u-\mathbf b$. Hvis Jacobi og `np.linalg.solve` gir nesten samme bilde, må det da ligne originalen?
+
+**Ferdig kontrollkode.** Følg én rute før du kjører. I bildet teller vi med randen. I vektoren teller vi bare de indre rutene fra null. Midten `(i, j) = (2, 2)` får nummer $p=3(2-1)+(2-1)=4$. Over og under ligger 1 og 7. Til venstre og høyre ligger 3 og 5. Rad 4 i `A` får derfor 4 på diagonalen og $-1$ i disse fire kolonnene. For en nabo på randen kjenner vi verdien og legger den i `b` i stedet.
 
 ```{.pyodide-python}
 #| label: pde-plate-image-check

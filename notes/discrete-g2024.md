@@ -1,12 +1,12 @@
 # Diskret matematikk · IMAG2024 våren 2027
 
-Gruppene arbeider med det samme EV3-prosjektet i fem uker. La dem gå direkte fra **Felles start** til prosjektet. Alle eksemplene i [kapitlene](../modules/discrete/g2024/module.yml) virker også i nettleseren uten utstyr.
+Gruppene arbeider med det samme prosjektet i fem uker. Bruk gjerne simulerte data eller tegn tilstandene på papir. La dem gå direkte fra **Felles start** til prosjektet. Alle eksemplene i [kapitlene](../modules/discrete/g2024/module.yml) virker også i nettleseren uten utstyr.
 
 ## Første time
 
 Bruk omtrent 20 minutter på første fane. Gi studentene fem minutter til en egen skisse, ti minutter til å sammenligne med figuren og prøve koden, og fem minutter til å forklare resultatet for en medelev. Hold gjennomgangen kort. I uke 5 kan gruppene fullføre søketrærne under prosjektarbeidet.
 
-La de neste 40 minuttene gå til prosjektet. Hver gruppe velger et tilfelle, skriver ned hva de tror vil skje og prøver det. Be dem ta vare på både forventet og observert resultat. Bruk resten av dagen til å undersøke avvik, endre én betingelse og prøve på nytt.
+Bruk de neste 40 minuttene til å starte prosjektet sammen. Vis først hvordan dere kan teste ett tilfelle på papir. Hver gruppe velger et tilfelle, skriver ned hva de tror vil skje og prøver det. Be dem ta vare på både forventet og observert resultat. Bruk resten av dagen til å undersøke avvik, endre én betingelse og prøve på nytt.
 
 | Uke | Felles start | Første steg i gruppa | Be om en kort forklaring |
 | --- | --- | --- | --- |

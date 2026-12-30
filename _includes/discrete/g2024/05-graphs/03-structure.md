@@ -14,7 +14,7 @@ En kantliste tar med hvert par én gang i en enkel, urettet graf. En **naboliste
 
 En enkel graf har ingen løkker eller parallelle kanter. En løkke går fra en node til seg selv og bidrar med to i urettet grad. I en multigraf kan flere kanter forbinde samme par. I en tom graf er det ingen kanter. I den komplette enkle grafen $K_n$ er alle ulike noder naboer. Den har $n(n-1)/2$ kanter fordi hvert par telles to ganger i $n(n-1)$.
 
-En urettet graf er **sammenhengende** hvis det finnes en sti mellom hvert par. En komponent er en størst mulig sammenhengende del. I en rettet graf må vi følge pilene. Hvis alle kan nå alle, er grafen sterkt sammenhengende.
+En urettet graf er **sammenhengende** hvis det finnes en sti mellom hvert par. Velg én node. Alle nodene vi kan nå derfra, med kantene mellom dem, utgjør en komponent. I en rettet graf må vi følge pilene. Hvis alle kan nå alle, er grafen sterkt sammenhengende.
 
 Et **tre** er en sammenhengende urettet graf uten sykler. Det er nøyaktig én sti mellom hvert par. To ulike stier ville ha gitt en sykel. Et **spenntre** bruker alle nodene og et utvalg av kantene. I en sammenhengende graf gir begge søkene et spenntre med $n-1$ kanter, én for hver node etter roten. I en usammenhengende graf må vi starte på nytt i hver gjenværende komponent. Da får vi en skog.
 

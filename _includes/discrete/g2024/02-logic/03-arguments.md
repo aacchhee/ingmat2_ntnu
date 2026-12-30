@@ -68,3 +68,11 @@ for p, q in product([False, True], repeat=2):
 ```
 
 I [kapittel 3](discrete-03-proof.qmd) spør vi hva som skjer når «alle» og «minst én» bytter plass.
+
+::: {.reading-step title="Gå i dybden · Kan vi snu pilen?"}
+La $S$ bety at maskinen går, og $V$ at vernet er lukket. Maskinen står med lukket vern. Da er $S=0$ og $V=1$.
+
+Kravet $S\Rightarrow V$ gir $\neg S\lor V=1\lor1=1$. Den omvendte påstanden $V\Rightarrow S$ gir $0\lor0=0$. Lukket vern alene starter ingen motor.
+
+Åpne vernet mens maskinen står. Nå er begge forutsetningene usanne, så begge implikasjonene er sanne. Hvilken rad ville ha avslørt et brudd på det opprinnelige kravet?
+:::

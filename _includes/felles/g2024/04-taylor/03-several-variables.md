@@ -250,6 +250,15 @@ $$
 Gang det øverste uttrykket med $h_1$ og det nederste med $h_2$. Legg sammen og del på 2. Ser du hvor de to like bidragene til det blandede leddet kommer fra?
 :::
 
+::: {.reading-step title="Gå i dybden · Hva vinner vi på å halvere steget?"}
+Prøv flaten $f(x,y)=1+x+xy+x^3$ nær origo, med enhetsløse tall. Planet gir $P_1=1+x$. Siden $f_{xy}(0,0)=1$, legger vi til $\tfrac12(2xy)=xy$ for å få $P_2$.
+
+- Ved $(0{,}4,0{,}2)$ er $P_1=1{,}4$ og $P_2=1{,}48$. Fasiten er $1{,}48+0{,}064=1{,}544$. Feilene $f-P_1$ og $f-P_2$ er 0,144 og 0,064.
+- Halver begge steg. Nå blir $f=1{,}2+0{,}02+0{,}008=1{,}228$. Feilene er 0,028 og 0,008. Tredjegradsleddet er blitt åtte ganger så lite.
+
+Hva hvis bare $y$ skifter fortegn i det første punktet? Da er $f-P_1=-0{,}08+0{,}064=-0{,}016$. Ledd med motsatte fortegn kan gjøre planet mer treffsikkert enn andregradsanslaget akkurat der.
+:::
+
 ### Prøv på en halvkule {#move-tangent-plane}
 
 For målespissen treffer $P_2$ nøyaktig overalt fordi selve funksjonen er et andregradspolynom. Hvor godt følger det en rund flate?

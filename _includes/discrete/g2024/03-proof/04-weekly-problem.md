@@ -5,7 +5,7 @@
 Et laboratorium har filtypene 1, 2, 3, 4 og verktøyene P, Q, R. P leser 1 og 2. Q leser 2 og 3. R leser 1, 3 og 4. Lesing endrer aldri filen.
 
 1. Tegn tabellen. Skriv med kvantorer at hver filtype kan leses. Skriv deretter at ett verktøy leser alt. Neger det første utsagnet.
-2. Pek ut én leser for hver filtype. Finn deretter en filtype som hvert enkelt verktøy mangler støtte for.
+2. Pek ut én leser for hver filtype. Finn for hvert verktøy én filtype det ikke kan lese. Må det være samme filtype for alle tre?
 3. Programmet nedenfor skulle sjekke om hver filtype kan leses. Forklar hva det faktisk sjekker. Rett rekkefølgen og kontroller mot tabellen.
 
 ```{.pyodide-python}

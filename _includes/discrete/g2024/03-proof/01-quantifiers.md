@@ -7,7 +7,7 @@ Filene er $A,B,C$. Programmene er $X,Y$. Predikatet $L(f,p)$ betyr at program $p
 
 {{< include /_includes/discrete/g2024/03-proof/figure.html >}}
 
-`any` betyr «minst én» og `all` betyr «alle». Forutsi begge svarene. Legg så til paret `("C", "X")`.
+`any` betyr «minst én» og `all` betyr «alle». Følg én rad først. For `B` gir `leser("B", "X")` sann. Da har `any` funnet et vitne og kan stoppe. Ytre `all` må fortsatt sjekke de andre radene. Forutsi begge svarene. Legg så til paret `("C", "X")`.
 
 ```{.pyodide-python}
 #| label: discrete-proof-readers

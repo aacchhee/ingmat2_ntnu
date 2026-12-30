@@ -7,6 +7,8 @@ py-exercise:
 
 ::: {.foundation-intro}
 **Hvor på tomta er det høyest?** Et [snitt](#vertical-sections) viser terrenget fra siden. På et [kart](#terrain-map) ser vi høydene ovenfra. Hvor mye kan vi vite om bakken mellom de 20 punktene i [måletabellen](#measured-surface)?
+
+Hva skjer med en graf når du holder én variabel fast? Velg et punkt i [flateutforskeren](guide-00-python.qmd#surface-explorer) og finn igjen høyden i et snitt.
 :::
 
 ::: {.modes}

@@ -4,7 +4,11 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvorfor blir noen minnefelt aldri brukt?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+**Hvorfor blir noen minnefelt aldri brukt?** Hvordan kunne vi vise at et mål var [umulig å nå](discrete-03-proof.qmd#transitions)?
+
+Følg pekeren i [Felles start](#buffer). Finn en periode i prosjektet og sjekk med [Euklids algoritme](#euclid) hvilke felt som blir brukt.
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -33,5 +37,5 @@ foundation-modes: true
 :::
 
 ::: {.lesson-related}
-**Se også** · [Predikatlogikk og bevis](discrete-03-proof.qmd) · [Grafteori og algoritmer](discrete-05-graphs.qmd) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Predikatlogikk og bevis](discrete-03-proof.qmd#quantifiers) · [Grafteori og algoritmer](discrete-05-graphs.qmd#model) · [Ukens undersøkelse](#weekly-problem)
 :::

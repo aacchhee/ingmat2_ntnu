@@ -21,6 +21,15 @@ Løs for $u_i^{j+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til
 
 Gjentatte gjennomsnitt kan gjøre toppen lavere og bredere selv uten blanding i røret. Det kalles **numerisk diffusjon**.
 
+::: {.reading-step title="Gå i dybden · Hvilken nabo følger strømmen?"}
+En topp passerer første måler ved 2 s. Den neste står 6 m lenger mot høyre. Med $c=1{,}5$ m/s går det $6/1{,}5=4$ s. Vi venter toppen ved $2+4=6$ s.
+
+Ta nå ett steg med $h=1$ m og $\Delta t=0{,}2$ s. Naboens vekt er $1{,}5\cdot0{,}2/1=0{,}3$. Fargestyrkene fra venstre er 0,9, 0,5 og 0,1.
+
+- Mot høyre kommer vannet fra venstre. Vi får $0{,}7\cdot0{,}5+0{,}3\cdot0{,}9=0{,}62$.
+- Snu strømmen til $-1{,}5$ m/s. Vi får $0{,}35+0{,}3\cdot0{,}1=0{,}38$. Nå går toppen bort fra måleren til høyre.
+:::
+
 ### Hvor stort tidssteg kan vi ta?
 
 For $\nu>1$ kommer vannet fra et sted lenger borte enn nærmeste nabo. Vekten $1-\nu$ blir negativ. Prøv å regne ut neste verdi for $u_i^j=1$, $u_{i-1}^j=0$ og $\nu=1{,}2$. Svaret ligger utenfor den fysiske skalaen fra 0 til 1. Stabilitetskravet for denne metoden er

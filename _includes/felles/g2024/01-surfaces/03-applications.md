@@ -31,6 +31,17 @@ Gå 6 m øst og 4 m nord. Vi går to kolonner bort og én rad ned i tabellen. R�
 
 I Python teller vi fra null. `z[i, j]` betyr **rad først**, så kolonne. Stedet er (`x[j]`, `y[i]`). Her blir det `z[1, 2]`. Finn også `z[2, 1]` på papir. Hvor havner du hvis du bytter om indeksene?
 
+::: {.reading-step title="Gå i dybden · Hvor havner vi hvis vi bytter rad og kolonne?"}
+På en annen tomt starter begge aksene på 0. Det er 2 m mellom kolonnene og 5 m mellom radene. Vi teller fra null.
+
+- `z[1, 2]` ligger $2\cdot2=4$ m øst og $1\cdot5=5$ m nord. I `z[1, :]` ligger alle punktene like langt nord.
+- `z[2, 1]` ligger $1\cdot2=2$ m øst og $2\cdot5=10$ m nord. I `z[:, 1]` ligger alle punktene like langt øst.
+
+Hva om vi halverer avstanden mellom radene? Det første punktet får ny nordkoordinat $1\cdot2{,}5=2{,}5$ m. Østkoordinaten er fortsatt 4 m. Kolonet betyr at vi tar med alle indeksene langs den andre aksen.
+:::
+
+[Matematikkverksted · Tegn et fargekart av en måletabell](guide-00-python.qmd#measurement-table). Se etter rad og kolonne. Bokstavene kan skifte, men raden kommer alltid først.
+
 Kjør vinduene i denne fanen ovenfra og ned. Bytt `i, j = 1, 2` til `i, j = 2, 1` og sjekk begge stedene.
 
 ```{.pyodide-python}

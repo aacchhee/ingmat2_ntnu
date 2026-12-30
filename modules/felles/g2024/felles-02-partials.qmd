@@ -7,6 +7,8 @@ py-exercise:
 
 ::: {.foundation-intro}
 **Hvilken sti har den bratteste kneika?** Fra [fire nabohøyder](#measured-gradient) kan vi anslå gradienten og sammenligne [to stier](#path-slope). Den samme metoden kan hjelpe oss å [rette en plate mot lyset](#choose-direction) eller [velge innstillingene på et transportbånd](#different-units).
+
+Hvilken koordinat holder du fast i en [profil mot øst](felles-01-surfaces.qmd#grid-profiles)? Sjekk om [stigningen på skrå](#directional-derivative) har samme fortegn.
 :::
 
 ::: {.modes}
@@ -38,5 +40,5 @@ py-exercise:
 :::
 
 ::: {.lesson-related}
-**Se også** · [Visualisering](felles-01-surfaces.qmd#plotting) · [Andrederiverte](felles-03-extrema.qmd#second-derivatives) · [Numerisk partiellderivasjon](pde-02-grid.qmd#derivatives)
+**Se også** · [Visualisering](felles-01-surfaces.qmd#plotting) · [Andrederiverte](felles-03-extrema.qmd#second-derivatives) · [Derivasjon og målestøy](pde-02-grid.qmd#first-derivative)
 :::

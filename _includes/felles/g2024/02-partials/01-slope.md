@@ -6,7 +6,7 @@
 
 Du står i en bakke. En venn ringer og spør hvor bratt det er det siste stykket fram til deg. Du ser nedover veien. Så oppdager du at vennen kommer på en sti tvers over bakken. Hva svarer du nå?
 
-I [uke 1](felles-01-surfaces.qmd#geomatics) sammenlignet vi stier ved å dele høydeforskjellen på den vannrette avstanden. Nå vil vi vite hvor bratt det er akkurat der du står.
+I [kapittel 1](felles-01-surfaces.qmd#geomatics) sammenlignet vi stier ved å dele høydeforskjellen på den vannrette avstanden. Nå vil vi vite hvor bratt det er akkurat der du står.
 
 Finn stedet ditt på kartet og legg en linjal langs stien. Les av høyden på flere steder langs linjalen. Tegner du høyden mot avstanden, får du en **høydeprofil**. Drei linjalen om stedet der du står. Du får en ny profil gjennom det samme punktet. Hvilken vei du går, avgjør hvor bratt det er.
 

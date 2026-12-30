@@ -6,7 +6,7 @@ Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Flytt ett merke
 
-Vi følger kanten av sykkelveien fra [uke 1](felles-01-surfaces.qmd#bike-readings). De fem høydene er simulerte målinger i millimeter. Vi antar at kanten er rett mellom nabomerkene og at vannet bare renner langs kanten.
+Vi følger kanten av sykkelveien fra [kapittel 1](felles-01-surfaces.qmd#bike-readings). De fem høydene er simulerte målinger i millimeter. Vi antar at kanten er rett mellom nabomerkene og at vannet bare renner langs kanten.
 
 En dråpe lander halvveis mellom sluket og merket ved 2 m. Hvilken vei tror du den renner? Kjør koden med `loft = 0`. Bytt så til `loft = 5`. Følg dråpen i begge figurene. Når linjene ligger oppå hverandre, ser du bare den siste.
 
@@ -50,7 +50,7 @@ Kommunen krever minst 1 mm fall per meter **mot sluket** på hver strekning. Vi 
 
 1. Erstatt `pass` med kode som returnerer alle stigningene i mm/m. `np.diff` finner forskjellen mellom hvert nabopar ved å trekke det første tallet fra det neste. Hvor mange stigningstall får du fra fem høyder?
 2. Kontroller funksjonen med prøven i vinduet. Den første strekningen er dobbelt så lang som den andre. Hva venter du å se hvis du bytter ut alle høydene med samme tall?
-3. Skriv en løkke som prøver å heve merket ved 2 m med 0, 1, 2 og så videre opp til 8 mm. Lag en ny kopi av `h` for hver runde. Skriv ut løftet og stigningene på én linje per forsøk. Hvilke løft oppfyller kravet på alle fire strekningene?
+3. Skriv en løkke som prøver å heve merket ved 2 m med 0, 1, 2 og så videre opp til 8 mm. `range(9)` gir heltallene fra 0 til og med 8. Lag en ny kopi av `h` for hver runde. Skriv ut løftet og stigningene på én linje per forsøk. Hvilke løft oppfyller kravet på alle fire strekningene?
 
 ```{.pyodide-python}
 #| label: felles-partials-bike-gradient-test

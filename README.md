@@ -119,7 +119,7 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 | --- | --- | --- |
 | `at` | Ålesund og Trondheim (IMAA og IMAT). I fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
 | `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
-| `g2024` | Fellesmodulen og PDE i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
+| `g2024` | Alle tre modulene i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
 For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
 Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
@@ -139,7 +139,7 @@ står modulene i den rekkefølgen studentene møter dem.
 modules:
   - felles/g2024
   - pde/g2024
-  - discrete/g
+  - discrete/g2024
 ```
 
 | Emne | Etter fellesmodulen | Prøveinnhold |
@@ -147,7 +147,7 @@ modules:
 | 2012 | Laplacetransformasjon og fourieranalyse | Laplace i Ålesund og Trondheim |
 | 2022 | Partielle differensialligninger og fourieranalyse | Ingen |
 | 2023 | Partielle differensialligninger og optimering | Optimering i Ålesund og Trondheim |
-| 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk på alle studiesteder |
+| 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk i Ålesund og Trondheim |
 
 Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
 fag i et emne. Fellesmodulen har egne kapitler for Gjøvik. I fourieranalyse har `g/module.yml` bare
@@ -415,7 +415,7 @@ Bruk et eget engelsk navn etter `#` for hver figur. Med
 `fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
 
 Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
-[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/5d504a2dd14300f6b1f562fe0531cf09b10b1a13)
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/b54066536d51d5e2a5966375b2c21bc42d53d090)
 ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 [Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
 
@@ -428,21 +428,25 @@ skålen til et kart. Velg et sted med skyveknappene eller dra punktet i kartet.
 før neste måling.
 
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/358ffb52bf7716bc07ed3d719af057783f9a0d1e)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/5d504a2dd14300f6b1f562fe0531cf09b10b1a13/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/b54066536d51d5e2a5966375b2c21bc42d53d090/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
-[Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene.
+[Versjonsfilen](scripts/jsxgraph3d.json) angir begge revisjonene. Hent `feature/linked-surface`
+i begge repositoriene. Bruk revisjonen i `surface-runtime.json` fra Quarto-tillegget
+etter å ha sjekket at den finnes i historikken til denne grenen i JSXGraph.
+Fest begge med full Git-ID selv om kjernen har kommet lenger.
 Filteret beregner versjonen fra både `jsxgraph-surface.js` og
 `jsxgraph-time.js`. Ta med begge filene når du oppdaterer flateutforskeren.
 Etter installasjonen kan du bygge alle tolv emner uten nett med
 `python scripts/build_courses.py`.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/5d504a2dd14300f6b1f562fe0531cf09b10b1a13/docs/surface.md).
-Etter `make core surface` og `python scripts/sync-surface.py` i de respektive
-mappene kjører du følgende fra denne prosjektmappen.
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/b54066536d51d5e2a5966375b2c21bc42d53d090/docs/surface.md).
+Med Node 24 kjører du `npm ci && make core surface` og deretter
+`python scripts/sync-surface.py --core ../jsxgraph` i de respektive
+mappene. Kjør deretter følgende fra denne prosjektmappen.
 
 ```sh
 python scripts/check-jsxgraph3d.py --sources ../jsxgraph ../jsxgraph-quarto

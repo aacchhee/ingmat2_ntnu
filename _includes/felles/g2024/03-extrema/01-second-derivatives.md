@@ -225,3 +225,12 @@ $$
 
 Dette er akkurat det vi får når vi deriverer $g(s)=9{,}93+0{,}10s-0{,}0364s^2$ to ganger.
 :::
+
+::: {.reading-step title="Gå i dybden · To diagonaler i en plate"}
+Høyden måles i mm og avstanden i m. La $f_{xx}=2$, $f_{yy}=4$ og $f_{xy}=f_{yx}=3$ i mm/m². Begge aksesnittene krummer oppover. Gjelder det også på skrå?
+
+- Mot nordøst har enhetsvektoren to like komponenter $1/\sqrt2$. Den andrederiverte blir $(2+2\cdot3+4)/2=6$ mm/m².
+- Mot sørøst skifter én komponent fortegn. Vi får $(2-2\cdot3+4)/2=0$ mm/m². Her avgjør ikke andrederiverten hvilken vei profilen bøyer av.
+
+Øk begge blandede deriverte fra 3 til 4. Da blir svarene $14/2=7$ og $-2/2=-1$ mm/m². Nå kan du se motsatt krumning selv om aksesnittene er uendret.
+:::

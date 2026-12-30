@@ -1,6 +1,6 @@
 ### Eksamenstrening med Python
 
-**Les koden på papir først.** La `rader = [[1, 0], [0, 1]]`. Følg `all(any(r) for r in rader)` innenfra. Hva skjer hvis du bytter plass på `all` og `any`?
+**Les koden på papir først.** La `rader = [[1, 0], [0, 1]]`. Følg `all(any(r) for r in rader)` innenfra. Bytt plass på `all` og `any`. Leter du da etter en hel rad eller en hel kolonne med enere?
 
 I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`. I 4 og 5 skal du endre en funksjon som allerede kjører. Velg **Sjekk** for å prøve flere tilfeller. Hver oppgave kan løses alene.
 
@@ -116,9 +116,10 @@ def dekket(tabell):
     return any(all(rad) for rad in tabell)
 
 ## TESTS ##
-check(dekket([[1, 0], [0, 1]]), True, 'Ulike kolonner kan gi vitner.')
-check(dekket([[1, 1], [0, 0]]), False, 'Undersøk også andre rad.')
-check(dekket([[1], [1]]), True, 'Hver rad har et vitne.')
+check(dekket([[True, False], [False, True]]), True, 'Ulike kolonner kan gi vitner.')
+check(dekket([[True, True], [False, False]]), False, 'Undersøk også andre rad.')
+check(dekket([[True], [True]]), True, 'Hver rad har et vitne.')
+check(dekket([[]]), False, 'En tom rad har ingen vitner.')
 check(dekket([]), True, 'Ingen rader bryter kravet.')
 
 ## RIGHT ##

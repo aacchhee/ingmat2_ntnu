@@ -9,3 +9,16 @@ local function figure_scripts(el)
 end
 RawBlock = figure_scripts
 RawInline = figure_scripts
+
+-- IMAG2024 links are relative to pages/ in a course build. In a standalone
+-- chapter preview, resolve the same targets in the source tree.
+function Link(link)
+  if not quarto.doc.input_file:gsub("\\", "/"):match("/g2024/") then return end
+  local part = link.target:match("^(%a+)%-%d%d%-.+%.qmd")
+  if part == "guide" then
+    link.target = "../../../pages/" .. link.target
+  elseif part == "felles" or part == "pde" or part == "discrete" then
+    link.target = "../../" .. part .. "/g2024/" .. link.target
+  end
+  return link
+end

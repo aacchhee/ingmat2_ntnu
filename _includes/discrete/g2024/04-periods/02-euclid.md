@@ -73,3 +73,11 @@ Vi kan også gange med rester. Ved divisjon med 15 gir $19\cdot17$ samme rest so
 ::: {.reading-step title="Gå i dybden · Hvorfor kommer vi tilbake?"}
 Blant $n+1$ besøk i $n$ felt må to ha samme nummer. Hvis besøk $i$ og $j$ er like med $i<j$, er $(j-i)$ ganger steglengden delelig med $n$. Forklar hvorfor dette også gir en retur til start. Hvilken antakelse om steglengden brukte vi?
 :::
+
+::: {.reading-step title="Gå i dybden · Hva endrer startfeltet?"}
+Vi har åtte felt og går seks fram. Fra 0 går vi til 6, deretter til $12\bmod 8=4$, så til $10\bmod 8=2$ og tilbake til 0.
+
+Start i 1 i stedet. Nå får vi $1,7,5,3,1$. Seks er et partall, og vi trekker fra åtte ved hver passering. Et oddetall blir derfor alltid et oddetall.
+
+Begge rundene tar $8/\gcd(8,6)=8/2=4$ steg. Starten bestemmer hvilke fire felt vi besøker. Endrer vi steget til 5, blir $\gcd(8,5)=1$ og perioden åtte.
+:::

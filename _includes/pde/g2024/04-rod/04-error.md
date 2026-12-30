@@ -28,6 +28,18 @@ Vi trenger jevn avstand $h$ og [stabile steg](#stability) med $0\le r\le 1/2$. E
 - Dobler du antall steg med samme steglengde, glatter du mer.
 - Halverer du samtidig steglengden, får du **samme diffusjonstid**.
 
+::: {.reading-step title="Gå i dybden · Tre utsnitt av fem målinger"}
+La `u` inneholde 0, 2, 6, 4 og 0 µm. Les én kolonne om gangen.
+
+| Utsnitt | Første | Andre | Tredje |
+|:--|--:|--:|--:|
+| `V = u[:-2]` | 0 | 2 | 6 |
+| `M = u[1:-1]` | 2 | 6 | 4 |
+| `H = u[2:]` | 6 | 4 | 0 |
+
+Med $r=0{,}25$ gir første kolonne $2+0{,}25(0-4+6)=2{,}5$ µm. I andre får vi $6+0{,}25(2-12+4)=4{,}5$ µm. Bruk fortsatt den gamle naboen 2. Tredje gir $4+0{,}25(6-8+0)=3{,}5$ µm. Endene står fast.
+:::
+
 Hva forsvinner først, spissen ved 2 mm eller dalen ved 8 mm? Kjør A før B. Den siste kontrollen er valgfri.
 
 ```{.pyodide-python}
@@ -80,6 +92,8 @@ v(t)&=20+4\pi\cos(\pi t).
 $$
 
 Vi legger ulike målefeil i mm til posisjonen i to forsøk. Før og etter glatting bruker vi samme sentrale differanse. Vi sammenligner med $v(t)$ fra formelen og tar gjennomsnittet av de absolutte feilene i de 19 indre punktene.
+
+Akkurat som i utsnittene over har bare de indre punktene to naboer. Med 21 posisjoner gir `(u[2:]-u[:-2])/(2*h)` derfor 19 hastigheter. Sammenlign med modellen ved de samme tidene, `t[1:-1]`. Se [Matematikkverksted · Modell og målinger](guide-00-python.qmd#measurement-model).
 
 **Velg antall steg på prøveserien.** Tror du 32 steg gir minst feil?
 

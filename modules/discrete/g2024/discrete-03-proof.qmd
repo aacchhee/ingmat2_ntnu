@@ -4,7 +4,11 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan alle filer åpnes med samme leser?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+**Kan alle filer åpnes med samme leser?** Hva må til for å avkrefte en regel i en [sannhetstabell](discrete-02-logic.qmd#truth)?
+
+Se etter en felles kolonne i [Felles start](#quantifiers). Test [lovlige steg](#transitions) i prosjektet og begrunn valget med et [bevis eller moteksempel](#proofs).
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -33,5 +37,5 @@ foundation-modes: true
 :::
 
 ::: {.lesson-related}
-**Se også** · [Utsagnslogikk](discrete-02-logic.qmd) · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd#buffer) · [Ukens undersøkelse](#weekly-problem)
 :::

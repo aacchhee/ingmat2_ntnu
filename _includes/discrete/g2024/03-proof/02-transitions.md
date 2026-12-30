@@ -22,13 +22,22 @@ for f in formater:
     print(f, any(lovlig(f, g) for g in formater))
 ```
 
-Fjern pilen fra $B$ til $A$. Forutsi hvilken rad som endres. Sett pilen tilbake og legg til $B\to C$. Endres utskriften nå? Tegn en vei til målet. I [kapittel 5](discrete-05-graphs.qmd#search) undersøker vi alle veiene systematisk.
+Fjern pilen fra $B$ til $A$. Forutsi hvilken rad som endres. Sett pilen tilbake og legg til $B\to C$. Endres utskriften nå? Tegn en vei til målet. I [kapittel 5](discrete-05-graphs.qmd#search) søker vi systematisk etter en vei til målet.
 
 ### Hva betyr symbolene i filtabellen?
 
 Tre filer $A,B,C$ skal åpnes. Vi har to programmer $X,Y$. Predikatet $L(f,p)$ betyr «program $p$ kan lese fil $f$». Et **predikat** blir et utsagn når vi setter inn verdier for de frie variablene. Domenene er $F=\{A,B,C\}$ og $P=\{X,Y\}$. Relasjonen $L$ er mengden av par i $F\times P$ som gir sant.
 
 $\forall$ er **allkvantoren** og $\exists$ er **eksistenskvantoren**. Et konkret valg som virker, er et **vitne**. For det første utsagnet kan vi vise til $X,X,Y$ i radrekkefølge. For å avvise det andre må vi utelukke begge programmer. Hvilken fil feller hvert av dem?
+
+::: {.reading-step title="Gå i dybden · Ett valg per rad eller ett valg for alle?"}
+To rom har tre mulige møtetider, klokka 9, 10 og 11. En ener betyr ledig. Radene er `[0, 1, 0]` og `[1, 0, 1]`.
+
+- I første rad går `any` forbi 0 og stopper ved 1. I andre rad stopper den straks. `all` får to sanne svar. Vi kan velge klokka 10 for første rom og 9 for andre.
+- For en felles tid må én kolonne ha to enere. Kolonnene er 01, 10 og 01. Hver tid har minst ett opptatt rom. Det avkrefter påstanden om en felles tid.
+
+Frigjør andre rom klokka 10. Kolonnen blir 11, og samme tidspunkt virker i begge rom. Endret svaret på det første spørsmålet seg?
+:::
 
 ### Hva må til for å avkrefte påstanden?
 

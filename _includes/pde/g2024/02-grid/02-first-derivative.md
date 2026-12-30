@@ -43,6 +43,16 @@ Vi har lagt inn to målefeil. Bruk først hver rad ($h=0{,}1$ s), så annenhver 
 | 1,1 | 1,331 | 1,337 |
 | 1,2 | 1,728 | 1,728 |
 
+::: {.reading-step title="Gå i dybden · Én millimeter for langt"}
+En vogn går med jevn fart 0,5 m/s. Vi anslår farten med en sentral differanse. Bare den siste posisjonen måles 1 mm for langt fram.
+
+- Med $h=0{,}2$ s går vogna $0{,}5\cdot0{,}4=0{,}2$ m mellom ytterpunktene. Vi får $0{,}201/0{,}4=0{,}5025$ m/s.
+- Med $h=0{,}1$ s får vi $0{,}101/0{,}2=0{,}505$ m/s. Samme millimeter gir dobbelt så stor fartsfeil.
+- Flytt feilen til første posisjon. Da trekker vi fra en millimeter for mye. Med det korte steget får vi $0{,}099/0{,}2=0{,}495$ m/s.
+:::
+
+Har du målt samme sted flere ganger? Se [Matematikkverksted · Spredning i gjentatte målinger](guide-00-python.qmd#measurement-repeats).
+
 #### Hva skjer med seks millimeter?
 
 Kall de tre posisjonene ved $1-h$, $1$ og $1+h$ for $V$, $M$ og $H$. Med [sentral differanse](#first-derivative) får vi $(H-V)/(2h)$. Er målefeilene i de to ytterpunktene $e_V$ og $e_H$, blir bidraget til hastighetsfeilen

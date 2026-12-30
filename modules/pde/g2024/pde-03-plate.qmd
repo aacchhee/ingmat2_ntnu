@@ -6,6 +6,8 @@ title: "3 – Laplaces og Poissons ligninger i en plate"
 
 Temperaturen i en plate avhenger av [fire naboer](#laplace) og eventuelle varmekilder. Den samme naboregelen kan fylle hull i et [temperaturkart](#heatmap) eller [et skadet bilde](#image-reconstruction). Hvor godt stemmer de beregnede verdiene med originalen?
 
+Hvilke naboer trengte vi i [staven](pde-02-grid.qmd#poisson)? Tegn de nye naboene i platen og sjekk [to ukjente](#two-unknowns) mot hver sin ligning.
+
 ::: {.modes}
 :::
 

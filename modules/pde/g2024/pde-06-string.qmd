@@ -6,6 +6,8 @@ title: "6 – Bølgeligningen og stående bølger"
 
 På en streng bestemmer [utslag og hastighet](#displacement) det [første tidssteget](#time-stepping). Undersøk [refleksjon](#reflection) og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på [en streng med drevet ende](#driven-end).
 
+Hvor langt flytter en [profil](pde-05-flow.qmd#moving-profile) seg på ett sekund? Følg nå en puls både fram og tilbake. Hvilke forsøksnumre har både en tydelig puls og en pålitelig avstand mellom knutene?
+
 ::: {.modes}
 :::
 
@@ -32,5 +34,5 @@ På en streng bestemmer [utslag og hastighet](#displacement) det [første tidsst
 :::
 
 ::: {.lesson-related}
-**Se også** · [Likevekt](pde-03-plate.qmd#laplace) · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Transport](pde-05-flow.qmd#inflow-outflow) · [Fra rutenett til par](discrete-01-pairs.qmd)
+**Se også** · [Likevekt](pde-03-plate.qmd#laplace) · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Transport](pde-05-flow.qmd#inflow-outflow) · [Forsøk som oppfyller begge krav](discrete-01-sets.qmd#sets)
 :::

@@ -80,6 +80,8 @@ I [første steg](#time-stepping) er starthastigheten og krumningen null. De indr
 
 Med $h=0{,}02$ m og $\Delta t=0{,}005$ s får vi $\nu=c\Delta t/h=1$. Kjør vinduene i rekkefølge.
 
+I `U[j, i]` er rad `j` et tidspunkt og kolonne `i` et sted. `U[j, :]` viser hele strengen på ett bilde. `U[:, i]` følger ett sted gjennom alle bildene.
+
 ```{.pyodide-python}
 #| label: pde-string-driven-pulse
 #| task: "Følg en puls på en 2,20 m lang streng med én drevet og én fast ende. Bruk bilde 20 og 40 ved 100 bilder/s til å anslå bølgefarten. Forutsi og kontroller returtid og fortegn ved et valgt punkt."
@@ -129,6 +131,8 @@ Vi driver enden med frekvens $f=2{,}5$ Hz og periode $T=1/f$. Amplituden øker g
 
 Bølgen går én bølgelengde $\lambda$ per periode, så $c=f\lambda$. I en stående bølge er avstanden mellom naboknuter $\lambda/2$. Hvor langt fra den faste enden venter du de to neste knutene?
 
+Med `axis=0` sammenligner vi tidspunktene i hver kolonne. Da får vi ett tall per sted.
+
 Utskriftens lokale minima er mulige knuter. Sjekk i figuren at største absolutte utslag gjennom hele siste sekund er nær null der.
 
 ```{.pyodide-python}
@@ -162,3 +166,13 @@ Doble avstanden mellom to naboknuter og sammenlign $f\lambda$ med farten fra bil
 Uten demping kan oppstarten fortsatt påvirke mønsteret. Bare høyre ende er en fast knute. Formelen $f_p=pc/(2L)$ forutsetter to faste ender. Her beveger venstre ende seg, så strengen trenger ikke romme et helt antall halve bølgelengder.
 
 **Konklusjon.** Oppgi begge fartsanslagene i m/s. Bruk usikkerheten på ett bilde og avstanden mellom gitterpunktene til å vurdere hvor godt anslagene stemmer overens.
+
+::: {.reading-step title="Gå i dybden · Stemmer to anslag for farten?"}
+I et annet forsøk går pulsen 0,90 m på 0,30 s. Det gir $0{,}90/0{,}30=3{,}0$ m/s.
+
+Med 0,25 m mellom naboknutene er bølgelengden $2\cdot0{,}25=0{,}50$ m. Ved 6 Hz får vi $0{,}50\cdot6=3{,}0$ m/s.
+
+Leser vi av 0,26 m i stedet, blir anslaget $2\cdot0{,}26\cdot6=3{,}12$ m/s. Én centimeter endrer svaret med $0{,}12/3=4$ prosent. Hvor presist kan du plassere en knute på bildet?
+:::
+
+Har opptakene ulike starttider eller enheter? Se [Matematikkverksted · Sammenlign to måleserier](guide-00-python.qmd#measurement-series).

@@ -6,6 +6,11 @@ title: "1 – Partielle differensialligninger og løsninger"
 
 Les av temperaturen i [tabellen](#space-time). Hvordan henger fortegnet til $u_{xx}$ sammen med oppvarming og avkjøling? Prøv [en løsning](#verification) og finn ut når temperaturforskjellen er halvert i [avkjølingsforsøket](#initial-boundary).
 
+Hva holdt vi fast da vi [deriverte i én retning](felles-02-partials.qmd#coordinate-directions)? Nå er én variabel tid. Pek på raden som viser hele staven etter to sekunder.
+
+::: {.modes}
+:::
+
 ::: {.panel-tabset}
 
 ## 1.1 Sted og tid {#space-time}
@@ -29,5 +34,5 @@ Les av temperaturen i [tabellen](#space-time). Hvordan henger fortegnet til $u_{
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#slope) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
 :::

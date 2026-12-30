@@ -6,6 +6,8 @@ title: "5 – Transportligningen og oppstrømsmetoden"
 
 Følg [en fargeflekk](#moving-profile) fra [innløpet](#inflow-outflow) gjennom røret. Sammenlign beregningene fra [oppstrømsmetoden](#upwind) med [to måleserier](#two-sensors). Hvor ofte må måleren lese av for å fange opp toppen?
 
+Hvordan fant vi endringen [langs en kurve](felles-02-partials.qmd#moving-point)? Bruk [kjerneregelen i røret](#characteristics) til å finne en vei der fargestyrken er konstant.
+
 ::: {.modes}
 :::
 

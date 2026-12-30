@@ -23,7 +23,7 @@ Tegn begge trærne ferdig før du velger **Neste**. Tallene viser oppdagelsesrek
 
 [Kontroller trærne i figuren.](#model)
 
-**Endre én regel til.** Steng både C og F. Del nodene i to grupper slik at ingen kant krysser mellom dem. Bruk dette til å bevise at målet er uoppnåelig, slik vi gjorde med [filformatene](discrete-03-proof.qmd#transitions).
+**Endre én regel til.** Steng både C og F på tegningen din. Del nodene i to grupper slik at ingen kant krysser mellom dem. Bruk dette til å bevise at målet er uoppnåelig, slik vi gjorde med [filformatene](discrete-03-proof.qmd#transitions).
 
 ### Sjekk avstanden
 
@@ -47,4 +47,13 @@ print(avstand)
 
 ::: {.reading-step title="Gå i dybden · Når koster to steg mer enn fire?"}
 La AF ta 8 sekunder og hver annen kant ett sekund. Sammenlign tid og antall steg for begge stiene fra A til E. Hvilken del av begrunnelsen for BFS gjelder fortsatt?
+:::
+
+::: {.reading-step title="Gå i dybden · Samme mål med kø og stabel"}
+Tegn de urettede kantene PQ, PR, QS, ST og RT. Begynn i P og velg naboer alfabetisk.
+
+- **Kø.** Etter P står Q og R i kø. Q legger til S, så køen blir R, S. R legger til T. Første vei til T er P–R–T med to kanter.
+- **Stabel.** Fra P går vi til Q, så S og T. Stabelen er nå P, Q, S, T med T øverst. Denne veien har tre kanter.
+
+Fjern RT. Etter R står bare S igjen i køen. S oppdager T på nivå $2+1=3$. Den korteste veien er blitt ett steg lengre selv om den første veien i dybdesøket er uendret.
 :::

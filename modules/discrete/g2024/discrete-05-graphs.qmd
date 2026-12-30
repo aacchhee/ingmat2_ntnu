@@ -4,7 +4,11 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvor få steg trenger vi fra 000 til 110?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+**Hvor få steg trenger vi fra 000 til 110?** Hvilke felt kunne [pekeren](discrete-04-periods.qmd#buffer) nå fra starten?
+
+Tegn lovlige steg i [Felles start](#model). Sammenlign [kø og stabel](#search) på prosjektets graf. Prøv så en ny rute i [ukesoppgaven](#weekly-problem).
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -33,5 +37,5 @@ foundation-modes: true
 :::
 
 ::: {.lesson-related}
-**Se også** · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd#buffer) · [Ukens undersøkelse](#weekly-problem)
 :::

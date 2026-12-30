@@ -71,6 +71,22 @@ def homepage(code, modules):
         practice = (" I fellesmodulen kan du sjekke svaret underveis. "
                     "I **Regn for hånd** får du åtte oppgaver per kapittel. "
                     "Skriv mellomregningene på papir og sjekk svarene på skjermen.")
+    if code == "imag2024":
+        practice += """
+
+**Matematikkdagen.** Bruk omtrent en time på en felles start. Tegn et eksempel,
+forutsi en verdi og prøv koden sammen. Bruk resten av dagen på prosjektet.
+Endre én ting og forklar avviket. Dere kan bruke tallene på siden uten utstyr.
+Ukesoppgaver og eksamenstrening er frivillig øving etterpå.
+
+- **Tre prosjektdager i fellesmodulen.** Lag et kart første dag (kapittel 1).
+  Velg en sti og let etter topper og bunner andre dag (2 og 3).
+  Prøv anslaget mot en ny måling tredje dag (4).
+- **To bolker på tre uker i PDE.** Ta ett kapittel i uka. Gå fra temperaturtabell
+  til likevekt i en plate (1–3). Følg så varme, transport og bølger i tid (4–6).
+- **Fem uker i diskret matematikk.** Start i første fane i ett nytt kapittel
+  hver uke. Prøv ukas metode i samme prosjekt før dere går videre til øving.
+"""
     links = [f"[Matematikkverksted](pages/{GUIDE.name})"]
     links.extend(f'[{m["title"]}](#{m["key"]})' for m in modules)
     return f"""---
@@ -88,7 +104,7 @@ og få tilbakemelding.{practice}{note}
 {tables(modules)}
 ## Matematikkverksted {{#arbeid-med-python}}
 
-[Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
+[Måledata](pages/{GUIDE.name}#measurements) · [Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
@@ -319,6 +335,13 @@ def check(output, code, modules, pages, preview=False):
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
+        if code == "imag2024" and source != GUIDE:
+            # No optional sister chapters here. A filtered-out link is invisible to verify().
+            original = source.read_text(encoding="utf-8")
+            for target in re.findall(r"\]\(([\w-]+)\.qmd(#[\w-]+)?\)", original):
+                chapter, fragment = target
+                if f'href="../pages/{chapter}.html{fragment}"' not in text:
+                    raise ValueError(f"{code}: mangler lenken til {chapter}{fragment} i {source.name}")
         if source in foundation and slug == "surfaces":
             for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure"),
                               ("div", "data-motors"), ("circle", "data-position"), ("button", "data-motor")]:

@@ -6,6 +6,8 @@ title: "2 – Endelige differanser og Poissons ligning"
 
 Sammenlign [tre stigningstall](#first-derivative) fra [målingene av en slede](#noisy-data). Hvor mye påvirker én målefeil anslaget for farten? Endringer i stigning kan også brukes til å beregne [temperaturen i en stav](#poisson).
 
+Hvordan påvirker steglengden [feilen i en Taylor-tilnærming](felles-04-taylor.qmd#error-bounds)? Undersøk om en halvering hjelper når målingene har støy.
+
 ::: {.modes}
 :::
 

@@ -280,7 +280,7 @@ Dra hvert sted til riktig kolonne.
 - formel: Stedet $x=1$ i eksemplet $u(x,t)=20+x^2+2t$ fra 1.3
 - krum-ned: Et indre punkt der $u_x>0$ og $u_{xx}<0$
 - rett: Et indre punkt når temperaturprofilen er rett, fra 60 °C til 20 °C
-- tabell: $x=1$ cm ved $t=1$ s i tabellen fra 1.1
+- tabell: Midtpunktet i en rad med 60, 30 og 20 °C med lik avstand. Bruk andre differanse som anslag for fortegnet til $u_{xx}$.
 :::
 #| answer: {Varmere: [krum-opp, formel, tabell], Kaldere: [midten, krum-ned], Uendret: [ende, rett]}
 ```

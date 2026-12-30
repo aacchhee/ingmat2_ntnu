@@ -42,6 +42,6 @@ for steg in [1, 2]:
 
 Etter to sekunder skal du få samme rad som i [kapittel 1](pde-01-readings.qmd). Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får $20+0{,}25\cdot10=22{,}5$ grader. Hadde vi brukt den nye verdien 35, ville vi blandet verdier fra to ulike tider.
 
-Bytt ut `[1, 2]` med `range(1, 61)` og følg staven i ett minutt. Hvilken likevekt fra [kapittel 2](pde-02-grid.qmd#poisson) nærmer temperaturene seg?
+Bytt ut `[1, 2]` med `range(1, 61)` og følg staven i ett minutt. Bruk [regelen uten varmekilde](pde-02-grid.qmd#poisson). Tegn en rett linje mellom 60 og 20 °C. Hvilke tre indre temperaturer bør vi nærme oss?
 
 Med så store steg er tabellen bare et grovt anslag. Den nøyaktige løsningen gir omtrent 26 °C ved 1 cm etter 1 s og 33 °C etter 2 s. Den nøyaktige temperaturen stiger også litt overalt inne i staven med en gang. Med Euler kommer varmen bare ett punkt lenger for hvert steg.

@@ -124,6 +124,10 @@ check(treff101(True, False, True), True, 'Sjekk midterste bit.')
 check(treff101(True, True, True), False, 'Den gamle raden skal bort.')
 check(treff101(False, False, True), False, 'Første bit må stemme.')
 check(treff101(True, False, False), False, 'Siste bit må stemme.')
+check(treff101(False, False, False), False, 'Sjekk 000.')
+check(treff101(False, True, False), False, 'Sjekk 010.')
+check(treff101(False, True, True), False, 'Sjekk 011.')
+check(treff101(True, True, False), False, 'Sjekk 110.')
 
 ## RIGHT ##
 def treff101(p, q, r):

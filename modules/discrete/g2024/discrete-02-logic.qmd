@@ -4,7 +4,11 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Kan en sperret rapport bli publisert?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+**Kan en sperret rapport bli publisert?** Hvordan kodet vi to kontroller med [biter](discrete-01-sets.qmd#bits)?
+
+Prøv én rad i [Felles start](#statements). Test en regel i prosjektet og finn raden som avslører en feil i [sannhetstabellen](#truth).
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -33,5 +37,5 @@ foundation-modes: true
 :::
 
 ::: {.lesson-related}
-**Se også** · [Mengder og kombinasjoner](discrete-01-sets.qmd) · [Predikatlogikk og bevis](discrete-03-proof.qmd) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Mengder og kombinasjoner](discrete-01-sets.qmd#sets) · [Predikatlogikk og bevis](discrete-03-proof.qmd#quantifiers) · [Ukens undersøkelse](#weekly-problem)
 :::

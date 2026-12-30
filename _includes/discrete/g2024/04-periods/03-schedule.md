@@ -36,3 +36,9 @@ Ved start 7 bruker den andre tjenesten skriveren fra 7 til 9 og fra 27 til 29 i 
 ::: {.reading-step title="Gå i dybden · Ulike varigheter"}
 La jobbene vare $u$ og $v$ minutter. Tegn to halvåpne intervaller. Vis at overlapp krever både $a<b+v$ og $b<a+u$, og at dette er nok. Prøv å finne en trygg starttid når $u=3$ og $v=1$.
 :::
+
+::: {.reading-step title="Gå i dybden · Når blir det kø?"}
+Én jobb går fra minutt 2 til 5 og en annen fra 5 til 7. Første jobb slipper skriveren ved 5. Intervallene $[2,5)$ og $[5,7)$ deler ingen minutter.
+
+Flytt andre jobb ett minutt fram til $[4,6)$. Siste start er 4 og første slutt er 5. Jobbene overlapper i $5-4=1$ minutt. Flytter vi starten til 3, blir hele intervallet $[3,5)$ opptatt av begge, altså to minutter.
+:::

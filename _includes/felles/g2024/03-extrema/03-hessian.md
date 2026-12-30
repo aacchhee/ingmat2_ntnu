@@ -279,7 +279,7 @@ For A får vi $-1+2=1$. Regn ut $b$ for B. Se for deg snittene langs $y=x$ og $y
 
 #### 2. Lag snittene i Python {#plate-profiles}
 
-På diagonalen mot nordøst er $x=y=t$. På den andre er $x=t$ og $y=-t$. Sett $t=1$ i begge snittene på A. Hvilken høyde får du i hvert hjørne? Kjør koden og sjekk mot skissen.
+På diagonalen mot nordøst er $x=y=t$. På den andre er $x=t$ og $y=-t$. Avstanden fra sentrum er $\sqrt{2}|t|$ m på begge diagonalene. Sett $t=1$ i begge snittene på A. Hvilken høyde får du i hvert hjørne? Kjør koden og sjekk mot skissen.
 
 ```{.pyodide-python}
 #| label: felles-extrema-plate-profiles

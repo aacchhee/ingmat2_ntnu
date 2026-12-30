@@ -33,6 +33,13 @@ def check_courses():
     for course in COURSES.glob("*.yml"):
         code = course.stem
         modules, _ = plan(code)
+        if code == "imag2024":
+            assert [m["name"] for m in modules] == ["felles/g2024", "pde/g2024", "discrete/g2024"]
+            for m, size in zip(modules, (4, 6, 5)):
+                assert len(m["paths"]) == size
+                for path in m["paths"].values():
+                    assert path.parent == ROOT / "modules" / m["name"], path
+                    assert f"/_includes/{m['name']}/" in path.read_text(encoding="utf-8"), path
         (foundation,) = (m for m in modules if m["key"] == "felles")
         variant = "g" if code.startswith("imag") else "at"
         if code == "imag2024":

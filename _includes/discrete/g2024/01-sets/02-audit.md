@@ -18,6 +18,14 @@ $$
 |A\cup B|=|A|+|B|-|A\cap B|=6.
 $$
 
+::: {.reading-step title="Gå i dybden · Hvor mange forsøk kan vi bruke?"}
+På strengen ser vi pulsen i forsøk $P=\{11,12,14\}$ og knutene i $K=\{12,13\}$. Skriv én bit for puls og én for knuter. Forsøk 11 får 10 og forsøk 12 får 11. Bare 12 kan brukes til å sammenligne de to fartene.
+
+Vi har fire ulike forsøk i unionen, 11, 12, 13 og 14. Ved å telle listene får vi også $3+2-1=4$. Vi trekker fra 12 én gang fordi vi har telt forsøket to ganger.
+
+Hva hvis knutene blir synlige også i forsøk 14? Koden endres fra 10 til 11. Snittet vokser til to forsøk, mens unionen fortsatt har $3+3-2=4$.
+:::
+
 ### Når har et avslag forrang?
 
 En sprekk skal alltid stoppe en plate. Minst én godkjent prøve er nok hvis platen er hel. Skadekontrollen gir $C=\{2,4,7\}$. Hvilke plater får både en godkjenning og et avslag? Tegn inn en tredje sirkel. Velg én plate som ligger i alle tre.
@@ -41,7 +49,7 @@ print("Alle avvik", sorted(faktisk ^ krav))
 Flytt én parentesgruppe i `faktisk`. Behold alle prøveresultatene. Forklar en medelev hvorfor avviksmengden nå er tom. Legg 6 til i $C$ og kontroller på nytt. Hvilken kontrolliste måtte et nytt skadet nummer stå på for å avsløre den opprinnelige feilen?
 
 ::: {.reading-step title="Gå i dybden · Like mange kan skjule en feil"}
-Bytt ut `faktisk` med `{1, 2, 5, 6}`. Sammenlign antall, så innhold. Vis at to ulike endelige mengder med samme antall elementer alltid har minst to elementer i den symmetriske differansen.
+Sett først `C` tilbake til `{2, 4, 7}`. Bytt ut `faktisk` med `{1, 2, 5, 6}`. Sammenlign antall, så innhold. Vis at to ulike endelige mengder med samme antall elementer alltid har minst to elementer i den symmetriske differansen.
 :::
 
 ::: {.reading-step title="Gå i dybden · Bevis en mengdelikhet"}

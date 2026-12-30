@@ -29,7 +29,6 @@ def check(browser, course):
         panel = step.locator(".qpyodide-files")
         if not panel.evaluate("panel => panel.open"):
             panel.locator("summary").click()
-        assert panel.locator("input[type=file]").get_attribute("accept") == ".csv"
         assert page.evaluate("document.documentElement.scrollWidth") <= 375
         return step, panel
 
@@ -63,10 +62,13 @@ def check(browser, course):
     other = b"tid_s;nivaa_cm\n2;9,5\n"
     with page.expect_file_chooser() as event:
         files.get_by_role("button", name="Åpne filer").click()
+    assert event.value.element.get_attribute("accept") == ".csv"
+    assert event.value.is_multiple()
     event.value.set_files([
         {"name": "måling.csv", "mimeType": "text/csv", "buffer": original},
         {"name": "andre.csv", "mimeType": "text/csv", "buffer": other},
     ])
+    page.locator("input[type=file]").wait_for(state="detached")
     row(files, "måling.csv").wait_for()
     assert used(files) == len(original) + len(other)
     data = page.evaluate_handle("""() => {
@@ -141,6 +143,17 @@ def check(browser, course):
     restored(files, {"utvalg.csv": exported})
     run(reader, read.replace('filnavn = ""', 'filnavn = "utvalg.csv"'))
     reader.locator(".qpyodide-output-code-area").filter(has_text="7.512").wait_for()
+    # The shared reader expects Measurement CSV, unlike the semicolon example above.
+    with page.expect_file_chooser() as event:
+        files.get_by_role("button", name="Åpne filer").click()
+    event.value.set_files({"name": "puls.csv", "mimeType": "text/csv",
+                           "buffer": b"elapsed_ms,x_cm\n0,1.5\n150,3.5\n350,5.0\n"})
+    row(files, "puls.csv").wait_for()
+    run(reader, """from ctm_data import recording
+puls = recording("puls.csv")
+print(puls.time.tolist(), puls["x_cm"].tolist())""")
+    reader.locator(".qpyodide-output-code-area").filter(
+        has_text="[0.0, 0.15, 0.35] [1.5, 3.5, 5.0]").wait_for()
     print("Filvalg, dra og slipp, plassbruk, CSV, ZIP, omstart, ny innlasting og sletting er kontrollert.")
 
 

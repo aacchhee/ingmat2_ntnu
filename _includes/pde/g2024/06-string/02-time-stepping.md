@@ -61,3 +61,9 @@ print("Neste utslag i cm:", ny_hoyde)
 ```
 
 Med forrige utslag 2 blir neste utslag $-2$. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.
+
+::: {.reading-step title="Gå i dybden · Samme form, ulik start"}
+Vi har $V=H=1$ cm, $M=3$ cm, $\nu=0{,}5$ og $\Delta t=0{,}1$ s. Da er $D=1-6+1=-4$ cm. Bidraget fra krumningen er $0{,}5^2\cdot(-4)/2=-0{,}5$ cm.
+
+Fra ro blir neste utslag $3-0{,}5=2{,}5$ cm. Gi så midtpunktet en fart på 6 cm/s oppover. Vi må legge til $0{,}1\cdot6=0{,}6$ cm og får 3,1 cm. Nå stiger punktet det første steget selv om akselerasjonen ved start peker ned.
+:::

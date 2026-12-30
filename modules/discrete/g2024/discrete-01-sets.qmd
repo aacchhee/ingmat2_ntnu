@@ -4,7 +4,11 @@ foundation-modes: true
 ---
 
 ::: {.foundation-intro}
-**Hvilke plater passerer begge kontrollene?** Begynn i første fane og gå så til prosjektet. [Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+**Hvilke plater passerer begge kontrollene?** Hvilke forsøk på [strengen](pde-06-string.qmd#driven-end) ga to brukbare mål på farten?
+
+Tegn snittet i [Felles start](#sets). Bruk samme idé i prosjektet og se etter [avvik mellom listene](#audit).
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
 :::
 
 ::: {.modes}
@@ -33,5 +37,5 @@ foundation-modes: true
 :::
 
 ::: {.lesson-related}
-**Se også** · [Utsagnslogikk](discrete-02-logic.qmd) · [Ukens undersøkelse](#weekly-problem)
+**Se også** · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Ukens undersøkelse](#weekly-problem)
 :::

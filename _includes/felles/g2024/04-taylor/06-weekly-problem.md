@@ -6,7 +6,7 @@ Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Les av laseren
 
-Vi bruker kurven fra [uke 3](felles-03-extrema.qmd#bike-minimum). Nå måler vi avstanden $s$ i meter **fra bunnen** mot høyre. Da er høyden på veien $H(s)=1000+5s^2$ mm. Tangenten i bunnen er vannrett og ligger i høyden 1000 mm.
+Vi bruker kurven fra [kapittel 3](felles-03-extrema.qmd#bike-minimum). Nå måler vi avstanden $s$ i meter **fra bunnen** mot høyre. Da er høyden på veien $H(s)=1000+5s^2$ mm. Tangenten i bunnen er vannrett og ligger i høyden 1000 mm.
 
 For å finne ut hvor mye veien stiger, setter vi en vannrett laser 1000 mm over bunnen. Blir det mer eller mindre plass opp til strålen når du går mot høyre? Kjør først med `s = 0`. Prøv så `0.2`, `0.4`, `0.5` og `1.0`.
 
@@ -37,7 +37,7 @@ Ved hvilket punkt er det for første gang mindre enn 999 mm opp til strålen? $s
 [Restleddet](#taylor-error) er høyden i modellen minus høyden på tangenten. Her vokser det fra null når vi går mot høyre. Hvordan kan vi finne stedet der det passerer 1 mm?
 
 1. Erstatt `pass` med kode som returnerer restleddet i mm for hver avstand i `s`. Kontroller resultatet ved bunnen og ved ett av stedene du prøvde med laseren.
-2. Finn det første punktet der restleddet er større enn 1 mm og punktet rett før. Skriv kode som skriver ut begge avstandene. Du kan bruke en løkke og stoppe ved første overskridelse med `break`.
+2. Finn det første punktet der restleddet er større enn 1 mm og punktet rett før. Skriv kode som skriver ut begge avstandene. Du kan bruke en løkke og stoppe ved første overskridelse med `break`. Stopper løkken på plass `i`, ligger forrige måling på plass `i-1`.
 3. Prøv 10, 100 og 1000 like lange steg på én meter. Skriv ut hvor bredt intervallet mellom punktene er i hvert forsøk. Vent med å runde av til du skal vise tallene.
 
 ```{.pyodide-python}
