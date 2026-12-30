@@ -1,5 +1,5 @@
 {
-  "build": 1798631146209,
+  "build": 1798633905935,
   "pages": {
     "index.html": "bff4737ce2157872",
     "pages/discrete-01-sets.html": "f7f6da577de5d367",
@@ -7,16 +7,16 @@
     "pages/discrete-03-proof.html": "ab371dbd57709793",
     "pages/discrete-04-periods.html": "deb8a12c34c1c280",
     "pages/discrete-05-graphs.html": "c362d2ee2994e439",
-    "pages/felles-01-surfaces.html": "e5adc397bc3d60b5",
-    "pages/felles-02-partials.html": "262397ee8cd6e4b5",
-    "pages/felles-03-extrema.html": "9fcdfe489c8ab48b",
-    "pages/felles-04-taylor.html": "07fd0b8e52f7e424",
+    "pages/felles-01-surfaces.html": "0434c77c9fca8a46",
+    "pages/felles-02-partials.html": "3d0c450812d786be",
+    "pages/felles-03-extrema.html": "fa5d18c63af77dd9",
+    "pages/felles-04-taylor.html": "047afcb91f1749b3",
     "pages/guide-00-python.html": "8e47b15fa3d4b0b9",
-    "pages/pde-01-readings.html": "9038f0a9ffa29aaf",
-    "pages/pde-02-grid.html": "7ed8ada301d34192",
-    "pages/pde-03-plate.html": "dbb7113869b8d84f",
-    "pages/pde-04-rod.html": "b0d6b0e9ba3c2b14",
-    "pages/pde-05-flow.html": "c6d324f4b34d4554",
-    "pages/pde-06-string.html": "9dab85dc97a28c98"
+    "pages/pde-01-readings.html": "56f44a776340a121",
+    "pages/pde-02-grid.html": "67d55d5e64fd58ff",
+    "pages/pde-03-plate.html": "5c81caf81c6873e4",
+    "pages/pde-04-rod.html": "c14b1816c4ee4b7f",
+    "pages/pde-05-flow.html": "87035acccbe70245",
+    "pages/pde-06-string.html": "cec26011c8cef310"
   }
 }

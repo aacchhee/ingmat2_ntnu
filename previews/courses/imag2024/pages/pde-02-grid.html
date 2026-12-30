@@ -240,7 +240,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=4636f870bec44031">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="7ed8ada301d34192" data-build="1798631146209"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-02-grid.html" data-version="67d55d5e64fd58ff" data-build="1798633905935"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -459,9 +459,9 @@ window.Quarto = {
 <button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
 <span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
 </div>
-<p><strong>Gir hyppigere målinger alltid et bedre anslag for farten?</strong></p>
-<p>Sammenlign <a href="#first-derivative">tre stigningstall</a> fra <a href="#noisy-data">målingene av en slede</a>. Hvor mye påvirker én målefeil anslaget for farten? Endringer i stigning kan også brukes til å beregne <a href="#poisson">temperaturen i en stav</a>.</p>
-<p>Hvordan påvirker steglengden <a href="../pages/felles-04-taylor.html#error-bounds">feilen i en Taylor-tilnærming</a>? Undersøk om en halvering hjelper når målingene har støy.</p>
+<div class="foundation-intro">
+<p>Fem bilder av en slede gir oss fire tidsrom å måle fart over. Fem termometre langs en stav gir oss fire avstander. Hva vinner vi på å flytte målingene tettere sammen, og når blir små målefeil viktigere?</p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Gitter</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Derivasjon og målestøy</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Andrederivert</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Poisson i én dimensjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">2.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">2.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -471,9 +471,11 @@ window.Quarto = {
 </div>
 <section id="tell-mellomrommene" class="level3">
 <h3 class="anchored" data-anchor-id="tell-mellomrommene">Tell mellomrommene</h3>
+<p>Tegn fem prikker på en linje. Hvor mange skritt tar det å gå fra den første til den siste? Vi trenger svaret både når vi måler langs en stav og når vi følger en slede med et kamera.</p>
 <p>Vi deler en stav på 4 cm i fire like lange biter. Vi måler ved begge ender og i hvert delepunkt.</p>
 <p><img src="../_includes/pde/g2024/02-grid/grid-points.svg?v=69a3f886503658b2" class="img-fluid" alt="Fem målepunkter fra 0 til 4 cm med fire mellomrom på én cm." width="510"></p>
 <p>Fem målepunkter gir fire mellomrom. Når vi deler en stav med lengde <span class="math inline">\(L\)</span> i <span class="math inline">\(n\)</span> like lange intervaller, får vi <span class="math inline">\(n+1\)</span> punkter og avstanden <span class="math inline">\(h=L/n\)</span> mellom naboene. Hele samlingen av punkter kaller vi et <strong>gitter</strong>.</p>
+<p>Tenk deg så at prikkene er fem bilder av sleden, tatt med jevne mellomrom fra 0 til 0,4 s. Da er tiden mellom bildene <span class="math inline">\(0{,}4/4=0{,}1\)</span> s. På staven er <span class="math inline">\(h\)</span> en avstand i centimeter. For sleden er <span class="math inline">\(h\)</span> et tidsrom i sekunder.</p>
 </section>
 <section id="legg-til-målepunkter" class="level3">
 <h3 class="anchored" data-anchor-id="legg-til-målepunkter">Legg til målepunkter</h3>
@@ -481,6 +483,7 @@ window.Quarto = {
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ni punkter gir åtte mellomrom. Hvert mellomrom er nå en halv centimeter. Husk at <code>x[1]</code> er det andre punktet fordi Python teller fra null.</p>
+<p>Hva blir tiden mellom bildene hvis vi tar ni bilder i samme tidsrom? I neste fane skal vi bruke avstanden mellom målinger til å finne både temperaturendring per centimeter og fart i meter per sekund.</p>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -489,7 +492,7 @@ window.Quarto = {
 </div>
 <section id="se-til-venstre-og-høyre" class="level3">
 <h3 class="anchored" data-anchor-id="se-til-venstre-og-høyre">Se til venstre og høyre</h3>
-<p>Vi holder tiden fast og ser på tre temperaturer.</p>
+<p>Etter ett sekund viser de tre første punktene på staven 60, 30 og 20 °C. Hvor raskt faller temperaturen når vi går mot høyre forbi det midterste punktet? Vi holder tiden fast og måler avstanden i centimeter.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -525,8 +528,8 @@ window.Quarto = {
 </section>
 <section id="noisy-data" class="level3">
 <h3 class="anchored" data-anchor-id="noisy-data">Derivasjon av måledata med støy</h3>
-<p>En slede glir langs en skinne. Under en prøvekjøring kjenner vi bevegelsen. Med tid <span class="math inline">\(t\)</span> i sekunder er posisjonen <span class="math inline">\(s(t)=t^3\)</span> i meter. Ved <span class="math inline">\(t=1\)</span> s er derfor referansehastigheten <span class="math inline">\(s'(1)=3\)</span> m/s. Hvor ofte bør vi lese av posisjonen for å anslå denne hastigheten?</p>
-<p>Vi har lagt inn to målefeil. Bruk først hver rad (<span class="math inline">\(h=0{,}1\)</span> s), så annenhver rad (<span class="math inline">\(h=0{,}2\)</span> s).</p>
+<p>Nå bruker vi det samme regnestykket på bilder av en slede som glir langs en skinne. Vi deler endring i posisjon på tid mellom bildene. Da får vi fart. Under en prøvekjøring kjenner vi bevegelsen. Med tid <span class="math inline">\(t\)</span> i sekunder er posisjonen <span class="math inline">\(s(t)=t^3\)</span> i meter. Ved <span class="math inline">\(t=1\)</span> s er derfor referansehastigheten <span class="math inline">\(s'(1)=3\)</span> m/s. Hvor ofte bør vi lese av posisjonen for å anslå denne hastigheten?</p>
+<p>Vi har lagt inn to målefeil. Bruk først de to nærmeste naboene til 1 s (<span class="math inline">\(h=0{,}1\)</span> s), så de to ytterste (<span class="math inline">\(h=0{,}2\)</span> s).</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -628,7 +631,21 @@ u_{xx}&amp;\approx\frac{1}{h}\left(\frac{H-M}{h}-\frac{M-V}{h}\right)\\
 &amp;=\frac{V-2M+H}{h^2}.
 \end{aligned}
 \]</span></p>
-<p>Denne tilnærmingen kalles en <strong>andre differanse delt på <span class="math inline">\(h^2\)</span></strong>. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.</p>
+<p>Denne tilnærmingen kalles en <strong>andre differanse delt på <span class="math inline">\(h^2\)</span></strong>. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming. Her er gjennomsnittet av naboene 40 °C. Punktet i midten holder bare 30 °C. Hva blir den andre differansen hvis vi endrer midtverdien til 40 °C og lar naboene stå?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Samme fall fra ende til ende. Hva skjer i midten?
+</summary>
+<div class="ctm-reveal-body">
+<p>Vi leser av tre termometre med 1 cm mellomrom på hver av to staver. På den første står det 60, 40 og 20 °C. På den andre står det 60, 30 og 20 °C. På hvilken stav tror du temperaturen i midten vil stige?</p>
+<p>Mellom ytterpunktene faller temperaturen med 40 grader på 2 cm i begge stavene. Den sentrale differansen gir derfor <span class="math inline">\(-20\)</span> °C/cm for begge. Se så på fallet på hver side av midten.</p>
+<ul>
+<li>På den første staven faller temperaturen først 20 grader og så 20 til. Stigningen er uendret. Vi får <span class="math inline">\((60-2\cdot40+20)/1^2=0\)</span> °C/cm².</li>
+<li>På den andre faller den først 30 grader og så bare 10. Vi får <span class="math inline">\((60-2\cdot30+20)/1^2=20\)</span> °C/cm².</li>
+</ul>
+<p>I den andre staven ligger midten under gjennomsnittet av naboene. Der venter vi at temperaturen skal stige. Hva tror du skjer hvis termometeret i midten viser 50 °C?</p>
+</div>
+</details>
 </section>
 <section id="hvorfor-hjelper-det-å-bruke-begge-sider" class="level3">
 <h3 class="anchored" data-anchor-id="hvorfor-hjelper-det-å-bruke-begge-sider">Hvorfor hjelper det å bruke begge sider?</h3>
