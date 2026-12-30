@@ -1,0 +1,42 @@
+---
+title: "2 – Derivasjon i flere variabler"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+**Hvilken sti har den bratteste kneika?** Fra [fire nabohøyder](#measured-gradient) kan vi anslå gradienten og sammenligne [to stier](#path-slope). Den samme metoden kan hjelpe oss å [rette en plate mot lyset](#choose-direction) eller [velge innstillingene på et transportbånd](#different-units).
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 2.1 Stigning langs en retning {#slope}
+{{< include /_includes/felles/g2024/02-partials/01-slope.md >}}
+
+## 2.2 Partiellderiverte {#partial-derivatives}
+{{< include /_includes/felles/g2024/02-partials/02-partials.md >}}
+
+## 2.3 Gradient og stivalg {#gradient}
+{{< include /_includes/felles/g2024/02-partials/03-gradient.md >}}
+
+## 2.4 Kjerneregelen {#chain-rule}
+{{< include /_includes/felles/g2024/02-partials/04-chain-rule.md >}}
+
+## 2.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g2024/02-partials/05-by-hand.md >}}
+
+## 2.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g2024/02-partials/06-basic-python.md >}}
+
+## 2.7 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g2024/02-partials/07-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Visualisering](felles-01-surfaces.qmd#plotting) · [Andrederiverte](felles-03-extrema.qmd#second-derivatives) · [Numerisk partiellderivasjon](pde-02-grid.qmd#derivatives)
+:::

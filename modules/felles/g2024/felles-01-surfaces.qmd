@@ -1,0 +1,39 @@
+---
+title: "1 – Funksjoner av flere variabler"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+**Hvor på tomta er det høyest?** Et [snitt](#vertical-sections) viser terrenget fra siden. På et [kart](#terrain-map) ser vi høydene ovenfra. Hvor mye kan vi vite om bakken mellom de 20 punktene i [måletabellen](#measured-surface)?
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 1.1 Definisjoner {#definitions}
+{{< include /_includes/felles/g2024/01-surfaces/01-definitions.md >}}
+
+## 1.2 Visualisering {#plotting}
+{{< include /_includes/felles/g2024/01-surfaces/02-plotting.md >}}
+
+## 1.3 Målinger og anvendelser {#applications}
+{{< include /_includes/felles/g2024/01-surfaces/03-applications.md >}}
+
+## 1.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g2024/01-surfaces/04-by-hand.md >}}
+
+## 1.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g2024/01-surfaces/05-basic-python.md >}}
+
+## 1.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g2024/01-surfaces/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
+:::

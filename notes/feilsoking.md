@@ -10,7 +10,9 @@ Kontroller en endret oppgave slik: kjør vinduet og se at resultatet er feil, gj
 under og kjør igjen. Da skal resultatet i siste kolonne komme. Endrer du en oppgave,
 oppdaterer du tabellen her.
 
-## Fellesmodul · Gjøvik (`felles/g`)
+## Fellesmodul · Gjøvik (`felles/g` og `felles/g2024`)
+
+De samme rettingene gjelder i [IMAG2024](../_includes/felles/g2024/).
 
 | Fane | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |

@@ -1,0 +1,39 @@
+---
+title: "4 – Taylors teorem"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+**Hvor langt kan vi stole på et tangentplan?** Når vi kjenner formelen for flaten, kan vi undersøke [feilen i tilnærmingen](#second-order-several). På stien har vi bare målinger. Der kan vi [prøve anslaget på to avstander](#prediction-errors) og undersøke [hva avviket skyldes](#measurement-error).
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 4.1 Taylorpolynomer {#polynomials}
+{{< include /_includes/felles/g2024/04-taylor/01-polynomials.md >}}
+
+## 4.2 Restledd og feilgrenser {#remainder}
+{{< include /_includes/felles/g2024/04-taylor/02-remainder.md >}}
+
+## 4.3 Tangentplan og målinger {#several-variables}
+{{< include /_includes/felles/g2024/04-taylor/03-several-variables.md >}}
+
+## 4.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g2024/04-taylor/04-by-hand.md >}}
+
+## 4.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g2024/04-taylor/05-basic-python.md >}}
+
+## 4.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g2024/04-taylor/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gradient](felles-02-partials.qmd#gradient) · [Kritiske punkter](felles-03-extrema.qmd#critical-points) · [Numerisk derivasjon](pde-02-grid.qmd#second-derivative)
+:::

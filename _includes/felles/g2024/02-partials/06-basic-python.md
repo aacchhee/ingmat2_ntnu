@@ -1,0 +1,244 @@
+### Deriverte og gradient
+
+Regn først på papir. Bruk Python uten SymPy. Hver oppgave kan kjøres for seg. **Sjekk** prøver flere verdier.
+
+**Oppgave 1–3 · Fyll ut funksjonen**
+
+Behold `def`. Erstatt `pass` med kode som gir svaret med `return`. Bruk fire mellomrom som innrykk.
+
+#### 1. Den partiellderiverte med hensyn på x
+
+La $f(x,y)=x^2+3xy$. Hvor bratt er flaten i positiv $x$-retning i et vilkårlig punkt $(x,y)$?
+
+Finn [den partiellderiverte](#constant-factor) $f_x$ for hånd. Hold $y$ fast når du deriverer. Fullfør `fx(x, y)` slik at funksjonen returnerer verdien av $f_x(x,y)$ som ett tall. Prøv for eksempel `fx(3, 2)`.
+
+```{.py-exercise}
+#| label: felles-partials-partial-in-x
+#| caption: Den partiellderiverte med hensyn på x
+#| task: Bruk vanlig Python uten SymPy. La f(x,y)=x^2+3xy. Finn den partiellderiverte med hensyn på x for hånd. Hold y fast. Fullfør fx(x, y) slik at den returnerer verdien av den partiellderiverte i punktet (x,y) som ett tall.
+def fx(x, y):
+    # Finn ∂f/∂x for hånd. Behandle y som en konstant.
+    # Returner verdien av ∂f/∂x i punktet (x, y).
+    pass
+
+## TESTS ##
+check(fx(3, 2), 12, 'Behandle y som en konstant. Leddet 3xy er da en konstant ganger x.')
+check(fx(0, -1), -3, 'Leddet 3xy gir et bidrag også når x = 0.')
+check(fx(-1, -2), -8)
+check(fx(0.5, 0.25), 1.75)
+all((check(fx(x, 0), 2 * x, 'På x-aksen er y = 0. Der skal `fx(-2, 0)` gi -4 og `fx(0.25, 0)` gi 0.5.') for x in (-2, 0.25)))
+
+## RIGHT ##
+def fx(x, y):
+    return 2*x + 3*y
+
+## WRONG ##
+def fx(x, y):
+    return 2*x
+```
+
+#### 2. Gradienten i et punkt
+
+For å undersøke flere retninger trenger vi begge de partiellderiverte. La nå $f(x,y)=x^2+2y^2$. Finn [gradienten](#gradient-at-point) $\nabla f=(f_x,f_y)$ for hånd.
+
+Fullfør `gradient(x, y)` slik at funksjonen returnerer de to verdiene i punktet $(x,y)$ som et par `(a, b)`. La `a` være $f_x(x,y)$ og `b` være $f_y(x,y)$. Prøv for eksempel `gradient(1, 2)`.
+
+```{.py-exercise}
+#| label: felles-partials-point-gradient
+#| caption: Gradienten i et punkt
+#| task: Bruk vanlig Python uten SymPy. La f(x,y)=x^2+2y^2. Finn gradienten for hånd. Fullfør gradient(x, y) slik at den returnerer et par (a, b) med verdien av den partiellderiverte med hensyn på x først og den med hensyn på y sist, begge i punktet (x,y).
+def gradient(x, y):
+    # Regn ut ∂f/∂x og ∂f/∂y i punktet (x, y).
+    # Returner de to tallene som et par, med ∂f/∂x først.
+    pass
+
+## TESTS ##
+check(gradient(1, 2), (2, 8), 'Det første tallet er ∂f/∂x og det andre er ∂f/∂y. Husk faktoren 2 foran y² når du deriverer med hensyn på y.')
+check(gradient(3, 1), (6, 4), 'Sjekk at ∂f/∂x kommer først.')
+check(gradient(0, -1), (0, -4), 'På y-aksen er ∂f/∂x lik null.')
+check(gradient(-2, 0), (-4, 0), 'På x-aksen er ∂f/∂y lik null.')
+check(gradient(0.25, 0.125), (0.5, 0.5))
+
+## RIGHT ##
+def gradient(x, y):
+    return (2*x, 4*y)
+
+## WRONG ##
+def gradient(x, y):
+    return (2*x, 2*y)
+```
+
+#### 3. Stigningen i mange retninger
+
+Nå får du oppgitt gradienten $(g_x,g_y)$ i ett punkt. Vi vil finne [stigningen](#directional-derivative) i mange retninger fra dette punktet. En vinkel $v$ målt mot klokka fra positiv $x$-akse gir enhetsvektoren $(\cos v,\sin v)$. Finn stigningen ved å ta skalarproduktet av gradienten og enhetsvektoren.
+
+Fullfør `stigninger(gx, gy, v)`. Her er `gx` og `gy` tall, og `v` er en endimensjonal NumPy-array med vinkler i radianer. Returner en NumPy-array med én stigning per vinkel i samme rekkefølge. Bruk `np.cos` og `np.sin`. De virker på hele arrayen på én gang.
+
+Prøv `stigninger(3, 4, np.linspace(0, np.pi/2, 2))`. Hvordan kan du kontrollere svaret ved å se på retningene langs aksene?
+
+```{.py-exercise}
+#| label: felles-partials-directional-slopes
+#| caption: Stigningen i mange retninger
+#| task: Bruk NumPy uten SymPy. Gradienten i et punkt er (gx, gy). Hver vinkel v i radianer måles mot klokka fra positiv x-akse og gir enhetsvektoren (cos v, sin v). Fullfør stigninger(gx, gy, v). Bruk np.cos, np.sin og skalarproduktet av gradienten og enhetsvektoren. Argumentene gx og gy er tall. Argumentet v er en endimensjonal NumPy-array. Returner en NumPy-array med én stigning per vinkel i samme rekkefølge.
+import numpy as np
+
+def stigninger(gx, gy, v):
+    # Regn ut cos v og sin v for alle vinklene i v.
+    # Ta skalarproduktet med gradienten (gx, gy).
+    # Returner arrayen med stigninger.
+    pass
+
+## TESTS ##
+all(check(np.asarray(stigninger(3, 4, np.linspace(0, np.pi / 2, 2)), dtype=float), [3, 4], 'Vinkelen 0 er x-retningen og vinkelen π/2 er y-retningen. Der er stigningen gx og gy. `stigninger(3, 4, np.linspace(0, np.pi/2, 2))` skal gi en array med 3 og 4.') for np in [__import__('numpy')])
+all(check(isinstance(a, np.ndarray) and a.shape == (5,), True, 'Returner en endimensjonal NumPy-array med én stigning for hver av de fem vinklene.') for np in [__import__('numpy')] for a in [stigninger(1, -2, np.linspace(0, 2 * np.pi, 5))])
+all(check(np.asarray(stigninger(1, -2, np.linspace(0, 2 * np.pi, 5)), dtype=float), [1, -2, -1, 2, 1], 'Med gradienten (1, -2) og vinklene 0, π/2, π, 3π/2 og 2π skal du få 1, -2, -1, 2 og 1. Når du snur deg 180°, skifter stigningen fortegn.') for np in [__import__('numpy')])
+all(check(np.asarray(stigninger(-np.cos(2), 2 * np.cos(2), np.linspace(-np.pi / 4, 3 * np.pi / 4, 2)), dtype=float), [0.88278, -0.88278], 'I fane 2.2 deriverte vi sin(xy). I punktet (2, -1) er gradienten (-cos 2, 2 cos 2). Med vinklene -π/4 og 3π/4 skal svaret være omtrent `[0.8828, -0.8828]`.', tol=1e-05) for np in [__import__('numpy')])
+
+## RIGHT ##
+import numpy as np
+
+def stigninger(gx, gy, v):
+    nx = np.cos(v)
+    ny = np.sin(v)
+    return gx*nx + gy*ny
+
+## WRONG ##
+import numpy as np
+
+def stigninger(gx, gy, v):
+    return gx*np.sin(v) + gy*np.cos(v)
+```
+
+**Oppgave 4–5 · Endre startkoden**
+
+#### 4. Fra øst til nord i en måletabell
+
+I [måletabellen](#grid-neighbours) øker radnummeret `i` mot nord og kolonnenummeret `j` mot øst. Her er et utsnitt. Høydene og avstandene er i meter.
+
+| $y$ / $x$ | 0 | 3 | 6 |
+|---|---:|---:|---:|
+| 0 | 10,12 | 10,20 | 10,35 |
+| 4 | 10,10 | 10,26 | 10,46 |
+| 8 | 10,05 | 10,04 | 10,30 |
+
+Det er 3 m mellom kolonnene og 4 m mellom radene. Regn ut stigningen mot nord i midten. Hvilke to høyder trenger du? Hvor langt er det mellom dem?
+
+Startkoden regner ut stigningen mot øst. Endre `stigning_nord` slik at den anslår stigningen **mot nord** i m/m i et indre punkt. Behold argumentene. Sjekk `stigning_nord(z, 1, 1, 3, 4)` mot svaret ditt.
+
+```{.py-exercise}
+#| label: felles-partials-grid-north
+#| caption: Fra øst til nord i en måletabell
+#| task: Bruk Python uten SymPy. I en todimensjonal NumPy-tabell z med høyder i meter øker radnummeret i mot nord og kolonnenummeret j mot øst. Det er dx meter mellom kolonner og dy meter mellom rader. Startkoden anslår stigningen mot øst i et indre punkt. Endre stigning_nord(z, i, j, dx, dy) slik at den returnerer stigningen mot nord i m/m som ett tall. Bruk en sentraldifferanse. Behold argumentene.
+import numpy as np
+
+z = np.array([[10.12, 10.20, 10.35],
+              [10.10, 10.26, 10.46],
+              [10.05, 10.04, 10.30]])
+
+def stigning_nord(z, i, j, dx, dy):
+    fram = z[i, j+1]
+    bak = z[i, j-1]
+    return (fram - bak)/(2*dx)
+
+## TESTS ##
+check(stigning_nord(np.array([[10.12, 10.20, 10.35], [10.10, 10.26, 10.46], [10.05, 10.04, 10.30]]), 1, 1, 3, 4), -0.02, 'Hvilken indeks må du endre for å gå én rad mot nord?', tol=1e-8)
+check(stigning_nord(np.array([[1, 3, 4, 7], [2, 8, 1, 6], [3, 2, 5, 8]]), 1, 2, 4, 2), 0.25, 'Naboene ligger to radavstander fra hverandre. Hvilken avstand bruker du?', tol=1e-8)
+check(stigning_nord(np.array([[0, 1, 2], [3, 4, 5], [1, 2, 3], [6, 4, 7]]), 2, 1, 1, 0.5), 0, 'Hva blir stigningen når naboene i nord og sør ligger like høyt?', tol=1e-8)
+
+## RIGHT ##
+import numpy as np
+
+def stigning_nord(z, i, j, dx, dy):
+    fram = z[i+1, j]
+    bak = z[i-1, j]
+    return (fram - bak)/(2*dy)
+
+## WRONG ##
+import numpy as np
+
+def stigning_nord(z, i, j, dx, dy):
+    return (z[i+1, j] - z[i-1, j])/(2*dx)
+```
+
+#### 5. Stigningen i den bratteste retningen
+
+Kan vi bruke to målinger per retning til å finne den største stigningen? På flaten $f(x,y)=x^2y$ prøver vi vinkler fra $0$ til $2\pi$ med én grad mellom hver. I hver retning anslår vi stigningen fra to høyder. Til slutt velger `.max()` det største anslaget.
+
+For vinkelen $v$ er retningen $(\cos v,\sin v)$, lagret som `nx` og `ny` i koden. Et steg $h$ fram og et steg $h$ tilbake fra $(x,y)$ gir punktene
+
+$$
+(x+h\cos v,\ y+h\sin v),\qquad (x-h\cos v,\ y-h\sin v).
+$$
+
+Startkoden flytter bare $x$. Endre `foran` og `bak` i `bratteste(x, y)` slik at begge koordinatene flyttes. Sammenlign `bratteste(2, 1)` med [lengden av gradienten](#gradient-field) i $(2,1)$. Hvorfor kan anslaget bli litt for lite i punkter der den bratteste retningen ligger mellom to av vinklene?
+
+```{.py-exercise}
+#| label: felles-partials-steepest-slope
+#| caption: Stigningen i den bratteste retningen
+#| task: Bruk NumPy uten SymPy. Finn den største stigningen på flaten f(x,y)=x^2*y i punktet (x,y). Startkoden prøver vinkler fra 0 til 2pi med én grad mellom hver og bruker høydene et lite steg foran og bak punktet. Retningen (cos v, sin v) er lagret i nx og ny. Startkoden flytter bare x. Endre foran og bak i bratteste(x, y) slik at begge koordinatene flyttes. Returner det største anslaget og sammenlign bratteste(2, 1) med lengden av gradienten i (2,1).
+import numpy as np
+
+def bratteste(x, y):
+    h = 0.001
+    # 361 vinkler fra 0 til 2*pi, én grad mellom hver
+    v = np.linspace(0, 2*np.pi, 361)
+    nx = np.cos(v)
+    ny = np.sin(v)
+    # Høyden f(x, y) = x**2*y litt foran og litt bak punktet i hver retning
+    foran = (x + h*nx)**2*y
+    bak = (x - h*nx)**2*y
+    # Anslå stigningen i hver retning og finn det største anslaget
+    stigning = (foran - bak)/(2*h)
+    return stigning.max()
+
+## TESTS ##
+check(bratteste(2, 1), 32 ** 0.5, 'Når du går i retningen (cos v, sin v), skal både x og y flyttes. `bratteste(2, 1)` skal gi ett tall, omtrent 5.657, som er lengden av gradienten (4, 4).', tol=0.001 / 32 ** 0.5)
+check(bratteste(1, 0), 1, 'Her er gradienten (0, 1), så det er brattest i y-retningen.', tol=0.001)
+check(bratteste(-1, 2), 17 ** 0.5, '`bratteste(-1, 2)` skal gi omtrent 4.123, som er lengden av gradienten (-4, 1).', tol=0.001 / 17 ** 0.5)
+check(bratteste(2, -0.5), 20 ** 0.5, '`bratteste(2, -0.5)` skal gi omtrent 4.472, som er lengden av gradienten (-2, 4).', tol=0.001 / 20 ** 0.5)
+check(bratteste(-3, 1), 117 ** 0.5, '`bratteste(-3, 1)` gir omtrent 10,8165 med én grad mellom vinklene. Den nøyaktige største stigningen er lengden av gradienten (−6, 9), omtrent 10,8167.', tol=0.001 / 117 ** 0.5)
+
+## RIGHT ##
+import numpy as np
+
+def bratteste(x, y):
+    h = 0.001
+    v = np.linspace(0, 2*np.pi, 361)
+    nx = np.cos(v)
+    ny = np.sin(v)
+    foran = (x + h*nx)**2*(y + h*ny)
+    bak = (x - h*nx)**2*(y - h*ny)
+    stigning = (foran - bak)/(2*h)
+    return stigning.max()
+
+## WRONG ##
+import numpy as np
+
+def bratteste(x, y):
+    h = 0.001
+    v = np.linspace(0, 2*np.pi, 361)
+    nx = np.cos(v)
+    ny = np.sin(v)
+    foran = (x + h*nx)**2*(y + h*ny)
+    bak = (x - h*nx)**2*(y + h*ny)
+    stigning = (foran - bak)/(2*h)
+    return stigning.max()
+```
+
+### Feilsøking uten poeng
+
+Når vi sammenligner retninger, må stigningen gjelde samme avstand på kartet. I et punkt er gradienten $(3,4)$. En landmåler tegner først pilen $(3,4)$ og deretter pilen $(6,8)$. Begge peker samme vei. Når vi ber om stigningen per meter, skal programmet derfor gi samme svar begge ganger. Nå får vi `1.0` og `0.5`. Finn feilen, rett den og sjekk svaret mot lengden av gradienten.
+
+```{.pyodide-python}
+#| label: felles-partials-debug
+#| task: "I et punkt er gradienten (3,4). Programmet skal regne ut stigningen per meter. Pilene (3,4) og (6,8) peker samme vei, men vi får 1.0 og 0.5. Finn feilen, rett den og sjekk svaret mot lengden av gradienten. Hjelp studenten med å undersøke feilen uten å gi den rettede koden."
+#| feedback-policy: python-debugging
+# Feilsøking. Programmet gir ulik stigning for to piler i samme retning.
+def stigning_per_meter(vx, vy):
+    lengde = vx**2 + vy**2
+    nx, ny = vx/lengde, vy/lengde
+    return 3*nx + 4*ny
+
+print(stigning_per_meter(3, 4))
+print(stigning_per_meter(6, 8))
+```
