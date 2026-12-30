@@ -1,8 +1,10 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du uttrykk på plass etter hva de anslår og hvor nøyaktige de er. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode og returnerer svaret med `return`. I 4 og 5 endrer du kode. I 6 drar du svarene på plass. Hver oppgave kjøres for seg.
 
 #### 1. Avstand mellom naboer
 
-Før vi kan regne med differanser, må vi kjenne avstanden $h$ mellom nabopunktene i gitteret fra fane 2.1. Fullfør `avstand(L, antall_punkter)` slik at den returnerer denne avstanden som et tall. Staven har lengde $L$ cm. Vi fordeler `antall_punkter` punkter jevnt fra 0 til $L$, og begge endene er med. Antallet mellomrom er én mindre enn antallet punkter. Avstanden er lengden $L$ delt på antallet mellomrom. Her er $L>0$, og `antall_punkter` er et helt tall som er minst 2. For eksempel gir fem punkter på en stav på 4 cm fire mellomrom, så `avstand(4, 5)` skal gi 1.
+Fordel minst to punkter jevnt langs en stav med lengde $L>0$ cm. Begge endene er med. Fullfør `avstand(L, antall_punkter)` slik at den returnerer avstanden mellom naboer i cm.
+
+Fem punkter gir fire mellomrom, så `avstand(4, 5)` skal gi 1.
 
 ```{.py-exercise}
 #| label: pde-grid-point-spacing
@@ -30,7 +32,12 @@ def avstand(L, antall_punkter):
 ```
 #### 2. Stigningstall i hvert punkt
 
-Med temperaturene i alle punktene på et gitter kan vi anslå stigningen $u_x$ i hvert punkt, også i endene. Vi bruker de tre differansene fra fane 2.2. Fullfør `stigningstall(u, h)` slik at den returnerer en NumPy-array med ett anslag for hvert punkt, altså like mange tall som i `u`. Her er `u` en NumPy-array med minst tre temperaturer fra venstre mot høyre, og $h>0$ er avstanden mellom naboene. Det første punktet har bare en nabo til høyre. Der bruker du foroverdifferansen `(u[1] - u[0])/h`. Det siste punktet har bare en nabo til venstre. Der bruker du bakoverdifferansen `(u[-1] - u[-2])/h`. Et indre punkt `u[i]` har en nabo på hver side. Der bruker du den sentrale differansen `(u[i+1] - u[i-1])/(2*h)`. Lag først en array med nuller med `np.zeros(len(u))`, der `len(u)` er antallet tall i `u`. Sett inn anslagene for de to endene på plass 0 og plass -1, som `b[0]` og `b[-1]` i fane 2.5. Fyll så de indre plassene med en `for`-løkke over `range(1, len(u)-1)`, som gir `i` fra 1 til og med `len(u)-2`. For eksempel skal `stigningstall(np.array([60, 30, 20]), 1)` gi `[-30, -20, -10]`. Det er stigningstallene fra fane 2.2: $(30-60)/1=-30$ ved 0 cm, $(20-60)/2=-20$ ved 1 cm og $(20-30)/1=-10$ ved 2 cm.
+`u` er en NumPy-array med minst tre temperaturer i °C fra venstre mot høyre. Avstanden mellom naboer er $h>0$ cm. Fullfør `stigningstall(u, h)`. Returner en NumPy-array med ett stigningstall i °C/cm per punkt.
+
+- Bruk foroverdifferansen i første punkt og bakoverdifferansen i siste. Del temperaturforskjellen på $h$.
+- I hvert indre punkt bruker du $(u_{i+1}-u_{i-1})/(2h)$.
+
+Sjekk at `stigningstall(np.array([60, 30, 20]), 1)` gir `[-30, -20, -10]`.
 
 ```{.py-exercise}
 #| label: pde-grid-slope-array
@@ -75,7 +82,11 @@ def stigningstall(u, h):
 ```
 #### 3. Høyresiden i ligningssystemet
 
-I fane 2.4 skrev vi Poissons ligning som et ligningssystem $A\mathbf u=\mathbf b$. Nå skal du lage høyresiden $\mathbf b$ for en stav med hvilken som helst oppdeling. Fullfør `hoyreside(L, n, venstre, hoyre, q)`. Staven har lengde $L$ cm og er delt i $n$ like lange intervaller, så $h=L/n$. Da er det $n-1$ indre punkter med ukjent temperatur. Endene holdes på temperaturene `venstre` og `hoyre` i °C, og kilden $q$ i °C/cm² er den samme overalt. Returner en NumPy-array med $n-1$ tall. Hver plass får $h^2q$. I tillegg legger du `venstre` til første plass og `hoyre` til siste plass, fordi de kjente endetemperaturene er flyttet over på høyre side. Med $n=2$ er første og siste plass den samme, og begge endetemperaturene skal legges til der. Lag arrayen med `np.zeros(n-1)` og kall den `b`. Når du legger et tall til en NumPy-array, legges det til på hver plass. Bruk `+=` på `b[0]` og `b[-1]`, som i fane 2.5. Her er $L>0$, og $n\ge2$ er et helt tall. For eksempel skal `hoyreside(4, 4, 20, 24, 2)` gi `[22, 2, 26]`, som er høyresiden i fane 2.4.
+En stav med lengde $L>0$ cm er delt i $n\ge 2$ like intervaller med $h=L/n$. Kilden $q$ i °C/cm² er konstant. Endetemperaturene `venstre` og `hoyre` er gitt i °C.
+
+Fullfør `hoyreside(L, n, venstre, hoyre, q)`. Returner høyresiden i Poissons ligningssystem som en NumPy-array med $n-1$ tall. Hvert indre punkt får $h^2q$. Legg venstre endetemperatur til første tall og høyre til siste. Når $n=2$, får samme tall begge bidragene.
+
+`hoyreside(4, 4, 20, 24, 2)` skal gi `[22, 2, 26]`.
 
 ```{.py-exercise}
 #| label: pde-grid-right-hand-side
@@ -118,7 +129,11 @@ def hoyreside(L, n, venstre, hoyre, q):
 ```
 #### 4. Andrederivert i hvert indre punkt
 
-Programmet nedenfor skal anslå den andrederiverte $u_{xx}$ i hvert indre punkt på et gitter med formelen $(V-2M+H)/h^2$ fra fane 2.3. Her er `u` en NumPy-array med minst tre verdier fra venstre mot høyre, og $h>0$ er avstanden mellom punktene. I det indre punktet `u[k]` er anslaget `(u[k-1] - 2*u[k] + u[k+1])/h**2`. Svaret `d` skal ha `len(u)-2` tall. Plass 0 i `d` hører til det første indre punktet `u[1]`, plass 1 hører til `u[2]`, og så videre. Det er samme forskyvning som i fane 2.4, der $u_1$ ligger i `u[0]`. Nå bruker løkka `u[i]` som midtpunkt på plass `i`. For `i = 0` blir da `u[i-1]` lik `u[-1]`, som er den siste verdien i arrayen. Endre løkka slik at plass `i` får anslaget i punktet `u[i+1]`. For eksempel er `np.array([0, 1, 8, 27, 64])` verdiene av $x^3$ for $x=0, 1, 2, 3, 4$. For denne funksjonen er $u_{xx}=6x$. Derfor skal `krumning(np.array([0, 1, 8, 27, 64]), 1)` gi `[6, 12, 18]`, men koden gir nå `[65, 6, 12]`.
+`krumning(u, h)` skal anslå $u_{xx}$ i hvert indre punkt med $(V-2M+H)/h^2$. Her er `u` en NumPy-array med minst tre verdier og $h>0$ avstanden mellom naboer.
+
+Rett løkken. Resultatet skal ha `len(u)-2` tall, og første tall skal gjelde punktet `u[1]`. Nå henter første runde en nabo fra helt motsatt ende.
+
+Prøv $u=x^3$ med `u = np.array([0, 1, 8, 27, 64])`. Siden $u''=6x$, skal `krumning(u, 1)` gi `[6, 12, 18]`.
 
 ```{.py-exercise}
 #| label: pde-grid-curvature-array
@@ -162,7 +177,11 @@ def krumning(u, h):
 ```
 #### 5. Temperaturen i hele staven
 
-Programmet nedenfor løser Poissons ligning $-u''=q$ for en stav, som i fane 2.4 og 2.5. Staven har lengde $L$ cm og er delt i $n$ like lange intervaller. Endene holdes på temperaturene `venstre` og `hoyre` i °C, og kilden $q$ i °C/cm² er den samme overalt. Løkka fyller matrisen `A` og høyresiden `b`. Så gir `np.linalg.solve` de $n-1$ ukjente temperaturene $u_1, \ldots, u_{n-1}$ i arrayen `u`. Nå returnerer funksjonen bare disse. Vi vil ha temperaturen i alle de $n+1$ gitterpunktene fra fane 2.1, slik at vi kan tegne hele profilen. Endre slutten av programmet slik at det returnerer en NumPy-array med $n+1$ tall: `venstre` først, så de indre temperaturene i samme rekkefølge, og `hoyre` sist. Lag arrayen med `np.zeros(n+1)`. Sett inn endetemperaturene, og fyll inn de indre temperaturene med en løkke. Husk at $u_1$ ligger i `u[0]`. Her er $L>0$, og $n\ge2$ er et helt tall. For eksempel gir `stavtemperatur(4, 4, 20, 24, 2)` nå `[24, 26, 26]`, men skal gi `[20, 24, 26, 26, 24]`.
+En stav med lengde $L>0$ cm er delt i $n\ge 2$ like intervaller. Kilden $q$ i °C/cm² er konstant. `stavtemperatur(L, n, venstre, hoyre, q)` løser $-u''=q$ og returnerer bare de $n-1$ indre temperaturene.
+
+Endre slutten slik at du får en NumPy-array med alle $n+1$ temperaturene i °C, fra `venstre` til `hoyre`. Behold rekkefølgen på de indre punktene.
+
+`stavtemperatur(4, 4, 20, 24, 2)` skal gi `[20, 24, 26, 26, 24]`.
 
 ```{.py-exercise}
 #| label: pde-grid-rod-temperature
@@ -243,7 +262,7 @@ def stavtemperatur(L, n, venstre, hoyre, q):
 ```
 #### 6. Differanser og nøyaktighet
 
-Uttrykkene nedenfor ligner dem du har programmert denne uken. Sorter dem etter hva de anslår og hvor nøyaktige de er.
+Uttrykkene nedenfor ligner dem du har programmert i dette kapitlet. Sorter dem etter hva de anslår og hvor nøyaktige de er.
 
 ```{.math-exercise}
 #| label: pde-grid-difference-orders

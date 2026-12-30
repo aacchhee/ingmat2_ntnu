@@ -58,13 +58,35 @@ def plan(code):
     return modules, pages
 
 
+def gjovik_foundation(modules):
+    """Pages that use the Gjøvik exercises and local 3D boards."""
+    return {path for m in modules if m["name"] in ("felles/g", "felles/g2024")
+            for path in m["paths"].values()}
+
+
 def homepage(code, modules):
     note = " Modulene merket *Prøveinnhold* er under utvikling." if any(m.get("draft") for m in modules) else ""
     practice = ""
-    if any(m["name"] == "felles/g" for m in modules):
+    if gjovik_foundation(modules):
         practice = (" I fellesmodulen kan du sjekke svaret underveis. "
                     "I **Regn for hånd** får du åtte oppgaver per kapittel. "
                     "Skriv mellomregningene på papir og sjekk svarene på skjermen.")
+    if code == "imag2024":
+        practice += """
+
+**Matematikkdagen.** Bruk omtrent en time på en felles start. Tegn et eksempel,
+forutsi en verdi og prøv koden sammen. Bruk resten av dagen på prosjektet.
+Endre én ting og forklar avviket. Dere kan bruke tallene på siden uten utstyr.
+Ukesoppgaver og eksamenstrening er frivillig øving etterpå.
+
+- **Tre prosjektdager i fellesmodulen.** Lag et kart første dag (kapittel 1).
+  Velg en sti og let etter topper og bunner andre dag (2 og 3).
+  Prøv anslaget mot en ny måling tredje dag (4).
+- **To bolker på tre uker i PDE.** Ta ett kapittel i uka. Gå fra temperaturtabell
+  til likevekt i en plate (1–3). Følg så varme, transport og bølger i tid (4–6).
+- **Fem uker i diskret matematikk.** Start i første fane i ett nytt kapittel
+  hver uke. Prøv ukas metode i samme prosjekt før dere går videre til øving.
+"""
     links = [f"[Matematikkverksted](pages/{GUIDE.name})"]
     links.extend(f'[{m["title"]}](#{m["key"]})' for m in modules)
     return f"""---
@@ -82,7 +104,7 @@ og få tilbakemelding.{practice}{note}
 {tables(modules)}
 ## Matematikkverksted {{#arbeid-med-python}}
 
-[Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
+[Måledata](pages/{GUIDE.name}#measurements) · [Utforsk flater](pages/{GUIDE.name}#surface-explorer) · [Kjør Python](pages/{GUIDE.name}#run) · [Skriv matematiske svar](pages/{GUIDE.name}#math-answers) · [Få KI-hjelp](pages/{GUIDE.name}#ai-help)
 
 Kjør kodevinduene i den valgte fanen ovenfra og ned. Hver oppgave i **Basic python**
 kjøres for seg. På sider med kodevinduer kan du laste ned en Jupyter-notatbok med
@@ -102,7 +124,7 @@ def prepare(code, work, modules, pages, preview=False):
     shutil.copy2(ROOT / "scripts/reading-modes.lua", work / "scripts")
     shutil.copy2(ROOT / "styles.css", work)
     config = read_yaml(ROOT / "_quarto.yml")
-    if not any(m["name"] == "felles/g" for m in modules):
+    if not gjovik_foundation(modules):
         config["project"]["resources"].remove("figures/jsxgraph3d/*")
         config["project"]["resources"].append("figures/jsxgraph3d/LICENSE*")
     # The root project renders modules/ for quarto preview; a course renders its own pages/ copy.
@@ -292,7 +314,8 @@ def check(output, code, modules, pages, preview=False):
         copy = output / "figures" / script.name
         if not copy.is_file() or copy.read_bytes() != script.read_bytes():
             raise ValueError(f"{code}: figures/{script.name} er ikke kopiert til emnet (se resources i _quarto.yml)")
-    if any(m["name"] == "felles/g" for m in modules):
+    foundation = gjovik_foundation(modules)
+    if foundation:
         # The applets load the board and its local assets at run time.
         for asset in (ROOT / "figures/jsxgraph3d").iterdir():
             copy = output / asset.relative_to(ROOT)
@@ -312,12 +335,20 @@ def check(output, code, modules, pages, preview=False):
     for source in pages:
         slug = source.stem.split("-", 2)[2]
         text = check_publication(output / "pages" / f"{source.stem}.html", preview)
-        if source == ROOT / "modules/felles/g/felles-01-surfaces.qmd":
+        if source == GUIDE and 'id="qpyodide-data"' not in text:
+            raise ValueError(f"{code}: måledata i Matematikkverksted mangler leseren fra ctm_data")
+        if code == "imag2024" and source != GUIDE:
+            # No optional sister chapters here. A filtered-out link is invisible to verify().
+            original = source.read_text(encoding="utf-8")
+            for chapter, fragment in re.findall(r"\]\(([\w-]+)\.qmd(#[\w-]+)?\)", original):
+                if f'href="../pages/{chapter}.html{fragment}"' not in text:
+                    raise ValueError(f"{code}: mangler lenken til {chapter}{fragment} i {source.name}")
+        if source in foundation and slug == "surfaces":
             for tag, attr in [("div", "data-probe"), ("circle", "data-tip"), ("button", "data-measure"),
                               ("div", "data-motors"), ("circle", "data-position"), ("button", "data-motor")]:
                 if not re.search(rf"<{tag} [^>]*\b{attr}\b", text):
                     raise ValueError(f"{code}: kontroller målespissen i {source.name} ({attr})")
-        if source == GUIDE or source.parent == ROOT / "modules/felles/g":
+        if source == GUIDE or source in foundation:
             scenes = [json.loads(unescape(data)) for data in re.findall(r'data-linked="([^"]+)"', text)]
             if not any(s["scene"] == "explorer" and s["lang"] == "nb" for s in scenes):
                 raise ValueError(f"{code}: mangler norsk flateutforsker i {source.name}")
@@ -328,6 +359,12 @@ def check(output, code, modules, pages, preview=False):
         if links != expected:
             raise ValueError(f"{code}: kontroller redigeringslenkene i {source.name}")
         check_storage(code, slug, manifest, preview)
+        if source in foundation:
+            # Debugging windows can belong to a quiz without contributing points.
+            counts = Counter(e.get("quiz") for e in manifest["exercises"]
+                             if e["component"] in ("math-exercise", "py-exercise"))
+            if counts["by-hand"] != 8 or counts["basic-python"] != 5:
+                raise ValueError(f"{code}/{slug}: forventet 8 oppgaver for hånd og 5 i Basic python")
         marker = "globalThis.qpyodideCellDetails = "
         cells = json.JSONDecoder().raw_decode(text.split(marker, 1)[1])[0] if marker in text else []
         graded = [e for e in manifest["exercises"] if e["component"] == "py-exercise"]

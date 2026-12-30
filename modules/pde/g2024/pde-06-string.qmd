@@ -2,9 +2,16 @@
 title: "6 – Bølgeligningen og stående bølger"
 ---
 
-Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?
+**Gir en puls og en stående bølge samme bølgefart?**
 
-Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
+På en streng bestemmer [utslag og hastighet](#displacement) det [første tidssteget](#time-stepping). Undersøk [refleksjon](#reflection) og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på [en streng med drevet ende](#driven-end).
+
+Hvor langt flytter en [profil](pde-05-flow.qmd#moving-profile) seg på ett sekund? Følg nå en puls både fram og tilbake.
+
+**Videre til diskret matematikk.** Pulsen er tydelig i forsøk 11, 12 og 14. Avstanden mellom knutene er pålitelig i 12 og 13. Hvilke forsøk [oppfyller begge krav](discrete-01-sets.qmd#sets)?
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -17,7 +24,7 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 ## 6.3 Refleksjon {#reflection}
 {{< include /_includes/pde/g2024/06-string/03-reflection.md >}}
 
-## 6.4 Stående bølger {#standing-waves}
+## 6.4 Stående bølger og drevet ende {#standing-waves}
 {{< include /_includes/pde/g2024/06-string/04-standing-waves.md >}}
 
 ## 6.5 Ukesoppgave {#weekly-problem}
@@ -29,5 +36,5 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 :::
 
 ::: {.lesson-related}
-**Se også** · [Likevekt](pde-03-plate.qmd#laplace) · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Transport](pde-05-flow.qmd#inflow-outflow) · [Fra rutenett til par](discrete-01-pairs.qmd)
+**Se også** · [Likevekt](pde-03-plate.qmd#laplace) · [Varmeledning](pde-04-rod.qmd#hot-spot) · [Transport](pde-05-flow.qmd#inflow-outflow) · [Tell forsøkene](discrete-01-sets.qmd#wave-trials)
 :::

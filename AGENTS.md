@@ -54,7 +54,7 @@ til å kontrollere testene.
 - Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
   for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
   som eier filene. IMAG2022 og IMAG2023 bruker `pde/g`.
-  IMAG2024 har egne PDE-kapitler i `pde/g2024`. Rediger versjonene hver for seg.
+  IMAG2024 har egne kapitler i `felles/g2024`, `pde/g2024` og `discrete/g2024`. Rediger versjonene hver for seg.
 - Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
   `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,
   andre tall er fanens plass i kapitlet. Bruk én Markdown-fil per fane i

@@ -1,0 +1,41 @@
+---
+title: "3 – Predikatlogikk og bevis"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Kan alle filer åpnes med samme leser?** Hva må til for å avkrefte en regel i en [sannhetstabell](discrete-02-logic.qmd#truth)?
+
+Se etter en felles kolonne i [Felles start](#quantifiers). Test [lovlige steg](#transitions) i prosjektet og begrunn valget med et [bevis eller moteksempel](#proofs).
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 3.1 Felles start {#quantifiers}
+{{< include /_includes/discrete/g2024/03-proof/01-quantifiers.md >}}
+
+## 3.2 Lovlige steg {#transitions}
+{{< include /_includes/discrete/g2024/03-proof/02-transitions.md >}}
+
+## 3.3 Bevismetoder {#proofs}
+{{< include /_includes/discrete/g2024/03-proof/03-proofs.md >}}
+
+## 3.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/03-proof/04-weekly-problem.md >}}
+
+## 3.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/03-proof/05-by-hand.md >}}
+
+## 3.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/03-proof/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Tallteori og modulær aritmetikk](discrete-04-periods.qmd#buffer) · [Ukens undersøkelse](#weekly-problem)
+:::

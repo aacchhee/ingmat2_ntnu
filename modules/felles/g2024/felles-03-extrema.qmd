@@ -1,0 +1,44 @@
+---
+title: "3 – Kritiske punkter og optimering"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+**Er midten av platen en topp?** Vi starter med [tre målinger på linje](#three-heights). Med [egenverdiene](#diagonalisation) finner vi retninger som kan avsløre en sadel. [Undersøk to gulvplater](#plate-diagonal) og prøv modellen mot nye målinger. På [tomta](#survey-edge) må vi også undersøke randen.
+
+Kan [stigningen](felles-02-partials.qmd#measured-gradient) være null både på en topp og i en dal? Bruk [to snitt](#saddle-slices) til å teste en tredje mulighet.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 3.1 Andrederiverte {#second-derivatives}
+{{< include /_includes/felles/g2024/03-extrema/01-second-derivatives.md >}}
+
+## 3.2 Kritiske punkter {#critical-points}
+{{< include /_includes/felles/g2024/03-extrema/02-critical-points.md >}}
+
+## 3.3 Andrederivertstesten {#hessian}
+{{< include /_includes/felles/g2024/03-extrema/03-hessian.md >}}
+
+## 3.4 Optimering {#optimisation}
+{{< include /_includes/felles/g2024/03-extrema/04-optimisation.md >}}
+
+## 3.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g2024/03-extrema/05-by-hand.md >}}
+
+## 3.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g2024/03-extrema/06-basic-python.md >}}
+
+## 3.7 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g2024/03-extrema/07-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Gradient og stivalg](felles-02-partials.qmd#gradient) · [Taylor i flere variabler](felles-04-taylor.qmd#several-variables)
+:::

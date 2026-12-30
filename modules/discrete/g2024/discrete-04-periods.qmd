@@ -1,0 +1,41 @@
+---
+title: "4 – Tallteori og modulær aritmetikk"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+**Hvorfor blir noen minnefelt aldri brukt?** Hvordan kunne vi vise at et mål var [umulig å nå](discrete-03-proof.qmd#transitions)?
+
+Følg pekeren i [Felles start](#buffer). Finn en periode i prosjektet og sjekk med [Euklids algoritme](#euclid) hvilke felt som blir brukt.
+
+[Regn for hånd](#by-hand) og [Basic python](#basicpython) er eksamenstrening.
+:::
+
+::: {.modes}
+:::
+
+::: {.panel-tabset}
+
+## 4.1 Felles start {#buffer}
+{{< include /_includes/discrete/g2024/04-periods/01-buffer.md >}}
+
+## 4.2 Euklids algoritme {#euclid}
+{{< include /_includes/discrete/g2024/04-periods/02-euclid.md >}}
+
+## 4.3 Felles skriver {#schedule}
+{{< include /_includes/discrete/g2024/04-periods/03-schedule.md >}}
+
+## 4.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/04-periods/04-weekly-problem.md >}}
+
+## 4.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/04-periods/05-by-hand.md >}}
+
+## 4.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/04-periods/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Predikatlogikk og bevis](discrete-03-proof.qmd#quantifiers) · [Grafteori og algoritmer](discrete-05-graphs.qmd#model) · [Ukens undersøkelse](#weekly-problem)
+:::
