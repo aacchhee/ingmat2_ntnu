@@ -472,8 +472,8 @@ velger notebook, biblioteker og øvrige tillegg. Kjør oppsettet på nytt
 når versjonen endres. Se de installerte versjonene i
 `.private-extensions/resolved-repos.json`. Hold de genererte mappene utenfor Git.
 
-[CTM Assessment](https://github.com/Erasmus-CTM/ctm-assessment/tree/31ea886c6ae4dcce194a27673c26882cbe9d2d73)
-velger `ctm-libs` (`2330f5c63`) og `pyodide-interaktiv` (`7f028b1fa`)
+[CTM Assessment](https://github.com/Erasmus-CTM/ctm-assessment/tree/d09c1642104b4d6e071f29563cd68bf8165a6f66)
+velger `ctm-libs` (`308dd024b`) og `pyodide-interaktiv` (`7f028b1fa`)
 med filvelger og leser for Measurement CSV. Ingen ekstra overstyring er nødvendig.
 Bare Matematikkverksted bruker `persist-files: true`. De to kodevinduene for
 CSV-filer i Måledata viser **Filer** og deler arbeidsmappe med resten av siden.
