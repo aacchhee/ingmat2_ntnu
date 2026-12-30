@@ -182,9 +182,9 @@ Hvor mye endres anslaget når vi tar med dette leddet? Oppgi endringen med forte
 $P_3(1{,}1)-P_2(1{,}1)$ svarer til _[1/16] mm.
 ```
 
-Sammenlign anslagene i tabellen. Avvikene er avrundet.
+Sammenlign anslagene med sidelengden vi trenger. Vi regner ut avviket ved å ta riktig lengde minus anslaget og gjør om til millimeter. Et negativt avvik betyr at vi ville ha skåret platen for stor. Avvikene i tabellen er avrundet.
 
-| Orden | Anslag i meter | Riktig lengde minus anslag i mm |
+| Orden | Anslag (m) | Avvik (mm) |
 |:--|--:|--:|
 | 1 | 1,05 | $-1{,}1912$ |
 | 2 | 1,04875 | $+0{,}0588$ |
