@@ -2,9 +2,12 @@
 title: "6 – Bølgeligningen og stående bølger"
 ---
 
-Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?
+**Gir en puls og en stående bølge samme bølgefart?**
 
-Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.
+På en streng bestemmer [utslag og hastighet](#displacement) det [første tidssteget](#time-stepping). Undersøk [refleksjon](#reflection) og sammenlign farten du finner fra videobilder med farten du finner fra knutepunktene på [en streng med drevet ende](#driven-end).
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -17,7 +20,7 @@ Denne uken skal vi bruke både startformen og starthastigheten til å beregne be
 ## 6.3 Refleksjon {#reflection}
 {{< include /_includes/pde/g2024/06-string/03-reflection.md >}}
 
-## 6.4 Stående bølger {#standing-waves}
+## 6.4 Stående bølger og drevet ende {#standing-waves}
 {{< include /_includes/pde/g2024/06-string/04-standing-waves.md >}}
 
 ## 6.5 Ukesoppgave {#weekly-problem}

@@ -1,8 +1,10 @@
-I oppgave 1–3 skriver du selv det som skal stå i stedet for `pass`. Bruk `return` for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. I oppgave 6 drar du hvert sted til riktig kolonne etter om det blir varmere, blir kaldere eller har uendret temperatur. Hver oppgave kjøres for seg.
+I oppgave 1–3 erstatter du `pass` med egen kode og returnerer svaret med `return`. I 4 og 5 endrer du kode. I 6 drar du svarene på plass. Hver oppgave kjøres for seg.
 
 #### 1. Sjekk varmeligningen
 
-Her sjekker du om et forslag til løsning oppfyller varmeligningen $u_t=\kappa u_{xx}$, som i fane 1.3. Du har derivert forslaget for hånd og kjenner tallene `ut` for $u_t$ og `uxx` for $u_{xx}$. Fullfør `rest(ut, uxx, kappa)` slik at den returnerer venstre side minus høyre side, altså `ut` minus `kappa` ganger `uxx`, som et tall. Er resten 0, er de to sidene like. Her er `kappa` temperaturledningstallet $\kappa>0$ i cm²/s. For eksempel gir forslaget $u=20+x^2+3t$ fra fane 1.3 at $u_t=3$ og $u_{xx}=2$. Med $\kappa=1$ skal `rest(3, 2, 1)` gi 1, så dette forslaget er ingen løsning.
+Fullfør `rest(ut, uxx, kappa)`. Du kjenner de deriverte $u_t$ og $u_{xx}$ og temperaturledningstallet $\kappa>0$ i cm²/s. Returner $u_t-\kappa u_{xx}$. Når varmeligningen er oppfylt, er dette tallet null.
+
+For forslaget $u=20+x^2+3t$ med $\kappa=1$ skal `rest(3, 2, 1)` gi 1.
 
 ```{.py-exercise}
 #| label: pde-readings-heat-residual
@@ -28,13 +30,15 @@ def rest(ut, uxx, kappa):
 ```
 #### 2. Temperaturen langs staven
 
-Her regner du ut temperaturen langs hele staven ved ett tidspunkt, som i fane 1.4. Staven er 4 cm lang, endene holdes på 20 °C, $\kappa=0{,}25$ cm²/s og $k=\pi/4$ cm⁻¹. Den analytiske løsningen er
+En 4 cm lang stav har temperatur i °C gitt ved
 
 $$
 u(x,t)=20+40e^{-\kappa k^2t}\sin(kx).
 $$
 
-Fullfør `profil(t, n)` slik at den returnerer en NumPy-array med temperaturene i $n$ punkter $x$ fra 0 til 4 cm ved tiden $t$ sekunder. Lag punktene med `np.linspace(0, 4, n)`. Regn så ut $u$ i alle punktene på én gang med `np.exp` og `np.sin`, som i koden i fane 1.4. Da trenger du ingen løkke. Her er $t\ge 0$, og $n\ge 2$ er et helt tall. For eksempel gir `np.linspace(0, 4, 3)` punktene 0, 2 og 4 cm. Ved $t=0$ er $e^0=1$, så `profil(0, 3)` skal gi `[20, 60, 20]`. Små avrundingsfeil, som `20.000000000000004` i stedet for 20, gjør ingenting.
+Her er $\kappa=0{,}25$ cm²/s og $k=\pi/4$ cm⁻¹. Fullfør `profil(t, n)`. Returner en NumPy-array med temperaturene etter $t\ge 0$ sekunder i $n\ge 2$ jevnt fordelte punkter. Ta med begge endene.
+
+Bruk `np.linspace(0, 4, n)`, `np.exp` og `np.sin`. Sjekk at `profil(0, 3)` gir `[20, 60, 20]`.
 
 ```{.py-exercise}
 #| label: pde-readings-rod-profile
@@ -77,13 +81,15 @@ def profil(t, n):
 ```
 #### 3. Varmestrømmen langs staven
 
-Her regner du ut varmestrømmen langs staven med Fouriers lov $J=-Ku_x$ fra fane 1.2. Listen `rad` inneholder temperaturene i °C i $n$ punkter med avstand `h` cm, som en rad i tabellen i fane 1.1. Punktene har nummer $j=0, 1, \ldots, n-1$, som plassene i listen. Mellom punkt $j$ og punkt $j+1$ er det et mellomrom. Der er stigningen omtrent $(\text{rad}_{j+1}-\text{rad}_j)/h$, og varmestrømmen i watt er
+Listen `rad` gir temperaturen i °C i $n$ punkter med avstand $h>0$ cm. Bruk Fouriers lov til å finne varmestrømmen i watt gjennom hvert mellomrom. Her er $K>0$ gitt i W·cm/°C.
 
 $$
 J_j=-K\,\frac{\text{rad}_{j+1}-\text{rad}_j}{h}.
 $$
 
-Fullfør `varmestrom(rad, h, K)` slik at den returnerer en NumPy-array med de $n-1$ tallene $J_0, J_1, \ldots, J_{n-2}$, ett for hvert mellomrom. Lag først en array med $n-1$ nuller med `np.zeros(len(rad) - 1)`. Bruk så en `for`-løkke med `range(len(rad) - 1)`, som gir $j=0, 1, \ldots, n-2$. Sett inn ett tall om gangen med `J[j] = ...`. Her er $h>0$, og $K>0$ er i W·cm/°C. For eksempel skal `varmestrom([60, 35, 22.5, 20, 20], 1, 1)` gi de fire tallene `[25, 12.5, 2.5, 0]`. De tre første tallene er positive fordi temperaturen faller mot høyre. Da strømmer varmen mot høyre. Det siste tallet er 0 fordi temperaturen er lik på begge sider av det siste mellomrommet.
+Fullfør `varmestrom(rad, h, K)`. Start med `np.zeros(len(rad)-1)` og fyll inn én verdi per mellomrom. Returner denne NumPy-arrayen med $n-1$ tall.
+
+Med `rad = [60, 35, 22.5, 20, 20]` skal `varmestrom(rad, 1, 1)` gi `[25, 12.5, 2.5, 0]`. Positiv strøm går mot høyre.
 
 ```{.py-exercise}
 #| label: pde-readings-heat-flux
@@ -123,15 +129,15 @@ def varmestrom(rad, h, K):
 ```
 #### 4. Varmere eller kaldere?
 
-Her bruker du energibalansen fra fane 1.2 til å regne ut hvor fort temperaturen endrer seg i hvert punkt. Listen `rad` inneholder temperaturene i °C i punkter med avstand `h` cm, og endene holdes fast. Staven har $K=0{,}5$ W·cm/°C og $C=2$ J/(°C·cm), så $\kappa=K/C=0{,}25$ cm²/s. Med disse tallene stemmer svarene med tabellen i fane 1.1. For et indre punkt $j$ sier energibalansen at
+I en stav med temperaturene `[60, 50, 40, 30, 20]` °C strømmer like mye varme inn som ut av hvert indre punkt. Likevel viser startkoden oppvarming.
+
+Rett `endring_per_sekund(rad, h)`. Listen `rad` gir temperaturene i °C med avstand $h>0$ cm. Bruk $K=0{,}5$ W·cm/°C og $C=2$ J/(°C·cm). Finn strømmen inn fra venstre og ut mot høyre med $J=-K u_x$. Energibalansen gir
 
 $$
-C\,h\,u_t\approx J_\text{inn}-J_\text{ut}.
+Ch\,u_t\approx J_\text{inn}-J_\text{ut}.
 $$
 
-Her er $J_\text{inn}$ varmestrømmen inn fra venstre, gjennom mellomrommet mellom punkt $j-1$ og $j$. $J_\text{ut}$ er varmestrømmen ut til høyre, gjennom mellomrommet mellom punkt $j$ og $j+1$. Begge regnes ut med Fouriers lov, som i oppgave 3. `endring_per_sekund(rad, h)` skal returnere en NumPy-array med $u_t$ i °C/s i alle punktene, med 0 i de to endene.
-
-Startkoden gir feil svar. Profilen `[60, 50, 40, 30, 20]` er en rett linje. Likevel gir `endring_per_sekund([60, 50, 40, 30, 20], 1)` nå `[0, 2.5, 2.5, 2.5, 0]`, så alle de indre punktene blir varmere. Men når profilen er en rett linje, strømmer like mye varme ut av hvert punkt som inn, og temperaturen står stille (fane 1.3). Svaret skal være `[0, 0, 0, 0, 0]`. Rett løkken slik at den bruker hele energibalansen. Sjekk med tabellen i fane 1.1: `endring_per_sekund([60, 30, 20, 20, 20], 1)` gir nå `[0, 7.5, 2.5, 0, 0]`, men skal gi `[0, 5, 2.5, 0, 0]`. Det er endringen fra 1 s til 2 s i tabellen.
+Returner en NumPy-array med endring i °C/s i alle punktene. Endene holdes fast. For den rette profilen over skal alle verdiene bli null.
 
 ```{.py-exercise}
 #| label: pde-readings-energy-balance
@@ -186,15 +192,15 @@ def endring_per_sekund(rad, h):
 ```
 #### 5. Hvor lenge er midten varm?
 
-Her finner du hvor lenge midten av staven holder seg varm, som i fane 1.4 og ukesoppgaven i fane 1.5. Staven er $L$ cm lang, endene holdes på 20 °C, og ved start er temperaturen $20+40\sin(kx)$ med $k=\pi/L$. Med $\kappa=0{,}25$ cm²/s er temperaturen i midten
+Når har midten av en stav med lengde $L$ cm kjølt seg ned til `grense` °C eller lavere? Temperaturen i midten er
 
 $$
-u(L/2,t)=20+40e^{-\kappa k^2t}.
+u(L/2,t)=20+40e^{-\kappa k^2t},
 $$
 
-`tid_til(grense, L)` skal gå gjennom tidene 0; 0,1; 0,2; … sekunder og returnere den første av disse tidene der temperaturen i midten er `grense` grader eller lavere. Svaret er et tall i sekunder. Her er $20<\text{grense}\le 60$, og svaret er under 100 s. For eksempel skal `tid_til(40, 4)` gi 4,5. Det er like etter halveringstiden $\ln(2)/(\kappa k^2)\approx 4{,}49$ s fra fane 1.4. Små avrundingsfeil, som `2.3000000000000007` i stedet for 2,3, gjør ingenting.
+der $k=\pi/L$ og $\kappa=0{,}25$ cm²/s. Sjekk fra $t=0$ i steg på 0,1 s. `tid_til(grense, L)` skal returnere det første tidspunktet som oppfyller kravet, i sekunder. Her er $20<\text{grense}\le 60$ og svaret under 100 s.
 
-Startkoden gir feil svar. Nå gir `tid_til(40, 4)` verdien `None`. Det betyr at løkken går gjennom alle de 1000 rundene uten at `return t` blir kjørt. Følg verdiene av `t` og `midten` gjennom de første rundene i løkken. Husk fra fane 1.4 at bare de innrykkede linjene kjøres på nytt i hver runde. Rett programmet.
+`tid_til(40, 4)` gir `None` og skulle gitt 4,5. Følg `t` og `midten` gjennom løkken og rett programmet.
 
 ```{.py-exercise}
 #| label: pde-readings-time-to-cool

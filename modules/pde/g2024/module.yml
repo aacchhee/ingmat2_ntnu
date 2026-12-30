@@ -9,19 +9,19 @@ chapters:
 overview:
   readings:
     question: Hvorfor kan den ene enden av en stav være kald når den andre er varm?
-    summary: Vi utleder varmeligningen og sjekker en foreslått løsning mot ligningen, starttemperaturen og verdiene ved endene.
+    summary: Vi leser en temperaturtabell og prøver en løsning av varmeligningen mot startverdier og randverdier.
   grid:
-    question: Hvordan kan vi finne temperaturen mellom to målepunkter?
-    summary: Vi undersøker feilen i endelige differanser og løser Poissons ligning for en stav med ujevn oppvarming.
+    question: Gir hyppigere målinger alltid et bedre anslag for farten?
+    summary: Vi deriverer posisjoner med støy og bruker differanser til å løse Poissons ligning i en stav.
   plate:
-    question: Hvor bør vi plassere et varmeelement for å varme opp midten av en plate?
-    summary: Vi setter opp og løser ligningssystemer for Laplaces og Poissons ligninger og kontrollerer temperaturkartet.
+    question: Kan vi stole på et bilde der ni piksler mangler?
+    summary: Vi bruker Laplaces og Poissons ligninger på en plate og prøver den samme naboregelen på et skadet bilde.
   rod:
-    question: Hvor raskt kjøles ulike materialer ned?
-    summary: Vi velger stabile tidssteg for Eulers metode og sammenligner med en analytisk løsning av varmeligningen.
+    question: Hvor mye kan vi glatte en måleserie før vi mister det vi vil måle?
+    summary: Vi bruker stabile Euler-steg til å beregne varmeledning og velger hvor lenge vi skal glatte en støyende måleserie.
   flow:
-    question: Vil en måler i et rør varsle når et utslipp passerer?
-    summary: Vi følger vannet langs karakteristikker og undersøker hvordan oppstrømsmetoden kan jevne ut en topp.
+    question: Kan vi stole på at en måler varsler når et utslipp passerer?
+    summary: Vi bruker karakteristikker og oppstrømsmetoden til å forutsi hva en måler lenger ned i røret vil registrere.
   string:
-    question: Kan en streng være rett og likevel være i bevegelse?
-    summary: Vi beregner utslag fra startform og starthastighet, studerer refleksjon og finner knutepunkter i stående bølger.
+    question: Gir en puls og en stående bølge samme bølgefart?
+    summary: Vi driver en streng fra den ene enden, følger en refleksjon og sammenligner bølgefarten fra videobilder og knutepunkter.

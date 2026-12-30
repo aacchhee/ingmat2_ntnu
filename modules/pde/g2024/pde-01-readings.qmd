@@ -2,9 +2,9 @@
 title: "1 – Partielle differensialligninger og løsninger"
 ---
 
-Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.
+**Hvorfor kan den ene enden av en stav være kald når den andre er varm?**
 
-Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.
+Les av temperaturen i [tabellen](#space-time). Hvordan henger fortegnet til $u_{xx}$ sammen med oppvarming og avkjøling? Prøv [en løsning](#verification) og finn ut når temperaturforskjellen er halvert i [avkjølingsforsøket](#initial-boundary).
 
 ::: {.panel-tabset}
 

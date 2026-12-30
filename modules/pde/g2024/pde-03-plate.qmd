@@ -2,9 +2,12 @@
 title: "3 – Laplaces og Poissons ligninger i en plate"
 ---
 
-En metallplate varmes langs én kant. Hvor varm blir platen i midten når vi har ventet lenge nok? Og hva endrer seg hvis vi i tillegg plasserer en liten varmekilde inne i platen?
+**Kan vi stole på et bilde der ni piksler mangler?**
 
-Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rutenett, tegne et temperaturkart og bruke kartet til å vurdere hvor en varmekilde bør plasseres.
+Temperaturen i en plate avhenger av [fire naboer](#laplace) og eventuelle varmekilder. Den samme naboregelen kan fylle hull i et [temperaturkart](#heatmap) eller [et skadet bilde](#image-reconstruction). Hvor godt stemmer de beregnede verdiene med originalen?
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -17,7 +20,7 @@ Denne uken går vi fra staven til platen. Du skal sette opp ligninger for et rut
 ## 3.3 Poissons ligning {#poisson}
 {{< include /_includes/pde/g2024/03-plate/03-poisson.md >}}
 
-## 3.4 Temperaturkart {#heatmap}
+## 3.4 Fra temperaturkart til bilde {#heatmap}
 {{< include /_includes/pde/g2024/03-plate/04-heatmap.md >}}
 
 ## 3.5 Ukesoppgave {#weekly-problem}

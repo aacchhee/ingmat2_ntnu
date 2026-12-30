@@ -1,6 +1,6 @@
 ### To måter å lese samme tabell på
 
-Vi ser på en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C. Før vi varmer opp venstre ende, er hele staven 20 °C. Ved $t=0$ setter vi venstre ende til 60 °C. Vi bruker temperaturledningstallet $\kappa=0{,}25$ cm²/s fra [fane 1.3](#verification). Tabellen viser beregnede temperaturer i °C. Tallene er grove anslag. Den nøyaktige løsningen av [varmeligningen](#verification) gir omtrent 26 °C ved 1 cm etter 1 s, ikke 30 °C. I [uke 4](pde-04-rod.qmd#euler) skal vi regne ut tabellen selv.
+En stav er 4 cm lang og holder først 20 °C. Fra $t=0$ holder vi venstre ende på 60 °C og høyre på 20 °C. Tabellen viser beregnede temperaturer i °C med $\kappa=0{,}25$ cm²/s. I [kapittel 4](pde-04-rod.qmd#euler) lager vi tabellen selv.
 
 | Tid | 0 cm | 1 cm | 2 cm | 3 cm | 4 cm |
 |:---|---:|---:|---:|---:|---:|
@@ -11,6 +11,8 @@ Vi ser på en 4 cm lang stav. Venstre ende holdes på 60 °C, høyre på 20 °C.
 Les bortover den nederste raden. Da ser du hele staven ved ett tidspunkt. Les så nedover i kolonnen for 1 cm. Da følger du ett sted over tid.
 
 Vi skriver $u(x,t)$ for temperaturen ved posisjonen $x$ cm og tiden $t$ sekunder. Rekkefølgen har betydning. Hva viser tabellen for $u(1,2)$ og $u(2,1)$?
+
+Velg **Kjør** i kodevinduet nedenfor. Det kan ta litt tid første gang. Finn igjen det første tallet i tabellen.
 
 ### Finn igjen tallene i Python
 
@@ -29,4 +31,4 @@ print("Temperatur i grader:", tabell[t][x])
 print("Hele staven:", tabell[t])
 ```
 
-Det første tallet er 35. Bytt om verdiene av `x` og `t`. Nå får du 20. Du leser både et annet sted og et annet tidspunkt.
+Bytt til `x = 2` og `t = 1`. Pek på riktig rute før du kjører igjen. Forklar hvorfor $u(1,2)$ og $u(2,1)$ gir ulike temperaturer.

@@ -38,16 +38,110 @@ ax.set(xticks=[0, 1], yticks=[0, 1], xlabel="Kolonne", ylabel="Rad")
 plt.show()
 ```
 
-`reshape(2, 2)` legger de fire tallene tilbake i to rader. Vi får 42,5 °C i øverste rad og 27,5 °C i nederste. Hvilken av de to radene er nærmest den varme kanten?
+Vi kaller `A @ u - side` **residualen**. Den viser hvor godt tallene løser ligningene. Kan residualen avsløre at vi har valgt feil modell? Vi prøver naboregelen på et bilde der vi kjenner fasiten.
 
-### To ulike kontroller
+### Fra randverdier til et bilde {#image-reconstruction}
 
-- **Har vi løst ligningene?** `A @ u` beregner venstresidene. Differansen `A @ u - side` kalles **residualen**. Den skal være null bortsett fra små avrundingsfeil.
-- **Har vi satt opp riktige ligninger?** Bytt ut én av de to verdiene 100 med 40. Se på residualen og på symmetrien i kartet. Hvilken kontroll oppdager at du har glemt et bidrag fra den varme kanten?
+Ni piksler mangler i et bilde av en overflate. Hver piksel har en gråtone fra 0 (svart) til 255 (hvitt). I denne matrisen har vi beholdt de 16 verdiene på randen. Hvor vil du tegne skillet mellom mørkt og lyst?
 
-Selv en riktig løsning av ligningssystemet er en tilnærming til temperaturen i en virkelig plate. For å undersøke feilen fra selve gitteret kan vi sammenligne løsninger på flere gitter ved de samme fysiske punktene.
+$$
+\begin{pmatrix}
+40&40&200&200&200\\
+40&?&?&?&200\\
+40&?&?&?&200\\
+40&?&?&?&200\\
+40&40&200&200&200
+\end{pmatrix}
+$$
 
-### Valgfri kontroll med finere gitter
+Vi prøver [Laplaces ligning](#laplace) $u_{xx}+u_{yy}=0$ som modell for en jevn overgang. Pikslene er kvadratiske. Hvert ukjent tall skal være gjennomsnittet av naboene over, under, til venstre og til høyre.
+
+#### Én runde med Jacobi
+
+Vi starter med null i de ni rutene. I **Jacobi-iterasjon** leser vi alle naboene fra den gamle matrisen og skriver svarene i en ny. Slik blir første anslag øverst til venstre i det indre $(40+0+40+0)/4=20$. Hva blir første anslag helt i midten?
+
+Vi gjentar til den største endringen er under $10^{-6}$ gråtonetrinn, med høyst 100 runder. Kjør vinduene i rekkefølge. Prøv først `grense = 1` for å se hvilke ruter som får informasjon fra kanten med én gang.
+
+```{.pyodide-python}
+#| label: pde-plate-image-iteration
+#| task: "Fyll ni hull i et bilde med Jacobi-iterasjon. Følg midten og randen etter én runde og ved konvergens. Sammenlign en kant, en jevn overgang og en lys flekk."
+#| feedback-policy: measurement-study
+import numpy as np
+
+motiv = "kant"
+grense = 100
+rad = [40, 40, 200, 200, 200]
+if motiv == "jevn":
+    rad = [40, 80, 120, 160, 200]
+original = np.array([rad]*5, dtype=float)
+if motiv == "flekk":
+    original[2, 2] = 250
+
+u = original.copy()
+u[1:-1, 1:-1] = 0
+for runde in range(1, grense+1):
+    ny = u.copy()  # Randen blir stående
+    for i in range(1, 4):
+        for j in range(1, 4):
+            ny[i, j] = (u[i-1, j] + u[i+1, j]
+                        + u[i, j-1] + u[i, j+1])/4
+    endring = np.max(abs(ny-u))
+    u = ny
+    if endring < 1e-6:
+        break
+else:
+    print("Nådde grensen før endringen ble liten nok.")
+print("Runder:", runde, "Største endring:", endring)
+print(u.round(1))
+```
+
+#### To måter å kontrollere bildet på
+
+Sett `grense = 100` og kjør på nytt. Nummerer de ni ukjente rad for rad som i temperaturkartet. For `"kant"` og `"flekk"` blir første ligning $4u_0-u_1-u_3=40+40$. For `"jevn"` blir høyresiden $40+80$.
+
+Stoppgrensen gjelder endringen mellom to runder. Sjekk også residualen $A\mathbf u-\mathbf b$. Hvis Jacobi og `np.linalg.solve` gir nesten samme bilde, må det da ligne originalen?
+
+```{.pyodide-python}
+#| label: pde-plate-image-check
+#| task: "Kontroller residualen og forskjellen fra direkte løsning for de ni indre pikslene. Sammenlign med feilen mot originalen. Forklar hva randen kan fortelle om en skjult lys flekk."
+#| feedback-policy: measurement-study
+import matplotlib.pyplot as plt
+
+A = 4*np.eye(9)
+b = np.zeros(9)
+for i in range(1, 4):
+    for j in range(1, 4):
+        p = 3*(i-1) + j-1
+        for r, k in [(i-1, j), (i+1, j), (i, j-1), (i, j+1)]:
+            if r in [0, 4] or k in [0, 4]:
+                b[p] += u[r, k]
+            else:
+                A[p, 3*(r-1) + k-1] = -1
+
+indre = u[1:-1, 1:-1].reshape(9)
+direkte = np.linalg.solve(A, b)
+print("Største absolutte residual:", f"{max(abs(A @ indre-b)):.2e}")
+print("Avstand til direkte løsning:", f"{max(abs(indre-direkte)):.2e}")
+print("Største bildefeil:", round(np.max(abs(u-original)), 6))
+
+fig, akser = plt.subplots(1, 2, figsize=(3.2, 2.2), dpi=80)
+for ax, data, navn in zip(akser, [u, original], ["Beregnet", "Original"]):
+    ax.imshow(data, cmap="gray", vmin=0, vmax=255, interpolation="nearest")
+    ax.set(title=navn, xlabel="Kolonne", xticks=[0, 2, 4], yticks=[0, 2, 4])
+akser[0].set_ylabel("Rad")
+fig.tight_layout(pad=0.5)
+plt.show()
+```
+
+**Prøv selv.** Kjør begge vinduene med `motiv = "kant"` og deretter med `motiv = "flekk"`. Bruk `grense = 100` i begge forsøkene. Sammenlign residual og største bildefeil. Prøv også `"jevn"`. Skarp kant og lys flekk har samme rand. Kan løsningen få verdien 250 i midten? Bruk maksimumsprinsippet.
+
+- **Iterasjonsfeil** måler vi mot direkte løsning på samme gitter.
+- **Diskretiseringsfeil** fra naboregelen kan vi undersøke med finere gitter for samme kontinuerlige problem.
+- **Modellfeil** kan stå igjen selv med liten residual. En lys ripe kan bryte med antakelsen om en jevn overgang. Ville du godkjent overflaten ut fra det utfylte bildet?
+
+::: {.reading-step title="Gå i dybden · Finere gitter på platen"}
+
+#### Valgfri kontroll med finere gitter
 
 Med $n$ intervaller langs hver kant er $h=3/n$ cm, og det er $m=n-1$ indre punkter i hver retning. Vi nummererer dem som før, én rad om gangen. Punktet i rad `i` og kolonne `j` får nummer `p = i*m + j`. For hver av de fire naboene setter vi enten inn $-1$ i matrisen eller legger kantverdien til høyre side.
 
@@ -81,4 +175,6 @@ for n in [3, 6, 12, 24]:
     print("h =", 3/n, "cm:", round(verdi, 3), "°C. Feil:", round(eksakt - verdi, 3))
 ```
 
-Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#second-derivative).
+Følg punktet 1 cm fra venstre og 1 cm fra toppen. Hvor mye mindre blir feilen når du halverer $h$? Referansen `eksakt` er avrundet til fire desimaler.
+
+:::

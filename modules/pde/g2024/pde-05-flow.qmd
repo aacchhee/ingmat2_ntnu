@@ -2,9 +2,12 @@
 title: "5 – Transportligningen og oppstrømsmetoden"
 ---
 
-Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? I et virkelig rør blander vannet seg, så toppen er lavere og bredere når den når måleren. En beregning kan også jevne ut toppen, selv om modellen vår ikke blander vannet. Hvordan skiller vi de to?
+**Kan vi stole på at en måler varsler når et utslipp passerer?**
 
-Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.
+Følg [en fargeflekk](#moving-profile) fra [innløpet](#inflow-outflow) gjennom røret. Sammenlign beregningene fra [oppstrømsmetoden](#upwind) med [to måleserier](#two-sensors). Hvor ofte må måleren lese av for å fange opp toppen?
+
+::: {.modes}
+:::
 
 ::: {.panel-tabset}
 
@@ -17,7 +20,7 @@ Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal fi
 ## 5.3 Innløp og utløp {#inflow-outflow}
 {{< include /_includes/pde/g2024/05-flow/03-boundaries.md >}}
 
-## 5.4 Oppstrømsmetoden {#upwind}
+## 5.4 Oppstrømsmetoden og to målere {#upwind}
 {{< include /_includes/pde/g2024/05-flow/04-upwind.md >}}
 
 ## 5.5 Ukesoppgave {#weekly-problem}

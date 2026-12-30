@@ -1,24 +1,16 @@
-### Når noen punkter alltid står stille
+### Hvor er knutene?
 
-Etter en refleksjon kan bølger som går hver sin vei, ligge oppå hverandre. Sinusformede bølger med samme amplitude og frekvens kan da danne en **stående bølge**. Vi prøver en løsning med fast form og varierende utslag,
+To like sterke sinusformede bølger med samme frekvens i hver sin retning kan danne en **stående bølge**. Med to faste ender i avstand $L$ kan vi bruke
 
 $$
 u(x,t)=A\sin(kx)\cos(\omega t).
 $$
 
-Deriverer vi to ganger i hver variabel, får vi $u_{xx}=-k^2u$ og $u_{tt}=-\omega^2u$. Bølgeligningen krever derfor $\omega=ck$ når vi velger positive verdier. Her er $\omega$ vinkelfrekvensen, målt i radianer per sekund.
+Bølgeligningen gir $\omega=ck$. Begge ender må ha null utslag, så $k=p\pi/L$ der $p=1,2,\ldots$ teller halve bølgelengder langs strengen. Perioden er $T=2\pi/\omega$. Punkter som står stille hele tiden, kalles **knutepunkter**. De ligger der $\sin(kx)=0$. Hvor ligger de for $p=2$?
 
-Venstre ende står fast fordi $\sin(0)=0$. I høyre ende trenger vi $\sin(kL)=0$. Vi kan altså bare bruke bestemte bølgetall,
+::: {.reading-step title="Gå i dybden · Se mønsteret med to faste ender"}
 
-$$
-k=\frac{p\pi}{L},\qquad p=1,2,3,\ldots
-$$
-
-Tallet $p$ teller halve bølgelengder langs strengen. Perioden er tiden for én hel svingning, $T=2\pi/\omega=2L/(pc)$. Punkter som alltid har utslag null, kalles **knutepunkter**. De ligger der $\sin(kx)=0$.
-
-For A-strengen på en gitar er $L\approx0{,}65$ m og $c\approx143$ m/s. Med $p=1$ blir $1/T=c/(2L)\approx110$ svingninger per sekund, altså 110 Hz. Det er tonen vi hører. Mønstrene med $p=2$ og $p=3$ gir overtoner med to og tre ganger så høy frekvens.
-
-### Samme streng, flere svingemønstre
+#### Samme streng, flere svingemønstre
 
 Vi velger $L=10$ m, $c=1$ m/s, $A=2$ cm og $p=2$. Finn knutepunktene før du tegner. Hvilket punkt kan du følge for å måle perioden?
 
@@ -43,6 +35,130 @@ plt.show()
 print("Periode i sekunder:", T)
 ```
 
-Ved $t=T/4$ er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på $t$ og finn hastigheten ved $x=2{,}5$ m og $x=5$ m.
+Ved $t=T/4$ er strengen rett. Hvilke punkter er likevel i bevegelse? Prøv `p = 3`.
 
-Kontroller fortegnet ved $x=2{,}5$ m. Der er $\sin(kx)=1$, og ved $t=T/4$ er $\sin(\omega t)=1$. Da er $u_t=-2\omega=-2\pi/5$ cm/s. Punktet beveger seg altså nedover. Ved $x=5$ m er hastigheten null. Prøv så $p=3$. Er midten fremdeles et knutepunkt?
+:::
+
+### En streng med drevet ende {#driven-end}
+
+Vi sender en puls fra venstre ende av en 2,20 m lang streng. Høyre ende står fast. Når kommer toppen tilbake som en bølgedal?
+
+**Legg en plan før du kjører.** Hvilke avstander og tider trenger du for å anslå farten fra en puls? Hvordan kan du kontrollere anslaget med knutepunktene?
+
+Følg toppen i disse konstruerte videodataene. Ved 100 bilder per sekund svarer bilde 0 til $t=0$.
+
+| Bilde | Sted (m) | Utslag (cm) |
+|---:|---:|---:|
+| 10 | 0,00 | 1,00 |
+| 20 | 0,40 | 0,99 |
+| 40 | 1,20 | 0,98 |
+
+Finn $c$ fra bilde 20 og 40. Hva blir anslaget hvis toppen ved 1,20 m registreres i bilde 41 i stedet for 40?
+
+Toppen forlater venstre ende ved $t_0=0{,}10$ s. På vei tilbake til $x$ har den gått $L$ meter ut og $L-x$ meter tilbake.
+
+$$
+t_{\rm retur}=t_0+\frac{2L-x}{c}.
+$$
+
+I hvilket bilde venter du en dal ved $x=0{,}40$ m? Forklar [fortegnet](#reflection).
+
+#### Gi enden et nytt utslag i hvert tidssteg
+
+Vi beholder bølgeligningen og endrer venstre randbetingelse.
+
+$$
+\begin{aligned}
+u_{tt}&=c^2u_{xx},\\
+u(0,t)&=g(t),\qquad u(L,t)=0.
+\end{aligned}
+$$
+
+Strengen starter rett og i ro. Pulsen er $g(t)=\sin^4(\pi t/0{,}2)$ cm de første 0,2 sekundene og null etterpå. Både utslag og hastighet er null ved starten og slutten av pulsen.
+
+I [første steg](#time-stepping) er starthastigheten og krumningen null. De indre punktene blir derfor stående, mens venstre ende får $g(\Delta t)$. Vi fyller hele venstre kolonne med randverdiene og oppdaterer bare de indre punktene.
+
+Med $h=0{,}02$ m og $\Delta t=0{,}005$ s får vi $\nu=c\Delta t/h=1$. Kjør vinduene i rekkefølge.
+
+```{.pyodide-python}
+#| label: pde-string-driven-pulse
+#| task: "Følg en puls på en 2,20 m lang streng med én drevet og én fast ende. Bruk bilde 20 og 40 ved 100 bilder/s til å anslå bølgefarten. Forutsi og kontroller returtid og fortegn ved et valgt punkt."
+#| feedback-policy: measurement-study
+import numpy as np
+import matplotlib.pyplot as plt
+
+L, c = 2.2, 4
+h, dt = 0.02, 0.005
+nu = c*dt/h
+x = np.linspace(0, L, round(L/h)+1)
+
+def drevet(g):
+    if not 0 < nu <= 1:
+        raise ValueError("Sjekk tidssteget")
+    U = np.zeros((len(g), len(x)))
+    U[:, 0] = g  # Også ved start og i første steg
+    # U[1, 1:-1] er null fordi strengen starter rett og i ro
+    for j in range(1, len(g)-1):
+        u = U[j]
+        D = u[:-2] - 2*u[1:-1] + u[2:]
+        U[j+1, 1:-1] = 2*u[1:-1] - U[j-1, 1:-1] + nu**2*D
+    return U
+
+t = np.arange(241)*dt
+g = np.where(t < 0.2, np.sin(np.pi*t/0.2)**4, 0)
+U = drevet(g)
+sted = 0.40
+i = round(sted/h)
+kurve = U[:, i]
+print("Topp og dal (s):", t[kurve.argmax()], t[kurve.argmin()])
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
+ax.plot(t, g, "--", label="Venstre ende")
+ax.plot(t, kurve, label=f"Ved {sted} m")
+ax.set(xlabel="Tid (s)", ylabel="Utslag (cm)",
+       xticks=np.arange(0, 1.21, 0.2))
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
+plt.show()
+```
+
+Flytt `sted` til 1,20 m. Kommer dalen tidligere eller senere? Hva kan forklare avviket mellom beregnet og avlest topphøyde?
+
+#### Fra én puls til mange svingninger
+
+Vi driver enden med frekvens $f=2{,}5$ Hz og periode $T=1/f$. Amplituden øker gradvis fra null så strengen starter i ro. Etter 8,8 s er $g(t)=\sin(2\pi f t)$ cm.
+
+Bølgen går én bølgelengde $\lambda$ per periode, så $c=f\lambda$. I en stående bølge er avstanden mellom naboknuter $\lambda/2$. Hvor langt fra den faste enden venter du de to neste knutene?
+
+Utskriftens lokale minima er mulige knuter. Sjekk i figuren at største absolutte utslag gjennom hele siste sekund er nær null der.
+
+```{.pyodide-python}
+#| label: pde-string-driven-nodes
+#| task: "Anslå to naboknuter fra største absolutte utslag gjennom ett sekund. Finn bølgelengden og sammenlign f ganger bølgelengden med farten fra videobildene. Undersøk hva som skjer ved 3 Hz."
+#| feedback-policy: measurement-study
+f = 2.5
+t = np.arange(2001)*dt
+amplitude = np.sin(np.pi/2*np.minimum(t/8.8, 1))**2
+g = amplitude*np.sin(2*np.pi*f*t)
+U = drevet(g)
+siste = U[t >= 9]
+utslag = np.max(abs(siste), axis=0)
+print("Periode (s):", 1/f)
+for i in range(1, len(x)-1):
+    if utslag[i-1] > utslag[i] < utslag[i+1]:
+        print("Lite utslag ved", round(x[i], 2), "m")
+
+fig, ax = plt.subplots(figsize=(3.2, 3.6), dpi=80, layout="constrained")
+for rad in siste[::10]:
+    ax.plot(x, rad, color="steelblue", alpha=0.45)
+ax.plot(x, utslag, "k--", label="Største |utslag|")
+ax.set(xlabel="Sted (m)", ylabel="Utslag (cm)", xlim=(0, L))
+ax.legend(fontsize=9, ncol=2, loc="lower center",
+          bbox_to_anchor=(0.5, 1))
+plt.show()
+```
+
+Doble avstanden mellom to naboknuter og sammenlign $f\lambda$ med farten fra bildene. Prøv `f = 3`. Hvor presist kan du plassere knutene med 2 cm mellom punktene?
+
+Uten demping kan oppstarten fortsatt påvirke mønsteret. Bare høyre ende er en fast knute. Formelen $f_p=pc/(2L)$ forutsetter to faste ender. Her beveger venstre ende seg, så strengen trenger ikke romme et helt antall halve bølgelengder.
+
+**Konklusjon.** Oppgi begge fartsanslagene i m/s. Bruk usikkerheten på ett bilde og avstanden mellom gitterpunktene til å vurdere hvor godt anslagene stemmer overens.
