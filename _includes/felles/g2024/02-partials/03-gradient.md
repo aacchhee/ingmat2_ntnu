@@ -364,9 +364,16 @@ print("Hele første del (%)", round(100*snitt, 2))
 
 ### Hvilken sti har den bratteste kneika? {#compare-routes}
 
-Begge stiene stiger til sammen 34 cm fra start til slutt og er $5+3+3=11$ m lange på kartet. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
+Her er høydene i meter over havet, i den rekkefølgen vi passerer punktene.
 
-Finn de fire høydene for hver sti i [måletabellen](#measured-gradient). Koden bruker `np.diff` til å trekke hver høyde fra den neste. Sjekk den andre delen av B for hånd. Hvor i utskriften venter du et negativt tall?
+| Sti | Start | Sving 1 | Sving 2 | Mål |
+|:---|---:|---:|---:|---:|
+| A | 10,26 | 10,30 | 10,44 | 10,60 |
+| B | 10,26 | 10,46 | 10,36 | 10,60 |
+
+På begge stiene ender vi 34 cm høyere enn vi startet. På kartet er delene av A 5, 3 og 3 m lange. På B er de 3, 3 og 5 m. Begge stiene er altså 11 m lange. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
+
+I koden henter vi høydene fra rutenettet `z` i [det første kodevinduet med måledata](#grid-neighbours). Så bruker vi `np.diff` til å trekke hver høyde fra den neste. Sjekk den andre delen av B for hånd. Hvor i utskriften venter du et negativt tall?
 
 ```{.pyodide-python}
 #| label: felles-partials-route-slopes

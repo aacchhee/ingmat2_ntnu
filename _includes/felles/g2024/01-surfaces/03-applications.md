@@ -173,6 +173,14 @@ Tenk deg nå en liten jordhaug midt mellom fire prikker. Den kan stikke opp over
 
 Hvor ville du målt på nytt for å undersøke en slik haug? I [ukesoppgaven](#bike-readings) kan et søkk mellom punktene få betydning for hvor mye vann vi må fjerne.
 
+::: {.reading-step title="Gå i dybden · Hvor ville du satt den neste prikken?"}
+Se for deg at du står ved den høyeste prikken på kartet. Der målte vi 10,72 m. Litt lenger sør ser du en liten haug mellom fire målepunkter. Kan toppen av haugen ligge høyere enn der du står?
+
+De fire punktene ligger 9 og 12 m øst, 4 og 8 m nord. For å treffe midten går vi halvveis i hver retning. Det gir $(9+12)/2=10{,}5$ m øst og $(4+8)/2=6$ m nord.
+
+Tenk deg at vi måler 10,81 m der. Da har vi funnet et sted som ligger $10{,}81-10{,}72=0{,}09$ m, altså **9 cm høyere**. Alle de 20 gamle målingene stemmer fortsatt. Nå har vi 21 punkter på kartet. Hvor sikker er du på at vi traff akkurat toppen av haugen?
+:::
+
 ### Hvordan måler vi temperaturen på platen? {#electrical}
 
 Vi kan også bruke en måling til å sjekke en formel. Ved $(-1,2)$ cm på [prøveplaten](#match-maps) har en føler spenning 1,10 V ved strøm 0,01 A. Ohms lov $U=IR$ gir motstanden $R=1{,}10/0{,}01=110$ ohm.

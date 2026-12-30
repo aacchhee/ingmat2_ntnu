@@ -42,6 +42,14 @@ Vi kaller `A @ u - side` **residualen**. Den viser hvor godt tallene løser lign
 
 ### Fra randverdier til et bilde {#image-reconstruction}
 
+::: {.reading-step title="Gå i dybden · Kan vi stole på én reparert piksel?"}
+Én piksel mangler i et gråtonebilde. Naboene til venstre og over har gråtone 40. Til høyre og under er verdien 200. Hvilken gråtone ville du valgt i hullet?
+
+Vi prøver å erstatte den manglende pikselen med gjennomsnittet av de fire naboene. Da får vi $(40+40+200+200)/4=120$. Vi setter inn 120 og sjekker ligningen. Residualen blir $4\cdot120-480=0$.
+
+Så finner vi originalbildet. Hullet lå akkurat på den mørke siden av en skarp kant. Der sto det 40. **Vi bommet med 80** selv om vi løste ligningen helt riktig. Når vi tar gjennomsnittet, får vi en gråtone som kanskje aldri var der.
+:::
+
 Ni piksler mangler i et bilde av en overflate. Hver piksel har en gråtone fra 0 (svart) til 255 (hvitt). I denne matrisen har vi beholdt de 16 verdiene på randen. Hvor vil du tegne skillet mellom mørkt og lyst?
 
 $$

@@ -145,6 +145,14 @@ Det observerte avviket omfatter også feilen ved å anslå stigningene fra naboe
 
 **Prøv med egne data eller et annet sted på [tomta](felles-01-surfaces.qmd#measured-surface).** Velg et nytt punkt nær et indre målepunkt. På tomta kan dere holde av første sving på sti A og bruke startpunktet $P$. Skriv ned startverdien, begge stigningene og stegene med enheter. Regn ut anslaget før dere åpner kontrollmålingen. Har dere gjentatte målinger på stedet, sammenlign avviket med variasjonen. Hva ville fått dere til å forkaste anslaget?
 
+::: {.reading-step title="Gå i dybden · Hva om høydemåleren viser to centimeter for mye?"}
+Vi skal sjekke et tangentplan ute på en sti. Fra starten regner vi med å komme 5 cm høyere. Måleren viser 10,20 m ved start og 10,23 m ved slutten. Vi har målt en økning på 3 cm. Det mangler altså 2 cm. Så oppdager vi at måleren hele tiden har vist 2 cm for mye. Har vi funnet forklaringen?
+
+Trekk 2 cm fra begge høydene. Nå får vi $10{,}21-10{,}18=0{,}03$ m. Forskjellen er fortsatt 3 cm. En fast feil i nullpunktet faller bort når vi tar differansen.
+
+Hva om måleren bare viste 2 cm for mye **ved start**? Da blir økningen $10{,}23-10{,}18=0{,}05$ m. Denne gangen stemmer anslaget. Det er verdt å sjekke nullpunktet både før og etter turen.
+:::
+
 ### Hva betyr mest når enhetene er ulike? {#physical-increments}
 
 En plate varmes opp mens luft strømmer forbi. Vi vil holde temperaturen stabil. Rundt 100 W og 2 m/s har vi målt disse endringene etter at temperaturen har stabilisert seg.

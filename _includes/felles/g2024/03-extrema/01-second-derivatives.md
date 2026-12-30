@@ -150,6 +150,14 @@ Vi leser $f_{xy}$ fra venstre mot høyre, først $x$, så $y$. I brøken starter
 
 Hva om vi bytter rekkefølge? Da begynner vi med $f_y=x^2$ og deriverer med hensyn på $x$. Vi får $f_{yx}=2x$. De to svarene er like!
 
+::: {.reading-step title="Gå i dybden · Hvilken vei heller blyanten?"}
+Tenk deg en tynn plate som er vridd litt. Vi måler avstand i meter fra midten, $x$ mot øst og $y$ mot nord. Høyden i millimeter er $f(x,y)=xy$. Legg en blyant på platen i retning øst–vest. Hvilken ende av blyanten ligger høyest?
+
+Én meter sør for midten er $y=-1$. Der er høyden $-x$, så blyanten heller **nedover mot øst**. Én meter nord for midten er $y=1$. Der er høyden $x$, og blyanten heller **oppover mot øst**.
+
+På de to meterne nordover har stigningen mot øst gått fra $-1$ til $1$ mm/m. Endringen per meter er $(1-(-1))/2=1$ mm/m². Det er akkurat det vi får når vi først finner $f_x=y$ og så $f_{xy}=1$. Hvor på platen ligger blyanten vannrett?
+:::
+
 ### Hessematrisen {#hessian-matrix}
 
 Det er lett å holde orden på utregningene hvis vi starter med én rad for hver av de to stigningene.

@@ -103,6 +103,14 @@ ax.legend(fontsize=9, ncol=2, loc="lower center",
 plt.show()
 ```
 
+::: {.reading-step title="Gå i dybden · Hva om vi begynner å måle et halvt sekund senere?"}
+En måler i et rør sjekker fargestyrken én gang i sekundet. Alarmen går hvis verdien er over 0,80. Vi kjenner hele forløpet fra en prøvekjøring. Ved 2 s er styrken 0,60. Den stiger jevnt til 1,00 ved 2,5 s og faller jevnt til 0,60 ved 3 s. Resten av tiden ligger den under alarmgrensen.
+
+Først leser vi av ved hele sekunder. Da ser vi 0,60 både ved 2 s og ved 3 s. Alarmen er stille.
+
+Så starter vi målingene et halvt sekund senere og gjentar den samme prøvekjøringen. Nå treffer vi toppen ved 2,5 s og alarmen går. Vi måler like ofte begge gangene. **Det er tidspunktet for den første avlesningen som avgjør om vi ser toppen.** Ville det hjulpet å lese av fire ganger i sekundet med jevne mellomrom? Ja, styrken er over 0,80 fra like etter 2,25 s til like før 2,75 s. Da får vi minst én avlesning over grensen så lenge måleren er i gang under hele forsøket.
+:::
+
 #### La måler 1 styre innløpet
 
 Røret har klart vann ved start og fritt utløp. Ved hvert steg finner vi innløpsverdien $u(0,t)=s_1(t)$ ved lineær interpolasjon mellom de samme målingene.
