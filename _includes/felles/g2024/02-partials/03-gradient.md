@@ -364,10 +364,12 @@ print("Hele første del (%)", round(100*snitt, 2))
 
 Her er høydene i meter over havet, i den rekkefølgen vi passerer punktene.
 
-| Sti | Start | Sving 1 | Sving 2 | Mål |
-|:---|---:|---:|---:|---:|
-| A | 10,26 | 10,30 | 10,44 | 10,60 |
-| B | 10,26 | 10,46 | 10,36 | 10,60 |
+| Sted | Sti A | Sti B |
+|:---|---:|---:|
+| Start | 10,26 | 10,26 |
+| Første sving | 10,30 | 10,46 |
+| Andre sving | 10,44 | 10,36 |
+| Mål | 10,60 | 10,60 |
 
 På begge stiene ender vi 34 cm høyere enn vi startet. På kartet er delene av A 5, 3 og 3 m lange. På B er de 3, 3 og 5 m. Begge stiene er altså 11 m lange. Gjennomsnittet blir dermed omtrent 3,1 % for begge. En kort, bratt kneik kan likevel gjøre det tungt å skyve en vogn.
 
