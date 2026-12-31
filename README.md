@@ -418,7 +418,7 @@ Bruk et eget engelsk navn etter `#` for hver figur. Med
 `fallback` for skjermlesere og utskrift. Se [fanen Utforsk flater](_includes/site/all/00-python/02-surface-explorer.md).
 
 Kjør `python scripts/setup.py` etter en versjonsendring. Skriptet installerer
-[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/b54066536d51d5e2a5966375b2c21bc42d53d090)
+[filteret for figurene](https://github.com/aacchhee/jsxgraph-quarto/tree/3b24bf16f1f9d7c7aa686286ea449297b242dcb0)
 ved siden av CTM. Nettleseren laster figuren når den kommer til syne.
 [Lisensen for filteret](figures/jsxgraph3d/LICENSE-quarto.txt) følger med i alle emner.
 
@@ -431,8 +431,8 @@ skålen til et kart. Velg et sted med skyveknappene eller dra punktet i kartet.
 før neste måling.
 
 Flaten har sin egen ramme i `figures/jsxgraph3d/board.html`. Den laster de lokale
-filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/8a1e4bf9a5f8526bf9bdd907b37b7eb8107fb7d0)
-som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/b54066536d51d5e2a5966375b2c21bc42d53d090/surface-runtime.json)
+filene fra [JSXGraph](https://github.com/aacchhee/jsxgraph/tree/dafad931414e5201914b6a6895816ecdd6d8b92b)
+som [Quarto-tillegget](https://github.com/aacchhee/jsxgraph-quarto/blob/3b24bf16f1f9d7c7aa686286ea449297b242dcb0/surface-runtime.json)
 angir. Disse filene følger [MIT-lisensen](figures/jsxgraph3d/LICENSE.MIT).
 Figurene bruker ingen ekstern tjener. Vanlige CTM-oppgaver beholder sin versjon av JSXGraph.
 
@@ -446,7 +446,7 @@ Etter installasjonen kan du bygge alle tolv emner uten nett med
 `python scripts/build_courses.py`.
 `python scripts/check-jsxgraph3d.py` kontrollerer de lokale filene.
 For å etterprøve bygget kan du hente de to revisjonene i nabomapper og følge
-[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/b54066536d51d5e2a5966375b2c21bc42d53d090/docs/surface.md).
+[byggeveiledningen](https://github.com/aacchhee/jsxgraph-quarto/blob/3b24bf16f1f9d7c7aa686286ea449297b242dcb0/docs/surface.md).
 Med Node 24 kjører du `npm ci && make core surface` og deretter
 `python scripts/sync-surface.py --core ../jsxgraph` i de respektive
 mappene. Kjør deretter følgende fra denne prosjektmappen.
