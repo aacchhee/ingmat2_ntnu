@@ -1,12 +1,12 @@
 {
-  "build": 1798637854444,
+  "build": 1798720059484,
   "pages": {
     "index.html": "8495c24ce3cded07",
-    "pages/felles-01-surfaces.html": "ac267c319284b1c2",
-    "pages/felles-02-partials.html": "9c453e6c15fbcede",
-    "pages/felles-03-extrema.html": "9299383da6e8872c",
-    "pages/felles-04-taylor.html": "a06c869e063e74de",
-    "pages/guide-00-python.html": "3a542603c8a90317",
+    "pages/felles-01-surfaces.html": "8c862eba501b9152",
+    "pages/felles-02-partials.html": "e2dca9c06caf9b28",
+    "pages/felles-03-extrema.html": "99ed5f69d8bce221",
+    "pages/felles-04-taylor.html": "21cddd932109036c",
+    "pages/guide-00-python.html": "892f0bec6eed16b0",
     "pages/optimisation-01-search.html": "b1c4823bca6017aa",
     "pages/optimisation-02-descent.html": "56167a97914d73b7",
     "pages/optimisation-03-fit.html": "328c2c601a5fc8e5",
