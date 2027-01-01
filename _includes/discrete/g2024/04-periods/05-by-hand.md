@@ -2,7 +2,7 @@
 
 I en divisjon kan du sjekke svaret ved å gange tilbake og legge til resten. I en oppgave med et minne eller en klokke kan du tegne en ring. Skriv opp stegene fram til første retur og se om perioden stemmer med regnestykket.
 
-Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg **Sjekk** for å kontrollere tallene, og behold utregningen slik at du kan forklare den for en annen.
+Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg **Sjekk** når du er ferdig, og behold utregningen slik at du kan forklare den for en annen.
 
 #### 1. Del et negativt tall på 7
 
@@ -10,7 +10,9 @@ Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg **Sjekk** 
 #| label: discrete-periods-hand-division
 #| field-labels: Kvotient, Rest
 #| partial-credit: true
-Vi vil dele $-53$ på 7 og ha en rest fra 0 til 6. Skriv $-53=7q+r$ med heltall $q$ og $r$ slik at $0\le r<7$. Hva er kvotienten $q$? _[-8] Hva er resten $r$? _[3]
+Skriv $-53$ som 7 ganger et heltall pluss en rest. Resten skal være fra 0 til 6.
+
+$-53=7\,\cdot$ _[-8] $+$ _[3]
 ```
 
 #### 2. Primfaktorer
@@ -19,67 +21,113 @@ Vi vil dele $-53$ på 7 og ha en rest fra 0 til 6. Skriv $-53=7q+r$ med heltall 
 #| label: discrete-periods-hand-primes
 #| field-labels: Største felles divisor, Minste felles multiplum
 #| partial-credit: true
-Skriv 84 og 90 som produkter av primtall. Hva er det største positive heltallet som deler begge tallene, altså største felles divisor? _[6] Hva er det minste positive heltallet som er delelig med begge, altså minste felles multiplum? _[1260] Gang svarene sammen og sammenlign med $84\cdot90$.
+Skriv 84 og 90 som produkter av primtall på papir. Bruk dem til å finne de to svarene.
+
+Største felles divisor, det største tallet som deler både 84 og 90: _[6]
+Minste felles multiplum, det minste positive tallet som er delelig med begge: _[1260]
 ```
+
+Gang de to svarene med hverandre og sammenlign med $84\cdot90$. Hvorfor går det slik?
 
 #### 3. Euklids algoritme
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-gcd
-#| field-labels: Første rest, Største felles divisor
+#| vecdir: row
+#| field-labels: Rest 1, Rest 2, Rest 3, Rest 4, Rest 5, Rest 6, Største felles divisor
 #| partial-credit: true
-Bruk Euklids algoritme på 47 og 18. Hvilken rest får du når du deler 47 på 18? _[11] Del så 18 på resten du nettopp fant. Gjenta med det siste tallet du delte på og den nye resten. Når du til slutt får rest 0, hva er da største felles divisor? _[1]
+Bruk Euklids algoritme på 47 og 18. Del først 47 på 18. Del så 18 på resten du fikk, og fortsett på samme måte til resten er 0.
+
+Skriv restene i den rekkefølgen du får dem.
+
+vec[11,7,4,3,1,0]
+Største felles divisor av 47 og 18: _[1]
 ```
 
 #### 4. Hvor mange pakker?
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-linear
-#| field-labels: Antall små pakker, Antall store pakker
+#| field-labels: Små pakker, Store pakker
 #| partial-credit: true
-Du trenger akkurat 35 skruer. De kommer i pakker med 14 eller 21 skruer. Kall antall små pakker $x$ og antall store $y$. Løs $14x+21y=35$ med ikke-negative heltall. Hvor mange små pakker trenger du? _[1] Hvor mange store? _[1] Vis hvorfor det bare finnes én løsning.
+Du trenger nøyaktig 35 skruer. De selges i små pakker med 14 og store pakker med 21.
+
+$14x+21y=35$
+
+Hvor mange pakker kjøper du av hver type?
+
+Små pakker, $x=$ _[1]
+Store pakker, $y=$ _[1]
 ```
+
+Hvordan vet du at dette er den eneste løsningen?
 
 #### 5. Kun positive løsninger
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-positive
-#| field-labels: Antall par, Største x
+#| mode: set
+#| field-labels: Verdier av x
 #| partial-credit: true
-Finn alle par av heltall som oppfyller $5x+7y=71$ med både $x>0$ og $y>0$. Hvor mange par får du? _[2] Hva er den største verdien $x$ kan ha? _[10] Forklar hvordan du vet at alle muligheter er med.
+Finn alle løsninger av $5x+7y=71$ der både $x$ og $y$ er positive heltall.
+
+Hvilke verdier kan $x$ ha? Skriv dem med komma mellom.
+
+$x\in\{$ __[3, 10] $\}$
 ```
+
+Finn $y$ for hver $x$. Hvordan vet du at du har funnet alle?
 
 #### 6. Klokka går rundt
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-modular
-#| field-labels: Hele døgn, Klokkeslett i hele timer
+#| field-labels: Hele døgn, Timer i tillegg, Klokkeslett
 #| partial-credit: true
-En test starter klokka 19 og varer i 32 timer. Ett døgn er 24 timer. Hvor mange hele døgn rommer selve testtiden? _[1] Hvilken time viser en 24-timersklokke når testen slutter? _[3] Oppgi timetallet fra 0 til 23.
+En test starter klokka 19 og varer i 32 timer.
+
+32 timer er _[1] døgn og _[8] timer.
+Klokka er _[3] når testen slutter. Skriv timetallet fra 0 til 23.
 ```
 
 #### 7. Perioden i et lager
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-return
-#| field-labels: Første retur, Første treff
+#| vecdir: row
+#| field-labels: Felt etter steg 1, Felt etter steg 2, Felt etter steg 3, Steg til første retur
 #| partial-credit: true
-Du starter i felt 4 i et minne med 28 felt fra 0 til 27. Gå ti felt fram per steg. Etter 27 kommer 0. Hvor mange steg tar det før du er tilbake i 4 for første gang? _[14] Etter hvor mange steg kommer du til 6 for første gang? _[3]
+Et minne har 28 felt med numre fra 0 til 27. Etter felt 27 kommer felt 0. Du starter i felt 4 og går ti felt fram i hvert steg.
+
+Hvilke felt lander du på i de tre første stegene?
+
+vec[14,24,6]
+Hvor mange steg tar det før du er tilbake i felt 4 for første gang? _[14]
 ```
 
 #### 8. Samtidige starter
 
 ```{.math-exercise}
 #| label: discrete-periods-hand-times
-#| field-labels: Første minutt, Periode
+#| field-labels: Første felles start, Minutter mellom felles starter
 #| partial-credit: true
-Ett program starter en jobb 3 minutter etter midnatt og så hvert 14. minutt. Et annet starter 9 minutter etter midnatt og så hvert 22. minutt. Starttidene er $3+14i$ og $9+22j$ minutter etter midnatt, der $i$ og $j$ teller perioder fra 0 og oppover. Hvor mange minutter etter midnatt starter de samtidig for første gang? _[31] Hvor mange minutter går det mellom to påfølgende felles starter? _[154] Kan vi fjerne alle samtidige starter ved å flytte den ene tidsplanen ett minutt? Begrunn svaret.
+Program 1 starter 3 minutter etter midnatt og deretter hvert 14. minutt. Program 2 starter 9 minutter etter midnatt og deretter hvert 22. minutt.
+
+Starttidene er $3+14i$ og $9+22j$ minutter etter midnatt, der $i$ og $j$ er $0,1,2,\ldots$
+
+De starter samtidig for første gang _[31] minutter etter midnatt.
+Etter det går det _[154] minutter mellom hver gang de starter samtidig.
 ```
+
+Kan du flytte den ene planen ett minutt slik at programmene aldri starter samtidig? Begrunn svaret.
 
 #### 9. En negativ verdi
 
 ```{.math-exercise}
 #| label: discrete-periods-negative
-#| field-labels: Rest
-Finn resten når du deler $-17$ på 5. Velg en rest som er minst 0 og mindre enn 5. _[3]
+#| field-labels: Kvotient, Rest
+#| partial-credit: true
+Skriv $-17$ som 5 ganger et heltall pluss en rest. Resten skal være fra 0 til 4.
+
+$-17=5\,\cdot$ _[-4] $+$ _[3]
 ```

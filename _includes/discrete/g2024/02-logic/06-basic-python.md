@@ -6,12 +6,14 @@ I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`
 
 #### 1. To signaturer
 
-Ada og Bo skal signere en avtale. `p` er `True` hvis Ada har signert, og `q` er `True` hvis Bo har signert. La `signert(p, q)` gi `True` hvis begge har signert og `False` ellers.
+Ada og Bo skal signere en avtale. `p` er `True` hvis Ada har signert, og `q` er `True` hvis Bo har signert. Fullfør `signert(p, q)`. Den skal gi `True` når begge har signert, ellers `False`.
+
+`signert(True, False)` skal gi `False`.
 
 ```{.py-exercise}
 #| label: discrete-logic-both
 #| caption: To signaturer
-#| task: "signert(p, q). Returner True akkurat når begge de boolske verdiene er sanne."
+#| task: "signert(p, q). Returner True når begge de boolske verdiene er sanne, ellers False."
 def signert(p, q):
     pass
 
@@ -32,7 +34,9 @@ def signert(p, q):
 
 #### 2. Et løfte
 
-«Hvis jeg henter bilen, fyller jeg tanken.» La `p` fortelle om jeg henter bilen og `q` om jeg fyller tanken. Skriv `folger(p, q)` slik at den gir `False` når jeg bryter løftet $p\to q$ og `True` ellers. Hva lover jeg hvis jeg lar bilen stå?
+«Hvis jeg henter bilen, fyller jeg tanken.» La `p` fortelle om jeg henter bilen og `q` om jeg fyller tanken. Fullfør `folger(p, q)`. Den skal gi `False` når jeg bryter løftet $p\to q$, ellers `True`. Hva lover jeg hvis jeg lar bilen stå?
+
+`folger(True, False)` skal gi `False`.
 
 ```{.py-exercise}
 #| label: discrete-logic-imply
@@ -58,12 +62,14 @@ def folger(p, q):
 
 #### 3. Nøyaktig én
 
-En lampe har to brytere. `p` og `q` er `True` når den aktuelle bryteren er på. La `en_av(p, q)` gi `True` hvis nøyaktig én bryter er på og `False` ellers. Hva skal skje hvis begge er på?
+En lampe har to brytere. `p` er `True` når den første er på, og `q` er `True` når den andre er på. Fullfør `en_av(p, q)`. Den skal gi `True` når nøyaktig én av bryterne er på, ellers `False`.
+
+`en_av(True, True)` skal gi `False`.
 
 ```{.py-exercise}
 #| label: discrete-logic-xor
 #| caption: Nøyaktig én
-#| task: "en_av(p, q). Returner True akkurat når én av de boolske verdiene er sann."
+#| task: "en_av(p, q). Returner True når nøyaktig én av de boolske verdiene er sann, ellers False."
 def en_av(p, q):
     pass
 
@@ -84,7 +90,9 @@ def en_av(p, q):
 
 #### 4. Ingen varsler
 
-To sensorer kan varsle hver for seg. Et aktivt varsel har verdien `True`. Nå gir `stille(p, q)` beskjed om at det er stille så snart minst én sensor er taus. Endre funksjonen slik at den gir `True` akkurat når begge er tause.
+To sensorer kan varsle hver for seg. Et aktivt varsel har verdien `True`. Nå gir `stille(p, q)` verdien `True` så snart én av sensorene er taus. Endre funksjonen slik at den gir `True` bare når begge er tause.
+
+`stille(True, False)` skal gi `False`, men gir nå `True`.
 
 ```{.py-exercise}
 #| label: discrete-logic-neither
@@ -110,7 +118,9 @@ def stille(p, q):
 
 #### 5. Én bestemt rad
 
-Vi skriver 1 for `True` og 0 for `False` i rekkefølgen `p, q, r`. Nå kjenner `treff101(p, q, r)` igjen 111. Endre funksjonen slik at den gir `True` bare for 101, altså når den første og den siste verdien er sanne og den midterste er usann.
+Vi skriver 1 for `True` og 0 for `False` i rekkefølgen `p, q, r`. Nå kjenner `treff101(p, q, r)` igjen 111. Endre funksjonen slik at den gir `True` bare for 101. Da er den første og den siste verdien sanne, og den midterste er usann.
+
+`treff101(True, False, True)` skal gi `True`, men gir nå `False`.
 
 ```{.py-exercise}
 #| label: discrete-logic-term

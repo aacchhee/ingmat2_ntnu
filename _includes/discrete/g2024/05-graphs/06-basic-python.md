@@ -6,7 +6,9 @@ I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`
 
 #### 1. Grad
 
-I en enkel urettet graf har vi skrevet opp hver nabo til en node én gang i listen `naboer`. La `grad(naboer)` gi graden til noden, altså hvor mange kanter den har.
+I en enkel urettet graf har vi skrevet opp hver nabo til en node én gang i listen `naboer`. Fullfør `grad(naboer)`. Den skal gi graden til noden, som er antall kanter den har.
+
+`grad([2, 4])` skal gi `2`.
 
 ```{.py-exercise}
 #| label: discrete-graphs-degree
@@ -31,7 +33,9 @@ def grad(naboer):
 
 #### 2. Lengde
 
-I `sti` står nodene i den rekkefølgen vi besøker dem. Listen inneholder minst én node. La `lengde(sti)` gi antall kanter vi går langs fra første til siste node.
+I `sti` står nodene i den rekkefølgen vi besøker dem. Listen inneholder minst én node. Fullfør `lengde(sti)`. Den skal gi antall kanter vi går langs fra første til siste node.
+
+`lengde([0, 1, 3, 4])` skal gi `3`.
 
 ```{.py-exercise}
 #| label: discrete-graphs-length
@@ -56,7 +60,9 @@ def lengde(sti):
 
 #### 3. Håndtrykkslemmaet
 
-Listen `grader` inneholder graden til hver node i en urettet graf. Hver kant bidrar med to til summen av gradene. La `kanter(grader)` gi antall kanter som et heltall. Bruk `sum` og heltallsdivisjon `//`.
+Listen `grader` inneholder graden til hver node i en urettet graf. Hver kant bidrar med to til summen av gradene. Fullfør `kanter(grader)`. Den skal gi antall kanter som et heltall. Bruk `sum` og heltallsdivisjon `//`.
+
+`kanter([2, 2, 2])` skal gi `3`.
 
 ```{.py-exercise}
 #| label: discrete-graphs-sum
@@ -83,6 +89,8 @@ def kanter(grader):
 
 En enkel urettet graf har `n` noder. En bestemt node har `k` naboer. I komplementet skal den kobles til alle de andre nodene den manglet forbindelse til. Nå regner `komplement(n, k)` også med noden selv. Endre funksjonen slik at du får riktig grad i komplementet.
 
+`komplement(5, 2)` skal gi `2`, men gir nå `3`.
+
 ```{.py-exercise}
 #| label: discrete-graphs-missing
 #| caption: Graden i komplementet
@@ -107,6 +115,8 @@ def komplement(n, k):
 #### 5. Neste nivå
 
 I et breddesøk er `naboer` mengden av naboer til den noden vi undersøker. Mengden `sett` inneholder alle som allerede er oppdaget. Nå teller `nye(naboer, sett)` naboene vi har sett før. Endre den slik at den teller dem vi oppdager for første gang.
+
+`nye({1, 2, 3}, {2})` skal gi `2`, men gir nå `1`.
 
 ```{.py-exercise}
 #| label: discrete-graphs-frontier

@@ -1,86 +1,142 @@
 ### Eksamenstrening på papir
 
-Når to lister overlapper, kan det lønne seg å tegne sirklene og begynne der de møtes. Hvilke elementer ville du telt to ganger hvis du bare la sammen lengdene? Tegnet $\cap$ står for snittet, altså det som er med begge steder. I $|A\cap B|$ ber strekene deg telle disse elementene.
+Når to lister overlapper, kan det lønne seg å tegne sirklene og begynne der de møtes. Hvilke elementer ville du telt to ganger hvis du bare la sammen lengdene? Snittet $A\cap B$ er det som er med begge steder. Strekene i $|A\cap B|$ betyr antall elementer.
 
-Velg **Sjekk** når du har regnet ferdig. Feltene kontrollerer tallene. Ta vare på tegningen eller begrunnelsen din også.
+Skriv tallene i en mengde med komma mellom. Rekkefølgen spiller ingen rolle. Velg **Sjekk** når du er ferdig, og ta vare på tegningene dine.
 
 #### 1. Element eller delmengde
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-members
-#| field-labels: Antall elementer, Antall delmengder
+#| mode: set
+#| field-labels: Elementene i A, Antall delmengder
 #| partial-credit: true
-En delmengde er et utvalg av elementer fra en mengde. På en lapp står det $A=\{2,2,4,6\}$. Hvor mange ulike elementer har mengden $A$? _[3] Hvor mange delmengder har den hvis du også teller med den tomme mengden og hele $A$? _[8] Forklar med ord hva $2\in A$ og $\{2\}\subseteq A$ betyr.
+På en lapp står det $A=\{2,2,4,6\}$. Skriv mengden uten gjentakelser.
+
+$A=\{$ __[2, 4, 6] $\}$
+
+En delmengde er et utvalg av elementene i en mengde. Den tomme mengden og hele $A$ teller også.
+
+Antall delmengder av $A$: _[8]
 ```
+
+Les $2\in A$ og $\{2\}\subseteq A$ høyt. Hva er forskjellen?
 
 #### 2. Negativt og positivt
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-complement
-#| field-labels: Antall elementer, Sum
+#| mode: set
+#| field-labels: Tallene utenfor unionen
 #| partial-credit: true
-Universet $U$ består av alle heltall fra og med $-3$ til og med 5. Mengden $A$ inneholder partallene i $U$, og $B=\{0,1,3\}$. Skriv opp tallene i $U$ som ligger utenfor unionen, altså $(A\cup B)^c$. Hvor mange er de? _[3] Hva blir summen av dem? _[1]
+Universet er $U=\{-3,-2,-1,0,1,2,3,4,5\}$. Mengden $A$ er partallene i $U$, og $B=\{0,1,3\}$.
+
+Hvilke tall i $U$ er verken i $A$ eller i $B$?
+
+$(A\cup B)^c=\{$ __[-3, -1, 5] $\}$
 ```
 
 #### 3. To kontroller
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-venn
-#| field-labels: Bare den første, Ingen
+#| field-labels: Bare den første, Bare den andre, Ingen
 #| partial-credit: true
-Vi prøver 48 deler. Det er 31 som består den første prøven, 27 som består den andre og 19 som består begge. Tegn et Venn-diagram. Hvor mange består bare den første prøven? _[12] Hvor mange består ingen av prøvene? _[9]
+Vi prøver 48 deler. 31 består den første prøven, 27 består den andre, og 19 består begge.
+
+Tegn et Venn-diagram og skriv antallet i hver del.
+
+Bare den første prøven: _[12]
+Bare den andre prøven: _[8]
+Ingen av prøvene: _[9]
 ```
 
 #### 4. Tre sirkler
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-region
-#| field-labels: Antall, Sum
+#| mode: set
+#| field-labels: Tallene i området
 #| partial-credit: true
-Tegn tre sirkler for $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Skraver området som ligger i nøyaktig én av $A$ og $B$ og utenfor $C$, altså $(A\triangle B)\setminus C$. Hvor mange tall ligger der? _[2] Hva er summen av tallene? _[8]
+Tegn tre sirkler for $A=\{1,2,3,6\}$, $B=\{2,4,5,6\}$ og $C=\{1,4\}$. Sett hvert tall på riktig plass.
+
+Skraver det som ligger i nøyaktig én av $A$ og $B$, men ikke i $C$. Hvilke tall ligger der?
+
+$(A\triangle B)\setminus C=\{$ __[3, 5] $\}$
 ```
 
 #### 5. Kartesisk produkt med begrensninger
 
+Tegn et rutenett med materialene nedover og fargene bortover. Hver rute er et par.
+
 ```{.math-exercise}
 #| label: discrete-sets-hand-product
-#| field-labels: Alle par, Lovlige par
+#| field-labels: Alle par, Par du kan bruke
 #| partial-credit: true
-Mengden $M$ har fire materialer, og mengden $F$ har tre farger. Skriv opp det kartesiske produktet $M\times F$ på papir. Du kan gi materialene og fargene navn selv. Hvor mange ordnede par får du? _[12] Ett av materialene tåler bare én av fargene. De andre tåler alle tre. Hvor mange par kan du bruke? _[10]
+Mengden $M$ har fire materialer, og mengden $F$ har tre farger.
+
+Antall par i $M\times F$: _[12]
+
+Ett av materialene tåler bare én av fargene. De tre andre tåler alle fargene.
+
+Antall par du kan bruke: _[10]
 ```
 
 #### 6. Fem biter
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-bits
-#| field-labels: Ulike koder, Lovlige koder
+#| field-labels: Ulike koder, Koder som er igjen
 #| partial-credit: true
-En kode har fem plasser med enten 0 eller 1 på hver plass. Hvor mange ulike koder kan du lage? _[32] Hvor mange kan du bruke hvis de to første bitene aldri får være 1 samtidig? _[24] Vis hvordan du har gruppert kodene etter de to første sifrene.
+En kode har fem plasser. På hver plass står det 0 eller 1.
+
+Antall ulike koder: _[32]
+
+Så bestemmer vi at de to første plassene ikke kan være 1 samtidig.
+
+Antall koder som er igjen: _[24]
 ```
+
+Del kodene i fire grupper etter de to første sifrene. Hvilken gruppe faller bort?
 
 #### 7. Tvunget valg
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-power
 #| field-labels: Antall delmengder
-En mengde $S$ har sju ulike elementer, blant dem $a$, $b$ og $c$. Hvor mange delmengder inneholder $a$ og nøyaktig ett av elementene $b$ og $c$? _[32] Bruk én bit per element og forklar hvilke plasser du står fritt til å velge.
+Mengden $S$ har sju ulike elementer. Tre av dem heter $a$, $b$ og $c$.
+
+Du skal lage en delmengde der $a$ er med, og der nøyaktig ett av $b$ og $c$ er med. De fire andre elementene velger du som du vil.
+
+Hvor mange slike delmengder finnes? _[32]
 ```
+
+Tenk på én bit per element. Hvilke biter er bestemt på forhånd, og hvilke kan du velge fritt?
 
 #### 8. Overlapp i tre lister
 
 ```{.math-exercise}
 #| label: discrete-sets-hand-three
-#| field-labels: Minst én, Nøyaktig én
+#| field-labels: Ulike navn til sammen, På nøyaktig én liste
 #| partial-credit: true
-Listene $A$, $B$ og $C$ har henholdsvis 13, 12 og 9 navn. Vi vet at $|A\cap B|=5$, $|A\cap C|=4$ og $|B\cap C|=3$. I hvert av disse tallene har vi tatt med de to navnene som står på alle tre listene. Begynn i midten av diagrammet. Hvor mange ulike navn står på minst én liste? _[24] Hvor mange står på nøyaktig én? _[16]
+Liste $A$ har 13 navn, $B$ har 12 og $C$ har 9. Noen av navnene står på flere lister.
+
+$|A\cap B|=5,\quad |A\cap C|=4,\quad |B\cap C|=3,\quad |A\cap B\cap C|=2$
+
+Tegn tre sirkler og fyll dem ut innenfra og ut.
+
+Ulike navn til sammen: _[24]
+Navn som står på nøyaktig én liste: _[16]
 ```
 
 #### 9. To godkjenninger
 
 ```{.math-exercise}
 #| label: discrete-sets-overlap
-#| field-labels: Antall med nøyaktig én godkjenning
-Av 30 plater har 18 riktig størrelse, 16 tåler belastningen og 7 oppfyller begge krav. Hvor mange av platene oppfyller bare ett av kravene? _[20]
+#| field-labels: Plater med bare ett krav oppfylt
+Vi kontrollerer 30 plater. 18 har riktig størrelse, 16 tåler belastningen, og 7 oppfyller begge kravene.
+
+Hvor mange plater oppfyller bare ett av kravene? _[20]
 ```
 
 #### 10. Den tomme mengden
@@ -88,5 +144,9 @@ Av 30 plater har 18 riktig størrelse, 16 tåler belastningen og 7 oppfyller beg
 ```{.math-exercise}
 #| label: discrete-sets-empty
 #| field-labels: Antall delmengder
-Skriv ned alle delmengdene du kan lage av den tomme mengden $\varnothing$. Hvor mange delmengder fant du? _[1]
+Skriv opp alle delmengdene av den tomme mengden $\varnothing$.
+
+Antall delmengder: _[1]
 ```
+
+Stemmer svaret med regelen om at en mengde med $n$ elementer har $2^n$ delmengder?

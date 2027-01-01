@@ -38,6 +38,14 @@ Hver oppgave skal kunne leses for seg. Oppgi nødvendige data, formler og
 enheter, og si hva hvert felt spør etter. Når du skifter eksempel eller fagfelt,
 forklar kort hva vi vil finne ut og hvordan det nye eksemplet hjelper oss.
 
+La studenten skrive inn det de faktisk har funnet, ikke antallet eller summen.
+En mengde skrives som en liste med `#| mode: set`, en matrise med `mat[…]` og en
+sannhetstabell som en tabell i `::: {.answer-table style="--columns: 5"}`. Der er
+hver formel og hvert felt én rute, og tabellen står alene i boksen. Gi hvert
+svarfelt sin egen linje med navn eller likhetstegn foran. Spør om et antall bare når antallet er selve svaret.
+Sett «forklar» og «begrunn» utenfor boksen, der ingenting blir kontrollert.
+I Python-oppgaver viser du ett kall og hva det skal gi.
+
 Unngå som hovedregel fasit og ferdig utregnede løsninger i oppgaveteksten.
 La studenten be om hint gjennom CTMs KI-tilbakemelding. Bruk `#| task:` til
 å beskrive målet og velg `#| feedback-policy:` etter oppgavetypen.

@@ -6,7 +6,9 @@ I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`
 
 #### 1. Finn resten
 
-La `rest(a, n)` gi resten når heltallet `a` deles på det positive heltallet `n`. Svaret skal ligge fra 0 til og med `n - 1`, også når `a` er negativt.
+Fullfør `rest(a, n)`. Den skal gi resten når heltallet `a` deles på det positive heltallet `n`. Svaret skal ligge fra 0 til og med `n - 1`, også når `a` er negativt.
+
+`rest(-1, 7)` skal gi `6`.
 
 ```{.py-exercise}
 #| label: discrete-periods-mod
@@ -31,12 +33,14 @@ def rest(a, n):
 
 #### 2. Delelighet
 
-Vi sier at `d` deler `a` hvis divisjonen går opp uten rest. Skriv `deler(d, a)` slik at du får `True` i dette tilfellet og `False` ellers. Her er `d` et positivt heltall, mens `a` kan være et hvilket som helst heltall.
+Vi sier at `d` deler `a` når divisjonen `a / d` går opp uten rest. Fullfør `deler(d, a)`. Den skal gi `True` når `d` deler `a`, ellers `False`. Her er `d` et positivt heltall, mens `a` kan være et hvilket som helst heltall.
+
+`deler(3, 9)` skal gi `True`.
 
 ```{.py-exercise}
 #| label: discrete-periods-divides
 #| caption: Delelighet
-#| task: "deler(d, a). Returner True akkurat når det positive heltallet d deler heltallet a."
+#| task: "deler(d, a). Returner True når det positive heltallet d deler heltallet a, ellers False."
 def deler(d, a):
     pass
 
@@ -56,7 +60,9 @@ def deler(d, a):
 
 #### 3. Etter k steg
 
-Et minne har `n` felt med numre fra 0 til `n - 1`. Etter siste felt kommer 0 igjen. Pekeren starter i felt `s` og flytter seg `a` felt per steg. La `felt(s, a, k, n)` gi nummeret på feltet etter `k` steg. Hvor er du når `k` er 0?
+Et minne har `n` felt med numre fra 0 til `n - 1`. Etter siste felt kommer 0 igjen. Pekeren starter i felt `s` og flytter seg `a` felt per steg. Fullfør `felt(s, a, k, n)`. Den skal gi nummeret på feltet etter `k` steg. Hvor er du når `k` er 0?
+
+`felt(4, 3, 2, 9)` skal gi `1`, for du går 4, 7, 1.
 
 ```{.py-exercise}
 #| label: discrete-periods-location
@@ -81,7 +87,9 @@ def felt(s, a, k, n):
 
 #### 4. Antall ulike felt
 
-I et minne med `n` felt flytter vi pekeren `a` felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. Foreløpig gir `periode(n, a)` det største heltallet som deler både `n` og `a`, kalt største felles divisor. Endre funksjonen slik at den gir antall steg til første retur, $n/\gcd(n,a)$. Bruk `//` for å få et heltall.
+I et minne med `n` felt flytter vi pekeren `a` felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. Nå gir `periode(n, a)` største felles divisor av `n` og `a`. Endre funksjonen slik at den gir antall steg til første retur, $n/\gcd(n,a)$. Bruk `//` for å få et heltall.
+
+`periode(15, 6)` skal gi `5`, men gir nå `3`.
 
 ```{.py-exercise}
 #| label: discrete-periods-period
@@ -112,7 +120,9 @@ def periode(n, a):
 
 #### 5. Overlapp
 
-To jobber starter ved minuttene `a` og `b` og varer begge i `tid` minutter, der `tid` er positiv. Nå sjekker `kollisjon(a, b, tid)` bare om de starter samtidig. La den gi `True` akkurat når jobbene overlapper. Én jobb kan starte idet den andre slutter. `abs` gir absoluttverdien.
+To jobber starter ved minuttene `a` og `b` og varer begge i `tid` minutter, der `tid` er positiv. Nå sjekker `kollisjon(a, b, tid)` bare om de starter samtidig. Endre den slik at den gir `True` når jobbene overlapper, ellers `False`. Det er greit at én jobb starter idet den andre slutter. `abs` gir absoluttverdien.
+
+`kollisjon(3, 4, 2)` skal gi `True`, men gir nå `False`.
 
 ```{.py-exercise}
 #| label: discrete-periods-interval
