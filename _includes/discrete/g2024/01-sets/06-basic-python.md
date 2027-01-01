@@ -6,7 +6,9 @@ I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`
 
 #### 1. Med på listen
 
-`A` er mengden av platenumre som besto en prøve. Skriv `medlem(x, A)` slik at du får `True` hvis nummeret `x` er med i `A` og `False` ellers. Bruk `in`.
+`A` er mengden av platenumre som besto en prøve. Fullfør `medlem(x, A)`. Den skal gi `True` når nummeret `x` er med i `A`, ellers `False`. Bruk `in`.
+
+`medlem(2, {1, 2})` skal gi `True`.
 
 ```{.py-exercise}
 #| label: discrete-sets-member
@@ -31,7 +33,9 @@ def medlem(x, A):
 
 #### 2. Begge prøver
 
-`A` og `B` er mengdene av numre som besto hver sin prøve. La `begge(A, B)` gi antall plater som besto begge. Bruk `len` til å telle elementer i snittet.
+`A` og `B` er numrene på platene som besto hver sin prøve. Fullfør `begge(A, B)`. Den skal gi antall plater som besto begge prøvene. Bruk `len` til å telle elementene i snittet.
+
+`begge({2, 3}, {3, 4})` skal gi `1`.
 
 ```{.py-exercise}
 #| label: discrete-sets-count
@@ -56,7 +60,9 @@ def begge(A, B):
 
 #### 3. Tell parene i et kartesisk produkt
 
-Du velger ett element fra `A` og deretter ett fra `B`. Alle kombinasjoner er tillatt. Prøv først med `A = {1, 2}` og `B = {2, 3}` på papir. La `parantall(A, B)` gi antall ulike ordnede par i det kartesiske produktet $A\times B$ for vilkårlige endelige mengder. Hva skjer hvis en av mengdene er tom?
+Du velger ett element fra `A` og deretter ett fra `B`. Alle kombinasjoner er tillatt. Skriv først opp parene for `A = {1, 2}` og `B = {2, 3}` på papir. Fullfør så `parantall(A, B)`. Den skal gi antall ordnede par i det kartesiske produktet $A\times B$. Hva skjer hvis en av mengdene er tom?
+
+`parantall({1, 2}, {3, 4, 5})` skal gi `6`.
 
 ```{.py-exercise}
 #| label: discrete-sets-pairs
@@ -83,6 +89,8 @@ def parantall(A, B):
 
 To personer har registrert numre i hver sin mengde, `A` og `B`. Nå teller `avvik(A, B)` bare numrene i `A` som mangler i `B`. Endre funksjonen slik at den teller alle numrene som finnes i nøyaktig én av mengdene.
 
+`avvik({1, 3}, {2, 3})` skal gi `2`, men gir nå `1`.
+
 ```{.py-exercise}
 #| label: discrete-sets-deviations
 #| caption: Endre fra ensidig til samlet avvik
@@ -107,6 +115,8 @@ def avvik(A, B):
 #### 5. Les riktig plass
 
 I en tuppel med tre biter, for eksempel `(1, 0, 0)`, forteller siste bit om platen har en sprekk. Nå henter `siste(kode)` den første biten. Endre funksjonen slik at den gir den siste biten. Husk at Python teller plassene fra 0.
+
+`siste((1, 1, 0))` skal gi `0`, men gir nå `1`.
 
 ```{.py-exercise}
 #| label: discrete-sets-bit

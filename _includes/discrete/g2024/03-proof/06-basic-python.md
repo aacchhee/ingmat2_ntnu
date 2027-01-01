@@ -6,7 +6,9 @@ I oppgave 1–3 erstatter du `pass` med kode som gir svaret tilbake med `return`
 
 #### 1. Et predikat
 
-Et predikat gir et ja- eller nei-svar når du setter inn en verdi. La `partall(n)` fortelle om heltallet `n` er et partall. Gi tilbake `True` for partall og `False` for oddetall. `n % 2` gir resten når du deler på 2.
+Et predikat gir et ja- eller nei-svar når du setter inn en verdi. Fullfør `partall(n)`. Den skal gi `True` når heltallet `n` er et partall, og `False` når det er et oddetall. `n % 2` gir resten når du deler på 2.
+
+`partall(7)` skal gi `False`.
 
 ```{.py-exercise}
 #| label: discrete-proof-even
@@ -31,7 +33,9 @@ def partall(n):
 
 #### 2. Alle må være klare
 
-Hver maskin melder `True` hvis den er klar, ellers `False`. Bruk `all` i `klare(rad)` slik at funksjonen gir `True` akkurat når alle i listen er klare. Hva hvis listen er tom?
+Hver maskin melder `True` hvis den er klar, ellers `False`. Listen `rad` har én verdi for hver maskin. Fullfør `klare(rad)`. Den skal gi `True` når alle maskinene er klare, ellers `False`. Bruk `all`. Hva skjer hvis listen er tom?
+
+`klare([True, False])` skal gi `False`.
 
 ```{.py-exercise}
 #| label: discrete-proof-forall
@@ -56,7 +60,9 @@ def klare(rad):
 
 #### 3. En ledig time
 
-I en kalender betyr `True` at en time er ledig og `False` at den er opptatt. Bruk `any` i `ledig(rad)` slik at funksjonen gir `True` hvis du finner minst én ledig time og `False` ellers.
+I en kalender betyr `True` at en time er ledig og `False` at den er opptatt. Listen `rad` har én verdi for hver time. Fullfør `ledig(rad)`. Den skal gi `True` når minst én time er ledig, ellers `False`. Bruk `any`.
+
+`ledig([False, True])` skal gi `True`.
 
 ```{.py-exercise}
 #| label: discrete-proof-exists
@@ -81,7 +87,9 @@ def ledig(rad):
 
 #### 4. Ikke alle
 
-Hver verdi i `rad` er `True` for en klar maskin og `False` for en som ikke er klar. Nå sjekker `mangler(rad)` om ingen er klare. Endre den slik at den gir `True` hvis minst én maskin ikke er klar. Hvilken rad skiller de to spørsmålene?
+Hver verdi i `rad` er `True` for en klar maskin og `False` for en som ikke er klar. Nå sjekker `mangler(rad)` om ingen er klare. Endre den slik at den gir `True` når minst én maskin ikke er klar.
+
+`mangler([False, True])` skal gi `True`, men gir nå `False`.
 
 ```{.py-exercise}
 #| label: discrete-proof-negation
@@ -106,7 +114,9 @@ def mangler(rad):
 
 #### 5. Valg for hver rad
 
-`tabell` er en liste av lister. Hver indre liste er en rad som viser hvilke programmer som kan lese én fil. `True` betyr at programmet kan lese filen. Nå ser `dekket(tabell)` etter en rad med bare `True`. Endre den slik at den gir `True` akkurat når hver rad har minst én `True`. Tenk gjennom forskjellen på en tom tabell og en tabell med én tom rad.
+`tabell` er en liste av lister. Hver indre liste er en rad som viser hvilke programmer som kan lese én fil. `True` betyr at programmet kan lese filen. Nå ser `dekket(tabell)` etter en rad med bare `True`. Endre den slik at den gir `True` når hver rad har minst én `True`, ellers `False`. Tenk også gjennom forskjellen på en tom tabell og en tabell med én tom rad.
+
+`dekket([[True, False], [False, True]])` skal gi `True`, men gir nå `False`.
 
 ```{.py-exercise}
 #| label: discrete-proof-nested
