@@ -48,13 +48,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -238,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-06-string.html" data-version="99ba340b5465b2ce" data-build="1798890986420"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-06-string.html" data-version="4134412478b82d73" data-build="1798904374553"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -464,8 +465,15 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-imag2023" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
+<div class="foundation-intro">
 <p>Trekk ut en streng og slipp den. Et øyeblikk senere kan strengen være helt rett og likevel være i full bevegelse. Hvordan kan vi regne ut hvor den er på vei når et øyeblikksbilde sier så lite?</p>
 <p>Denne uken skal vi bruke både startformen og starthastigheten til å beregne bevegelsen. Vi følger en bølge som treffer en fast ende, og undersøker til slutt hvorfor enkelte punkter på en svingende streng kan stå helt stille.</p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Utslag og hastighet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Tidssteg</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Refleksjon</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Stående bølger</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">6.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -545,6 +553,15 @@ N=M+\Delta t\,w+\frac{\nu^2}{2}D.
 <div id="qpyodide-insertion-location-3"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med forrige utslag 2 blir neste utslag <span class="math inline">\(-2\)</span>. Når vi endrer fortegnet til forrige utslag, skifter også neste utslag fortegn. Et enkelt bilde av strengen kan ikke fortelle oss hvilken vei den beveger seg.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Samme form, ulik start
+</summary>
+<div class="ctm-reveal-body">
+<p>Vi har <span class="math inline">\(V=H=1\)</span> cm, <span class="math inline">\(M=3\)</span> cm, <span class="math inline">\(\nu=0{,}5\)</span> og <span class="math inline">\(\Delta t=0{,}1\)</span> s. Da er <span class="math inline">\(D=1-6+1=-4\)</span> cm. Bidraget fra krumningen er <span class="math inline">\(0{,}5^2\cdot(-4)/2=-0{,}5\)</span> cm.</p>
+<p>Fra ro blir neste utslag <span class="math inline">\(3-0{,}5=2{,}5\)</span> cm. Gi så midtpunktet en fart på 6 cm/s oppover. Vi må legge til <span class="math inline">\(0{,}1\cdot6=0{,}6\)</span> cm og får 3,1 cm. Nå stiger punktet det første steget selv om akselerasjonen ved start peker ned.</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -563,6 +580,16 @@ N=M+\Delta t\,w+\frac{\nu^2}{2}D.
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p><code>bilder[-2]</code> er det nest siste bildet i listen. Når <code>topp = 5</code>, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på <span class="math inline">\(-2\)</span> cm.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hva om vi slipper strengen nærmere den ene enden?
+</summary>
+<div class="ctm-reveal-body">
+<p>Vi fester begge endene av en 10 m lang streng. Denne gangen løfter vi strengen 3 m fra venstre ende og slipper den fra ro. Bølgefarten er 1 m/s. Hold blikket på stedet der vi slapp. Kommer de to delene tilbake dit samtidig?</p>
+<p>Den ene toppen går 3 m til venstre og 3 m tilbake. Etter <strong>6 s</strong> passerer den startstedet som en dal. Den andre må gå 7 m til høyre og 7 m tilbake. Den kommer som en dal etter <strong>14 s</strong>.</p>
+<p>Begge har snudd fortegn én gang. Forskjellen på åtte sekunder kommer av veien de har gått. Prøv å flytte startpunktet én meter mot midten. Da blir turene 8 og 12 m, og du trenger bare å vente fire sekunder mellom dalene.</p>
+</div>
+</details>
 </section>
 <section id="tre-forsøk-med-en-topp" class="level3">
 <h3 class="anchored" data-anchor-id="tre-forsøk-med-en-topp">Tre forsøk med en topp</h3>
@@ -620,6 +647,16 @@ k=\frac{p\pi}{L},\qquad p=1,2,3,\ldots
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved <span class="math inline">\(t=T/4\)</span> er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på <span class="math inline">\(t\)</span> og finn hastigheten ved <span class="math inline">\(x=2{,}5\)</span> m og <span class="math inline">\(x=5\)</span> m.</p>
 <p>Kontroller fortegnet ved <span class="math inline">\(x=2{,}5\)</span> m. Der er <span class="math inline">\(\sin(kx)=1\)</span>, og ved <span class="math inline">\(t=T/4\)</span> er <span class="math inline">\(\sin(\omega t)=1\)</span>. Da er <span class="math inline">\(u_t=-2\omega=-2\pi/5\)</span> cm/s. Punktet beveger seg altså nedover. Ved <span class="math inline">\(x=5\)</span> m er hastigheten null. Prøv så <span class="math inline">\(p=3\)</span>. Er midten fremdeles et knutepunkt?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Stemmer to anslag for farten?
+</summary>
+<div class="ctm-reveal-body">
+<p>Vi kan måle bølgefarten på to måter. Først følger vi en puls som går 0,90 m på 0,30 s. Det gir <span class="math inline">\(0{,}90/0{,}30=3{,}0\)</span> m/s.</p>
+<p>Så lager vi en stående bølge på den samme strengen. Med 0,25 m mellom naboknutene er bølgelengden <span class="math inline">\(2\cdot0{,}25=0{,}50\)</span> m. Ved 6 Hz får vi <span class="math inline">\(0{,}50\cdot6=3{,}0\)</span> m/s.</p>
+<p>Leser vi av 0,26 m i stedet, blir anslaget <span class="math inline">\(2\cdot0{,}26\cdot6=3{,}12\)</span> m/s. Én centimeter endrer svaret med <span class="math inline">\(0{,}12/3=4\)</span> prosent. Hvor presist kan du plassere en knute på bildet?</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">

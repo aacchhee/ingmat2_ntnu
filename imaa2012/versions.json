@@ -1,20 +1,22 @@
 {
-  "build": 1798890986420,
+  "build": 1798904374553,
   "pages": {
-    "index.html": "72740c5cf5d76323",
-    "pages/felles-01-surfaces.html": "0732552d76ab5969",
-    "pages/felles-02-partials.html": "67cccfdd740c2b73",
-    "pages/felles-03-extrema.html": "5cbd29ee179e1097",
-    "pages/felles-04-taylor.html": "758fac2d836e7176",
-    "pages/fourier-01-series.html": "cd124a9d8493d373",
-    "pages/fourier-02-modes.html": "879599ff3c44672d",
-    "pages/fourier-03-spectrum.html": "4c470f1b2258e058",
-    "pages/fourier-04-convolution.html": "da8f766b8d06a75f",
-    "pages/fourier-05-fft.html": "a4c636bd06fd3d98",
-    "pages/guide-00-python.html": "93c6ce1859192b89",
-    "pages/laplace-01-initial.html": "b7c9f3176329dc17",
-    "pages/laplace-02-decay.html": "4fc880718fcb73bf",
-    "pages/laplace-03-step.html": "86710b3a61e2ef6e",
-    "pages/laplace-04-transform.html": "05167f7d76bf6be4"
+    "index.html": "6f8babaecda27c00",
+    "pages/felles-01-surfaces.html": "f67d0e5775d81702",
+    "pages/felles-02-partials.html": "a10b34388b7151b2",
+    "pages/felles-03-extrema.html": "d53b4a049a6071a6",
+    "pages/felles-04-taylor.html": "ca3a1c868f3eb712",
+    "pages/fourier-01-series.html": "73ace885d7513372",
+    "pages/fourier-02-modes.html": "e2d3a17d760fa14e",
+    "pages/fourier-03-spectrum.html": "55cd2d23358e42db",
+    "pages/fourier-04-convolution.html": "db330639c7293c70",
+    "pages/fourier-05-fft.html": "c6d02680d2ddf74c",
+    "pages/guide-00-python.html": "c81621bb5777dbb9",
+    "pages/laplace-01-transform.html": "5be7a2d8517d93f7",
+    "pages/laplace-02-rules.html": "1d92a1f8fdc9c98b",
+    "pages/laplace-03-inverse.html": "0e2e63deaa2a6cef",
+    "pages/laplace-04-impulse.html": "6387781ce89d2304",
+    "pages/laplace-05-response.html": "9e88226444519f09",
+    "pages/laplace-06-filters.html": "1b17b4f3f7c69612"
   }
 }

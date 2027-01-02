@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3 – Fra brøker til løsninger – IMAA2012 · Ålesund</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav-074134da4dfbf399/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav-074134da4dfbf399/headroom.min.js"></script>
+<script src="../site_libs/clipboard-45ff1f442f789392/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/fuse.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/laplace-04-impulse.html" rel="next">
+<link href="../pages/laplace-02-rules.html" rel="prev">
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/popper.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/anchor.min.js"></script>
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-7aa17805ddca41d3ddedb71f7e2badce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0-c98084263b363fe3/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0-265e8a0f8eb65ba1/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0-1c742205d1ddd46c/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0-f53350ff5d03db7f/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0-ac853f1e33aa1e10/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0-eb1c88b3ac620f3a/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0-a6a23c7707da82da/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js?v=081ecc70e5813a71"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\na = 1\nt = np.linspace(0, 6, 301)\ny = t*np.exp(-a*t)\ndy = (1-a*t)*np.exp(-a*t)\nintegral = (1-(1+a*t)*np.exp(-a*t))/a**2\navvik = dy + 2*y + integral - 1\nprint(\"Startverdi:\", y[0])\nprint(\"Største absolutte avvik:\", np.max(np.abs(avvik)))\nfig, ax = plt.subplots()\nax.plot(t, y, label=\"Forslag til løsning\")\nax.plot(t, avvik, label=\"Venstre side minus høyre side\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"Funksjonsverdi\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"2c896413f2eb8993","ctm-store-id":"laplace-inverse-solution-check","ctm-store-save":true,"ctm-store-source":"89552d123a44fcf5","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Prøv løsningen i den opprinnelige ligningen\nDen deriverte er \\((1-t)e^{-t}\\) og integralet er \\(1-(t+1)e^{-t}\\). Samler vi leddene med \\(e^{-t}\\), står det \\(1-t+2t-(t+1)=0\\) foran eksponentialfunksjonen. Da er høyre side 1 som ønsket, og \\(y(0)=0\\).\nEndre a i koden. Hvilken del av kontrollen oppdager at du har endret løsningen? Her er \\(a>0\\), og integralet av \\(t e^{-at}\\) er regnet ut fra 0 til \\(t\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-inverse-solution-check","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-inverse-solution-check","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 4, 401)\nz = -2 + 3j\nB = -0.5 - 1j\nkomplekst_ledd = B*np.exp(z*t)\npar = 2 + komplekst_ledd + np.conj(komplekst_ledd)\nreell = 2 + np.exp(-2*t)*(-np.cos(3*t)+2*np.sin(3*t))\nprint(\"Største avvik:\", np.max(np.abs(par-reell)))\nfig, ax = plt.subplots()\nax.plot(t, reell, label=\"Sinus og cosinus\")\nax.plot(t[::20], par.real[::20], \"o\", label=\"Konjugert par\")\nax.set(xlabel=\"Tid (s)\", ylabel=\"f(t)\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"19162c27e483b300","ctm-store-id":"laplace-inverse-complex-poles","ctm-store-save":true,"ctm-store-source":"56ae9465ff6e3995","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"To andre veier til samme kurve\nVi kan også foreslå formen på svaret direkte fra polene. Vi setter\n\\[\nf(t)=a+e^{-2t}\\bigl(b\\cos(3t)+c\\sin(3t)\\bigr).\n\\]\nDa er\n\\[\nF(s)=\\frac as+\\frac{b(s+2)+3c}{D}.\n\\]\nSammenlign tellerne etter å ha ganget med \\(sD\\). Ligningene \\(a+b=1\\), \\(4a+2b+3c=12\\) og \\(13a=26\\) gir \\((a,b,c)=(2,-1,2)\\).\nEn tredje mulighet er å bruke de to komplekse polene hver for seg. La \\(z=-2+3j\\) og \\(B_1=-1/2-j\\). En strek over et tall betyr komplekskonjugering, altså å snu fortegnet på imaginærdelen. Da blir\n\\[\n\\begin{aligned}\nF(s)&=\\frac2s+\\frac{B_1}{s-z}+\\frac{\\overline{B_1}}{s-\\bar z},\\\\\nf(t)&=2+B_1 e^{zt}+\\overline{B_1}e^{\\bar zt}.\n\\end{aligned}\n\\]\nHvordan fikk vi \\(B_1\\)? Her er \\(D=(s-z)(s-\\bar z)\\). Gang leddet \\((-s+4)/D\\) med \\(s-z\\) og sett \\(s=z\\) etter forkorting. Da får vi \\(B_1=(-z+4)/(z-\\bar z)\\). I \\(f(t)\\) er de to siste leddene konjugerte for reell tid \\(t\\). Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som 1j.\nt[::20] velger hvert tjuende tidspunkt fra det første. Vi velger de samme plassene i par.real for å tegne punktene oppå kurven."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-inverse-complex-poles","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-inverse-complex-poles","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nimport math\n\n# Y(s) = (2s^2+7s+9)/(s(s+1)(s+3)) fra fane 3.2\ndef delbrok_koeff(p, q, r):\n    # Ganger vi Y med s+p, står s+q og s+r igjen i nevneren.\n    s = p\n    return (2*s**2 + 7*s + 9)/((s+q)*(s+r))\n\nk0 = delbrok_koeff(0, 1, 3)\nk1 = delbrok_koeff(1, 0, 3)\nk3 = delbrok_koeff(3, 0, 1)\n\ndef delbrok_y(t):\n    return k0 + k1*math.exp(-t) + k3*math.exp(-3*t)\n\nprint(\"Koeffisienter:\", k0, k1, k3)\nprint(\"y(0) =\", delbrok_y(0))\nprint(\"y'(0) =\", -k1 - 3*k3)\nprint(f\"y(10) = {delbrok_y(10):.3f}\")","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"594470a5f26ed510","ctm-store-id":"laplace-inverse-debug","ctm-store-save":true,"ctm-store-source":"4042d4b7513089e9","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En løsning som starter feil\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nProgrammet spalter \\(Y(s)=(2s^2+7s+9)/(s(s+1)(s+3))\\) fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i \\(y(0)=2\\) med stigning \\(y'(0)=-1\\) og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise \\(y(0)=0\\) og \\(y'(0)=0\\)."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-inverse-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-inverse-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Programmet spalter Y(s)=(2s^2+7s+9)/(s(s+1)(s+3)) fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i y(0)=2 med stigning y'(0)=-1 og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise y(0)=0 og y'(0)=0. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
+<link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-03-inverse.html" data-version="0e2e63deaa2a6cef" data-build="1798904374553"></script>
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-03-inverse.html">3 – Fra brøker til løsninger</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAA2012 · Ålesund</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matematikkverksted</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Laplacetransformasjon</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-01-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-02-rules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-03-inverse.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-04-impulse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-05-response.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-06-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. I åpne forsøk skal du følge studentens valg og godta ulike metoder. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Ta utgangspunkt i ett punkt eller intervall i forsøket. Spør hva studenten venter å se der, med enhet. Hvis koden bare inneholder pass i en funksjon, spør hva den skal gi tilbake i prøven."},{"step-prompt":"Foreslå én liten endring studenten kan prøve i Python. Spør hva som bør endre seg i utskriften eller figuren, og hva som bør stå stille. La studenten skrive endringen."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Be studenten sammenligne to forsøk. Spør hvilken endring i målingene eller antakelsene som kan få studenten til å endre anbefalingen. La studenten velge en kontroll."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]},"discrete-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar på norsk bokmål. Hjelp studenten med ett matematisk steg om gangen. Ta utgangspunkt i studentens egne forsøk. Ikke gi fasit, ferdig kode eller et fullstendig bevis. Ikke påstå at du har kjørt koden.","steps":[{"step-prompt":"Be studenten velge ett lite tilfelle og forutsi resultatet for hånd."},{"step-prompt":"Knytt ett symbol i modellen til en verdi i programmet. Spør om modellen dekker alle tillatte tilfeller."},{"step-prompt":"Foreslå å endre én betingelse og lete etter et moteksempel."},{"step-prompt":"Be studenten skille mellom det forsøket viser og det som trenger et generelt argument. Spør hva som mangler i begrunnelsen."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imaa2012"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-03-inverse.html">3 – Fra brøker til løsninger</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">3 – Fra brøker til løsninger</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Når vi har transformert en ligning, kan vi ofte løse den ved å flytte ledd og dele. Men svaret er en funksjon av <span class="math inline">\(s\)</span>. Hvordan får vi tilbake en kurve vi kan tegne mot tiden?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">3.1 Fra ligning til brøk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">3.2 Ulike poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">3.3 Gjentatte poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">3.4 Komplekse poler</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">3.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="fractions" class="ctm-tab-target">
+
+</div>
+<section id="derivert-og-integral-i-samme-ligning" class="level3">
+<h3 class="anchored" data-anchor-id="derivert-og-integral-i-samme-ligning">Derivert og integral i samme ligning</h3>
+<p>Vi skal finne en funksjon <span class="math inline">\(y\)</span> med <span class="math inline">\(y(0)=0\)</span> som oppfyller</p>
+<p><span class="math display">\[
+y'(t)+2y(t)+\int_0^t y(\tau)\,d\tau=1.
+\]</span></p>
+<p>Ligningen beskriver for eksempel strømmen <span class="math inline">\(y\)</span> i ampere når en kilde på 1 V kobles inn ved <span class="math inline">\(t=0\)</span> i en seriekrets med <span class="math inline">\(L=1\)</span> H, <span class="math inline">\(R=2\,\Omega\)</span> og en uladet kondensator med <span class="math inline">\(C=1\)</span> F.</p>
+<p>Skriv <span class="math inline">\(Y=\mathcal L\{y\}\)</span>. Den deriverte gir <span class="math inline">\(sY\)</span> fordi startverdien er null. Integralet gir <span class="math inline">\(Y/s\)</span>, og konstanten på høyre side gir <span class="math inline">\(1/s\)</span>. Nå står alle ledd med <span class="math inline">\(Y\)</span> på samme side.</p>
+<p><span class="math display">\[
+\begin{aligned}
+(s+2+1/s)Y&amp;=1/s,\\
+(s^2+2s+1)Y&amp;=1,\\
+Y(s)&amp;=\frac{1}{(s+1)^2}.
+\end{aligned}
+\]</span></p>
+<p>Les <a href="../pages/laplace-01-transform.html#pairs">tabellen</a> fra høyre mot venstre. Raden med <span class="math inline">\(t^n e^{-at}\)</span> passer med <span class="math inline">\(n=1\)</span> og <span class="math inline">\(a=1\)</span>. Dermed er <span class="math inline">\(y(t)=t e^{-t}\)</span>. Vi skriver <span class="math inline">\(y=\mathcal L^{-1}\{Y\}\)</span>. For kontinuerlige løsninger bestemmer transformen tidsfunksjonen entydig. I et hopp må vi i tillegg velge verdien i selve punktet.</p>
+</section>
+<section id="prøv-løsningen-i-den-opprinnelige-ligningen" class="level3">
+<h3 class="anchored" data-anchor-id="prøv-løsningen-i-den-opprinnelige-ligningen">Prøv løsningen i den opprinnelige ligningen</h3>
+<p>Den deriverte er <span class="math inline">\((1-t)e^{-t}\)</span> og integralet er <span class="math inline">\(1-(t+1)e^{-t}\)</span>. Samler vi leddene med <span class="math inline">\(e^{-t}\)</span>, står det <span class="math inline">\(1-t+2t-(t+1)=0\)</span> foran eksponentialfunksjonen. Da er høyre side 1 som ønsket, og <span class="math inline">\(y(0)=0\)</span>.</p>
+<p>Endre <code>a</code> i koden. Hvilken del av kontrollen oppdager at du har endret løsningen? Her er <span class="math inline">\(a&gt;0\)</span>, og integralet av <span class="math inline">\(t e^{-at}\)</span> er regnet ut fra 0 til <span class="math inline">\(t\)</span>.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="distinct-poles" class="ctm-tab-target">
+
+</div>
+<section id="to-startverdier" class="level3">
+<h3 class="anchored" data-anchor-id="to-startverdier">To startverdier</h3>
+<p>La <span class="math inline">\(y''+4y'+3y=9\)</span> med <span class="math inline">\(y(0)=2\)</span> og <span class="math inline">\(y'(0)=-1\)</span>. Husk begge startverdiene når du transformerer <span class="math inline">\(y''\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+9/s={}&amp;(s^2Y-2s+1)\\
+&amp;+4(sY-2)+3Y.
+\end{aligned}
+\]</span></p>
+<p>Samle leddene med <span class="math inline">\(Y\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+(s^2+4s+3)Y&amp;=9/s+2s+7.
+\end{aligned}
+\]</span></p>
+<p>Leddet <span class="math inline">\(9/s\)</span> kommer fra påvirkningen. Resten av høyre side kommer fra startverdiene. Deler vi på <span class="math inline">\(s^2+4s+3=(s+1)(s+3)\)</span> og samler til én brøk, får vi</p>
+<p><span class="math display">\[
+Y(s)=\frac{2s^2+7s+9}{s(s+1)(s+3)}.
+\]</span></p>
+</section>
+<section id="delbrøkoppspalting" class="level3">
+<h3 class="anchored" data-anchor-id="delbrøkoppspalting">Delbrøkoppspalting</h3>
+<p>Etter at felles faktorer er forkortet, kaller vi røttene i nevneren <strong>poler</strong> og røttene i telleren <strong>nullpunkter</strong>. Her er polene <span class="math inline">\(0,-1,-3\)</span>. Vi prøver ett ledd for hver pol.</p>
+<p><span class="math display">\[
+Y(s)=\frac As+\frac B{s+1}+\frac C{s+3}.
+\]</span></p>
+<p>Gang med fellesnevneren. Nå har vi en likhet mellom polynomer som gjelder for alle <span class="math inline">\(s\)</span>, også der den opprinnelige brøken ikke var definert.</p>
+<p><span class="math display">\[
+\begin{aligned}
+2s^2+7s+9={}&amp;A(s+1)(s+3)\\
+&amp;+Bs(s+3)+Cs(s+1).
+\end{aligned}
+\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Velg</th>
+<th style="text-align: left;">Ligningen som står igjen</th>
+<th style="text-align: left;">Koeffisient</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s=0\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3A=9\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(A=3\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s=-1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-2B=4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(B=-2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s=-3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(6C=6\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(C=1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Dermed blir <span class="math inline">\(y(t)=3-2e^{-t}+e^{-3t}\)</span>. Kontroller <span class="math inline">\(3-2+1=2\)</span> og <span class="math inline">\(2-3=-1\)</span>. Etter lang tid er begge eksponentialleddene små, og løsningen nærmer seg 3.</p>
+</section>
+<section id="mønsteret" class="level3">
+<h3 class="anchored" data-anchor-id="mønsteret">Mønsteret</h3>
+<p>En brøk med tellergrad <span class="math inline">\(m\)</span> lavere enn nevnergrad <span class="math inline">\(n\)</span> kan skrives på formen</p>
+<p><span class="math display">\[
+F(s)=K\frac{\prod_{i=1}^m(s+r_i)}{\prod_{i=1}^n(s+p_i)}.
+\]</span></p>
+<p>Etter forkorting er <span class="math inline">\(K\)</span> forholdet mellom koeffisientene foran de høyeste potensene i telleren og nevneren. Tallene <span class="math inline">\(r_i\)</span> og <span class="math inline">\(p_i\)</span> kan være komplekse. Her betyr <span class="math inline">\(\prod\)</span> at vi ganger sammen faktorene. Nullpunktene er <span class="math inline">\(-r_i\)</span> og polene <span class="math inline">\(-p_i\)</span>. Når polene er ulike, blir</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)&amp;=\sum_{i=1}^n\frac{A_i}{s+p_i},\\
+f(t)&amp;=\sum_{i=1}^n A_i e^{-p_i t}.
+\end{aligned}
+\]</span></p>
+<p>Hvis tellergraden er minst like stor som nevnergraden, starter vi med polynomdivisjon. I <a href="../pages/laplace-04-impulse.html#dirac">kapittel 4</a> ser vi hva et konstant ledd da betyr.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="repeated-poles" class="ctm-tab-target">
+
+</div>
+<section id="hvor-blir-det-av-de-ekstra-faktorene" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-blir-det-av-de-ekstra-faktorene">Hvor blir det av de ekstra faktorene?</h3>
+<p>En pol <span class="math inline">\(-p\)</span> av orden <span class="math inline">\(n\)</span> betyr at nevneren har faktoren <span class="math inline">\((s+p)^n\)</span>. Ta med alle potensene fra 1 til <span class="math inline">\(n\)</span> i oppspaltingen. Hvert ledd har sitt eget transformpar,</p>
+<p><span class="math display">\[
+\frac{A_k}{(s+p)^k}
+\longleftrightarrow
+\frac{A_k}{(k-1)!}t^{k-1}e^{-pt}.
+\]</span></p>
+<p>Som eksempel tar vi</p>
+<p><span class="math display">\[
+F(s)=\frac{2s^2+3}{s(s+1)^3}.
+\]</span></p>
+<p>Polen <span class="math inline">\(-1\)</span> forekommer tre ganger. Derfor skriver vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)={}&amp;\frac As+\frac B{s+1}\\
+&amp;+\frac C{(s+1)^2}+\frac D{(s+1)^3}.
+\end{aligned}
+\]</span></p>
+<p>Etter multiplikasjon med fellesnevneren får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+2s^2+3={}&amp;A(s+1)^3+Bs(s+1)^2\\
+&amp;+Cs(s+1)+Ds.
+\end{aligned}
+\]</span></p>
+<p>Ved <span class="math inline">\(s=0\)</span> får vi <span class="math inline">\(A=3\)</span>. Ved <span class="math inline">\(s=-1\)</span> får vi <span class="math inline">\(-D=5\)</span>. For å finne de to siste tallene kan vi sammenligne koeffisientene foran like potenser av <span class="math inline">\(s\)</span>.</p>
+<ul>
+<li>Foran <span class="math inline">\(s^3\)</span> får vi <span class="math inline">\(A+B=0\)</span>, altså <span class="math inline">\(B=-3\)</span>.</li>
+<li>Foran <span class="math inline">\(s^2\)</span> får vi <span class="math inline">\(3A+2B+C=2\)</span>, altså <span class="math inline">\(C=-1\)</span>.</li>
+</ul>
+<p>Sett inn og les av hvert ledd. Legg særlig merke til faktoren <span class="math inline">\(2!\)</span> under <span class="math inline">\(D\)</span>.</p>
+<p><span class="math display">\[
+f(t)=3-\left(3+t+\frac52 t^2\right)e^{-t}.
+\]</span></p>
+</section>
+<section id="en-regnehjelp-for-potensene" class="level3">
+<h3 class="anchored" data-anchor-id="en-regnehjelp-for-potensene">En regnehjelp for potensene</h3>
+<p>I <span class="math inline">\((s+1)^3=s^3+3s^2+3s+1\)</span> er tallene <span class="math inline">\(1,3,3,1\)</span> en rad i Pascals trekant. Start med 1. Hver ny rad har 1 ytterst på begge sider. Inni raden legger du sammen de to tallene rett over plassen. Dette gir koeffisientene i binomialformelen</p>
+<p><span class="math display">\[
+\begin{aligned}
+(a+b)^n&amp;=\sum_{k=0}^n\binom nk a^{n-k}b^k,\\
+\binom nk&amp;=\frac{n!}{k!(n-k)!}.
+\end{aligned}
+\]</span></p>
+<p>For eksempel gir femte potens</p>
+<p><span class="math display">\[
+\begin{aligned}
+(x+1)^5={}&amp;x^5+5x^4+10x^3\\
+&amp;+10x^2+5x+1.
+\end{aligned}
+\]</span></p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="complex-poles" class="ctm-tab-target">
+
+</div>
+<section id="behold-andregradsfaktoren" class="level3">
+<h3 class="anchored" data-anchor-id="behold-andregradsfaktoren">Behold andregradsfaktoren</h3>
+<p>Hvordan kjenner vi igjen en svingning i en brøk? Se på</p>
+<p><span class="math display">\[
+F(s)=\frac{s^2+12s+26}{s(s^2+4s+13)}.
+\]</span></p>
+<p>Siden <span class="math inline">\(s^2+4s+13=(s+2)^2+3^2\)</span>, er polene <span class="math inline">\(0\)</span> og <span class="math inline">\(-2\pm 3j\)</span>. Vi kan holde regningen reell ved å bruke en lineær teller over andregradsfaktoren.</p>
+<p><span class="math display">\[
+F(s)=\frac As+\frac{Bs+C}{s^2+4s+13}.
+\]</span></p>
+<p>Gang med fellesnevneren. Konstantleddet gir <span class="math inline">\(13A=26\)</span>, leddet med <span class="math inline">\(s^2\)</span> gir <span class="math inline">\(A+B=1\)</span> og leddet med <span class="math inline">\(s\)</span> gir <span class="math inline">\(4A+C=12\)</span>. Da er <span class="math inline">\(A=2\)</span>, <span class="math inline">\(B=-1\)</span> og <span class="math inline">\(C=4\)</span>. Skriv <span class="math inline">\(-s+4=-(s+2)+6\)</span>. Med <span class="math inline">\(D=(s+2)^2+3^2\)</span> får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)&amp;=\frac2s-\frac{s+2}D+2\frac3D,\\
+f(t)&amp;=2+e^{-2t}\bigl(-\cos(3t)+2\sin(3t)\bigr).
+\end{aligned}
+\]</span></p>
+<p>Realdelen <span class="math inline">\(-2\)</span> bestemmer hvor raskt svingningen avtar. Tallet 3 gir vinkelfrekvensen.</p>
+</section>
+<section id="to-andre-veier-til-samme-kurve" class="level3">
+<h3 class="anchored" data-anchor-id="to-andre-veier-til-samme-kurve">To andre veier til samme kurve</h3>
+<p>Vi kan også foreslå formen på svaret direkte fra polene. Vi setter</p>
+<p><span class="math display">\[
+f(t)=a+e^{-2t}\bigl(b\cos(3t)+c\sin(3t)\bigr).
+\]</span></p>
+<p>Da er</p>
+<p><span class="math display">\[
+F(s)=\frac as+\frac{b(s+2)+3c}{D}.
+\]</span></p>
+<p>Sammenlign tellerne etter å ha ganget med <span class="math inline">\(sD\)</span>. Ligningene <span class="math inline">\(a+b=1\)</span>, <span class="math inline">\(4a+2b+3c=12\)</span> og <span class="math inline">\(13a=26\)</span> gir <span class="math inline">\((a,b,c)=(2,-1,2)\)</span>.</p>
+<p>En tredje mulighet er å bruke de to komplekse polene hver for seg. La <span class="math inline">\(z=-2+3j\)</span> og <span class="math inline">\(B_1=-1/2-j\)</span>. En strek over et tall betyr komplekskonjugering, altså å snu fortegnet på imaginærdelen. Da blir</p>
+<p><span class="math display">\[
+\begin{aligned}
+F(s)&amp;=\frac2s+\frac{B_1}{s-z}+\frac{\overline{B_1}}{s-\bar z},\\
+f(t)&amp;=2+B_1 e^{zt}+\overline{B_1}e^{\bar zt}.
+\end{aligned}
+\]</span></p>
+<p>Hvordan fikk vi <span class="math inline">\(B_1\)</span>? Her er <span class="math inline">\(D=(s-z)(s-\bar z)\)</span>. Gang leddet <span class="math inline">\((-s+4)/D\)</span> med <span class="math inline">\(s-z\)</span> og sett <span class="math inline">\(s=z\)</span> etter forkorting. Da får vi <span class="math inline">\(B_1=(-z+4)/(z-\bar z)\)</span>. I <span class="math inline">\(f(t)\)</span> er de to siste leddene konjugerte for reell tid <span class="math inline">\(t\)</span>. Når vi legger dem sammen, forsvinner imaginærdelene. Prøv å sammenligne de to uttrykkene i Python. Der skrives den imaginære enheten som <code>1j</code>.</p>
+<p><code>t[::20]</code> velger hvert tjuende tidspunkt fra det første. Vi velger de samme plassene i <code>par.real</code> for å tegne punktene oppå kurven.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I <a href="#debugging">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<section id="en-enkel-pol" class="level4">
+<h4 class="anchored" data-anchor-id="en-enkel-pol">1. En enkel pol</h4>
+<p>Hver enkel pol gir ett ledd i løsningen. I fane 3.2 ga for eksempel polen <span class="math inline">\(-1\)</span> leddet <span class="math inline">\(-2e^{-t}\)</span>. Fullfør <code>ledd(A, p, t)</code> slik at den returnerer verdien av <span class="math inline">\(Ae^{-pt}\)</span> som et tall. Det er den inverse transformen av <span class="math inline">\(A/(s+p)\)</span>, fra raden med <span class="math inline">\(e^{-at}\)</span> i <a href="../pages/laplace-01-transform.html#pairs">tabellen i fane 1.2</a>. Polen er <span class="math inline">\(-p\)</span>. Bruk <code>math.exp</code>. Her er <span class="math inline">\(p\ge 0\)</span> og <span class="math inline">\(t\ge 0\)</span>. For eksempel skal <code>ledd(3, 2, 0.5)</code> gi <span class="math inline">\(3e^{-1}\approx 1{,}104\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-inverse-simple-pole" data-ctm-runtime-id="ctm-block-3" data-ctm-source="06e3721fc1c3ea80" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"En enkel pol","feedbackContext":{"mode":"auto","refs":"auto","text":"1. En enkel pol\nHver enkel pol gir ett ledd i løsningen. I fane 3.2 ga for eksempel polen \\(-1\\) leddet \\(-2e^{-t}\\). Fullfør ledd(A, p, t) slik at den returnerer verdien av \\(Ae^{-pt}\\) som et tall. Det er den inverse transformen av \\(A/(s+p)\\), fra raden med \\(e^{-at}\\) i tabellen i fane 1.2. Polen er \\(-p\\). Bruk math.exp. Her er \\(p\\ge 0\\) og \\(t\\ge 0\\). For eksempel skal ledd(3, 2, 0.5) gi \\(3e^{-1}\\approx 1{,}104\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-inverse-simple-pole","learnerLevel":"","policySelection":{"exercise":"laplace-inverse-simple-pole","name":""},"save":true,"showTestHints":true,"source":"06e3721fc1c3ea80","starter":"import math\n\ndef ledd(A, p, t):\n    # Bruk formelen og returner tallet.\n    pass","storeId":"laplace-inverse-simple-pole","task":"\"Hver enkel pol gir ett ledd i løsningen. I fane 3.2 ga for eksempel polen -1 leddet -2e^(-t). Fullfør ledd(A, p, t) slik at den returnerer verdien av A·e^(-p·t) som et tall. Det er den inverse transformen av A/(s+p), fra raden med e^(-at) i tabellen i fane 1.2. Polen er -p. Bruk math.exp. Her er p ≥ 0 og t ≥ 0. For eksempel skal ledd(3, 2, 0.5) gi 3e^(-1) ≈ 1,104.\"","tests":"check(ledd(3, 2, 0.5), 1.103638323514327, 'ledd(3, 2, 0.5) skal gi 3e^(-1) ≈ 1.104. Polen er -p, så eksponenten er -p·t, med minus og med både p og t.')\ncheck(ledd(-2, 1, 1), -0.7357588823428847, 'ledd(-2, 1, 1) skal gi -2e^(-1) ≈ -0.7358. Det er leddet -2e^(-t) fra fane 3.2 ved t = 1.')\nall((check(v, forventet, 'Ved t = 0 er e^0 = 1. Derfor skal ledd(2, 1, 0) gi 2 og ledd(-1, 0.5, 0) gi -1. Husk faktoren A foran.') for v, forventet in ((ledd(2, 1, 0), 2), (ledd(-1, 0.5, 0), -1), (ledd(5, 3, 0), 5))))\ncheck(ledd(-1, 0.5, 2), -0.36787944117144233, 'ledd(-1, 0.5, 2) skal gi -e^(-0.5·2) = -e^(-1) ≈ -0.3679.')\nall((check(v, forventet, 'ledd(4, 2, 0.25) skal gi 4e^(-0.5) ≈ 2.426, og ledd(3, 0, 5) skal gi 3. Polen 0 gir et konstant ledd, som 3/s i fane 3.2.') for v, forventet in ((ledd(4, 2, 0.25), 2.4261226388505337), (ledd(3, 0, 5), 3))))"});
+</script>
+</section>
+<section id="summen-av-leddene" class="level4">
+<h4 class="anchored" data-anchor-id="summen-av-leddene">2. Summen av leddene</h4>
+<p>Når polene er ulike, er tidsfunksjonen en sum med ett ledd for hver pol. Fra fane 3.2 har vi</p>
+<p><span class="math display">\[
+F(s)=\sum_i\frac{A_i}{s+p_i},\qquad f(t)=\sum_i A_ie^{-p_it}.
+\]</span></p>
+<p>Fullfør <code>tidsfunksjon(A, p, t)</code> slik at den returnerer <span class="math inline">\(f(t)\)</span> som et tall. Her er <code>A</code> en liste med koeffisientene <span class="math inline">\(A_i\)</span>, og <code>p</code> er en like lang liste med tallene <span class="math inline">\(p_i\)</span>. Her er alle koeffisientene og polene reelle. Polene er altså <span class="math inline">\(-p_i\)</span>. Lag en variabel for summen som starter på 0. Gå gjennom plassene med <code>for i in range(len(A)):</code>, og legg til leddet <span class="math inline">\(A_ie^{-p_it}\)</span> for hver plass. Bruk <code>math.exp</code>. Returner summen etter løkken. For eksempel gir løsningen <span class="math inline">\(y(t)=3-2e^{-t}+e^{-3t}\)</span> fra fane 3.2 listene <code>A = [3, -2, 1]</code> og <code>p = [0, 1, 3]</code>. Da skal <code>tidsfunksjon([3, -2, 1], [0, 1, 3], 0)</code> gi startverdien <span class="math inline">\(3-2+1=2\)</span>. Ved <span class="math inline">\(t=1\)</span> skal svaret bli <span class="math inline">\(3-2e^{-1}+e^{-3}\approx 2{,}314\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-inverse-time-function" data-ctm-runtime-id="ctm-block-4" data-ctm-source="fb81dad555302b5a" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Summen av leddene","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Summen av leddene\nNår polene er ulike, er tidsfunksjonen en sum med ett ledd for hver pol. Fra fane 3.2 har vi\n\\[\nF(s)=\\sum_i\\frac{A_i}{s+p_i},\\qquad f(t)=\\sum_i A_ie^{-p_it}.\n\\]\nFullfør tidsfunksjon(A, p, t) slik at den returnerer \\(f(t)\\) som et tall. Her er A en liste med koeffisientene \\(A_i\\), og p er en like lang liste med tallene \\(p_i\\). Her er alle koeffisientene og polene reelle. Polene er altså \\(-p_i\\). Lag en variabel for summen som starter på 0. Gå gjennom plassene med for i in range(len(A)):, og legg til leddet \\(A_ie^{-p_it}\\) for hver plass. Bruk math.exp. Returner summen etter løkken. For eksempel gir løsningen \\(y(t)=3-2e^{-t}+e^{-3t}\\) fra fane 3.2 listene A = [3, -2, 1] og p = [0, 1, 3]. Da skal tidsfunksjon([3, -2, 1], [0, 1, 3], 0) gi startverdien \\(3-2+1=2\\). Ved \\(t=1\\) skal svaret bli \\(3-2e^{-1}+e^{-3}\\approx 2{,}314\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-inverse-time-function","learnerLevel":"","policySelection":{"exercise":"laplace-inverse-time-function","name":""},"save":true,"showTestHints":true,"source":"fb81dad555302b5a","starter":"import math\n\ndef tidsfunksjon(A, p, t):\n    # Start med summen 0.\n    # Gå gjennom alle plassene og legg til ett ledd for hver pol.\n    # Returner summen etter løkken.\n    pass","storeId":"laplace-inverse-time-function","task":"\"Når polene er ulike, er tidsfunksjonen en sum med ett ledd for hver pol. Fra fane 3.2 har vi F(s) = sum av A_i/(s+p_i) og f(t) = sum av A_i·e^(-p_i·t). Fullfør tidsfunksjon(A, p, t) slik at den returnerer f(t) som et tall. Her er A en liste med koeffisientene A_i, og p er en like lang liste med tallene p_i. Her er alle koeffisientene og polene reelle. Polene er altså -p_i. Lag en variabel for summen som starter på 0. Gå gjennom plassene med for i in range(len(A)):, og legg til leddet A_i·e^(-p_i·t) for hver plass. Bruk math.exp. Returner summen etter løkken. For eksempel gir løsningen y(t) = 3 - 2e^(-t) + e^(-3t) fra fane 3.2 listene A = [3, -2, 1] og p = [0, 1, 3]. Da skal tidsfunksjon([3, -2, 1], [0, 1, 3], 0) gi startverdien 3 - 2 + 1 = 2. Ved t = 1 skal svaret bli 3 - 2e^(-1) + e^(-3) ≈ 2,314.\"","tests":"check(tidsfunksjon([3, -2, 1], [0, 1, 3], 0), 2, 'tidsfunksjon([3, -2, 1], [0, 1, 3], 0) skal gi 3 - 2 + 1 = 2, startverdien y(0) fra fane 3.2. Ved t = 0 er hver eksponentialfunksjon lik 1. Legger du til alle leddene, og står return etter løkken, ikke inni den?')\ncheck(tidsfunksjon([3, -2, 1], [0, 1, 3], 1), 2.3140281860249794, 'tidsfunksjon([3, -2, 1], [0, 1, 3], 1) skal gi 3 - 2e^(-1) + e^(-3) ≈ 2.314. Polen -p[i] gir leddet A[i]·e^(-p[i]·t), med minus i eksponenten.')\ncheck(tidsfunksjon([1, -1], [1, 2], 0.5), 0.2386512185411911, 'tidsfunksjon([1, -1], [1, 2], 0.5) skal gi e^(-0.5) - e^(-1) ≈ 0.2387. Listene kan ha et annet antall ledd enn tre.')\nall((check(v, forventet, 'tidsfunksjon([5], [2], 0.1) skal gi 5e^(-0.2) ≈ 4.094, og tidsfunksjon([2, 0.5, -1, 4], [0.5, 1, 2, 4], 0.25) skal gi ≈ 3.019. Bruk len(A), så løkken virker for alle lengder.') for v, forventet in ((tidsfunksjon([5], [2], 0.1), 4.093653765389909), (tidsfunksjon([2, 0.5, -1, 4], [0.5, 1, 2, 4], 0.25), 3.0193813016780293))))\ncheck(tidsfunksjon([2, 0.5, -1, 4], [4, 2, 1, 0], 10), 3.9999546011008142, 'tidsfunksjon([2, 0.5, -1, 4], [4, 2, 1, 0], 10) skal gi omtrent 3.99995. Etter lang tid er leddene med p \u003e 0 små. Bare det siste leddet, med p = 0, er igjen, slik løsningen i fane 3.2 nærmer seg 3. Tar løkken med det siste leddet i listene?')"});
+</script>
+</section>
+<section id="dekk-til-en-pol" class="level4">
+<h4 class="anchored" data-anchor-id="dekk-til-en-pol">3. Dekk til en pol</h4>
+<p>I fane 3.2 finner vi koeffisientene ved å sette <span class="math inline">\(s\)</span> lik én pol om gangen. La nevneren være et produkt av faktorer <span class="math inline">\(s-q_j\)</span> med ulike reelle poler <span class="math inline">\(q_j\)</span>, og la <span class="math inline">\(N(s)\)</span> være telleren. Da er koeffisienten foran <span class="math inline">\(1/(s-q_i)\)</span></p>
+<p><span class="math display">\[
+A_i=\frac{N(q_i)}{\prod_{j\neq i}(q_i-q_j)}.
+\]</span></p>
+<p>Vi dekker altså til faktoren <span class="math inline">\(s-q_i\)</span> og setter <span class="math inline">\(s=q_i\)</span> i resten av brøken. Fullfør <code>dekk_til(N, poler, i)</code> slik at den returnerer <span class="math inline">\(A_i\)</span> som et tall. Her er <code>poler</code> en liste med minst to ulike poler, slik at <span class="math inline">\(q_j\)</span> er <code>poler[j]</code>. Tallet <code>i</code> er plassen til polen vi ser på. Python teller plassene fra 0. <code>N</code> er verdien <span class="math inline">\(N(q_i)\)</span> av telleren i denne polen. Lag en variabel <code>produkt</code> som starter på 1. Gå gjennom plassene <code>j</code> med en <code>for</code>-løkke over <code>range(len(poler))</code>. Hopp over <code>j == i</code> med en <code>if</code>, og gang ellers <code>produkt</code> med <code>poler[i] - poler[j]</code>. Returner til slutt <code>N</code> delt på produktet. For eksempel har <span class="math inline">\(Y(s)\)</span> i fane 3.2 polene <code>[0, -1, -3]</code> og telleren <span class="math inline">\(2s^2+7s+9\)</span>. For polen <span class="math inline">\(-1\)</span> på plass 1 er <span class="math inline">\(N(-1)=2-7+9=4\)</span>, og resten av nevneren er <span class="math inline">\((-1-0)(-1+3)=-2\)</span>. Derfor skal <code>dekk_til(4, [0, -1, -3], 1)</code> gi <span class="math inline">\(-2\)</span>. Det er <span class="math inline">\(B\)</span> i tabellen i fane 3.2.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-inverse-cover-up" data-ctm-runtime-id="ctm-block-5" data-ctm-source="ef57fea39b9eea67" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Dekk til en pol","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Dekk til en pol\nI fane 3.2 finner vi koeffisientene ved å sette \\(s\\) lik én pol om gangen. La nevneren være et produkt av faktorer \\(s-q_j\\) med ulike reelle poler \\(q_j\\), og la \\(N(s)\\) være telleren. Da er koeffisienten foran \\(1/(s-q_i)\\)\n\\[\nA_i=\\frac{N(q_i)}{\\prod_{j\\neq i}(q_i-q_j)}.\n\\]\nVi dekker altså til faktoren \\(s-q_i\\) og setter \\(s=q_i\\) i resten av brøken. Fullfør dekk_til(N, poler, i) slik at den returnerer \\(A_i\\) som et tall. Her er poler en liste med minst to ulike poler, slik at \\(q_j\\) er poler[j]. Tallet i er plassen til polen vi ser på. Python teller plassene fra 0. N er verdien \\(N(q_i)\\) av telleren i denne polen. Lag en variabel produkt som starter på 1. Gå gjennom plassene j med en for-løkke over range(len(poler)). Hopp over j == i med en if, og gang ellers produkt med poler[i] - poler[j]. Returner til slutt N delt på produktet. For eksempel har \\(Y(s)\\) i fane 3.2 polene [0, -1, -3] og telleren \\(2s^2+7s+9\\). For polen \\(-1\\) på plass 1 er \\(N(-1)=2-7+9=4\\), og resten av nevneren er \\((-1-0)(-1+3)=-2\\). Derfor skal dekk_til(4, [0, -1, -3], 1) gi \\(-2\\). Det er \\(B\\) i tabellen i fane 3.2."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-inverse-cover-up","learnerLevel":"","policySelection":{"exercise":"laplace-inverse-cover-up","name":""},"save":true,"showTestHints":true,"source":"ef57fea39b9eea67","starter":"def dekk_til(N, poler, i):\n    # Start med produktet 1.\n    # Gå gjennom alle de andre polene og gang inn én faktor for hver.\n    # Returner telleren delt på produktet.\n    pass","storeId":"laplace-inverse-cover-up","task":"\"I fane 3.2 finner vi koeffisientene ved å sette s lik én pol om gangen. La nevneren være et produkt av faktorer s - q_j med ulike reelle poler q_j, og la N(s) være telleren. Da er koeffisienten foran 1/(s - q_i) lik A_i = N(q_i) delt på produktet av (q_i - q_j) for alle j ulik i. Vi dekker altså til faktoren s - q_i og setter s = q_i i resten av brøken. Fullfør dekk_til(N, poler, i) slik at den returnerer A_i som et tall. Her er poler en liste med minst to ulike poler, slik at q_j er poler[j]. Tallet i er plassen til polen vi ser på. Python teller plassene fra 0. N er verdien N(q_i) av telleren i denne polen. Lag en variabel produkt som starter på 1. Gå gjennom plassene j med en for-løkke over range(len(poler)). Hopp over j == i med en if, og gang ellers produkt med poler[i] - poler[j]. Returner til slutt N delt på produktet. For eksempel har Y(s) i fane 3.2 polene [0, -1, -3] og telleren 2s^2 + 7s + 9. For polen -1 på plass 1 er N(-1) = 2 - 7 + 9 = 4, og resten av nevneren er (-1 - 0)(-1 + 3) = -2. Derfor skal dekk_til(4, [0, -1, -3], 1) gi -2. Det er B i tabellen i fane 3.2.\"","tests":"check(dekk_til(4, [0, -1, -3], 1), -2, 'dekk_til(4, [0, -1, -3], 1) skal gi 4/((-1 - 0)(-1 + 3)) = -2, som B i fane 3.2. Hopper du over polen selv, og trekker du hver av de andre polene fra poler[i]?')\nall((check(v, forventet, 'dekk_til(9, [0, -1, -3], 0) skal gi 9/((0 + 1)(0 + 3)) = 3, og dekk_til(6, [0, -1, -3], 2) skal gi 6/((-3 - 0)(-3 + 1)) = 1. Det er A og C i tabellen i fane 3.2.') for v, forventet in ((dekk_til(9, [0, -1, -3], 0), 3), (dekk_til(6, [0, -1, -3], 2), 1))))\nall((check(v, forventet, '1/((s + 1)(s + 3)) = 0.5/(s + 1) - 0.5/(s + 3). Derfor skal dekk_til(1, [-1, -3], 0) gi 1/(-1 + 3) = 0.5 og dekk_til(1, [-1, -3], 1) gi 1/(-3 + 1) = -0.5. Rekkefølgen i hver faktor er poler[i] - poler[j], og du deler N på produktet.') for v, forventet in ((dekk_til(1, [-1, -3], 0), 0.5), (dekk_til(1, [-1, -3], 1), -0.5))))\ncheck(dekk_til(12, [0, -1, -2, -4], 3), -0.5, 'dekk_til(12, [0, -1, -2, -4], 3) skal gi 12/((-4 - 0)(-4 + 1)(-4 + 2)) = -0.5. Ta med alle de andre polene, uansett hvor mange det er.')\nall((check(v, forventet, 'dekk_til(1, [-0.5, 1.5], 0) skal gi 1/(-0.5 - 1.5) = -0.5, og dekk_til(1, [-0.5, 1.5], 1) skal gi 1/(1.5 + 0.5) = 0.5. Svaret kan være et desimaltall, så del med /.') for v, forventet in ((dekk_til(1, [-0.5, 1.5], 0), -0.5), (dekk_til(1, [-0.5, 1.5], 1), 0.5))))"});
+</script>
+</section>
+<section id="gjentatte-poler" class="level4">
+<h4 class="anchored" data-anchor-id="gjentatte-poler">4. Gjentatte poler</h4>
+<p>En gjentatt pol gir flere ledd i løsningen. I fane 3.3 gir en pol <span class="math inline">\(-p\)</span> av orden <span class="math inline">\(n\)</span> ett ledd for hver potens <span class="math inline">\(k=1,\ldots,n\)</span> av <span class="math inline">\(s+p\)</span>. Hvert ledd har sitt eget transformpar,</p>
+<p><span class="math display">\[
+\frac{A_k}{(s+p)^k}\longleftrightarrow\frac{A_k}{(k-1)!}t^{k-1}e^{-pt}.
+\]</span></p>
+<p>Funksjonen <code>gjentatt_pol(A, p, t)</code> skal legge sammen disse leddene ved tiden <span class="math inline">\(t\ge 0\)</span> og returnere summen som et tall. Listen <code>A</code> inneholder <span class="math inline">\(A_1,\ldots,A_n\)</span>. Python teller plassene fra 0, så <span class="math inline">\(A_k\)</span> står på plass <code>A[k-1]</code>. Løkken går gjennom <span class="math inline">\(k=1,\ldots,n\)</span>, og <code>math.factorial(m)</code> gir <span class="math inline">\(m!\)</span>. Men koden gir feil svar. I fane 3.3 har <span class="math inline">\(F(s)\)</span> for eksempel leddene <span class="math inline">\(-3/(s+1)-1/(s+1)^2-5/(s+1)^3\)</span> for polen <span class="math inline">\(-1\)</span>. Da skal <code>gjentatt_pol([-3, -1, -5], 1, 1)</code> gi <span class="math inline">\((-3-1-\tfrac52)e^{-1}\approx-2{,}391\)</span>, men koden gir omtrent <span class="math inline">\(-1{,}594\)</span>. Også <code>gjentatt_pol([1], 2, 0)</code> blir feil. Koden gir 0, men <span class="math inline">\(1/(s+2)\)</span> gir <span class="math inline">\(e^{-2t}\)</span>, som er 1 ved <span class="math inline">\(t=0\)</span>. Endre linjen som regner ut <code>leddet</code>, slik at den følger transformparet over.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-inverse-repeated-pole" data-ctm-runtime-id="ctm-block-6" data-ctm-source="e31cbf771a47644e" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Gjentatte poler","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Gjentatte poler\nEn gjentatt pol gir flere ledd i løsningen. I fane 3.3 gir en pol \\(-p\\) av orden \\(n\\) ett ledd for hver potens \\(k=1,\\ldots,n\\) av \\(s+p\\). Hvert ledd har sitt eget transformpar,\n\\[\n\\frac{A_k}{(s+p)^k}\\longleftrightarrow\\frac{A_k}{(k-1)!}t^{k-1}e^{-pt}.\n\\]\nFunksjonen gjentatt_pol(A, p, t) skal legge sammen disse leddene ved tiden \\(t\\ge 0\\) og returnere summen som et tall. Listen A inneholder \\(A_1,\\ldots,A_n\\). Python teller plassene fra 0, så \\(A_k\\) står på plass A[k-1]. Løkken går gjennom \\(k=1,\\ldots,n\\), og math.factorial(m) gir \\(m!\\). Men koden gir feil svar. I fane 3.3 har \\(F(s)\\) for eksempel leddene \\(-3/(s+1)-1/(s+1)^2-5/(s+1)^3\\) for polen \\(-1\\). Da skal gjentatt_pol([-3, -1, -5], 1, 1) gi \\((-3-1-\\tfrac52)e^{-1}\\approx-2{,}391\\), men koden gir omtrent \\(-1{,}594\\). Også gjentatt_pol([1], 2, 0) blir feil. Koden gir 0, men \\(1/(s+2)\\) gir \\(e^{-2t}\\), som er 1 ved \\(t=0\\). Endre linjen som regner ut leddet, slik at den følger transformparet over."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-inverse-repeated-pole","learnerLevel":"","policySelection":{"exercise":"laplace-inverse-repeated-pole","name":""},"save":true,"showTestHints":true,"source":"e31cbf771a47644e","starter":"import math\n\ndef gjentatt_pol(A, p, t):\n    # A[0] er A_1, A[1] er A_2, og så videre.\n    summen = 0\n    for k in range(1, len(A) + 1):\n        leddet = A[k-1]*t**k/math.factorial(k)*math.exp(-p*t)\n        summen = summen + leddet\n    return summen","storeId":"laplace-inverse-repeated-pole","task":"\"En gjentatt pol gir flere ledd i løsningen. I fane 3.3 gir en pol -p av orden n ett ledd for hver potens k = 1, ..., n av s + p. Hvert ledd har sitt eget transformpar: A_k/(s+p)^k svarer til A_k/(k-1)! · t^(k-1) · e^(-pt). Funksjonen gjentatt_pol(A, p, t) skal legge sammen disse leddene ved tiden t ≥ 0 og returnere summen som et tall. Listen A inneholder A_1, ..., A_n. Python teller plassene fra 0, så A_k står på plass A[k-1]. Løkken går gjennom k = 1, ..., n, og math.factorial(m) gir m!. Men koden gir feil svar. I fane 3.3 har F(s) for eksempel leddene -3/(s+1) - 1/(s+1)^2 - 5/(s+1)^3 for polen -1. Da skal gjentatt_pol([-3, -1, -5], 1, 1) gi (-3 - 1 - 5/2)e^(-1) ≈ -2,391, men koden gir omtrent -1,594. Også gjentatt_pol([1], 2, 0) blir feil. Koden gir 0, men 1/(s+2) gir e^(-2t), som er 1 ved t = 0. Endre linjen som regner ut leddet, slik at den følger transformparet over.\"","tests":"check(gjentatt_pol([-3, -1, -5], 1, 1), -2.3912163676143754, 'gjentatt_pol([-3, -1, -5], 1, 1) skal gi (-3 - 1 - 5/2)·e^(-1) ≈ -2.391, som i fane 3.3. Hvilken potens av t og hvilket fakultet hører til 1/(s+p)^k? Sammenlign med transformparet.')\nall((check(v, forventet, 'Ved t = 0 skal bare leddet med A_1 bidra, så gjentatt_pol([-3, -1, -5], 1, 0) skal gi -3. En enkel pol gir A_1·e^(-pt), så gjentatt_pol([4], 0.5, 2) skal gi 4e^(-1) ≈ 1.472.') for v, forventet in ((gjentatt_pol([1], 2, 0), 1), (gjentatt_pol([-3, -1, -5], 1, 0), -3), (gjentatt_pol([4], 0.5, 2), 1.4715177646857693))))\ncheck(gjentatt_pol([0, 1], 1, 0.5), 0.3032653298563167, 'gjentatt_pol([0, 1], 1, 0.5) skal gi 0.5e^(-0.5) ≈ 0.3033. 1/(s+1)^2 gir t·e^(-t), som i fane 3.1, altså første potens av t for k = 2.')\nall((check(v, forventet, '6/(s+2)^4 gir 6/3!·t^3·e^(-2t) = t^3·e^(-2t). Derfor skal gjentatt_pol([0, 0, 0, 6], 2, 1) gi e^(-2) ≈ 0.1353.') for v, forventet in ((gjentatt_pol([0, 0, 0, 6], 2, 1), 0.1353352832366127), (gjentatt_pol([1, 1, 1, 1, 1], 1, 0.5), 0.9998278843700441))))\ncheck(gjentatt_pol([-3, -1, -5], 1, 2), -2.0300292485491904, 'gjentatt_pol([-3, -1, -5], 1, 2) skal gi (-3 - 2 - 5·2^2/2!)·e^(-2) = -15e^(-2) ≈ -2.030. Husk 2! under leddet med t^2.')"});
+</script>
+</section>
+<section id="et-komplekst-polpar" class="level4">
+<h4 class="anchored" data-anchor-id="et-komplekst-polpar">5. Et komplekst polpar</h4>
+<p>Et par komplekskonjugerte poler kan gi en svingning i løsningen. Den dempes når realdelen er negativ og har konstant amplitude når realdelen er null. Andregradsfaktoren <span class="math inline">\((s+a)^2+w^2\)</span> har de to komplekse polene <span class="math inline">\(z=-a+jw\)</span> og <span class="math inline">\(\bar z=-a-jw\)</span>. I fane 3.4 bruker vi dem hver for seg. Funksjonen <code>svingeledd(B, C, a, w, t)</code> skal regne ut den inverse transformen av</p>
+<p><span class="math display">\[
+\frac{Bs+C}{(s+a)^2+w^2}
+\]</span></p>
+<p>i alle tidspunktene i NumPy-arrayen <code>t</code>. Den skal returnere en NumPy-array med reelle tall, like lang som <code>t</code>. Her er <span class="math inline">\(a\ge 0\)</span> og <span class="math inline">\(w&gt;0\)</span>. Programmet regner som i fane 3.4. Det dekker til faktoren <span class="math inline">\(s-z\)</span> og setter <span class="math inline">\(s=z\)</span>. Det gir <span class="math inline">\(B_1=(Bz+C)/(z-\bar z)\)</span>. Tidsfunksjonen er da</p>
+<p><span class="math display">\[
+B_1e^{zt}+\overline{B_1}e^{\bar zt}.
+\]</span></p>
+<p>I Python skrives <span class="math inline">\(j\)</span> som <code>1j</code>, og <code>np.conj</code> gir det konjugerte tallet. Men koden gir bare cosinusdelen av svaret. I fane 3.4 har leddet <span class="math inline">\((-s+4)/(s^2+4s+13)\)</span> for eksempel <span class="math inline">\(B=-1\)</span>, <span class="math inline">\(C=4\)</span>, <span class="math inline">\(a=2\)</span> og <span class="math inline">\(w=3\)</span>. Det gir tidsfunksjonen <span class="math inline">\(e^{-2t}\bigl(-\cos(3t)+2\sin(3t)\bigr)\)</span>. Ved <span class="math inline">\(t=\pi/6\)</span> er <span class="math inline">\(3t=\pi/2\)</span>, så svaret er <span class="math inline">\(2e^{-\pi/3}\approx 0{,}702\)</span>. Derfor skal <code>svingeledd(-1, 4, 2, 3, np.array([0, np.pi/6]))</code> gi omtrent <code>[-1, 0.702]</code>, men koden gir omtrent <code>[-1, 0]</code>. Summen av de to leddene skal være reell. Skriv gjerne ut <code>f.imag</code> før <code>return</code> og se om den er null. Endre programmet slik at det følger formelen over.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-inverse-damped-oscillation" data-ctm-runtime-id="ctm-block-7" data-ctm-source="90dc57c1182873e7" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Et komplekst polpar","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Et komplekst polpar\nEt par komplekskonjugerte poler kan gi en svingning i løsningen. Den dempes når realdelen er negativ og har konstant amplitude når realdelen er null. Andregradsfaktoren \\((s+a)^2+w^2\\) har de to komplekse polene \\(z=-a+jw\\) og \\(\\bar z=-a-jw\\). I fane 3.4 bruker vi dem hver for seg. Funksjonen svingeledd(B, C, a, w, t) skal regne ut den inverse transformen av\n\\[\n\\frac{Bs+C}{(s+a)^2+w^2}\n\\]\ni alle tidspunktene i NumPy-arrayen t. Den skal returnere en NumPy-array med reelle tall, like lang som t. Her er \\(a\\ge 0\\) og \\(w\u003e0\\). Programmet regner som i fane 3.4. Det dekker til faktoren \\(s-z\\) og setter \\(s=z\\). Det gir \\(B_1=(Bz+C)/(z-\\bar z)\\). Tidsfunksjonen er da\n\\[\nB_1e^{zt}+\\overline{B_1}e^{\\bar zt}.\n\\]\nI Python skrives \\(j\\) som 1j, og np.conj gir det konjugerte tallet. Men koden gir bare cosinusdelen av svaret. I fane 3.4 har leddet \\((-s+4)/(s^2+4s+13)\\) for eksempel \\(B=-1\\), \\(C=4\\), \\(a=2\\) og \\(w=3\\). Det gir tidsfunksjonen \\(e^{-2t}\\bigl(-\\cos(3t)+2\\sin(3t)\\bigr)\\). Ved \\(t=\\pi/6\\) er \\(3t=\\pi/2\\), så svaret er \\(2e^{-\\pi/3}\\approx 0{,}702\\). Derfor skal svingeledd(-1, 4, 2, 3, np.array([0, np.pi/6])) gi omtrent [-1, 0.702], men koden gir omtrent [-1, 0]. Summen av de to leddene skal være reell. Skriv gjerne ut f.imag før return og se om den er null. Endre programmet slik at det følger formelen over."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-inverse-damped-oscillation","learnerLevel":"","policySelection":{"exercise":"laplace-inverse-damped-oscillation","name":""},"save":true,"showTestHints":true,"source":"90dc57c1182873e7","starter":"import numpy as np\n\ndef svingeledd(B, C, a, w, t):\n    z = -a + 1j*w\n    # Dekk til faktoren s - z og sett s = z.\n    B1 = (B*z + C)/(z - np.conj(z))\n    ledd = B1*np.exp(z*t)\n    konjugert_ledd = B1*np.exp(np.conj(z)*t)\n    f = ledd + konjugert_ledd\n    return f.real","storeId":"laplace-inverse-damped-oscillation","task":"\"Et par komplekskonjugerte poler kan gi en svingning i løsningen. Den dempes når realdelen er negativ og har konstant amplitude når realdelen er null. Andregradsfaktoren (s+a)^2 + w^2 har de to komplekse polene z = -a + jw og z̄ = -a - jw. I fane 3.4 bruker vi dem hver for seg. Funksjonen svingeledd(B, C, a, w, t) skal regne ut den inverse transformen av (Bs + C)/((s+a)^2 + w^2) i alle tidspunktene i NumPy-arrayen t. Den skal returnere en NumPy-array med reelle tall, like lang som t. Her er a ≥ 0 og w \u003e 0. Programmet regner som i fane 3.4. Det dekker til faktoren s - z og setter s = z. Det gir B_1 = (Bz + C)/(z - z̄). Tidsfunksjonen er da B_1·e^(zt) + konj(B_1)·e^(z̄t), der konj betyr det konjugerte tallet. I Python skrives j som 1j, og np.conj gir det konjugerte tallet. Men koden gir bare cosinusdelen av svaret. I fane 3.4 har leddet (-s + 4)/(s^2 + 4s + 13) for eksempel B = -1, C = 4, a = 2 og w = 3. Det gir tidsfunksjonen e^(-2t)(-cos(3t) + 2sin(3t)). Ved t = π/6 er 3t = π/2, så svaret er 2e^(-π/3) ≈ 0,702. Derfor skal svingeledd(-1, 4, 2, 3, np.array([0, np.pi/6])) gi omtrent [-1, 0.702], men koden gir omtrent [-1, 0]. Summen av de to leddene skal være reell. Skriv gjerne ut f.imag før return og se om den er null. Endre programmet slik at det følger formelen over.\"","tests":"all(check(svingeledd(-1, 4, 2, 3, np.array([0, np.pi / 6])), [-1, 2 * np.exp(-np.pi / 3)], 'svingeledd(-1, 4, 2, 3, np.array([0, np.pi/6])) skal gi to tall, omtrent [-1, 0.702]. Ved t = π/6 gir e^(-2t)(-cos(3t) + 2sin(3t)) verdien 2e^(-π/3). Summen av de to leddene skal være reell. Skriv ut f.imag, og sammenlign leddet fra den konjugerte polen med formelen i oppgaveteksten.') for np in [__import__('numpy')])\nall(check(svingeledd(-1, 4, 2, 3, np.linspace(0, 4, 401)), np.exp(-2 * np.linspace(0, 4, 401)) * (-np.cos(3 * np.linspace(0, 4, 401)) + 2 * np.sin(3 * np.linspace(0, 4, 401))), 'Med t = np.linspace(0, 4, 401) skal svingeledd(-1, 4, 2, 3, t) gi 401 tall lik e^(-2t)(-cos(3t) + 2sin(3t)), kurven fra fane 3.4.') for np in [__import__('numpy')])\nall(check(svingeledd(0, 3, 1, 3, np.linspace(0, 3, 31)), np.exp(-np.linspace(0, 3, 31)) * np.sin(3 * np.linspace(0, 3, 31)), 'svingeledd(0, 3, 1, 3, t) skal gi e^(-t)·sin(3t), fra raden b/((s+a)^2 + b^2) i tabellen i fane 1.2.') for np in [__import__('numpy')])\nall(check(svingeledd(1, 5, 1, 2, np.linspace(0, 3, 31)), np.exp(-np.linspace(0, 3, 31)) * (np.cos(2 * np.linspace(0, 3, 31)) + 2 * np.sin(2 * np.linspace(0, 3, 31))), 'svingeledd(1, 5, 1, 2, t) skal gi e^(-t)(cos(2t) + 2sin(2t)), fordi s + 5 = (s + 1) + 2·2.') for np in [__import__('numpy')])\nall(all((check(svingeledd(2, 0, 0, 1, t), 2 * np.cos(t), 'Når C = a·B, er det ikke noe sinusledd. Da skal svingeledd(2, 0, 0, 1, t) gi 2cos(t), og svingeledd(1, 2, 2, 3, t) skal gi e^(-2t)·cos(3t). Begge skal gi B ved t = 0.') and check(svingeledd(1, 2, 2, 3, t), np.exp(-2 * t) * np.cos(3 * t)) for t in [np.linspace(0, 5, 51)])) for np in [__import__('numpy')])"});
+</script>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">6. Feilsøking – En løsning som starter feil</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Programmet spalter <span class="math inline">\(Y(s)=(2s^2+7s+9)/(s(s+1)(s+3))\)</span> fra fane 3.2 i delbrøker. Det finner én koeffisient om gangen, slik som i tabellen der. Løsningen skal starte i <span class="math inline">\(y(0)=2\)</span> med stigning <span class="math inline">\(y'(0)=-1\)</span> og nærme seg 3 etter lang tid. Sluttverdien stemmer, men starten gjør det ikke. Finn ut hvorfor bare den første koeffisienten blir riktig. Kjør også med 9 som teller. Det svarer til samme ligning med begge startverdiene lik null. Da skal utskriften vise <span class="math inline">\(y(0)=0\)</span> og <span class="math inline">\(y'(0)=0\)</span>.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/laplace-02-rules.html#differentiation">Derivasjon i tid</a> · <a href="../pages/laplace-04-impulse.html#dirac">Enhetsimpulsen</a></p>
+</div>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imaa2012","exercises":[{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-inverse-simple-pole","order":3,"quiz":"basic-python","runtimeId":"ctm-block-3","save":true,"source":"06e3721fc1c3ea80"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-inverse-time-function","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"fb81dad555302b5a"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-inverse-cover-up","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"ef57fea39b9eea67"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-inverse-repeated-pole","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"e31cbf771a47644e"},{"component":"pyodide-interaktiv","id":"laplace-inverse-solution-check","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"89552d123a44fcf5"},{"component":"pyodide-interaktiv","id":"extra:laplace-inverse-solution-check","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"2c896413f2eb8993"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-inverse-damped-oscillation","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"90dc57c1182873e7"},{"component":"pyodide-interaktiv","id":"laplace-inverse-complex-poles","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"56ae9465ff6e3995"},{"component":"pyodide-interaktiv","id":"extra:laplace-inverse-complex-poles","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"19162c27e483b300"},{"component":"pyodide-interaktiv","id":"laplace-inverse-debug","order":10,"quiz":"basic-python","runtimeId":"ctm-runtime-10","save":true,"source":"4042d4b7513089e9"},{"component":"pyodide-interaktiv","id":"extra:laplace-inverse-debug","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"594470a5f26ed510"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"3.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"py-exercise-5":["numpy"],"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/laplace-02-rules.html" class="pagination-link" aria-label="2 – Regneregler og startverdier">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2 – Regneregler og startverdier</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/laplace-04-impulse.html" class="pagination-link" aria-label="4 – Pulser, impulser og elektriske kretser">
+        <span class="nav-page-text">4 – Pulser, impulser og elektriske kretser</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

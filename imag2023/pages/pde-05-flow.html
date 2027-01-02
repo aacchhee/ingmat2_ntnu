@@ -48,13 +48,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -238,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-flow.html" data-version="371e4adf92d7ee77" data-build="1798890986420"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-05-flow.html" data-version="2142ee7fb807bdc1" data-build="1798904374553"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -464,8 +465,15 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-imag2023" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
+<div class="foundation-intro">
 <p>Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? I et virkelig rør blander vannet seg, så toppen er lavere og bredere når den når måleren. En beregning kan også jevne ut toppen, selv om modellen vår ikke blander vannet. Hvordan skiller vi de to?</p>
 <p>Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.</p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">5.1 En profil i bevegelse</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">5.2 Karakteristikker</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">5.3 Innløp og utløp</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">5.4 Oppstrømsmetoden</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">5.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">5.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -524,6 +532,16 @@ u_t=-c f'(z),\quad u_x=f'(z).
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Ved 8 m kommer den fremste kanten etter <span class="math inline">\(2{,}5\)</span> s, toppen etter 3 s og den bakerste kanten etter <span class="math inline">\(3{,}5\)</span> s. Nå er det <strong>tid</strong> langs vannrett akse. I første fane var det <strong>sted</strong>.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hva om vi begynner å måle et halvt sekund senere?
+</summary>
+<div class="ctm-reveal-body">
+<p>En måler i et rør sjekker fargestyrken én gang i sekundet. Alarmen går hvis verdien er over 0,80. Vi kjenner hele forløpet fra en prøvekjøring. Ved 2 s er styrken 0,60. Den stiger jevnt til 1,00 ved 2,5 s og faller jevnt til 0,60 ved 3 s. Resten av tiden ligger den under alarmgrensen.</p>
+<p>Først leser vi av ved hele sekunder. Da ser vi 0,60 både ved 2 s og ved 3 s. Alarmen er stille.</p>
+<p>Så starter vi målingene et halvt sekund senere og gjentar den samme prøvekjøringen. Nå treffer vi toppen ved 2,5 s og alarmen går. Vi måler like ofte begge gangene. <strong>Det er tidspunktet for den første avlesningen som avgjør om vi ser toppen.</strong> Ville det hjulpet å lese av fire ganger i sekundet med jevne mellomrom? Ja, styrken er over 0,80 fra like etter 2,25 s til like før 2,75 s. Da får vi minst én avlesning over grensen så lenge måleren er i gang under hele forsøket.</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
@@ -563,6 +581,19 @@ u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 =-c\frac{u_i^j-u_{i-1}^j}{h}.
 \]</span></p>
 <p>Løs for <span class="math inline">\(u_i^{j+1}\)</span> og sammenlign. Når <span class="math inline">\(c&lt;0\)</span>, må vi i stedet bruke naboen til høyre og la <span class="math inline">\(\nu=|c|\Delta t/h\)</span>.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hvilken nabo følger strømmen?
+</summary>
+<div class="ctm-reveal-body">
+<p>En topp passerer første måler ved 2 s. Den neste står 6 m lenger mot høyre. Med <span class="math inline">\(c=1{,}5\)</span> m/s går det <span class="math inline">\(6/1{,}5=4\)</span> s. Vi venter toppen ved <span class="math inline">\(2+4=6\)</span> s.</p>
+<p>Ta nå ett steg med <span class="math inline">\(h=1\)</span> m og <span class="math inline">\(\Delta t=0{,}2\)</span> s. Naboens vekt er <span class="math inline">\(1{,}5\cdot0{,}2/1=0{,}3\)</span>. Fargestyrkene fra venstre er 0,9, 0,5 og 0,1.</p>
+<ul>
+<li>Mot høyre kommer vannet fra venstre. Vi får <span class="math inline">\(0{,}7\cdot0{,}5+0{,}3\cdot0{,}9=0{,}62\)</span>.</li>
+<li>Snu strømmen til <span class="math inline">\(-1{,}5\)</span> m/s. Vi får <span class="math inline">\(0{,}35+0{,}3\cdot0{,}1=0{,}38\)</span>. Nå går toppen bort fra måleren til høyre.</li>
+</ul>
+</div>
+</details>
 </section>
 <section id="to-beregninger-av-samme-utslipp" class="level3">
 <h3 class="anchored" data-anchor-id="to-beregninger-av-samme-utslipp">To beregninger av samme utslipp</h3>
@@ -570,7 +601,14 @@ u_i^{j+1}=(1-\nu)u_i^j+\nu u_{i-1}^j.
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles <strong>numerisk diffusjon</strong>. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hvor mye jevner metoden ut toppen?
+</summary>
+<div class="ctm-reveal-body">
 <p>Den numeriske diffusjonen virker nesten som om vi løste <span class="math inline">\(u_t+cu_x=Du_{xx}\)</span> i stedet for <span class="math inline">\(u_t+cu_x=0\)</span>. Leddet <span class="math inline">\(Du_{xx}\)</span> er av samme type som <span class="math inline">\(\kappa u_{xx}\)</span>, som jevner ut <a href="../pages/pde-04-rod.html#hot-spot">den varme flekken</a> i uke 4. Her er <span class="math inline">\(D=|c|h(1-\nu)/2\)</span>, altså <span class="math inline">\(0{,}25\)</span> m²/s med 24 steg og null med 12 steg. Et fargestoff som sprer seg av seg selv i stille vann, har <span class="math inline">\(D\)</span> på omtrent <span class="math inline">\(10^{-9}\)</span> m²/s eller mindre. I et virkelig rør blander vannet seg mer, fordi det strømmer fortere i midten enn ved veggen og danner virvler. En modell for dette får også et ledd med <span class="math inline">\(u_{xx}\)</span>. Gjør vi <span class="math inline">\(h\)</span> mindre med samme <span class="math inline">\(\nu\)</span>, blir bare den numeriske utjevningen mindre.</p>
+</div>
+</details>
 </section>
 <section id="hvor-stort-tidssteg-kan-vi-ta" class="level3">
 <h3 class="anchored" data-anchor-id="hvor-stort-tidssteg-kan-vi-ta">Hvor stort tidssteg kan vi ta?</h3>

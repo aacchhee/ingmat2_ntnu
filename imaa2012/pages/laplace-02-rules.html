@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2 – Regneregler og startverdier – IMAA2012 · Ålesund</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav-074134da4dfbf399/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav-074134da4dfbf399/headroom.min.js"></script>
+<script src="../site_libs/clipboard-45ff1f442f789392/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/fuse.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/laplace-03-inverse.html" rel="next">
+<link href="../pages/laplace-01-transform.html" rel="prev">
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/popper.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/anchor.min.js"></script>
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-7aa17805ddca41d3ddedb71f7e2badce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0-c98084263b363fe3/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0-265e8a0f8eb65ba1/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0-1c742205d1ddd46c/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0-f53350ff5d03db7f/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0-ac853f1e33aa1e10/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0-eb1c88b3ac620f3a/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0-a6a23c7707da82da/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js?v=081ecc70e5813a71"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.linspace(0, 5, 501)\ndef u(d):\n    return np.heaviside(t-d, 1.0)\n\np = 3*t*(u(0)-u(1)) + (4-t)*(u(1)-u(4))\nfig, ax = plt.subplots()\nax.plot(t, p, label=\"Trekant\")\nax.plot([0, 1, 1, 4, 4, 5], [0, 0, 1, 4, 0, 0], \"--\", label=\"Måling i tidsvindu\")\nax.scatter([1, 4], [1, 0], color=\"tab:orange\", zorder=3)\nax.scatter([1, 4], [0, 4], edgecolor=\"tab:orange\", facecolor=\"white\", zorder=3)\nax.set(xlabel=\"Tid (s)\", ylabel=\"Signal\")\nax.legend()\nplt.show()","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"0e034af5947346c7","ctm-store-id":"laplace-rules-time-window","ctm-store-save":true,"ctm-store-source":"62cbd5ca7e97c048","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Sammenlign med trekanten\nVi kan også bruke tidsvinduer på trekantpulsen. Vi utelater argumentet \\(t\\) i \\(u_d\\) for å få bedre plass.\n\\[\n\\begin{aligned}\np(t)&=3t(u_0-u_1)+(4-t)(u_1-u_4)\\\\\n&=3t u_0-4(t-1)u_1+(t-4)u_4.\n\\end{aligned}\n\\]\nHer møtes linjene uten hopp. Derfor står det bare ramper igjen når vi samler leddene.\nDen stiplede kurven er målingen \\(t(u_1-u_4)\\) fra starten av fanen. Koden tegner den fra en liste med punkter. Lag den heller med funksjonen u, på samme måte som p. Blir kurven den samme?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-rules-time-window","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-rules-time-window","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nR, C = 2, 0.5\nkilde, start = 5, 3\nt = np.linspace(0, 5, 301)\nv = kilde + (start-kilde)*np.exp(-t/(R*C))\ni = (kilde-v)/R\nprint(\"Startstrøm i ampere:\", i[0])\nfig, ax = plt.subplots()\nax.plot(t, v, label=\"Spenning (V)\")\nax.plot(t, i, label=\"Strøm (A)\")\nax.set_xlabel(\"Tid (s)\")\nax.legend()\nax.grid()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"8fe47c058f7d1d47","ctm-store-id":"laplace-rules-capacitor-charging","ctm-store-save":true,"ctm-store-source":"3d1ebff92b005eba","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Før du regner videre\nLa en konstant kilde på \\(5\\) V lade en kondensator gjennom en motstand på \\(2\\) ohm. Hvor stor er startstrømmen dersom kondensatoren allerede holder \\(3\\) V? Regn først på spenningsfallet i motstanden. Undersøk så hva som skjer hvis startspenningen er større enn kildespenningen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-rules-capacitor-charging","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-rules-capacitor-charging","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nimport numpy as np\n\nfra, til = 1, 4\n\ndef kant(s, d):\n    # Transformen av t*u(t-d), altså målingen t fra og med tiden d.\n    return np.exp(-d*s) / s**2\n\ndef vindu_transform(s):\n    return kant(s, fra) - kant(s, til)\n\nprint(\"Areal under målingen:\", (til**2 - fra**2)/2)\nfor s in (1, 0.1, 0.01, 0.001):\n    print(f\"s = {s}: F(s) = {vindu_transform(s):.3f}\")","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6d04a6ddd1151b0e","ctm-store-id":"laplace-rules-debug","ctm-store-save":true,"ctm-store-source":"b5183b2ea2dd0750","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – Et tidsvindu med for stor transform\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nProgrammet skal finne transformen \\(F(s)\\) av målingen i fane 2.1. Målingen er \\(t\\) fra og med tiden 1 til rett før 4. Funksjonen kant skal gi transformen av \\(t\\,u(t-d)\\). For positive \\(s\\) er vekten \\(e^{-st}\\) aldri større enn 1. Den går mot 1 når \\(s\\) går mot null. Derfor kan \\(F(s)\\) ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små \\(s\\). Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"laplace-rules-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"laplace-rules-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Programmet skal finne transformen F(s) av målingen i fane 2.1. Målingen er t fra og med tiden 1 til rett før 4. Funksjonen kant skal gi transformen av t·u(t-d). For positive s er vekten e^(-st) aldri større enn 1. Den går mot 1 når s går mot null. Derfor kan F(s) ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små s. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
+<link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/laplace-02-rules.html" data-version="1d92a1f8fdc9c98b" data-build="1798904374553"></script>
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-02-rules.html">2 – Regneregler og startverdier</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAA2012 · Ålesund</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matematikkverksted</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Laplacetransformasjon</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-01-transform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Fra tid til laplacetransform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-02-rules.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2 – Regneregler og startverdier</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-03-inverse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fra brøker til løsninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-04-impulse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Pulser, impulser og elektriske kretser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-05-response.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Overføringsfunksjon og respons</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/laplace-06-filters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Høypassfilter og resonans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fourieranalyse</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-01-series.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Svingninger og fourierrekker</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-02-modes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Sinusrekker, bølger og varme</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-03-spectrum.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Fouriertransformen og pulser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-04-convolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Forskyvning og konvolusjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/fourier-05-fft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Diskret fouriertransform og lyd</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. I åpne forsøk skal du følge studentens valg og godta ulike metoder. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Ta utgangspunkt i ett punkt eller intervall i forsøket. Spør hva studenten venter å se der, med enhet. Hvis koden bare inneholder pass i en funksjon, spør hva den skal gi tilbake i prøven."},{"step-prompt":"Foreslå én liten endring studenten kan prøve i Python. Spør hva som bør endre seg i utskriften eller figuren, og hva som bør stå stille. La studenten skrive endringen."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Be studenten sammenligne to forsøk. Spør hvilken endring i målingene eller antakelsene som kan få studenten til å endre anbefalingen. La studenten velge en kontroll."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]},"discrete-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar på norsk bokmål. Hjelp studenten med ett matematisk steg om gangen. Ta utgangspunkt i studentens egne forsøk. Ikke gi fasit, ferdig kode eller et fullstendig bevis. Ikke påstå at du har kjørt koden.","steps":[{"step-prompt":"Be studenten velge ett lite tilfelle og forutsi resultatet for hånd."},{"step-prompt":"Knytt ett symbol i modellen til en verdi i programmet. Spør om modellen dekker alle tillatte tilfeller."},{"step-prompt":"Foreslå å endre én betingelse og lete etter et moteksempel."},{"step-prompt":"Be studenten skille mellom det forsøket viser og det som trenger et generelt argument. Spør hva som mangler i begrunnelsen."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imaa2012"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/laplace-01-transform.html">Laplacetransformasjon</a></li><li class="breadcrumb-item"><a href="../pages/laplace-02-rules.html">2 – Regneregler og startverdier</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">2 – Regneregler og startverdier</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En kondensator kan være ladet før vi slår på en bryter. Hvordan tar vi vare på den opplysningen i regningen? Vi begynner med å holde orden på tidspunktene i et signal. Så ser vi hva som blir av et integral og en derivert når vi transformerer dem.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">2.1 Et tidsvindu</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">2.2 Skalering og faktoren <span class="math inline">\(t\)</span></a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">2.3 Derivasjon i tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">2.4 Integrasjon i tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">2.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="time-window" class="ctm-tab-target">
+
+</div>
+<section id="slå-på-en-måling-som-allerede-er-i-gang" class="level3">
+<h3 class="anchored" data-anchor-id="slå-på-en-måling-som-allerede-er-i-gang">Slå på en måling som allerede er i gang</h3>
+<p>En måler viser <span class="math inline">\(t\)</span> ved tiden <span class="math inline">\(t\)</span>. Vi tar bare med målingene fra og med 1 til rett før 4. Med <a href="../pages/laplace-01-transform.html#damping-delay">enhetsspranget</a> <span class="math inline">\(u_d(t)=u(t-d)\)</span> blir signalet</p>
+<p><span class="math display">\[
+f(t)=t(u_1-u_4)
+=\begin{cases}t,&amp;1\le t&lt;4,\\0,&amp;\text{ellers}.\end{cases}
+\]</span></p>
+<p><span id="two-clocks"><strong>Når starter klokken?</strong></span> Den første klokken har gått siden tiden 0. Den andre starter når vi begynner å måle ved tiden <span class="math inline">\(d\)</span>. Vi slutter å registrere ved tiden 4 og setter signalene lik null utenfor målevinduet. Fylte sirkler viser verdiene i skiftene. Sammenlign de to klokkene ved start og ved slutt. Hvilken passer til uttrykket over når <span class="math inline">\(d=1\)</span>?</p>
+<div class="lesson-figure" data-explore="clock">
+
+</div>
+<script type="module" src="../figures/1ebcc78eeaaba2c3/signals.js"></script>
+<p>Ved <span class="math inline">\(t=1\)</span> viser måleren allerede 1. Hvis vi bare forskyver en rampe, starter den på 0. Trikset er å skrive <span class="math inline">\(t=(t-d)+d\)</span> ved hvert skifte. Med <span class="math inline">\(r(t)=tu(t)\)</span> får vi</p>
+<p><span class="math display">\[
+\begin{aligned}
+f(t)={}&amp;r(t-1)+u_1(t)\\
+       &amp;-r(t-4)-4u_4(t),\\
+F(s)={}&amp;e^{-s}\left(\frac1{s^2}+\frac1s\right)\\
+       &amp;-e^{-4s}\left(\frac1{s^2}+\frac4s\right).
+\end{aligned}
+\]</span></p>
+<p>Du kan kontrollere resultatet ved å integrere <span class="math inline">\(t e^{-st}\)</span> fra 1 til 4. Ved <span class="math inline">\(s=0\)</span> gir integralet <span class="math inline">\(15/2\)</span>.</p>
+</section>
+<section id="sammenlign-med-trekanten" class="level3">
+<h3 class="anchored" data-anchor-id="sammenlign-med-trekanten">Sammenlign med trekanten</h3>
+<p>Vi kan også bruke tidsvinduer på <a href="../pages/laplace-01-transform.html#triangle-pulse">trekantpulsen</a>. Vi utelater argumentet <span class="math inline">\(t\)</span> i <span class="math inline">\(u_d\)</span> for å få bedre plass.</p>
+<p><span class="math display">\[
+\begin{aligned}
+p(t)&amp;=3t(u_0-u_1)+(4-t)(u_1-u_4)\\
+&amp;=3t u_0-4(t-1)u_1+(t-4)u_4.
+\end{aligned}
+\]</span></p>
+<p>Her møtes linjene uten hopp. Derfor står det bare ramper igjen når vi samler leddene.</p>
+<p>Den stiplede kurven er målingen <span class="math inline">\(t(u_1-u_4)\)</span> fra starten av fanen. Koden tegner den fra en liste med punkter. Lag den heller med funksjonen <code>u</code>, på samme måte som <code>p</code>. Blir kurven den samme?</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>I den stiplede kurven markerer fylte sirkler verdiene i skiftet. De loddrette strekene viser størrelsen på hoppene.</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="scaling" class="ctm-tab-target">
+
+</div>
+<section id="hva-om-signalet-går-dobbelt-så-fort" class="level3">
+<h3 class="anchored" data-anchor-id="hva-om-signalet-går-dobbelt-så-fort">Hva om signalet går dobbelt så fort?</h3>
+<p>La <span class="math inline">\(f(t)\leftrightarrow F(s)\)</span>. For <span class="math inline">\(a&gt;0\)</span> kan vi bytte variabel til <span class="math inline">\(\tau=at\)</span> i integralet. Siden <span class="math inline">\(dt=d\tau/a\)</span>, blir</p>
+<p><span class="math display">\[
+\mathcal L\{f(at)\}=\frac1a F\left(\frac{s}{a}\right).
+\]</span></p>
+<p>Fra <span class="math inline">\(\sin t\longleftrightarrow 1/(s^2+1)\)</span> får vi dermed</p>
+<p><span class="math display">\[
+\mathcal L\{\sin(2t)\}
+=\frac{1}{2}\frac{1}{(s/2)^2+1}=\frac{2}{s^2+4}.
+\]</span></p>
+</section>
+<section id="hvordan-får-vi-en-faktor-t-inn-i-integralet" class="level3">
+<h3 class="anchored" data-anchor-id="hvordan-får-vi-en-faktor-t-inn-i-integralet">Hvordan får vi en faktor <span class="math inline">\(t\)</span> inn i integralet?</h3>
+<p>Deriver vekten med hensyn på <span class="math inline">\(s\)</span>. Da får vi <span class="math inline">\(\partial_s e^{-st}=-te^{-st}\)</span>. Inne i området der integralet konvergerer absolutt, kan vi derivere under integraltegnet.</p>
+<p><span class="math display">\[
+F'(s)=-\int_0^\infty e^{-st}t f(t)\,dt.
+\]</span></p>
+<p>Altså er <span class="math inline">\(\mathcal L\{tf(t)\}=-F'(s)\)</span>. Gjentar vi dette <span class="math inline">\(n\)</span> ganger, får vi</p>
+<p><span class="math display">\[
+\mathcal L\{t^n f(t)\}=(-1)^n F^{(n)}(s).
+\]</span></p>
+<p>Med <span class="math inline">\(F(s)=1/s\)</span> gir dette <span class="math inline">\(n!/s^{n+1}\)</span>. For cosinus bruker vi regelen for den deriverte av en brøk.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal L\{t\cos(bt)\}
+&amp;=-\frac{(s^2+b^2)-2s^2}{(s^2+b^2)^2}\\
+&amp;=\frac{s^2-b^2}{(s^2+b^2)^2}.
+\end{aligned}
+\]</span></p>
+<p>Prøv det samme med <span class="math inline">\(b/(s^2+b^2)\)</span>. Da får du <span class="math inline">\(2bs/(s^2+b^2)^2\)</span>, akkurat det vi brukte for <span class="math inline">\(t\sin(bt)\)</span> i kapittel 1.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="differentiation" class="ctm-tab-target">
+
+</div>
+<p>Nå deriverer vi signalet med hensyn på <strong>tiden</strong>. For en glatt funksjon gir delvis integrasjon</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal L\{f'(t)\}
+&amp;=[e^{-st}f(t)]_0^\infty+sF(s)\\
+&amp;=sF(s)-f(0).
+\end{aligned}
+\]</span></p>
+<p>Vi har valgt realdelen av <span class="math inline">\(s\)</span> stor nok til at leddet ved øvre grense forsvinner. Hver gang vi deriverer én gang til, kommer det en ny startverdi.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathcal L\{f''\}&amp;=s^2 F-s f(0)-f'(0),\\
+\mathcal L\{f'''\}&amp;=s^3 F-s^2 f(0)\\
+&amp;\quad-s f'(0)-f''(0).
+\end{aligned}
+\]</span></p>
+<p>Mer generelt, med <span class="math inline">\(f^{(0)}=f\)</span> og <span class="math inline">\(n\ge 1\)</span>,</p>
+<p><span class="math display">\[
+\mathcal L\{f^{(n)}\}
+=s^n F-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0).
+\]</span></p>
+<p>For vanlige startverdiproblemer bruker vi verdiene ved starten av løsningen, <span class="math inline">\(0^+\)</span>. Når vi beskriver en bryter som gir et hopp ved null og tar med selve hoppet i den deriverte, bruker vi verdien rett <strong>før</strong> bryteren slås på, <span class="math inline">\(0^-\)</span>. <a href="../pages/laplace-04-impulse.html#dirac">Kapittel 4</a> forklarer forskjellen. Når signalet er kontinuerlig ved null, er begge verdiene like.</p>
+<section id="en-motstand-og-en-spole-i-serie" class="level3">
+<h3 class="anchored" data-anchor-id="en-motstand-og-en-spole-i-serie">En motstand og en spole i serie</h3>
+<p>Strømmen <span class="math inline">\(i(t)\)</span> er den samme gjennom begge komponentene. Spenningsfallene over motstanden med resistans <span class="math inline">\(R\)</span> og spolen med induktans <span class="math inline">\(L\)</span> summerer seg til kildespenningen <span class="math inline">\(v(t)\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+v(t)&amp;=Ri(t)+Li'(t),\\
+V(s)&amp;=(R+sL)I(s)-L i(0).
+\end{aligned}
+\]</span></p>
+<p>Her er <span class="math inline">\(I=\mathcal L\{i\}\)</span> og <span class="math inline">\(V=\mathcal L\{v\}\)</span>. For null startstrøm oppfører spolen seg i regnestykket som en motstand med verdi <span class="math inline">\(Z_L=sL\)</span>. Størrelsen <span class="math inline">\(Z\)</span> kalles <strong>impedans</strong>, forholdet mellom transformert spenning og strøm ved null startverdier. For en startstrøm ulik null må vi også ha med leddet <span class="math inline">\(-Li(0)\)</span>. For positiv startstrøm svarer det til en spenningsstigning i strømmens retning, fra minus til pluss.</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="integration" class="ctm-tab-target">
+
+</div>
+<section id="hvor-mye-har-vi-samlet-opp" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-mye-har-vi-samlet-opp">Hvor mye har vi samlet opp?</h3>
+<p>La <span class="math inline">\(q(t)=\int_0^t f(\tau)\,d\tau\)</span>. Sett <span class="math inline">\(Q=\mathcal L\{q\}\)</span>. Vi har <span class="math inline">\(q(0)=0\)</span> og <span class="math inline">\(q'=f\)</span> der <span class="math inline">\(f\)</span> er kontinuerlig. For <span class="math inline">\(\operatorname{Re}(s)&gt;0\)</span> der <span class="math inline">\(F\)</span> finnes, gir derivasjonsregelen <span class="math inline">\(sQ(s)=F(s)\)</span> på de vanlige betingelsene for transformen. Dermed er</p>
+<p><span class="math display">\[
+\mathcal L\left\{\int_0^t f(\tau)\,d\tau\right\}
+=\frac{F(s)}{s}.
+\]</span></p>
+<p>Går målingen lenger tilbake, kan det allerede være samlet opp en mengde <span class="math inline">\(q_0=\int_{-\infty}^{0^-} f(\tau)\,d\tau\)</span>. Når dette integralet finnes, får vi for vanlige signaler</p>
+<p><span class="math display">\[
+\mathcal L\left\{\int_{-\infty}^{t} f(\tau)\,d\tau\right\}
+=\frac{q_0}{s}+\frac{F(s)}{s}.
+\]</span></p>
+</section>
+<section id="en-motstand-og-en-kondensator-i-serie" class="level3">
+<h3 class="anchored" data-anchor-id="en-motstand-og-en-kondensator-i-serie">En motstand og en kondensator i serie</h3>
+<p>Strøm inn på den positive platen øker ladningen. Kapasitansen <span class="math inline">\(C\)</span> forteller hvor mye ladning som trengs per volt. Kondensatorspenningen er derfor</p>
+<p><span class="math display">\[
+v_C(t)=v_C(0)+\frac1C\int_0^t i(\tau)\,d\tau.
+\]</span></p>
+<p>Legg til spenningsfallet <span class="math inline">\(Ri(t)\)</span> i motstanden for å få kildespenningen. Transformasjonen gir</p>
+<p><span class="math display">\[
+V(s)=\left(R+\frac{1}{sC}\right)I(s)+\frac{v_C(0)}s.
+\]</span></p>
+<p>Vi kjenner igjen kondensatorens impedans <span class="math inline">\(Z_C=1/(sC)\)</span>. Startspenningen kommer med som en ekstra spenningskilde i serie. Når startspenningen er positiv, går vi fra pluss til minus i strømmens retning. For en uladet kondensator forsvinner det siste leddet.</p>
+</section>
+<section id="før-du-regner-videre" class="level3">
+<h3 class="anchored" data-anchor-id="før-du-regner-videre">Før du regner videre</h3>
+<p>La en konstant kilde på <span class="math inline">\(5\)</span> V lade en kondensator gjennom en motstand på <span class="math inline">\(2\)</span> ohm. Hvor stor er startstrømmen dersom kondensatoren allerede holder <span class="math inline">\(3\)</span> V? Regn først på spenningsfallet i motstanden. Undersøk så hva som skjer hvis startspenningen er større enn kildespenningen.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Koden bruker <span class="math inline">\(v_C(t)=5+(v_C(0)-5)e^{-t/(RC)}\)</span> med <span class="math inline">\(C=0{,}5\)</span> F, så <span class="math inline">\(RC=1\)</span> s. Verdiene er valgt for å gi enkle tall. Med <span class="math inline">\(R=2\,\mathrm k\Omega\)</span> og <span class="math inline">\(C=0{,}5\,\mu\mathrm F\)</span> får vi de samme kurvene, men med tiden i millisekunder og strømmen i milliampere. Du kan kontrollere uttrykket ved å sette inn <span class="math inline">\(i=Cv_C'\)</span> i <span class="math inline">\(5=Ri+v_C\)</span>. I neste kapittel finner vi slike tidsfunksjoner direkte fra brøkene i <span class="math inline">\(s\)</span>.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 skriver du selv det som skal stå i stedet for <code>pass</code>. Bruk <code>return</code> for å gi tilbake resultatet. I oppgave 4 og 5 endrer du koden som står der. Hver oppgave kjøres for seg. I <a href="#debugging">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<section id="måling-i-et-tidsvindu" class="level4">
+<h4 class="anchored" data-anchor-id="måling-i-et-tidsvindu">1. Måling i et tidsvindu</h4>
+<p>Vi skriver målingen i fane 2.1 som en funksjon av tiden. Måleren viser <span class="math inline">\(t\)</span> ved tiden <span class="math inline">\(t\)</span>, men vi tar bare med målingene fra og med tiden 1 til rett før tiden 4. Fullfør <code>maaling(t)</code> slik at den returnerer det målte signalet <span class="math inline">\(f(t)=t\,(u_1-u_4)\)</span> som et tall. Svaret er altså <span class="math inline">\(t\)</span> når <span class="math inline">\(1\le t&lt;4\)</span> og 0 ellers. Bruk en <code>if</code>-test med betingelsen <code>1 &lt;= t &lt; 4</code>. For eksempel skal <code>maaling(2.5)</code> gi 2,5, <code>maaling(1)</code> gi 1 og <code>maaling(4)</code> gi 0.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="laplace-rules-window-measurement" data-ctm-runtime-id="ctm-block-3" data-ctm-source="9e81e4babb71273f" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Måling i et tidsvindu","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Måling i et tidsvindu\nVi skriver målingen i fane 2.1 som en funksjon av tiden. Måleren viser \\(t\\) ved tiden \\(t\\), men vi tar bare med målingene fra og med tiden 1 til rett før tiden 4. Fullfør maaling(t) slik at den returnerer det målte signalet \\(f(t)=t\\,(u_1-u_4)\\) som et tall. Svaret er altså \\(t\\) når \\(1\\le t\u003c4\\) og 0 ellers. Bruk en if-test med betingelsen 1 \u003c= t \u003c 4. For eksempel skal maaling(2.5) gi 2,5, maaling(1) gi 1 og maaling(4) gi 0."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"laplace-rules-window-measurement","learnerLevel":"","policySelection":{"exercise":"laplace-rules-window-measurement","name":""},"save":true,"showTestHints":true,"source":"9e81e4babb71273f","starter":"def maaling(t):\n    # Sjekk om t ligger i vinduet fra og med 1 til rett før 4.\n    # Returner i så fall t, og ellers 0.\n    pass","storeId":"laplace-rules-window-measurement","task":"\"Vi skriver målingen i fane 2.1 som en funksjon av tiden. Måleren viser t ved tiden t, men vi tar bare med målingene fra og med tiden 1 til rett før tiden 4. Fullfør maaling(t) slik at den returnerer det målte signalet f(t) = t(u_1 - u_4) som et tall. Svaret er altså t når 1 ≤ t \u003c 4 og 0 ellers. Bruk en if-test med betingelsen 1 \u003c= t \u003c 4. For eksempel skal maaling(2.5) gi 2,5, maaling(1) gi 1 og maaling(4) gi 0.\"","tests":"all((check(v, w, 'Vinduet går fra og med t = 1 til rett før t = 4, og der skal du returnere selve målingen t.') for v, w in [(maaling(2.5), 2.5), (maaling(1), 1), (maaling(4), 0)]))\nall((check(v, w, 'Målingen slutter rett før t = 4.') for v, w in [(maaling(3.999), 3.999), (maaling(4), 0), (maaling(4.5), 0)]))\nall((check(v, w, 'Målingen starter ved t = 1 og viser da allerede 1.') for v, w in [(maaling(0.999), 0), (maaling(1), 1), (maaling(1.001), 1.001)]))\nall((check(v, w, 'Utenfor vinduet skal svaret være 0, og inne i vinduet skal du ikke runde av.') for v, w in [(maaling(-1), 0), (maaling(0), 0), (maaling(0.5), 0), (maaling(5), 0), (maaling(3.14159), 3.14159)]))"});
+</script>
+</section>
+<section id="målinger-i-et-tidsvindu-med-numpy" class="level4">
+<h4 class="anchored" data-anchor-id="målinger-i-et-tidsvindu-med-numpy">2. Målinger i et tidsvindu med NumPy</h4>
+<p>Funksjonen <code>maalinger(t, fra, til)</code> skal regne ut målingen i et tidsvindu for mange tider på én gang. Kodevinduet i fane 2.1 gjør det samme for trekantpulsen med <code>np.heaviside</code>. Her er <code>t</code> en NumPy-array med tider. Måleren viser <span class="math inline">\(t\)</span> ved tiden <span class="math inline">\(t\)</span>, og vi tar med målingene fra og med tiden <code>fra</code> til rett før tiden <code>til</code>. Returner en NumPy-array med verdiene av <span class="math inline">\(f(t)=t\,(u_{\text{fra}}-u_{\text{til}})\)</span>, ett tall for hver tid. Enhetsspranget <span class="math inline">\(u_d=u(t-d)\)</span> er 0 før tiden <span class="math inline">\(d\)</span> og 1 fra og med tiden <span class="math inline">\(d\)</span>. For alle tidene i <code>t</code> på én gang får du det med <code>np.heaviside(t - d, 1.0)</code>. Det andre argumentet, <code>1.0</code>, gir verdien akkurat i skiftet <span class="math inline">\(t=d\)</span>, som i fane 1.3. Du trenger ingen løkke. Anta at <code>fra</code> er mindre enn <code>til</code>. For eksempel skal <code>maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4)</code> gi <code>[0, 1, 2.5, 0, 0]</code>, som i oppgave 1.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="laplace-rules-window-with-numpy" data-ctm-runtime-id="ctm-block-4" data-ctm-source="2b20505c19b6ed0c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Målinger i et tidsvindu med NumPy","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Målinger i et tidsvindu med NumPy\nFunksjonen maalinger(t, fra, til) skal regne ut målingen i et tidsvindu for mange tider på én gang. Kodevinduet i fane 2.1 gjør det samme for trekantpulsen med np.heaviside. Her er t en NumPy-array med tider. Måleren viser \\(t\\) ved tiden \\(t\\), og vi tar med målingene fra og med tiden fra til rett før tiden til. Returner en NumPy-array med verdiene av \\(f(t)=t\\,(u_{\\text{fra}}-u_{\\text{til}})\\), ett tall for hver tid. Enhetsspranget \\(u_d=u(t-d)\\) er 0 før tiden \\(d\\) og 1 fra og med tiden \\(d\\). For alle tidene i t på én gang får du det med np.heaviside(t - d, 1.0). Det andre argumentet, 1.0, gir verdien akkurat i skiftet \\(t=d\\), som i fane 1.3. Du trenger ingen løkke. Anta at fra er mindre enn til. For eksempel skal maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4) gi [0, 1, 2.5, 0, 0], som i oppgave 1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"laplace-rules-window-with-numpy","learnerLevel":"","policySelection":{"exercise":"laplace-rules-window-with-numpy","name":""},"save":true,"showTestHints":true,"source":"2b20505c19b6ed0c","starter":"import numpy as np\n\ndef maalinger(t, fra, til):\n    # Lag sprangene u(t - fra) og u(t - til) for alle tidene i t.\n    # Gang tidene med forskjellen mellom de to sprangene.\n    # Returner arrayen.\n    pass","storeId":"laplace-rules-window-with-numpy","task":"\"Funksjonen maalinger(t, fra, til) skal regne ut målingen i et tidsvindu for mange tider på én gang. Kodevinduet i fane 2.1 gjør det samme for trekantpulsen med np.heaviside. Her er t en NumPy-array med tider. Måleren viser t ved tiden t, og vi tar med målingene fra og med tiden fra til rett før tiden til. Returner en NumPy-array med verdiene av f(t) = t(u_fra - u_til), ett tall for hver tid. Enhetsspranget u_d = u(t - d) er 0 før tiden d og 1 fra og med tiden d. For alle tidene i t på én gang får du det med np.heaviside(t - d, 1.0). Det andre argumentet, 1.0, gir verdien akkurat i skiftet t = d, som i fane 1.3. Du trenger ingen løkke. Anta at fra er mindre enn til. For eksempel skal maalinger(np.array([0, 1, 2.5, 4, 5]), 1, 4) gi [0, 1, 2.5, 0, 0], som i oppgave 1.\"","tests":"check(maalinger(__import__('numpy').array([0, 1, 2.5, 4, 5]), 1, 4), [0, 1, 2.5, 0, 0], 'Vinduet u_fra - u_til er 1 fra og med t = fra til rett før t = til og 0 ellers. Der skal du få selve tiden t.')\ncheck(maalinger(__import__('numpy').linspace(0, 6, 13), 2, 5), [0, 0, 0, 0, 2, 2.5, 3, 3.5, 4, 4.5, 0, 0, 0], 'Vinduet skal følge tallene fra og til. `maalinger(np.linspace(0, 6, 13), 2, 5)` skal gi 13 tall: 0 for t \u003c 2, selve tiden t for 2 ≤ t \u003c 5 og 0 fra t = 5.')\ncheck(maalinger(__import__('numpy').array([0.499, 0.5, 2.999, 3]), 0.5, 3), [0, 0.5, 2.999, 0], 'Sjekk endene av vinduet. Det andre argumentet i np.heaviside gir verdien akkurat i skiftet.')\ncheck(maalinger(__import__('numpy').array([-2, 1.2345, 6]), 1, 4), [0, 1.2345, 0], 'Utenfor vinduet skal svaret være 0, også for negative tider, og du skal ikke runde av.')"});
+</script>
+</section>
+<section id="transformene-av-potenser-av-t" class="level4">
+<h4 class="anchored" data-anchor-id="transformene-av-potenser-av-t">3. Transformene av potenser av t</h4>
+<p>Vi lager en tabell over transformene av <span class="math inline">\(1, t, t^2, t^3, \dots\)</span> med regelen for faktoren <span class="math inline">\(t\)</span> fra fane 2.2. Der starter vi med konstanten 1, som har transformen <span class="math inline">\(1/s\)</span>, og får <span class="math inline">\(\mathcal L\{t^k\}=k!/s^{k+1}\)</span> for <span class="math inline">\(k=0,1,2,\dots\)</span>. Fullfør <code>potenser(s, n)</code> slik at den returnerer en liste med de <span class="math inline">\(n\)</span> første transformene, altså verdiene av <span class="math inline">\(k!/s^{k+1}\)</span> for <span class="math inline">\(k=0,1,\dots,n-1\)</span> i denne rekkefølgen. Det første tallet er <span class="math inline">\(1/s\)</span>. Bruk en <code>for</code>-løkke over <code>range(n)</code>, legg til ett tall om gangen med <code>append</code>, og regn ut <span class="math inline">\(k!\)</span> med <code>math.factorial(k)</code>. Anta at <span class="math inline">\(s&gt;0\)</span> og at <span class="math inline">\(n\ge1\)</span> er et helt tall. For eksempel skal <code>potenser(2, 4)</code> gi <code>[0.5, 0.25, 0.25, 0.375]</code>, altså <span class="math inline">\(1/2\)</span>, <span class="math inline">\(1/2^2\)</span>, <span class="math inline">\(2/2^3\)</span> og <span class="math inline">\(6/2^4\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="laplace-rules-power-transforms" data-ctm-runtime-id="ctm-block-5" data-ctm-source="0ea7f9ea4fcbbdd3" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Transformene av potenser av t","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Transformene av potenser av t\nVi lager en tabell over transformene av \\(1, t, t^2, t^3, \\dots\\) med regelen for faktoren \\(t\\) fra fane 2.2. Der starter vi med konstanten 1, som har transformen \\(1/s\\), og får \\(\\mathcal L\\{t^k\\}=k!/s^{k+1}\\) for \\(k=0,1,2,\\dots\\). Fullfør potenser(s, n) slik at den returnerer en liste med de \\(n\\) første transformene, altså verdiene av \\(k!/s^{k+1}\\) for \\(k=0,1,\\dots,n-1\\) i denne rekkefølgen. Det første tallet er \\(1/s\\). Bruk en for-løkke over range(n), legg til ett tall om gangen med append, og regn ut \\(k!\\) med math.factorial(k). Anta at \\(s\u003e0\\) og at \\(n\\ge1\\) er et helt tall. For eksempel skal potenser(2, 4) gi [0.5, 0.25, 0.25, 0.375], altså \\(1/2\\), \\(1/2^2\\), \\(2/2^3\\) og \\(6/2^4\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"laplace-rules-power-transforms","learnerLevel":"","policySelection":{"exercise":"laplace-rules-power-transforms","name":""},"save":true,"showTestHints":true,"source":"0ea7f9ea4fcbbdd3","starter":"import math\n\ndef potenser(s, n):\n    # Lag en tom liste.\n    # Gå gjennom k = 0, 1, ..., n-1 og legg til k!/s^(k+1).\n    # Returner listen.\n    pass","storeId":"laplace-rules-power-transforms","task":"\"Vi lager en tabell over transformene av 1, t, t^2, t^3, ... med regelen for faktoren t fra fane 2.2. Der starter vi med konstanten 1, som har transformen 1/s, og får L{t^k} = k!/s^(k+1) for k = 0, 1, 2 og så videre. Fullfør potenser(s, n) slik at den returnerer en liste med de n første transformene, altså verdiene av k!/s^(k+1) for k = 0, 1, ..., n-1 i denne rekkefølgen. Det første tallet er 1/s. Bruk en for-løkke over range(n), legg til ett tall om gangen med append, og regn ut k! med math.factorial(k). Anta at s \u003e 0 og at n ≥ 1 er et helt tall. For eksempel skal potenser(2, 4) gi [0.5, 0.25, 0.25, 0.375], altså 1/2, 1/2^2, 2/2^3 og 6/2^4.\"","tests":"check(potenser(2, 4), [0.5, 0.25, 0.25, 0.375], 'Listen starter med k = 0, altså transformen 1/s av konstanten 1, og tall nummer k er k!/s^(k+1).')\ncheck(potenser(1, 1), [1.0], 'Listen skal ha n tall.') and check(__import__('numpy').shape(potenser(3, 6)), (6,), 'Listen skal ha n tall.')\ncheck(potenser(0.5, 5), [2, 4, 16, 96, 768], 'Telleren er k! og nevneren er s opphøyd i k + 1.')\ncheck(potenser(3, 3), [0.3333333333333333, 0.1111111111111111, 0.07407407407407407], 'Ikke rund av tallene.')"});
+</script>
+</section>
+<section id="transformen-av-en-høyere-derivert" class="level4">
+<h4 class="anchored" data-anchor-id="transformen-av-en-høyere-derivert">4. Transformen av en høyere derivert</h4>
+<p>Programmet <code>hoyere_derivert(s, F, startverdier)</code> skal finne transformen av den <span class="math inline">\(n\)</span>-te deriverte <span class="math inline">\(f^{(n)}\)</span> ved <span class="math inline">\(s\)</span> og returnere den som et tall. Det bruker formelen fra fane 2.3, der hver ny derivasjon gir en ny startverdi:</p>
+<p><span class="math display">\[
+\mathcal L\{f^{(n)}\}=s^nF-\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0).
+\]</span></p>
+<p>Her er <code>F</code> verdien av <span class="math inline">\(F(s)\)</span>, og listen <code>startverdier</code> er <span class="math inline">\([f(0), f'(0), \dots, f^{(n-1)}(0)]\)</span>. Altså er <code>startverdier[k]</code> lik <span class="math inline">\(f^{(k)}(0)\)</span>, og <span class="math inline">\(n\ge1\)</span> er lengden av listen. Løkken trekker fra ett ledd for hver startverdi. Programmet gir riktig svar for <span class="math inline">\(n=1\)</span>, men kan gi feil svar når <span class="math inline">\(n\ge2\)</span>. Et eksempel: For <span class="math inline">\(f(t)=e^{-t}\)</span> er <span class="math inline">\(F(s)=1/(s+1)\)</span>, så <span class="math inline">\(F(3)=0{,}25\)</span>. Startverdiene er <span class="math inline">\(f(0)=1\)</span> og <span class="math inline">\(f'(0)=-1\)</span>. Siden <span class="math inline">\(f''(t)=e^{-t}\)</span> igjen, skal <code>hoyere_derivert(3, 0.25, [1, -1])</code> gi 0,25. Programmet gir nå 4,25. Skriv opp leddene i formelen for <span class="math inline">\(n=2\)</span>, og sammenlign med det løkken trekker fra for <span class="math inline">\(k=0\)</span> og <span class="math inline">\(k=1\)</span>. Rett programmet slik at det virker for alle <span class="math inline">\(n\ge1\)</span>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="laplace-rules-higher-derivative" data-ctm-runtime-id="ctm-block-6" data-ctm-source="d2ce712b55926d11" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Transformen av en høyere derivert","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Transformen av en høyere derivert\nProgrammet hoyere_derivert(s, F, startverdier) skal finne transformen av den \\(n\\)-te deriverte \\(f^{(n)}\\) ved \\(s\\) og returnere den som et tall. Det bruker formelen fra fane 2.3, der hver ny derivasjon gir en ny startverdi:\n\\[\n\\mathcal L\\{f^{(n)}\\}=s^nF-\\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0).\n\\]\nHer er F verdien av \\(F(s)\\), og listen startverdier er \\([f(0), f'(0), \\dots, f^{(n-1)}(0)]\\). Altså er startverdier[k] lik \\(f^{(k)}(0)\\), og \\(n\\ge1\\) er lengden av listen. Løkken trekker fra ett ledd for hver startverdi. Programmet gir riktig svar for \\(n=1\\), men kan gi feil svar når \\(n\\ge2\\). Et eksempel: For \\(f(t)=e^{-t}\\) er \\(F(s)=1/(s+1)\\), så \\(F(3)=0{,}25\\). Startverdiene er \\(f(0)=1\\) og \\(f'(0)=-1\\). Siden \\(f''(t)=e^{-t}\\) igjen, skal hoyere_derivert(3, 0.25, [1, -1]) gi 0,25. Programmet gir nå 4,25. Skriv opp leddene i formelen for \\(n=2\\), og sammenlign med det løkken trekker fra for \\(k=0\\) og \\(k=1\\). Rett programmet slik at det virker for alle \\(n\\ge1\\)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"laplace-rules-higher-derivative","learnerLevel":"","policySelection":{"exercise":"laplace-rules-higher-derivative","name":""},"save":true,"showTestHints":true,"source":"d2ce712b55926d11","starter":"def hoyere_derivert(s, F, startverdier):\n    n = len(startverdier)     # antall derivasjoner\n    G = s**n * F              # første ledd i formelen\n    for k in range(n):\n        # Trekk fra leddet med startverdien f^(k)(0).\n        G = G - s**k * startverdier[k]\n    return G","storeId":"laplace-rules-higher-derivative","task":"\"Programmet hoyere_derivert(s, F, startverdier) skal finne transformen av den n-te deriverte f^(n) ved s og returnere den som et tall. Det bruker formelen fra fane 2.3, der hver ny derivasjon gir en ny startverdi: L{f^(n)} = s^n F - (summen for k = 0, ..., n-1 av s^(n-1-k) f^(k)(0)). Her er F verdien av F(s), og listen startverdier er [f(0), f'(0), ..., f^(n-1)(0)]. Altså er startverdier[k] lik f^(k)(0), og n ≥ 1 er lengden av listen. Løkken trekker fra ett ledd for hver startverdi. Programmet gir riktig svar for n = 1, men kan gi feil svar når n ≥ 2. Et eksempel: For f(t) = e^(-t) er F(s) = 1/(s+1), så F(3) = 0,25. Startverdiene er f(0) = 1 og f'(0) = -1. Siden f''(t) = e^(-t) igjen, skal hoyere_derivert(3, 0.25, [1, -1]) gi 0,25. Programmet gir nå 4,25. Skriv opp leddene i formelen for n = 2, og sammenlign med det løkken trekker fra for k = 0 og k = 1. Rett programmet slik at det virker for alle n ≥ 1.\"","tests":"check(hoyere_derivert(3, 0.25, [1, -1]), 0.25, \"For n = 2 er formelen s²F - s·f(0) - f'(0). Hvilken potens av s skal startverdier[k] ganges med?\")\nall((check(v, w, 'For n = 1 er regelen sF - f(0).') for v, w in [(hoyere_derivert(2, 4, [1]), 7), (hoyere_derivert(0.5, 1, [4]), -3.5), (hoyere_derivert(3, 0, [-2]), 2)]))\ncheck(hoyere_derivert(1.5, 1.5 / 3.25, [1, 0, -1]), 0.3076923076923077, 'For f(t) = cos t er F(s) = s/(s²+1) og startverdiene [1, 0, -1]. Den tredje deriverte er sin t, så `hoyere_derivert(1.5, 1.5/3.25, [1, 0, -1])` skal gi 1/3.25 ≈ 0.307692.')\nall((check(v, w, 'Ikke rund av svaret. For f(t) = sin t skal `hoyere_derivert(2, 0.2, [0, 1])` gi -0.2, og for f(t) = e^(-t) skal `hoyere_derivert(3, 0.25, [1, -1, 1, -1])` gi 0.25.') for v, w in [(hoyere_derivert(1.7, 0.35, [0.25, -1.1]), 1.6865), (hoyere_derivert(2, 0.2, [0, 1]), -0.2), (hoyere_derivert(3, 0.25, [1, -1, 1, -1]), 0.25)]))"});
+</script>
+</section>
+<section id="strømmen-fra-en-ladet-kondensator" class="level4">
+<h4 class="anchored" data-anchor-id="strømmen-fra-en-ladet-kondensator">5. Strømmen fra en ladet kondensator</h4>
+<p>Kapitlet begynte med en kondensator som er ladet før vi slår på bryteren. Programmet <code>strom_tabell(kilde, start, s_verdier)</code> skal ta med den ladningen når det regner ut transformen <span class="math inline">\(I(s)\)</span> av strømmen i kretsen fra fane 2.4. Det skal returnere en liste med ett tall <span class="math inline">\(I(s)\)</span> for hver <span class="math inline">\(s\)</span> i listen <code>s_verdier</code>. I fane 2.4 ga motstanden og kondensatoren i serie ligningen</p>
+<p><span class="math display">\[
+V(s)=\left(R+\frac{1}{sC}\right)I(s)+\frac{v_C(0)}{s}.
+\]</span></p>
+<p>Startspenningen <span class="math inline">\(v_C(0)\)</span> virker som en ekstra spenningskilde i serie. Kilden er en konstant spenning <code>kilde</code> i volt som slås på ved <span class="math inline">\(t=0\)</span>, så <span class="math inline">\(V(s)=\text{kilde}/s\)</span>. Kondensatoren holder allerede spenningen <code>start</code> i volt, altså er <span class="math inline">\(v_C(0)=\text{start}\)</span>. Som i kodevinduet i fane 2.4 er <span class="math inline">\(R=2\)</span> ohm og <span class="math inline">\(C=0{,}5\)</span> farad, og alle <span class="math inline">\(s\)</span> i listen er positive. Programmet gir riktig svar for en uladet kondensator, men kan gi feil svar når den er ladet. For eksempel gir <code>strom_tabell(5, 3, [1, 3])</code> nå <code>[1.25, 0.625]</code>, men svaret skal være <code>[0.5, 0.25]</code>. Løs ligningen for <span class="math inline">\(I(s)\)</span> for hånd, og rett linjen som regner ut <code>I</code>. En kondensator som allerede holder kildespenningen, gir ingen strøm. Derfor skal <code>strom_tabell(4, 4, [1, 2])</code> gi <code>[0, 0]</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="laplace-rules-current-table" data-ctm-runtime-id="ctm-block-7" data-ctm-source="b471ee2e72ba7016" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Strømmen fra en ladet kondensator","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Strømmen fra en ladet kondensator\nKapitlet begynte med en kondensator som er ladet før vi slår på bryteren. Programmet strom_tabell(kilde, start, s_verdier) skal ta med den ladningen når det regner ut transformen \\(I(s)\\) av strømmen i kretsen fra fane 2.4. Det skal returnere en liste med ett tall \\(I(s)\\) for hver \\(s\\) i listen s_verdier. I fane 2.4 ga motstanden og kondensatoren i serie ligningen\n\\[\nV(s)=\\left(R+\\frac{1}{sC}\\right)I(s)+\\frac{v_C(0)}{s}.\n\\]\nStartspenningen \\(v_C(0)\\) virker som en ekstra spenningskilde i serie. Kilden er en konstant spenning kilde i volt som slås på ved \\(t=0\\), så \\(V(s)=\\text{kilde}/s\\). Kondensatoren holder allerede spenningen start i volt, altså er \\(v_C(0)=\\text{start}\\). Som i kodevinduet i fane 2.4 er \\(R=2\\) ohm og \\(C=0{,}5\\) farad, og alle \\(s\\) i listen er positive. Programmet gir riktig svar for en uladet kondensator, men kan gi feil svar når den er ladet. For eksempel gir strom_tabell(5, 3, [1, 3]) nå [1.25, 0.625], men svaret skal være [0.5, 0.25]. Løs ligningen for \\(I(s)\\) for hånd, og rett linjen som regner ut I. En kondensator som allerede holder kildespenningen, gir ingen strøm. Derfor skal strom_tabell(4, 4, [1, 2]) gi [0, 0]."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"laplace-rules-current-table","learnerLevel":"","policySelection":{"exercise":"laplace-rules-current-table","name":""},"save":true,"showTestHints":true,"source":"b471ee2e72ba7016","starter":"def strom_tabell(kilde, start, s_verdier):\n    R, C = 2, 0.5              # ohm og farad\n    tabell = []\n    for s in s_verdier:\n        V = kilde / s          # transformen av den konstante kilden\n        Z = R + 1/(s*C)        # impedansen til motstanden og kondensatoren\n        I = V / Z              # transformen I(s) av strømmen\n        tabell.append(I)\n    return tabell","storeId":"laplace-rules-current-table","task":"\"Kapitlet begynte med en kondensator som er ladet før vi slår på bryteren. Programmet strom_tabell(kilde, start, s_verdier) skal ta med den ladningen når det regner ut transformen I(s) av strømmen i kretsen fra fane 2.4. Det skal returnere en liste med ett tall I(s) for hver s i listen s_verdier. I fane 2.4 ga motstanden og kondensatoren i serie ligningen V(s) = (R + 1/(sC)) I(s) + v_C(0)/s. Startspenningen v_C(0) virker som en ekstra spenningskilde i serie. Kilden er en konstant spenning kilde i volt som slås på ved t = 0, så V(s) = kilde/s. Kondensatoren holder allerede spenningen start i volt, altså er v_C(0) = start. Som i kodevinduet i fane 2.4 er R = 2 ohm og C = 0,5 farad, og alle s i listen er positive. Programmet gir riktig svar for en uladet kondensator, men kan gi feil svar når den er ladet. For eksempel gir strom_tabell(5, 3, [1, 3]) nå [1.25, 0.625], men svaret skal være [0.5, 0.25]. Løs ligningen for I(s) for hånd, og rett linjen som regner ut I. En kondensator som allerede holder kildespenningen, gir ingen strøm. Derfor skal strom_tabell(4, 4, [1, 2]) gi [0, 0].\"","tests":"check(strom_tabell(5, 3, [1, 3]), [0.5, 0.25], 'Startspenningen er en ekstra kilde start/s i serie, så V(s) = Z·I(s) + start/s. Løs denne ligningen for I(s).')\ncheck(strom_tabell(5, 3, [0.5, 2, 4]), [0.6666666666666666, 0.3333333333333333, 0.2], '`strom_tabell(5, 3, [0.5, 2, 4])` skal gi omtrent [0.666667, 0.333333, 0.2], ett tall for hver s i listen.')\ncheck(strom_tabell(2, 5, [1, 3]), [-0.75, -0.375], 'Holder kondensatoren mer enn kildespenningen, går strømmen motsatt vei. Holder den akkurat kildespenningen, går det ingen strøm.') and check(strom_tabell(4, 4, [1, 2]), [0, 0], 'Holder kondensatoren mer enn kildespenningen, går strømmen motsatt vei. Holder den akkurat kildespenningen, går det ingen strøm.')\ncheck(strom_tabell(10, 0, [1, 2, 4]), [2.5, 1.6666666666666667, 1.0], 'For en uladet kondensator er I(s) = V(s)/Z.')"});
+</script>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">6. Feilsøking – Et tidsvindu med for stor transform</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Programmet skal finne transformen <span class="math inline">\(F(s)\)</span> av målingen i fane 2.1. Målingen er <span class="math inline">\(t\)</span> fra og med tiden 1 til rett før 4. Funksjonen <code>kant</code> skal gi transformen av <span class="math inline">\(t\,u(t-d)\)</span>. For positive <span class="math inline">\(s\)</span> er vekten <span class="math inline">\(e^{-st}\)</span> aldri større enn 1. Den går mot 1 når <span class="math inline">\(s\)</span> går mot null. Derfor kan <span class="math inline">\(F(s)\)</span> ikke bli større enn arealet 7,5 under målingen, men skal nærme seg det for små <span class="math inline">\(s\)</span>. Startkoden gir tall som vokser uten grense. Finn ut hvilket signal koden egentlig transformerer. Kjør også med vinduet fra 2 til 5. Da er arealet 10,5.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/laplace-01-transform.html#pairs">Transformpar</a> · <a href="../pages/laplace-03-inverse.html#fractions">Fra ligning til brøk</a></p>
+</div>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imaa2012","exercises":[{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-rules-window-measurement","order":3,"quiz":"basic-python","runtimeId":"ctm-block-3","save":true,"source":"9e81e4babb71273f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-rules-window-with-numpy","order":4,"quiz":"basic-python","runtimeId":"ctm-block-4","save":true,"source":"2b20505c19b6ed0c"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-rules-power-transforms","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"0ea7f9ea4fcbbdd3"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-rules-higher-derivative","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"d2ce712b55926d11"},{"component":"pyodide-interaktiv","id":"laplace-rules-time-window","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"62cbd5ca7e97c048"},{"component":"pyodide-interaktiv","id":"extra:laplace-rules-time-window","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"0e034af5947346c7"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"laplace-rules-current-table","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"b471ee2e72ba7016"},{"component":"pyodide-interaktiv","id":"laplace-rules-capacitor-charging","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"3d1ebff92b005eba"},{"component":"pyodide-interaktiv","id":"extra:laplace-rules-capacitor-charging","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"8fe47c058f7d1d47"},{"component":"pyodide-interaktiv","id":"laplace-rules-debug","order":10,"quiz":"basic-python","runtimeId":"ctm-runtime-10","save":true,"source":"b5183b2ea2dd0750"},{"component":"pyodide-interaktiv","id":"extra:laplace-rules-debug","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"6d04a6ddd1151b0e"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"2.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"py-exercise-2":["numpy"],"py-exercise-3":["numpy"],"pyodide-interaktiv":["matplotlib","numpy"]},"packages":["matplotlib","numpy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/laplace-01-transform.html" class="pagination-link" aria-label="1 – Fra tid til laplacetransform">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1 – Fra tid til laplacetransform</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/laplace-03-inverse.html" class="pagination-link" aria-label="3 – Fra brøker til løsninger">
+        <span class="nav-page-text">3 – Fra brøker til løsninger</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>

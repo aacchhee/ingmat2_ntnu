@@ -48,13 +48,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -238,7 +239,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-rod.html" data-version="a24d57a22619d619" data-build="1798890986420"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-04-rod.html" data-version="d905031a7ea8146b" data-build="1798904374553"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -452,8 +453,15 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-imag2022" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
+<div class="foundation-intro">
 <p>Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.</p>
 <p>Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.</p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Eulers metode</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 En varm flekk</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Stabilitet</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Måling av feil</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -484,6 +492,17 @@ M_{\text{ny}}&amp;=M+r(V-2M+H).
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Etter to sekunder skal du få samme rad som i <a href="../pages/pde-01-readings.html">kapittel 1</a>. Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får <span class="math inline">\(20+0{,}25\cdot10=22{,}5\)</span> grader. Hadde vi brukt den nye verdien 35, ville vi blandet verdier fra to ulike tider.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Spiller det noen rolle hvilken ende vi begynner i?
+</summary>
+<div class="ctm-reveal-body">
+<p>På en stav leser vi av 20, 60, 60 og 20 °C fra venstre mot høyre. Endene holdes på 20 °C. Vi bruker vekten <span class="math inline">\(r=0{,}25\)</span>. De to punktene i midten har det helt likt, bare speilvendt. Bør det ene bli kaldere enn det andre?</p>
+<p>Se på det første 60-tallet. Naboen til venstre er 40 grader kaldere. Naboen til høyre er like varm. Temperaturen synker derfor med <span class="math inline">\(0{,}25\cdot40=10\)</span> grader. Bruker vi den gamle raden for begge punktene, blir begge <strong>50 °C</strong>.</p>
+<p>Tenk deg at vi skriver 50 rett over det første 60-tallet. Når vi kommer til det neste, er naboene plutselig 10 og 40 grader kaldere. Vi trekker fra <span class="math inline">\(0{,}25\cdot(10+40)=12{,}5\)</span> grader og får <strong>47,5 °C</strong>.</p>
+<p>Begynner vi fra høyre, blir punktet til venstre kaldest. Regnerekkefølgen har skapt en forskjell på 2,5 grader. Derfor skriver vi svarene i en ny rad.</p>
+</div>
+</details>
 <p>Bytt ut <code>[1, 2]</code> med <code>range(1, 61)</code> og følg staven i ett minutt. Hvilken likevekt fra <a href="../pages/pde-02-grid.html#poisson">uke 2</a> nærmer temperaturene seg?</p>
 <p>Med så store steg er tabellen bare et grovt anslag. Den nøyaktige løsningen gir omtrent 26 °C ved 1 cm etter 1 s og 33 °C etter 2 s. Den nøyaktige temperaturen stiger også litt overalt inne i staven med en gang. Med Euler kommer varmen bare ett punkt lenger for hvert steg.</p>
 </section>
@@ -521,6 +540,19 @@ M_{\text{ny}}=r(V+H)+(1-2r)M.
 \end{gathered}
 \]</span></p>
 <p>For <span class="math inline">\(r&gt;1/2\)</span> er <span class="math inline">\(|1-4r|&gt;1\)</span>. I et langt, vekslende mønster kan små feil dermed vokse og skifte fortegn fra steg til steg. Det er en grunn til at vi undersøker <strong>stabilitet</strong> før vi stoler på en beregning. Ved <span class="math inline">\(r=1/2\)</span> blir dette mønsteret ikke dempet i det indre.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Når blir en topp til en dal?
+</summary>
+<div class="ctm-reveal-body">
+<p>La <span class="math inline">\(V=H=10\)</span> °C og <span class="math inline">\(M=50\)</span> °C. Da er <span class="math inline">\(V-2M+H=10-100+10=-80\)</span> °C.</p>
+<ul>
+<li>Med <span class="math inline">\(r=0{,}25\)</span> får vi <span class="math inline">\(50-0{,}25\cdot80=30\)</span> °C.</li>
+<li>Med <span class="math inline">\(r=0{,}6\)</span> får vi <span class="math inline">\(50-48=2\)</span> °C. Midten blir kaldere enn begge naboene i ett steg. Det er et faresignal.</li>
+</ul>
+<p>Hva hvis vi halverer <span class="math inline">\(h\)</span> og vil beholde <span class="math inline">\(r=0{,}25\)</span>? Siden <span class="math inline">\(r=\kappa\Delta t/h^2\)</span>, må vi dele tidssteget på fire. Ti steg på 2 s og 40 steg på 0,5 s følger begge staven i 20 s.</p>
+</div>
+</details>
 </section>
 <section id="test-grensen" class="level3">
 <h3 class="anchored" data-anchor-id="test-grensen">Test grensen</h3>
@@ -551,8 +583,15 @@ u(x,t)=20+40e^{-bt}\sin(kx).
 <h3 class="anchored" data-anchor-id="når-to-kurver-ser-like-ut">Når to kurver ser like ut</h3>
 <p><code>abs(u-eksakt)</code> finner den absolutte feilen ved hvert gitterpunkt. Vi bruker den største av disse feilene som ett mål for hele staven ved <span class="math inline">\(T=4\)</span> s.</p>
 <p>Prøv parene <span class="math inline">\((n,m)=(8,16)\)</span>, <span class="math inline">\((16,64)\)</span> og <span class="math inline">\((32,256)\)</span>. Hvorfor beholder vi samme <span class="math inline">\(r\)</span>? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.</p>
-<p>For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden <span class="math inline">\(\Delta t\)</span> fra Euler og et av størrelsesorden <span class="math inline">\(h^2\)</span> fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. <strong>Bare</strong> å øke antall tidssteg fjerner ikke feilen i rom. Prøv <code>n = 8</code> sammen med <code>m = 256</code> og sammenlign.</p>
+<p>For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden <span class="math inline">\(\Delta t\)</span> fra Euler og et av størrelsesorden <span class="math inline">\(h^2\)</span> fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. <strong>Bare</strong> å øke antall tidssteg fjerner ikke feilen i rom. Prøv <code>n = 8</code> sammen med <code>m = 256</code> og sammenlign. Blir den største feilen mindre?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Når to feil delvis opphever hverandre
+</summary>
+<div class="ctm-reveal-body">
 <p>Den største feilen blir nesten dobbelt så stor. Skriv ut feilen midt på staven, <code>u[4]-eksakt[4]</code>, i begge forsøkene. Euler gjør staven litt for kald, mens differansen i rom gjør den litt for varm. Med <span class="math inline">\(r=0{,}25\)</span> opphever de to feilene hverandre delvis. Øker vi bare <span class="math inline">\(m\)</span>, blir feilen fra Euler mindre, og den største feilen nærmer seg 0,17 grader. Det er feilen i rom.</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">

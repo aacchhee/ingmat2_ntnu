@@ -1,5 +1,5 @@
 {
-  "build": 1798890986420,
+  "build": 1798904374553,
   "pages": {
     "index.html": "abb42daa04cd72e4",
     "pages/felles-01-surfaces.html": "391f8d812f9ec283",
@@ -14,11 +14,11 @@
     "pages/optimisation-05-constraints.html": "b85e534c0695beb7",
     "pages/optimisation-06-linear.html": "460741918bdd55c9",
     "pages/optimisation-07-dual.html": "8a1eb875bb82a4bd",
-    "pages/pde-01-readings.html": "df940c6628b924fd",
-    "pages/pde-02-grid.html": "2c02d6284261d410",
-    "pages/pde-03-plate.html": "3815c70bfc68a42f",
-    "pages/pde-04-rod.html": "9523605653d89fa4",
-    "pages/pde-05-flow.html": "371e4adf92d7ee77",
-    "pages/pde-06-string.html": "99ba340b5465b2ce"
+    "pages/pde-01-readings.html": "731436b612258356",
+    "pages/pde-02-grid.html": "f21855deb545818a",
+    "pages/pde-03-plate.html": "9b0a34fc02f3ef45",
+    "pages/pde-04-rod.html": "e1d77d12f8e25b18",
+    "pages/pde-05-flow.html": "2142ee7fb807bdc1",
+    "pages/pde-06-string.html": "4134412478b82d73"
   }
 }

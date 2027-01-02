@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6 – Lineær programmering – IMAT2023 · Trondheim</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav-074134da4dfbf399/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav-074134da4dfbf399/headroom.min.js"></script>
+<script src="../site_libs/clipboard-45ff1f442f789392/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/fuse.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/optimisation-07-dual.html" rel="next">
+<link href="../pages/optimisation-05-constraints.html" rel="prev">
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/popper.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/anchor.min.js"></script>
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-7aa17805ddca41d3ddedb71f7e2badce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0-c98084263b363fe3/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0-265e8a0f8eb65ba1/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0-1c742205d1ddd46c/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0-f53350ff5d03db7f/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0-ac853f1e33aa1e10/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0-eb1c88b3ac620f3a/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0-a6a23c7707da82da/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js?v=081ecc70e5813a71"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"x = 60\ny = 60\nprint(\"Inntekt i kr\", 25*x + 20*y)\nprint(\"Ledige plasser\", 120 - (x + y))\nprint(\"Plast igjen i kg\", 1800 - (20*x + 12*y))","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"d5079e2c7fa1b5d8","ctm-store-id":"optimisation-linear-slack-check","ctm-store-save":true,"ctm-store-source":"b71d5df94432883b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Er det plass til 60 kasser av hver type?\nVi får akkurat plass til 120 kasser. Holder plasten også? Slakk er det vi har tilgjengelig minus det vi bruker. Regn ut slakken for plasten før du kjører koden."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"optimisation-linear-slack-check","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"optimisation-linear-slack-check","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"import numpy as np\nimport matplotlib.pyplot as plt\n\nvalgt_inntekt = 2400\nx = np.linspace(0, 120, 241)\nplass = 120 - x\nplast = (1800 - 20*x) / 12\ngrense = np.minimum(plass, plast)\n\nfig, ax = plt.subplots()\nax.fill_between(x, 0, grense, where=grense >= 0, alpha=0.2)\nax.plot(x, plass, label=\"Plass\")\nax.plot(x, plast, label=\"Plast\")\nax.plot(x, (valgt_inntekt - 25*x) / 20, \"--\", label=\"Samme inntekt\")\nax.set(xlim=(0, 120), ylim=(0, 155),\n       xlabel=\"Kasser med ølglass\", ylabel=\"Kasser med champagneglass\")\nax.legend()\nplt.show()","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"78fc15846ce89e02","ctm-store-id":"optimisation-linear-feasible-region","ctm-store-save":true,"ctm-store-source":"3a1663f9e2e22286","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Flytt inntektslinjen\nAlle planer som gir samme inntekt \\(I\\), ligger på linjen \\(y=(I-25x)/20\\). Ved 2400 kr får vi to punkter uten å løse et ligningssystem. Setter vi \\(x=0\\), blir \\(y=2400/20=120\\). Setter vi \\(y=0\\), blir \\(x=2400/25=96\\). Tegn en rett linje mellom punktene. Hvilket av dem er tillatt?\nNår inntekten øker til 2700 kr, blir de nye skjæringspunktene \\((0,135)\\) og \\((108,0)\\). Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Endre bare valgt_inntekt fra 2400 til 2700. np.minimum velger den laveste grensen for hvert \\(x\\). ax.fill_between farger området fra null til denne grensen der grensen er minst null."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"optimisation-linear-feasible-region","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"optimisation-linear-feasible-region","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"from scipy.optimize import linprog\n\nplast = 1800\nsvar = linprog([-25, -20],\n               A_ub=[[1, 1], [20, 12]],\n               b_ub=[120, plast],\n               bounds=(0, None), method=\"highs-ipm\")\n\nif svar.success:\n    x, y = svar.x\n    print(\"Kasser med ølglass og champagneglass\", x, y)\n    print(\"Minste verdi i linprog\", svar.fun)\n    print(\"Største inntekt i kr\", -svar.fun)\n    print(\"Ledige plasser\", 120 - (x + y))\n    print(\"Plast igjen i kg\", plast - (20*x + 12*y))\nelse:\n    print(svar.message)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"c3f26de7c6ba8980","ctm-store-id":"optimisation-linear-linprog-solve","ctm-store-save":true,"ctm-store-source":"68d5c65805117f9f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Fra to ulikheter til to lister\nNår vi får flere produkter, blir det vanskelig å tegne alle planene. Funksjonen linprog i SciPy kan løse modellen direkte. Vi beholder rekkefølgen \\(x,y\\) overalt.\nA_ub har én rad per ulikhet av typen \\(\\le\\). Raden [20, 12] betyr \\(20x+12y\\).\nb_ub inneholder grensene i samme rekkefølge som radene.\nbounds=(0, None) setter nedre grense 0 og ingen egen øvre grense for hver variabel.\nlinprog minimerer. For å få størst mulig \\(25x+20y\\) ber vi om minst mulig \\(-25x-20y\\). Hvilket fortegn venter du da på verdien i svar.fun?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"optimisation-linear-linprog-solve","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"optimisation-linear-linprog-solve","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"from scipy.optimize import linprog\n\ngrenser = [(0, None), (0, None), (None, None)]\nsvar = linprog([-25, -20, -0.50],\n               A_ub=[[1, 1, 0]], b_ub=[120],\n               A_eq=[[20, 12, 1]], b_eq=[1800],\n               bounds=grenser, method=\"highs-ipm\")\nif svar.success:\n    print(\"x, y og z\", svar.x)\n    print(\"Største inntekt i kr\", -svar.fun)\nelse:\n    print(svar.message)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"47826b4b81ce8f64","ctm-store-id":"optimisation-linear-free-variable","ctm-store-save":true,"ctm-store-source":"16efa963af1b3819","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Et krav som er lett å overse\nAntall kasser kan ikke være negativt, så nedre grense 0 passer for \\(x\\) og \\(y\\). Andre størrelser kan være negative. La \\(z\\) være antall kg plast som fabrikken selger. Når fabrikken kjøper plast, er \\(z\\) negativ.\nAnta at fabrikken kan kjøpe og selge plast for 0,50 kr per kg. Plasten som går til glass, og plasten som selges, er til sammen lageret på 1800 kg. Det gir likheten \\(20x+12y+z=1800\\). Inntekten blir \\(25x+20y+0{,}50z\\).\nStart i planen \\((45,75)\\) fra fane 6.3, der \\(z=0\\). Hvert bytte fra én kasse champagneglass til én kasse ølglass krever 8 kg mer plast og gir 5 kr mer. Den ekstra plasten koster \\(8\\cdot 0{,}50=4\\) kr, så fabrikken tjener 1 kr på hvert bytte. Etter 75 bytter lager den 120 kasser ølglass. Da bruker den 2400 kg plast og må kjøpe 600 kg, så \\(z=-600\\). Inntekten blir \\(2625+75=2700\\) kr.\nEn likhet skrives med A_eq og b_eq. Med tre variabler får hver rad tre tall, så plasskravet blir [1, 1, 0]. Hver variabel får nå sitt eget par med nedre og øvre grense. Kjør først koden slik den står. Bytt deretter det siste paret til (0, None). Hva skjer med inntekten?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"optimisation-linear-free-variable","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"optimisation-linear-free-variable","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nfrom scipy.optimize import linprog\n\nplast_kg = 1800\nlosning = linprog([-25, -20],\n                  A_ub=[[1, 20], [1, 12]],\n                  b_ub=[120, plast_kg],\n                  bounds=(0, None), method=\"highs-ipm\")\n\nif losning.success:\n    x, y = losning.x\n    print(\"Kasser med ølglass og champagneglass\", round(x), round(y))\n    print(\"Største inntekt i kr\", round(-losning.fun))\n    print(\"Ledige plasser\", round(120 - (x + y)))\n    print(\"Plast igjen i kg\", round(plast_kg - (20*x + 12*y)))\nelse:\n    print(losning.message)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"02e45ce061fa59bb","ctm-store-id":"optimisation-linear-debug","ctm-store-save":true,"ctm-store-source":"187cb5c478c2bb94","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"6. Feilsøking – En plan som bruker for mye plast\nStartkoden har én feil. Bruk Kjør for å prøve programmet. Denne oppgaven gir ikke poeng.\nProgrammet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"optimisation-linear-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"optimisation-linear-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Programmet skal løse modellen for glassfabrikken fra fane 6.1 med linprog. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr. Hjelp studenten med å undersøke feilen uten å gi den rettede koden.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
+<link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/optimisation-06-linear.html" data-version="1691c2454dd2ead5" data-build="1798904374553"></script>
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/optimisation-01-search.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/optimisation-06-linear.html">6 – Lineær programmering</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAT2023 · Trondheim</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matematikkverksted</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-poisson1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-heat1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-07-poisson2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-08-heat2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Optimering</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-01-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Hvordan finner vi det beste valget?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-02-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Gradientmetoden og Newtons metode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-03-fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – En linje gjennom målingene</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-04-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Rette linjer og krumme modeller</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-05-constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Optimering med bibetingelser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-06-linear.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">6 – Lineær programmering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/optimisation-07-dual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Dualitet og heltallsprogrammering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. I åpne forsøk skal du følge studentens valg og godta ulike metoder. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Ta utgangspunkt i ett punkt eller intervall i forsøket. Spør hva studenten venter å se der, med enhet. Hvis koden bare inneholder pass i en funksjon, spør hva den skal gi tilbake i prøven."},{"step-prompt":"Foreslå én liten endring studenten kan prøve i Python. Spør hva som bør endre seg i utskriften eller figuren, og hva som bør stå stille. La studenten skrive endringen."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Be studenten sammenligne to forsøk. Spør hvilken endring i målingene eller antakelsene som kan få studenten til å endre anbefalingen. La studenten velge en kontroll."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]},"discrete-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar på norsk bokmål. Hjelp studenten med ett matematisk steg om gangen. Ta utgangspunkt i studentens egne forsøk. Ikke gi fasit, ferdig kode eller et fullstendig bevis. Ikke påstå at du har kjørt koden.","steps":[{"step-prompt":"Be studenten velge ett lite tilfelle og forutsi resultatet for hånd."},{"step-prompt":"Knytt ett symbol i modellen til en verdi i programmet. Spør om modellen dekker alle tillatte tilfeller."},{"step-prompt":"Foreslå å endre én betingelse og lete etter et moteksempel."},{"step-prompt":"Be studenten skille mellom det forsøket viser og det som trenger et generelt argument. Spør hva som mangler i begrunnelsen."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-imat2023"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/optimisation-01-search.html">Optimering</a></li><li class="breadcrumb-item"><a href="../pages/optimisation-06-linear.html">6 – Lineær programmering</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">6 – Lineær programmering</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>En fabrikk lager to typer glass av plast. Ølglass gir størst inntekt per kasse, mens champagneglass krever mindre plast. Hvilken blanding gir størst inntekt når både produksjonsplassen og plastmengden er begrenset?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">6.1 Fra tabell til modell</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">6.2 Finn beste hjørne</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">6.3 Løs modellen i Python</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">6.4 Når en variabel kan være negativ</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">6.5 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="model" class="ctm-tab-target">
+
+</div>
+<section id="hva-kan-fabrikken-velge" class="level3">
+<h3 class="anchored" data-anchor-id="hva-kan-fabrikken-velge">Hva kan fabrikken velge?</h3>
+<p>La <span class="math inline">\(x\)</span> være antall kasser med ølglass og <span class="math inline">\(y\)</span> antall kasser med champagneglass. Vi antar at fabrikken får solgt alt den lager. Vi tillater desimaltall. Da betyr <span class="math inline">\(x=45{,}5\)</span> glass nok til 45,5 kasser. Glass til en halv kasse bruker halvparten så mye plass og plast som en full kasse. I <a href="../pages/optimisation-07-dual.html#whole-batches">kapittel 7</a> skal vi se hva som skjer når antall enheter må være heltall.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Per kasse</th>
+<th style="text-align: right;">Ølglass</th>
+<th style="text-align: right;">Champagneglass</th>
+<th style="text-align: right;">Tilgjengelig</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Plass til kasser</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plast i kg</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1800</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inntekt i kr</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Tallene er valgt for å gjøre regningen enkel. Beløpene i kroner er mye mindre enn i en virkelig fabrikk.</p>
+<p>Fabrikken vil <strong>maksimere</strong> inntekten <span class="math inline">\(I(x,y)=25x+20y\)</span>. Hver rad med en begrenset ressurs gir en <strong>bibetingelse</strong>. Vi leser tabellen rad for rad og får</p>
+<p><span class="math display">\[
+\begin{aligned}
+x+y &amp;\le 120,\\
+20x+12y &amp;\le 1800,\\
+x,y &amp;\ge 0.
+\end{aligned}
+\]</span></p>
+<p>Dette er <strong>lineær programmering</strong>. Både målfunksjonen og uttrykkene i kravene er lineære i variablene. Ordet programmering viser her til planlegging.</p>
+</section>
+<section id="er-det-plass-til-60-kasser-av-hver-type" class="level3">
+<h3 class="anchored" data-anchor-id="er-det-plass-til-60-kasser-av-hver-type">Er det plass til 60 kasser av hver type?</h3>
+<p>Vi får akkurat plass til 120 kasser. Holder plasten også? <strong>Slakk</strong> er det vi har tilgjengelig minus det vi bruker. Regn ut slakken for plasten før du kjører koden.</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Plastslakken blir <span class="math inline">\(-120\)</span>. Vi mangler 120 kg, så vi kan ikke oppnå inntekten på 2700 kr med denne planen. Prøv å bytte én kasse ølglass mot én kasse champagneglass. Hvert bytte sparer <span class="math inline">\(20-12=8\)</span> kg plast og reduserer inntekten med <span class="math inline">\(25-20=5\)</span> kr.</p>
+<p>Vi trenger <span class="math inline">\(120/8=15\)</span> bytter. Antall kasser med ølglass går fra 60 til 45, og antall kasser med champagneglass går fra 60 til 75. Inntekten blir <span class="math inline">\(2700-15\cdot5=2625\)</span> kr. Vi har funnet en plan som går an å gjennomføre. Kan en plan som bruker færre enn 120 plasser gi enda mer?</p>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="best-corner" class="ctm-tab-target">
+
+</div>
+<section id="hvilke-planer-er-tillatt" class="level3">
+<h3 class="anchored" data-anchor-id="hvilke-planer-er-tillatt">Hvilke planer er tillatt?</h3>
+<p>Se for deg at vi setter ett punkt på et kart for hver plan <span class="math inline">\((x,y)\)</span>. Punktet må ligge i første kvadrant, medregnet aksene. Begge ressurskravene gir en øvre grense for <span class="math inline">\(y\)</span>.</p>
+<p><span class="math display">\[
+\begin{gathered}
+y\le 120-x,\\
+y\le \frac{1800-20x}{12}.
+\end{gathered}
+\]</span></p>
+<p>Den laveste av de to grensene bestemmer hvor høyt vi kan gå. Hva begrenser produksjonen når <span class="math inline">\(x=0\)</span>? Hva med <span class="math inline">\(x=80\)</span>?</p>
+</section>
+<section id="flytt-inntektslinjen" class="level3">
+<h3 class="anchored" data-anchor-id="flytt-inntektslinjen">Flytt inntektslinjen</h3>
+<p>Alle planer som gir samme inntekt <span class="math inline">\(I\)</span>, ligger på linjen <span class="math inline">\(y=(I-25x)/20\)</span>. Ved 2400 kr får vi to punkter uten å løse et ligningssystem. Setter vi <span class="math inline">\(x=0\)</span>, blir <span class="math inline">\(y=2400/20=120\)</span>. Setter vi <span class="math inline">\(y=0\)</span>, blir <span class="math inline">\(x=2400/25=96\)</span>. Tegn en rett linje mellom punktene. Hvilket av dem er tillatt?</p>
+<p><img src="../_includes/optimisation/g/06-linear/omrade.webp?v=cd1334128f3f3a73" class="img-fluid" alt="Det tillatte området har fire hjørner. Inntektslinjen for 2400 kroner går gjennom området fra punktet (0, 120)." width="430"></p>
+<p>Når inntekten øker til 2700 kr, blir de nye skjæringspunktene <span class="math inline">\((0,135)\)</span> og <span class="math inline">\((108,0)\)</span>. Linjen flytter seg parallelt. Hvor er siste sted den berører det fargede området? Endre bare <code>valgt_inntekt</code> fra 2400 til 2700. <code>np.minimum</code> velger den laveste grensen for hvert <span class="math inline">\(x\)</span>. <code>ax.fill_between</code> farger området fra null til denne grensen der grensen er minst null.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Ved 2400 kr går linjen gjennom det tillatte området. Ved 2700 kr ligger hele området nedenfor linjen. Den siste kontakten skjer der grensene for plass og plast møtes.</p>
+</section>
+<section id="regn-ut-skjæringspunktet" class="level3">
+<h3 class="anchored" data-anchor-id="regn-ut-skjæringspunktet">Regn ut skjæringspunktet</h3>
+<p>Når vi bruker opp begge ressursene, er <span class="math inline">\(x+y=120\)</span> og <span class="math inline">\(20x+12y=1800\)</span>. Sett <span class="math inline">\(y=120-x\)</span> inn i den andre ligningen.</p>
+<p><span class="math display">\[
+\begin{aligned}
+20x+12(120-x)&amp;=1800,\\
+8x&amp;=360,\\
+x&amp;=45,\quad y=75.
+\end{aligned}
+\]</span></p>
+<p>På et linjestykke varierer inntekten lineært mellom verdiene i endepunktene. På en lukket, avgrenset mangekant kan vi derfor finne en beste plan ved å sammenligne hjørnene. Hvis en hel kant gir høyest inntekt, er begge endepunktene best.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hjørne <span class="math inline">\((x,y)\)</span></th>
+<th style="text-align: right;">Inntekt i kr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((0,0)\)</span></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((90,0)\)</span></td>
+<td style="text-align: right;">2250</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((45,75)\)</span></td>
+<td style="text-align: right;">2625</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((0,120)\)</span></td>
+<td style="text-align: right;">2400</td>
+</tr>
+</tbody>
+</table>
+<p>Prøv <code>valgt_inntekt = 2625</code> i figuren. Planen med 45 kasser ølglass og 75 kasser champagneglass svarer til 15 bytter fra planen med 60 av hver.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="linprog" class="ctm-tab-target">
+
+</div>
+<section id="fra-to-ulikheter-til-to-lister" class="level3">
+<h3 class="anchored" data-anchor-id="fra-to-ulikheter-til-to-lister">Fra to ulikheter til to lister</h3>
+<p>Når vi får flere produkter, blir det vanskelig å tegne alle planene. Funksjonen <code>linprog</code> i SciPy kan løse modellen direkte. Vi beholder rekkefølgen <span class="math inline">\(x,y\)</span> overalt.</p>
+<ul>
+<li><code>A_ub</code> har én rad per ulikhet av typen <span class="math inline">\(\le\)</span>. Raden <code>[20, 12]</code> betyr <span class="math inline">\(20x+12y\)</span>.</li>
+<li><code>b_ub</code> inneholder grensene i samme rekkefølge som radene.</li>
+<li><code>bounds=(0, None)</code> setter nedre grense 0 og ingen egen øvre grense for hver variabel.</li>
+</ul>
+<p><code>linprog</code> <strong>minimerer</strong>. For å få størst mulig <span class="math inline">\(25x+20y\)</span> ber vi om minst mulig <span class="math inline">\(-25x-20y\)</span>. Hvilket fortegn venter du da på verdien i <code>svar.fun</code>?</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+<section id="kontroller-svaret-i-den-opprinnelige-modellen" class="level3">
+<h3 class="anchored" data-anchor-id="kontroller-svaret-i-den-opprinnelige-modellen">Kontroller svaret i den opprinnelige modellen</h3>
+<p>Når <code>svar.success</code> er sann, ligger mengdene i <code>svar.x</code>. Vi får <span class="math inline">\((45,75)\)</span>, begge mengdene er positive, og begge slakkene er null. Slike grenser kalles <strong>aktive</strong>. Kontroller inntekten direkte med <span class="math inline">\(25\cdot45+20\cdot75=2625\)</span>. Dermed kan vi også sjekke at vi har snudd fortegnet riktig. Ved beregninger med desimaltall kan en slakk som skulle vært null, bli et svært lite tall.</p>
+<p><strong>Prøv mer plast.</strong> Endre <code>plast</code> til 1808. Nå kan vi bytte ut én kasse champagneglass med én kasse ølglass. Inntekten øker med 5 kr. Prøv deretter 2500 kg. Med 120 kasser ølglass bruker vi bare 2400 kg. Hvorfor hjelper det ikke med enda mer plast?</p>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="negative-variable" class="ctm-tab-target">
+
+</div>
+<section id="et-krav-som-er-lett-å-overse" class="level3">
+<h3 class="anchored" data-anchor-id="et-krav-som-er-lett-å-overse">Et krav som er lett å overse</h3>
+<p>Antall kasser kan ikke være negativt, så nedre grense 0 passer for <span class="math inline">\(x\)</span> og <span class="math inline">\(y\)</span>. Andre størrelser kan være negative. La <span class="math inline">\(z\)</span> være antall kg plast som fabrikken selger. Når fabrikken kjøper plast, er <span class="math inline">\(z\)</span> negativ.</p>
+<p>Anta at fabrikken kan kjøpe og selge plast for 0,50 kr per kg. Plasten som går til glass, og plasten som selges, er til sammen lageret på 1800 kg. Det gir likheten <span class="math inline">\(20x+12y+z=1800\)</span>. Inntekten blir <span class="math inline">\(25x+20y+0{,}50z\)</span>.</p>
+<p>Start i planen <span class="math inline">\((45,75)\)</span> fra fane 6.3, der <span class="math inline">\(z=0\)</span>. Hvert bytte fra én kasse champagneglass til én kasse ølglass krever 8 kg mer plast og gir 5 kr mer. Den ekstra plasten koster <span class="math inline">\(8\cdot 0{,}50=4\)</span> kr, så fabrikken tjener 1 kr på hvert bytte. Etter 75 bytter lager den 120 kasser ølglass. Da bruker den 2400 kg plast og må kjøpe 600 kg, så <span class="math inline">\(z=-600\)</span>. Inntekten blir <span class="math inline">\(2625+75=2700\)</span> kr.</p>
+<p>En likhet skrives med <code>A_eq</code> og <code>b_eq</code>. Med tre variabler får hver rad tre tall, så plasskravet blir <code>[1, 1, 0]</code>. Hver variabel får nå sitt eget par med nedre og øvre grense. Kjør først koden slik den står. Bytt deretter det siste paret til <code>(0, None)</code>. Hva skjer med inntekten?</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med <span class="math inline">\(z\ge 0\)</span> kan fabrikken bare selge plast. Løseren finner da planen <span class="math inline">\((45,75)\)</span> med 2625 kr. Den sier ikke fra om at et kjøp ville gitt mer. Standardgrensen i <code>linprog</code> er 0 nedentil for alle variabler. Vi må derfor skrive <code>(None, None)</code> for en variabel som kan ha begge fortegn.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<p>I oppgave 1–3 erstatter du <code>pass</code> med egen kode. Bruk <code>return</code> for å gi tilbake svaret. I oppgave 4 og 5 endrer du startkoden. Hver oppgave kjøres for seg. I <a href="#debugging">oppgave 6</a> skal du finne og rette en feil i et program.</p>
+<section id="inntekt-fra-glass" class="level4">
+<h4 class="anchored" data-anchor-id="inntekt-fra-glass">1. Inntekt fra glass</h4>
+<p>Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør <code>inntekt(x, y)</code> så den returnerer inntekten i kroner for en plan med <span class="math inline">\(x\)</span> kasser ølglass og <span class="math inline">\(y\)</span> kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er <span class="math inline">\(25x+20y\)</span>. Deler av en kasse er tillatt. Når <code>x</code> og <code>y</code> er tall, skal du returnere et tall. Funksjonen skal også virke når <code>x</code> og <code>y</code> er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle <span class="math inline">\(x\)</span> på en gang. Du trenger ingen løkke. For eksempel skal <code>inntekt(45, 75)</code> gi 2625.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="optimisation-linear-glass-revenue" data-ctm-runtime-id="ctm-block-5" data-ctm-source="42559f08656f45a5" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Inntekt fra glass","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Inntekt fra glass\nInntekten er målfunksjonen i modellen fra fane 6.1. Fullfør inntekt(x, y) så den returnerer inntekten i kroner for en plan med \\(x\\) kasser ølglass og \\(y\\) kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er \\(25x+20y\\). Deler av en kasse er tillatt. Når x og y er tall, skal du returnere et tall. Funksjonen skal også virke når x og y er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle \\(x\\) på en gang. Du trenger ingen løkke. For eksempel skal inntekt(45, 75) gi 2625."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"optimisation-linear-glass-revenue","learnerLevel":"","policySelection":{"exercise":"optimisation-linear-glass-revenue","name":""},"save":true,"showTestHints":true,"source":"42559f08656f45a5","starter":"def inntekt(x, y):\n    # Regn ut inntekten i kroner og returner den.\n    pass","storeId":"optimisation-linear-glass-revenue","task":"\"Inntekten er målfunksjonen i modellen fra fane 6.1. Fullfør inntekt(x, y) så den returnerer inntekten i kroner for en plan med x kasser ølglass og y kasser champagneglass. En kasse ølglass gir 25 kr og en kasse champagneglass 20 kr, så inntekten er 25x + 20y. Deler av en kasse er tillatt. Når x og y er tall, skal du returnere et tall. Funksjonen skal også virke når x og y er NumPy-arrayer med én verdi for hver plan. Da gir det samme regneuttrykket en NumPy-array med én inntekt per plan, slik koden i fane 6.2 regner ut grensene for alle x på en gang. Du trenger ingen løkke. For eksempel skal inntekt(45, 75) gi 2625.\"","tests":"check(inntekt(45, 75), 2625, 'Inntekten er 25 kr per kasse ølglass pluss 20 kr per kasse champagneglass.')\ncheck(inntekt(0, 2), 40, 'To kasser champagneglass gir 2·20 kr.')\ncheck(inntekt(0.5, 1), 32.5, 'En halv kasse gir halv inntekt, så ikke rund av.')\ncheck(inntekt(__import__('numpy').array([0, 90, 45, 0]), __import__('numpy').array([0, 0, 75, 120])), (0, 2250, 2625, 2400), 'Med arrayene x = [0, 90, 45, 0] og y = [0, 0, 75, 120] for hjørnene i fane 6.2 skal du få en array med fire inntekter: [0, 2250, 2625, 2400].')"});
+</script>
+</section>
+<section id="slakk-for-hvert-krav" class="level4">
+<h4 class="anchored" data-anchor-id="slakk-for-hvert-krav">2. Slakk for hvert krav</h4>
+<p>Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i <code>A</code> gir venstresiden i én ulikhet, og <code>b</code> gir grensene i samme rekkefølge. Raden <code>[20, 12]</code> med grensen 1800 betyr <span class="math inline">\(20x+12y\le 1800\)</span>. Fullfør <code>slakker(A, b, x, y)</code> så den returnerer en liste med én slakk per rad. For rad nummer <code>i</code> er slakken <code>b[i] - (A[i][0]*x + A[i][1]*y)</code>, altså grensen minus det planen <span class="math inline">\((x, y)\)</span> bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med <code>for i in range(len(b)):</code> og legg til hver slakk med <code>append</code>. For eksempel skal <code>slakker([[1, 1], [20, 12]], [120, 1800], 60, 60)</code> gi <code>[0, -120]</code>. Planen bruker alle de 120 plassene, og det mangler 120 kg plast.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="optimisation-linear-slack-list" data-ctm-runtime-id="ctm-block-6" data-ctm-source="4e561241a386e67c" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Slakk for hvert krav","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Slakk for hvert krav\nSlakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i A gir venstresiden i én ulikhet, og b gir grensene i samme rekkefølge. Raden [20, 12] med grensen 1800 betyr \\(20x+12y\\le 1800\\). Fullfør slakker(A, b, x, y) så den returnerer en liste med én slakk per rad. For rad nummer i er slakken b[i] - (A[i][0]*x + A[i][1]*y), altså grensen minus det planen \\((x, y)\\) bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med for i in range(len(b)): og legg til hver slakk med append. For eksempel skal slakker([[1, 1], [20, 12]], [120, 1800], 60, 60) gi [0, -120]. Planen bruker alle de 120 plassene, og det mangler 120 kg plast."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"optimisation-linear-slack-list","learnerLevel":"","policySelection":{"exercise":"optimisation-linear-slack-list","name":""},"save":true,"showTestHints":true,"source":"4e561241a386e67c","starter":"def slakker(A, b, x, y):\n    # Lag en tom liste.\n    # Gå gjennom radene og legg til slakken for hver rad.\n    # Returner listen.\n    pass","storeId":"optimisation-linear-slack-list","task":"\"Slakken viser hvor mye som er igjen av en ressurs, som i fane 6.1. I fane 6.3 skriver vi kravene som lister: hver rad i A gir venstresiden i én ulikhet, og b gir grensene i samme rekkefølge. Raden [20, 12] med grensen 1800 betyr 20x + 12y ≤ 1800. Fullfør slakker(A, b, x, y) så den returnerer en liste med én slakk per rad. For rad nummer i er slakken b[i] - (A[i][0]*x + A[i][1]*y), altså grensen minus det planen (x, y) bruker. En negativ slakk betyr at planen bryter kravet. Lag en tom liste, gå gjennom radnumrene med for i in range(len(b)): og legg til hver slakk med append. For eksempel skal slakker([[1, 1], [20, 12]], [120, 1800], 60, 60) gi [0, -120]. Planen bruker alle de 120 plassene, og det mangler 120 kg plast.\"","tests":"check(slakker([[1, 1], [20, 12]], [120, 1800], 60, 60), (0, -120), 'Slakken er grensen minus det planen bruker.')\ncheck(slakker([[1, 1], [20, 12], [1, 0]], [120, 1800, 50], 30, 40), (50, 720, 20), 'Med tre rader skal listen ha tre slakker.')\ncheck(slakker([[2, 3]], [12], 1.5, 2), (3,), 'Med én rad skal listen ha én slakk.')\ncheck(slakker([[1, 1], [20, 12], [1, 0], [0, 1]], [120, 1800, 100, 70], 45.5, 74.5), (0, -4, 54.5, -4.5), 'Gå gjennom alle radene før du returnerer listen.')"});
+</script>
+</section>
+<section id="den-beste-tillatte-planen" class="level4">
+<h4 class="anchored" data-anchor-id="den-beste-tillatte-planen">3. Den beste tillatte planen</h4>
+<p>I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør <code>beste_plan(planer)</code> så den returnerer den tillatte planen med høyest inntekt <span class="math inline">\(25x+20y\)</span>, som et par <code>(x, y)</code>. Her er <code>planer</code> en liste med par, og minst én av planene er tillatt. En plan er tillatt når <span class="math inline">\(x\ge 0\)</span>, <span class="math inline">\(y\ge 0\)</span>, <span class="math inline">\(x+y\le 120\)</span> og <span class="math inline">\(20x+12y\le 1800\)</span>. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med <code>for x, y in planer:</code>. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på <span class="math inline">\(-1\)</span>, som er lavere enn alle tillatte inntekter. For eksempel skal <code>beste_plan([(60, 60), (45, 75), (0, 120)])</code> gi <code>(45, 75)</code>. Planen <span class="math inline">\((60, 60)\)</span> gir mest inntekt, men bruker 1920 kg plast.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="optimisation-linear-best-plan" data-ctm-runtime-id="ctm-block-7" data-ctm-source="201f77269c055068" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Den beste tillatte planen","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Den beste tillatte planen\nI fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør beste_plan(planer) så den returnerer den tillatte planen med høyest inntekt \\(25x+20y\\), som et par (x, y). Her er planer en liste med par, og minst én av planene er tillatt. En plan er tillatt når \\(x\\ge 0\\), \\(y\\ge 0\\), \\(x+y\\le 120\\) og \\(20x+12y\\le 1800\\). Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med for x, y in planer:. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på \\(-1\\), som er lavere enn alle tillatte inntekter. For eksempel skal beste_plan([(60, 60), (45, 75), (0, 120)]) gi (45, 75). Planen \\((60, 60)\\) gir mest inntekt, men bruker 1920 kg plast."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"optimisation-linear-best-plan","learnerLevel":"","policySelection":{"exercise":"optimisation-linear-best-plan","name":""},"save":true,"showTestHints":true,"source":"201f77269c055068","starter":"def beste_plan(planer):\n    # Gå gjennom planene én om gangen.\n    # Sjekk om planen oppfyller alle fire kravene.\n    # Ta vare på den beste tillatte planen, og returner den til slutt.\n    pass","storeId":"optimisation-linear-best-plan","task":"\"I fane 6.1 og 6.2 sammenligner vi planer for glassfabrikken. Fullfør beste_plan(planer) så den returnerer den tillatte planen med høyest inntekt 25x + 20y, som et par (x, y). Her er planer en liste med par, og minst én av planene er tillatt. En plan er tillatt når x ≥ 0, y ≥ 0, x + y ≤ 120 og 20x + 12y ≤ 1800. Grensen på 120 plasser gjelder summen av begge typene. Gå gjennom planene med for x, y in planer:. Sjekk om planen er tillatt, og ta vare på den beste tillatte planen så langt, slik løkken i fane 4.3 tar vare på den beste raten. Start med en beste inntekt på -1, som er lavere enn alle tillatte inntekter. For eksempel skal beste_plan([(60, 60), (45, 75), (0, 120)]) gi (45, 75). Planen (60, 60) gir mest inntekt, men bruker 1920 kg plast.\"","tests":"check(beste_plan([(60, 60), (45, 75), (0, 120)]), (45, 75), 'Sjekk alle fire kravene før du sammenligner inntektene. `beste_plan([(60, 60), (45, 75), (0, 120)])` skal gi `(45, 75)`, fordi `(60, 60)` bruker 1920 kg plast.')\ncheck(beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)]), (45, 75), 'Sammenlign alle de tillatte planene, ikke bare den første eller den siste. `beste_plan([(0, 0), (90, 0), (45, 75), (0, 120)])` skal gi `(45, 75)`, som i tabellen over hjørnene i fane 6.2.')\ncheck(beste_plan([(10, 115), (0, 120), (30, 100)]), (0, 120), 'Grensen på 120 plasser gjelder summen x + y. `beste_plan([(10, 115), (0, 120), (30, 100)])` skal gi `(0, 120)`, fordi de to andre planene bruker 125 og 130 plasser.')\ncheck(beste_plan([(60, 60), (30, 20), (-10, 130), (30, 60), (10, 115), (92, -5), (20, 40)]), (30, 60), 'Planene som gir mer inntekt, bryter hver sitt krav: plast, x ≥ 0, plass eller y ≥ 0.')\ncheck(beste_plan([(30, 100), (10, 30), (95, -10), (80, 0), (-5, 120), (80, 20), (50, 30)]), (80, 0), 'Kravet er y ≥ 0, så y = 0 er tillatt. Planene som gir mer inntekt, bryter hver sitt krav: plass, y ≥ 0, x ≥ 0 eller plast.')\ncheck(beste_plan([(45.5, 74.5), (0, 0), (5, 118), (-20, 140), (91, -2)]), (0, 0), 'Også en plan med inntekt 0 kan være den beste tillatte. Planen `(45.5, 74.5)` bruker 1804 kg plast.')"});
+</script>
+</section>
+<section id="beste-plan-på-et-gitter" class="level4">
+<h4 class="anchored" data-anchor-id="beste-plan-på-et-gitter">4. Beste plan på et gitter</h4>
+<p>Figuren i fane 6.2 viser den høyeste tillatte verdien av <span class="math inline">\(y\)</span> for hver <span class="math inline">\(x\)</span>. Programmet <code>beste_paa_gitter(n)</code> bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par <code>(x, y)</code>. Her er <code>n</code> et heltall, minst 2. Programmet lager <code>n</code> verdier av <span class="math inline">\(x\)</span> fra 0 til 90 med <code>np.linspace</code>, velger størst mulig <span class="math inline">\(y\)</span> for hver <span class="math inline">\(x\)</span> og regner ut inntekten <span class="math inline">\(25x+20y\)</span> for alle planene på en gang. Så finner det plassen til den største inntekten med <code>np.argmax</code>. Den virker som <code>np.argmin</code> i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen <span class="math inline">\(120-x\)</span>. Derfor gir <code>beste_paa_gitter(91)</code> planen <code>(90, 30)</code>, som bruker 2160 kg plast. Endre linjen som lager <code>y</code>, så <code>y</code> blir den laveste av de to grensene <span class="math inline">\(120-x\)</span> og <span class="math inline">\((1800-20x)/12\)</span> for hver <span class="math inline">\(x\)</span>. Bruk <code>np.minimum</code>, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal <code>beste_paa_gitter(91)</code> gi <code>(45, 75)</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="optimisation-linear-grid-plan" data-ctm-runtime-id="ctm-block-8" data-ctm-source="0da93a79e185b944" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Beste plan på et gitter","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Beste plan på et gitter\nFiguren i fane 6.2 viser den høyeste tillatte verdien av \\(y\\) for hver \\(x\\). Programmet beste_paa_gitter(n) bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par (x, y). Her er n et heltall, minst 2. Programmet lager n verdier av \\(x\\) fra 0 til 90 med np.linspace, velger størst mulig \\(y\\) for hver \\(x\\) og regner ut inntekten \\(25x+20y\\) for alle planene på en gang. Så finner det plassen til den største inntekten med np.argmax. Den virker som np.argmin i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen \\(120-x\\). Derfor gir beste_paa_gitter(91) planen (90, 30), som bruker 2160 kg plast. Endre linjen som lager y, så y blir den laveste av de to grensene \\(120-x\\) og \\((1800-20x)/12\\) for hver \\(x\\). Bruk np.minimum, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal beste_paa_gitter(91) gi (45, 75)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"optimisation-linear-grid-plan","learnerLevel":"","policySelection":{"exercise":"optimisation-linear-grid-plan","name":""},"save":true,"showTestHints":true,"source":"0da93a79e185b944","starter":"import numpy as np\n\ndef beste_paa_gitter(n):\n    # n verdier av x fra 0 til 90\n    x = np.linspace(0, 90, n)\n    # Størst mulig y for hver x\n    y = 120 - x\n    # Inntekten for hver plan og plassen til den største\n    inntekter = 25*x + 20*y\n    i = np.argmax(inntekter)\n    return x[i], y[i]","storeId":"optimisation-linear-grid-plan","task":"\"Figuren i fane 6.2 viser den høyeste tillatte verdien av y for hver x. Programmet beste_paa_gitter(n) bruker dette til å lete etter den beste planen på et gitter, og returnerer planen som et par (x, y). Her er n et heltall, minst 2. Programmet lager n verdier av x fra 0 til 90 med np.linspace, velger størst mulig y for hver x og regner ut inntekten 25x + 20y for alle planene på en gang. Så finner det plassen til den største inntekten med np.argmax. Den virker som np.argmin i fane 1.2, men gir plassen til den største verdien. Nå bruker programmet bare plassgrensen 120 - x. Derfor gir beste_paa_gitter(91) planen (90, 30), som bruker 2160 kg plast. Endre linjen som lager y, så y blir den laveste av de to grensene 120 - x og (1800 - 20x)/12 for hver x. Bruk np.minimum, som i fane 6.2. Deler av en kasse er tillatt, så ikke rund av. Da skal beste_paa_gitter(91) gi (45, 75).\"","tests":"check(beste_paa_gitter(91), (45, 75), 'For hver x må y være den laveste av plassgrensen 120 − x og plastgrensen (1800 − 20x)/12, som i fane 6.2.')\ncheck(beste_paa_gitter(4), (30, 90), 'Gitteret er x = 0, 30, 60, 90. Ved x = 30 er plassgrensen 90 lavere enn plastgrensen 100.')\ncheck(beste_paa_gitter(10), (40, 80), 'Gitteret er x = 0, 10, ..., 90, så x = 45 er ikke med.')\ncheck(beste_paa_gitter(2), (0, 120), 'Gitteret er bare x = 0 og x = 90. Ved x = 90 er all plasten brukt opp, så da blir y = 0.')\nall((check(beste_paa_gitter(n), fasit, 'Ikke rund av grensene, for deler av en kasse er tillatt.') for n, fasit in ((101, (45, 75)), (40, (570 / 13, 990 / 13)))))"});
+</script>
+</section>
+<section id="størst-inntekt-med-linprog" class="level4">
+<h4 class="anchored" data-anchor-id="størst-inntekt-med-linprog">5. Størst inntekt med linprog</h4>
+<p>Programmet skal løse modellen fra fane 6.1 med <code>linprog</code>, som i fane 6.3. En kasse ølglass gir <code>a</code> kr og en kasse champagneglass <code>b</code> kr. Fabrikken har 120 plasser og <code>plast</code> kg plast. Tallene <code>a</code>, <code>b</code> og <code>plast</code> er positive. <code>planlegg(a, b, plast)</code> skal returnere tre tall <code>(x, y, inntekt)</code>: planen som gir størst inntekt <span class="math inline">\(ax+by\)</span>, og denne inntekten i kr. Nå gir <code>planlegg(25, 20, 1800)</code> svaret <code>(0, 0, 0)</code>. Grunnen er at <code>linprog</code> alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig <span class="math inline">\(ax+by\)</span> ber vi om minst mulig <span class="math inline">\(-ax-by\)</span>, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal <code>planlegg(25, 20, 1800)</code> gi <code>(45, 75, 2625)</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="optimisation-linear-linprog-plan" data-ctm-runtime-id="ctm-block-9" data-ctm-source="ea66dcc57f733b40" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Størst inntekt med linprog","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Størst inntekt med linprog\nProgrammet skal løse modellen fra fane 6.1 med linprog, som i fane 6.3. En kasse ølglass gir a kr og en kasse champagneglass b kr. Fabrikken har 120 plasser og plast kg plast. Tallene a, b og plast er positive. planlegg(a, b, plast) skal returnere tre tall (x, y, inntekt): planen som gir størst inntekt \\(ax+by\\), og denne inntekten i kr. Nå gir planlegg(25, 20, 1800) svaret (0, 0, 0). Grunnen er at linprog alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig \\(ax+by\\) ber vi om minst mulig \\(-ax-by\\), som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal planlegg(25, 20, 1800) gi (45, 75, 2625)."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"optimisation-linear-linprog-plan","learnerLevel":"","policySelection":{"exercise":"optimisation-linear-linprog-plan","name":""},"save":true,"showTestHints":true,"source":"ea66dcc57f733b40","starter":"from scipy.optimize import linprog\n\ndef planlegg(a, b, plast):\n    svar = linprog([a, b],\n                   A_ub=[[1, 1], [20, 12]],\n                   b_ub=[120, plast],\n                   bounds=(0, None), method=\"highs-ipm\")\n    x, y = svar.x\n    return x, y, svar.fun","storeId":"optimisation-linear-linprog-plan","task":"\"Programmet skal løse modellen fra fane 6.1 med linprog, som i fane 6.3. En kasse ølglass gir a kr og en kasse champagneglass b kr. Fabrikken har 120 plasser og plast kg plast. Tallene a, b og plast er positive. planlegg(a, b, plast) skal returnere tre tall (x, y, inntekt): planen som gir størst inntekt ax + by, og denne inntekten i kr. Nå gir planlegg(25, 20, 1800) svaret (0, 0, 0). Grunnen er at linprog alltid minimerer, så programmet finner planen med minst inntekt. For å få størst mulig ax + by ber vi om minst mulig -ax - by, som i fane 6.3. Endre programmet så det gjør dette. Sørg også for at inntekten som returneres, er positiv. Da skal planlegg(25, 20, 1800) gi (45, 75, 2625).\"","tests":"check(planlegg(25, 20, 1800), (45, 75, 2625), 'linprog minimerer. Be om minst mulig −ax − by, og husk at svar.fun da blir minus inntekten.')\nall((check(planlegg(25, 20, plast), fasit, 'Med mer plast endrer planen seg, som i fane 6.3.') for plast, fasit in ((1808, (46, 74, 2630)), (2500, (120, 0, 3000)))))\ncheck(planlegg(30, 10, 1800), (90, 0, 2700), 'Bruk prisene a og b, ikke 25 og 20.')\ncheck(planlegg(28, 20, 2000), (70, 50, 2960), 'Både prisene og plastmengden kan endres.')"});
+</script>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">6. Feilsøking – En plan som bruker for mye plast</h3>
+<p><strong>Startkoden har én feil.</strong> Bruk <strong>Kjør</strong> for å prøve programmet. Denne oppgaven gir ikke poeng.</p>
+<p>Programmet skal løse modellen for glassfabrikken fra fane 6.1 med <code>linprog</code>. Den beste planen er 45 kasser ølglass og 75 kasser champagneglass. Den gir 2625 kr og bruker opp både plassene og plasten. Programmet foreslår en plan med høyere inntekt, men den siste linjen i utskriften viser at det mangler plast. Finn ut hvorfor løseren godtar denne planen. Kjør også med 1808 kg plast. Da skal inntekten øke med 5 kr.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/optimisation-05-constraints.html">Optimering med bibetingelser</a> · <a href="../pages/optimisation-07-dual.html#resource-prices">Dualproblemet</a></p>
+</div>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-imat2023","exercises":[{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"optimisation-linear-glass-revenue","order":5,"quiz":"basic-python","runtimeId":"ctm-block-5","save":true,"source":"42559f08656f45a5"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"optimisation-linear-slack-list","order":6,"quiz":"basic-python","runtimeId":"ctm-block-6","save":true,"source":"4e561241a386e67c"},{"component":"pyodide-interaktiv","id":"optimisation-linear-slack-check","order":6,"runtimeId":"ctm-runtime-6","save":true,"source":"b71d5df94432883b"},{"component":"pyodide-interaktiv","id":"extra:optimisation-linear-slack-check","order":7,"runtimeId":"ctm-runtime-7","save":true,"source":"d5079e2c7fa1b5d8"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"optimisation-linear-best-plan","order":7,"quiz":"basic-python","runtimeId":"ctm-block-7","save":true,"source":"201f77269c055068"},{"component":"pyodide-interaktiv","id":"optimisation-linear-feasible-region","order":8,"runtimeId":"ctm-runtime-8","save":true,"source":"3a1663f9e2e22286"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"optimisation-linear-grid-plan","order":8,"quiz":"basic-python","runtimeId":"ctm-block-8","save":true,"source":"0da93a79e185b944"},{"component":"pyodide-interaktiv","id":"extra:optimisation-linear-feasible-region","order":9,"runtimeId":"ctm-runtime-9","save":true,"source":"78fc15846ce89e02"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"optimisation-linear-linprog-plan","order":9,"quiz":"basic-python","runtimeId":"ctm-block-9","save":true,"source":"ea66dcc57f733b40"},{"component":"pyodide-interaktiv","id":"optimisation-linear-linprog-solve","order":10,"runtimeId":"ctm-runtime-10","save":true,"source":"68d5c65805117f9f"},{"component":"pyodide-interaktiv","id":"extra:optimisation-linear-linprog-solve","order":11,"runtimeId":"ctm-runtime-11","save":true,"source":"c3f26de7c6ba8980"},{"component":"pyodide-interaktiv","id":"optimisation-linear-free-variable","order":12,"runtimeId":"ctm-runtime-12","save":true,"source":"16efa963af1b3819"},{"component":"pyodide-interaktiv","id":"extra:optimisation-linear-free-variable","order":13,"runtimeId":"ctm-runtime-13","save":true,"source":"47826b4b81ce8f64"},{"component":"pyodide-interaktiv","id":"optimisation-linear-debug","order":14,"quiz":"basic-python","runtimeId":"ctm-runtime-14","save":true,"source":"187cb5c478c2bb94"},{"component":"pyodide-interaktiv","id":"extra:optimisation-linear-debug","order":15,"runtimeId":"ctm-runtime-15","save":true,"source":"02e45ce061fa59bb"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"basic-python","title":"6.5 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"py-exercise-1":["numpy"],"py-exercise-4":["numpy"],"py-exercise-5":["scipy"],"pyodide-interaktiv":["matplotlib","numpy","scipy"]},"packages":["matplotlib","numpy","scipy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/optimisation-05-constraints.html" class="pagination-link" aria-label="5 – Optimering med bibetingelser">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">5 – Optimering med bibetingelser</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/optimisation-07-dual.html" class="pagination-link" aria-label="7 – Dualitet og heltallsprogrammering">
+        <span class="nav-page-text">7 – Dualitet og heltallsprogrammering</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
