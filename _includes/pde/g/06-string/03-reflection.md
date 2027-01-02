@@ -53,6 +53,14 @@ else:
 
 `bilder[-2]` er det nest siste bildet i listen. Når `topp = 5`, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på $-2$ cm.
 
+::: {.reading-step title="Gå i dybden · Hva om vi slipper strengen nærmere den ene enden?"}
+Vi fester begge endene av en 10 m lang streng. Denne gangen løfter vi strengen 3 m fra venstre ende og slipper den fra ro. Bølgefarten er 1 m/s. Hold blikket på stedet der vi slapp. Kommer de to delene tilbake dit samtidig?
+
+Den ene toppen går 3 m til venstre og 3 m tilbake. Etter **6 s** passerer den startstedet som en dal. Den andre må gå 7 m til høyre og 7 m tilbake. Den kommer som en dal etter **14 s**.
+
+Begge har snudd fortegn én gang. Forskjellen på åtte sekunder kommer av veien de har gått. Prøv å flytte startpunktet én meter mot midten. Da blir turene 8 og 12 m, og du trenger bare å vente fire sekunder mellom dalene.
+:::
+
 ### Tre forsøk med en topp
 
 | Modell | Hva ser vi? | Hva trenger vi ved start? |

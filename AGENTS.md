@@ -62,7 +62,8 @@ til å kontrollere testene.
   skrivemåten i nabofanene. Bruk desimalkomma i løpende tekst og punktum i Python.
 - Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
   for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
-  som eier filene. IMAG2022 og IMAG2023 bruker `pde/g`.
+  som eier filene. Ålesund og Trondheim låner `laplace/g`, `optimisation/g` og `discrete/g2024`
+  fra Gjøvik til de har egne kapitler. IMAG2022 og IMAG2023 bruker `pde/g`.
   IMAG2024 har egne kapitler i `felles/g2024`, `pde/g2024` og `discrete/g2024`. Rediger versjonene hver for seg.
 - Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
   `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,

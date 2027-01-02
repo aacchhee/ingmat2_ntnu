@@ -51,6 +51,8 @@ plt.show()
 
 Prøv parene $(n,m)=(8,16)$, $(16,64)$ og $(32,256)$. Hvorfor beholder vi samme $r$? Regn ut forholdet mellom den gamle og den nye feilen for hvert forsøk.
 
-For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden $\Delta t$ fra Euler og et av størrelsesorden $h^2$ fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. **Bare** å øke antall tidssteg fjerner ikke feilen i rom. Prøv `n = 8` sammen med `m = 256` og sammenlign.
+For glatte løsninger og stabile steg kan vi vanligvis vente et feilbidrag av størrelsesorden $\Delta t$ fra Euler og et av størrelsesorden $h^2$ fra differansen i rom. I dette forsøket deler vi begge bidragene omtrent på fire. **Bare** å øke antall tidssteg fjerner ikke feilen i rom. Prøv `n = 8` sammen med `m = 256` og sammenlign. Blir den største feilen mindre?
 
+::: {.reading-step title="Gå i dybden · Når to feil delvis opphever hverandre"}
 Den største feilen blir nesten dobbelt så stor. Skriv ut feilen midt på staven, `u[4]-eksakt[4]`, i begge forsøkene. Euler gjør staven litt for kald, mens differansen i rom gjør den litt for varm. Med $r=0{,}25$ opphever de to feilene hverandre delvis. Øker vi bare $m$, blir feilen fra Euler mindre, og den største feilen nærmer seg 0,17 grader. Det er feilen i rom.
+:::

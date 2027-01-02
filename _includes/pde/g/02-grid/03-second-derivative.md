@@ -11,6 +11,17 @@ $$
 
 Denne tilnærmingen kalles en **andre differanse delt på $h^2$**. Telleren er positiv når midtverdien ligger under gjennomsnittet av naboene. I en stav vil dette bidra til oppvarming.
 
+::: {.reading-step title="Gå i dybden · Samme fall fra ende til ende. Hva skjer i midten?"}
+Vi leser av tre termometre med 1 cm mellomrom på hver av to staver. På den første står det 60, 40 og 20 °C. På den andre står det 60, 30 og 20 °C. På hvilken stav tror du temperaturen i midten vil stige?
+
+Mellom ytterpunktene faller temperaturen med 40 grader på 2 cm i begge stavene. Den sentrale differansen gir derfor $-20$ °C/cm for begge. Se så på fallet på hver side av midten.
+
+- På den første staven faller temperaturen først 20 grader og så 20 til. Stigningen er uendret. Vi får $(60-2\cdot40+20)/1^2=0$ °C/cm².
+- På den andre faller den først 30 grader og så bare 10. Vi får $(60-2\cdot30+20)/1^2=20$ °C/cm².
+
+I den andre staven ligger midten under gjennomsnittet av naboene. Der venter vi at temperaturen skal stige. Hva tror du skjer hvis termometeret i midten viser 50 °C?
+:::
+
 ### Hvorfor hjelper det å bruke begge sider?
 
 La $H=u(x+h)$, $M=u(x)$ og $V=u(x-h)$. Anta at $u$ har seks kontinuerlige deriverte på et intervall rundt $x$. Bruk [Taylors formel med restledd](felles-04-taylor.qmd#error-bounds) om $x$ for å tilnærme $H$ og $V$ med samme polynom av grad høyst fem. Når vi legger sammen, forsvinner leddene med $h$, $h^3$ og $h^5$ fordi de har motsatt fortegn. Vi får

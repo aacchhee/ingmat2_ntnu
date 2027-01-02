@@ -1,10 +1,13 @@
 ---
 title: "5 – Transportligningen og oppstrømsmetoden"
+foundation-modes: true
 ---
 
+::: {.foundation-intro}
 Et kort utslipp farger vannet i et rør. Når vil en måler lenger nede registrere fargen? I et virkelig rør blander vannet seg, så toppen er lavere og bredere når den når måleren. En beregning kan også jevne ut toppen, selv om modellen vår ikke blander vannet. Hvordan skiller vi de to?
 
 Denne uken skal vi følge vannet med en formel og med et dataprogram. Vi skal finne ut hvilken ende av røret vi trenger opplysninger fra, og hvorfor valg av tidssteg påvirker formen på en beregnet fargeflekk.
+:::
 
 ::: {.panel-tabset}
 

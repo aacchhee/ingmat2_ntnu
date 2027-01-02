@@ -44,3 +44,13 @@ plt.show()
 ```
 
 Den største endringen blant målepunktene er 15 grader ved 1 cm. Den varmeste enden har derimot samme temperatur hele tiden. Et høyt tall og en rask endring er to forskjellige opplysninger.
+
+::: {.reading-step title="Gå i dybden · To enheter fra samme måling"}
+Tre punkter ligger 2 cm fra hverandre. Ved start er temperaturene 42, 36 og 34 °C fra venstre til høyre. Fire sekunder senere er midten 37 °C.
+
+- Langs staven ved start får vi $(34-42)/4=-2$ °C/cm i gjennomsnitt.
+- I midten over tid får vi $(37-36)/4=0{,}25$ °C/s. Temperaturen kan øke selv om den faller mot høyre.
+- Først faller temperaturen 6 grader på 2 cm, så 2 grader på 2 cm. Stigningen endres fra $-3$ til $-1$ °C/cm. Anslaget for $u_{xx}$ er $(-1-(-3))/2=1$ °C/cm². Fortegnet passer med oppvarming.
+
+Endre bare startverdien til høyre til 28 °C. Nå blir siste stigning $-4$ °C/cm, og anslaget $(-4+3)/2=-0{,}5$ °C/cm². Da venter vi avkjøling i starten.
+:::
