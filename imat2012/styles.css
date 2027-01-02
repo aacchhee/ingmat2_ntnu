@@ -429,3 +429,9 @@ main .lesson-bar .lesson-more {
   border-left: .22rem solid #ae320d;
   padding: .5rem .75rem;
 }
+
+/* Keep room for wrapped controls and results on narrow screens. */
+@media (max-width: 420px) {
+  iframe#discrete-logic { height: 495px !important; }
+  iframe#discrete-periods, iframe#discrete-graphs { height: 477px !important; }
+}
