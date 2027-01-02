@@ -1,5 +1,5 @@
 {
-  "build": 1798886889475,
+  "build": 1798893305439,
   "pages": {
     "index.html": "009aa223d58ee5ef",
     "pages/felles-01-surfaces.html": "bdbe190966e9fe17",
@@ -12,11 +12,11 @@
     "pages/fourier-04-convolution.html": "49ed2c327b943f79",
     "pages/fourier-05-fft.html": "34d97c59b2f60362",
     "pages/guide-00-python.html": "d21e07d0a7913f3c",
-    "pages/pde-01-readings.html": "0c925b11db932a66",
-    "pages/pde-02-grid.html": "a8a81275c8a6568f",
-    "pages/pde-03-plate.html": "e1da87a499390d47",
-    "pages/pde-04-rod.html": "06558407ad91aaeb",
-    "pages/pde-05-flow.html": "d4e7896d004b28db",
-    "pages/pde-06-string.html": "01f9b7af77ae6608"
+    "pages/pde-01-readings.html": "9838a73f1dbb28e8",
+    "pages/pde-02-grid.html": "9cca5563e8072a5b",
+    "pages/pde-03-plate.html": "828a251b44101d11",
+    "pages/pde-04-rod.html": "1846a835d96ec52f",
+    "pages/pde-05-flow.html": "a09c83e4f8c7e94a",
+    "pages/pde-06-string.html": "7a5aeffed6364216"
   }
 }

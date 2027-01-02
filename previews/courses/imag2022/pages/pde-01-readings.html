@@ -48,13 +48,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
-<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
 <script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
@@ -239,7 +240,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-01-readings.html" data-version="0c925b11db932a66" data-build="1798886889475"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/pde-01-readings.html" data-version="9838a73f1dbb28e8" data-build="1798893305439"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -453,8 +454,15 @@ window.Quarto = {
 </header>
 
 
+<div data-course="ingmat2-preview-imag2022" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
+<div class="foundation-intro">
 <p>Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.</p>
 <p>Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.</p>
+</div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">1.1 Sted og tid</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">1.2 Varmeflyt</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">1.3 Løsningsprøve</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">1.4 Start og rand</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">1.5 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">1.6 Basic python</a></li></ul>
 <div class="tab-content">
@@ -512,6 +520,46 @@ window.Quarto = {
 <div id="qpyodide-insertion-location-1"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Det første tallet er 35. Bytt om verdiene av <code>x</code> og <code>t</code>. Nå får du 20. Du leser både et annet sted og et annet tidspunkt.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hvor finner vi temperaturen etter seks sekunder?
+</summary>
+<div class="ctm-reveal-body">
+<p>Vi setter et termometer for hver andre centimeter langs en stav. Nå leser vi av hvert tredje sekund. Her er et tenkt sett med temperaturer i °C.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tid</th>
+<th style="text-align: right;">0 cm</th>
+<th style="text-align: right;">2 cm</th>
+<th style="text-align: right;">4 cm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0 s</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3 s</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6 s</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>Hva er <span class="math inline">\(u(2,6)\)</span>? Sett fingeren på <strong>2 cm</strong> og følg kolonnen ned til <strong>6 s</strong>. Der står det 29 °C.</p>
+<p>Tenk deg at vi legger bare temperaturene inn i en liste med navnet <code>tabell</code>. Python teller fra null. Seks sekunder er to tidssteg, og to centimeter er ett steg langs staven. Derfor finner vi temperaturen i <code>tabell[2][1]</code>. Hva finner du i <code>tabell[1][2]</code>? Da er vi ved høyre ende etter tre sekunder, der det er 20 °C.</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
@@ -547,6 +595,20 @@ Ch\,u_t \approx J(x)-J(x+h).
 <div id="qpyodide-insertion-location-2"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Den største endringen blant målepunktene er 15 grader ved 1 cm. Den varmeste enden har derimot samme temperatur hele tiden. Et høyt tall og en rask endring er to forskjellige opplysninger.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · To enheter fra samme måling
+</summary>
+<div class="ctm-reveal-body">
+<p>Tre punkter ligger 2 cm fra hverandre. Ved start er temperaturene 42, 36 og 34 °C fra venstre til høyre. Fire sekunder senere er midten 37 °C.</p>
+<ul>
+<li>Langs staven ved start får vi <span class="math inline">\((34-42)/4=-2\)</span> °C/cm i gjennomsnitt.</li>
+<li>I midten over tid får vi <span class="math inline">\((37-36)/4=0{,}25\)</span> °C/s. Temperaturen kan øke selv om den faller mot høyre.</li>
+<li>Først faller temperaturen 6 grader på 2 cm, så 2 grader på 2 cm. Stigningen endres fra <span class="math inline">\(-3\)</span> til <span class="math inline">\(-1\)</span> °C/cm. Anslaget for <span class="math inline">\(u_{xx}\)</span> er <span class="math inline">\((-1-(-3))/2=1\)</span> °C/cm². Fortegnet passer med oppvarming.</li>
+</ul>
+<p>Endre bare startverdien til høyre til 28 °C. Nå blir siste stigning <span class="math inline">\(-4\)</span> °C/cm, og anslaget <span class="math inline">\((-4+3)/2=-0{,}5\)</span> °C/cm². Da venter vi avkjøling i starten.</p>
+</div>
+</details>
 </section>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">

@@ -89,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="page-update.css?v=45b389d9d73452f0">
-<script defer src="page-update.js?v=2f03488133bfb94d" data-page="index.html" data-version="a9dd67b14abfc145" data-build="1798886889475"></script>
+<script defer src="page-update.js?v=2f03488133bfb94d" data-page="index.html" data-version="347ba01c6cc23fe2" data-build="1798893305439"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -235,7 +235,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Optimering (prøveinnhold)</span></a>
+ <span class="menu-text">Optimering</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -243,26 +243,44 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/optimisation-01-cost.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 – Kostnad</span></a>
+  <a href="./pages/optimisation-01-search.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Hvordan finner vi det beste valget?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/optimisation-02-minimum.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 – Minste verdi</span></a>
+  <a href="./pages/optimisation-02-descent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Gradientmetoden og Newtons metode</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/optimisation-03-capacity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 – Kapasitet</span></a>
+  <a href="./pages/optimisation-03-fit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – En linje gjennom målingene</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/optimisation-04-profit.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 – Fortjeneste</span></a>
+  <a href="./pages/optimisation-04-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Rette linjer og krumme modeller</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/optimisation-05-constraints.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Optimering med bibetingelser</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/optimisation-06-linear.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Lineær programmering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pages/optimisation-07-dual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Dualitet og heltallsprogrammering</span></a>
   </div>
 </li>
       </ul>
@@ -301,7 +319,7 @@ ul.task-list li input[type="checkbox"] {
 
 <p><a href="../" class="all-courses">← Alle emner</a></p>
 <p><a href="./pages/guide-00-python.html">Matematikkverksted</a> · <a href="#felles">Fellesmodul</a> · <a href="#pde">Partielle differensialligninger</a> · <a href="#optimisation">Optimering</a></p>
-<p>Velg et kapittel i tabellene. I <strong>Basic python</strong> kan du prøve deg på oppgavene og få tilbakemelding. Modulene merket <em>Prøveinnhold</em> er under utvikling.</p>
+<p>Velg et kapittel i tabellene. I <strong>Basic python</strong> kan du prøve deg på oppgavene og få tilbakemelding.</p>
 <div class="course-overview">
 <section id="felles" class="level2">
 <h2 class="anchored" data-anchor-id="felles">Fellesmodul</h2>
@@ -393,7 +411,6 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="optimisation" class="level2">
 <h2 class="anchored" data-anchor-id="optimisation">Optimering</h2>
-<p><em>Prøveinnhold · Kapitlene er under utvikling og dekker ennå ikke pensum.</em></p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -404,24 +421,39 @@ ul.task-list li input[type="checkbox"] {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/optimisation-01-cost.html" aria-label="Optimering 1 – Kostnad">1</a></td>
-<td style="text-align: left;"><strong>Hva koster det å lage flere enheter?</strong></td>
-<td style="text-align: left;">En fast kostnad kommer i tillegg til prisen per enhet.</td>
+<td style="text-align: left;"><a href="./pages/optimisation-01-search.html" aria-label="Optimering 1 – Hvordan finner vi det beste valget?">1</a></td>
+<td style="text-align: left;"><strong>Hvordan finner vi det beste alternativet når det er for mange muligheter til å prøve alle?</strong></td>
+<td style="text-align: left;">Vi velger hva vi vil måle, og sammenligner søk på et rutenett med tilfeldige forsøk.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/optimisation-02-minimum.html" aria-label="Optimering 2 – Minste verdi">2</a></td>
-<td style="text-align: left;"><strong>Hvilket tilbud er billigst?</strong></td>
-<td style="text-align: left;">Vi kan sammenligne kostnadene ved to valg.</td>
+<td style="text-align: left;"><a href="./pages/optimisation-02-descent.html" aria-label="Optimering 2 – Gradientmetoden og Newtons metode">2</a></td>
+<td style="text-align: left;"><strong>Hvor langt bør vi gå i hvert steg på vei mot et bunnpunkt?</strong></td>
+<td style="text-align: left;">Vi prøver gradientmetoden og Newtons metode og undersøker hvorfor noen steg fører oss for langt.</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;"><a href="./pages/optimisation-03-capacity.html" aria-label="Optimering 3 – Kapasitet">3</a></td>
-<td style="text-align: left;"><strong>Hvor mye plass er det igjen?</strong></td>
-<td style="text-align: left;">En øvre grense forteller hvor mye vi kan bruke.</td>
+<td style="text-align: left;"><a href="./pages/optimisation-03-fit.html" aria-label="Optimering 3 – En linje gjennom målingene">3</a></td>
+<td style="text-align: left;"><strong>Hvilken rett linje passer best når målingene spriker?</strong></td>
+<td style="text-align: left;">Vi bruker minste kvadraters metode og ser hvor mye én måling kan endre svaret.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><a href="./pages/optimisation-04-profit.html" aria-label="Optimering 4 – Fortjeneste">4</a></td>
-<td style="text-align: left;"><strong>Hva sitter vi igjen med etter utgiftene?</strong></td>
-<td style="text-align: left;">Fortjeneste er inntekt minus kostnad.</td>
+<td style="text-align: left;"><a href="./pages/optimisation-04-models.html" aria-label="Optimering 4 – Rette linjer og krumme modeller">4</a></td>
+<td style="text-align: left;"><strong>Hvor raskt avkjøles en varm kopp?</strong></td>
+<td style="text-align: left;">Vi sammenligner rette og krumme modeller og finner en ukjent avkjølingsrate fra målinger.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/optimisation-05-constraints.html" aria-label="Optimering 5 – Optimering med bibetingelser">5</a></td>
+<td style="text-align: left;"><strong>Hva er det nærmeste punktet vi får lov til å velge?</strong></td>
+<td style="text-align: left;">Vi undersøker en sirkel og en sirkelskive med Lagranges metode og Python.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><a href="./pages/optimisation-06-linear.html" aria-label="Optimering 6 – Lineær programmering">6</a></td>
+<td style="text-align: left;"><strong>Hvor mye bør en fabrikk produsere av hver vare?</strong></td>
+<td style="text-align: left;">Vi bruker lineær programmering til å planlegge produksjonen med begrenset kapasitet og materiale.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><a href="./pages/optimisation-07-dual.html" aria-label="Optimering 7 – Dualitet og heltallsprogrammering">7</a></td>
+<td style="text-align: left;"><strong>Hvor mye er ekstra kapasitet verdt for fabrikken?</strong></td>
+<td style="text-align: left;">Vi bruker ressurspriser til å kontrollere en produksjonsplan og undersøker hva som skjer når vi bare kan lage hele partier.</td>
 </tr>
 </tbody>
 </table>

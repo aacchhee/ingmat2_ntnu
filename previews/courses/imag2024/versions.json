@@ -1,12 +1,12 @@
 {
-  "build": 1798886889475,
+  "build": 1798893305439,
   "pages": {
     "index.html": "581faafd4478ffd7",
-    "pages/discrete-01-sets.html": "48ed9c717e3d102f",
-    "pages/discrete-02-logic.html": "48e2133fddeadb08",
-    "pages/discrete-03-proof.html": "fabc41fc2bcb51be",
-    "pages/discrete-04-periods.html": "5bfcba076a7f6547",
-    "pages/discrete-05-graphs.html": "51d0b5f8fc589890",
+    "pages/discrete-01-sets.html": "95310cc1403d9fae",
+    "pages/discrete-02-logic.html": "6761c222cfe80951",
+    "pages/discrete-03-proof.html": "3bc0fc966e2d8b9a",
+    "pages/discrete-04-periods.html": "5f0107d351155499",
+    "pages/discrete-05-graphs.html": "21f6bd844b24e183",
     "pages/felles-01-surfaces.html": "d9b9b8add1c48d50",
     "pages/felles-02-partials.html": "99e3e96ec58e1cb9",
     "pages/felles-03-extrema.html": "9e2b188fc11f6800",

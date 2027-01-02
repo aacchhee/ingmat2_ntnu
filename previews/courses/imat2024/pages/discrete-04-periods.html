@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="nb" xml:lang="nb"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4 – Tallteori og modulær aritmetikk – IMAT2024 · Trondheim · Forhåndsvisning</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav-074134da4dfbf399/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav-074134da4dfbf399/headroom.min.js"></script>
+<script src="../site_libs/clipboard-45ff1f442f789392/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/fuse.min.js"></script>
+<script src="../site_libs/quarto-search-d0b4063e4283b30e/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../pages/discrete-05-graphs.html" rel="next">
+<link href="../pages/discrete-03-proof.html" rel="prev">
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/popper.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html-03bd1a7270c455e6/anchor.min.js"></script>
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html-03bd1a7270c455e6/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap-b20b3eced9265e9a/bootstrap-7aa17805ddca41d3ddedb71f7e2badce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-resize-1-70f950f449f2373d/ctm-resize.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-coi-frame-startup-1-08aab4988aa7b0cd/coi-frame-startup.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-assets-0.10.0-4c06fb2eb91efb78/assets.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-ui-0.10.0-77d70044dd273094/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/ctm-locale.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-0.10.0-e117a4946f07dd28/common.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-ui-0.10.0-e47ef095769a4e7f/ui.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-layout.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-settings.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-layout-0.10.0-df0ae8bad30602a6/ctm-ui.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-reveal-0.10.0-db86392241fd7ecf/ctm-reveal.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-nav-0.10.0-e37db86c95583a3a/ctm-nav.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-core.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/feedback-dom.js"></script>
+<script src="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.js"></script>
+<link href="../site_libs/quarto-contrib/ai-feedback-0.10.0-750adeeafb9f711b/ai-feedback.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-runtime-0.10.0-c98084263b363fe3/pyodide-runtime.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-worker-0.10.0-265e8a0f8eb65ba1/pyodide-worker.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-checkers-0.24.0.dev0+5df22c7d-43fb1728715422f1/ctm-checkers.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-math-exercise-0.10.0-9e0cac82982753ae/math-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-locale-parsons-0.10.0-affe3b7abfe1c460/parsons.js"></script>
+<link href="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/ctm-parsons-input.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-locale-py-exercise-0.10.0-1c742205d1ddd46c/py-exercise.js"></script>
+<link href="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/ctm-locale-pyodide-interaktiv-0.10.0-f53350ff5d03db7f/pyodide-interaktiv.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-locale.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-status.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-storage-settings.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-worker-plugin.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-document-engine-initialization.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-canvas-plots.js" type="module"></script>
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-webagg.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-styling.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-feedback-1.10.0-ac853f1e33aa1e10/qpyodide-feedback.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/ctm-export-0.10.0-eb1c88b3ac620f3a/ctm-export.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-progress-0.10.0-a6a23c7707da82da/ctm-progress.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Ingen resultater",
+    "search-matching-documents-text": "Samsvarende dokumenter",
+    "search-copy-link-title": "Kopier link for å søke",
+    "search-hide-matches-text": "Skjul ytterlige resultater",
+    "search-more-match-text": "annet resultat i dette dokumentet",
+    "search-more-matches-text": "andre resultater i dette dokumentet",
+    "search-clear-button-title": "Tøm",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Avbryt",
+    "search-submit-button-title": "Send inn",
+    "search-label": "Søk"
+  }
+}</script>
+<meta name="robots" content="noindex">
+<script>globalThis.CTM_ASSETS={"bases":{"font-awesome":"https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/","jsxgraph":"https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/","katex":"https://cdn.jsdelivr.net/npm/katex@0.16.47/","mathjax-newcm-font":"https://cdn.jsdelivr.net/npm/@mathjax/mathjax-newcm-font@4.1.3/","mathjax3":"https://cdn.jsdelivr.net/npm/mathjax@3.2.2/","mathjax4":"https://cdn.jsdelivr.net/npm/mathjax@4.1.3/","monaco-editor":"https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/","pyodide":"https://cdn.jsdelivr.net/pyodide/v0.28.3/full/","source-sans-pro":"https://cdn.jsdelivr.net/npm/@fontsource/source-sans-pro@5.3.0/"},"mode":"cdn","v":1};</script>
+<script src="../coi-serviceworker.js?v=081ecc70e5813a71"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/editor/editor.main.css" data-name="vs/editor/editor.main" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/js/all.min.js" defer="" crossorigin="anonymous"></script>
+<script type="text/javascript">
+// qpyodide-document-settings.js – document-wide settings (template)
+//
+// This file is a template: the {{PLACEHOLDERS}} are replaced by the Lua
+// filter (qpyodide.lua, function initializationPyodide) during rendering.
+// It's injected as the first module into the <head>, so that all further
+// modules can access the global settings.
+
+// Document level settings ----
+
+// Determine if we need to install python packages
+globalThis.qpyodideInstallPythonPackagesList = [''];
+
+// Check to see if we have an empty array, if we do set to skip the installation.
+globalThis.qpyodideSetupPythonPackages = !(qpyodideInstallPythonPackagesList.indexOf("") !== -1);
+
+// Which packages does the second start-up stage load? "auto" (the default):
+// pyodide_http and micropip, and the Pyodide packages the page's code imports
+// (the page's list, ctm.python, which the page worker reads); true: pyodide_http,
+// micropip and matplotlib, as before "auto" existed; false: none.
+// Explicit pyodide: packages entries still install when this is false.
+globalThis.qpyodidePreloadPackages = "auto";
+// The page's list (the other components' packages too) is read the same way whichever
+// component asks for the worker first: this extension's own packages are stage 2, which its
+// Run waits for, the rest load after that; true and false leave the list out.
+globalThis.__ctmPagePackages = globalThis.qpyodidePreloadPackages === "auto" ? "pyodide-interaktiv" : false;
+globalThis.qpyodideExamOutput = false;
+globalThis.qpyodideStopAfter = 20;
+
+// Display a startup message?
+globalThis.qpyodideShowStartupMessage = true;
+
+// Describe the Pyodide settings that should be used.
+// Data only (no functions) – the configuration is passed to the Pyodide
+// web worker via postMessage; the worker collects stdout/stderr itself.
+globalThis.qpyodideCustomizedPyodideOptions = {
+  "indexURL": "https://cdn.jsdelivr.net/pyodide/v0.28.3/full/",
+  "env": {
+    "HOME": "/home/pyodide",
+  }
+}
+
+// Interactive plot backend ----
+//
+// "webagg" (Pyodide 0.28+), "html5-canvas" (an older Pyodide pinned via
+// `pyodide: base-url:`) or "auto" (the base URL names no version; decided
+// from the loaded Pyodide). See qpyodide-canvas-plots.js.
+globalThis.qpyodideCanvasBackend = "webagg";
+
+// UI language for this render pass ----
+//
+// Set by the Lua filter (ctm.locale: `pyodide: lang:`, `ctm-assessment: lang:`,
+// Quarto's own `lang:`): a language of the catalogue (en, de, sv, nb, da).
+globalThis.qpyodideLang = "nb";
+
+// Store cell data
+globalThis.qpyodideCellDetails = [{"code":"start = 1\nsteg = 6\nfor k in range(16):\n    tall = start + steg*k\n    print(k, tall // 15, tall % 15)","id":1,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"92ce1daccdac0d28","ctm-store-id":"discrete-periods-pointer","ctm-store-save":true,"ctm-store-source":"00f9c54ed3e91100","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Hva viser de tre kolonnene?\nKoden starter i felt 1 med steg på 6, selv om du har flyttet skyveknappen. Etter \\(k\\) steg ville vi stått på \\(1+6k\\) om vi fortsatte langs en tallinje. Raden med k = 0 viser hvor vi skriver første måling.\nFørste kolonne viser antall steg. I den andre gir tall // 15 antall ganger vi har passert fra 14 til 0. I den tredje gir tall % 15 feltet i ringen. Hvilke tre tall tror du står på raden med k = 3?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"discrete-periods-pointer","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"discrete-periods-pointer","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"a, b = 26, 10\nwhile b != 0:\n    r = a % b\n    print(a, \"=\", a // b, \"*\", b, \"+\", r)\n    a, b = b, r\nprint(\"Største felles divisor\", a)","id":2,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"7c7991531daa28dc","ctm-store-id":"discrete-periods-remainders","ctm-store-save":true,"ctm-store-source":"9035bed33b2a071f","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Euklids algoritme for hånd\nLa oss prøve et større minne med 26 felt og steg på 10. Vi trenger største felles divisor for å finne perioden, men vi kan slippe å skrive tallene som produkter av primtall. Del 26 på 10. Vi får 2 med rest 6. I neste linje deler vi 10 på denne resten. Fortsett på samme måte til resten blir 0.\n\\[\n\\begin{aligned}\n26&=2\\cdot10+6,\\\\\n10&=1\\cdot6+4,\\\\\n6&=1\\cdot4+2,\\\\\n4&=2\\cdot2+0.\n\\end{aligned}\n\\]\nPå siste linje deler vi på 2 og får rest 0. Da er \\(\\gcd(26,10)=2\\), så pekeren kommer tilbake etter \\(26/2=13\\) steg. Dette er Euklids algoritme. Hver ny rest er mindre enn tallet vi delte på, så vi må til slutt få rest 0.\nHvorfor kan vi gå fra 26 og 10 til 10 og 6? Ethvert tall som deler 26 og 10, deler også \\(26-2\\cdot10=6\\). Og ethvert tall som deler 10 og 6, deler \\(2\\cdot10+6=26\\). Vi beholder akkurat de samme felles divisorene ved hvert bytte.\nI koden er a og b de to tallene i hver divisjon. Her gir % resten og // heltallskvotienten. I a, b = b, r bruker Python de gamle verdiene på høyre side før tilordningen. Hva står på den andre linjen i utskriften? Kjør koden og prøv så 15 og 6."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"discrete-periods-remainders","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"discrete-periods-remainders","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"forskyvning = 6\nvarighet = 2\nfor a in range(1, 81, 8):\n    for b in range(forskyvning, 81, 20):\n        if abs(a - b) < varighet:\n            print(\"Overlapp ved startene\", a, b)","id":3,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"ab805612eb627e41","ctm-store-id":"discrete-periods-printer","ctm-store-save":true,"ctm-store-source":"ad0aab012e64975c","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"","feedbackContext":{"mode":"auto","refs":"auto","text":"Men skriveren er jo fortsatt opptatt\nBehold den nye tidsplanen der avdelingene begynner ved minutt 1 og 6. La hver jobb vare i to minutter. Ved minutt 25 starter en jobb fra første avdeling. Ved minutt 26 vil den andre avdelingen starte en jobb. Skriveren blir først ledig ved 27, så nå blir det kø likevel.\nKall de to ønskede starttidene \\(a\\) og \\(b\\), målt i minutter etter midnatt. En jobb som starter ved \\(a\\), bruker skriveren i intervallet \\([a,a+2)\\). Den kantete parentesen tar med starttidspunktet. Den runde utelater sluttidspunktet, så neste jobb kan starte akkurat da. To like lange jobber overlapper når avstanden mellom startene er mindre enn varigheten. Her betyr det \\(|a-b|<2\\).\nI koden er forskyvning minuttet da andre avdeling vil starte sin første jobb. abs(a - b) gir avstanden mellom startene i minutter. Løkkene skriver ut par av starttider som gir overlapp i løpet av 80 minutter. Hvilke par venter du å se? Kjør koden, sett så forskyvning = 7 og kjør igjen."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"discrete-periods-printer","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"discrete-periods-printer","name":""},"read-only":"false","results":"markup","save":"","task":"","warning":"true"}},{"code":"besok = [(3 + 9*k) % 21 for k in range(22)]\nprint(besok)\nandre = 7\nfor a in range(2, 91, 10):\n    for b in range(andre, 91, 15):\n        if a == b:\n            print(a, b)","id":4,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"9ac6f01ef8fa575f","ctm-store-id":"discrete-periods-logger","ctm-store-save":true,"ctm-store-source":"bf0a547de50df857","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"discrete-investigation","feedbackContext":{"mode":"auto","refs":"auto","text":"Når vil begge sende?\nDet første programmet sender etter 2 minutter og så hvert tiende minutt. Det andre sender etter 7 minutter og så hvert femtende minutt. Tidene i minutter er altså \\(2+10i\\) og \\(7+15j\\), der \\(i\\) og \\(j\\) er heltall fra 0 og oppover.\nSkriv opp alle startene i de første 30 minuttene. Når vil begge sende samtidig for første gang? Finn minste felles multiplum, det minste positive antallet minutter som er delelig med både 10 og 15. Hvordan kan du bruke det til å finne neste treff?\nI koden gir % resten ved divisjon. range(22) gir steg 0 til 21, altså ett besøk mer enn det finnes felt. Løkkene sammenligner de to planlagte sendetidene a og b i de første 90 minuttene. Forutsi hvilke felt som går igjen i besok og hvilke tidspunkt som skrives ut av løkkene. Kjør koden. Flytt så den andre starten fra 7 til 8. Forsvinner de samtidige startene for godt?"},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"discrete-periods-logger","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"discrete-periods-logger","name":"discrete-investigation"},"read-only":"false","results":"markup","save":"","task":"Kontroller feltbesøk og samtidige starter. Sammenlign start ved 7 og 8 minutter og forklar hvorfor tidsplanen gjentar seg.","warning":"true"}},{"code":"# Feilsøking. Startkoden har én feil.\nfrom math import gcd\na, b = 6, 8\nprint(a * b)","id":5,"options":{"autorun":"","classes":"","code-fold":"show","comment":"","context":"","ctm-extra-save":true,"ctm-extra-source":"6311cba391887106","ctm-store-id":"discrete-periods-debug","ctm-store-save":true,"ctm-store-source":"42304892e114a63b","dpi":72,"echo":"","eval":"","feedback-context":"","feedback-policy":"python-debugging","feedbackContext":{"mode":"auto","refs":"auto","text":"7. Feilsøking\nVi vil finne det minste positive tallet som er delelig med både 6 og 8. Skriv opp noen multipler av hvert tall ved å gange med 1, 2, 3 og så videre. Funksjonen gcd som koden henter fra math, gir største felles divisor. Hvorfor hopper programmet over det første felles treffet? Rett én linje og prøv med to andre positive heltall. Denne oppgaven gir ikke poeng."},"fig-cap":"","fig-height":5,"fig-width":7,"include":"","label":"discrete-periods-debug","local-storage":"","message":"true","out-height":"","out-width":"700px","output":"true","pdf-fallback":"","policySelection":{"exercise":"discrete-periods-debug","name":"python-debugging"},"read-only":"false","results":"markup","save":"","task":"Programmet skal gi minste felles multiplum av to positive tall. For 6 og 8 hopper det over det første felles treffet. Veiled studenten uten å vise rettingen.","warning":"true"}}];
+
+// AI feedback feature settings ----
+//
+// enabled : show a Feedback button per interactive cell?
+// storage : default for where credentials are stored
+//           ("local" = localStorage, persistent; "session" = sessionStorage, per tab).
+//           Can be changed by the user in the settings panel.
+// hints   : progressive hints – the hint level rises with each click of the
+//           Feedback button on the same cell.
+// uiLanguage : the language of the feedback interface and of the feedback
+//              (this extension's interface language).
+globalThis.qpyodideFeedbackOptions = {
+  enabled: true,
+  storage: "session",
+  hints: true,
+  uiLanguage: "nb"
+};
+
+// Local-storage autosave feature settings ----
+//
+// enabled : document-wide default (`pyodide: local-storage: true`); a
+//           cell's own `#| local-storage: true/false` overrides this.
+// epoch   : "" (off) unless `pyodide: local-storage-epoch:` was set. When
+//           non-empty, it's folded into every saved-code storage key, so
+//           re-rendering with a new epoch value makes every previously
+//           saved answer on this page unreachable -- an exam-room "next
+//           group gets a clean slate" reset. See qpyodide-storage.js.
+globalThis.qpyodideLocalStorageOptions = {
+  enabled: false,
+  epoch: ""
+};
+
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
+<link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-04-periods.html" data-version="91d07b8398255a83" data-build="1798893305439"></script>
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/discrete-01-sets.html">Diskret matematikk</a></li><li class="breadcrumb-item"><a href="../pages/discrete-04-periods.html">4 – Tallteori og modulær aritmetikk</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Slå av eller på sidebarnavigering" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Søk" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">IMAT2024 · Trondheim · Forhåndsvisning</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Søk"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Oversikt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/guide-00-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Matematikkverksted</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fellesmodul</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-01-surfaces.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Funksjoner av flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-02-partials.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Derivasjon i flere variabler</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-03-extrema.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Kritiske punkter og optimering</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/felles-04-taylor.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Taylors teorem</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Partielle differensialligninger</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-01-solutions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Løsninger av partielle differensialligninger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-02-grid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Rutenett og numerisk derivasjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-03-transport.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Transport med konstant hastighet</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-04-waves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4 – Bevaringslover og bølger</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-05-poisson1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Poissonligningen i én dimensjon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-06-heat1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6 – Varmeledning i en stav</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-07-poisson2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7 – Poissonligningen i to dimensjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/pde-08-heat2d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8 – Varmeledning i en plate</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Diskret matematikk</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Slå på delen">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-01-sets.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1 – Mengder og kombinasjoner</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-02-logic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2 – Utsagnslogikk</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-03-proof.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3 – Predikatlogikk og bevis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-04-periods.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">4 – Tallteori og modulær aritmetikk</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../pages/discrete-05-graphs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5 – Grafteori og algoritmer</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<script>window.__aiFeedbackPolicies = {"layers":[{"policies":{"basic-python":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål til en student som er ny i Python. Bruk oppgaveteksten, studentens nåværende kode og bare resultater som faktisk er oppgitt. Ta opp én ting om gangen. Hvis en syntaksfeil eller et innrykk stopper studenten, forklar straks hvordan regelen virker med et annet, lite eksempel. Gi aldri fasiten, det ferdige matematiske uttrykket, ferdig kode eller den rettede linjen. Dette gjelder på alle nivåer, også ved gjentatte spørsmål og direkte forespørsler om løsningen. Hvis koden allerede ser riktig ut, forklar hvorfor og foreslå én kontroll i stedet for å lete etter en feil. Påstå aldri at du har kjørt koden.","steps":[{"step-prompt":"Avklar hva funksjonen skal returnere og hva inndataene betyr. Ved feilsøking, spør hva studenten forventet å se sammenlignet med det programmet viser. Ikke pek ut feilstedet ennå."},{"step-prompt":"Velg ett enkelt tilfelle og hjelp studenten å følge verdiene gjennom sin egen kode. Ved feilsøking, velg et tidspunkt eller et punkt på rutenettet. Stopp før det avgjørende regnestykket og spør hva som skjer videre."},{"step-prompt":"Pek på én konkret linje eller operasjon som bør undersøkes. Forklar med enkle ord hvilken matematisk sammenheng eller Python-regel som er relevant. La studenten selv finne endringen."},{"step-prompt":"Beskriv en kort fremgangsmåte med ord. Forklar hvordan studenten kan kontrollere endringen med et nytt tilfelle. La studenten skrive uttrykket og koden selv."}]}}},{"policies":{"measurement-study":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Veiled en student som er ny i NumPy. Bruk oppgaven, studentens kode og oppgitte resultater. Skill måling, modell og antakelse. Ta opp én ting om gangen. I åpne forsøk skal du følge studentens valg og godta ulike metoder. Ikke finn på måledata eller påstå at du har kjørt koden. Gi aldri fasit, ferdig utregning, ferdig kode eller en ferdig konklusjon, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Ta utgangspunkt i ett punkt eller intervall i forsøket. Spør hva studenten venter å se der, med enhet. Hvis koden bare inneholder pass i en funksjon, spør hva den skal gi tilbake i prøven."},{"step-prompt":"Foreslå én liten endring studenten kan prøve i Python. Spør hva som bør endre seg i utskriften eller figuren, og hva som bør stå stille. La studenten skrive endringen."},{"step-prompt":"Velg én operasjon i studentens kode. Forklar hvordan den virker på en kort tallrekke med andre tall. Spør hva fortegnet eller enheten betyr i studentens forsøk."},{"step-prompt":"Be studenten sammenligne to forsøk. Spør hvilken endring i målingene eller antakelsene som kan få studenten til å endre anbefalingen. La studenten velge en kontroll."}]},"python-debugging":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Hjelp studenten med én feil om gangen. Bruk nåværende kode, forventet oppførsel og faktisk oppgitte resultater. Påstå aldri at du har kjørt programmet. Ved syntaksfeil kan du vise regelen i et annet, lite eksempel. Gi aldri fasit, rettet linje eller ferdig kode, heller ikke etter gjentatte spørsmål. Hvis studenten har rettet feilen, foreslå en kontroll fremfor å anta at det er flere feil.","steps":[{"step-prompt":"Velg et lite tilfelle som kan vise symptomet. Spør hva studenten venter å se og hva som faktisk skjer. Vent med å peke ut feilstedet."},{"step-prompt":"Be studenten følge én verdi gjennom programmet og forutsi den før neste operasjon. Hvor oppstår første avvik fra forventningen?"},{"step-prompt":"Avgrens letingen til én operasjon. Forklar den relevante Python-regelen eller matematiske ideen med andre tall. La studenten finne endringen."},{"step-prompt":"Foreslå en test med andre inndata som kan skille et tilfeldig treff fra en retting som virker generelt. Be studenten forklare hvorfor testen er nyttig."}]},"pde-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar kort på norsk bokmål. Bruk oppgavens fysiske situasjon og studentens kode. Skill mellom det modellen forutsier og det studenten faktisk har observert. Ikke påstå at du har sett en figur eller kjørt kode. Ta opp én ting om gangen. Gi aldri fasit, ferdig utledning, ferdig kode eller valg mellom forslag, heller ikke etter gjentatte spørsmål.","steps":[{"step-prompt":"Spør hva studenten tror vil skje på ett bestemt sted eller tidspunkt og hvilken fysisk egenskap som begrunner forventningen."},{"step-prompt":"Velg én relevant kontroll fra oppgaven, for eksempel startverdien, en randbetingelse eller enheten til et ledd i ligningen. Be studenten beskrive hva som bør stemme."},{"step-prompt":"Pek på én størrelse i programmet som kan undersøkes i en tabell eller figur. Spør hva som holdes fast og hva som varierer."},{"step-prompt":"Foreslå ett sammenlignende forsøk der bare én betingelse endres. Be studenten begrunne sin egen konklusjon med en observasjon og forklare hva forsøket ikke avgjør."}]},"discrete-investigation":{"max-words":95,"max-issues":1,"reset-on-run":false,"allow-full-solution":false,"base-prompt":"Svar på norsk bokmål. Hjelp studenten med ett matematisk steg om gangen. Ta utgangspunkt i studentens egne forsøk. Ikke gi fasit, ferdig kode eller et fullstendig bevis. Ikke påstå at du har kjørt koden.","steps":[{"step-prompt":"Be studenten velge ett lite tilfelle og forutsi resultatet for hånd."},{"step-prompt":"Knytt ett symbol i modellen til en verdi i programmet. Spør om modellen dekker alle tillatte tilfeller."},{"step-prompt":"Foreslå å endre én betingelse og lete etter et moteksempel."},{"step-prompt":"Be studenten skille mellom det forsøket viser og det som trenger et generelt argument. Spør hva som mangler i begrunnelsen."}]}}}],"pageLayers":[],"projectPolicy":{"py-exercise":"basic-python"}};</script>
+<script>window.__aiFeedbackConfig = {"baseUrl":"","mode":"copy","model":"","storageKey":"ingmat2-preview-imat2024"};</script>
+<script>window.__mathExerciseConfig = {"lang":"nb","stopAfter":20};</script>
+<script>window.__pyExerciseConfig = {"feedback":true,"lang":"nb","stopAfter":20,"submission":false,"submissionKey":"py-exercise"};</script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.46.0/min/vs/loader.js" crossorigin="anonymous"></script>
+<script type="module" id="qpyodide-monaco-editor-init">
+
+  // EditorUnit reports a missing loader beside each affected cell.
+  globalThis.require?.config({
+    paths: {
+      'vs': CTMAssets.url('monaco-editor', 'min/vs')
+    }
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../pages/discrete-01-sets.html">Diskret matematikk</a></li><li class="breadcrumb-item"><a href="../pages/discrete-04-periods.html">4 – Tallteori og modulær aritmetikk</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">4 – Tallteori og modulær aritmetikk</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div data-course="ingmat2-preview-imat2024" class="ctm-modes" role="group" aria-label="Velg lesemodus" hidden="">
+<button type="button" data-mode="lecture" aria-pressed="true">Hovedløp</button>
+<button type="button" data-mode="reading" aria-pressed="false">Gå i dybden</button>
+<span class="ctm-modes-status" data-lecture="Åpne ekstra forklaringer og forsøk når du trenger dem." data-reading="Alle forklaringer og forsøk er åpne. Du kan lukke dem enkeltvis."></span>
+</div>
+<div class="foundation-intro">
+<p>Du har satt av plass til 15 målinger i minnet. Etter bare fem målinger begynner programmet å skrive over de gamle. Hvor ble det av de ti ledige plassene? Vi følger programmet rundt i minnet og ser hvordan resten etter en divisjon kan forklare mønsteret.</p>
+</div>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">4.1 Felles start</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">4.2 Euklids algoritme</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">4.3 Felles skriver</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">4.4 Ukesoppgave</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-5-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-5" role="tab" aria-controls="tabset-1-5" aria-selected="false" href="">4.5 Regn for hånd</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-6-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-6" role="tab" aria-controls="tabset-1-6" aria-selected="false" href="">4.6 Basic python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="buffer" class="ctm-tab-target">
+
+</div>
+<section id="hvor-havner-neste-måling" class="level3">
+<h3 class="anchored" data-anchor-id="hvor-havner-neste-måling">Hvor havner neste måling?</h3>
+<p>Tenk deg 15 nummererte felt i minnet, fra 0 til 14. Hvert felt har plass til én måling. Et tall i programmet holder styr på hvor vi skal skrive neste gang. Vi kaller det en <strong>skrivepeker</strong>.</p>
+<p>Vi skriver den første målingen i felt 1. Etter hver måling flytter pekeren seg seks felt fram. Etter felt 14 kommer felt 0 igjen, som om feltene lå i en ring.</p>
+<p>Med ett steg mener vi hele flyttingen på seks felt. Fra 1 går vi til 7 og så til 13. Hvor havner vi på neste steg? Tell seks felt fra 13, eller regn slik.</p>
+<p><span class="math display">\[
+13+6=19=1\cdot15+4.
+\]</span></p>
+<p>Vi kan trekke fra en hel runde på 15 felt uten å endre hvor vi ender. Det som er igjen, forteller at vi skal skrive i felt 4.</p>
+<p>Skriv ned de neste to feltene. Se så på figuren med steglengden satt til 6. Den rødbrune prikken markerer starten. Linjene følger pekeren fra felt til felt. Hvor mange ulike felt rekker vi å bruke før vi er tilbake ved starten?</p>
+<iframe title="Steglengde og periode" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<script src=&quot;data:text/javascript;base64,Z2xvYmFsVGhpcy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA9e3Byb3RvY29sOiJjdG0tY29pLWZyYW1lLXN0YXJ0dXAiLHZlcnNpb246MX07Ci8vIExvYWQgYmVmb3JlIHRoZSBvcmlnaW5hbCBNYXRoSmF4IDQgYnJvd3NlciBjb21wb25lbnQuIFRoaXMgZmlsZSBjb25maWd1cmVzCi8vIE1hdGhKYXg7IGl0IGRlbGliZXJhdGVseSBuZWl0aGVyIGxvYWRzIG5vciByZXBsYWNlcyB0aGUgdmVuZG9yIHNjcmlwdC4KLy8gQWN0aXZhdGlvbiBpbiBKU1hHcmFwaCBpcyBnYXRlZCBvbiBhIHN1cHBvcnRlZCBwcmUtbG9hZGVyIGhvb2suCihmdW5jdGlvbiAoKSB7CiAgJ3VzZSBzdHJpY3QnOwogIGlmIChzZWxmLm9yaWdpbiAhPT0gJ251bGwnKSByZXR1cm47CiAgY29uc3QgY29uZmlnID0gd2luZG93Lk1hdGhKYXggfHwge307CiAgY29uc3Qgc3RhcnR1cCA9IGNvbmZpZy5zdGFydHVwIHx8IHt9OwogIC8vIEF1dGhvcmVkIHN0YXJ0dXAgY29kZS9hZGFwdG9ycyBvd24gdGhlaXIgbGlmZWN5Y2xlIGFuZCB0cmFuc3BvcnQuIExlYXZlCiAgLy8gdGhlaXIgY29uZmlndXJhdGlvbiBpbnRhY3QgcmF0aGVyIHRoYW4gc2lsZW50bHkgcmVwbGFjaW5nIHRoYXQgYmVoYXZpb3IuCiAgaWYgKHN0YXJ0dXAucmVhZHkgIT09IHVuZGVmaW5lZCB8fAogICAgICAoc3RhcnR1cC5hZGFwdG9yICE9IG51bGwgJiYgc3RhcnR1cC5hZGFwdG9yICE9PSAnYnJvd3NlckFkYXB0b3InKSkgcmV0dXJuOwogIC8vIE9ubHkgdGhlIHBhY2thZ2UgcHJvZHVjZXIgdGhhdCBhbHNvIGVtaXRzIHRoZSBwYXJlbnQgY29vcmRpbmF0b3Igc2V0cwogIC8vIHRoaXMgY2FwYWJpbGl0eS4gUGxhaW4vY3VzdG9tIHN0YW5kYWxvbmUgcHJlLWxvYWRlcnMga2VlcCBuYXRpdmUgdGltaW5nLgogIGNvbnN0IGNvaSA9IHdpbmRvdy5DVE1fQ09JX0ZSQU1FX1NUQVJUVVA7CiAgbGV0IHBlcm1pc3Npb247CiAgZnVuY3Rpb24gcGFyZW50UGVybWlzc2lvbigpIHsKICAgIGlmIChwZXJtaXNzaW9uKSByZXR1cm4gcGVybWlzc2lvbjsKICAgIGlmIChjb2kucHJvdG9jb2wgIT09ICdjdG0tY29pLWZyYW1lLXN0YXJ0dXAnIHx8IGNvaS52ZXJzaW9uICE9PSAxCiAgICAgICAgfHwgIXdpbmRvdy5wYXJlbnQgfHwgd2luZG93LnBhcmVudCA9PT0gd2luZG93KSB0aHJvdyBuZXcgRXJyb3IoJ0ludmFsaWQgQ1RNIGZyYW1lIHN0YXJ0dXAgY2FwYWJpbGl0eScpOwogICAgY29uc3QgcGFyZW50ID0gd2luZG93LnBhcmVudDsKICAgIGNvbnN0IG5vbmNlID0gQXJyYXkuZnJvbShjcnlwdG8uZ2V0UmFuZG9tVmFsdWVzKG5ldyBVaW50MzJBcnJheSg0KSksCiAgICAgICh2YWx1ZSkgPT4gdmFsdWUudG9TdHJpbmcoMTYpLnBhZFN0YXJ0KDgsICcwJykpLmpvaW4oJycpOwogICAgcGVybWlzc2lvbiA9IG5ldyBQcm9taXNlKChyZXNvbHZlLCByZWplY3QpID0+IHsKICAgICAgZnVuY3Rpb24gcmVjZWl2ZShldmVudCkgewogICAgICAgIGNvbnN0IGRhdGEgPSBldmVudC5kYXRhOwogICAgICAgIGlmIChldmVudC5zb3VyY2UgIT09IHBhcmVudCB8fCAhZGF0YSB8fCBkYXRhLnByb3RvY29sICE9PSBjb2kucHJvdG9jb2wKICAgICAgICAgICAgfHwgZGF0YS52ZXJzaW9uICE9PSBjb2kudmVyc2lvbiB8fCBkYXRhLm5vbmNlICE9PSBub25jZQogICAgICAgICAgICB8fCAoZGF0YS50eXBlICE9PSAnYWxsb3cnICYmIGRhdGEudHlwZSAhPT0gJ2Vycm9yJykpIHJldHVybjsKICAgICAgICB3aW5kb3cucmVtb3ZlRXZlbnRMaXN0ZW5lcignbWVzc2FnZScsIHJlY2VpdmUpOwogICAgICAgIGlmIChkYXRhLnR5cGUgPT09ICdhbGxvdycpIHJlc29sdmUoKTsKICAgICAgICBlbHNlIHJlamVjdChuZXcgRXJyb3IoJ0NUTSBmcmFtZSB3b3JrZXIgc3RhcnR1cCBkZWNpc2lvbiBmYWlsZWQnKSk7CiAgICAgIH0KICAgICAgd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ21lc3NhZ2UnLCByZWNlaXZlKTsKICAgICAgcGFyZW50LnBvc3RNZXNzYWdlKHtwcm90b2NvbDogY29pLnByb3RvY29sLCB2ZXJzaW9uOiBjb2kudmVyc2lvbiwgdHlwZTogJ3JlcXVlc3QnLCBub25jZX0sICcqJyk7CiAgICB9KTsKICAgIHJldHVybiBwZXJtaXNzaW9uOwogIH0KICAvLyBTdGF0aWMgaG9zdHMgc3VjaCBhcyBHaXRIdWIgUGFnZXMgZXhwb3NlIENPUlMgYnV0IGNhbm5vdCBzdXBwbHkgQ09SUC4KICAvLyBUaGlzIGV4cGxpY2l0IGNvbnN1bWVyIG9wdGlvbiBhZGRzIENPUlMgcmVxdWVzdHM7IHRoZSBkZWZhdWx0IHRyYW5zcG9ydAogIC8vIGFuZCBhdXRob3JlZCBsb2FkZXJzIGtlZXAgdGhlaXIgZXhpc3Rpbmcgb3duZXJzaGlwLgogIGNvbnN0IGNvcnMgPSBkb2N1bWVudC5jdXJyZW50U2NyaXB0Py5nZXRBdHRyaWJ1dGUoJ2RhdGEtY3RtLW1hdGhqYXgtdHJhbnNwb3J0JykgPT09ICdjb3JzJzsKICBpZiAoY29ycyAmJiBjb25maWcubG9hZGVyPy5yZXF1aXJlID09IG51bGwpIHsKICAgIGNvbmZpZy5sb2FkZXIgPSBPYmplY3QuYXNzaWduKHt9LCBjb25maWcubG9hZGVyLCB7CiAgICAgIHJlcXVpcmUoZmlsZSkgewogICAgICAgIHJldHVybiBuZXcgUHJvbWlzZSgocmVzb2x2ZSwgcmVqZWN0KSA9PiB7CiAgICAgICAgICBjb25zdCBzY3JpcHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCdzY3JpcHQnKTsKICAgICAgICAgIHNjcmlwdC5zcmMgPSBmaWxlOwogICAgICAgICAgc2NyaXB0LmNoYXJzZXQgPSAnVVRGLTgnOwogICAgICAgICAgc2NyaXB0LmNyb3NzT3JpZ2luID0gJ2Fub255bW91cyc7CiAgICAgICAgICBzY3JpcHQub25sb2FkID0gcmVzb2x2ZTsKICAgICAgICAgIHNjcmlwdC5vbmVycm9yID0gKCkgPT4gcmVqZWN0KG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCBjb21wb25lbnQ6ICcgKyBmaWxlKSk7CiAgICAgICAgICBkb2N1bWVudC5oZWFkLmFwcGVuZENoaWxkKHNjcmlwdCk7CiAgICAgICAgfSk7CiAgICAgIH0KICAgIH0pOwogIH0KICBjb25maWcuc3RhcnR1cCA9IE9iamVjdC5hc3NpZ24oe30sIHN0YXJ0dXAsIHsKICAgIHJlYWR5KCkgewogICAgICAvLyBBbm90aGVyIGNvbXBvbmVudCBjYW4gc2VsZWN0IGFuIGFkYXB0b3IgYWZ0ZXIgdGhpcyBwcmUtbG9hZGVyIHJhbi4KICAgICAgaWYgKE1hdGhKYXguY29uZmlnLnN0YXJ0dXAuYWRhcHRvciAhPT0gJ2Jyb3dzZXJBZGFwdG9yJykgewogICAgICAgIHJldHVybiBNYXRoSmF4LnN0YXJ0dXAuZGVmYXVsdFJlYWR5KCk7CiAgICAgIH0KICAgICAgY29uc3QgYnJvd3NlckFkYXB0b3IgPSBNYXRoSmF4LnN0YXJ0dXAuY29uc3RydWN0b3JzLmJyb3dzZXJBZGFwdG9yOwogICAgICBjb25zdCBvcmlnaW5hbEJyb3dzZXJBZGFwdG9yID0gTWF0aEpheC5fPy5hZGFwdG9ycz8uYnJvd3NlckFkYXB0b3I/LmJyb3dzZXJBZGFwdG9yOwogICAgICBpZiAoIW9yaWdpbmFsQnJvd3NlckFkYXB0b3IgfHwgYnJvd3NlckFkYXB0b3IgIT09IG9yaWdpbmFsQnJvd3NlckFkYXB0b3IpIHsKICAgICAgICByZXR1cm4gTWF0aEpheC5zdGFydHVwLmRlZmF1bHRSZWFkeSgpOwogICAgICB9CiAgICAgIE1hdGhKYXguc3RhcnR1cC5yZWdpc3RlckNvbnN0cnVjdG9yKCdjdG1PcGFxdWVXb3JrZXJBZGFwdG9yJywgZnVuY3Rpb24gKCkgewogICAgICAgIGNvbnN0IGFkYXB0b3IgPSBicm93c2VyQWRhcHRvcihNYXRoSmF4LmNvbmZpZy5icm93c2VyQWRhcHRvcik7CiAgICAgICAgYWRhcHRvci5jcmVhdGVXb3JrZXIgPSBhc3luYyBmdW5jdGlvbiAobGlzdGVuZXIsIG9wdGlvbnMpIHsKICAgICAgICAgIGlmIChjb2kpIGF3YWl0IHBhcmVudFBlcm1pc3Npb24oKTsKICAgICAgICAgIGNvbnN0IGZpbGUgPSBvcHRpb25zLnBhdGggKyAnLycgKyBvcHRpb25zLndvcmtlcjsKICAgICAgICAgIC8vIFNlcmlhbGl6ZSBjb25maWd1cmF0aW9uIGFzIGRhdGE6IG5vIHN1cHBsaWVkIHZhbHVlIGlzIGV4ZWN1dGFibGUKICAgICAgICAgIC8vIHNvdXJjZS4gVGhpcyBydW5zIE1hdGhKYXgncyBvcmlnaW5hbCBTUkUgd29ya2VyIGFuZCBtYXRobWFwcy4KICAgICAgICAgIGxldCB3b3JrZXJTb3VyY2UgPSBmaWxlOwogICAgICAgICAgaWYgKGNvcnMpIHsKICAgICAgICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlLCB7bW9kZTogJ2NvcnMnLCBjcmVkZW50aWFsczogJ29taXQnfSk7CiAgICAgICAgICAgIGlmICghcmVzcG9uc2Uub2spIHRocm93IG5ldyBFcnJvcignQ2Fubm90IGxvYWQgTWF0aEpheCB3b3JrZXI6ICcgKyByZXNwb25zZS5zdGF0dXMgKyAnICcgKyBmaWxlKTsKICAgICAgICAgICAgLy8gSW1wb3J0IHRoZSB1bmNoYW5nZWQgb2ZmaWNpYWwgd29ya2VyIGJ5dGVzLiBJdHMgYWJzb2x1dGUgbWFwcwogICAgICAgICAgICAvLyBVUkwgc3RpbGwgYmVsb25ncyB0byBNYXRoSmF4OyBmZXRjaCBhbmQgd29ya2VyIGVycm9ycyBwcm9wYWdhdGUuCiAgICAgICAgICAgIHdvcmtlclNvdXJjZSA9ICdkYXRhOnRleHQvamF2YXNjcmlwdDtjaGFyc2V0PXV0Zi04LCcgKyBlbmNvZGVVUklDb21wb25lbnQoYXdhaXQgcmVzcG9uc2UudGV4dCgpKTsKICAgICAgICAgIH0KICAgICAgICAgIGNvbnN0IHNvdXJjZSA9ICdzZWxmLm1hcHMgPSAnICsgSlNPTi5zdHJpbmdpZnkob3B0aW9ucy5tYXBzKSArCiAgICAgICAgICAgICc7IGltcG9ydFNjcmlwdHMoJyArIEpTT04uc3RyaW5naWZ5KHdvcmtlclNvdXJjZSkgKyAnKTsnOwogICAgICAgICAgY29uc3Qgd29ya2VyID0gbmV3IFdvcmtlcignZGF0YTp0ZXh0L2phdmFzY3JpcHQ7Y2hhcnNldD11dGYtOCwnICsgZW5jb2RlVVJJQ29tcG9uZW50KHNvdXJjZSkpOwogICAgICAgICAgd29ya2VyLm9ubWVzc2FnZSA9IGxpc3RlbmVyOwogICAgICAgICAgcmV0dXJuIHdvcmtlcjsKICAgICAgICB9OwogICAgICAgIHJldHVybiBhZGFwdG9yOwogICAgICB9KTsKICAgICAgTWF0aEpheC5zdGFydHVwLnVzZUFkYXB0b3IoJ2N0bU9wYXF1ZVdvcmtlckFkYXB0b3InLCB0cnVlKTsKICAgICAgcmV0dXJuIE1hdGhKYXguc3RhcnR1cC5kZWZhdWx0UmVhZHkoKTsKICAgIH0KICB9KTsKICB3aW5kb3cuTWF0aEpheCA9IGNvbmZpZzsKfSkoKTsK&quot;></script>
+<script id=&quot;MathJax-script&quot; async src=&quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-svg.js&quot;></script>
+<script src=&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraphcore.js&quot;></script>
+<style>@import url(&quot;https://cdn.jsdelivr.net/npm/jsxgraph@1.14.4/distrib/jsxgraph.css&quot;);</style>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
+</head>
+<body>
+<div id=&quot;JXGc65c3481_5dfb_575a_78aa_18def06b&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<script>(function () {
+  'use strict';
+  const protocol = 'jsxgraph-quarto-assessment';
+  const version = 1;
+  const assessmentId = &quot;discrete-periods&quot;;
+  // BOARDID names the board's container everywhere in the board code (e.g.
+  // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
+  // Set here, so the board code is not changed ('use strict' stays first);
+  // a window property, so page code may still declare its own BOARDID.
+  window.BOARDID = &quot;JXGc65c3481_5dfb_575a_78aa_18def06b&quot;;
+  let registration = null;
+
+  async function svgToPng(dataUri, board) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(board.canvasWidth || image.width || 800));
+        canvas.height = Math.max(1, Math.round(board.canvasHeight || image.height || 600));
+        const context = canvas.getContext('2d');
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      image.onerror = () => reject(new Error('Could not render the JSXGraph board'));
+      image.src = dataUri;
+    });
+  }
+
+  function resolveBoard(spec) {
+    if (spec &amp;&amp; typeof spec.board === 'function') return spec.board();
+    if (spec &amp;&amp; spec.board) return spec.board;
+    const boards = Object.values(JXG.boards || {});
+    return boards.length ? boards[0] : null;
+  }
+
+  // The extension requires JSXGraph 1.14.2 or later and has no workarounds
+  // for older versions (a src_jxg that loads one is used at the user's own risk).
+  try {
+    const v = String(JXG.version).split('.').map((n) => parseInt(n, 10));
+    if (v[0] === 1 &amp;&amp; (v[1] < 14 || (v[1] === 14 &amp;&amp; v[2] < 2))) {
+      console.warn('The jsxgraph Quarto extension requires JSXGraph 1.14.2 or later; this page loads ' + JXG.version + '.');
+    }
+  } catch (error) { /* no version to check */ }
+
+  // JSXGraph's own ResizeObserver resizes each board with its container (a
+  // tab or collapsed block shown, a narrower window), and since 1.14.2 a
+  // board created while hidden gets the view its code asked for when shown.
+  // One gap remains (still open in 1.14.2): on resizing, JSXGraph keeps a
+  // keepaspectratio board's vertical extent and crops the sides when the
+  // container gets narrower than the box. Such a board shows the whole view
+  // its code, the user (zoom, pan) or initBoard set, fitted with one scale
+  // and centred, as initBoard does; its home button (zoom100) shows the whole
+  // initial box the same way.
+  function fit(box, width, height) {  // keeps the direction of each axis
+    const dx = box[2] - box[0], dy = box[1] - box[3];
+    const scale = Math.min(width / Math.abs(dx), height / Math.abs(dy));
+    const hx = Math.sign(dx) * width / (2 * scale), hy = Math.sign(dy) * height / (2 * scale);
+    const cx = (box[0] + box[2]) / 2, cy = (box[1] + box[3]) / 2;
+    return [cx - hx, cy + hy, cx + hx, cy - hy];
+  }
+  const finite = (box) => Array.isArray(box) &amp;&amp; box.length === 4 &amp;&amp; box.every(Number.isFinite);
+  const same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 1e-9 * Math.max(1, Math.abs(v)));
+  function keepView(board) {
+    const proto = JXG.Board.prototype;
+    let view = board.attr.boundingbox.slice();
+    let shown = board.canvasWidth > 0 &amp;&amp; board.canvasHeight > 0, last = board.getBoundingBox(), own = false;
+    board.setBoundingBox = function (box, keepaspectratio, setZoom) {
+      // zoom100 (the navigation bar's home button) asks for the initial box
+      // with JSXGraph's rule, which may crop it: fit it as initBoard does.
+      if (!own &amp;&amp; keepaspectratio &amp;&amp; setZoom === 'reset' &amp;&amp; box === this.attr.boundingbox &amp;&amp;
+          this.canvasWidth > 0 &amp;&amp; this.canvasHeight > 0) {
+        view = box.slice();
+        own = true;
+        try {
+          proto.setBoundingBox.call(this, fit(view, this.canvasWidth, this.canvasHeight), false, 'reset');
+          this.keepaspectratio = true;
+        } finally { own = false; }
+        last = this.getBoundingBox();
+        return this;
+      }
+      if (!own &amp;&amp; finite(box)) view = box.slice();
+      proto.setBoundingBox.apply(this, arguments);
+      if (!own) last = this.getBoundingBox();
+      return this;
+    };
+    board.resizeContainer = function (w, h, dontset, dontSetBoundingBox) {
+      if (dontSetBoundingBox || !(w > 0 &amp;&amp; h > 0) || !this.keepaspectratio) return proto.resizeContainer.apply(this, arguments);
+      const current = this.getBoundingBox();
+      if (shown &amp;&amp; finite(current) &amp;&amp; !same(current, last)) view = current.slice();  // panned since
+      proto.resizeContainer.call(this, w, h, dontset, true);
+      own = true;
+      try {
+        this.setBoundingBox(fit(view, w, h), false, 'keep');  // keeps the zoom factors
+        this.keepaspectratio = true;
+      } finally { own = false; }
+      shown = true;
+      last = this.getBoundingBox();
+      return this;
+    };
+  }
+  if (JXG.JSXGraph &amp;&amp; typeof JXG.JSXGraph.initBoard === 'function') {
+    const initBoard = JXG.JSXGraph.initBoard;
+    JXG.JSXGraph.initBoard = function () {
+      const board = initBoard.apply(this, arguments);
+      try {
+        if (board.keepaspectratio &amp;&amp; !(board.attr.unitx || board.attr.unity)) keepView(board);
+      } catch (error) { /* keep the board usable */ }
+      return board;
+    };
+  }
+
+  JXG.QuartoAssessment = {
+    register(spec) {
+      registration = typeof spec === 'function' ? { response: spec } : spec;
+      if (!registration || typeof registration.response !== 'function') {
+        throw new TypeError('Assessment registration requires a response function');
+      }
+    }
+  };
+
+  window.addEventListener('message', async (event) => {
+    const message = event.data;
+    if (event.source !== window.parent || !message || message.protocol !== protocol ||
+        message.version !== version || message.assessmentId !== assessmentId) return;
+    // 'layout' is still accepted, but JSXGraph's own resize observer already
+    // sizes the boards when the iframe is shown or resized: nothing to do.
+    if (message.type === 'layout') return;
+    if (message.type !== 'request') return;
+    // Board code may register in a load handler: wait for the page's load
+    // event (MathJax may still be loading), at most a few seconds.
+    if (!registration &amp;&amp; document.readyState !== 'complete') {
+      await new Promise((resolve) => {
+        window.addEventListener('load', resolve, {once: true});
+        setTimeout(resolve, 3000);
+      });
+    }
+
+    const reply = {
+      protocol,
+      version,
+      type: 'response',
+      assessmentId,
+      requestId: message.requestId
+    };
+    try {
+      if (!registration) throw new Error('No JSXGraph assessment response is registered');
+      const raw = await registration.response();
+      reply.payload = JSON.parse(JSON.stringify(raw));
+      if (message.includeAI &amp;&amp; registration.ai) {
+        const aiSpec = registration.ai;
+        const summary = typeof aiSpec.summary === 'function'
+          ? await aiSpec.summary(reply.payload)
+          : aiSpec.summary;
+        reply.ai = {};
+        if (summary !== undefined) reply.ai.summary = summary;
+        if (aiSpec.render) {
+          const board = resolveBoard(registration);
+          if (!board || !board.renderer || typeof board.renderer.dumpToDataURI !== 'function') {
+            throw new Error('No renderable JSXGraph board is available');
+          }
+          reply.ai.image = await svgToPng(board.renderer.dumpToDataURI(false), board);
+        }
+      }
+    } catch (error) {
+      reply.error = error &amp;&amp; error.message ? error.message : String(error);
+    }
+    window.parent.postMessage(reply, '*');
+  });
+})();
+</script>
+<script>(function () {
+  'use strict';
+
+  function merge(base, extra) {
+    return Object.assign({}, base, extra || {});
+  }
+
+  function summarizeGraph(data, options) {
+    data = data || {};
+    options = options || {};
+    var nodes = Array.isArray(data.nodes) ? data.nodes : [];
+    var rawEdges = Array.isArray(data.edges) ? data.edges : [];
+    var vertexIds = nodes.map(function (node) { return node.id; }).sort(function (a, b) { return a - b; });
+    var adjacency = {};
+    vertexIds.forEach(function (id) { adjacency[id] = []; });
+    var edges = rawEdges.map(function (edge) {
+      var source = edge[0];
+      var target = edge[1];
+      if (adjacency[source]) adjacency[source].push(target);
+      if (adjacency[target]) adjacency[target].push(source);
+      return source < target ? [source, target] : [target, source];
+    }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    vertexIds.forEach(function (id) { adjacency[id].sort(function (a, b) { return a - b; }); });
+
+    var visited = {};
+    var components = [];
+    vertexIds.forEach(function (start) {
+      if (visited[start]) return;
+      var component = [];
+      var queue = [start];
+      visited[start] = true;
+      while (queue.length) {
+        var id = queue.shift();
+        component.push(id);
+        adjacency[id].forEach(function (neighbor) {
+          if (!visited[neighbor]) {
+            visited[neighbor] = true;
+            queue.push(neighbor);
+          }
+        });
+      }
+      component.sort(function (a, b) { return a - b; });
+      components.push(component);
+    });
+
+    var summary = {
+      representation: data.representation || 'undirected-graph',
+      vertexCount: vertexIds.length,
+      edgeCount: edges.length,
+      vertexIds: vertexIds,
+      edges: edges,
+      degrees: vertexIds.map(function (id) { return { vertex: id, degree: adjacency[id].length }; }),
+      connected: components.length === 1,
+      componentCount: components.length,
+      components: components,
+      isolatedVertices: vertexIds.filter(function (id) { return adjacency[id].length === 0; }),
+      cycleRank: edges.length - vertexIds.length + components.length
+    };
+    if (options.feedbackPolicy !== undefined) {
+      summary.feedbackPolicy = String(options.feedbackPolicy);
+    }
+    if (options.extra &amp;&amp; typeof options.extra === 'object') {
+      summary.extra = options.extra;
+    }
+    return summary;
+  }
+
+  function createGraphEditor(options) {
+    options = options || {};
+    var board = options.board;
+    if (!board || typeof board.create !== 'function') {
+      throw new TypeError('Graph editor requires a JSXGraph board');
+    }
+
+    var labels = merge({
+      deleteSelected: 'Delete selected',
+      clearGraph: 'Clear graph',
+      showControls: 'Show controls',
+      hideControls: 'Hide controls'
+    }, options.labels);
+    var instructions = options.instructions || [
+      'Click empty space to add a vertex.',
+      'Click two vertices to add or remove their edge.',
+      'Drag a vertex to move it.',
+      'Select a vertex, then choose Delete selected to remove it.'
+    ];
+    var pointAttributes = merge({
+      size: 6,
+      fixed: false,
+      showInfobox: false,
+      highlight: false
+    }, options.pointAttributes);
+    var edgeAttributes = merge({
+      strokeColor: '#475569',
+      strokeWidth: 3,
+      fixed: true,
+      highlight: false
+    }, options.edgeAttributes);
+    var normalStyle = merge({ fillColor: '#2563eb', strokeColor: '#1d4ed8' }, options.normalStyle);
+    var selectedStyle = merge({ fillColor: '#f59e0b', strokeColor: '#92400e' }, options.selectedStyle);
+    // Read the view when a click happens: a board started while hidden has no
+    // valid view yet, and resizing may change it.
+    function editableBottom() {
+      return options.editableBottom === undefined ? board.getBoundingBox()[3] + 0.9 : Number(options.editableBottom);
+    }
+    var vertices = [];
+    var edges = [];
+    var selectedVertex = null;
+    var pointerStart = null;
+    var nextVertexId = 1;
+    var controlsVisible = false;
+    var clickToleranceSquared = 36;
+
+    function setSelected(vertex) {
+      if (selectedVertex) selectedVertex.point.setAttribute(normalStyle);
+      selectedVertex = vertex;
+      if (selectedVertex) selectedVertex.point.setAttribute(selectedStyle);
+      board.update();
+    }
+
+    function addVertex(x, y) {
+      x = Number(x);
+      y = Number(y);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        throw new TypeError('Vertex coordinates must be finite numbers');
+      }
+      var vertex = { id: nextVertexId++ };
+      vertex.point = board.create('point', [x, y], merge(pointAttributes, merge(normalStyle, {
+        name: String(vertex.id)
+      })));
+      vertices.push(vertex);
+      setSelected(null);
+      return vertex.id;
+    }
+
+    function findVertex(id) {
+      return vertices.find(function (vertex) { return vertex.id === id; }) || null;
+    }
+
+    function edgeKey(a, b) {
+      return a.id < b.id ? a.id + ':' + b.id : b.id + ':' + a.id;
+    }
+
+    function toggleEdgeVertices(a, b) {
+      if (!a || !b || a === b) return false;
+      var key = edgeKey(a, b);
+      var index = edges.findIndex(function (edge) { return edge.key === key; });
+      if (index >= 0) {
+        board.removeObject(edges[index].segment);
+        edges.splice(index, 1);
+        setSelected(null);
+        return false;
+      }
+      edges.push({
+        key: key,
+        source: a,
+        target: b,
+        segment: board.create('segment', [a.point, b.point], edgeAttributes)
+      });
+      setSelected(null);
+      return true;
+    }
+
+    function toggleEdge(sourceId, targetId) {
+      var source = findVertex(sourceId);
+      var target = findVertex(targetId);
+      if (!source || !target) throw new Error('Cannot connect an unknown vertex');
+      return toggleEdgeVertices(source, target);
+    }
+
+    function handleVertexClick(vertex) {
+      if (!selectedVertex) setSelected(vertex);
+      else if (selectedVertex === vertex) setSelected(null);
+      else toggleEdgeVertices(selectedVertex, vertex);
+    }
+
+    function deleteSelected() {
+      if (!selectedVertex) return false;
+      var doomed = selectedVertex;
+      edges.slice().forEach(function (edge) {
+        if (edge.source === doomed || edge.target === doomed) {
+          board.removeObject(edge.segment);
+          edges.splice(edges.indexOf(edge), 1);
+        }
+      });
+      board.removeObject(doomed.point);
+      vertices.splice(vertices.indexOf(doomed), 1);
+      selectedVertex = null;
+      board.update();
+      return true;
+    }
+
+    function clear() {
+      setSelected(null);
+      edges.forEach(function (edge) { board.removeObject(edge.segment); });
+      vertices.forEach(function (vertex) { board.removeObject(vertex.point); });
+      edges = [];
+      vertices = [];
+      nextVertexId = 1;
+      board.update();
+    }
+
+    function response() {
+      return {
+        representation: 'undirected-graph',
+        nodes: vertices.map(function (vertex) {
+          return {
+            id: vertex.id,
+            x: Number(vertex.point.X().toFixed(4)),
+            y: Number(vertex.point.Y().toFixed(4))
+          };
+        }),
+        edges: edges.map(function (edge) { return [edge.source.id, edge.target.id]; })
+      };
+    }
+
+    var panel = document.createElement('div');
+    panel.setAttribute('role', 'note');
+    panel.setAttribute('aria-label', 'Graph editor controls');
+    panel.setAttribute('data-graph-editor-control', 'true');
+    panel.style.cssText = [
+      'position:absolute', 'top:48px', 'right:12px', 'z-index:20',
+      'display:none', 'width:min(270px,calc(100% - 24px))',
+      'box-sizing:border-box', 'padding:10px 12px', 'border:1px solid #94a3b8',
+      'border-radius:7px', 'background:rgba(255,255,255,0.96)',
+      'color:#1e293b', 'font:14px/1.35 sans-serif', 'box-shadow:0 3px 12px rgba(15,23,42,0.18)'
+    ].join(';');
+    var list = document.createElement('ol');
+    list.style.cssText = 'margin:0;padding-left:1.35rem';
+    instructions.forEach(function (instruction) {
+      var item = document.createElement('li');
+      item.textContent = instruction;
+      list.appendChild(item);
+    });
+    panel.appendChild(list);
+    board.containerObj.style.position = board.containerObj.style.position || 'relative';
+    board.containerObj.appendChild(panel);
+
+    var controlBar = document.createElement('div');
+    controlBar.setAttribute('data-graph-editor-control', 'true');
+    controlBar.style.cssText = [
+      'position:absolute', 'left:12px', 'bottom:10px', 'z-index:20',
+      'display:flex', 'gap:8px', 'flex-wrap:wrap', 'font:14px/1.2 sans-serif'
+    ].join(';');
+    board.containerObj.appendChild(controlBar);
+
+    function createControl(label, handler) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.style.cssText = [
+        'padding:6px 10px', 'border:1px solid #94a3b8', 'border-radius:5px',
+        'background:#fff', 'color:#1e293b', 'cursor:pointer'
+      ].join(';');
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        handler();
+      });
+      controlBar.appendChild(button);
+      return button;
+    }
+
+    var toggleButton;
+    function showControls(show) {
+      controlsVisible = show === undefined ? !controlsVisible : !!show;
+      panel.style.display = controlsVisible ? 'block' : 'none';
+      if (toggleButton) toggleButton.textContent = controlsVisible ? labels.hideControls : labels.showControls;
+      board.update();
+      return controlsVisible;
+    }
+
+    createControl(labels.deleteSelected, deleteSelected);
+    createControl(labels.clearGraph, clear);
+    toggleButton = createControl(labels.showControls, function () { showControls(); });
+
+    function isControlEvent(event) {
+      return !!(event.target &amp;&amp; event.target.closest &amp;&amp;
+        event.target.closest('button, input, [data-graph-editor-control]'));
+    }
+
+    function vertexAt(screen) {
+      for (var i = vertices.length - 1; i >= 0; i--) {
+        if (vertices[i].point.hasPoint(screen[0], screen[1])) return vertices[i];
+      }
+      return null;
+    }
+
+    function userPosition(screen) {
+      var width = board.containerObj.clientWidth || board.canvasWidth;
+      var height = board.containerObj.clientHeight || board.canvasHeight;
+      var bounds = board.getBoundingBox();
+      if (Number.isFinite(width) &amp;&amp; width > 0 &amp;&amp; Number.isFinite(height) &amp;&amp; height > 0 &amp;&amp; bounds.every(Number.isFinite)) {
+        return [
+          bounds[0] + screen[0] / width * (bounds[2] - bounds[0]),
+          bounds[1] - screen[1] / height * (bounds[1] - bounds[3])
+        ];
+      }
+      var coords = new JXG.Coords(JXG.COORDS_BY_SCREEN, screen, board);
+      return [coords.usrCoords[1], coords.usrCoords[2]];
+    }
+
+    board.on('down', function (event) {
+      pointerStart = null;
+      if (isControlEvent(event)) return;
+      var screen = board.getMousePosition(event);
+      pointerStart = {
+        screen: screen,
+        vertex: vertexAt(screen)
+      };
+    });
+
+    board.on('up', function (event) {
+      if (!pointerStart || isControlEvent(event)) {
+        pointerStart = null;
+        return;
+      }
+      var screen = board.getMousePosition(event);
+      var dx = screen[0] - pointerStart.screen[0];
+      var dy = screen[1] - pointerStart.screen[1];
+      if (dx * dx + dy * dy <= clickToleranceSquared) {
+        if (pointerStart.vertex) {
+          handleVertexClick(pointerStart.vertex);
+        } else if (!vertexAt(screen)) {
+        var position = userPosition(screen);
+        if (position[1] > editableBottom()) addVertex(position[0], position[1]);
+        }
+      }
+      pointerStart = null;
+    });
+
+    board.containerObj.setAttribute('data-graph-editor-ready', 'true');
+
+    if (options.controlsInitiallyVisible) showControls(true);
+
+    var api = {
+      board: board,
+      addVertex: addVertex,
+      toggleEdge: toggleEdge,
+      deleteSelected: deleteSelected,
+      clear: clear,
+      response: response,
+      summarize: function (summaryOptions) { return summarizeGraph(response(), summaryOptions); },
+      showControls: showControls,
+      register: function (spec) {
+        if (!JXG.QuartoAssessment || typeof JXG.QuartoAssessment.register !== 'function') {
+          throw new Error('Graph editor registration requires the Quarto assessment bridge');
+        }
+        JXG.QuartoAssessment.register(merge(spec, { board: board, response: response }));
+        return api;
+      }
+    };
+    return api;
+  }
+
+  function createBoard(options) {
+    options = options || {};
+    var container = options.container || document.querySelector('.jxgbox');
+    if (!container) throw new Error('Graph editor could not find its JSXGraph container');
+    var board = JXG.JSXGraph.initBoard(container.id, merge({
+      boundingbox: [-5, 4, 5, -4],
+      axis: false,
+      pan: { enabled: false },
+      zoom: { enabled: false },
+      showNavigation: false,
+      showCopyright: false
+    }, options.boardAttributes));
+    var editor = createGraphEditor(merge(options, { board: board }));
+
+    function resizeToVisibleContainer() {
+      var width = container.clientWidth;
+      var height = container.clientHeight;
+      if (!(width > 0 &amp;&amp; height > 0) || typeof board.resizeContainer !== 'function') return false;
+      if (Math.abs((board.canvasWidth || 0) - width) > 1 ||
+          Math.abs((board.canvasHeight || 0) - height) > 1) {
+        // Keep the container fluid (CSS size): fixing it in px would stop it
+        // following the iframe on narrow screens.
+        board.resizeContainer(width, height, true);
+        if (typeof board.fullUpdate === 'function') board.fullUpdate();
+      }
+      return true;
+    }
+
+    editor.resize = resizeToVisibleContainer;
+    if (typeof ResizeObserver !== 'undefined') {
+      var observer = new ResizeObserver(resizeToVisibleContainer);
+      observer.observe(container);
+      editor.resizeObserver = observer;
+    }
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () {
+        resizeToVisibleContainer();
+        requestAnimationFrame(resizeToVisibleContainer);
+      });
+    }
+    resizeToVisibleContainer();
+    return editor;
+  }
+
+  JXG.QuartoGraphEditor = {
+    create: createGraphEditor,
+    createBoard: createBoard,
+    summarize: summarizeGraph
+  };
+})();
+
+</script>
+<script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
+// from left to right (0–320) and downwards. The controls stay above the drawing.
+const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
+const board = JXG.JSXGraph.initBoard(&quot;JXGc65c3481_5dfb_575a_78aa_18def06b&quot;, {
+    boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
+    pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
+    keyboard: {enabled: false}
+});
+board.suspendUpdate();
+const fixed = {fixed: true, highlight: false};
+function label(x, y, value, color = ink) {
+    return board.create(&quot;text&quot;, [x, -y, value], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;middle&quot;, parse: false,
+        strokeColor: color, fontSize: () => Math.min(20, board.unitX * 16),
+        cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
+    });
+}
+// Truth values and codes in the same typewriter font as `0` and `1` in the text.
+const bits = value => '<span style=&quot;font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace&quot;>' + value + &quot;</span>&quot;;
+function circle(x, y, radius, fill, stroke = ink) {
+    return board.create(&quot;circle&quot;, [[x, -y], radius], {
+        ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
+    });
+}
+function ring(n, radius) {
+    return Array.from({length: n}, (_, i) => {
+        const a = 2 * Math.PI * i / n;
+        return [160 + radius * Math.sin(a), 148 - radius * Math.cos(a)];
+    });
+}
+function edge([x, y], [u, v], color, width, visible) {
+    board.create(&quot;segment&quot;, [[x, -y], [u, -v]], {
+        ...fixed, layer: 2, strokeColor: color, strokeWidth: width, visible
+    });
+}
+
+const controls = [];
+function button(title, action) {
+    const pos = {x: 0, y: 0};
+    const control = board.create(&quot;button&quot;, [() => pos.x, () => pos.y, title, action],
+        {...fixed, anchorX: &quot;left&quot;, anchorY: &quot;middle&quot;, fontSize: 15});
+    const node = control.rendNodeButton;
+    Object.assign(node.style, {
+        color: &quot;#164255&quot;, background: &quot;white&quot;, border: &quot;1px solid #527383&quot;,
+        borderRadius: &quot;5px&quot;, padding: &quot;0 9px&quot;, height: &quot;44px&quot;, width: &quot;max-content&quot;,
+        fontFamily: &quot;system-ui&quot;, fontVariantNumeric: &quot;tabular-nums&quot;
+    });
+    controls.push({node, pos});
+    return node;
+}
+function toggle(node, name, value) {
+    node.innerHTML = name + &quot; = &quot; + bits(value);
+    node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
+}
+
+function present(height, message) {
+    board.create(&quot;polygon&quot;, [[0, 0], [320, 0], [320, -height], [0, -height]], {
+        ...fixed, layer: 0, vertices: {visible: false}, borders: {visible: false},
+        fillOpacity: 1, fillColor: &quot;#f3f8f8&quot;
+    });
+    const status = board.create(&quot;text&quot;, [160, -height, message], {
+        ...fixed, anchorX: &quot;middle&quot;, anchorY: &quot;top&quot;, parse: false, fontSize: 16,
+        strokeColor: ink, cssStyle: &quot;width:100vw;box-sizing:border-box;white-space:normal;&quot; +
+            &quot;padding:8px 12px;background:#fff5ee;border-left:4px solid #ae320d;font:16px/1.45 system-ui&quot;
+    });
+    status.rendNode.setAttribute(&quot;role&quot;, &quot;status&quot;);
+    status.rendNode.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+    board.containerObj.lang = &quot;nb&quot;;
+    board.unsuspendUpdate();
+
+    // A hidden Quarto tab has no width until it is first opened.
+    function layout() {
+        const w = board.containerObj.clientWidth, h = board.containerObj.clientHeight;
+        if (!w || !h) return;
+        let left = 4, top = 6;
+        for (const {node, pos} of controls) {
+            if (left + node.offsetWidth + 4 > w) {
+                left = 4;
+                top += 52;
+            }
+            pos.x = left;
+            pos.y = top + 22;
+            left += node.offsetWidth + 8;
+        }
+        const header = top + 54;
+        const scale = Math.min(1.36, w / 320, (h - header - status.rendNode.offsetHeight - 6) / height);
+        const margin = (w / scale - 320) / 2;
+        for (const {pos} of controls) {
+            pos.x = pos.x / scale - margin;
+            pos.y = (header - pos.y) / scale;
+        }
+        board.resizeContainer(w, h, true, true);
+        board.setBoundingBox([-margin, header / scale, 320 + margin, (header - h) / scale]);
+    }
+    const observer = new ResizeObserver(layout);
+    observer.observe(board.containerObj);
+    observer.observe(status.rendNode);
+    layout();
+}
+
+
+
+const step = board.create(&quot;slider&quot;, [[115, 23], [294, 23], [1, 6, 15]], {
+    name: &quot;&quot;, withLabel: false, snapWidth: 1, size: 7, fillColor: teal, strokeColor: teal,
+    highline: {strokeColor: teal}, baseline: {strokeWidth: 3}, digits: 0
+});
+label(54, -23, &quot;Steglengde&quot;);
+const handle = step.rendNode;
+handle.setAttribute(&quot;role&quot;, &quot;slider&quot;);
+handle.setAttribute(&quot;aria-label&quot;, &quot;Steglengde&quot;);
+handle.setAttribute(&quot;aria-valuemin&quot;, &quot;1&quot;);
+handle.setAttribute(&quot;aria-valuemax&quot;, &quot;15&quot;);
+handle.setAttribute(&quot;tabindex&quot;, &quot;0&quot;);
+handle.addEventListener(&quot;keydown&quot;, event => {
+    const n = step.Value();
+    const keys = {ArrowLeft: n-1, ArrowDown: n-1, ArrowRight: n+1, ArrowUp: n+1, Home: 1, End: 15};
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    step.setValue(Math.max(1, Math.min(15, keys[event.key])));
+    board.update();
+});
+function path() {
+    const route = [1];
+    do route.push((route.at(-1) + step.Value()) % 15);
+    while (route.at(-1) !== 1);
+    return route;
+}
+const points = ring(15, 123);
+circle(160, 148, 123, &quot;none&quot;, &quot;#94afba&quot;);
+board.create(&quot;curve&quot;, [[], []], {...fixed, strokeColor: teal, strokeWidth: 3, layer: 2})
+    .updateDataArray = function() {
+        const route = path();
+        this.dataX = route.map(i => points[i][0]);
+        this.dataY = route.map(i => -points[i][1]);
+        handle.setAttribute(&quot;aria-valuenow&quot;, String(step.Value()));
+    };
+points.forEach(([x, y], i) => {
+    circle(x, y, 17, () => i === 1 ? rust : path().includes(i) ? teal : &quot;white&quot;);
+    label(x, y, i, () => path().includes(i) ? &quot;white&quot; : ink);
+});
+present(296, () => {
+    const route = path();
+    return `Steg ${step.Value()} · Periode ${route.length-1}. ${route.join(&quot; → &quot;)}`;
+});</script>
+</body>
+</html>" class="" name="iframeJXGc65c3481_5dfb_575a_78aa_18def06b" style="width:555.0px; height:555px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-periods" sandbox="allow-scripts"></iframe>
+<p>Med steg på seks felt besøker vi 1, 7, 13, 4 og 10. Etter fem steg er vi tilbake i felt 1. Den sjette målingen vil altså skrive over den første. Antall steg før vi er tilbake for første gang, kalles <strong>perioden</strong>. Siden vi alltid går like langt, gjentar hele mønsteret seg.</p>
+</section>
+<section id="divisjon-med-rest" class="level3">
+<h3 class="anchored" data-anchor-id="divisjon-med-rest">Divisjon med rest</h3>
+<p>Når vi deler 19 på 15, får vi én hel runde og 4 til overs. Vi kaller 1 <strong>kvotienten</strong> og 4 <strong>resten</strong>. Prøv å lese regnestykket den andre veien. Antall hele runder ganger 15, pluss resten, gir oss 19 tilbake. Generelt kan vi dele et heltall <span class="math inline">\(a\)</span> på et positivt heltall <span class="math inline">\(n\)</span> og skrive</p>
+<p><span class="math display">\[
+a=nq+r,\qquad 0\le r&lt;n.
+\]</span></p>
+<p>Her er heltallet <span class="math inline">\(q\)</span> kvotienten. Resten <span class="math inline">\(r\)</span> er et heltall fra 0 til og med <span class="math inline">\(n-1\)</span>. Vi skriver <span class="math inline">\(a\bmod n\)</span> for resten. Å regne med slike rester kalles <strong>modulær aritmetikk</strong>. Hvis resten er null, sier vi at <span class="math inline">\(n\)</span> deler <span class="math inline">\(a\)</span> og skriver <span class="math inline">\(n\mid a\)</span>. For eksempel er <span class="math inline">\(15\mid30\)</span> fordi <span class="math inline">\(30=15\cdot2\)</span>.</p>
+</section>
+<section id="hva-viser-de-tre-kolonnene" class="level3">
+<h3 class="anchored" data-anchor-id="hva-viser-de-tre-kolonnene">Hva viser de tre kolonnene?</h3>
+<p>Koden starter i felt 1 med steg på 6, selv om du har flyttet skyveknappen. Etter <span class="math inline">\(k\)</span> steg ville vi stått på <span class="math inline">\(1+6k\)</span> om vi fortsatte langs en tallinje. Raden med <code>k = 0</code> viser hvor vi skriver første måling.</p>
+<p>Første kolonne viser antall steg. I den andre gir <code>tall // 15</code> antall ganger vi har passert fra 14 til 0. I den tredje gir <code>tall % 15</code> feltet i ringen. Hvilke tre tall tror du står på raden med <code>k = 3</code>?</p>
+<div id="qpyodide-insertion-location-1"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv <code>steg = 5</code>. Sammenlign med figuren ved å dra skyveknappen til 5. Hvilke felt blir aldri brukt nå? Klarer du å finne en steglengde større enn 1 som bruker alle 15?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Går det an å gå baklengs?
+</summary>
+<div class="ctm-reveal-body">
+<p>Start i felt 1 og gå fire felt bakover. Du passerer 0, 14 og 13 og lander i 12. På tallinjen ender du i <span class="math inline">\(1-4=-3\)</span>. Hvordan får vi felt 12 ut av det?</p>
+<p>Resten skal ligge mellom 0 og 14. Vi skriver <span class="math inline">\(-3=(-1)\cdot15+12\)</span>. Kvotienten er <span class="math inline">\(-1\)</span> og resten 12. Det er derfor <code>-3 % 15</code> gir 12 i Python. Prøv <code>steg = -4</code> i koden og følg den første passeringen baklengs.</p>
+</div>
+</details>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="euclid" class="ctm-tab-target">
+
+</div>
+<section id="hvorfor-kommer-vi-aldri-til-felt-2" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-kommer-vi-aldri-til-felt-2">Hvorfor kommer vi aldri til felt 2?</h3>
+<p>I et minne med 15 felt fra 0 til 14 skriver vi først i felt 1. Etter hver skriving går vi seks felt fram, og etter 14 kommer 0. Turen ser slik ut.</p>
+<p><span class="math display">\[
+1\to7\to13\to4\to10\to1
+\]</span></p>
+<p>Se på numrene vi besøker. Deler du hvert av dem på 3, får du rest 1. Det har en enkel grunn. Vi legger til 6 for hvert steg og trekker fra 15 når vi passerer slutten. Begge tallene er delelige med 3. Ingen av disse regneoperasjonene endrer derfor resten ved divisjon med 3. Felt 2 har rest 2, så det vil alltid være utenfor rekkevidde.</p>
+<p>Vi brukte en lignende idé da vi viste at <a href="../pages/discrete-03-proof.html#transitions">noen filformater var umulige å nå</a>. Finn en egenskap som alle steg bevarer, og sjekk om målet har den.</p>
+</section>
+<section id="to-tall-som-forklarer-turen" class="level3">
+<h3 class="anchored" data-anchor-id="to-tall-som-forklarer-turen">To tall som forklarer turen</h3>
+<p>Et positivt heltall som går opp i et tall uten rest, kalles en <strong>divisor</strong>. Et <strong>primtall</strong> er et heltall større enn 1 med akkurat to positive divisorer, 1 og seg selv. Vi kan skrive både steglengden og antallet felt som produkter av primtall.</p>
+<p><span class="math display">\[
+6=2\cdot3,\qquad 15=3\cdot5.
+\]</span></p>
+<p><strong>Største felles divisor</strong> er det største positive heltallet som deler begge tallene. Her er det 3. Vi skriver <span class="math inline">\(\gcd(6,15)=3\)</span>. Forkortelsen kommer fra <em>greatest common divisor</em>.</p>
+<p>Når er vi først tilbake? Vi må ha gått både et helt antall steg og et helt antall runder. Avstanden må derfor være et <strong>multiplum</strong> av både 6 og 15. Med andre ord må den stå i både seksergangen og femtengangen.</p>
+<ul>
+<li>Etter hele steg har vi gått 6, 12, 18, 24, 30, …</li>
+<li>Etter hele runder har vi gått 15, 30, 45, …</li>
+</ul>
+<p>Det første felles tallet er 30. Dette er <strong>minste felles multiplum</strong>, det minste positive tallet som er delelig med både 6 og 15. Vi skriver <span class="math inline">\(\operatorname{lcm}(6,15)=30\)</span>, fra <em>least common multiple</em>. Deler vi 30 på 6, får vi fem steg. Deler vi på 15, får vi to runder.</p>
+<p>Antall steg til første retur kalles <strong>perioden</strong>. Vi finner den ved å dele den første felles avstanden på steglengden. Det går også an å dele antall felt på største felles divisor. La <span class="math inline">\(n\)</span> være antall felt og <span class="math inline">\(a\)</span> fast steglengde, begge positive heltall.</p>
+<p><span class="math display">\[
+\text{Antall steg til første retur}
+=\frac{\operatorname{lcm}(n,a)}{a}
+=\frac{n}{\gcd(n,a)}.
+\]</span></p>
+<p>Med 15 felt og steg på 6 får vi <span class="math inline">\(15/3=5\)</span>. Hvilken periode venter du med steg på 5? Prøv deretter 7 og sjekk i <a href="#buffer">figuren</a>.</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hvor kommer den siste brøken fra?
+</summary>
+<div class="ctm-reveal-body">
+<p>Prøv med 12 og 18. Vi har <span class="math inline">\(12=2^2\cdot3\)</span> og <span class="math inline">\(18=2\cdot3^2\)</span>. For en felles divisor må vi holde oss til faktorene som begge har. Vi får høyst én 2-er og én 3-er, så største felles divisor er <span class="math inline">\(2\cdot3=6\)</span>.</p>
+<p>Et felles multiplum må få med alt som trengs for å være delelig med hvert tall. Da trenger vi minst to 2-ere og to 3-ere. Minste felles multiplum er <span class="math inline">\(2^2\cdot3^2=36\)</span>.</p>
+<p>Ganger vi 6 og 36, får vi akkurat de samme primfaktorene som i <span class="math inline">\(12\cdot18\)</span>. For hver primfaktor tok vi den minste eksponenten i divisoren og den største i multiplumet. Til sammen får vi dermed begge eksponentene med. Det gir for alle positive heltall</p>
+<p><span class="math display">\[
+\gcd(n,a)\cdot\operatorname{lcm}(n,a)=na.
+\]</span></p>
+<p>Del begge sider på <span class="math inline">\(a\cdot\gcd(n,a)\)</span>. Da står de to uttrykkene for perioden igjen.</p>
+</div>
+</details>
+</section>
+<section id="euklids-algoritme-for-hånd" class="level3">
+<h3 class="anchored" data-anchor-id="euklids-algoritme-for-hånd">Euklids algoritme for hånd</h3>
+<p>La oss prøve et større minne med 26 felt og steg på 10. Vi trenger største felles divisor for å finne perioden, men vi kan slippe å skrive tallene som produkter av primtall. Del 26 på 10. Vi får 2 med rest 6. I neste linje deler vi 10 på denne resten. Fortsett på samme måte til resten blir 0.</p>
+<p><span class="math display">\[
+\begin{aligned}
+26&amp;=2\cdot10+6,\\
+10&amp;=1\cdot6+4,\\
+6&amp;=1\cdot4+2,\\
+4&amp;=2\cdot2+0.
+\end{aligned}
+\]</span></p>
+<p>På siste linje deler vi på 2 og får rest 0. Da er <span class="math inline">\(\gcd(26,10)=2\)</span>, så pekeren kommer tilbake etter <span class="math inline">\(26/2=13\)</span> steg. Dette er <strong>Euklids algoritme</strong>. Hver ny rest er mindre enn tallet vi delte på, så vi må til slutt få rest 0.</p>
+<p>Hvorfor kan vi gå fra 26 og 10 til 10 og 6? Ethvert tall som deler 26 og 10, deler også <span class="math inline">\(26-2\cdot10=6\)</span>. Og ethvert tall som deler 10 og 6, deler <span class="math inline">\(2\cdot10+6=26\)</span>. Vi beholder akkurat de samme felles divisorene ved hvert bytte.</p>
+<p>I koden er <code>a</code> og <code>b</code> de to tallene i hver divisjon. Her gir <code>%</code> resten og <code>//</code> heltallskvotienten. I <code>a, b = b, r</code> bruker Python de gamle verdiene på høyre side før tilordningen. Hva står på den andre linjen i utskriften? Kjør koden og prøv så 15 og 6.</p>
+<div id="qpyodide-insertion-location-2"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Treffer vi alle feltene som har riktig rest?
+</summary>
+<div class="ctm-reveal-body">
+<p>Gå tilbake til et minne med <span class="math inline">\(n\)</span> felt og steg på <span class="math inline">\(a\)</span>. Kall største felles divisor for <span class="math inline">\(d\)</span>, altså <span class="math inline">\(d=\gcd(n,a)\)</span>. Vi beholder resten ved divisjon med <span class="math inline">\(d\)</span> fordi både <span class="math inline">\(a\)</span> og <span class="math inline">\(n\)</span> er delelige med <span class="math inline">\(d\)</span>. Av de <span class="math inline">\(n\)</span> feltene har akkurat <span class="math inline">\(n/d\)</span> samme rest som startfeltet. Med 15 felt, steg på 6 og start i 1 er det feltene 1, 4, 7, 10 og 13.</p>
+<p>Kan et felt dukke opp to ganger før vi er tilbake ved start? Anta at vi er på samme felt etter <span class="math inline">\(i\)</span> og <span class="math inline">\(j\)</span> steg, med <span class="math inline">\(i&lt;j\)</span>. Da utgjør <span class="math inline">\((j-i)a\)</span> et helt antall runder. Tar vi <span class="math inline">\(j-i\)</span> steg fra start, kommer vi derfor tilbake dit også. Dette ville gitt en tidligere retur enn den første, så en slik gjentakelse er umulig.</p>
+<p>Vi ser altså <span class="math inline">\(n/d\)</span> ulike felt før vi kommer tilbake. Det er akkurat så mange som har riktig rest. Dermed må vi treffe alle sammen.</p>
+<p>Dette forklarer også hvorfor en retur må komme når steglengden er fast. Blant <span class="math inline">\(n+1\)</span> besøk i <span class="math inline">\(n\)</span> felt må minst ett felt gå igjen. Antall steg mellom de to besøkene ville tatt oss fra start tilbake til start.</p>
+</div>
+</details>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hva endrer startfeltet?
+</summary>
+<div class="ctm-reveal-body">
+<p>Med åtte felt og steg på seks gir start i 0 turen <span class="math inline">\(0,6,4,2,0\)</span>. Flytter vi starten til 1, får vi <span class="math inline">\(1,7,5,3,1\)</span>. Både steglengden og antall felt er partall. Derfor blir vi på partall i den første turen og på oddetall i den andre.</p>
+<p>Begge turene tar <span class="math inline">\(8/\gcd(8,6)=4\)</span> steg. Starten avgjør hvilke fire felt vi besøker. Endrer vi steget til 5, er <span class="math inline">\(\gcd(8,5)=1\)</span>. Nå bruker vi alle åtte feltene uansett hvor vi starter.</p>
+</div>
+</details>
+</section>
+<section id="når-kan-vi-regne-med-resten-underveis" class="level3">
+<h3 class="anchored" data-anchor-id="når-kan-vi-regne-med-resten-underveis">Når kan vi regne med resten underveis?</h3>
+<p>Tenk deg igjen ringen med 15 felt og steg på 6. Fra felt 13 går vi seks felt fram til 4 og derfra seks videre til 10. Skriver vi <span class="math inline">\(\bmod 15\)</span> for resten når vi deler på 15, kan vi også ta begge steg i ett regnestykke. Da får vi <span class="math inline">\((13+2\cdot6)\bmod 15=10\)</span>. Vi kan trekke fra en hel runde når som helst i summen.</p>
+<p>Det går også an å gange med rester. Bytt ut 19 med 4 i <span class="math inline">\(19\cdot17\)</span>. Da fjerner vi <span class="math inline">\(15\cdot17\)</span>, altså 17 hele runder. Bytter vi så ut 17 med 2 i <span class="math inline">\(4\cdot17\)</span>, fjerner vi <span class="math inline">\(4\cdot15\)</span> til. Resten blir <span class="math inline">\(4\cdot2=8\)</span>. Prøv å kontrollere det ved å dele det opprinnelige produktet på 15.</p>
+</section>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="schedule" class="ctm-tab-target">
+
+</div>
+<section id="to-køer-én-etikettskriver" class="level3">
+<h3 class="anchored" data-anchor-id="to-køer-én-etikettskriver">To køer, én etikettskriver</h3>
+<p>Tenk deg at to avdelinger skal skrive ut etiketter. De deler én skriver som bare kan gjøre én jobb om gangen. Den første sender en jobb ett minutt etter midnatt og deretter hvert åttende minutt. Den andre begynner fem minutter etter midnatt og sender en jobb hvert tjuende minutt. Begge sender jobbene til avtalt tid selv om skriveren er opptatt. Med «start» mener vi tidspunktet avdelingen vil begynne å skrive ut.</p>
+<p>Se først bort fra hvor lang tid utskriftene tar. Når ber begge avdelingene om skriveren samtidig for første gang?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Avdeling</th>
+<th style="text-align: left;">Starter de første 40 minuttene etter midnatt</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Første</td>
+<td style="text-align: left;">1, 9, 17, 25, 33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Andre</td>
+<td style="text-align: left;">5, 25</td>
+</tr>
+</tbody>
+</table>
+<p>Begge starter ved minutt 25. Tiden mellom to jobber fra samme avdeling kaller vi en periode. Legger vi til 40 minutter, har første avdeling gått gjennom fem perioder på 8 minutter og andre gjennom to på 20 minutter. Dette er det korteste tidsrommet som inneholder et helt antall av begge perioder, altså minste felles multiplum <span class="math inline">\(\operatorname{lcm}(8,20)=40\)</span>. Hele mønsteret gjentar seg. Neste felles start er derfor ved minutt 65.</p>
+</section>
+<section id="kan-vi-flytte-den-ene-starten" class="level3">
+<h3 class="anchored" data-anchor-id="kan-vi-flytte-den-ene-starten">Kan vi flytte den ene starten?</h3>
+<p>La <span class="math inline">\(i\)</span> og <span class="math inline">\(j\)</span> telle hvor mange perioder det har gått siden hver avdeling begynte. Vi starter tellingen på 0. En felles start betyr at</p>
+<p><span class="math display">\[
+1+8i=5+20j.
+\]</span></p>
+<p>Vi leter etter løsninger i heltall. En slik ligning kalles en <strong>diofantisk ligning</strong>. Her trenger vi også <span class="math inline">\(i,j\ge0\)</span>. Ved minutt 25 har vi <span class="math inline">\(i=3\)</span> og <span class="math inline">\(j=1\)</span>.</p>
+<p>Flytt den andre avdelingens første jobb fra minutt 5 til minutt 6. Periodene er fortsatt 8 og 20 minutter. For å få samtidig start må vi nå ha <span class="math inline">\(1+8i=6+20j\)</span>, altså <span class="math inline">\(8i-20j=6-1=5\)</span>. Både 8 og 20 er delelige med 4. Da er differansen på venstre side også delelig med 4, og den kan aldri bli 5. Vi har blitt kvitt alle samtidige starter.</p>
+</section>
+<section id="men-skriveren-er-jo-fortsatt-opptatt" class="level3">
+<h3 class="anchored" data-anchor-id="men-skriveren-er-jo-fortsatt-opptatt">Men skriveren er jo fortsatt opptatt</h3>
+<p>Behold den nye tidsplanen der avdelingene begynner ved minutt 1 og 6. La hver jobb vare i to minutter. Ved minutt 25 starter en jobb fra første avdeling. Ved minutt 26 vil den andre avdelingen starte en jobb. Skriveren blir først ledig ved 27, så nå blir det kø likevel.</p>
+<p>Kall de to ønskede starttidene <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span>, målt i minutter etter midnatt. En jobb som starter ved <span class="math inline">\(a\)</span>, bruker skriveren i intervallet <span class="math inline">\([a,a+2)\)</span>. Den kantete parentesen tar med starttidspunktet. Den runde utelater sluttidspunktet, så neste jobb kan starte akkurat da. To like lange jobber overlapper når avstanden mellom startene er mindre enn varigheten. Her betyr det <span class="math inline">\(|a-b|&lt;2\)</span>.</p>
+<p>I koden er <code>forskyvning</code> minuttet da andre avdeling vil starte sin første jobb. <code>abs(a - b)</code> gir avstanden mellom startene i minutter. Løkkene skriver ut par av starttider som gir overlapp i løpet av 80 minutter. Hvilke par venter du å se? Kjør koden, sett så <code>forskyvning = 7</code> og kjør igjen.</p>
+<div id="qpyodide-insertion-location-3"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Med start ved 7 går den andre avdelingens jobber fra 7 til 9 og fra 27 til 29 i den første perioden. Den første avdelingen kan starte akkurat ved 9 og bli ferdig med en annen jobb akkurat ved 27. Sjekk også siste jobb før minutt 40 og første etterpå. Når du har kontrollert alle nabopar, også over denne grensen, gjentar de samme avstandene seg. Hva skjer hvis du øker <code>varighet</code> til 3?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hvor lenge er det kø?
+</summary>
+<div class="ctm-reveal-body">
+<p>Se på to enkeltjobber uten resten av tidsplanen. Den første går fra minutt 2 til 5, og den andre er planlagt fra 5 til 7. Første jobb slipper skriveren ved 5. Intervallene <span class="math inline">\([2,5)\)</span> og <span class="math inline">\([5,7)\)</span> deler ingen tid.</p>
+<p>La andre jobb starte ett minutt tidligere, så den vil bruke skriveren i <span class="math inline">\([4,6)\)</span>. Siste start er 4 og første slutt er 5. Begge trenger skriveren i <span class="math inline">\(5-4=1\)</span> minutt. Flytter vi starten til 3, er hele intervallet <span class="math inline">\([3,5)\)</span> opptatt av begge. Nå må den andre jobben vente i to minutter.</p>
+</div>
+</details>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · Hva hvis jobbene tar ulik tid?
+</summary>
+<div class="ctm-reveal-body">
+<p>La den første jobben vare i <span class="math inline">\(u\)</span> minutter og den andre i <span class="math inline">\(v\)</span> minutter. Begge varighetene er positive. Med starttidene <span class="math inline">\(a\)</span> og <span class="math inline">\(b\)</span> trenger jobbene skriveren i intervallene <span class="math inline">\([a,a+u)\)</span> og <span class="math inline">\([b,b+v)\)</span>. Hvis <span class="math inline">\(b\ge a+u\)</span>, er første jobb ferdig før eller idet andre starter. Tilsvarende er andre ferdig i tide hvis <span class="math inline">\(a\ge b+v\)</span>. I alle andre tilfeller ligger siste start før første slutt. Vi får altså overlapp akkurat når både <span class="math inline">\(a&lt;b+v\)</span> og <span class="math inline">\(b&lt;a+u\)</span>.</p>
+<p>Gå tilbake til avdelingene som sender jobber hvert åttende og hvert tjuende minutt. Prøv <span class="math inline">\(u=3\)</span> og <span class="math inline">\(v=1\)</span>. La første avdeling begynne ved minutt 1 og den andre ved 4. Første jobb går fra 1 til 4. Andre avdeling får plass fra 4 til 5, og neste gang fra 24 til 25. Da er den ferdig akkurat når første avdeling vil starte ved 25. Neste gang den andre avdelingen vil bruke skriveren, er ved minutt 44. Da er jobben fra 41 ferdig. Dermed virker denne tidsplanen også over grensen mellom periodene.</p>
+</div>
+</details>
+</section>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<div id="weekly-problem" class="ctm-tab-target">
+
+</div>
+<section id="hvorfor-mangler-det-målinger-i-loggen" class="level3">
+<h3 class="anchored" data-anchor-id="hvorfor-mangler-det-målinger-i-loggen">Hvorfor mangler det målinger i loggen?</h3>
+<p>Et måleprogram lagrer målingene i minnet før det sender dem videre. Hvis det skriver i et felt som allerede er i bruk, mister vi den gamle målingen. Dessuten deler programmet en kanal med et annet program. Bare ett av dem kan sende om gangen. Vi undersøker lagring og sending hver for seg.</p>
+</section>
+<section id="hvilke-felt-får-vi-brukt" class="level3">
+<h3 class="anchored" data-anchor-id="hvilke-felt-får-vi-brukt">Hvilke felt får vi brukt?</h3>
+<p>Minnet har 21 felt, nummerert fra 0 til 20. Første skriving skjer i felt 3. Mellom hver skriving flytter vi oss ni felt fram, og etter 20 kommer 0. Etter <span class="math inline">\(k\)</span> steg er vi i felt <span class="math inline">\((3+9k)\bmod 21\)</span>. Det betyr at vi deler <span class="math inline">\(3+9k\)</span> på 21 og bruker resten som feltnummer.</p>
+<p>Skriv opp feltene fram til første retur. Hvor mange steg tar det før du er tilbake i felt 3? Dette antallet er perioden. Kommer vi til felt 6? Hva med felt 7? Begrunn svarene med største felles divisor, det største positive heltallet som deler både 9 og 21 uten rest.</p>
+</section>
+<section id="når-vil-begge-sende" class="level3">
+<h3 class="anchored" data-anchor-id="når-vil-begge-sende">Når vil begge sende?</h3>
+<p>Det første programmet sender etter 2 minutter og så hvert tiende minutt. Det andre sender etter 7 minutter og så hvert femtende minutt. Tidene i minutter er altså <span class="math inline">\(2+10i\)</span> og <span class="math inline">\(7+15j\)</span>, der <span class="math inline">\(i\)</span> og <span class="math inline">\(j\)</span> er heltall fra 0 og oppover.</p>
+<p>Skriv opp alle startene i de første 30 minuttene. Når vil begge sende samtidig for første gang? Finn minste felles multiplum, det minste positive antallet minutter som er delelig med både 10 og 15. Hvordan kan du bruke det til å finne neste treff?</p>
+<p>I koden gir <code>%</code> resten ved divisjon. <code>range(22)</code> gir steg 0 til 21, altså ett besøk mer enn det finnes felt. Løkkene sammenligner de to planlagte sendetidene <code>a</code> og <code>b</code> i de første 90 minuttene. Forutsi hvilke felt som går igjen i <code>besok</code> og hvilke tidspunkt som skrives ut av løkkene. Kjør koden. Flytt så den andre starten fra 7 til 8. Forsvinner de samtidige startene for godt?</p>
+<div id="qpyodide-insertion-location-4"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+<p>Prøv å begrunne begge svarene uten kode. For minnet kan du sammenligne ønsket felt med startfeltet. For kanalen kan du sammenligne de to starttidene. Hvilken differanse må være delelig med hvilket tall i hvert tilfelle?</p>
+<details class="ctm-reveal reading-step">
+<summary>
+Gå i dybden · To minutter på kanalen
+</summary>
+<div class="ctm-reveal-body">
+<p>Ved start 8 vil første program sende ved minutt 22 og andre ved 23. Hvis begge trenger to minutter, er kanalen opptatt fra 22 til 24 når det andre programmet vil begynne. Vi må se etter avstander på mindre enn to minutter. Bytt testen i løkken til <code>abs(a - b) &lt; 2</code>.</p>
+<p>Prøv nå start 9. I første periode har vi startene 2, 12 og 22 på den ene siden og 9 og 24 på den andre. De nærmeste er 22 og 24. Her blir kanalen ledig akkurat i tide. Neste start er 32, så det er også god plass over grensen til neste periode. Etter 30 minutter gjentar avstandene seg.</p>
+</div>
+</details>
+<p>Tegn de besøkte minnefeltene med piler mellom dem. I <a href="../pages/discrete-05-graphs.html#model">neste kapittel</a> ser vi hva som skjer når vi har flere mulige veier videre fra samme sted.</p>
+</section>
+</div>
+<div id="tabset-1-5" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-5-tab">
+<div id="by-hand" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="by-hand">
+
+</div>
+<section id="eksamenstrening-på-papir" class="level3">
+<h3 class="anchored" data-anchor-id="eksamenstrening-på-papir">Eksamenstrening på papir</h3>
+<p>I en divisjon kan du sjekke svaret ved å gange tilbake og legge til resten. I en oppgave med et minne eller en klokke kan du tegne en ring. Skriv opp stegene fram til første retur og se om perioden stemmer med regnestykket.</p>
+<p>Begynn gjerne med 1–3 og 6. Oppgave 5 er en ekstra utfordring. Velg <strong>Sjekk</strong> når du er ferdig, og behold utregningen slik at du kan forklare den for en annen.</p>
+<section id="del-et-negativt-tall-på-7" class="level4">
+<h4 class="anchored" data-anchor-id="del-et-negativt-tall-på-7">1. Del et negativt tall på 7</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-1" data-label="discrete-periods-hand-division" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Kvotient&quot;,&quot;Rest&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-division&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;1. Del et negativt tall på 7&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-division" data-ctm-runtime-id="ctm-block-6" data-ctm-save="true" data-ctm-source="2edd6ac476c53643" data-fields="[&quot;math-exercise-1-f1&quot;,&quot;math-exercise-1-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-division-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Skriv \(-53\) som 7 ganger et heltall pluss en rest. Resten skal være fra 0 til 6.<br>
+<br>
+\(-53=7\,\cdot\) <input type=&quot;text&quot; id=&quot;math-exercise-1-f1&quot; aria-label=&quot;Kvotient&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> \(+\) <input type=&quot;text&quot; id=&quot;math-exercise-1-f2&quot; aria-label=&quot;Rest&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Skriv \(-53\) som 7 ganger et heltall pluss en rest. Resten skal være fra 0 til 6.<br>
+<br>
+\(-53=7\,\cdot\) <input type="text" id="math-exercise-1-f1" aria-label="Kvotient" data-answer="-8" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> \(+\) <input type="text" id="math-exercise-1-f2" aria-label="Rest" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+<section id="primfaktorer" class="level4">
+<h4 class="anchored" data-anchor-id="primfaktorer">2. Primfaktorer</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-2" data-label="discrete-periods-hand-primes" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Største felles divisor&quot;,&quot;Minste felles multiplum&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-primes&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;2. Primfaktorer&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-primes" data-ctm-runtime-id="ctm-block-7" data-ctm-save="true" data-ctm-source="3269f810e75868a3" data-fields="[&quot;math-exercise-2-f1&quot;,&quot;math-exercise-2-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-primes-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Skriv 84 og 90 som produkter av primtall på papir. Bruk dem til å finne de to svarene.<br>
+<br>
+Største felles divisor, det største tallet som deler både 84 og 90: <input type=&quot;text&quot; id=&quot;math-exercise-2-f1&quot; aria-label=&quot;Største felles divisor&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;><br>
+Minste felles multiplum, det minste positive tallet som er delelig med begge: <input type=&quot;text&quot; id=&quot;math-exercise-2-f2&quot; aria-label=&quot;Minste felles multiplum&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Skriv 84 og 90 som produkter av primtall på papir. Bruk dem til å finne de to svarene.<br>
+<br>
+Største felles divisor, det største tallet som deler både 84 og 90: <input type="text" id="math-exercise-2-f1" aria-label="Største felles divisor" data-answer="6" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"><br>
+Minste felles multiplum, det minste positive tallet som er delelig med begge: <input type="text" id="math-exercise-2-f2" aria-label="Minste felles multiplum" data-answer="1260" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+<p>Gang de to svarene med hverandre og sammenlign med <span class="math inline">\(84\cdot90\)</span>. Hvorfor går det slik?</p>
+</section>
+<section id="euklids-algoritme" class="level4">
+<h4 class="anchored" data-anchor-id="euklids-algoritme">3. Euklids algoritme</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-3" data-label="discrete-periods-hand-gcd" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Rest 1&quot;,&quot;Rest 2&quot;,&quot;Rest 3&quot;,&quot;Rest 4&quot;,&quot;Rest 5&quot;,&quot;Rest 6&quot;,&quot;Største felles divisor&quot;]" data-vecdir="row" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-gcd&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;3. Euklids algoritme&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-gcd" data-ctm-runtime-id="ctm-block-8" data-ctm-save="true" data-ctm-source="4bfb9d1fd57391e8" data-fields="[&quot;math-exercise-3-f1&quot;,&quot;math-exercise-3-f2&quot;,&quot;math-exercise-3-f3&quot;,&quot;math-exercise-3-f4&quot;,&quot;math-exercise-3-f5&quot;,&quot;math-exercise-3-f6&quot;,&quot;math-exercise-3-f7&quot;]" data-structural-field-labels="[&quot;v1&quot;,&quot;v2&quot;,&quot;v3&quot;,&quot;v4&quot;,&quot;v5&quot;,&quot;v6&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-gcd-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Bruk Euklids algoritme på 47 og 18. Del først 47 på 18. Del så 18 på resten du fikk, og fortsett på samme måte til resten er 0.<br>
+<br>
+Skriv restene i den rekkefølgen du får dem.<br>
+<br>
+<span class=&quot;math-vec math-vec-row&quot; style=&quot;--n:6&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f1&quot; aria-label=&quot;Rest 1&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f2&quot; aria-label=&quot;Rest 2&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f3&quot; aria-label=&quot;Rest 3&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f4&quot; aria-label=&quot;Rest 4&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f5&quot; aria-label=&quot;Rest 5&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-3-f6&quot; aria-label=&quot;Rest 6&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;></span><br>
+Største felles divisor av 47 og 18: <input type=&quot;text&quot; id=&quot;math-exercise-3-f7&quot; aria-label=&quot;Største felles divisor&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Bruk Euklids algoritme på 47 og 18. Del først 47 på 18. Del så 18 på resten du fikk, og fortsett på samme måte til resten er 0.<br>
+<br>
+Skriv restene i den rekkefølgen du får dem.<br>
+<br>
+<span class="math-vec math-vec-row" style="--n:6"><input type="text" id="math-exercise-3-f1" aria-label="Rest 1" data-answer="11" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-3-f2" aria-label="Rest 2" data-answer="7" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-3-f3" aria-label="Rest 3" data-answer="4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-3-f4" aria-label="Rest 4" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-3-f5" aria-label="Rest 5" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-3-f6" aria-label="Rest 6" data-answer="0" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"></span><br>
+Største felles divisor av 47 og 18: <input type="text" id="math-exercise-3-f7" aria-label="Største felles divisor" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+<section id="hvor-mange-pakker" class="level4">
+<h4 class="anchored" data-anchor-id="hvor-mange-pakker">4. Hvor mange pakker?</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-4" data-label="discrete-periods-hand-linear" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Små pakker&quot;,&quot;Store pakker&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-linear&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;4. Hvor mange pakker?&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-linear" data-ctm-runtime-id="ctm-block-9" data-ctm-save="true" data-ctm-source="3114fd3a15f0b00c" data-fields="[&quot;math-exercise-4-f1&quot;,&quot;math-exercise-4-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-linear-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Du trenger nøyaktig 35 skruer. De selges i små pakker med 14 og store pakker med 21.<br>
+<br>
+\(14x+21y=35\)<br>
+<br>
+Hvor mange pakker kjøper du av hver type?<br>
+<br>
+Små pakker, \(x=\) <input type=&quot;text&quot; id=&quot;math-exercise-4-f1&quot; aria-label=&quot;Små pakker&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;><br>
+Store pakker, \(y=\) <input type=&quot;text&quot; id=&quot;math-exercise-4-f2&quot; aria-label=&quot;Store pakker&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Du trenger nøyaktig 35 skruer. De selges i små pakker med 14 og store pakker med 21.<br>
+<br>
+\(14x+21y=35\)<br>
+<br>
+Hvor mange pakker kjøper du av hver type?<br>
+<br>
+Små pakker, \(x=\) <input type="text" id="math-exercise-4-f1" aria-label="Små pakker" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"><br>
+Store pakker, \(y=\) <input type="text" id="math-exercise-4-f2" aria-label="Store pakker" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+<p>Hvordan vet du at dette er den eneste løsningen?</p>
+</section>
+<section id="kun-positive-løsninger" class="level4">
+<h4 class="anchored" data-anchor-id="kun-positive-løsninger">5. Kun positive løsninger</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-5" data-label="discrete-periods-hand-positive" data-mode="set" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Verdier av x&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-positive&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;5. Kun positive løsninger&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-positive" data-ctm-runtime-id="ctm-block-10" data-ctm-save="true" data-ctm-source="2db0a0537b1d8687" data-fields="[&quot;math-exercise-5-f1&quot;]" data-structural-field-labels="[&quot;&quot;]">
+<div id="discrete-periods-hand-positive-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Finn alle løsninger av \(5x+7y=71\) der både \(x\) og \(y\) er positive heltall.<br>
+<br>
+Hvilke verdier kan \(x\) ha? Skriv dem med komma mellom.<br>
+<br>
+\(x\in\{\) <input type=&quot;text&quot; id=&quot;math-exercise-5-f1&quot; aria-label=&quot;Verdier av x&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-medium&quot;> \(\}\)"><p class="math-question-prose">Finn alle løsninger av \(5x+7y=71\) der både \(x\) og \(y\) er positive heltall.<br>
+<br>
+Hvilke verdier kan \(x\) ha? Skriv dem med komma mellom.<br>
+<br>
+\(x\in\{\) <input type="text" id="math-exercise-5-f1" aria-label="Verdier av x" data-answer="3, 10" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-medium"> \(\}\)</p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+<p>Finn <span class="math inline">\(y\)</span> for hver <span class="math inline">\(x\)</span>. Hvordan vet du at du har funnet alle?</p>
+</section>
+<section id="klokka-går-rundt" class="level4">
+<h4 class="anchored" data-anchor-id="klokka-går-rundt">6. Klokka går rundt</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-6" data-label="discrete-periods-hand-modular" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Hele døgn&quot;,&quot;Timer i tillegg&quot;,&quot;Klokkeslett&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-modular&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Klokka går rundt&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-modular" data-ctm-runtime-id="ctm-block-11" data-ctm-save="true" data-ctm-source="a39e5f721aceb9a7" data-fields="[&quot;math-exercise-6-f1&quot;,&quot;math-exercise-6-f2&quot;,&quot;math-exercise-6-f3&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-modular-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="En test starter klokka 19 og varer i 32 timer.<br>
+<br>
+32 timer er <input type=&quot;text&quot; id=&quot;math-exercise-6-f1&quot; aria-label=&quot;Hele døgn&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> døgn og <input type=&quot;text&quot; id=&quot;math-exercise-6-f2&quot; aria-label=&quot;Timer i tillegg&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> timer.<br>
+Klokka er <input type=&quot;text&quot; id=&quot;math-exercise-6-f3&quot; aria-label=&quot;Klokkeslett&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> når testen slutter. Skriv timetallet fra 0 til 23."><p class="math-question-prose">En test starter klokka 19 og varer i 32 timer.<br>
+<br>
+32 timer er <input type="text" id="math-exercise-6-f1" aria-label="Hele døgn" data-answer="1" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> døgn og <input type="text" id="math-exercise-6-f2" aria-label="Timer i tillegg" data-answer="8" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> timer.<br>
+Klokka er <input type="text" id="math-exercise-6-f3" aria-label="Klokkeslett" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> når testen slutter. Skriv timetallet fra 0 til 23.</p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+<section id="perioden-i-et-lager" class="level4">
+<h4 class="anchored" data-anchor-id="perioden-i-et-lager">7. Perioden i et lager</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-7" data-label="discrete-periods-hand-return" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Felt etter steg 1&quot;,&quot;Felt etter steg 2&quot;,&quot;Felt etter steg 3&quot;,&quot;Steg til første retur&quot;]" data-vecdir="row" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-return&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;7. Perioden i et lager&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-return" data-ctm-runtime-id="ctm-block-12" data-ctm-save="true" data-ctm-source="d7d25d3b267c377f" data-fields="[&quot;math-exercise-7-f1&quot;,&quot;math-exercise-7-f2&quot;,&quot;math-exercise-7-f3&quot;,&quot;math-exercise-7-f4&quot;]" data-structural-field-labels="[&quot;v1&quot;,&quot;v2&quot;,&quot;v3&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-return-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Et minne har 28 felt med numre fra 0 til 27. Etter felt 27 kommer felt 0. Du starter i felt 4 og går ti felt fram i hvert steg.<br>
+<br>
+Hvilke felt lander du på i de tre første stegene?<br>
+<br>
+<span class=&quot;math-vec math-vec-row&quot; style=&quot;--n:3&quot;><input type=&quot;text&quot; id=&quot;math-exercise-7-f1&quot; aria-label=&quot;Felt etter steg 1&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-7-f2&quot; aria-label=&quot;Felt etter steg 2&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;><input type=&quot;text&quot; id=&quot;math-exercise-7-f3&quot; aria-label=&quot;Felt etter steg 3&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-mat-cell&quot;></span><br>
+Hvor mange steg tar det før du er tilbake i felt 4 for første gang? <input type=&quot;text&quot; id=&quot;math-exercise-7-f4&quot; aria-label=&quot;Steg til første retur&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Et minne har 28 felt med numre fra 0 til 27. Etter felt 27 kommer felt 0. Du starter i felt 4 og går ti felt fram i hvert steg.<br>
+<br>
+Hvilke felt lander du på i de tre første stegene?<br>
+<br>
+<span class="math-vec math-vec-row" style="--n:3"><input type="text" id="math-exercise-7-f1" aria-label="Felt etter steg 1" data-answer="14" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-7-f2" aria-label="Felt etter steg 2" data-answer="24" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"><input type="text" id="math-exercise-7-f3" aria-label="Felt etter steg 3" data-answer="6" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-mat-cell"></span><br>
+Hvor mange steg tar det før du er tilbake i felt 4 for første gang? <input type="text" id="math-exercise-7-f4" aria-label="Steg til første retur" data-answer="14" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+<section id="samtidige-starter" class="level4">
+<h4 class="anchored" data-anchor-id="samtidige-starter">8. Samtidige starter</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-8" data-label="discrete-periods-hand-times" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Første felles start&quot;,&quot;Minutter mellom felles starter&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-hand-times&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;8. Samtidige starter&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-hand-times" data-ctm-runtime-id="ctm-block-13" data-ctm-save="true" data-ctm-source="379804d51bf9a867" data-fields="[&quot;math-exercise-8-f1&quot;,&quot;math-exercise-8-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-hand-times-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Program 1 starter 3 minutter etter midnatt og deretter hvert 14. minutt. Program 2 starter 9 minutter etter midnatt og deretter hvert 22. minutt.<br>
+<br>
+Starttidene er \(3+14i\) og \(9+22j\) minutter etter midnatt, der \(i\) og \(j\) er \(0,1,2,\ldots\)<br>
+<br>
+De starter samtidig for første gang <input type=&quot;text&quot; id=&quot;math-exercise-8-f1&quot; aria-label=&quot;Første felles start&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> minutter etter midnatt.<br>
+Etter det går det <input type=&quot;text&quot; id=&quot;math-exercise-8-f2&quot; aria-label=&quot;Minutter mellom felles starter&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> minutter mellom hver gang de starter samtidig."><p class="math-question-prose">Program 1 starter 3 minutter etter midnatt og deretter hvert 14. minutt. Program 2 starter 9 minutter etter midnatt og deretter hvert 22. minutt.<br>
+<br>
+Starttidene er \(3+14i\) og \(9+22j\) minutter etter midnatt, der \(i\) og \(j\) er \(0,1,2,\ldots\)<br>
+<br>
+De starter samtidig for første gang <input type="text" id="math-exercise-8-f1" aria-label="Første felles start" data-answer="31" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> minutter etter midnatt.<br>
+Etter det går det <input type="text" id="math-exercise-8-f2" aria-label="Minutter mellom felles starter" data-answer="154" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> minutter mellom hver gang de starter samtidig.</p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+<p>Kan du flytte den ene planen ett minutt slik at programmene aldri starter samtidig? Begrunn svaret.</p>
+</section>
+<section id="en-negativ-verdi" class="level4">
+<h4 class="anchored" data-anchor-id="en-negativ-verdi">9. En negativ verdi</h4>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-9" data-label="discrete-periods-negative" data-mode="equivalent" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[&quot;Kvotient&quot;,&quot;Rest&quot;]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-negative&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;9. En negativ verdi&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-negative" data-ctm-runtime-id="ctm-block-14" data-ctm-save="true" data-ctm-source="2215262a1a729876" data-fields="[&quot;math-exercise-9-f1&quot;,&quot;math-exercise-9-f2&quot;]" data-structural-field-labels="[&quot;&quot;,&quot;&quot;]">
+<div id="discrete-periods-negative-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Skriv \(-17\) som 5 ganger et heltall pluss en rest. Resten skal være fra 0 til 4.<br>
+<br>
+\(-17=5\,\cdot\) <input type=&quot;text&quot; id=&quot;math-exercise-9-f1&quot; aria-label=&quot;Kvotient&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;> \(+\) <input type=&quot;text&quot; id=&quot;math-exercise-9-f2&quot; aria-label=&quot;Rest&quot; data-vars=&quot;&quot; autocomplete=&quot;off&quot; autocorrect=&quot;off&quot; spellcheck=&quot;false&quot; class=&quot;math-input math-input-small&quot;>"><p class="math-question-prose">Skriv \(-17\) som 5 ganger et heltall pluss en rest. Resten skal være fra 0 til 4.<br>
+<br>
+\(-17=5\,\cdot\) <input type="text" id="math-exercise-9-f1" aria-label="Kvotient" data-answer="-4" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"> \(+\) <input type="text" id="math-exercise-9-f2" aria-label="Rest" data-answer="3" data-vars="" autocomplete="off" autocorrect="off" spellcheck="false" class="math-input math-input-small"></p></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+</section>
+</div>
+<div id="tabset-1-6" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-6-tab">
+<div id="basicpython" class="ctm-tab-target ctm-progress-slot" data-ctm-quiz="basic-python">
+
+</div>
+<section id="eksamenstrening-med-python" class="level3">
+<h3 class="anchored" data-anchor-id="eksamenstrening-med-python">Eksamenstrening med Python</h3>
+<p>Når vi deler heltallet <code>a</code> på et positivt heltall <code>n</code>, gir <code>a // n</code> heltallskvotienten og <code>a % n</code> resten. Ganger vi kvotienten med <code>n</code> og legger til resten, får vi <code>a</code> tilbake. Prøv på papir med <code>a = 17</code> og <code>n = 5</code>. Hva må du endre i regnestykket når <code>a = -17</code> og resten fortsatt skal være mellom 0 og 4?</p>
+<p>I oppgave 1–3 erstatter du <code>pass</code> med kode som gir svaret tilbake med <code>return</code>. I 4 og 5 endrer du en funksjon som allerede kjører. Velg <strong>Sjekk</strong> når du vil prøve flere tilfeller.</p>
+<section id="finn-resten" class="level4">
+<h4 class="anchored" data-anchor-id="finn-resten">1. Finn resten</h4>
+<p>Fullfør <code>rest(a, n)</code>. Den skal gi resten når heltallet <code>a</code> deles på det positive heltallet <code>n</code>. Svaret skal ligge fra 0 til og med <code>n - 1</code>, også når <code>a</code> er negativt.</p>
+<p><code>rest(-1, 7)</code> skal gi <code>6</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-1" data-ctm-component="py-exercise" data-ctm-id="discrete-periods-mod" data-ctm-runtime-id="ctm-block-15" data-ctm-source="39fb5a3d743c22f1" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Finn resten","feedbackContext":{"mode":"auto","refs":"auto","text":"1. Finn resten\nFullfør rest(a, n). Den skal gi resten når heltallet a deles på det positive heltallet n. Svaret skal ligge fra 0 til og med n - 1, også når a er negativt.\nrest(-1, 7) skal gi 6."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":1,"label":"discrete-periods-mod","learnerLevel":"","policySelection":{"exercise":"discrete-periods-mod","name":""},"save":true,"showTestHints":true,"source":"39fb5a3d743c22f1","starter":"def rest(a, n):\n    pass","storeId":"discrete-periods-mod","task":"\"rest(a, n). Returner den minste ikke-negative resten når heltallet a deles på et positivt heltall n.\"","tests":"check(rest(19, 6), 1, 'Skill kvotient fra rest.')\ncheck(rest(-1, 7), 6, 'Resten må være ikke-negativ.')\ncheck(rest(12, 4), 0, 'Tallet går opp.')"});
+</script>
+</section>
+<section id="delelighet" class="level4">
+<h4 class="anchored" data-anchor-id="delelighet">2. Delelighet</h4>
+<p>Vi sier at <code>d</code> deler <code>a</code> når divisjonen <code>a / d</code> går opp uten rest. Fullfør <code>deler(d, a)</code>. Den skal gi <code>True</code> når <code>d</code> deler <code>a</code>, ellers <code>False</code>. Her er <code>d</code> et positivt heltall, mens <code>a</code> kan være et hvilket som helst heltall.</p>
+<p><code>deler(3, 9)</code> skal gi <code>True</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-2" data-ctm-component="py-exercise" data-ctm-id="discrete-periods-divides" data-ctm-runtime-id="ctm-block-16" data-ctm-source="49e4fdb839cffa2a" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Delelighet","feedbackContext":{"mode":"auto","refs":"auto","text":"2. Delelighet\nVi sier at d deler a når divisjonen a / d går opp uten rest. Fullfør deler(d, a). Den skal gi True når d deler a, ellers False. Her er d et positivt heltall, mens a kan være et hvilket som helst heltall.\ndeler(3, 9) skal gi True."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":2,"label":"discrete-periods-divides","learnerLevel":"","policySelection":{"exercise":"discrete-periods-divides","name":""},"save":true,"showTestHints":true,"source":"49e4fdb839cffa2a","starter":"def deler(d, a):\n    pass","storeId":"discrete-periods-divides","task":"\"deler(d, a). Returner True når det positive heltallet d deler heltallet a, ellers False.\"","tests":"check(deler(3, 9), True, 'Hvilket tall skal stå først?')\ncheck(deler(4, 2), False, 'Fire deler ikke to.')\ncheck(deler(5, -10), True, 'Et negativt multiplum teller også.')"});
+</script>
+</section>
+<section id="etter-k-steg" class="level4">
+<h4 class="anchored" data-anchor-id="etter-k-steg">3. Etter k steg</h4>
+<p>Et minne har <code>n</code> felt med numre fra 0 til <code>n - 1</code>. Etter siste felt kommer 0 igjen. Pekeren starter i felt <code>s</code> og flytter seg <code>a</code> felt per steg. Fullfør <code>felt(s, a, k, n)</code>. Den skal gi nummeret på feltet etter <code>k</code> steg. Hvor er du når <code>k</code> er 0?</p>
+<p><code>felt(4, 3, 2, 9)</code> skal gi <code>1</code>, for du går 4, 7, 1.</p>
+<div class="py-exercise-cell" id="py-exercise-3" data-ctm-component="py-exercise" data-ctm-id="discrete-periods-location" data-ctm-runtime-id="ctm-block-17" data-ctm-source="da041b849485400d" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Etter k steg","feedbackContext":{"mode":"auto","refs":"auto","text":"3. Etter k steg\nEt minne har n felt med numre fra 0 til n - 1. Etter siste felt kommer 0 igjen. Pekeren starter i felt s og flytter seg a felt per steg. Fullfør felt(s, a, k, n). Den skal gi nummeret på feltet etter k steg. Hvor er du når k er 0?\nfelt(4, 3, 2, 9) skal gi 1, for du går 4, 7, 1."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":3,"label":"discrete-periods-location","learnerLevel":"","policySelection":{"exercise":"discrete-periods-location","name":""},"save":true,"showTestHints":true,"source":"da041b849485400d","starter":"def felt(s, a, k, n):\n    pass","storeId":"discrete-periods-location","task":"\"felt(s, a, k, n). Feltene går fra 0 til n minus én. Returner feltet etter k steg med fast lengde a fra s.\"","tests":"check(felt(4, 3, 2, 9), 1, 'Startfeltet må regnes med før du tar resten.')\ncheck(felt(2, 7, 0, 8), 2, 'Ingen steg betyr startfeltet.')\ncheck(felt(1, 2, 4, 9), 0, 'Felt null er tillatt.')"});
+</script>
+</section>
+<section id="antall-ulike-felt" class="level4">
+<h4 class="anchored" data-anchor-id="antall-ulike-felt">4. Antall ulike felt</h4>
+<p>I et minne med <code>n</code> felt flytter vi pekeren <code>a</code> felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. Nå gir <code>periode(n, a)</code> største felles divisor av <code>n</code> og <code>a</code>. Endre funksjonen slik at den gir antall steg til første retur, <span class="math inline">\(n/\gcd(n,a)\)</span>. Bruk <code>//</code> for å få et heltall.</p>
+<p><code>periode(15, 6)</code> skal gi <code>5</code>, men gir nå <code>3</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-4" data-ctm-component="py-exercise" data-ctm-id="discrete-periods-period" data-ctm-runtime-id="ctm-block-18" data-ctm-source="9be9c90a5c4da572" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Antall ulike felt","feedbackContext":{"mode":"auto","refs":"auto","text":"4. Antall ulike felt\nI et minne med n felt flytter vi pekeren a felt om gangen og fortsetter fra 0 etter siste felt. Begge tall er positive heltall. Nå gir periode(n, a) største felles divisor av n og a. Endre funksjonen slik at den gir antall steg til første retur, \\(n/\\gcd(n,a)\\). Bruk // for å få et heltall.\nperiode(15, 6) skal gi 5, men gir nå 3."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":4,"label":"discrete-periods-period","learnerLevel":"","policySelection":{"exercise":"discrete-periods-period","name":""},"save":true,"showTestHints":true,"source":"9be9c90a5c4da572","starter":"from math import gcd\n\ndef periode(n, a):\n    return gcd(n, a)","storeId":"discrete-periods-period","task":"\"periode(n, a). For positive heltall n og a gir koden felles divisor. Endre den til å returnere perioden ved steg a i n felt. // gir heltallskvotienten.\"","tests":"check(periode(15, 6), 5, 'Hvor mange grupper har du?')\ncheck(periode(7, 3), 7, 'Relativt primiske tall gir alle feltene.')\ncheck(periode(8, 8), 1, 'Vi kommer straks tilbake.')"});
+</script>
+</section>
+<section id="overlapp" class="level4">
+<h4 class="anchored" data-anchor-id="overlapp">5. Overlapp</h4>
+<p>To jobber starter ved minuttene <code>a</code> og <code>b</code> og varer begge i <code>tid</code> minutter, der <code>tid</code> er positiv. Nå sjekker <code>kollisjon(a, b, tid)</code> bare om de starter samtidig. Endre den slik at den gir <code>True</code> når jobbene overlapper, ellers <code>False</code>. Det er greit at én jobb starter idet den andre slutter. <code>abs</code> gir absoluttverdien.</p>
+<p><code>kollisjon(3, 4, 2)</code> skal gi <code>True</code>, men gir nå <code>False</code>.</p>
+<div class="py-exercise-cell" id="py-exercise-5" data-ctm-component="py-exercise" data-ctm-id="discrete-periods-interval" data-ctm-runtime-id="ctm-block-19" data-ctm-source="187cef19b476b4d1" data-ctm-save="true">
+  <noscript>
+    Slå på JavaScript for å laste inn den interaktive oppgaven.
+  </noscript>
+</div>
+<script>
+(window.__pyExercises = window.__pyExercises || []).push({"caption":"Overlapp","feedbackContext":{"mode":"auto","refs":"auto","text":"5. Overlapp\nTo jobber starter ved minuttene a og b og varer begge i tid minutter, der tid er positiv. Nå sjekker kollisjon(a, b, tid) bare om de starter samtidig. Endre den slik at den gir True når jobbene overlapper, ellers False. Det er greit at én jobb starter idet den andre slutter. abs gir absoluttverdien.\nkollisjon(3, 4, 2) skal gi True, men gir nå False."},"feedbackLanguage":"nb","forbiddenImports":[],"forbiddenKeywords":[],"id":5,"label":"discrete-periods-interval","learnerLevel":"","policySelection":{"exercise":"discrete-periods-interval","name":""},"save":true,"showTestHints":true,"source":"187cef19b476b4d1","starter":"def kollisjon(a, b, tid):\n    return a == b","storeId":"discrete-periods-interval","task":"\"kollisjon(a, b, tid). Startene er a og b. Begge varer like lenge med positiv varighet tid. Endre testen for samtidig start til en test for overlapp. Berøring er lov. abs gir absoluttverdien.\"","tests":"check(kollisjon(3, 4, 2), True, 'Ett minutt kan gi konflikt.')\ncheck(kollisjon(5, 3, 2), False, 'Berøring er tillatt.')\ncheck(kollisjon(6, 5, 2), True, 'Begge rekkefølger må virke.')\ncheck(kollisjon(2, 2, 1), True, 'Samtidig start gir konflikt.')"});
+</script>
+</section>
+<section id="sorter-tilfellene" class="level4">
+<h4 class="anchored" data-anchor-id="sorter-tilfellene">6. Sorter tilfellene</h4>
+<p>En peker starter i felt 0 og går en fast steglengde rundt i en ring med 15 felt. For hvilke steglengder besøker den alle feltene før den er tilbake? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.</p>
+<div class="math-exercise-cell" data-similar="false" data-similar-guidance="[]" data-generation-policy="[]" data-similar-data="" id="math-exercise-10" data-label="discrete-periods-sort" data-mode="parsons" data-reject="" data-vars="" data-tolerance="" data-decplaces="" data-sigfigs="" data-form="" data-checker="&quot;&quot;" data-givens="&quot;&quot;" data-packages="[]" data-response="" data-embed-response="false" data-partial-credit="true" data-form-credit="0.5" data-field-labels="[]" data-vecdir="col" data-feedback-policy="{&quot;exercise&quot;:&quot;discrete-periods-sort&quot;,&quot;name&quot;:&quot;&quot;}" data-variant-boards="[]" data-variant-board-title="" data-context-mode="auto" data-context-refs="auto" data-context="&quot;6. Sorter tilfellene\nEn peker starter i felt 0 og går en fast steglengde rundt i en ring med 15 felt. For hvilke steglengder besøker den alle feltene før den er tilbake? Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.&quot;" data-context-text="&quot;&quot;" data-ctm-component="math-exercise" data-ctm-id="discrete-periods-sort" data-ctm-runtime-id="ctm-block-20" data-ctm-save="true" data-ctm-source="ef473e685905eb27" data-parsons="[{&quot;answer&quot;:&quot;{\&quot;Alle felt\&quot;: [a, c, e], \&quot;Bare noen felt\&quot;: [b, d, f]}&quot;,&quot;clone&quot;:false,&quot;columns&quot;:2,&quot;compare&quot;:&quot;&quot;,&quot;depends&quot;:&quot;&quot;,&quot;headers&quot;:[&quot;Alle felt&quot;,&quot;Bare noen felt&quot;],&quot;items&quot;:[{&quot;key&quot;:&quot;a&quot;,&quot;text&quot;:&quot;Steg på 2 felt&quot;},{&quot;key&quot;:&quot;b&quot;,&quot;text&quot;:&quot;Steg på 3 felt&quot;},{&quot;key&quot;:&quot;c&quot;,&quot;text&quot;:&quot;Steg på 4 felt&quot;},{&quot;key&quot;:&quot;d&quot;,&quot;text&quot;:&quot;Steg på 5 felt&quot;},{&quot;key&quot;:&quot;e&quot;,&quot;text&quot;:&quot;Steg på 7 felt&quot;},{&quot;key&quot;:&quot;f&quot;,&quot;text&quot;:&quot;Steg på 9 felt&quot;}],&quot;name&quot;:&quot;valg&quot;,&quot;transpose&quot;:false}]" data-fields="[]" data-structural-field-labels="[]">
+<div id="discrete-periods-sort-question" class="math-exercise-question ai-feedback-context" data-math-exercise-source="Legg hvert kort i riktig kolonne.<br>
+<br>
+<div class=&quot;math-parsons&quot; id=&quot;math-exercise-10-parsons-valg&quot; data-parsons-name=&quot;valg&quot;><ul class=&quot;math-parsons-static&quot;><li>Steg på 2 felt</li><li>Steg på 3 felt</li><li>Steg på 4 felt</li><li>Steg på 5 felt</li><li>Steg på 7 felt</li><li>Steg på 9 felt</li></ul></div>">Legg hvert kort i riktig kolonne.<br>
+<br>
+<div class="math-parsons" id="math-exercise-10-parsons-valg" data-parsons-name="valg"><ul class="math-parsons-static"><li>Steg på 2 felt</li><li>Steg på 3 felt</li><li>Steg på 4 felt</li><li>Steg på 5 felt</li><li>Steg på 7 felt</li><li>Steg på 9 felt</li></ul></div></div>
+
+<div class="math-exercise-controls">
+  <button type="button" class="btn btn-primary math-check-btn">✓&nbsp;Sjekk</button>
+  <button type="button" class="btn btn-light math-legend-btn" hidden="">ⓘ&nbsp;Inntastingshjelp</button>
+  <div class="btn-group">
+    <button type="button" class="btn btn-light math-feedback-btn">💬&nbsp;Tilbakemelding</button>
+    <button type="button" class="btn btn-light math-reconfig-btn" title="Endre KI-oppsett">⚙</button>
+  </div>
+</div>
+<div class="math-legend-panel" style="display:none;"></div>
+<div class="math-exercise-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="math-feedback-area"></div>
+</div>
+</section>
+</section>
+<section id="debugging" class="level3">
+<h3 class="anchored" data-anchor-id="debugging">7. Feilsøking</h3>
+<p>Vi vil finne det minste positive tallet som er delelig med både 6 og 8. Skriv opp noen multipler av hvert tall ved å gange med 1, 2, 3 og så videre. Funksjonen <code>gcd</code> som koden henter fra <code>math</code>, gir største felles divisor. Hvorfor hopper programmet over det første felles treffet? Rett én linje og prøv med to andre positive heltall. Denne oppgaven gir ikke poeng.</p>
+<div id="qpyodide-insertion-location-5"></div>
+<noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
+</section>
+</div>
+</div>
+</div>
+<div class="lesson-related">
+<p><strong>Se også</strong> · <a href="../pages/discrete-03-proof.html#quantifiers">Predikatlogikk og bevis</a> · <a href="../pages/discrete-05-graphs.html#model">Grafteori og algoritmer</a> · <a href="#weekly-problem">Ukens undersøkelse</a></p>
+</div>
+
+
+<!--ctm-save-generated--><template class="ctm-save-holder"><div class="ctm-save-bar" role="region" aria-label="Lagrede svar" hidden=""><p class="ctm-save-notice">Svarene dine lagres bare i denne nettleseren.</p><div class="ctm-save-actions"><button type="button" data-ctm-save-toggle="">Ikke lagre på denne enheten</button>
+<button type="button" data-ctm-export="">Eksporter svarene mine</button>
+<button type="button" data-ctm-clear-page="">Slett svarene på denne siden</button>
+<button type="button" data-ctm-clear-course="">Slett alle svarene dine i dette emnet</button></div><span class="ctm-save-status" role="status" aria-live="polite"></span></div></template>
+<!--ctm-save-generated--><script type="application/json" id="ctm-store-manifest">{"course":"ingmat2-preview-imat2024","exercises":[{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-division","order":6,"quiz":"by-hand","runtimeId":"ctm-block-6","save":true,"source":"2edd6ac476c53643"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-primes","order":7,"quiz":"by-hand","runtimeId":"ctm-block-7","save":true,"source":"3269f810e75868a3"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-gcd","order":8,"quiz":"by-hand","runtimeId":"ctm-block-8","save":true,"source":"4bfb9d1fd57391e8"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-linear","order":9,"quiz":"by-hand","runtimeId":"ctm-block-9","save":true,"source":"3114fd3a15f0b00c"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-positive","order":10,"quiz":"by-hand","runtimeId":"ctm-block-10","save":true,"source":"2db0a0537b1d8687"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-modular","order":11,"quiz":"by-hand","runtimeId":"ctm-block-11","save":true,"source":"a39e5f721aceb9a7"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-return","order":12,"quiz":"by-hand","runtimeId":"ctm-block-12","save":true,"source":"d7d25d3b267c377f"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-hand-times","order":13,"quiz":"by-hand","runtimeId":"ctm-block-13","save":true,"source":"379804d51bf9a867"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-negative","order":14,"quiz":"by-hand","runtimeId":"ctm-block-14","save":true,"source":"2215262a1a729876"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-periods-mod","order":15,"quiz":"basic-python","runtimeId":"ctm-block-15","save":true,"source":"39fb5a3d743c22f1"},{"component":"pyodide-interaktiv","id":"discrete-periods-pointer","order":16,"runtimeId":"ctm-runtime-16","save":true,"source":"00f9c54ed3e91100"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-periods-divides","order":16,"quiz":"basic-python","runtimeId":"ctm-block-16","save":true,"source":"49e4fdb839cffa2a"},{"component":"pyodide-interaktiv","id":"extra:discrete-periods-pointer","order":17,"runtimeId":"ctm-runtime-17","save":true,"source":"92ce1daccdac0d28"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-periods-location","order":17,"quiz":"basic-python","runtimeId":"ctm-block-17","save":true,"source":"da041b849485400d"},{"component":"pyodide-interaktiv","id":"discrete-periods-remainders","order":18,"runtimeId":"ctm-runtime-18","save":true,"source":"9035bed33b2a071f"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-periods-period","order":18,"quiz":"basic-python","runtimeId":"ctm-block-18","save":true,"source":"9be9c90a5c4da572"},{"component":"pyodide-interaktiv","id":"extra:discrete-periods-remainders","order":19,"runtimeId":"ctm-runtime-19","save":true,"source":"7c7991531daa28dc"},{"component":"py-exercise","grader":"e08ef7290abfd33b9a81be2095c28910dac3fd6d","id":"discrete-periods-interval","order":19,"quiz":"basic-python","runtimeId":"ctm-block-19","save":true,"source":"187cef19b476b4d1"},{"component":"pyodide-interaktiv","id":"discrete-periods-printer","order":20,"runtimeId":"ctm-runtime-20","save":true,"source":"ad0aab012e64975c"},{"component":"math-exercise","grader":"538b6c9040b2b9fd0bbe68f568352d453d7ec48f","id":"discrete-periods-sort","order":20,"quiz":"basic-python","runtimeId":"ctm-block-20","save":true,"source":"ef473e685905eb27"},{"component":"pyodide-interaktiv","id":"extra:discrete-periods-printer","order":21,"runtimeId":"ctm-runtime-21","save":true,"source":"ab805612eb627e41"},{"component":"pyodide-interaktiv","id":"discrete-periods-logger","order":22,"runtimeId":"ctm-runtime-22","save":true,"source":"bf0a547de50df857"},{"component":"pyodide-interaktiv","id":"extra:discrete-periods-logger","order":23,"runtimeId":"ctm-runtime-23","save":true,"source":"9ac6f01ef8fa575f"},{"component":"pyodide-interaktiv","id":"discrete-periods-debug","order":24,"quiz":"basic-python","runtimeId":"ctm-runtime-24","save":true,"source":"42304892e114a63b"},{"component":"pyodide-interaktiv","id":"extra:discrete-periods-debug","order":25,"runtimeId":"ctm-runtime-25","save":true,"source":"6311cba391887106"}],"export":true,"messages":{"answered":"Besvart, ikke vurdert","answersStorage":"Svar og lagring","clearFailed":"Nettleserlagringen kunne ikke slettes eller oppdateres. Fjern emnedataene i nettleserinnstillingene.","confirmClearCourse":"Slett alle de lagrede svarene dine i dette emnet?","confirmClearPage":"Slett alle lagrede svar på denne siden?","confirmNewVariant":"Erstatt svarene du har fylt ut med en ny variant?","confirmSaveOff":"Dette sletter alle lagrede svar i dette emnet og slutter å lagre.","copyAll":"Kopier alt","correct":"✓ riktig","downloadHTML":"Last ned .html","downloadMarkdown":"Last ned .md","downloadNotebook":"Last ned Jupyter-notatbok (.ipynb)","exercise":"Oppgave","exportClose":"Lukk","exportTitle":"Eksporter svarene mine","lastResult":"Siste resultat","locale":"nb","notSaving":"Svar blir ikke lagret","notebookExercise":"Åpne oppgaven på kurssiden","notebookSetup":"Kjør dette først","notebookSource":"Åpne den opprinnelige siden","outdated":"Utdatert","partial":"½ delvis","progressTitle":"Fremdrift på siden","recordTooLarge":"Dette svaret er for stort til å lagres. Kopier det før du forlater siden.","saveOff":"Ikke lagre på denne enheten","saveOn":"Lagre igjen","savedLocal":"Lagret i denne nettleseren","savingDisabled":"Lagring er slått av for denne siden.","savingLocal":"Lagrer i denne nettleseren","savingNotice":"Svarene dine lagres bare i denne nettleseren.","savingOffNotice":"Lagring er slått av på denne enheten for dette emnet.","settings":"Innstillinger","showSaved":"Vis svaret ditt","sourceChanged":"Oppgaven er endret siden du svarte.","statusCorrect":"riktig","statusInvalid":"ugyldig","statusPartial":"delvis riktig","statusWrong":"feil","storageUnavailable":"Lagring er ikke tilgjengelig. Svarene dine beholdes bare i minnet på denne siden.","total":"{score} av {count}","unattempted":"– ikke prøvd","unsavedDraft":"Ulagrede endringer. Kopier arbeidet ditt før du forlater siden.","variantChanged":"Denne varianten er endret.","variantWithdrawn":"Denne varianten er trukket tilbake.","wrong":"✗ feil"},"progress":false,"quizzes":[{"id":"by-hand","title":"4.5 Regn for hånd"},{"id":"basic-python","title":"4.6 Basic python"}],"save":true,"v":1}</script>
+<!--ctm-layout-generated--><span id="ctm-layout-ready" hidden=""></span>
+<!--ctm-python-generated--><script type="application/json" id="ctm-python-preload">{"groups":{"math-exercise-discrete-periods-hand-division":["sympy"],"math-exercise-discrete-periods-hand-gcd":["sympy"],"math-exercise-discrete-periods-hand-linear":["sympy"],"math-exercise-discrete-periods-hand-modular":["sympy"],"math-exercise-discrete-periods-hand-positive":["sympy"],"math-exercise-discrete-periods-hand-primes":["sympy"],"math-exercise-discrete-periods-hand-return":["sympy"],"math-exercise-discrete-periods-hand-times":["sympy"],"math-exercise-discrete-periods-negative":["sympy"]},"packages":["sympy"],"release":"0.28.3","v":1}</script>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // Use the same fragment targets as links from other chapters. CTM opens
+  // the matching tab without reloading Python or resetting the editors.
+  const panes = [...document.querySelectorAll("main .panel-tabset > .tab-content > .tab-pane")];
+  panes.forEach((pane, i) => {
+    const nav = document.createElement("nav");
+    nav.className = "lesson-steps";
+    nav.setAttribute("aria-label", "Bla mellom faner");
+    for (const step of [-1, 1]) {
+      const next = panes[i + step];
+      const target = next?.querySelector(".ctm-tab-target[id]");
+      const tab = document.getElementById(next?.getAttribute("aria-labelledby"));
+      if (!target || !tab) continue;
+      const link = document.createElement("a");
+      link.href = "#" + target.id;
+      link.rel = step < 0 ? "prev" : "next";
+      const label = tab.textContent.trim();
+      link.textContent = step < 0 ? "← " + label : label + " →";
+      nav.append(link);
+    }
+    if (nav.childElementCount) pane.append(nav);
+  });
+});
+</script>
+<script>
+// Keep CTM's live quiz controls next to the questions on every screen size.
+// Move the panel, not its responsive parent, which CTM positions on resize.
+window.CTMLayout?.ready(() => {
+  const panels = document.querySelectorAll('.ctm-progress[data-ctm-quiz]');
+  const slots = [...document.querySelectorAll('.ctm-progress-slot[data-ctm-quiz]')];
+  for (const panel of panels) {
+    const slot = slots.find(el => el.dataset.ctmQuiz === panel.dataset.ctmQuiz);
+    if (!slot) continue;
+    const total = panel.querySelector('.ctm-progress-total');
+    if (total) {
+      total.classList.remove('ctm-sr-only');
+      total.setAttribute('aria-live', 'polite');
+    }
+    slot.append(panel);
+  }
+  if (panels.length && !document.querySelector('.ctm-quiz-rail .ctm-progress')) {
+    document.body.classList.add('practice-progress-inline');
+  }
+});
+</script>
+<script>
+(() => {
+  // Keep the runtime's actual controls, including its Run/Stop lifecycle.
+  const selector = ".qpyodide-editor-toolbar";
+  function compact(bar) {
+    if (bar.classList.contains("lesson-bar")) return;
+    const main = bar.querySelector(".qpyodide-editor-toolbar-left-buttons");
+    const extra = bar.querySelector(".qpyodide-editor-toolbar-right-buttons");
+    if (!main || !extra) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "lesson-more";
+    more.title = "Flere valg";
+    more.setAttribute("aria-label", more.title);
+    more.textContent = '•••';
+    extra.id = bar.id + "-actions";
+    more.setAttribute("aria-controls", extra.id);
+
+    function expand(open) {
+      extra.hidden = !open;
+      more.setAttribute("aria-expanded", String(open));
+    }
+    more.addEventListener("click", () => expand(extra.hidden));
+    bar.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !extra.hidden) {
+        expand(false);
+        more.focus();
+      }
+    });
+    const editable = bar.querySelector(".qpyodide-readonly-label");
+    if (editable && bar.classList.contains("qpyodide-toolbar-editable")) extra.prepend(editable);
+    for (const action of ["save-cell", "feedback", "codeblock"]) {
+      const button = extra.querySelector(".qpyodide-button-" + action);
+      if (!button) continue;
+      button.setAttribute("aria-label", button.title);
+      main.append(button);
+      if (action === "feedback") {
+        const gear = extra.querySelector(".qpyodide-feedback-gear");
+        if (gear) {
+          gear.title = "KI-innstillinger";
+          gear.setAttribute("aria-label", gear.title);
+          gear.innerHTML = '<i class="fa-solid fa-gear" aria-hidden="true"></i>';
+          main.append(gear);
+        }
+      }
+    }
+    for (const [name, label] of [
+      [".qpyodide-button-reset", "Tilbakestill"],
+      [".qpyodide-button-clear-saved", "Slett lagret kode"]
+    ]) {
+      const button = extra.querySelector(name);
+      if (button) button.append(" " + label);
+    }
+    main.append(more);
+    expand(false);
+    bar.classList.add("lesson-bar");
+  }
+  document.querySelectorAll(selector).forEach(compact);
+  // Extra editors can be created after the page has finished loading.
+  const observer = new MutationObserver(records => {
+    for (const record of records) for (const node of record.addedNodes) {
+      if (node.nodeType !== 1 || node.closest(".monaco-editor")) continue;
+      if (node.matches(selector)) compact(node);
+      else node.querySelectorAll(selector).forEach(compact);
+    }
+  });
+  document.querySelectorAll('[id^="qpyodide-insertion-location-"]').forEach(host => {
+    observer.observe(host, {subtree: true, childList: true});
+  });
+})();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const chapter = document.querySelector("main");
+  const windows = document.querySelectorAll('[id^="qpyodide-insertion-location-"]');
+  if (!chapter || !windows.length) return;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "notebook-download";
+  button.textContent = "Last ned som Jupyter-notatbok (.ipynb)";
+  button.addEventListener("click", () => {
+    const cells = window.qpyodideCellContainer?.cells;
+    if (cells?.length !== windows.length || cells.some(cell => !cell.units?.length)) {
+      status.textContent = "Kodevinduene lastes. Prøv igjen om litt.";
+      return;
+    }
+    // Use CTM's live export so added cells and unsaved edits travel with the lesson.
+    const existing = document.getElementById("ctm-export-view");
+    if (!existing) window.CTMExport?.open();
+    const panel = document.getElementById("ctm-export-view");
+    const download = panel?.querySelector('button[aria-label*=".ipynb"]');
+    if (download) {
+      status.textContent = "";
+      download.click();
+    } else {
+      status.textContent = "Kunne ikke lage notatboken. Prøv eksport fra innstillingene.";
+    }
+    if (!existing) panel?.remove();
+    button.focus({preventScroll: true});
+  });
+  const status = document.createElement("span");
+  status.setAttribute("role", "status");
+  const footer = document.createElement("div");
+  footer.className = "mt-4 pt-2 border-top small";
+  status.className = "d-block";
+  footer.append(button, status);
+  chapter.append(footer);
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../pages/discrete-03-proof.html" class="pagination-link" aria-label="3 – Predikatlogikk og bevis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3 – Predikatlogikk og bevis</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../pages/discrete-05-graphs.html" class="pagination-link" aria-label="5 – Grafteori og algoritmer">
+        <span class="nav-page-text">5 – Grafteori og algoritmer</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Publisert under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en">CC BY-SA 4.0</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-store.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-similar.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/sortable.min.js"></script>
+<script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/ctm-parsons-input.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
+<script src="../site_libs/quarto-contrib/py-exercise-0.5.0-8295c2186d8a5818/py-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-classes.js" type="module"></script>
+<script src="../site_libs/quarto-contrib/pyodide-interaktiv-1.10.0-4c233105ee408b4e/qpyodide-cell-initialization.js" type="module"></script>
+</body></html>
