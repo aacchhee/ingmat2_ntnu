@@ -2,7 +2,7 @@
 
 Etter regn ligger det en dam på sykkelveien. Kommunen har en vannsuger med en tank på 10 liter. Kan de suge opp alt vannet i én omgang? Dere skal gi dem et anslag og si hvor sikre dere er.
 
-Bruk første del av dobbeltimen til å finne ut hvor dypt vannet er. I andre del velger dere hvordan dere vil anslå antall liter. Jobb gjerne to sammen og bytt på å skrive koden. Kjør vinduene ovenfra og ned i denne fanen.
+Finn dybden på vannet og bruk den til å anslå hvor mange liter det er i dammen. Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Hvor er det vått?
 

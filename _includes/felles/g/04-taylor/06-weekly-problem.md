@@ -2,11 +2,11 @@
 
 Asfaltlaget vil bruke en to meter lang føringsskinne for å forme kanten av sykkelveien. Skinnen består av rette stykker som kan vinkles der de møtes på en støtte. Hvor mange støtter trenger vi for å følge en buet vei med høyst 1 mm feil?
 
-Bruk første del av dobbeltimen til å finne ut hvor langt vi kommer med en vannrett linje. I andre del får dere plassere støttene selv og la skinnen skrå. Kjør vinduene ovenfra og ned i denne fanen.
+Hvor langt holder en vannrett skinne? Prøv å flytte støttene og la skinnen skrå. Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Les av laseren
 
-Vi bruker kurven fra [uke 3](felles-03-extrema.qmd#bike-minimum). Nå måler vi avstanden $s$ i meter **fra bunnen** mot høyre. Da er høyden på veien $H(s)=1000+5s^2$ mm. Tangenten i bunnen er vannrett og ligger i høyden 1000 mm.
+Vi bruker kurven fra [kapittel 3](felles-03-extrema.qmd#bike-minimum). Nå måler vi avstanden $s$ i meter **fra bunnen** mot høyre. Da er høyden på veien $H(s)=1000+5s^2$ mm. Tangenten i bunnen er vannrett og ligger i høyden 1000 mm.
 
 For å finne ut hvor mye veien stiger, setter vi en vannrett laser 1000 mm over bunnen. Blir det mer eller mindre plass opp til strålen når du går mot høyre? Kjør først med `s = 0`. Prøv så `0.2`, `0.4`, `0.5` og `1.0`.
 

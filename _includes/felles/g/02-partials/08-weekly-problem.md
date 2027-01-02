@@ -2,11 +2,11 @@
 
 Kommunen vil slippe å tømme dammen etter hvert regnskyll. Det ligger allerede et sluk 1 m fra starten av feltet. Kan vi få vannet til å renne dit ved å legge litt ny asfalt ved 2 m?
 
-Bruk første del av dobbeltimen til å prøve ut ulike tykkelser på asfalten. I andre del skal dere velge en løsning som tåler at maskinen bommer litt. Kjør vinduene ovenfra og ned i denne fanen.
+Prøv ulike tykkelser på asfalten. Hvilken løsning tåler at maskinen bommer litt? Kjør vinduene ovenfra og ned i denne fanen.
 
 #### Kom i gang · Flytt ett merke
 
-Vi følger kanten av sykkelveien fra [uke 1](felles-01-surfaces.qmd#bike-readings). De fem høydene er simulerte målinger i millimeter. Vi antar at kanten er rett mellom nabomerkene og at vannet bare renner langs kanten.
+Vi følger kanten av sykkelveien fra [kapittel 1](felles-01-surfaces.qmd#bike-readings). De fem høydene er simulerte målinger i millimeter. Vi antar at kanten er rett mellom nabomerkene og at vannet bare renner langs kanten.
 
 En dråpe lander halvveis mellom sluket og merket ved 2 m. Hvilken vei tror du den renner? Kjør koden med `loft = 0`. Bytt så til `loft = 5`. Følg dråpen i begge figurene. Når linjene ligger oppå hverandre, ser du bare den siste.
 
