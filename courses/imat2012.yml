@@ -1,4 +1,4 @@
 modules:
 - felles/at
-- laplace/at
+- laplace/g  # Lånt fra Gjøvik. Bytt til laplace/at når kapitlene der er ferdige.
 - fourier/at

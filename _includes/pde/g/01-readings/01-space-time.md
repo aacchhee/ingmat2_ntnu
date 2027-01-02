@@ -30,3 +30,17 @@ print("Hele staven:", tabell[t])
 ```
 
 Det første tallet er 35. Bytt om verdiene av `x` og `t`. Nå får du 20. Du leser både et annet sted og et annet tidspunkt.
+
+::: {.reading-step title="Gå i dybden · Hvor finner vi temperaturen etter seks sekunder?"}
+Vi setter et termometer for hver andre centimeter langs en stav. Nå leser vi av hvert tredje sekund. Her er et tenkt sett med temperaturer i °C.
+
+| Tid | 0 cm | 2 cm | 4 cm |
+|:---|---:|---:|---:|
+| 0 s | 60 | 20 | 20 |
+| 3 s | 60 | 24 | 20 |
+| 6 s | 60 | 29 | 20 |
+
+Hva er $u(2,6)$? Sett fingeren på **2 cm** og følg kolonnen ned til **6 s**. Der står det 29 °C.
+
+Tenk deg at vi legger bare temperaturene inn i en liste med navnet `tabell`. Python teller fra null. Seks sekunder er to tidssteg, og to centimeter er ett steg langs staven. Derfor finner vi temperaturen i `tabell[2][1]`. Hva finner du i `tabell[1][2]`? Da er vi ved høyre ende etter tre sekunder, der det er 20 °C.
+:::

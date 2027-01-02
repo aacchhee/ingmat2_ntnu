@@ -1,4 +1,4 @@
 modules:
 - felles/at
 - pde/at
-- optimisation/at
+- optimisation/g  # Lånt fra Gjøvik. Bytt til optimisation/at når kapitlene der er ferdige.

@@ -47,8 +47,7 @@ plt.show()
 
 Selv en riktig løsning av ligningssystemet er en tilnærming til temperaturen i en virkelig plate. For å undersøke feilen fra selve gitteret kan vi sammenligne løsninger på flere gitter ved de samme fysiske punktene.
 
-### Valgfri kontroll med finere gitter
-
+::: {.reading-step title="Gå i dybden · Finere gitter på platen"}
 Med $n$ intervaller langs hver kant er $h=3/n$ cm, og det er $m=n-1$ indre punkter i hver retning. Vi nummererer dem som før, én rad om gangen. Punktet i rad `i` og kolonne `j` får nummer `p = i*m + j`. For hver av de fire naboene setter vi enten inn $-1$ i matrisen eller legger kantverdien til høyre side.
 
 ```{.pyodide-python}
@@ -82,3 +81,12 @@ for n in [3, 6, 12, 24]:
 ```
 
 Vi følger punktet $u_0$ fra kartet over. Med $n=3$ får vi 42,5 °C som før. `eksakt` er den nøyaktige løsningen av Laplaces ligning i punktet, med fire desimaler. Den kan regnes ut som en uendelig sum av sinusledd. Feilene blir 0,343, 0,116, 0,032 og 0,008 grader. Hver halvering av $h$ deler feilen på et tall som nærmer seg fire. Det passer med [andre ordens nøyaktighet](pde-02-grid.qmd#second-derivative).
+:::
+
+::: {.reading-step title="Gå i dybden · Kan vi fylle et hull i et bilde?"}
+Én piksel mangler i et gråtonebilde. Naboene til venstre og over har gråtone 40. Til høyre og under er verdien 200. Hvilken gråtone ville du valgt i hullet?
+
+Vi prøver å erstatte den manglende pikselen med gjennomsnittet av de fire naboene, slik vi gjorde for punktet midt i platen. Da får vi $(40+40+200+200)/4=120$. Vi setter inn 120 og sjekker ligningen. Residualen blir $4\cdot120-480=0$.
+
+Så finner vi originalbildet. Hullet lå akkurat på den mørke siden av en skarp kant. Der sto det 40. **Vi bommet med 80** selv om vi løste ligningen helt riktig. Når vi tar gjennomsnittet, får vi en gråtone som kanskje aldri var der.
+:::

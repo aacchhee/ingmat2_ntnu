@@ -1,10 +1,13 @@
 ---
 title: "2 – Endelige differanser og Poissons ligning"
+foundation-modes: true
 ---
 
+::: {.foundation-intro}
 Vi kan måle temperaturen på noen få steder langs en stav. Kan vi også regne oss fram til temperaturene vi mangler, hvis vi vet hvor mye varme staven får tilført?
 
 Denne uken går vi fra målinger til ligninger. Først skal vi se hvorfor et tettere gitter kan gi et bedre anslag for en derivert. Deretter skal vi bruke samme regneregel på hvert indre punkt og finne alle temperaturene samtidig.
+:::
 
 ::: {.panel-tabset}
 

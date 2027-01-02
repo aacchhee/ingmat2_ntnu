@@ -115,8 +115,8 @@ Nummeret `03` viser at dette er fane 4.3. Det er rekkefølgen i kapitlets
 | Mappe | Hvem bruker innholdet? | Eksempel |
 | --- | --- | --- |
 | `at` | Ålesund og Trondheim (IMAA og IMAT). I fourieranalyse også Gjøvik (IMAG) for kapitler uten egen kapittelfil i `modules/<fag>/g/` | [Fellesmodul · Visualisering](_includes/felles/at/01-surfaces/02-plotting.md) |
-| `g` | Gjøvik (IMAG) | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
-| `g2024` | Alle tre modulene i IMAG2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
+| `g` | Gjøvik (IMAG). Laplace og optimering brukes også i Ålesund og Trondheim | [Laplace · Resonans](_includes/laplace/g/06-filters/04-resonance.md) |
+| `g2024` | Alle tre modulene i IMAG2024. Diskret matematikk brukes også i IMAA2024 og IMAT2024 | [PDE · Ukesoppgave om bølger](_includes/pde/g2024/06-string/05-weekly-problem.md) |
 
 For eksempel bruker [IMAG2023](courses/imag2023.yml) [kapitlet om tilpasning](modules/optimisation/g/optimisation-03-fit.qmd).
 Endre oppgavene i [04-basic-python.md](_includes/optimisation/g/03-fit/04-basic-python.md).
@@ -139,14 +139,18 @@ modules:
   - discrete/g2024
 ```
 
-| Emne | Etter fellesmodulen | Prøveinnhold |
+| Emne | Etter fellesmodulen | Lånt fra Gjøvik i Ålesund og Trondheim |
 | --- | --- | --- |
-| 2012 | Laplacetransformasjon og fourieranalyse | Laplace i Ålesund og Trondheim |
+| 2012 | Laplacetransformasjon og fourieranalyse | `laplace/g` |
 | 2022 | Partielle differensialligninger og fourieranalyse | Ingen |
-| 2023 | Partielle differensialligninger og optimering | Optimering i Ålesund og Trondheim |
-| 2024 | Partielle differensialligninger og diskret matematikk | Diskret matematikk i Ålesund og Trondheim |
+| 2023 | Partielle differensialligninger og optimering | `optimisation/g` |
+| 2024 | Partielle differensialligninger og diskret matematikk | `discrete/g2024` |
 
-Ålesund og Trondheim deler `at`. Gjøvik bruker `g`. Velg én variant av hvert
+Ålesund og Trondheim låner disse tre modulene til de har egne. Utkastene ligger fortsatt i
+`modules/<fag>/at/`, men ingen emner bruker dem. Et emne går over til egne kapitler når du
+bytter linjen i `courses/`, for eksempel `discrete/g2024` med `discrete/at` i `courses/imaa2024.yml`.
+
+Ellers deler Ålesund og Trondheim `at`, og Gjøvik bruker `g`. Velg én variant av hvert
 fag i et emne. Fellesmodulen har egne kapitler for Gjøvik. I fourieranalyse har `g/module.yml` bare
 `chapters-from`, så Gjøvik bruker kapitlene i `at`. Trenger Gjøvik sin egen versjon
 av et kapittel, kopierer du kapittelfilen med samme navn til `modules/<fag>/g/`
@@ -165,7 +169,8 @@ De to versjonene kan redigeres uavhengig. Bygg dem med
 `python scripts/build_courses.py imag2022 imag2023 imag2024`.
 
 I begge versjonene har hver av de seks ukene en innledning, fire fagfaner
-og en ukesoppgave med et eget kodevindu. **Basic python** har seks vurderte
+og en ukesoppgave med et eget kodevindu. Øverst velger studenten mellom
+**Hovedløp** og **Gå i dybden**. **Basic python** har seks vurderte
 oppgaver. I oppgave 6 sorterer studentene uttrykk eller beskrivelser ved å
 dra dem på plass. Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
 
@@ -186,8 +191,7 @@ dra dem på plass. Feilsøkingsoppgaven kommer i tillegg og gir ikke poeng.
    Alle kursoversiktene henter teksten herfra. Byggingen stopper hvis
    beskrivelsen mangler.
 4. `draft: true` merker prøveinnhold i sidemenyen, emneoversikten og kapitlene.
-   Fjern linjen når modulen er ferdig, og oppdater kolonnen «Prøveinnhold»
-   i tabellen over.
+   Fjern linjen når modulen er ferdig, og oppdater tabellen over.
 5. Bruk **Se også** for valgfrie lenker mellom kapitler. En slik lenke
    utelates hvis målkapittelet mangler. Vanlige lenker må virke i alle
    emnene som bruker siden.

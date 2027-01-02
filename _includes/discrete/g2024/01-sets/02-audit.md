@@ -15,7 +15,7 @@ $$
 Velg **Union** i [diagrammet](#sets). Hvilke seks plater skal vi hente?
 
 ::: {.reading-step #wave-trials title="Gå i dybden · Hvor mange forsøk kan vi bruke?"}
-I et [forsøk med en streng](pde-06-string.qmd) vil vi finne bølgefarten på to måter. I noen opptak kan vi følge en puls og måle hvor langt den går på en viss tid. I andre kan vi måle avstanden mellom knutene i en stående bølge og bruke den kjente frekvensen. Vi vil sammenligne de to anslagene fra samme forsøk.
+I et forsøk med en streng vil vi finne bølgefarten på to måter. I noen opptak kan vi følge en puls og måle hvor langt den går på en viss tid. I andre kan vi måle avstanden mellom knutene i en stående bølge og bruke den kjente frekvensen. Vi vil sammenligne de to anslagene fra samme forsøk.
 
 Nå bruker vi forsøksnumre i stedet for platenumre. Pulsen er tydelig i $P=\{11,12,14\}$. Vi kan stole på avstanden mellom knutene i $K=\{12,13\}$. Følg hvert nummer fra venstre mot høyre.
 
