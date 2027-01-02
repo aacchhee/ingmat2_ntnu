@@ -1,10 +1,13 @@
 ---
 title: "4 – Varmeligningen og Eulers metode"
+foundation-modes: true
 ---
 
+::: {.foundation-intro}
 Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.
 
 Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
+:::
 
 ::: {.panel-tabset}
 

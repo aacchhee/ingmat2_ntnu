@@ -32,6 +32,9 @@ De to korte linjene har stigning $-30$ og $-10$ °C/cm. Den lange har stigning $
 
 ### Hvilket anslag er best?
 
+Når $u$ er glatt og $h$ er liten, blir feilen i forover- og bakoverdifferansen omtrent halvert når vi halverer $h$. De har **første ordens nøyaktighet**. Feilen i den sentrale differansen blir omtrent en firedel så stor. Den har **andre ordens nøyaktighet**. Derfor gir den vanligvis det beste anslaget.
+
+::: {.reading-step title="Gå i dybden · Hvorfor blir feilen halvert eller firedelt?"}
 La nå $V=u(x-h)$, $M=u(x)$ og $H=u(x+h)$. Når $u$ er glatt, gir [Taylors formel](felles-04-taylor.qmd#polynomials) om $x$ for forover- og bakoverdifferansen
 
 $$
@@ -64,4 +67,5 @@ for h in [1, 0.5, 0.25]:
     print("Avstand", h, "Feil forover", abs(forover-3), "Feil sentral", abs(sentral-3))
 ```
 
-Feilen i foroverdifferansen går fra 4 til 1,75 og så til 0,8125. Den blir omtrent halvert når $h$ halveres. Feilen i den sentrale differansen deles på fire hver gang. Her er $u'''=6$ og alle høyere deriverte null, så denne feilen er nøyaktig $h^2$. Vi sier at forover- og bakoverdifferanser har **første ordens nøyaktighet**. Den sentrale differansen har **andre ordens nøyaktighet**. For små $h$ gir den derfor vanligvis det beste anslaget.
+Feilen i foroverdifferansen går fra 4 til 1,75 og så til 0,8125. Den blir omtrent halvert når $h$ halveres. Feilen i den sentrale differansen deles på fire hver gang. Her er $u'''=6$ og alle høyere deriverte null, så denne feilen er nøyaktig $h^2$.
+:::

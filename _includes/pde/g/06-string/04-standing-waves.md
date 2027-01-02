@@ -46,3 +46,11 @@ print("Periode i sekunder:", T)
 Ved $t=T/4$ er hele strengen rett. Likevel er bare knutepunktene i ro. Deriver formelen med hensyn på $t$ og finn hastigheten ved $x=2{,}5$ m og $x=5$ m.
 
 Kontroller fortegnet ved $x=2{,}5$ m. Der er $\sin(kx)=1$, og ved $t=T/4$ er $\sin(\omega t)=1$. Da er $u_t=-2\omega=-2\pi/5$ cm/s. Punktet beveger seg altså nedover. Ved $x=5$ m er hastigheten null. Prøv så $p=3$. Er midten fremdeles et knutepunkt?
+
+::: {.reading-step title="Gå i dybden · Stemmer to anslag for farten?"}
+Vi kan måle bølgefarten på to måter. Først følger vi en puls som går 0,90 m på 0,30 s. Det gir $0{,}90/0{,}30=3{,}0$ m/s.
+
+Så lager vi en stående bølge på den samme strengen. Med 0,25 m mellom naboknutene er bølgelengden $2\cdot0{,}25=0{,}50$ m. Ved 6 Hz får vi $0{,}50\cdot6=3{,}0$ m/s.
+
+Leser vi av 0,26 m i stedet, blir anslaget $2\cdot0{,}26\cdot6=3{,}12$ m/s. Én centimeter endrer svaret med $0{,}12/3=4$ prosent. Hvor presist kan du plassere en knute på bildet?
+:::

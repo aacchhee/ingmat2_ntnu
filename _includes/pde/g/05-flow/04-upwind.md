@@ -19,6 +19,15 @@ $$
 
 Løs for $u_i^{j+1}$ og sammenlign. Når $c<0$, må vi i stedet bruke naboen til høyre og la $\nu=|c|\Delta t/h$.
 
+::: {.reading-step title="Gå i dybden · Hvilken nabo følger strømmen?"}
+En topp passerer første måler ved 2 s. Den neste står 6 m lenger mot høyre. Med $c=1{,}5$ m/s går det $6/1{,}5=4$ s. Vi venter toppen ved $2+4=6$ s.
+
+Ta nå ett steg med $h=1$ m og $\Delta t=0{,}2$ s. Naboens vekt er $1{,}5\cdot0{,}2/1=0{,}3$. Fargestyrkene fra venstre er 0,9, 0,5 og 0,1.
+
+- Mot høyre kommer vannet fra venstre. Vi får $0{,}7\cdot0{,}5+0{,}3\cdot0{,}9=0{,}62$.
+- Snu strømmen til $-1{,}5$ m/s. Vi får $0{,}35+0{,}3\cdot0{,}1=0{,}38$. Nå går toppen bort fra måleren til høyre.
+:::
+
 ### To beregninger av samme utslipp
 
 Vi tar et 10 m langt rør, klart vann i innløpet og $c=2$ m/s. Begge beregningene skal stoppe etter 3 s. Prøv først 24 steg og så 12. Den nøyaktige toppen skal være på samme sted i begge forsøkene.
@@ -62,7 +71,9 @@ plt.show()
 
 Med 24 steg regner vi ut et gjennomsnitt på nytt og på nytt. Toppen blir lavere og bredere, selv om modellen sier at vannet ikke blandes. Dette kalles **numerisk diffusjon**. Med 12 steg treffer vi akkurat nabopunktet hver gang. I dette spesielle tilfellet gjengir metoden den nøyaktige løsningen i gitterpunktene.
 
+::: {.reading-step title="Gå i dybden · Hvor mye jevner metoden ut toppen?"}
 Den numeriske diffusjonen virker nesten som om vi løste $u_t+cu_x=Du_{xx}$ i stedet for $u_t+cu_x=0$. Leddet $Du_{xx}$ er av samme type som $\kappa u_{xx}$, som jevner ut [den varme flekken](pde-04-rod.qmd#hot-spot) i uke 4. Her er $D=|c|h(1-\nu)/2$, altså $0{,}25$ m²/s med 24 steg og null med 12 steg. Et fargestoff som sprer seg av seg selv i stille vann, har $D$ på omtrent $10^{-9}$ m²/s eller mindre. I et virkelig rør blander vannet seg mer, fordi det strømmer fortere i midten enn ved veggen og danner virvler. En modell for dette får også et ledd med $u_{xx}$. Gjør vi $h$ mindre med samme $\nu$, blir bare den numeriske utjevningen mindre.
+:::
 
 ### Hvor stort tidssteg kan vi ta?
 

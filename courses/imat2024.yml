@@ -1,4 +1,4 @@
 modules:
 - felles/at
 - pde/at
-- discrete/at
+- discrete/g2024  # Lånt fra Gjøvik. Bytt til discrete/at når kapitlene der er ferdige.

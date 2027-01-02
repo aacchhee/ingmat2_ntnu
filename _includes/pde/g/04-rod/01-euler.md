@@ -42,6 +42,16 @@ for steg in [1, 2]:
 
 Etter to sekunder skal du få samme rad som i [kapittel 1](pde-01-readings.qmd). Sjekk spesielt temperaturen midt på staven. Naboen til venstre var 30 grader ved begynnelsen av steget, så vi får $20+0{,}25\cdot10=22{,}5$ grader. Hadde vi brukt den nye verdien 35, ville vi blandet verdier fra to ulike tider.
 
+::: {.reading-step title="Gå i dybden · Spiller det noen rolle hvilken ende vi begynner i?"}
+På en stav leser vi av 20, 60, 60 og 20 °C fra venstre mot høyre. Endene holdes på 20 °C. Vi bruker vekten $r=0{,}25$. De to punktene i midten har det helt likt, bare speilvendt. Bør det ene bli kaldere enn det andre?
+
+Se på det første 60-tallet. Naboen til venstre er 40 grader kaldere. Naboen til høyre er like varm. Temperaturen synker derfor med $0{,}25\cdot40=10$ grader. Bruker vi den gamle raden for begge punktene, blir begge **50 °C**.
+
+Tenk deg at vi skriver 50 rett over det første 60-tallet. Når vi kommer til det neste, er naboene plutselig 10 og 40 grader kaldere. Vi trekker fra $0{,}25\cdot(10+40)=12{,}5$ grader og får **47,5 °C**.
+
+Begynner vi fra høyre, blir punktet til venstre kaldest. Regnerekkefølgen har skapt en forskjell på 2,5 grader. Derfor skriver vi svarene i en ny rad.
+:::
+
 Bytt ut `[1, 2]` med `range(1, 61)` og følg staven i ett minutt. Hvilken likevekt fra [uke 2](pde-02-grid.qmd#poisson) nærmer temperaturene seg?
 
 Med så store steg er tabellen bare et grovt anslag. Den nøyaktige løsningen gir omtrent 26 °C ved 1 cm etter 1 s og 33 °C etter 2 s. Den nøyaktige temperaturen stiger også litt overalt inne i staven med en gang. Med Euler kommer varmen bare ett punkt lenger for hvert steg.
