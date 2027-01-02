@@ -2,18 +2,18 @@
 
 Ada og Bo vil bare legge ut en rapport når minst én av dem har godkjent den og sperren er av. Nå skal du sjekke én del av regelen. De lover at **hvis rapporten ligger ute på nettsiden, så er sperren av**. Hva må du se for å kunne si at de har brutt løftet?
 
-La $r$ stå for «rapporten ligger ute» og $u$ for «sperren er av». Vi skriver 1 for sant og 0 for usant. Legg merke til at $u=1$ betyr at sperren er **av**. Hvis vi bruker $s$ for «sperren er på», kan vi skrive $u$ som $\neg s$. Tegnet $\neg$ betyr «ikke».
+La $r$ stå for «rapporten ligger ute» og $u$ for «sperren er av». Vi skriver `1` for sant og `0` for usant. Legg merke til at $u=1$ betyr at sperren er **av**. Hvis vi bruker $s$ for «sperren er på», kan vi skrive $u$ som $\neg s$. Tegnet $\neg$ betyr «ikke».
 
 Løftet skrives $r\to u$, leses «hvis $r$, så $u$» og kalles en **implikasjon**.
 
 | $r$ | $u$ | $r\to u$ | Hva ser vi? |
 |:--:|:--:|:--:|:--|
-| 0 | 0 | 1 | Rapporten er holdt tilbake med sperren på. |
-| 0 | 1 | 1 | Rapporten er holdt tilbake selv om sperren er av. |
-| 1 | 0 | 0 | Rapporten ligger ute med sperren på. Løftet er brutt. |
-| 1 | 1 | 1 | Rapporten ligger ute med sperren av. |
+| `0` | `0` | `1` | Rapporten er holdt tilbake med sperren på. |
+| `0` | `1` | `1` | Rapporten er holdt tilbake selv om sperren er av. |
+| `1` | `0` | `0` | Rapporten ligger ute med sperren på. Løftet er brutt. |
+| `1` | `1` | `1` | Rapporten ligger ute med sperren av. |
 
-De to første radene kan virke litt rare. Når rapporten ikke ligger ute, sier løftet ingenting om sperren. Begge radene er derfor forenlige med løftet. I logikk gir vi implikasjonen verdien 1 på disse radene.
+De to første radene kan virke litt rare. Når rapporten ikke ligger ute, sier løftet ingenting om sperren. Begge radene er derfor forenlige med løftet. I logikk gir vi implikasjonen verdien `1` på disse radene.
 
 Hvis vi vet at løftet holder, er $r$ **tilstrekkelig** for $u$. Det er nok å se rapporten på nettsiden for å vite at sperren er av. Samtidig er $u$ **nødvendig** for $r$. Sperren må være av for at rapporten skal ligge ute. Er det nok at sperren er av? Tenk på en rapport som fortsatt venter på godkjenning.
 
@@ -25,9 +25,9 @@ Et **argument** består av noen påstander vi tar utgangspunkt i, kalt **premiss
 2. Rapporten ligger ute.
 3. Altså er sperren av.
 
-Et argument er **gyldig** når konklusjonen er sann i alle tilfeller der alle premissene er sanne. Her trenger vi bare å sjekke radene der begge premissene er sanne. Behold først radene der $r\to u$ er 1. Av disse beholder vi dem der $r$ også er 1. Nå står vi igjen med siste rad. Der er $u=1$, så argumentet holder.
+Et argument er **gyldig** når konklusjonen er sann i alle tilfeller der alle premissene er sanne. Her trenger vi bare å sjekke radene der begge premissene er sanne. Behold først radene der $r\to u$ er `1`. Av disse beholder vi dem der $r$ også er `1`. Nå står vi igjen med siste rad. Der er $u=1$, så argumentet holder.
 
-Hva om vi vet at sperren er av og derfor tror rapporten ligger ute? Se på rad 01. Vi leser sifrene i rekkefølgen $(r,u)$, så rapporten er holdt tilbake selv om sperren er av. Både $r\to u$ og $u$ er sanne, men $r$ er usann. En slik rad kalles et **moteksempel**. Én rad er nok til å vise at argumentet er ugyldig.
+Hva om vi vet at sperren er av og derfor tror rapporten ligger ute? Se på rad `01`. Vi leser sifrene i rekkefølgen $(r,u)$, så rapporten er holdt tilbake selv om sperren er av. Både $r\to u$ og $u$ er sanne, men $r$ er usann. En slik rad kalles et **moteksempel**. Én rad er nok til å vise at argumentet er ugyldig.
 
 ### Finn moteksempler i Python
 
@@ -57,8 +57,8 @@ Når det første premisset er $r\to u$, har vi fire vanlige måter å fortsette 
 |:--|:--|:--|
 | $r$ | $u$ | Ja. Dette kalles *modus ponens*. |
 | $\neg u$ | $\neg r$ | Ja. Dette kalles *modus tollens*. |
-| $u$ | $r$ | Nei. Rad 01 er et moteksempel. |
-| $\neg r$ | $\neg u$ | Nei. Rad 01 er et moteksempel også her. |
+| $u$ | $r$ | Nei. Rad `01` er et moteksempel. |
+| $\neg r$ | $\neg u$ | Nei. Rad `01` er et moteksempel også her. |
 
 Les den andre raden med ord. Sperren er på. Hvis rapporten lå ute, ville løftet vært brutt. Når vi forutsetter at løftet holder, må rapporten derfor være holdt tilbake.
 
@@ -84,9 +84,9 @@ En formel som er sann på alle rader, kalles en **tautologi**, for eksempel $r\l
 :::
 
 ::: {.reading-step title="Gå i dybden · Slik tester du et helt argument med én formel"}
-Tenk på et argument med to premisser. Kall dem $A$ og $B$ og konklusjonen $C$. Sett dem sammen til $(A\land B)\to C$. Pilen gir 0 bare når begge premissene er sanne og konklusjonen er usann. Det er akkurat det vi leter etter når vi prøver å finne et moteksempel.
+Tenk på et argument med to premisser. Kall dem $A$ og $B$ og konklusjonen $C$. Sett dem sammen til $(A\land B)\to C$. Pilen gir `0` bare når begge premissene er sanne og konklusjonen er usann. Det er akkurat det vi leter etter når vi prøver å finne et moteksempel.
 
-Prøv påstanden om at rapporten må ligge ute når sperren er av. Sett $A=(r\to u)$, $B=u$ og $C=r$. På 01 får vi $(1\land1)\to0=0$. Bytter vi om $B$ og $C$, får vi i stedet modus ponens. Nå finnes det ingen rad som gir 0. Formelen er en tautologi akkurat når argumentet er gyldig.
+Prøv påstanden om at rapporten må ligge ute når sperren er av. Sett $A=(r\to u)$, $B=u$ og $C=r$. På `01` får vi $(1\land1)\to0=0$. Bytter vi om $B$ og $C$, får vi i stedet modus ponens. Nå finnes det ingen rad som gir `0`. Formelen er en tautologi akkurat når argumentet er gyldig.
 
 Husk at gyldighet handler om hva som følger av premissene. Om programmet faktisk holder løftet til Ada og Bo, må vi undersøke for seg.
 :::

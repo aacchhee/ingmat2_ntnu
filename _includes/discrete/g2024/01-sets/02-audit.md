@@ -26,9 +26,9 @@ Nå bruker vi forsøksnumre i stedet for platenumre. Pulsen er tydelig i $P=\{11
 | 13 | nei | ja | nei |
 | 14 | ja | nei | nei |
 
-Bare 12 er med i snittet. Vi kan bruke minst én metode i $3+2-1=4$ forsøk. Vil du skrive svarene kort, kan du bruke ett siffer for puls og ett for knuter, med 1 for ja og 0 for nei. Da får forsøk 11 koden 10 og forsøk 12 koden 11.
+Bare 12 er med i snittet. Vi kan bruke minst én metode i $3+2-1=4$ forsøk. Vil du skrive svarene kort, kan du bruke ett siffer for puls og ett for knuter, med `1` for ja og `0` for nei. Da får forsøk 11 koden `10` og forsøk 12 koden `11`.
 
-Om vi også får målt knutene i forsøk 14, går koden der fra 10 til 11. Nå kan vi sammenligne metodene i to forsøk. Antallet forsøk med minst ett mål er fortsatt $3+3-2=4$.
+Om vi også får målt knutene i forsøk 14, går koden der fra `10` til `11`. Nå kan vi sammenligne metodene i to forsøk. Antallet forsøk med minst ett mål er fortsatt $3+3-2=4$.
 :::
 
 ### Tre måter å ta bort plater på

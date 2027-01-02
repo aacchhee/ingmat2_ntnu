@@ -4,7 +4,7 @@ Tenk deg at du skal velge hvilke programmer et laboratorium skal beholde. Labora
 
 En kollega sier at dere kan åpne alle filene. En annen lurer på om dere da kan klare dere med ett verktøy. Hva vil du svare?
 
-1. Tegn en tabell med en rad per filtype og en kolonne per verktøy. Sett 1 der verktøyet kan lese filtypen og 0 ellers.
+1. Tegn en tabell med en rad per filtype og en kolonne per verktøy. Sett `1` der verktøyet kan lese filtypen og `0` ellers.
 2. La $L(t,v)$ bety at verktøy $v$ leser type $t$. Bruk $\forall$ for «alle» og $\exists$ for «det finnes». Skriv først at hver filtype har en leser. Skriv så at ett verktøy leser alle typene. Skriv også negasjonen av den første påstanden, altså hva det betyr at den er usann.
 3. Pek ut en leser for hver type. Undersøk deretter om du for hvert verktøy kan finne en type det ikke leser. Må det være den samme typen for alle tre?
 

@@ -109,16 +109,14 @@ En urettet graf har kantene AB, AC, BD, CD, CE, DF og EF. Gjør et bredde-først
 
 Skriv avstanden fra A til hver node, målt i kanter. Skriv så hvor mange ulike korteste veier som går dit fra A. For A selv er svarene 0 og 1.
 
-::: {.answer-table style="--columns: 7"}
 ```{.math-exercise}
 #| label: discrete-graphs-hand-bfs
-#| field-labels: Avstand node A, Avstand node B, Avstand node C, Avstand node D, Avstand node E, Avstand node F, Korteste veier node A, Korteste veier node B, Korteste veier node C, Korteste veier node D, Korteste veier node E, Korteste veier node F
 #| partial-credit: true
-**Node** $A$ $B$ $C$ $D$ $E$ $F$
-**Avstand** _[0] _[1] _[1] _[2] _[2] _[3]
-**Korteste veier** _[1] _[1] _[1] _[2] _[1] _[3]
+| Node | $A$ | $B$ | $C$ | $D$ | $E$ | $F$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Avstand** | _[0] | _[1] | _[1] | _[2] | _[2] | _[3] |
+| **Korteste veier** | _[1] | _[1] | _[1] | _[2] | _[1] | _[3] |
 ```
-:::
 
 Tegn de korteste veiene til F på tegningen din.
 
@@ -128,16 +126,14 @@ Bruk den samme grafen, med kantene AB, AC, BD, CD, CE, DF og EF. Gjør et dybde-
 
 Nummerer nodene i den rekkefølgen du oppdager dem. Skriv så hvor mange kanter det er fra A til hver node i søketreet.
 
-::: {.answer-table style="--columns: 7"}
 ```{.math-exercise}
 #| label: discrete-graphs-hand-dfs
-#| field-labels: Nummer node A, Nummer node B, Nummer node C, Nummer node D, Nummer node E, Nummer node F, Kanter fra A node A, Kanter fra A node B, Kanter fra A node C, Kanter fra A node D, Kanter fra A node E, Kanter fra A node F
 #| partial-credit: true
-**Node** $A$ $B$ $C$ $D$ $E$ $F$
-**Nummer** _[1] _[2] _[4] _[3] _[5] _[6]
-**Kanter fra A** _[0] _[1] _[3] _[2] _[4] _[5]
+| Node | $A$ | $B$ | $C$ | $D$ | $E$ | $F$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Nummer** | _[1] | _[2] | _[4] | _[3] | _[5] | _[6] |
+| **Kanter fra A** | _[0] | _[1] | _[3] | _[2] | _[4] | _[5] |
 ```
-:::
 
 Sammenlign med tabellen i oppgave 7. Hvilket søk gir de korteste veiene?
 
