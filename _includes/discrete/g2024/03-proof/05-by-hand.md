@@ -20,22 +20,20 @@ Vitner: __[-4, -3, 3, 4]
 
 #### 2. Bytt rekkefølge
 
-Både $x$ og $y$ velges fra $\{1,2,3,4\}$. La $P(x,y)$ bety at $x+y=5$. Skriv 1 i ruten når $P(x,y)$ er sann, og 0 når den er usann.
+Både $x$ og $y$ velges fra $\{1,2,3,4\}$. La $P(x,y)$ bety at $x+y=5$. Skriv `1` i ruten når $P(x,y)$ er sann, og `0` når den er usann.
 
-::: {.answer-table style="--columns: 5"}
 ```{.math-exercise}
 #| label: discrete-proof-hand-order
-#| field-labels: x er 1 og y er 1, x er 1 og y er 2, x er 1 og y er 3, x er 1 og y er 4, x er 2 og y er 1, x er 2 og y er 2, x er 2 og y er 3, x er 2 og y er 4, x er 3 og y er 1, x er 3 og y er 2, x er 3 og y er 3, x er 3 og y er 4, x er 4 og y er 1, x er 4 og y er 2, x er 4 og y er 3, x er 4 og y er 4
 #| partial-credit: true
-$x\backslash y$ $1$ $2$ $3$ $4$
-$1$ _[0] _[0] _[0] _[1]
-$2$ _[0] _[0] _[1] _[0]
-$3$ _[0] _[1] _[0] _[0]
-$4$ _[1] _[0] _[0] _[0]
+| $x\backslash y$ | $1$ | $2$ | $3$ | $4$ |
+|:---:|:---:|:---:|:---:|:---:|
+| $1$ | _[0] | _[0] | _[0] | _[1] |
+| $2$ | _[0] | _[0] | _[1] | _[0] |
+| $3$ | _[0] | _[1] | _[0] | _[0] |
+| $4$ | _[1] | _[0] | _[0] | _[0] |
 ```
-:::
 
-Har hver rad minst én 1-er? Finnes det én kolonne med bare 1-ere? Skriv de to spørsmålene som påstander med $\forall$ og $\exists$. Hvilken av dem er sann?
+Har hver rad minst én `1`-er? Finnes det én kolonne med bare `1`-ere? Skriv de to spørsmålene som påstander med $\forall$ og $\exists$. Hvilken av dem er sann?
 
 #### 3. Neger en implikasjon
 

@@ -15,6 +15,8 @@ function label(x, y, value, color = ink) {
         cssStyle: "font-family:system-ui;font-weight:650"
     });
 }
+// Truth values and codes in the same typewriter font as `0` and `1` in the text.
+const bits = value => '<span style="font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace">' + value + "</span>";
 function circle(x, y, radius, fill, stroke = ink) {
     return board.create("circle", [[x, -y], radius], {
         ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
@@ -47,7 +49,7 @@ function button(title, action) {
     return node;
 }
 function toggle(node, name, value) {
-    node.textContent = name + " = " + value;
+    node.innerHTML = name + " = " + bits(value);
     node.setAttribute("aria-pressed", String(Boolean(value)));
 }
 

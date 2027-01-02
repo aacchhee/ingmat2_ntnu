@@ -11,14 +11,14 @@ I en **kantliste** skriver vi hver dør én gang. Her får vi AB, BC, CD, DE, EF
 
 I en **naboliste** skriver vi alle naboene til hvert rom. For A skriver vi B og F. For B skriver vi A og C. Fortsett rundt sekskanten. Nå finner du hver dør to steder, én gang for hvert av rommene den forbinder.
 
-I en **nabomatrise** har vi en rad og en kolonne for hvert rom. Skriv 1 hvis du kan gå direkte fra rommet i raden til rommet i kolonnen, ellers 0. Med alfabetisk rekkefølge begynner vi slik.
+I en **nabomatrise** har vi en rad og en kolonne for hvert rom. Skriv `1` hvis du kan gå direkte fra rommet i raden til rommet i kolonnen, ellers `0`. Med alfabetisk rekkefølge begynner vi slik.
 
 | Fra | A | B | C | D | E | F |
 |:--|:--:|:--:|:--:|:--:|:--:|:--:|
-| A | 0 | 1 | 0 | 0 | 0 | 1 |
-| B | 1 | 0 | 1 | 0 | 0 | 0 |
+| A | `0` | `1` | `0` | `0` | `0` | `1` |
+| B | `1` | `0` | `1` | `0` | `0` | `0` |
 
-En dør mellom A og B gir 1 både i rad A, kolonne B og i rad B, kolonne A. Slik er det for alle dørene. Derfor er hele matrisen symmetrisk om diagonalen. Med enveiskjøring kan denne symmetrien forsvinne.
+En dør mellom A og B gir `1` både i rad A, kolonne B og i rad B, kolonne A. Slik er det for alle dørene. Derfor er hele matrisen symmetrisk om diagonalen. Med enveiskjøring kan denne symmetrien forsvinne.
 :::
 
 ### Hvor mange dører har vi telt?
@@ -60,7 +60,7 @@ Stenger vi både AB og DE, må vi starte søket på nytt i den andre komponenten
 ::: {.reading-step title="Gå i dybden · Kan vi bruke to farger?"}
 Start med den opprinnelige sekskanten med alle dørene åpne. Fargelegg A, C og E blå og B, D og F gule. Alle dørene i sekskanten går mellom et blått og et gult rom. En graf som kan deles i to grupper på denne måten, kalles **bipartitt**.
 
-I brytereksemplet har de blå kodene 000, 011 og 110 et partall enere. De gule har et oddetall. Når du slår om én bryter, skifter du alltid gruppe.
+I brytereksemplet har de blå kodene `000`, `011` og `110` et partall enere. De gule har et oddetall. Når du slår om én bryter, skifter du alltid gruppe.
 
 Legg til døren AC. Nå får vi trekanten A–B–C–A. Hvis A er blå, må B være gul og C blå. Da har AC samme farge i begge ender. En sykel med et odde antall kanter gjør en todeling umulig, for etter et odde antall fargebytter kan vi ikke være tilbake ved startfargen.
 :::

@@ -2,17 +2,17 @@
 
 Før du kan stole på en måling, må du sjekke instrumentet mot en kjent verdi. Det kalles å kalibrere det. I denne oppgaven godtar vi to ulike metoder for kalibrering. Det holder at minst én av kalibreringene fortsatt er gyldig. I tillegg må målingen ligge innenfor området instrumentet er laget for. Når begge kravene er oppfylt, skal målingen lagres i arkivet. Ellers skal den forkastes.
 
-Vi skriver en rad som $(a,b,g)$. De to første plassene forteller om henholdsvis første og andre kalibrering er gyldig. Den siste forteller om målingen er innenfor området. Skriv 1 for ja og 0 for nei. Legg merke til at en ener på siste plass nå er godt nytt. På 011 er altså bare den andre kalibreringen gyldig, og målingen er innenfor området.
+Vi skriver en rad som $(a,b,g)$. De to første plassene forteller om henholdsvis første og andre kalibrering er gyldig. Den siste forteller om målingen er innenfor området. Skriv `1` for ja og `0` for nei. Legg merke til at en ener på siste plass nå er godt nytt. På `011` er altså bare den andre kalibreringen gyldig, og målingen er innenfor området.
 
 ### Før du kjører programmet
 
 1. Skriv regelen med «og», «eller» og parenteser. Lag en sannhetstabell med alle åtte radene. Hvorfor er $g$ nødvendig for arkivering? Er det nok å vite at $a$ er sann?
-2. Skriv ett «og»-ledd for hver rad du vil arkivere. Bruk alle tre bokstavene i hvert ledd, med «ikke» foran hver bokstav som har verdien 0 i raden. Sett «eller» mellom leddene. Dette gir en [full DNF](#dnf) du kan bruke som en uavhengig kontroll av koden.
+2. Skriv ett «og»-ledd for hver rad du vil arkivere. Bruk alle tre bokstavene i hvert ledd, med «ikke» foran hver bokstav som har verdien `0` i raden. Sett «eller» mellom leddene. Dette gir en [full DNF](#dnf) du kan bruke som en uavhengig kontroll av koden.
 3. Les `arkiver`. Finn én rad du tror programmet behandler feil, og én som det fortsatt må godta etter at du retter feilen.
 
 ### Prøv alle åtte radene
 
-Løkken bruker `product` fra `itertools` til å gå gjennom det kartesiske produktet av svarene for $a$, $b$ og $g$. Med to muligheter på hver plass får vi åtte ordnede tripler. Her betyr `False` 0 og `True` 1. Legg til en variabel `krav` i løkken og bruk formelen din til å gi den en verdi. Skriv bare ut rader der programmet og regelen gir ulike svar (`svar != krav`). Rett så funksjonen med så liten endring som mulig. La kontrollen stå og kjør på nytt. Hva viser utskriften nå?
+Løkken bruker `product` fra `itertools` til å gå gjennom det kartesiske produktet av svarene for $a$, $b$ og $g$. Med to muligheter på hver plass får vi åtte ordnede tripler. Her betyr `False` `0` og `True` `1`. Legg til en variabel `krav` i løkken og bruk formelen din til å gi den en verdi. Skriv bare ut rader der programmet og regelen gir ulike svar (`svar != krav`). Rett så funksjonen med så liten endring som mulig. La kontrollen stå og kjør på nytt. Hva viser utskriften nå?
 
 ```{.pyodide-python}
 #| label: discrete-logic-archive

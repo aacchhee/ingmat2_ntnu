@@ -40,9 +40,10 @@ forklar kort hva vi vil finne ut og hvordan det nye eksemplet hjelper oss.
 
 La studenten skrive inn det de faktisk har funnet, ikke antallet eller summen.
 En mengde skrives som en liste med `#| mode: set`, en matrise med `mat[…]` og en
-sannhetstabell som en tabell i `::: {.answer-table style="--columns: 5"}`. Der er
-hver formel og hvert felt én rute, og tabellen står alene i boksen. Gi hvert
-svarfelt sin egen linje med navn eller likhetstegn foran. Spør om et antall bare når antallet er selve svaret.
+sannhetstabell som en vanlig Markdown-tabell med felt i rutene. Gi andre svarfelt
+sin egen linje med navn, spørsmål eller likhetstegn foran. Det blir navnet på
+feltet i tilbakemeldingen. Skriv sannhetsverdier og bitkoder som kode, `0`, `1`
+og `101`, så null og én ser like ut overalt. Spør om et antall bare når antallet er selve svaret.
 Sett «forklar» og «begrunn» utenfor boksen, der ingenting blir kontrollert.
 I Python-oppgaver viser du ett kall og hva det skal gi.
 

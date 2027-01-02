@@ -45,15 +45,15 @@ Prøv å lage to mengder som har to tall felles. Hvor mange par tror du går igj
 
 Tilbake på lageret vil vi få plass til mer enn farge og romnummer på etiketten. Kan vi få med resultatene fra tre prøver også?
 
-En **bit** er et siffer som kan være 0 eller 1. Vi kan bruke tre biter til å svare på tre spørsmål, i fast rekkefølge. Skriv 1 for ja og 0 for nei. Vi har åtte plater, nummerert fra 1 til 8. Mengden ved hvert spørsmål viser hvilke plater vi kan svare ja for.
+En **bit** er et siffer som kan være `0` eller `1`. Vi kan bruke tre biter til å svare på tre spørsmål, i fast rekkefølge. Skriv `1` for ja og `0` for nei. Vi har åtte plater, nummerert fra 1 til 8. Mengden ved hvert spørsmål viser hvilke plater vi kan svare ja for.
 
 1. Har platen riktig størrelse? $A=\{1,2,3,4\}$.
 2. Tåler den belastningen? $B=\{3,4,5,6\}$.
 3. Har den en sprekk? $C=\{2,4,7\}$.
 
-Plate 2 er med i $A$ og $C$, men mangler i $B$. Da får den koden 101. Den siste eneren betyr sprekk, så platen skal avvises. For å gå videre må en plate bestå minst én av de to første prøvene og være uten sprekk.
+Plate 2 er med i $A$ og $C$, men mangler i $B$. Da får den koden `101`. Den siste eneren betyr sprekk, så platen skal avvises. For å gå videre må en plate bestå minst én av de to første prøvene og være uten sprekk.
 
-Hvilken kode får plate 4? Figuren starter på 101. Knappene A, B og C styrer hvert sitt siffer. De mørke sirklene viser hvilke plater som har koden du velger. Finn en kode som flere plater deler, og en kode som ingen har.
+Hvilken kode får plate 4? Figuren starter på `101`. Knappene A, B og C styrer hvert sitt siffer. De mørke sirklene viser hvilke plater som har koden du velger. Finn en kode som flere plater deler, og en kode som ingen har.
 
 ```{.jsxgraph iframe_id="discrete-bits" height="235" style="border:0;width:100%;margin:0.6rem auto;"}
 {{< include /_includes/site/discrete-board.jsxgraph >}}
@@ -72,13 +72,13 @@ codes.forEach((code, i) => {
     const hit = () => code === values.join("");
     circle(x, 29, 16, () => hit() ? teal : "white");
     label(x, 29, i+1, () => hit() ? "white" : ink);
-    label(x, 65, code);
+    label(x, 65, bits(code));
 });
 present(90, () => {
     const code = values.join("");
     const matches = codes.flatMap((c, i) => c === code ? [i+1] : []);
     const allowed = (values[0] || values[1]) && !values[2];
-    return `Kode ${code} · ${allowed ? "Tillatt" : "Avvist"}. Treff blant platene: ${matches.join(", ") || "ingen"}.`;
+    return `Kode ${bits(code)} · ${allowed ? "Tillatt" : "Avvist"}. Treff blant platene: ${matches.join(", ") || "ingen"}.`;
 });
 ```
 
@@ -88,11 +88,11 @@ $$
 \{0,1\}\times\{0,1\}\times\{0,1\}=\{0,1\}^3.
 $$
 
-Produktregelen gir $2\cdot2\cdot2=8$ koder. I Python kan vi skrive 101 som en **tuppel** `(1, 0, 1)`. En tuppel bevarer rekkefølgen og kan ha samme verdi flere ganger.
+Produktregelen gir $2\cdot2\cdot2=8$ koder. I Python kan vi skrive `101` som en **tuppel** `(1, 0, 1)`. En tuppel bevarer rekkefølgen og kan ha samme verdi flere ganger.
 
 Hvor mange av de åtte kodene bør gi klarsignal? I koden betyr `a`, `b` og `c` de tre svarene i samme rekkefølge som over. `and not c` krever at platen er uten sprekk.
 
-Funksjonen `product` fra `itertools` går gjennom det kartesiske produktet, én tuppel om gangen. Med `repeat=3` bruker vi de samme valgene, 0 og 1, på alle tre plassene. `bool` viser svaret som `True` for ja og `False` for nei.
+Funksjonen `product` fra `itertools` går gjennom det kartesiske produktet, én tuppel om gangen. Med `repeat=3` bruker vi de samme valgene, `0` og `1`, på alle tre plassene. `bool` viser svaret som `True` for ja og `False` for nei.
 
 ```{.pyodide-python}
 #| label: discrete-sets-codes
@@ -107,7 +107,7 @@ Bytt ut `or` med `and`. Hvilke koder mister vi hvis begge prøvene må være bes
 
 ### Hvor mange delmengder finnes det?
 
-Så langt har bitene fortalt hvordan det gikk med en plate. Nå skal vi planlegge en ny kontroll. Første bit gjelder størrelse, andre bit gjelder belastning. Vi skriver 1 for en prøve vi vil ta, og 0 for en vi vil hoppe over. Med 10 vil vi altså bare sjekke størrelsen.
+Så langt har bitene fortalt hvordan det gikk med en plate. Nå skal vi planlegge en ny kontroll. Første bit gjelder størrelse, andre bit gjelder belastning. Vi skriver `1` for en prøve vi vil ta, og `0` for en vi vil hoppe over. Med `10` vil vi altså bare sjekke størrelsen.
 
 Vi samler de to prøvene i mengden $S=\{s,b\}$, der $s$ står for størrelse og $b$ for belastning. Hvert utvalg av prøver fra $S$ er en **delmengde** av $S$. Vi kan velge ingen, bare $s$, bare $b$ eller begge. Mengden av alle delmengdene kalles **potensmengden**.
 
@@ -118,9 +118,9 @@ $$
 Her betyr $\varnothing$ at vi ikke tar noen prøver. Strekene i $|S|$ forteller hvor mange prøver vi har å velge blant. Hver bitrekke beskriver akkurat ett valg, og hvert valg gir akkurat én bitrekke. For en endelig mengde $S$ gir produktregelen derfor $|\mathcal P(S)|=2^{|S|}$.
 
 ::: {.reading-step title="Gå i dybden · Hva skjer når vi tar med en prøve til?"}
-De fire valgene for størrelse og belastning kan skrives 00, 10, 01 og 11. Nå kan vi også velge en sprekkontroll. Behold først alle de gamle valgene og sett 0 bak hvert av dem. Da får vi 000, 100, 010 og 110.
+De fire valgene for størrelse og belastning kan skrives `00`, `10`, `01` og `11`. Nå kan vi også velge en sprekkontroll. Behold først alle de gamle valgene og sett `0` bak hvert av dem. Da får vi `000`, `100`, `010` og `110`.
 
-Sett så 1 bak hvert av de gamle valgene. Da får vi 001, 101, 011 og 111. Den første gruppen utelater sprekkontrollen, den andre tar den med. Ingen kode får plass i begge grupper, så vi har $4+4=8$ ulike delmengder. Én prøve til dobler altså antallet valg.
+Sett så `1` bak hvert av de gamle valgene. Da får vi `001`, `101`, `011` og `111`. Den første gruppen utelater sprekkontrollen, den andre tar den med. Ingen kode får plass i begge grupper, så vi har $4+4=8$ ulike delmengder. Én prøve til dobler altså antallet valg.
 :::
 
 I [neste kapittel](discrete-02-logic.qmd#statements) bruker vi én rad per kode for å sjekke om et program følger en regel.

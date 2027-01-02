@@ -2,5 +2,5 @@
 plugins:
 - name: ctm-assessment
   repo: https://github.com/Erasmus-CTM/ctm-assessment.git
-  ref: e198ff454c12c28cd570860ffd5f898c13d8c990
+  ref: 9665d6ce3171aebf22f42340c2a165178d781a1e
   path: _extensions/ctm-assessment

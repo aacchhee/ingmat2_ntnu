@@ -118,7 +118,7 @@ def stille(p, q):
 
 #### 5. Én bestemt rad
 
-Vi skriver 1 for `True` og 0 for `False` i rekkefølgen `p, q, r`. Nå kjenner `treff101(p, q, r)` igjen 111. Endre funksjonen slik at den gir `True` bare for 101. Da er den første og den siste verdien sanne, og den midterste er usann.
+Vi skriver `1` for `True` og `0` for `False` i rekkefølgen `p, q, r`. Nå kjenner `treff101(p, q, r)` igjen `111`. Endre funksjonen slik at den gir `True` bare for `101`. Da er den første og den siste verdien sanne, og den midterste er usann.
 
 `treff101(True, False, True)` skal gi `True`, men gir nå `False`.
 
@@ -152,7 +152,7 @@ def treff101(p, q, r):
 
 På kortene står $\neg$, $\lor$ og $\land$ for `not`, `or` og `and`. En pil $p\to q$ leses «hvis $p$, så $q$» og svikter bare når $p$ er sann og $q$ er usann. En dobbeltpil $\leftrightarrow$ krever at begge sider har samme sannhetsverdi.
 
-En tautologi er sann for alle mulige verdier av $p$ og $q$. For å legge et kort i «Kan være usann» holder det å finne én rad som gir 0. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
+En tautologi er sann for alle mulige verdier av $p$ og $q$. For å legge et kort i «Kan være usann» holder det å finne én rad som gir `0`. Bruk mus eller velg et kort med mellomrom, flytt det med piltastene og slipp med mellomrom.
 
 ```{.math-exercise}
 #| label: discrete-logic-sort

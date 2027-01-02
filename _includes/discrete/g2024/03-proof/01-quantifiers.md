@@ -2,7 +2,7 @@
 
 Mappen inneholder tre filer som vi kaller A, B og C. Du prøver to programmer på hver fil. Program X kan bare åpne A og B. Program Y kan bare åpne B og C. Hvis noen ber deg åpne én fil om gangen, får du det alltid til. Men hvilket program ville du valgt hvis du måtte bestemme deg *før* du fikk vite hvilken fil du skulle åpne?
 
-I tabellen har hver fil en rad og hvert program en kolonne. En leser er her et program som kan åpne filen. Vi skriver 1 hvis programmet kan lese filen og 0 ellers. Se først langs radene. Har hver fil minst én ener? Se så nedover kolonnene. Har noen av programmene bare enere?
+I tabellen har hver fil en rad og hvert program en kolonne. En leser er her et program som kan åpne filen. Vi skriver `1` hvis programmet kan lese filen og `0` ellers. Se først langs radene. Har hver fil minst én ener? Se så nedover kolonnene. Har noen av programmene bare enere?
 
 ```{.jsxgraph iframe_id="discrete-proof" height="415" style="border:0;width:100%;margin:0.6rem auto;"}
 {{< include /_includes/site/discrete-board.jsxgraph >}}
@@ -29,7 +29,7 @@ cells.forEach((row, i) => {
         });
         toggle(control, name, value);
         circle(102 + 80*j, y, 16, () => row[j] ? teal : "white");
-        label(102 + 80*j, y, () => String(row[j]), () => row[j] ? "white" : ink);
+        label(102 + 80*j, y, () => bits(row[j]), () => row[j] ? "white" : ink);
     });
 });
 present(210, () => "Leser for hver fil? " + answer(cells.every(hasReader)) +
@@ -80,7 +80,7 @@ print(any(all(leser(f, p) for f in filer) for p in programmer))
 ```
 
 ::: {.reading-step title="Gå i dybden · Kan begge rommene bestilles samtidig?"}
-Vi får de samme to spørsmålene når vi bestiller møterom. Bytt ut filene med to rom og programmene med tre mulige møtetider, klokka 9, 10 og 11. For det første rommet viser kalenderen `[0, 1, 0]`. For det andre viser den `[1, 0, 1]`. Her betyr 1 at rommet er ledig.
+Vi får de samme to spørsmålene når vi bestiller møterom. Bytt ut filene med to rom og programmene med tre mulige møtetider, klokka 9, 10 og 11. For det første rommet viser kalenderen `[0, 1, 0]`. For det andre viser den `[1, 0, 1]`. Her betyr `1` at rommet er ledig.
 
 Trenger vi en tid for hvert rom, kan vi ta det første klokka 10 og det andre klokka 9. Begge rader har minst én ener.
 
