@@ -1,4 +1,6 @@
-Nettleseren lagrer vanligvis endringene dine på denne enheten. Du kan slå av lagring i innstillingene. På en delt maskin bør du slette lagrede svar før du går.
+Nettleseren lagrer vanligvis svarene dine på denne enheten. Du kan slå av lagring av svar i innstillingene. På en delt maskin bør du slette lagrede svar før du går.
+
+CSV-filene i [Måledata](#measurement-csv) lagres separat. De blir liggende selv om du sletter svarene. Åpne **Filer** for å laste ned eller slette kopiene. Datafilene følger ikke med i Jupyter-notatboken.
 
 ### Hva skjer når en side blir oppdatert?
 

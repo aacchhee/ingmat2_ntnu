@@ -2,9 +2,15 @@
 
 Ved en fast ende må summen av den innkommende og den reflekterte bølgen være null til enhver tid. Plasserer vi enden ved $x=0$, kan vi skrive en bølge som går mot venstre som $f(x+ct)$. Den reflekterte bølgen $-f(ct-x)$ går mot høyre. Ved $x=0$ får vi $f(ct)-f(ct)=0$. En topp kommer derfor tilbake som en bølgedal.
 
-Summen av de to bølgene løser også bølgeligningen, fordi ligningen er **lineær**: $u$ og de deriverte er bare ganget med tall og lagt sammen. Da er summen av to løsninger igjen en løsning, og det samme er et tall ganger en løsning. Varmeligningen og transportligningen er også lineære. I Poissons ligning står kilden $q$ alene på høyre side. Dobler vi $q$, dobles derfor økningen over 20 °C, slik du kan se i [ukesoppgaven om platen](pde-03-plate.qmd#weekly-problem). I $u_t+uu_x=0$ er $c$ i transportligningen byttet ut med $u$. Den ligningen er ikke lineær, og summen av to løsninger er vanligvis ingen løsning.
+Bølgeligningen er **lineær**. Legger vi sammen to løsninger, får vi en ny løsning. Derfor kan vi legge sammen utslagene til den innkommende og den reflekterte bølgen i hvert punkt.
 
-### Følg toppene i animasjonen
+Vi fester begge endene av en 10 m lang streng og slipper en topp fra ro midt på strengen. Bølgefarten er 1 m/s. Når vil de to delene møtes igjen i midten? Hvilket fortegn venter du?
+
+Hver del går 5 m til en fast ende og 5 m tilbake. Etter **10 s** møtes de i midten. Begge har snudd fortegn én gang, så utslagene legger seg sammen til en dal.
+
+::: {.reading-step title="Gå i dybden · Se refleksjonen ved to faste ender"}
+
+#### Følg toppene i animasjonen
 
 For å se bevegelsen bedre bruker vi nå $h=0{,}25$ m og $\Delta t=0{,}25$ s. Bølgefarten er fremdeles 1 m/s. Startformen er en trekant med høyde 2 cm og bredde 2 m. Endene holdes fast på null gjennom hele forsøket.
 
@@ -51,7 +57,15 @@ else:
     plt.show()
 ```
 
-`bilder[-2]` er det nest siste bildet i listen. Når `topp = 5`, har de to bølgene like langt til hver sin ende. En bølge som reflekteres ved en fast ende, kommer tilbake med motsatt fortegn. Etter ti sekunder møtes de i midten og gir et utslag på $-2$ cm.
+:::
+
+::: {.reading-step title="Gå i dybden · Hva om vi slipper strengen nærmere den ene enden?"}
+Vi fester begge endene av en 10 m lang streng. Denne gangen løfter vi strengen 3 m fra venstre ende og slipper den fra ro. Bølgefarten er 1 m/s. Hold blikket på stedet der vi slapp. Kommer de to delene tilbake dit samtidig?
+
+Den ene toppen går 3 m til venstre og 3 m tilbake. Etter **6 s** passerer den startstedet som en dal. Den andre må gå 7 m til høyre og 7 m tilbake. Den kommer som en dal etter **14 s**.
+
+Begge har snudd fortegn én gang. Forskjellen på åtte sekunder kommer av veien de har gått. Prøv å flytte startpunktet én meter mot midten. Da blir turene 8 og 12 m, og du trenger bare å vente fire sekunder mellom dalene.
+:::
 
 ### Tre forsøk med en topp
 
@@ -60,5 +74,3 @@ else:
 | [Varmeledning](pde-04-rod.qmd#hot-spot) | Toppen blir lavere og bredere. | Temperaturen langs staven. |
 | [Transport](pde-05-flow.qmd#inflow-outflow) | Toppen flytter seg og beholder formen. | Fargen langs røret. |
 | Bølger | Toppen deler seg når vi slipper strengen fra ro. | Både utslag og hastighet på tvers. |
-
-I tillegg må vi vite hva som skjer ved grensene. I staven gir vi temperaturen i endene som **randverdier**, eller vi lar en ende være **isolert**. Strengen er festet i begge ender. I røret gir vi bare fargen på vannet som kommer inn. For platen i [likevekt](pde-03-plate.qmd#laplace) trengte vi ingen starttid i det hele tatt.

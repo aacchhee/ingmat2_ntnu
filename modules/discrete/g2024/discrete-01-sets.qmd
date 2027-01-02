@@ -1,0 +1,34 @@
+---
+title: "1 – Mengder og kombinasjoner"
+foundation-modes: true
+---
+
+::: {.foundation-intro}
+Du har testet åtte metallplater. Fire har riktig størrelse, og fire tåler belastningen. Betyr det at alle åtte har bestått en prøve? Det kommer an på hvilke plater du finner igjen på begge listene.
+:::
+
+::: {.panel-tabset}
+
+## 1.1 Felles start {#sets}
+{{< include /_includes/discrete/g2024/01-sets/01-sets.md >}}
+
+## 1.2 Feil i kontrollen {#audit}
+{{< include /_includes/discrete/g2024/01-sets/02-audit.md >}}
+
+## 1.3 Kombinasjoner {#bits}
+{{< include /_includes/discrete/g2024/01-sets/03-bits.md >}}
+
+## 1.4 Ukesoppgave {#weekly-problem}
+{{< include /_includes/discrete/g2024/01-sets/04-weekly-problem.md >}}
+
+## 1.5 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/discrete/g2024/01-sets/05-by-hand.md >}}
+
+## 1.6 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/discrete/g2024/01-sets/06-basic-python.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Forsøk med en streng](pde-06-string.qmd) · [To mål på bølgefarten](#wave-trials) · [Utsagnslogikk](discrete-02-logic.qmd#statements) · [Ukens undersøkelse](#weekly-problem)
+:::

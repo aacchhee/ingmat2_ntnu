@@ -1,10 +1,11 @@
 ---
 title: "1 – Partielle differensialligninger og løsninger"
+foundation-modes: true
 ---
 
-Hvorfor går det an å holde i den ene enden av en metallstav mens den andre er for varm til å ta på? Denne uken følger vi temperaturen langs en stav. Vi skal skille mellom det som skjer på ett sted over tid, og det vi ser langs hele staven i samme øyeblikk.
-
-Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på dem og tegne kurvene skal du avgjøre hvilken som passer til forsøket.
+::: {.foundation-intro}
+Vi varmer opp den ene enden av en stav. Etter to sekunder er det blitt varmere en centimeter fra enden. Hva har skjedd litt lenger inn? Med én tabell kan vi følge både varmen langs staven og temperaturen på ett sted.
+:::
 
 ::: {.panel-tabset}
 
@@ -29,5 +30,5 @@ Til slutt får du to formler som begge beskriver avkjøling. Ved å regne på de
 :::
 
 ::: {.lesson-related}
-**Se også** · [Partiellderiverte](felles-02-partials.qmd) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Avstand mellom målepunkter](pde-02-grid.qmd#grid)
 :::

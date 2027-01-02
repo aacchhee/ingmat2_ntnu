@@ -6,7 +6,11 @@ $$
 u_t=\kappa u_{xx}.
 $$
 
-Fra energibalansen får vi **temperaturledningstallet** $\kappa=K/C$. Det er positivt og beskriver hvor raskt temperaturforskjeller jevnes ut. Vi måler $\kappa$ i cm²/s og skriver `kappa` i Python. Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
+Her er $u_t$ temperaturendringen per sekund på ett sted. På høyre side forteller $u_{xx}$ hvordan temperaturkurven bøyer seg langs staven.
+
+Fra [energibalansen](#heat-flow) får vi **temperaturledningstallet** $\kappa=K/C$. Det er positivt og beskriver hvor raskt temperaturforskjeller jevnes ut. Vi måler $\kappa$ i cm²/s og skriver `kappa` i Python. I [den første tabellen](#space-time) brukte vi $\kappa=0{,}25$ cm²/s.
+
+Der profilen krummer oppover, er $u_{xx}>0$ og temperaturen stiger. En rett temperaturprofil har $u_{xx}=0$. Da kan det strømme varme gjennom hele staven uten at temperaturen endrer seg noe sted.
 
 ### Prøv en annen stav
 
@@ -38,8 +42,8 @@ print("u_t er omtrent", round(ut, 3), "og u_xx er omtrent", round(uxx, 3))
 print("Venstre side minus høyre side:", round(ut - kappa*uxx, 3))
 ```
 
-Med `a = 3` blir forskjellen 1. Da oppfyller forslaget ikke ligningen. Sett `a = 2` igjen og erstatt `x**2` med `x**3`. Nå er $u_{xx}=6x$, så forskjellen blir $-4$ ved $x=1$. En prøve i ett punkt kan avsløre en feil, men den beviser ikke at en formel gjelder overalt.
+Hva forteller en forskjell på 1? Én prøve kan avsløre en feil. For å vise at formelen gjelder overalt, trenger vi regningen med de deriverte.
 
 ### Hvilken stav beskriver løsningen?
 
-Ved start gir forslaget $20+x^2$. Ved venstre ende gir det $20+2t$. Dette stemmer ikke med tabellen i første fane. For å velge riktig løsning trenger vi også **startverdier** langs staven og **randverdier** ved endene. Med disse opplysningene har varmeligningen bare én løsning. Tabellen er et grovt anslag for denne løsningen. I [kapittel 4](pde-04-rod.qmd#euler) regner vi ut tabellen fra de samme opplysningene.
+Med $a=2$ er starttemperaturen $20+x^2$ og temperaturen ved venstre ende $20+2t$. Sammenlign med [tabellen](#space-time). Selv om ligningen stemmer, trenger vi **startverdier** langs staven og **randverdier** ved endene for å velge riktig løsning.

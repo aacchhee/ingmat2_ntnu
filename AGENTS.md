@@ -38,6 +38,15 @@ Hver oppgave skal kunne leses for seg. Oppgi nødvendige data, formler og
 enheter, og si hva hvert felt spør etter. Når du skifter eksempel eller fagfelt,
 forklar kort hva vi vil finne ut og hvordan det nye eksemplet hjelper oss.
 
+La studenten skrive inn det de faktisk har funnet, ikke antallet eller summen.
+En mengde skrives som en liste med `#| mode: set`, en matrise med `mat[…]` og en
+sannhetstabell som en vanlig Markdown-tabell med felt i rutene. Gi andre svarfelt
+sin egen linje med navn, spørsmål eller likhetstegn foran. Det blir navnet på
+feltet i tilbakemeldingen. Skriv sannhetsverdier og bitkoder som kode, `0`, `1`
+og `101`, så null og én ser like ut overalt. Spør om et antall bare når antallet er selve svaret.
+Sett «forklar» og «begrunn» utenfor boksen, der ingenting blir kontrollert.
+I Python-oppgaver viser du ett kall og hva det skal gi.
+
 Unngå som hovedregel fasit og ferdig utregnede løsninger i oppgaveteksten.
 La studenten be om hint gjennom CTMs KI-tilbakemelding. Bruk `#| task:` til
 å beskrive målet og velg `#| feedback-policy:` etter oppgavetypen.
@@ -54,7 +63,7 @@ til å kontrollere testene.
 - Finn emnet i `courses/` og kapitlet i modulens `module.yml`. `at` er felles
   for Ålesund og Trondheim, `g` er Gjøvik. Følg `chapters-from` til modulen
   som eier filene. IMAG2022 og IMAG2023 bruker `pde/g`.
-  IMAG2024 har egne PDE-kapitler i `pde/g2024`. Rediger versjonene hver for seg.
+  IMAG2024 har egne kapitler i `felles/g2024`, `pde/g2024` og `discrete/g2024`. Rediger versjonene hver for seg.
 - Skriv fanetittelen i kapittelfilen i `modules/`, for eksempel
   `## 2.3 Andrederivert {#second-derivative}`. Første tall er kapitlet,
   andre tall er fanens plass i kapitlet. Bruk én Markdown-fil per fane i

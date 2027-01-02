@@ -8,8 +8,9 @@ import importlib
 import json
 import os
 from pathlib import Path
-import re
 import sys
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,18 +20,27 @@ def problems():
     if not receipt.is_file():
         yield "Quarto-tilleggene mangler (_extensions/). Kjør python scripts/setup.py først."
     else:
-        installed = json.loads(receipt.read_text(encoding="utf-8"))["repositories"]["ctm-assessment"]["commit"]
-        pin = re.search(r"^\s*ref:\s*['\"]?([0-9a-f]{40})\b", (ROOT / "quarto-extensions.yml").read_text(encoding="utf-8"),
-                        re.M)
-        expected = pin and pin[1]
-        # setup.py --review-refs ctm-assessment=<sha> installs another commit; accept it until the pin changes.
+        repos = json.loads(receipt.read_text(encoding="utf-8"))["repositories"]
+        installed = repos["ctm-assessment"]["commit"]
+        config = yaml.safe_load((ROOT / "quarto-extensions.yml").read_text(encoding="utf-8"))
+        pin = config["plugins"][0].get("ref", "main")
+        expected = pin if len(pin) == 40 else None
+        refs = config.get("review-refs", {})
+        # Accept explicit CLI overrides until the configured versions change.
         record = ROOT / ".private-extensions/ctm-assessment-install.json"
-        if expected and record.is_file():
+        if record.is_file():
             setup = json.loads(record.read_text(encoding="utf-8"))
-            if setup.get("configured") == expected:
+            if setup.get("configured") == pin and setup.get("configured_refs", {}) == refs:
                 expected = setup.get("commit") or expected
+                refs = setup.get("review_refs", refs)
+            elif setup.get("configured_refs", {}) != refs:
+                yield "Komponentvalget i quarto-extensions.yml er endret. Kjør python scripts/setup.py på nytt."
+                refs = {}  # The local receipt belongs to the previous configuration.
+        for name, commit in refs.items():
+            if repos.get(name, {}).get("commit") != commit:
+                yield f"Feil versjon av {name}. Kjør python scripts/setup.py på nytt."
         if expected and installed != expected:
-            chosen = "quarto-extensions.yml velger" if expected == pin[1] else "setup.py --review-refs installerte"
+            chosen = "quarto-extensions.yml velger" if expected == pin else "setup.py --review-refs installerte"
             yield (f"Installert CTM Assessment ({installed[:7]}) er ikke den som {chosen} "
                    f"({expected[:7]}). Kjør python scripts/setup.py på nytt.")
     scenes = ROOT / "_extensions/jsxgraph-scenes/course-pin.json"

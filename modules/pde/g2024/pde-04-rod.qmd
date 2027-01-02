@@ -1,10 +1,11 @@
 ---
 title: "4 – Varmeligningen og Eulers metode"
+foundation-modes: true
 ---
 
-Hvor lang tid tar det før en varm metallstav kan håndteres? I en beregning kan vi spole fram i tid, men tar vi for store steg, kan programmet gi temperaturer som er fysisk umulige.
-
-Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gangen. Vi bruker løsningen fra første uke til å måle feilen. Til slutt skal du velge tidssteg selv og avgjøre hvilke materialer som rekker å kjøle seg ned.
+::: {.foundation-intro}
+Vi har tre termometre ved siden av hverandre. Det første viser 60 grader, de to andre 20. Hva vil det midterste vise om ett sekund? Når vi kan ta ett slikt steg, kan vi følge varmen langs hele staven.
+:::
 
 ::: {.panel-tabset}
 
@@ -17,7 +18,7 @@ Denne uken skal du bygge opp en beregning av temperaturen, ett tidssteg om gange
 ## 4.3 Stabilitet {#stability}
 {{< include /_includes/pde/g2024/04-rod/03-stability.md >}}
 
-## 4.4 Måling av feil {#error}
+## 4.4 Varmeligningen som filter {#error}
 {{< include /_includes/pde/g2024/04-rod/04-error.md >}}
 
 ## 4.5 Ukesoppgave {#weekly-problem}

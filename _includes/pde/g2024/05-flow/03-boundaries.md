@@ -41,8 +41,4 @@ else:
     plt.show()
 ```
 
-Når rent vann kommer inn, er hele røret klart etter fem sekunder. Med fargestyrke 0,3 i innløpet kommer det farget vann etter den første flekken. Akkurat ved fem sekunder er den siste opprinnelige målingen fra $x=0$ ved utløpet.
-
-**Kontroll.** Etter tolv steg er det gått tre sekunder. Toppen skal være ved 8 m, akkurat som med formelen i fane 5.1. Kopiering ett punkt per steg virker her fordi vi har tilpasset tidssteget til hastigheten og avstanden mellom punktene.
-
-I fane 5.4 og i ukesoppgaven er `u` en NumPy-tabell og ikke en liste. Da regner `+` og `*` med hvert tall for seg. Vi bruker derfor en løkke over punktene.
+Her kopierer vi ett punkt per steg. Hvordan kan vi følge fargen når vannet bare rekker en halv rute?

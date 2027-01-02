@@ -82,3 +82,23 @@ ai-feedback:
             Foreslå ett sammenlignende forsøk der bare én betingelse endres.
             Be studenten begrunne sin egen konklusjon med en observasjon
             og forklare hva forsøket ikke avgjør.
+    discrete-investigation:
+      max-words: 95
+      max-issues: 1
+      reset-on-run: false
+      allow-full-solution: false
+      base-prompt: >-
+        Svar på norsk bokmål. Hjelp studenten med ett matematisk steg om
+        gangen. Ta utgangspunkt i studentens egne forsøk. Ikke gi fasit,
+        ferdig kode eller et fullstendig bevis. Ikke påstå at du har kjørt koden.
+      steps:
+        - step-prompt: >-
+            Be studenten velge ett lite tilfelle og forutsi resultatet for hånd.
+        - step-prompt: >-
+            Knytt ett symbol i modellen til en verdi i programmet.
+            Spør om modellen dekker alle tillatte tilfeller.
+        - step-prompt: >-
+            Foreslå å endre én betingelse og lete etter et moteksempel.
+        - step-prompt: >-
+            Be studenten skille mellom det forsøket viser og det som
+            trenger et generelt argument. Spør hva som mangler i begrunnelsen.

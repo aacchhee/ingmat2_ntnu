@@ -1,0 +1,23 @@
+title: Diskret matematikk
+chapters:
+- sets
+- logic
+- proof
+- periods
+- graphs
+overview:
+  sets:
+    question: Hvilke plater passerer begge kontrollene?
+    summary: Vi sammenligner to kontrollister, finner avvik og teller mulige innstillinger.
+  logic:
+    question: Hvorfor ligger rapporten på nettsiden når den er sperret?
+    summary: Vi følger godkjenningene fra Ada og Bo. En sannhetstabell viser når programmet overser sperren.
+  proof:
+    question: Kan alle filer åpnes med samme leser?
+    summary: En tabell skiller mellom én felles løsning og en løsning for hvert tilfelle. Vi undersøker hva som krever bevis.
+  periods:
+    question: Hvorfor blir noen minnefelt aldri brukt?
+    summary: Vi følger en skrivepeker og leter etter kollisjoner i en tidsplan. Begge spørsmålene handler om delelighet.
+  graphs:
+    question: Hvordan stiller vi om tre brytere med færrest mulig grep?
+    summary: Vi tegner et kart der hvert steg endrer én bryter. Hva skjer med den korteste veien når en innstilling blir forbudt?

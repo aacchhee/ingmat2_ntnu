@@ -10,7 +10,9 @@ Kontroller en endret oppgave slik: kjør vinduet og se at resultatet er feil, gj
 under og kjør igjen. Da skal resultatet i siste kolonne komme. Endrer du en oppgave,
 oppdaterer du tabellen her.
 
-## Fellesmodul · Gjøvik (`felles/g`)
+## Fellesmodul · Gjøvik (`felles/g` og `felles/g2024`)
+
+De samme rettingene gjelder i [IMAG2024](../_includes/felles/g2024/).
 
 | Fane | Feilen slik den står | Rettingen | Etter rettingen |
 | --- | --- | --- | --- |
@@ -86,3 +88,13 @@ oppdaterer du tabellen her.
 | [optimisation/g/05-constraints/05-basic-python.md](../_includes/optimisation/g/05-constraints/05-basic-python.md) | `vx, vy = 1, 1` | `vx, vy = 1, -1` | «Punkt 0 2   Endringsrate -4 / Punkt 1 1   Endringsrate 0» |
 | [optimisation/g/06-linear/05-basic-python.md](../_includes/optimisation/g/06-linear/05-basic-python.md) | `A_ub=[[1, 20], [1, 12]],` | `A_ub=[[1, 1], [20, 12]],` | «Kasser med ølglass og champagneglass 45 75 / Største inntekt i kr 2625» |
 | [optimisation/g/07-dual/04-basic-python.md](../_includes/optimisation/g/07-dual/04-basic-python.md) | `u, v = np.linalg.lstsq(bruk, inntekt_kasse, rcond=None)[0]` | `u, v = np.linalg.lstsq(bruk.T, inntekt_kasse, rcond=None)[0]` | «Pris per plass i kr 12.5 / Pris per kg plast i kr 0.625 / Tilbud for alle ressursene i kr 2625.0» |
+
+## Diskret matematikk · IMAG2024 (`discrete/g2024`)
+
+| Fane | Feilen slik den står | Rettingen | Etter rettingen |
+| --- | --- | --- | --- |
+| [discrete/g2024/01-sets/06-basic-python.md](../_includes/discrete/g2024/01-sets/06-basic-python.md) | `len(numre)` | `len(set(numre))` | 2 |
+| [discrete/g2024/02-logic/06-basic-python.md](../_includes/discrete/g2024/02-logic/06-basic-python.md) | `p and q` | `p == q` | True |
+| [discrete/g2024/03-proof/06-basic-python.md](../_includes/discrete/g2024/03-proof/06-basic-python.md) | `range(1, 5)` | `range(1, 6)` | False |
+| [discrete/g2024/04-periods/06-basic-python.md](../_includes/discrete/g2024/04-periods/06-basic-python.md) | `print(a * b)` | `print(a * b // gcd(a, b))` | 24 |
+| [discrete/g2024/05-graphs/06-basic-python.md](../_includes/discrete/g2024/05-graphs/06-basic-python.md) | `ko.pop()` | `ko.pop(0)` | B |

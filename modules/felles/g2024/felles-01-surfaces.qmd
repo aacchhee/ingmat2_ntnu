@@ -1,0 +1,36 @@
+---
+title: "1 – Funksjoner av flere variabler"
+foundation-modes: true
+py-exercise:
+  forbidden-imports: [sympy]
+---
+
+::: {.foundation-intro}
+Du løfter målespissen fra bunnen av en skål og flytter den litt til høyre og litt fram. Hvor høyt treffer den skålen nå? Når vi skal finne høyden på en tomt, trenger vi også to tall for å fortelle hvor vi står.
+:::
+
+::: {.panel-tabset}
+
+## 1.1 Definisjoner {#definitions}
+{{< include /_includes/felles/g2024/01-surfaces/01-definitions.md >}}
+
+## 1.2 Visualisering {#plotting}
+{{< include /_includes/felles/g2024/01-surfaces/02-plotting.md >}}
+
+## 1.3 Målinger og anvendelser {#applications}
+{{< include /_includes/felles/g2024/01-surfaces/03-applications.md >}}
+
+## 1.4 Regn for hånd {#by-hand quiz=by-hand}
+{{< include /_includes/felles/g2024/01-surfaces/04-by-hand.md >}}
+
+## 1.5 Basic python {#basicpython quiz=basic-python}
+{{< include /_includes/felles/g2024/01-surfaces/05-basic-python.md >}}
+
+## 1.6 Ukesoppgave {#weekly-problem}
+{{< include /_includes/felles/g2024/01-surfaces/06-weekly-problem.md >}}
+
+:::
+
+::: {.lesson-related}
+**Se også** · [Partiellderiverte](felles-02-partials.qmd#partial-derivatives) · [Rutenett i NumPy](pde-02-grid.qmd#grid)
+:::
