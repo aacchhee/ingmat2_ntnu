@@ -65,7 +65,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-checkers-0.24.0.dev0+5df22c7d-43fb1728715422f1/ctm-checkers.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-math-exercise-0.10.0-9e0cac82982753ae/math-exercise.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-exercise.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-parsons-0.10.0-affe3b7abfe1c460/parsons.js"></script>
@@ -238,9 +238,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=1f18b05ac9cce761">
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-04-periods.html" data-version="a744b673eb18e6d7" data-build="1798811815796"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-04-periods.html" data-version="5bfcba076a7f6547" data-build="1798886889475"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -490,7 +490,7 @@ window.Quarto = {
 <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
 </head>
 <body>
-<div id=&quot;JXG82631f7a_0a11_e7d6_0724_1f5d9918&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<div id=&quot;JXG8f65f5e6_f202_4f77_2122_4d5aaefe&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
 <script>(function () {
   'use strict';
   const protocol = 'jsxgraph-quarto-assessment';
@@ -500,7 +500,7 @@ window.Quarto = {
   // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
   // Set here, so the board code is not changed ('use strict' stays first);
   // a window property, so page code may still declare its own BOARDID.
-  window.BOARDID = &quot;JXG82631f7a_0a11_e7d6_0724_1f5d9918&quot;;
+  window.BOARDID = &quot;JXG8f65f5e6_f202_4f77_2122_4d5aaefe&quot;;
   let registration = null;
 
   async function svgToPng(dataUri, board) {
@@ -1073,7 +1073,7 @@ window.Quarto = {
 <script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
 // from left to right (0–320) and downwards. The controls stay above the drawing.
 const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
-const board = JXG.JSXGraph.initBoard(&quot;JXG82631f7a_0a11_e7d6_0724_1f5d9918&quot;, {
+const board = JXG.JSXGraph.initBoard(&quot;JXG8f65f5e6_f202_4f77_2122_4d5aaefe&quot;, {
     boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
     pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
     keyboard: {enabled: false}
@@ -1087,6 +1087,8 @@ function label(x, y, value, color = ink) {
         cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
     });
 }
+// Truth values and codes in the same typewriter font as `0` and `1` in the text.
+const bits = value => '<span style=&quot;font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace&quot;>' + value + &quot;</span>&quot;;
 function circle(x, y, radius, fill, stroke = ink) {
     return board.create(&quot;circle&quot;, [[x, -y], radius], {
         ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
@@ -1119,7 +1121,7 @@ function button(title, action) {
     return node;
 }
 function toggle(node, name, value) {
-    node.textContent = name + &quot; = &quot; + value;
+    node.innerHTML = name + &quot; = &quot; + bits(value);
     node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
 }
 
@@ -1213,7 +1215,7 @@ present(296, () => {
     return `Steg ${step.Value()} · Periode ${route.length-1}. ${route.join(&quot; → &quot;)}`;
 });</script>
 </body>
-</html>" class="" name="iframeJXG82631f7a_0a11_e7d6_0724_1f5d9918" style="width:555.0px; height:555px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-periods" sandbox="allow-scripts"></iframe>
+</html>" class="" name="iframeJXG8f65f5e6_f202_4f77_2122_4d5aaefe" style="width:555.0px; height:555px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-periods" sandbox="allow-scripts"></iframe>
 <p>Med steg på seks felt besøker vi 1, 7, 13, 4 og 10. Etter fem steg er vi tilbake i felt 1. Den sjette målingen vil altså skrive over den første. Antall steg før vi er tilbake for første gang, kalles <strong>perioden</strong>. Siden vi alltid går like langt, gjentar hele mønsteret seg.</p>
 </section>
 <section id="divisjon-med-rest" class="level3">
@@ -2385,9 +2387,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <script src="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-store.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-exercise.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-similar.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-store.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-similar.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/sortable.min.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/ctm-parsons-input.js"></script>
 <script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>

@@ -65,7 +65,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-contrib/ctm-checkers-0.24.0.dev0+5df22c7d-43fb1728715422f1/ctm-checkers.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-math-exercise-0.10.0-9e0cac82982753ae/math-exercise.js"></script>
 <link href="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-exercise.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.css" rel="stylesheet">
 <script src="../site_libs/quarto-contrib/ctm-copy-0.10.0-d1be9c101166fd31/ctm-copy.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-store-0.10.0-8348771ad5c114f9/ctm-store.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-locale-parsons-0.10.0-affe3b7abfe1c460/parsons.js"></script>
@@ -238,9 +238,9 @@ window.Quarto = {
 };
 </script>
 
-<link rel="stylesheet" href="../styles.css?v=1f18b05ac9cce761">
+<link rel="stylesheet" href="../styles.css?v=e1e0334a2c8ef9b6">
 <link rel="stylesheet" href="../page-update.css?v=45b389d9d73452f0">
-<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-01-sets.html" data-version="30aed5b7119644e3" data-build="1798811815796"></script>
+<script defer src="../page-update.js?v=2f03488133bfb94d" data-page="pages/discrete-01-sets.html" data-version="48ed9c717e3d102f" data-build="1798886889475"></script>
 </head>
 
 <body class="nav-sidebar docked fullcontent quarto-light">
@@ -490,7 +490,7 @@ window.Quarto = {
 <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
 </head>
 <body>
-<div id=&quot;JXG599b3e8d_7fe9_0ce9_09e1_ead53771&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<div id=&quot;JXG449d12fa_f03f_14d8_90a7_41ad0540&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
 <script>(function () {
   'use strict';
   const protocol = 'jsxgraph-quarto-assessment';
@@ -500,7 +500,7 @@ window.Quarto = {
   // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
   // Set here, so the board code is not changed ('use strict' stays first);
   // a window property, so page code may still declare its own BOARDID.
-  window.BOARDID = &quot;JXG599b3e8d_7fe9_0ce9_09e1_ead53771&quot;;
+  window.BOARDID = &quot;JXG449d12fa_f03f_14d8_90a7_41ad0540&quot;;
   let registration = null;
 
   async function svgToPng(dataUri, board) {
@@ -1073,7 +1073,7 @@ window.Quarto = {
 <script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
 // from left to right (0–320) and downwards. The controls stay above the drawing.
 const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
-const board = JXG.JSXGraph.initBoard(&quot;JXG599b3e8d_7fe9_0ce9_09e1_ead53771&quot;, {
+const board = JXG.JSXGraph.initBoard(&quot;JXG449d12fa_f03f_14d8_90a7_41ad0540&quot;, {
     boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
     pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
     keyboard: {enabled: false}
@@ -1087,6 +1087,8 @@ function label(x, y, value, color = ink) {
         cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
     });
 }
+// Truth values and codes in the same typewriter font as `0` and `1` in the text.
+const bits = value => '<span style=&quot;font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace&quot;>' + value + &quot;</span>&quot;;
 function circle(x, y, radius, fill, stroke = ink) {
     return board.create(&quot;circle&quot;, [[x, -y], radius], {
         ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
@@ -1119,7 +1121,7 @@ function button(title, action) {
     return node;
 }
 function toggle(node, name, value) {
-    node.textContent = name + &quot; = &quot; + value;
+    node.innerHTML = name + &quot; = &quot; + bits(value);
     node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
 }
 
@@ -1194,7 +1196,7 @@ label(18, 18, &quot;U&quot;);
 });
 present(185, () => current + &quot; · &quot; + choices[current].flatMap(i => [2*i + 1, 2*i + 2]).join(&quot;, &quot;));</script>
 </body>
-</html>" class="" name="iframeJXG599b3e8d_7fe9_0ce9_09e1_ead53771" style="width:378.0px; height:378px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-sets" sandbox="allow-scripts"></iframe>
+</html>" class="" name="iframeJXG449d12fa_f03f_14d8_90a7_41ad0540" style="width:378.0px; height:378px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-sets" sandbox="allow-scripts"></iframe>
 <p>I starten viser figuren snittet. Velg <strong>Union</strong> for å se alle platene som besto minst én prøve. Vi kaller denne samlingen <strong>unionen</strong> av <span class="math inline">\(A\)</span> og <span class="math inline">\(B\)</span>. Velg så <strong>Nøyaktig én</strong>. Hvilke to plater mistet fargen? Det er forskjellen mellom «minst én» og «nøyaktig én».</p>
 </section>
 <section id="de-samme-listene-i-python" class="level3">
@@ -1272,8 +1274,8 @@ Gå i dybden · Hvor mange forsøk kan vi bruke?
 </tr>
 </tbody>
 </table>
-<p>Bare 12 er med i snittet. Vi kan bruke minst én metode i <span class="math inline">\(3+2-1=4\)</span> forsøk. Vil du skrive svarene kort, kan du bruke ett siffer for puls og ett for knuter, med 1 for ja og 0 for nei. Da får forsøk 11 koden 10 og forsøk 12 koden 11.</p>
-<p>Om vi også får målt knutene i forsøk 14, går koden der fra 10 til 11. Nå kan vi sammenligne metodene i to forsøk. Antallet forsøk med minst ett mål er fortsatt <span class="math inline">\(3+3-2=4\)</span>.</p>
+<p>Bare 12 er med i snittet. Vi kan bruke minst én metode i <span class="math inline">\(3+2-1=4\)</span> forsøk. Vil du skrive svarene kort, kan du bruke ett siffer for puls og ett for knuter, med <code>1</code> for ja og <code>0</code> for nei. Da får forsøk 11 koden <code>10</code> og forsøk 12 koden <code>11</code>.</p>
+<p>Om vi også får målt knutene i forsøk 14, går koden der fra <code>10</code> til <code>11</code>. Nå kan vi sammenligne metodene i to forsøk. Antallet forsøk med minst ett mål er fortsatt <span class="math inline">\(3+3-2=4\)</span>.</p>
 </div>
 </details>
 </section>
@@ -1412,14 +1414,14 @@ B\times A&amp;=\{(2,1),(2,2),(3,1),(3,2)\}.
 <section id="hva-forteller-tre-sifre-om-en-plate" class="level3">
 <h3 class="anchored" data-anchor-id="hva-forteller-tre-sifre-om-en-plate">Hva forteller tre sifre om en plate?</h3>
 <p>Tilbake på lageret vil vi få plass til mer enn farge og romnummer på etiketten. Kan vi få med resultatene fra tre prøver også?</p>
-<p>En <strong>bit</strong> er et siffer som kan være 0 eller 1. Vi kan bruke tre biter til å svare på tre spørsmål, i fast rekkefølge. Skriv 1 for ja og 0 for nei. Vi har åtte plater, nummerert fra 1 til 8. Mengden ved hvert spørsmål viser hvilke plater vi kan svare ja for.</p>
+<p>En <strong>bit</strong> er et siffer som kan være <code>0</code> eller <code>1</code>. Vi kan bruke tre biter til å svare på tre spørsmål, i fast rekkefølge. Skriv <code>1</code> for ja og <code>0</code> for nei. Vi har åtte plater, nummerert fra 1 til 8. Mengden ved hvert spørsmål viser hvilke plater vi kan svare ja for.</p>
 <ol type="1">
 <li>Har platen riktig størrelse? <span class="math inline">\(A=\{1,2,3,4\}\)</span>.</li>
 <li>Tåler den belastningen? <span class="math inline">\(B=\{3,4,5,6\}\)</span>.</li>
 <li>Har den en sprekk? <span class="math inline">\(C=\{2,4,7\}\)</span>.</li>
 </ol>
-<p>Plate 2 er med i <span class="math inline">\(A\)</span> og <span class="math inline">\(C\)</span>, men mangler i <span class="math inline">\(B\)</span>. Da får den koden 101. Den siste eneren betyr sprekk, så platen skal avvises. For å gå videre må en plate bestå minst én av de to første prøvene og være uten sprekk.</p>
-<p>Hvilken kode får plate 4? Figuren starter på 101. Knappene A, B og C styrer hvert sitt siffer. De mørke sirklene viser hvilke plater som har koden du velger. Finn en kode som flere plater deler, og en kode som ingen har.</p>
+<p>Plate 2 er med i <span class="math inline">\(A\)</span> og <span class="math inline">\(C\)</span>, men mangler i <span class="math inline">\(B\)</span>. Da får den koden <code>101</code>. Den siste eneren betyr sprekk, så platen skal avvises. For å gå videre må en plate bestå minst én av de to første prøvene og være uten sprekk.</p>
+<p>Hvilken kode får plate 4? Figuren starter på <code>101</code>. Knappene A, B og C styrer hvert sitt siffer. De mørke sirklene viser hvilke plater som har koden du velger. Finn en kode som flere plater deler, og en kode som ingen har.</p>
 <iframe title="Koder for platene" srcdoc="<!DOCTYPE html>
 <html lang=&quot;en&quot;>
 <head>
@@ -1431,7 +1433,7 @@ B\times A&amp;=\{(2,1),(2,2),(3,1),(3,2)\}.
 <style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;}.jxgbox{border:none;border-radius:0px;}</style>
 </head>
 <body>
-<div id=&quot;JXGd52f6b82_24a1_d308_2900_7fc99001&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
+<div id=&quot;JXG50dc2968_0939_4aaf_d5aa_3f99501c&quot; class=&quot;jxgbox&quot; style=&quot;width:100%;height:100%;display:block;object-fit:fill;box-sizing:border-box;&quot;></div>
 <script>(function () {
   'use strict';
   const protocol = 'jsxgraph-quarto-assessment';
@@ -1441,7 +1443,7 @@ B\times A&amp;=\{(2,1),(2,2),(3,1),(3,2)\}.
   // document.getElementById(BOARDID)), not only in initBoard(BOARDID, ...).
   // Set here, so the board code is not changed ('use strict' stays first);
   // a window property, so page code may still declare its own BOARDID.
-  window.BOARDID = &quot;JXGd52f6b82_24a1_d308_2900_7fc99001&quot;;
+  window.BOARDID = &quot;JXG50dc2968_0939_4aaf_d5aa_3f99501c&quot;;
   let registration = null;
 
   async function svgToPng(dataUri, board) {
@@ -2014,7 +2016,7 @@ B\times A&amp;=\{(2,1),(2,2),(3,1),(3,2)\}.
 <script>// Shared by the six .jsxgraph blocks in IMAG2024. Diagram coordinates run
 // from left to right (0–320) and downwards. The controls stay above the drawing.
 const ink = &quot;#19394b&quot;, teal = &quot;#006560&quot;, rust = &quot;#a33310&quot;;
-const board = JXG.JSXGraph.initBoard(&quot;JXGd52f6b82_24a1_d308_2900_7fc99001&quot;, {
+const board = JXG.JSXGraph.initBoard(&quot;JXG50dc2968_0939_4aaf_d5aa_3f99501c&quot;, {
     boundingbox: [0, 60, 320, -400], showNavigation: false, showCopyright: false,
     pan: {enabled: false}, zoom: {enabled: false}, resize: {enabled: false},
     keyboard: {enabled: false}
@@ -2028,6 +2030,8 @@ function label(x, y, value, color = ink) {
         cssStyle: &quot;font-family:system-ui;font-weight:650&quot;
     });
 }
+// Truth values and codes in the same typewriter font as `0` and `1` in the text.
+const bits = value => '<span style=&quot;font-family:SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,monospace&quot;>' + value + &quot;</span>&quot;;
 function circle(x, y, radius, fill, stroke = ink) {
     return board.create(&quot;circle&quot;, [[x, -y], radius], {
         ...fixed, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWidth: 2
@@ -2060,7 +2064,7 @@ function button(title, action) {
     return node;
 }
 function toggle(node, name, value) {
-    node.textContent = name + &quot; = &quot; + value;
+    node.innerHTML = name + &quot; = &quot; + bits(value);
     node.setAttribute(&quot;aria-pressed&quot;, String(Boolean(value)));
 }
 
@@ -2125,30 +2129,30 @@ codes.forEach((code, i) => {
     const hit = () => code === values.join(&quot;&quot;);
     circle(x, 29, 16, () => hit() ? teal : &quot;white&quot;);
     label(x, 29, i+1, () => hit() ? &quot;white&quot; : ink);
-    label(x, 65, code);
+    label(x, 65, bits(code));
 });
 present(90, () => {
     const code = values.join(&quot;&quot;);
     const matches = codes.flatMap((c, i) => c === code ? [i+1] : []);
     const allowed = (values[0] || values[1]) &amp;&amp; !values[2];
-    return `Kode ${code} · ${allowed ? &quot;Tillatt&quot; : &quot;Avvist&quot;}. Treff blant platene: ${matches.join(&quot;, &quot;) || &quot;ingen&quot;}.`;
+    return `Kode ${bits(code)} · ${allowed ? &quot;Tillatt&quot; : &quot;Avvist&quot;}. Treff blant platene: ${matches.join(&quot;, &quot;) || &quot;ingen&quot;}.`;
 });</script>
 </body>
-</html>" class="" name="iframeJXGd52f6b82_24a1_d308_2900_7fc99001" style="width:235.0px; height:235px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-bits" sandbox="allow-scripts"></iframe>
+</html>" class="" name="iframeJXG50dc2968_0939_4aaf_d5aa_3f99501c" style="width:235.0px; height:235px; position:relative; margin:0; padding:0; display:block; z-index:1;border:0;width:100%;margin:0.6rem auto;;" id="discrete-bits" sandbox="allow-scripts"></iframe>
 <p>Vi valgte en farge og et rom da vi laget par. Nå velger vi tre biter i en bestemt rekkefølge. Tre verdier i fast rekkefølge kalles en <strong>ordnet trippel</strong>. Alle de mulige kodene danner det kartesiske produktet</p>
 <p><span class="math display">\[
 \{0,1\}\times\{0,1\}\times\{0,1\}=\{0,1\}^3.
 \]</span></p>
-<p>Produktregelen gir <span class="math inline">\(2\cdot2\cdot2=8\)</span> koder. I Python kan vi skrive 101 som en <strong>tuppel</strong> <code>(1, 0, 1)</code>. En tuppel bevarer rekkefølgen og kan ha samme verdi flere ganger.</p>
+<p>Produktregelen gir <span class="math inline">\(2\cdot2\cdot2=8\)</span> koder. I Python kan vi skrive <code>101</code> som en <strong>tuppel</strong> <code>(1, 0, 1)</code>. En tuppel bevarer rekkefølgen og kan ha samme verdi flere ganger.</p>
 <p>Hvor mange av de åtte kodene bør gi klarsignal? I koden betyr <code>a</code>, <code>b</code> og <code>c</code> de tre svarene i samme rekkefølge som over. <code>and not c</code> krever at platen er uten sprekk.</p>
-<p>Funksjonen <code>product</code> fra <code>itertools</code> går gjennom det kartesiske produktet, én tuppel om gangen. Med <code>repeat=3</code> bruker vi de samme valgene, 0 og 1, på alle tre plassene. <code>bool</code> viser svaret som <code>True</code> for ja og <code>False</code> for nei.</p>
+<p>Funksjonen <code>product</code> fra <code>itertools</code> går gjennom det kartesiske produktet, én tuppel om gangen. Med <code>repeat=3</code> bruker vi de samme valgene, <code>0</code> og <code>1</code>, på alle tre plassene. <code>bool</code> viser svaret som <code>True</code> for ja og <code>False</code> for nei.</p>
 <div id="qpyodide-insertion-location-4"></div>
 <noscript>Slå på JavaScript for å kunne bruke de interaktive kodecellene på denne siden.</noscript>
 <p>Bytt ut <code>or</code> med <code>and</code>. Hvilke koder mister vi hvis begge prøvene må være bestått? Forklar hvorfor antall tillatte koder kan være forskjellig fra antall godkjente plater.</p>
 </section>
 <section id="hvor-mange-delmengder-finnes-det" class="level3">
 <h3 class="anchored" data-anchor-id="hvor-mange-delmengder-finnes-det">Hvor mange delmengder finnes det?</h3>
-<p>Så langt har bitene fortalt hvordan det gikk med en plate. Nå skal vi planlegge en ny kontroll. Første bit gjelder størrelse, andre bit gjelder belastning. Vi skriver 1 for en prøve vi vil ta, og 0 for en vi vil hoppe over. Med 10 vil vi altså bare sjekke størrelsen.</p>
+<p>Så langt har bitene fortalt hvordan det gikk med en plate. Nå skal vi planlegge en ny kontroll. Første bit gjelder størrelse, andre bit gjelder belastning. Vi skriver <code>1</code> for en prøve vi vil ta, og <code>0</code> for en vi vil hoppe over. Med <code>10</code> vil vi altså bare sjekke størrelsen.</p>
 <p>Vi samler de to prøvene i mengden <span class="math inline">\(S=\{s,b\}\)</span>, der <span class="math inline">\(s\)</span> står for størrelse og <span class="math inline">\(b\)</span> for belastning. Hvert utvalg av prøver fra <span class="math inline">\(S\)</span> er en <strong>delmengde</strong> av <span class="math inline">\(S\)</span>. Vi kan velge ingen, bare <span class="math inline">\(s\)</span>, bare <span class="math inline">\(b\)</span> eller begge. Mengden av alle delmengdene kalles <strong>potensmengden</strong>.</p>
 <p><span class="math display">\[
 \mathcal P(S)=\{\varnothing,\{s\},\{b\},\{s,b\}\}.
@@ -2159,8 +2163,8 @@ present(90, () => {
 Gå i dybden · Hva skjer når vi tar med en prøve til?
 </summary>
 <div class="ctm-reveal-body">
-<p>De fire valgene for størrelse og belastning kan skrives 00, 10, 01 og 11. Nå kan vi også velge en sprekkontroll. Behold først alle de gamle valgene og sett 0 bak hvert av dem. Da får vi 000, 100, 010 og 110.</p>
-<p>Sett så 1 bak hvert av de gamle valgene. Da får vi 001, 101, 011 og 111. Den første gruppen utelater sprekkontrollen, den andre tar den med. Ingen kode får plass i begge grupper, så vi har <span class="math inline">\(4+4=8\)</span> ulike delmengder. Én prøve til dobler altså antallet valg.</p>
+<p>De fire valgene for størrelse og belastning kan skrives <code>00</code>, <code>10</code>, <code>01</code> og <code>11</code>. Nå kan vi også velge en sprekkontroll. Behold først alle de gamle valgene og sett <code>0</code> bak hvert av dem. Da får vi <code>000</code>, <code>100</code>, <code>010</code> og <code>110</code>.</p>
+<p>Sett så <code>1</code> bak hvert av de gamle valgene. Da får vi <code>001</code>, <code>101</code>, <code>011</code> og <code>111</code>. Den første gruppen utelater sprekkontrollen, den andre tar den med. Ingen kode får plass i begge grupper, så vi har <span class="math inline">\(4+4=8\)</span> ulike delmengder. Én prøve til dobler altså antallet valg.</p>
 </div>
 </details>
 <p>I <a href="../pages/discrete-02-logic.html#statements">neste kapittel</a> bruker vi én rad per kode for å sjekke om et program følger en regel.</p>
@@ -3197,9 +3201,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 <script src="../site_libs/quarto-contrib/ctm-matrix-input-0.10.0-3ddcc6cba85ae373/ctm-matrix-input.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-store.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-exercise.js"></script>
-<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-885c3259dec4fd97/math-similar.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-store.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-exercise.js"></script>
+<script src="../site_libs/quarto-contrib/math-exercise-0.11.0-a43078b00582b6fa/math-similar.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/sortable.min.js"></script>
 <script src="../site_libs/quarto-contrib/ctm-parsons-input-0.10.0-6e923541d80e4f91/ctm-parsons-input.js"></script>
 <script src="../site_libs/quarto-contrib/py-exercise-feedback-0.5.0-c27db24db5031fff/py-exercise-feedback.js"></script>
